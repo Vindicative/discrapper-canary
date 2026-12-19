@@ -8,15 +8,16 @@ var e = n(503698),
     t = n(302959),
     o = n(961272),
     m = n(587895),
-    x = n(402216),
-    u = n(12351),
+    u = n(402216),
+    x = n(12351),
     h = n(769015),
-    N = n(329554),
-    j = n(711589),
-    A = n(607407),
-    p = n(652215),
-    v = n(792996),
-    E = n(417979);
+    N = n(860447),
+    j = n(329554),
+    A = n(711589),
+    p = n(59127),
+    E = n(652215),
+    v = n(146587),
+    I = n(417979);
 n.d(
     s,
     {},
@@ -28,68 +29,61 @@ n.d(
                     user: e,
                     onWatchStream: c,
                     onAction: m,
-                    showHeader: u = !1,
+                    showHeader: x = !1,
                     wrapperClassName: h,
                 } = l,
-                { actionString: p, canWatch: I, channel: g } = (0, j.K)(s);
+                { actionString: E, canWatch: y, channel: g } = (0, A.K)(s);
             return null == g
                 ? null
                 : (0, a.jsxs)("div", {
-                      className: i()(E.yt, h),
+                      className: i()(I.yt, h),
                       children: [
-                          u &&
-                              (0, a.jsxs)("div", {
-                                  className: E.mg,
-                                  children: [
-                                      (0, a.jsx)(r.E, {
-                                          variant: "body-xs/medium",
-                                          color: "text-muted",
-                                          children: v.intl.string(v.t["HV97U/"]),
-                                      }),
-                                      (0, a.jsx)(x.Ay, { size: x.ed.SMALL }),
-                                  ],
+                          x &&
+                              (0, a.jsx)(N.A, {
+                                  accessory: (0, a.jsx)(u.Ay, { size: u.ed.SMALL }),
+                                  children: v.intl.string(v.t["HV97U/"]),
                               }),
                           null != c
                               ? (0, a.jsxs)(d.D, {
                                     onClick: c,
-                                    className: E.GE,
+                                    className: I.GE,
                                     children: [
-                                        (0, a.jsx)(A.A, { className: E.oz, stream: s, noImage: !0 }),
-                                        I
+                                        (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                        y
                                             ? (0, a.jsx)("div", {
-                                                  className: E.xD,
+                                                  className: I.xD,
                                                   children: (0, a.jsx)(r.E, {
                                                       variant: "body-sm/normal",
                                                       color: "none",
-                                                      className: E.ON,
-                                                      children: p,
+                                                      className: I.ON,
+                                                      children: E,
                                                   }),
                                               })
                                             : null,
                                     ],
                                 })
                               : (0, a.jsxs)("div", {
-                                    className: E.GE,
+                                    className: I.GE,
                                     children: [
-                                        (0, a.jsx)(A.A, { className: E.oz, stream: s, noImage: !0 }),
-                                        I
+                                        (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                        y
                                             ? (0, a.jsx)("div", {
-                                                  className: E.xD,
+                                                  className: I.xD,
                                                   children: (0, a.jsx)(r.E, {
                                                       variant: "body-sm/normal",
                                                       color: "none",
-                                                      className: E.ON,
-                                                      children: p,
+                                                      className: I.ON,
+                                                      children: E,
                                                   }),
                                               })
                                             : null,
                                     ],
                                 }),
                           (0, a.jsx)("div", {
-                              className: E.JN,
+                              className: I.JN,
                               children:
                                   null != n
-                                      ? (0, a.jsx)(N.A, {
+                                      ? (0, a.jsx)(j.A, {
                                             showHeader: !1,
                                             presenceActivity: n,
                                             userId: e.id,
@@ -103,7 +97,7 @@ n.d(
                                             user: e,
                                             guildId: s.guildId,
                                             channelId: s.channelId,
-                                            className: E.lx,
+                                            className: I.lx,
                                             onAction: m,
                                         }),
                           }),
@@ -115,14 +109,14 @@ n.d(
                     stream: s,
                     streamActivity: n,
                     streamApplication: e,
-                    user: x,
+                    user: u,
                     onWatchStream: N,
-                    onAction: I,
-                    showHeader: g = !1,
-                    hideTip: y = !1,
+                    onAction: j,
+                    showHeader: y = !1,
+                    hideTip: g = !1,
                     className: _,
                 } = l,
-                { actionString: b, canWatch: R } = (0, j.K)(s),
+                { actionString: R, canWatch: b } = (0, A.K)(s),
                 P = (0, c.bG)(
                     [m.A],
                     () => {
@@ -140,11 +134,11 @@ n.d(
                         : v.intl.string(v.t["Jpkr/q"]),
                 O = (0, a.jsxs)(a.Fragment, {
                     children: [
-                        g &&
+                        y &&
                             (0, a.jsxs)("div", {
-                                className: E.WG,
+                                className: I.WG,
                                 children: [
-                                    null != P && (0, a.jsx)(h.A, { game: P, className: E.lK }),
+                                    null != P && (0, a.jsx)(h.A, { game: P, className: I.lK }),
                                     (0, a.jsx)(r.E, {
                                         variant: "body-xs/semibold",
                                         color: "currentColor",
@@ -155,71 +149,71 @@ n.d(
                         null != N
                             ? (0, a.jsxs)(d.D, {
                                   onClick: N,
-                                  className: E.i1,
+                                  className: I.i1,
                                   children: [
-                                      (0, a.jsx)(A.A, { className: E.oz, stream: s }),
-                                      R
+                                      (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                      b
                                           ? (0, a.jsx)("div", {
-                                                className: E.xD,
+                                                className: I.xD,
                                                 children: (0, a.jsx)(r.E, {
                                                     variant: "body-sm/normal",
                                                     color: "none",
-                                                    className: E.ON,
-                                                    children: b,
+                                                    className: I.ON,
+                                                    children: R,
                                                 }),
                                             })
                                           : null,
                                   ],
                               })
                             : (0, a.jsxs)("div", {
-                                  className: E.i1,
+                                  className: I.i1,
                                   children: [
-                                      (0, a.jsx)(A.A, { className: E.oz, stream: s }),
-                                      R
+                                      (0, a.jsx)(p.A, { className: I.oz, stream: s }),
+                                      b
                                           ? (0, a.jsx)("div", {
-                                                className: E.xD,
+                                                className: I.xD,
                                                 children: (0, a.jsx)(r.E, {
                                                     variant: "body-sm/normal",
                                                     color: "none",
-                                                    className: E.ON,
-                                                    children: b,
+                                                    className: I.ON,
+                                                    children: R,
                                                 }),
                                             })
                                           : null,
                                   ],
                               }),
                         (0, a.jsxs)("div", {
-                            className: E.rf,
+                            className: I.rf,
                             children: [
                                 null != n
                                     ? (0, a.jsx)(t.A, {
                                           hideHeader: !0,
                                           type: t.M.STREAM_PREVIEW,
                                           activity: n,
-                                          user: x,
+                                          user: u,
                                           guildId: s.guildId,
                                           channelId: s.channelId,
                                           analyticsParams: {
                                               location: {
-                                                  page: p.liQ.GO_LIVE_MODAL,
-                                                  section: p.JJy.STREAM_VIEWER_POPOUT,
+                                                  page: E.liQ.GO_LIVE_MODAL,
+                                                  section: E.JJy.STREAM_VIEWER_POPOUT,
                                               },
                                           },
-                                          onAction: I,
+                                          onAction: j,
                                       })
                                     : (0, a.jsx)(o.A, {
                                           type: t.M.STREAM_PREVIEW,
                                           applicationStream: s,
-                                          user: x,
+                                          user: u,
                                           guildId: s.guildId,
                                           channelId: s.channelId,
-                                          className: E.lx,
-                                          onAction: I,
+                                          className: I.lx,
+                                          onAction: j,
                                       }),
-                                !y &&
-                                    (0, a.jsx)(u.A, {
-                                        type: u.A.Types.INLINE,
-                                        className: E.PP,
+                                !g &&
+                                    (0, a.jsx)(x.A, {
+                                        type: x.A.Types.INLINE,
+                                        className: I.PP,
                                         children: __OVERLAY__ ? v.intl.string(v.t.YRdw70) : v.intl.string(v.t.CCTgbF),
                                     }),
                             ],
@@ -227,8 +221,8 @@ n.d(
                     ],
                 });
             return (0, a.jsx)("div", {
-                className: E.yt,
-                children: (0, a.jsx)("div", { className: i()(E.Rh, _), children: O }),
+                className: I.yt,
+                children: (0, a.jsx)("div", { className: i()(I.Rh, _), children: O }),
             });
         },
     },

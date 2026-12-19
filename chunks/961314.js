@@ -6,7 +6,7 @@ var l = n(834730),
     r = n(563312),
     o = n(974930),
     c = n(103355),
-    d = n(792996),
+    d = n(146587),
     u = n(856598);
 n.d(
     t,
@@ -14,17 +14,17 @@ n.d(
     {
         A: function (e) {
             let { guildEvent: t, recurrenceId: n } = e,
-                h = (0, r.Ay)(t, n),
-                p = (0, s.A)(n, t.id);
+                p = (0, r.Ay)(t, n),
+                h = (0, s.A)(n, t.id);
             if (null == t) return null;
-            let m =
-                t?.scheduled_start_time != null ? (0, o.j)(p, h.startTime, new Date(t?.scheduled_start_time)) : null;
+            let A =
+                t?.scheduled_start_time != null ? (0, o.j)(h, p.startTime, new Date(t?.scheduled_start_time)) : null;
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)(a.Ay.Divider, { className: u.yF }),
                     (0, i.jsx)(c.L, {
-                        startTime: h.startTime.toISOString(),
-                        status: m ?? t.status,
+                        startTime: p.startTime.toISOString(),
+                        status: A ?? t.status,
                         liveText: d.intl.string(d.t.kM6e4G),
                         className: u.aF,
                         textVariant: "body-md/semibold",

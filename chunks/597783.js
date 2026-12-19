@@ -1,7 +1,7 @@
 var l = n(582128),
     r = n(855986),
     s = n(129230),
-    a = n(448645),
+    a = n(927578),
     i = n(857512),
     o = n(590180),
     u = n(993408),
@@ -14,13 +14,13 @@ n.d(
         Z: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "product",
                 m = (0, i.uM)(),
-                h = (0, r.bG)([o.A], () => o.A.getProduct(e)),
-                g = (0, c.o)(),
-                E = a.Ay.canUseShopDiscounts(g),
-                f = l.useRef(null),
+                g = (0, r.bG)([o.A], () => o.A.getProduct(e)),
+                h = (0, c.o)(),
+                f = a.Ay.canUseShopDiscounts(h),
+                E = l.useRef(null),
                 p = l.useCallback(() => {
-                    let l = null != h ? (0, u.Br)(h, E, !1) : null,
-                        r = null != h ? (0, u.c7)(h, E, !1) : void 0;
+                    let l = null != g ? (0, u.Br)(g, f, !1) : null,
+                        r = null != g ? (0, u.c7)(g, f, !1) : void 0;
                     s.default.track(d.HAw.COLLECTIBLES_TILE_IMPRESSION, {
                         collectibles_shop_session_id: m?.sessionId,
                         sku_id: e,
@@ -40,27 +40,27 @@ n.d(
                     m?.pageCategory,
                     m?.pageSection,
                     m?.tilePosition,
-                    E,
+                    f,
                     t,
-                    h,
+                    g,
                     e,
                     n,
                 ]),
                 x = l.useCallback(
                     (e) => {
                         e
-                            ? null === f.current &&
-                              (f.current = setTimeout(() => {
-                                  (p(), (f.current = null));
+                            ? null === E.current &&
+                              (E.current = setTimeout(() => {
+                                  (p(), (E.current = null));
                               }, 1e3))
-                            : null !== f.current && (clearTimeout(f.current), (f.current = null));
+                            : null !== E.current && (clearTimeout(E.current), (E.current = null));
                     },
                     [p],
                 );
             return (
                 l.useEffect(
                     () => () => {
-                        null !== f.current && (clearTimeout(f.current), (f.current = null));
+                        null !== E.current && (clearTimeout(E.current), (E.current = null));
                     },
                     [e],
                 ),

@@ -1,85 +1,85 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(536637),
-    r = n.n(l),
-    a = n(855986),
-    o = n(506774),
+    l = n(582128),
+    s = n(536637),
+    r = n.n(s),
+    o = n(855986),
+    a = n(506774),
     c = n(834730),
     u = n(403581),
     d = n(28863),
     m = n(939249),
     f = n(789645),
-    E = n(669815),
-    I = n(404374),
-    h = n(780964),
-    g = n(766075),
-    A = n(166403),
-    p = n(448645),
-    _ = n(822123),
-    N = n(652215),
-    C = n(682901),
-    y = n(792996),
-    x = n(506150);
-let j = "premiumRetentionEmojiPickerNotice",
-    O = o.w.get(j);
+    g = n(669815),
+    h = n(404374),
+    E = n(780964),
+    p = n(766075),
+    I = n(166403),
+    A = n(927578),
+    y = n(822123),
+    x = n(652215),
+    S = n(682901),
+    j = n(146587),
+    C = n(506150);
+let _ = "premiumRetentionEmojiPickerNotice",
+    N = a.w.get(_);
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { closePopout: t, channel: n } = e,
-                [l, S] = s.useState(!1),
-                { subscription: T, hasFetchedSubscriptions: b } = (0, a.cf)([A.A], () => ({
-                    subscription: A.A.getPremiumSubscription(),
-                    hasFetchedSubscriptions: A.A.hasFetchedSubscriptions(),
+                [s, v] = l.useState(!1),
+                { subscription: b, hasFetchedSubscriptions: R } = (0, o.cf)([I.A], () => ({
+                    subscription: I.A.getPremiumSubscription(),
+                    hasFetchedSubscriptions: I.A.hasFetchedSubscriptions(),
                 }));
             if (
-                (s.useEffect(() => {
-                    b || (0, E.hP)();
-                }, [b]),
-                null == T || !(0, p.PK)(T.status) || l)
+                (l.useEffect(() => {
+                    R || (0, g.hP)();
+                }, [R]),
+                null == b || !(0, A.PK)(b.status) || s)
             )
                 return null;
-            let R = T.status === N.Dmq.PAST_DUE ? (0, p.ji)(T).expiresDate : r()(T.currentPeriodStart).add(30),
-                v = `${T.id}:${R.toISOString()}`;
-            if (O === v) return null;
-            let P =
-                p.Ay.getPremiumType(T.planId) === C.PremiumTypes.TIER_0
-                    ? I.k0.PREMIUM_TIER_0
-                    : p.Ay.getPremiumType(T.planId) === C.PremiumTypes.TIER_1
-                      ? I.k0.PREMIUM_TIER_1
-                      : I.k0.PREMIUM_TIER_2;
+            let O = b.status === x.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
+                T = `${b.id}:${O.toISOString()}`;
+            if (N === T) return null;
+            let k =
+                A.Ay.getPremiumType(b.planId) === S.PremiumTypes.TIER_0
+                    ? h.k0.PREMIUM_TIER_0
+                    : A.Ay.getPremiumType(b.planId) === S.PremiumTypes.TIER_1
+                      ? h.k0.PREMIUM_TIER_1
+                      : h.k0.PREMIUM_TIER_2;
             return (0, i.jsxs)(c.E, {
                 variant: "body-xs/medium",
                 color: "text-default",
-                className: x.g$,
+                className: C.g$,
                 children: [
-                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: x.lu, color: P }),
+                    (0, i.jsx)(u.NitroWheelIcon, { size: "md", className: C.lu, color: k }),
                     (0, i.jsxs)("div", {
-                        className: x.Xn,
+                        className: C.Xn,
                         children: [
                             (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
-                                children: y.intl.format(y.t.bTMjiO, {
-                                    planName: p.Ay.getTierDisplayNameByPlanId(T.planId),
-                                    endsAt: R.toDate(),
+                                children: j.intl.format(j.t.bTMjiO, {
+                                    planName: A.Ay.getTierDisplayNameByPlanId(b.planId),
+                                    endsAt: O.toDate(),
                                 }),
                             }),
                             (0, i.jsx)("div", {
                                 children: (0, i.jsx)(d.Anchor, {
                                     onClick: () => {
-                                        ((0, _.xf)(n), t(), (0, g.openUserSettings)(h.X.NITRO_PANEL));
+                                        ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.WebUserSettings.NITRO_PANEL));
                                     },
-                                    children: y.intl.string(y.t.W3aavh),
+                                    children: j.intl.string(j.t.W3aavh),
                                 }),
                             }),
                         ],
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (o.w.set(j, v), (O = v), S(!0));
+                            (a.w.set(_, T), (N = T), v(!0));
                         },
-                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: x.YF }),
+                        children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: C.YF }),
                     }),
                 ],
             });

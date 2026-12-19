@@ -6,12 +6,12 @@ var i = n(873298),
     l = n(734057),
     o = n(71393),
     d = n(576705),
-    c = n(218461),
-    u = n(927813),
+    u = n(217366),
+    c = n(927813),
     _ = n(181079),
     E = n(349828),
-    A = n(818348);
-function f(e) {
+    f = n(818348);
+function A(e) {
     return Object.values(_.A.getFavoriteChannels())
         .filter((t) => {
             if (t.type !== i.Ip.REFERENCE_ORIGINAL || (null != e && (null == t.parentId || !e.includes(t.parentId))))
@@ -26,7 +26,7 @@ n.d(
     {},
     {
         FT: async function (e) {
-            await r.A.loadThreadsBulk(f(e));
+            await r.A.loadThreadsBulk(A(e));
         },
         PG: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.A.getFavoriteChannels(),
@@ -43,15 +43,15 @@ n.d(
         wm: function (e) {
             let { days: t, categoryIds: n } = e;
             if (!Number.isSafeInteger(t) || t < 0) return [];
-            let i = Date.now() - t * u.A.Millis.DAY,
+            let i = Date.now() - t * c.A.Millis.DAY,
                 r = [];
-            for (let e of f(n)) {
+            for (let e of A(n)) {
                 let n = l.A.getChannel(e);
                 if (
                     null == n ||
                     null == n.threadMetadata ||
-                    !d.A.can(A.xB.VIEW_CHANNEL, n) ||
-                    c.Ay.hasUnreadOrMentions(e)
+                    !d.A.can(f.xB.VIEW_CHANNEL, n) ||
+                    u.Ay.hasUnreadOrMentions(e)
                 )
                     continue;
                 if (n.threadMetadata.archived) {

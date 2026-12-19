@@ -24,7 +24,7 @@ n.d(
                     paymentSources: a.A.paymentSources,
                     hasFetchedPaymentSources: a.A.hasFetchedPaymentSources,
                 })),
-                { hasPaymentSources: c, defaultPaymentSource: o } = l.useMemo(
+                { hasPaymentSources: o, defaultPaymentSource: c } = l.useMemo(
                     () => ({
                         hasPaymentSources: Object.keys(s).length > 0,
                         defaultPaymentSource: null != n ? s[n] : null,
@@ -39,8 +39,8 @@ n.d(
                     defaultPaymentSourceId: n,
                     paymentSources: s,
                     hasFetchedPaymentSources: u,
-                    hasPaymentSources: c,
-                    defaultPaymentSource: o,
+                    hasPaymentSources: o,
+                    defaultPaymentSource: c,
                 }
             );
         },

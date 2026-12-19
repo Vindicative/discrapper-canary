@@ -6,7 +6,7 @@ var i = n(284009),
 n(778858);
 var o = n(155718),
     d = n(149468),
-    u = n(662502),
+    u = n(440121),
     c = n(309010),
     _ = n(977997),
     E = n(488926),
@@ -114,7 +114,7 @@ n.d(
             (n
                 ? ((d.allow = r.WQ(d.allow, e)), (d.deny = r.TF(d.deny, e)))
                 : ((d.allow = r.TF(d.allow, e)), (d.deny = r.WQ(d.deny, e))),
-                s.A.updatePermissionOverwrite(t.id, d));
+                s.default.updatePermissionOverwrite(t.id, d));
         },
         e7: p,
         gt: function (t, e) {

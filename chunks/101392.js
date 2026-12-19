@@ -5,8 +5,8 @@ var i,
     l = n(960850),
     o = n(927813),
     d = n(734057),
-    c = n(576705),
-    u = (((i = {})[(i.SendMessage = 0)] = "SendMessage"), (i[(i.CreateThread = 1)] = "CreateThread"), i);
+    u = n(576705),
+    c = (((i = {})[(i.SendMessage = 0)] = "SendMessage"), (i[(i.CreateThread = 1)] = "CreateThread"), i);
 let _ = { 0: {}, 1: {} };
 function E(e, t, n) {
     var i, r;
@@ -27,12 +27,12 @@ function E(e, t, n) {
             !0,
         ));
 }
-function A(e, t) {
+function f(e, t) {
     let n = d.A.getChannel(e);
     if (null == n) return !1;
     E(n, t, 0 === n.rateLimitPerUser ? 0 : n.rateLimitPerUser * o.A.Millis.SECOND + 100);
 }
-function f(e) {
+function A(e) {
     let { channelId: t } = e,
         n = d.A.getChannel(t);
     return null != n && E(n, 0, 0);
@@ -40,7 +40,7 @@ function f(e) {
 class h extends r.Ay.Store {
     static displayName = "SlowmodeStore";
     initialize() {
-        this.waitFor(d.A, c.A);
+        this.waitFor(d.A, u.A);
     }
     getSlowmodeCooldownGuess(e, t) {
         let n = _[t ?? 0][e];
@@ -53,7 +53,7 @@ class h extends r.Ay.Store {
 let I = new h(s.h, {
     SLOWMODE_RESET_COOLDOWN: function (e) {
         let { channelId: t, slowmodeType: n } = e;
-        return A(t, n);
+        return f(t, n);
     },
     SLOWMODE_SET_COOLDOWN: function (e) {
         let { channelId: t, slowmodeType: n, cooldownMs: i } = e,
@@ -63,10 +63,10 @@ let I = new h(s.h, {
     },
     UPLOAD_START: function (e) {
         let { channelId: t } = e;
-        return A(t, 0);
+        return f(t, 0);
     },
-    UPLOAD_FAIL: f,
-    UPLOAD_CANCEL_REQUEST: f,
+    UPLOAD_FAIL: A,
+    UPLOAD_CANCEL_REQUEST: A,
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e;
         [0, 1].forEach((e) => {
@@ -83,4 +83,4 @@ let I = new h(s.h, {
         });
     },
 });
-n.d(t, {}, { A: I, R: u });
+n.d(t, {}, { A: I, R: c });

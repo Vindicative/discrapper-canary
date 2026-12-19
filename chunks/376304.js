@@ -1,40 +1,40 @@
-var l = n(7584),
-    i = n(776231),
-    r = n(486020),
-    a = n(723702),
-    s = n(652215);
+var i = n(7584),
+    r = n(776231),
+    a = n(486020),
+    s = n(723702),
+    l = n(652215);
 let o = `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/role-icons`,
-    u = `${location.protocol}${window.GLOBAL_ENV.API_ENDPOINT}`,
-    d = (0, a.m0)();
+    d = `${location.protocol}${window.GLOBAL_ENV.API_ENDPOINT}`,
+    u = (0, s.m0)();
 n.d(
     t,
     {},
     {
         XD: function (e) {
-            return e.startsWith(o) || (e.startsWith(`${u}/roles`) && e.includes("/icons/"));
+            return e.startsWith(o) || (e.startsWith(`${d}/roles`) && e.includes("/icons/"));
         },
         fm: function (e, t) {
-            return t?.tags?.subscription_listing_id != null || e.features.has(s.GuildFeatures.ROLE_ICONS);
+            return t?.tags?.subscription_listing_id != null || e.features.has(l.GuildFeatures.ROLE_ICONS);
         },
         sE: function (e, t) {
             if (null == e) return null;
             let n = (function (e, t) {
-                    let { id: n, icon: l } = e;
-                    if (null == l) return;
-                    if (l.startsWith("data:")) return l;
-                    let a = r.QB ? "webp" : "png",
+                    let { id: n, icon: i } = e;
+                    if (null == i) return;
+                    if (i.startsWith("data:")) return i;
+                    let s = a.QB ? "webp" : "png",
                         c = "",
-                        m = "quality=lossless";
-                    return (null != t && ((c = "size=" + (0, i.kr)(t * (0, i.mZ)())), (m = d ? "" : "&" + m)),
+                        _ = "quality=lossless";
+                    return (null != t && ((c = "size=" + (0, r.kr)(t * (0, r.mZ)())), (_ = u ? "" : "&" + _)),
                     null != window.GLOBAL_ENV.CDN_HOST)
-                        ? `${o}/${n}/${l}.${a}?${c}${m}`
-                        : `${u}${s.Rsh.ROLE_ICON(n, l)}?${c}`;
+                        ? `${o}/${n}/${i}.${s}?${c}${_}`
+                        : `${d}${l.Rsh.ROLE_ICON(n, i)}?${c}`;
                 })(e, t),
-                a = null != e.unicodeEmoji ? l.Ay.getByName(l.Ay.convertSurrogateToName(e.unicodeEmoji, !1)) : void 0;
-            return null == n && null == a ? null : { customIconSrc: n, unicodeEmoji: a ?? void 0 };
+                s = null != e.unicodeEmoji ? i.Ay.getByName(i.Ay.convertSurrogateToName(e.unicodeEmoji, !1)) : void 0;
+            return null == n && null == s ? null : { customIconSrc: n, unicodeEmoji: s ?? void 0 };
         },
         ux: function (e, t) {
-            return e.replace(/size=[0-9]+/g, `size=${(0, i.kr)(t * (0, i.mZ)())}`);
+            return e.replace(/size=[0-9]+/g, `size=${(0, r.kr)(t * (0, r.mZ)())}`);
         },
     },
 );

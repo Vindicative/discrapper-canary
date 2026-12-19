@@ -1,17 +1,17 @@
-(n.d(t, { Ay: () => y, Bz: () => N, EM: () => u, Xi: () => S, iA: () => f }), n(134528), n(947204), n(321073));
+(n.d(t, { Ay: () => L, Bz: () => N, EM: () => c, Xi: () => S, iA: () => A }), n(134528), n(947204), n(321073));
 var i = n(855986),
     r = n(205693),
     a = n(73153),
     s = n(233545),
-    l = n(988468),
+    l = n(24898),
     o = n(287809),
     d = n(652215),
-    c = n(731854);
-let u = S(c.x.DEFAULT, d.zWA.TRANSPORT, 0),
-    _ = u,
+    u = n(731854);
+let c = S(u.x.DEFAULT, d.zWA.TRANSPORT, 0),
+    _ = c,
     E = {},
-    A = new Map(),
-    f = {
+    f = new Map(),
+    A = {
         availableOutgoingBitrate: !0,
         bitrate: !0,
         bitrateTarget: !0,
@@ -78,7 +78,7 @@ function C(e) {
     return Array.isArray(e) ? e.at(-1)?.value : e;
 }
 function O() {
-    Object.values(c.x).forEach((e) => {
+    Object.values(u.x).forEach((e) => {
         E[e] = {};
     });
 }
@@ -86,7 +86,7 @@ function R() {
     null != g && (g.destroy(), (g = null));
 }
 O();
-class L extends i.Ay.Store {
+class y extends i.Ay.Store {
     initialize() {
         this.waitFor(l.Ay, o.default);
     }
@@ -113,7 +113,7 @@ class L extends i.Ay.Store {
         };
     }
     getAllStats() {
-        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c.x.DEFAULT;
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u.x.DEFAULT;
         return Object.values(E[e]);
     }
     getVideoStreams() {
@@ -124,12 +124,12 @@ class L extends i.Ay.Store {
     }
     getSimulcastDebugOverride(e, t) {
         let n = I(e, t);
-        return A.has(n) ? A.get(n) : c.r8.NO_OVERRIDE;
+        return f.has(n) ? f.get(n) : u.r8.NO_OVERRIDE;
     }
 }
-let y = new L(a.h, {
+let L = new y(a.h, {
     RTC_DEBUG_MODAL_OPEN: function (e) {
-        _ = e.section ?? u;
+        _ = e.section ?? c;
     },
     RTC_DEBUG_MODAL_CLOSE: function () {
         R();
@@ -143,8 +143,8 @@ let y = new L(a.h, {
     RTC_DEBUG_MODAL_OPEN_REPLAY_AT_PATH: function (e) {
         let { path: t } = e,
             n = l.Ay.getMediaEngine();
-        if ((R(), !n.supports(c.O5.CONNECTION_REPLAY) || 0 === t.length)) return;
-        let i = n.createReplayConnection(c.x.DEFAULT, t);
+        if ((R(), !n.supports(u.O5.CONNECTION_REPLAY) || 0 === t.length)) return;
+        let i = n.createReplayConnection(u.x.DEFAULT, t);
         null != i &&
             ((g = i),
             i.on(r.yq.Video, (e, t, n, r, s) => {
@@ -167,21 +167,21 @@ let y = new L(a.h, {
     },
     RTC_DEBUG_SET_SIMULCAST_OVERRIDE: function (e) {
         let { userId: t, context: n, quality: i } = e;
-        A.set(I(t, n), i);
+        f.set(I(t, n), i);
     },
     VOICE_CHANNEL_SELECT: function (e) {
-        null != e.channelId && (O(), A.clear(), T.clear());
+        null != e.channelId && (O(), f.clear(), T.clear());
     },
     RTC_CONNECTION_VIDEO: function (e) {
         if (null === e.streamId) {
             let t = I(e.userId, e.context);
-            A.set(t, c.r8.NO_OVERRIDE);
+            f.set(t, u.r8.NO_OVERRIDE);
         }
     },
     MEDIA_ENGINE_CONNECTION_STATS: function (e) {
         let { connectionStats: t } = e;
         if (0 === t.length) return !1;
-        Object.values(c.x).forEach((e) => {
+        Object.values(u.x).forEach((e) => {
             t.filter((t) => {
                 let { context: n } = t;
                 return n === e;
@@ -195,10 +195,10 @@ let y = new L(a.h, {
                             let {
                                 rtp: { inbound: e },
                             } = n;
-                            Object.keys(e).includes(s) || (_ = u);
+                            Object.keys(e).includes(s) || (_ = c);
                         }
                         let d = Date.now(),
-                            c = n;
+                            u = n;
                         if (null != n.screenshare) {
                             let e = `${t}:${i}`,
                                 s = T.get(e),
@@ -209,7 +209,7 @@ let y = new L(a.h, {
                                     t,
                                     i = (d - s) / 1e3;
                                 i > 0 &&
-                                    (c = {
+                                    (u = {
                                         ...n,
                                         screenshare: {
                                             ...n.screenshare,
@@ -274,13 +274,13 @@ let y = new L(a.h, {
                                 else if ("object" == typeof s && null !== s) {
                                     let n = "object" == typeof t && null !== t ? t : {};
                                     r[a] = e(s, n, i);
-                                } else if (a in f && "number" == typeof s) {
+                                } else if (a in A && "number" == typeof s) {
                                     let e = (r[a] = Array.isArray(t) ? t : []);
                                     (e.push({ value: s, time: i }), e.length > 600 && e.shift());
                                 } else r[a] = s;
                             }
                             return r;
-                        })(c, r[i], d);
+                        })(u, r[i], d);
                     } else delete r[i];
                 })({ context: e, stats: t.stats, index: n });
             });

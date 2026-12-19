@@ -6,7 +6,7 @@ var l = n(477900),
     o = n(939249),
     u = n(834730),
     c = n(265872),
-    d = n(43990),
+    d = n(821609),
     m = n(408278),
     p = n(597770),
     g = n(409626),
@@ -16,7 +16,7 @@ var l = n(477900),
     x = n(240248),
     v = n(487887),
     E = n(818348),
-    C = n(792996),
+    C = n(146587),
     j = n(584841);
 n.d(
     t,
@@ -28,7 +28,7 @@ n.d(
                 h = i.useRef(null),
                 x = i.useCallback(() => f(!0), []),
                 v = i.useCallback(() => f(!1), []),
-                S = C.intl.string(C.t["wg/30i"]);
+                I = C.intl.string(C.t["wg/30i"]);
             return (0, l.jsx)(c.Y, {
                 targetElementRef: h,
                 shouldShow: g,
@@ -47,7 +47,7 @@ n.d(
                     (0, l.jsx)("div", {
                         ref: h,
                         children: (0, l.jsx)(s.m, {
-                            text: S,
+                            text: I,
                             shouldShow: !g && void 0,
                             children: (0, l.jsx)("div", {
                                 className: a()(j.V7, { [j.kl]: o, [j.N7]: u }),
@@ -57,7 +57,7 @@ n.d(
                                     onClick: (e) => {
                                         (e.stopPropagation(), x());
                                     },
-                                    "aria-label": S,
+                                    "aria-label": I,
                                     icon: p.GiftIcon,
                                 }),
                             }),

@@ -6,12 +6,12 @@ var i = n(115560),
     l = n(626584),
     o = n(206885),
     d = n(41984),
-    c = n(861862),
-    u = n(244055),
+    u = n(861862),
+    c = n(244055),
     _ = n(977556),
     E = n(495867),
-    A = n(531685),
-    f = n(129230),
+    f = n(531685),
+    A = n(129230),
     h = n(927813),
     I = n(973522),
     p = n(253400);
@@ -43,7 +43,7 @@ let m = new (class {
             : Promise.resolve(null);
     }
 })();
-var g = n(644727),
+var g = n(787763),
     T = n(687658),
     S = n(384077),
     N = n(321034);
@@ -60,7 +60,7 @@ function R(e) {
         min: t.min,
     };
 }
-let L = new (class {
+let y = new (class {
     cpuHistogram = new T.d();
     memoryHistogram = new T.d();
     discordMemoryHistogram = new T.d();
@@ -155,13 +155,13 @@ let L = new (class {
         }
     }
 })();
-var y = n(863160),
-    D = n(652215);
-let b = new l.A("RunningGameHeartbeatManager"),
+var L = n(863160),
+    b = n(652215);
+let D = new l.A("RunningGameHeartbeatManager"),
     v = 5 * h.A.Millis.MINUTE;
 function P() {
-    let e = A.A.isFocused(),
-        t = A.A.isVisible();
+    let e = f.A.isFocused(),
+        t = f.A.isVisible();
     return e ? "focused" : t ? "visible" : "hidden";
 }
 class M extends s.A {
@@ -187,11 +187,11 @@ class M extends s.A {
         n.includes("tool-service") && ("running" === t.state ? m.enable() : m.reset());
     }
     _terminate() {
-        (this.heartbeatInterval.stop(), m.disable(), L.disable(), this.disableWindowTracking());
+        (this.heartbeatInterval.stop(), m.disable(), y.disable(), this.disableWindowTracking());
     }
     handleLogout() {
         (m.disable(),
-            L.disable(),
+            y.disable(),
             this.disableWindowTracking(),
             this.gameSessions.clear(),
             this.heartbeatInterval.stop());
@@ -240,10 +240,10 @@ class M extends s.A {
     }
     scheduleHeartbeatTracking() {
         if ((this.processSessionChanges(), 0 === this.gameSessions.size)) {
-            (this.heartbeatInterval.stop(), L.disable(), this.disableWindowTracking());
+            (this.heartbeatInterval.stop(), y.disable(), this.disableWindowTracking());
             return;
         }
-        (L.enable(),
+        (y.enable(),
             this.enableWindowTracking(),
             this.heartbeatInterval.isStarted() || this.heartbeatInterval.start(v, this.logRunningGameHeartbeats));
     }
@@ -258,13 +258,13 @@ class M extends s.A {
             l = performance.now(),
             _ = t ? 0 : Math.round(l - e.lastHeartbeatTime);
         e.lastHeartbeatTime = l;
-        let { gameId: A, gameName: h } = (0, I.wH)(s),
+        let { gameId: f, gameName: h } = (0, I.wH)(s),
             p = {
-                game_id: A,
+                game_id: f,
                 game_name: h,
                 game_distributor: s.distributor,
                 game_distributor_game_id: s.sku,
-                game_metadata: (0, I.EQ)(s, null != s.processGame, (0, I.wH)((0, y.Un)(s)).gameId),
+                game_metadata: (0, I.EQ)(s, null != s.processGame, (0, I.wH)((0, L.Un)(s)).gameId),
                 game_executable: (0, I.Ic)(s.exePath),
                 game_detection_enabled: (0, g.Xr)(s),
                 initial_heartbeat: t,
@@ -276,18 +276,18 @@ class M extends s.A {
             },
             T = (function (e) {
                 if (!o.O) return null;
-                let t = c.default.getTrackedGameByPid(e);
+                let t = u.default.getTrackedGameByPid(e);
                 return {
                     overlay_state: t?.state ?? null,
                     overlay_method: null != t ? d.Ue[t.overlayMethod] : null,
-                    overlay_version: u.A.getNativeModule()?.version() ?? 0,
+                    overlay_version: c.A.getNativeModule()?.version() ?? 0,
                 };
             })(s.pid),
             S = { discord_window_state: P() };
         return m
             .getSnapshot(s.pid)
             .then((e) => {
-                f.default.track(D.HAw.RUNNING_GAME_HEARTBEAT, {
+                A.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                     ...p,
                     ...S,
                     ...(a ?? {}),
@@ -297,8 +297,8 @@ class M extends s.A {
                 });
             })
             .catch((e) => {
-                (t || e instanceof r.Fh || b.warn(`Failed to get performance snapshot for game ${s.id}`, e.message),
-                    f.default.track(D.HAw.RUNNING_GAME_HEARTBEAT, {
+                (t || e instanceof r.Fh || D.warn(`Failed to get performance snapshot for game ${s.id}`, e.message),
+                    A.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                         ...p,
                         ...S,
                         ...(a ?? {}),
@@ -318,7 +318,7 @@ class M extends s.A {
                 if (null != e.processGame) return `social_sdk:${e.id}`;
                 let t = null != e.name ? e.name : "",
                     n = `${e.id ?? e.exePath}:${t}`,
-                    i = e.distributor === D.d3x.ROBLOX ? (0, _.hD)(e) : null;
+                    i = e.distributor === b.d3x.ROBLOX ? (0, _.hD)(e) : null;
                 return (null != i && (n += `:${i}`), n);
             })(a);
             if ((n.add(e), this.gameSessions.has(e))) {
@@ -349,7 +349,7 @@ class M extends s.A {
             }
     }
     logRunningGameHeartbeats = () => {
-        let e = L.getSnapshot(),
+        let e = y.getSnapshot(),
             t = this.getWindowStateDurationsSnapshot();
         for (let n of this.gameSessions.values()) this.logHeartbeat(n, !1, !1, e, t);
     };

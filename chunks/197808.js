@@ -5,182 +5,54 @@ var i = n(477900),
     l = n(855986),
     o = n(31728),
     d = n(933958),
-    c = n(216418),
-    u = n(969151),
+    u = n(216418),
+    c = n(969151),
     _ = n(108959),
     E = n(449571),
-    A = n(628983),
-    f = n(71855),
+    f = n(628983),
+    A = n(71855),
     h = n(91242),
     I = n(326843),
     p = n(210954),
-    m = n(457864),
-    g = n(699426),
-    T = n(853757),
-    S = n(869146),
-    N = n(964404),
-    C = n(806911),
-    O = n(734057),
-    R = n(334463),
+    m = n(915075),
+    g = n(457864),
+    T = n(699426),
+    S = n(853757),
+    N = n(869146),
+    C = n(964404),
+    O = n(806911),
+    R = n(734057),
+    y = n(334463),
     L = n(309010),
-    y = n(531685),
+    b = n(531685),
     D = n(403362),
-    b = n(652215),
-    v = n(5867),
-    P = n(806931),
-    M = n(165610),
-    U = n(155819);
-let w = (0, a.Fe)({
+    v = n(652215),
+    P = n(5867),
+    M = n(806931),
+    U = n(165610),
+    w = n(155819);
+let G = (0, a.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(86729),
-                n.e(896691),
-                n.e(971156),
-                n.e(260009),
-                n.e(779367),
-                n.e(552653),
-                n.e(85427),
-                n.e(66149),
-                n.e(281342),
-                n.e(967850),
-                n.e(545666),
-                n.e(291329),
-                n.e(64769),
-                n.e(506933),
-                n.e(992956),
-                n.e(880150),
-                n.e(490743),
-                n.e(44141),
-                n.e(428643),
-                n.e(398384),
-                n.e(630290),
-                n.e(668756),
-                n.e(60002),
-                n.e(189423),
-                n.e(715867),
-                n.e(249938),
-                n.e(213922),
-                n.e(501095),
-                n.e(977306),
-                n.e(589302),
-                n.e(847980),
-                n.e(957251),
-                n.e(306637),
-                n.e(879641),
-                n.e(390430),
-                n.e(110425),
-                n.e(990185),
-                n.e(266201),
-                n.e(752704),
-                n.e(56606),
-                n.e(520218),
-                n.e(738015),
-                n.e(629972),
-                n.e(40791),
-                n.e(358404),
-                n.e(996907),
-                n.e(428197),
                 n.e(439080),
-                n.e(232731),
-                n.e(759699),
-                n.e(661192),
-                n.e(454048),
-                n.e(508702),
-                n.e(188941),
-                n.e(300699),
-                n.e(543039),
-                n.e(976759),
-                n.e(398125),
-                n.e(221825),
-                n.e(143613),
-                n.e(901555),
-                n.e(44561),
-                n.e(110116),
-                n.e(930758),
-                n.e(776195),
-                n.e(253729),
-                n.e(593600),
-                n.e(879315),
-                n.e(234236),
-                n.e(827708),
-                n.e(266900),
-                n.e(707826),
-                n.e(948804),
-                n.e(37085),
-                n.e(890027),
-                n.e(638221),
-                n.e(809915),
-                n.e(851130),
-                n.e(672727),
-                n.e(463095),
-                n.e(190889),
-                n.e(783988),
-                n.e(401827),
-                n.e(511527),
-                n.e(927211),
-                n.e(82367),
-                n.e(757598),
-                n.e(361626),
-                n.e(646506),
-                n.e(61129),
-                n.e(445124),
-                n.e(76428),
-                n.e(445421),
-                n.e(599141),
-                n.e(133179),
-                n.e(832823),
-                n.e(302008),
-                n.e(761935),
-                n.e(763070),
-                n.e(292734),
-                n.e(502018),
-                n.e(276863),
-                n.e(128796),
-                n.e(530943),
-                n.e(441432),
-                n.e(728633),
-                n.e(344695),
-                n.e(173547),
-                n.e(35403),
-                n.e(628439),
-                n.e(964320),
-                n.e(108634),
-                n.e(570506),
-                n.e(539620),
-                n.e(225990),
-                n.e(466322),
-                n.e(951811),
-                n.e(151016),
-                n.e(591591),
-                n.e(787672),
-                n.e(555586),
-                n.e(401590),
-                n.e(466354),
-                n.e(991991),
-                n.e(593176),
                 n.e(784103),
                 n.e(509793),
                 n.e(698547),
-                n.e(638114),
-                n.e(299086),
-                n.e(956076),
-                n.e(615569),
                 n.e(964602),
-                n.e(127079),
+                n.e(878741),
+                n.e(638114),
+                n.e(866568),
                 n.e(983884),
-                n.e(584605),
-                n.e(168871),
                 n.e(891559),
-                n.e(864905),
                 n.e(816197),
-            ]).then(n.bind(n, 677793)),
-        webpackId: 677793,
+            ]).then(n.bind(n, 927127)),
+        webpackId: 927127,
         name: "ConjureAppPictureInPictures",
     }),
-    G = { [b.o1q.VIDEO]: C.A, [b.o1q.ACTIVITY]: E.A, [b.o1q.FRAME]: p.A },
-    x = { minWidth: P.mn[P.R8.VIDEO], maxWidth: P.cF[P.R8.VIDEO] },
-    k = [];
-class F extends r.PureComponent {
+    x = { [v.o1q.VIDEO]: O.A, [v.o1q.ACTIVITY]: E.A, [v.o1q.FRAME]: p.A },
+    k = { minWidth: M.mn[M.R8.VIDEO], maxWidth: M.cF[M.R8.VIDEO] },
+    F = [];
+class B extends r.PureComponent {
     state = { selectedPIPWindowHeight: 0 };
     render() {
         let {
@@ -193,21 +65,21 @@ class F extends r.PureComponent {
                 appContext: l,
                 roundCorners: o,
                 getDockedRectPositionY: d,
-                windowSize: c,
-                inPopoutWindow: u,
+                windowSize: u,
+                inPopoutWindow: c,
                 activityPIPWindow: _,
                 chatOpen: E,
-                callChatSidebarWidth: A,
-                showConjureAppPictureInPictures: f,
+                callChatSidebarWidth: f,
+                showConjureAppPictureInPictures: A,
             } = this.props,
             { selectedPIPWindowHeight: h } = this.state,
             I = document.body.style.getPropertyValue("--custom-guild-sidebar-width"),
             p = "" !== I ? parseInt(I, 10) : 240,
-            T = c.width - p - (E ? A : 0);
-        return (0, i.jsxs)(g.ic, {
+            S = u.width - p - (E ? f : 0);
+        return (0, i.jsxs)(T.ic, {
             children: [
-                (0, i.jsx)(m.Ay, {
-                    pictureInPictureComponents: G,
+                (0, i.jsx)(g.Ay, {
+                    pictureInPictureComponents: x,
                     selectedPIPWindow: e,
                     pipWindows: t,
                     pipWidth: n,
@@ -219,11 +91,11 @@ class F extends r.PureComponent {
                     onWindowHeightChange: this.handleWindowHeightChange,
                     appContext: l,
                     roundCorners: o,
-                    resizeConfig: x,
+                    resizeConfig: k,
                     getDockedRectPositionY: d,
                 }),
-                f
-                    ? (0, i.jsx)(w, {
+                A
+                    ? (0, i.jsx)(G, {
                           maxX: r,
                           maxY: a,
                           appContext: l,
@@ -231,7 +103,8 @@ class F extends r.PureComponent {
                               null != e && !0 !== e.hidden && null == s ? { position: e.position, height: h } : null,
                       })
                     : null,
-                (0, i.jsx)(g.Md, { className: !u && null != _ && E && T < 550 ? U.ah : void 0 }),
+                c ? null : (0, i.jsx)(m.A, {}),
+                (0, i.jsx)(T.Md, { className: !c && null != _ && E && S < 550 ? w.ah : void 0 }),
             ],
         });
     }
@@ -239,62 +112,62 @@ class F extends r.PureComponent {
         o.tw(e, t);
     };
     handleWindowResize = (e) => {
-        o.EB(e, P.R8.VIDEO);
+        o.EB(e, M.R8.VIDEO);
     };
     handleWindowHeightChange = (e) => {
         this.setState({ selectedPIPWindowHeight: e });
     };
 }
-let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e) => {
+let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, f.A, C.Ay, h.A], (e) => {
     let t,
         { popoutWindowKey: n, popoutWindowHasTitleBar: i = !1, showConjureAppPictureInPictures: r = !1 } = e,
-        a = S.A.getWindowOpen(b.MLl.CHANNEL_CALL_POPOUT),
-        l = S.A.getWindowOpen(b.MLl.ACTIVITY_POPOUT),
+        a = N.A.getWindowOpen(v.MLl.CHANNEL_CALL_POPOUT),
+        l = N.A.getWindowOpen(v.MLl.ACTIVITY_POPOUT),
         o = d.Ay.getCurrentEmbeddedActivity(),
-        E = (0, u.H)(o?.location),
-        p = null != o && !(0, _.A)(E, O.A, L.Ay),
+        E = (0, c.H)(o?.location),
+        p = null != o && !(0, _.A)(E, R.A, L.Ay),
         m = d.Ay.getActivityPanelMode(),
-        g = p && m === v.Gd.PANEL,
-        C = null != o && null != E && A.A.getSelectedParticipant(E)?.type === P.lp.ACTIVITY,
-        U = (0, M.ny)(h.A.getMainFrame()),
-        w = U?.data.layoutMode === M.y0.FOCUSED,
+        g = p && m === P.Gd.PANEL,
+        T = null != o && null != E && f.A.getSelectedParticipant(E)?.type === M.lp.ACTIVITY,
+        O = (0, U.ny)(h.A.getMainFrame()),
+        w = O?.data.layoutMode === U.y0.FOCUSED,
         G = null != n,
-        x = G ? S.A.getWindow(n) : null,
-        F = !!G && S.A.isWindowFullScreen(n),
-        B = y.A.windowSize();
+        x = G ? N.A.getWindow(n) : null,
+        k = !!G && N.A.isWindowFullScreen(n),
+        B = b.A.windowSize();
     G && (B = null == x ? B : { width: x.innerWidth, height: x.innerHeight });
-    let V = G ? b.BRT.POPOUT : b.BRT.APP;
+    let V = G ? v.BRT.POPOUT : v.BRT.APP;
     t =
-        (null != o && l) || (G && p) || (G && null != U)
+        (null != o && l) || (G && p) || (G && null != O)
             ? null
-            : G || !a || p || null != U
+            : G || !a || p || null != O
               ? null != o && g
-                  ? (R.A.pipActivityWindow ?? R.A.pipVideoWindow)
-                  : null != U && w
-                    ? (R.A.pipFrameWindow ?? R.A.pipVideoWindow ?? R.A.pipActivityWindow)
-                    : (R.A.pipVideoWindow ?? R.A.pipActivityWindow ?? R.A.pipFrameWindow)
+                  ? (y.A.pipActivityWindow ?? y.A.pipVideoWindow)
+                  : null != O && w
+                    ? (y.A.pipFrameWindow ?? y.A.pipVideoWindow ?? y.A.pipActivityWindow)
+                    : (y.A.pipVideoWindow ?? y.A.pipActivityWindow ?? y.A.pipFrameWindow)
               : null;
-    let H = Array.from(R.A.pipWindows.values()),
-        j = R.A.pipWidth(P.R8.VIDEO),
-        W = H.find((e) => e.component === b.o1q.VIDEO),
-        Y = H.find((e) => e.component === b.o1q.ACTIVITY),
-        K = [W, Y, H.find((e) => e.component === b.o1q.FRAME)].filter(D.Vq),
-        $ = N.Ay.callChatSidebarWidth,
-        X = L.Ay.getVoiceChannelId(),
-        z = L.Ay.getChannelId() === X,
-        q = null != X && A.A.getChatOpen(X),
-        Q = g || C,
-        J = Q && null != o && (0, c.q)(o.applicationId),
-        Z = !Q && null != t && z;
+    let H = Array.from(y.A.pipWindows.values()),
+        j = y.A.pipWidth(M.R8.VIDEO),
+        W = H.find((e) => e.component === v.o1q.VIDEO),
+        Y = H.find((e) => e.component === v.o1q.ACTIVITY),
+        K = [W, Y, H.find((e) => e.component === v.o1q.FRAME)].filter(D.Vq),
+        $ = C.Ay.callChatSidebarWidth,
+        z = L.Ay.getVoiceChannelId(),
+        X = L.Ay.getChannelId() === z,
+        q = null != z && f.A.getChatOpen(z),
+        Q = g || T,
+        J = Q && null != o && (0, u.q)(o.applicationId),
+        Z = !Q && null != t && X;
     return {
         selectedPIPWindow: t,
-        pipWindows: 0 === K.length ? k : K,
+        pipWindows: 0 === K.length ? F : K,
         pipWidth: j,
         maxX: B.width - (Z && q ? $ : 0),
         maxY: B.height,
-        dockedRect: R.A.getDockedRect(t?.id ?? ""),
+        dockedRect: y.A.getDockedRect(t?.id ?? ""),
         getDockedRectPositionY: function (e) {
-            return G && (0, T.q)({ withTitleBar: i, isFullScreen: F }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
+            return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, A.LI)({ isPopoutWindow: G }) : e;
         },
         appContext: V,
         roundCorners: !J,
@@ -304,7 +177,7 @@ let B = l.Ay.connectStores([S.A, d.Ay, y.A, O.A, L.Ay, R.A, A.A, N.Ay, h.A], (e)
         chatOpen: q,
         callChatSidebarWidth: $,
         showConjureAppPictureInPictures:
-            r && h.A.getAllFrames().some((e) => e.surface.type === s.U.APP_CHANNEL && (0, I.A)(e, N.Ay)),
+            r && h.A.getAllFrames().some((e) => e.surface.type === s.U.APP_CHANNEL && (0, I.A)(e, C.Ay)),
     };
-})(F);
-n.d(t, {}, { A: B });
+})(B);
+n.d(t, {}, { A: V });

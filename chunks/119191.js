@@ -2,13 +2,13 @@ var n = i(477900);
 i(582128);
 var l = i(855986),
     a = i(834730),
-    r = i(644727),
-    o = i(523527),
-    s = i(526919),
+    r = i(787763),
+    s = i(523527),
+    o = i(526919),
     u = i(780964),
     c = i(766075),
     d = i(22802),
-    f = i(792996),
+    f = i(146587),
     A = i(414981);
 function p(t) {
     let {
@@ -22,7 +22,7 @@ function p(t) {
             let t = r.Ay.getVisibleGame();
             return null != t && t.elevated && r.Ay.canShowAdminWarning;
         }),
-        I = (0, s.NP)();
+        I = (0, o.NP)();
     return g
         ? (0, n.jsx)(a.E, {
               variant: "footnote/semibold",
@@ -30,7 +30,9 @@ function p(t) {
               children: I
                   ? f.intl.format(f.t.MVS9pV, {
                         onSettingsClick: (t) => {
-                            (t.stopPropagation(), (0, o.A)(void 0, !0), (0, c.openUserSettings)(u.X.OVERLAY_PANEL));
+                            (t.stopPropagation(),
+                                (0, s.A)(void 0, !0),
+                                (0, c.openUserSettings)(u.WebUserSettings.OVERLAY_PANEL));
                         },
                     })
                   : f.intl.string(f.t.PIeSHF),

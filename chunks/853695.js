@@ -1,3 +1,0 @@
-e.exports = JSON.parse(
-    '{"qtKobx":["\u010Capni d\xe1rkovou kartu. Doslova! Nyn\xed k\xa0dispozici u\xa0vybran\xfdch prodejc\u016F online a\xa0v\xa0kamenn\xfdch prodejn\xe1ch."],"6bWeWP":["Zjistit v\xedce"],"w8gzZb":["Dokonal\xfd d\xe1rek pro @everyone"],"xYa9Y8":["Kde koupit"],"9xo1g9":["K\xa0dispozici u\xa0vybran\xfdch prodejc\u016F online a\xa0v\xa0kamenn\xfdch prodejn\xe1ch"],"UwYHGm":["Dal\u0161\xed informace najde\u0161 ",[8,"$link",["na na\u0161em webu"],[[1,"websiteUrl"]]]],"ZuneBP":["Uplatni v\xa0",[8,"$link",["Nastaven\xed fakturace"],[[1,"onBillingSettingsClick"]]]],"I5UWh9":["Po\u0159i\u010F si Nitro, polo\u017Eky z\xa0Obchodu, vylep\u0161en\xed serveru a\xa0dal\u0161\xed lib\u016Fstky"],"Ja5Q8Z":["Z\xedskej d\xe1rkovou kartu Discordu"]}',
-);

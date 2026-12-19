@@ -1,4 +1,4 @@
-s.d(t, { yh: () => N, rF: () => T, yC: () => y, V1: () => M });
+s.d(t, { yh: () => S, rF: () => f, yC: () => D, V1: () => U });
 var n,
     r,
     a,
@@ -8,33 +8,34 @@ var n,
     c = s(503698),
     u = s.n(c),
     d = s(156150),
-    m = s(615300),
-    E = s(544048),
-    p = s(844222),
-    _ = s(384494),
-    L = s(837508),
-    A =
-        (((n = A || {}).NORMAL = "normal"),
+    E = s(615300),
+    m = s(544048),
+    _ = s(995054),
+    N = s(844222),
+    p = s(384494),
+    A = s(837508),
+    T =
+        (((n = T || {}).NORMAL = "normal"),
         (n.SPEED_START = "speed_start"),
         (n.SPEED_LOOP = "speed_loop"),
         (n.FINISH = "finish"),
         (n.IDLE = "idle"),
         n);
-let h = {
+let I = {
     normal: { BEG: 0, END: 600, shouldForcePlayAfter: !0 },
     speed_start: { BEG: 601, END: 636 },
     speed_loop: { BEG: 637, END: 668 },
     finish: { BEG: 669, END: 870 },
     idle: { BEG: 871, END: 878 },
 };
-class N extends o.PureComponent {
-    static Scenes = A;
+class S extends o.PureComponent {
+    static Scenes = T;
     static getNextScene(e) {
         switch (e) {
-            case N.Scenes.SPEED_START:
-                return N.Scenes.SPEED_LOOP;
-            case N.Scenes.FINISH:
-                return N.Scenes.IDLE;
+            case S.Scenes.SPEED_START:
+                return S.Scenes.SPEED_LOOP;
+            case S.Scenes.FINISH:
+                return S.Scenes.IDLE;
             default:
                 return e;
         }
@@ -57,11 +58,11 @@ class N extends o.PureComponent {
             pause: r,
             pauseWhileUnfocused: a,
         } = this.props;
-        return (0, l.jsx)(E.t, {
-            className: u()(L.AI, e),
+        return (0, l.jsx)(m.t, {
+            className: u()(A.AI, e),
             importData: this.importDefault,
             nextScene: r ? "idle" : t,
-            sceneSegments: h,
+            sceneSegments: I,
             onScenePlay: s,
             onSceneComplete: n,
             pauseWhileUnfocused: a,
@@ -69,28 +70,28 @@ class N extends o.PureComponent {
         });
     }
 }
-var S =
-    (((r = S || {}).NORMAL = "normal"),
+var L =
+    (((r = L || {}).NORMAL = "normal"),
     (r.SPEED_START = "speed_start"),
     (r.SPEED_LOOP = "speed_loop"),
     (r.FINISH = "finish"),
     (r.IDLE = "idle"),
     r);
-let I = {
+let h = {
     normal: { BEG: 0, END: 600, shouldForcePlayAfter: !0 },
     speed_start: { BEG: 601, END: 636 },
     speed_loop: { BEG: 637, END: 668 },
     finish: { BEG: 669, END: 870 },
     idle: { BEG: 871, END: 878 },
 };
-class T extends o.PureComponent {
-    static Scenes = S;
+class f extends o.PureComponent {
+    static Scenes = L;
     static getNextScene(e) {
         switch (e) {
-            case T.Scenes.SPEED_START:
-                return T.Scenes.SPEED_LOOP;
-            case T.Scenes.FINISH:
-                return T.Scenes.IDLE;
+            case f.Scenes.SPEED_START:
+                return f.Scenes.SPEED_LOOP;
+            case f.Scenes.FINISH:
+                return f.Scenes.IDLE;
             default:
                 return e;
         }
@@ -113,11 +114,11 @@ class T extends o.PureComponent {
             pause: r,
             pauseWhileUnfocused: a,
         } = this.props;
-        return (0, l.jsx)(E.t, {
-            className: u()(L.AI, e),
+        return (0, l.jsx)(m.t, {
+            className: u()(A.AI, e),
             importData: this.importDefault,
             nextScene: r ? "idle" : t,
-            sceneSegments: I,
+            sceneSegments: h,
             onScenePlay: s,
             onSceneComplete: n,
             pauseWhileUnfocused: a,
@@ -125,8 +126,8 @@ class T extends o.PureComponent {
         });
     }
 }
-var f =
-    (((a = f || {}).IDLE_ENTRY = "idle_entry"),
+var C =
+    (((a = C || {}).IDLE_ENTRY = "idle_entry"),
     (a.IDLE_LOOP = "idle_loop"),
     (a.BOOST_START = "boost_start"),
     (a.BOOST_LOOP = "boost_loop"),
@@ -134,7 +135,7 @@ var f =
     (a.VICTORY = "victory"),
     (a.ERROR = "error"),
     a);
-let C = {
+let R = {
     idle_entry: { BEG: 0, END: 50 },
     idle_loop: { BEG: 50, END: 230, shouldForcePlayAfter: !0 },
     boost_start: { BEG: 230, END: 275 },
@@ -161,40 +162,40 @@ class x extends o.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, l.jsxs)("div", {
-            className: L.I5,
+            className: A.I5,
             children: [
-                (0, l.jsx)(m.A.div, { className: e, style: this.getStyle(!1) }),
-                (0, l.jsx)(m.A.div, { className: e, style: this.getStyle(!0) }),
+                (0, l.jsx)(E.A.div, { className: e, style: this.getStyle(!1) }),
+                (0, l.jsx)(E.A.div, { className: e, style: this.getStyle(!0) }),
             ],
         });
     }
 }
 let g = Object.freeze({
     IDLE_ENTRY: { toValue: 1, duration: 1500 },
-    IDLE_LOOP: { toValue: 1, duration: 6e3, easing: m.A.Easing.linear },
+    IDLE_LOOP: { toValue: 1, duration: 6e3, easing: E.A.Easing.linear },
     BOOST_START: { toValue: 0, duration: 2e3, delay: 500 },
     ERROR: { toValue: 1, duration: 1500, delay: 1e3 },
 });
-class y extends o.PureComponent {
-    static Scenes = f;
+class D extends o.PureComponent {
+    static Scenes = C;
     static getNextScene(e) {
         switch (e) {
-            case y.Scenes.IDLE_ENTRY:
-                return y.Scenes.IDLE_LOOP;
-            case y.Scenes.BOOST_START:
-                return y.Scenes.BOOST_LOOP;
-            case y.Scenes.BOOST_END:
-                return y.Scenes.VICTORY;
-            case y.Scenes.VICTORY:
-                return y.Scenes.IDLE_ENTRY;
-            case y.Scenes.ERROR:
-                return y.Scenes.IDLE_LOOP;
+            case D.Scenes.IDLE_ENTRY:
+                return D.Scenes.IDLE_LOOP;
+            case D.Scenes.BOOST_START:
+                return D.Scenes.BOOST_LOOP;
+            case D.Scenes.BOOST_END:
+                return D.Scenes.VICTORY;
+            case D.Scenes.VICTORY:
+                return D.Scenes.IDLE_ENTRY;
+            case D.Scenes.ERROR:
+                return D.Scenes.IDLE_LOOP;
             default:
                 return e;
         }
     }
-    backgroundAnimation = new m.A.ValueXY({ x: 0, y: 0 });
-    foregroundAnimation = new m.A.ValueXY({ x: 0, y: 0 });
+    backgroundAnimation = new E.A.ValueXY({ x: 0, y: 0 });
+    foregroundAnimation = new E.A.ValueXY({ x: 0, y: 0 });
     didUnmount = !1;
     componentWillUnmount() {
         this.didUnmount = !0;
@@ -209,9 +210,9 @@ class y extends o.PureComponent {
             });
     }
     animateEntry(e) {
-        m.A.parallel([
-            m.A.timing(this.foregroundAnimation.y, { toValue: e.toValue, duration: e.duration, delay: e.delay || 0 }),
-            m.A.timing(this.backgroundAnimation.y, {
+        E.A.parallel([
+            E.A.timing(this.foregroundAnimation.y, { toValue: e.toValue, duration: e.duration, delay: e.delay || 0 }),
+            E.A.timing(this.backgroundAnimation.y, {
                 toValue: e.toValue,
                 duration: 1.2 * e.duration,
                 delay: e.delay || 0,
@@ -230,29 +231,29 @@ class y extends o.PureComponent {
     animateIdleLoopBackground = () => {
         this.didUnmount ||
             (this.backgroundAnimation.x.setValue(0),
-            m.A.timing(this.backgroundAnimation.x, {
+            E.A.timing(this.backgroundAnimation.x, {
                 toValue: g.IDLE_LOOP.toValue,
                 duration: 1.2 * g.IDLE_LOOP.duration,
-                easing: m.A.Easing.linear,
+                easing: E.A.Easing.linear,
             }).start(this.animateIdleLoopBackground));
     };
     animateIdleLoopForeground = () => {
         this.didUnmount ||
             (this.foregroundAnimation.x.setValue(0),
-            m.A.timing(this.foregroundAnimation.x, {
+            E.A.timing(this.foregroundAnimation.x, {
                 toValue: g.IDLE_LOOP.toValue,
                 duration: g.IDLE_LOOP.duration,
                 easing: g.IDLE_LOOP.easing,
             }).start(this.animateIdleLoopForeground));
     };
     animateBoostStart() {
-        m.A.parallel([
-            m.A.timing(this.foregroundAnimation.y, {
+        E.A.parallel([
+            E.A.timing(this.foregroundAnimation.y, {
                 toValue: g.BOOST_START.toValue,
                 duration: g.BOOST_START.duration,
                 delay: g.BOOST_START.delay,
             }),
-            m.A.timing(this.backgroundAnimation.y, {
+            E.A.timing(this.backgroundAnimation.y, {
                 toValue: g.BOOST_START.toValue,
                 duration: 1.2 * g.BOOST_START.duration,
                 delay: g.BOOST_START.delay,
@@ -276,24 +277,24 @@ class y extends o.PureComponent {
     render() {
         let { className: e, nextScene: t, pause: s, onSceneComplete: n } = this.props;
         return (0, l.jsxs)("div", {
-            className: u()(L.nv, e),
+            className: u()(A.nv, e),
             children: [
                 s
                     ? (0, l.jsxs)("div", {
-                          className: L.I5,
-                          children: [(0, l.jsx)("div", { className: L.RK }), (0, l.jsx)("div", { className: L.aM })],
+                          className: A.I5,
+                          children: [(0, l.jsx)("div", { className: A.RK }), (0, l.jsx)("div", { className: A.aM })],
                       })
                     : (0, l.jsxs)(l.Fragment, {
                           children: [
-                              (0, l.jsx)(x, { className: L.RK, animation: this.backgroundAnimation }),
-                              (0, l.jsx)(x, { className: L.aM, animation: this.foregroundAnimation }),
+                              (0, l.jsx)(x, { className: A.RK, animation: this.backgroundAnimation }),
+                              (0, l.jsx)(x, { className: A.aM, animation: this.foregroundAnimation }),
                           ],
                       }),
-                (0, l.jsx)(E.t, {
-                    className: L.AI,
+                (0, l.jsx)(m.t, {
+                    className: A.AI,
                     importData: this.importData,
                     nextScene: s ? "idle_loop" : t,
-                    sceneSegments: C,
+                    sceneSegments: R,
                     onScenePlay: this.handleScenePlay,
                     onSceneComplete: n,
                     pauseWhileUnfocused: !1,
@@ -310,7 +311,7 @@ var j =
     (i.ERROR = "error"),
     (i.SUCCESS = "success"),
     i);
-let R = {
+let y = {
         entry: { BEG: 0, END: 180 },
         idle: { BEG: 180, END: 360, shouldForcePlayAfter: !0 },
         stars: { BEG: 180, END: 360, shouldForcePlayAfter: !0 },
@@ -318,7 +319,7 @@ let R = {
         success: { BEG: 540, END: 778 },
     },
     O = Object.freeze({ WHITE: "#ebf0f7", PINK: "#fa6ef6" }),
-    D = [
+    P = [
         { left: 29, top: 100, color: O.WHITE },
         { left: 245, top: 11, color: O.PINK },
         { left: 393, top: 22, color: O.WHITE },
@@ -326,7 +327,7 @@ let R = {
         { left: 188, top: 9, color: O.WHITE },
         { left: 379, top: 97, color: O.PINK },
     ],
-    P = Object.freeze({
+    M = Object.freeze({
         SCALE_INITIAL: 0,
         SCALE_MIDDLE: 1,
         SCALE_END: 0,
@@ -340,32 +341,41 @@ let R = {
         DURATION_END: 250,
         SIZE_MIN: 7,
         SIZE_MAX: 15,
-        EASING_MIDDLE: m.A.Easing.bezier(0.3, 0.01, 0, 0.99),
-        EASING_END: m.A.Easing.bezier(0, -0.01, 0.99, 0),
+        EASING_MIDDLE: E.A.Easing.bezier(0.3, 0.01, 0, 0.99),
+        EASING_END: E.A.Easing.bezier(0, -0.01, 0.99, 0),
     });
 function v(e) {
     let { animate: t } = e,
         [s, n] = o.useState(0),
         r = (function (e, t) {
-            let s = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "respect-motion-settings",
-                n = arguments.length > 3 ? arguments[3] : void 0,
-                r = o.useContext(p.C).reducedMotion.enabled,
-                a = t;
-            "animate-always" !== s &&
-                ("respect-motion-settings" !== s || r) &&
-                (a = "function" == typeof t ? (e, s) => ({ ...t(e, s), ..._.W }) : t.map((e) => ({ ...e, ..._.W })));
-            let i = "function" == typeof a,
-                [l, c, u] = (0, d.useSprings)(e, a, n);
-            return i || 4 == arguments.length ? [l, c, u] : l;
+            let s,
+                n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "respect-motion-settings",
+                r = arguments.length > 3 ? arguments[3] : void 0,
+                a = o.useContext(N.C).reducedMotion.enabled,
+                i =
+                    "function" == typeof t
+                        ? (e, s) => (0, _.Vj)(t(e, s))
+                        : (t.forEach((e, n) => {
+                              let r = (0, _.Vj)(e);
+                              r !== e && ((s ??= t.slice())[n] = r);
+                          }),
+                          s ?? t),
+                l = i;
+            "animate-always" !== n &&
+                ("respect-motion-settings" !== n || a) &&
+                (l = "function" == typeof i ? (e, t) => ({ ...i(e, t), ...p.W }) : i.map((e) => ({ ...e, ...p.W })));
+            let c = "function" == typeof l,
+                [u, E, m] = (0, d.useSprings)(e, l, r);
+            return c || 4 == arguments.length ? [u, E, m] : u;
         })(
-            D.length,
-            D.map((e, r) => {
-                let a = r > 0 ? P.DELAY_STAGGER * r + Math.random() * (P.DELAY_MAX - P.DELAY_MIN) + P.DELAY_MIN : 0,
-                    i = Math.random() * (P.SIZE_MAX - P.SIZE_MIN) + P.SIZE_MIN;
+            P.length,
+            P.map((e, r) => {
+                let a = r > 0 ? M.DELAY_STAGGER * r + Math.random() * (M.DELAY_MAX - M.DELAY_MIN) + M.DELAY_MIN : 0,
+                    i = Math.random() * (M.SIZE_MAX - M.SIZE_MIN) + M.SIZE_MIN;
                 return {
                     from: {
-                        scale: P.SCALE_INITIAL,
-                        rotate: P.ROTATE_INITIAL,
+                        scale: M.SCALE_INITIAL,
+                        rotate: M.ROTATE_INITIAL,
                         top: e.top,
                         left: e.left,
                         width: i,
@@ -374,31 +384,31 @@ function v(e) {
                     to: async (e) => {
                         t
                             ? (await e({
-                                  scale: P.SCALE_MIDDLE,
-                                  rotate: P.ROTATE_MIDDLE,
+                                  scale: M.SCALE_MIDDLE,
+                                  rotate: M.ROTATE_MIDDLE,
                                   delay: a,
-                                  config: { duration: P.DURATION_MIDDLE, easing: P.EASING_MIDDLE },
+                                  config: { duration: M.DURATION_MIDDLE, easing: M.EASING_MIDDLE },
                               }),
                               await e({
-                                  scale: P.SCALE_END,
-                                  rotate: P.ROTATE_END,
-                                  config: { duration: P.DURATION_END, easing: P.EASING_END },
+                                  scale: M.SCALE_END,
+                                  rotate: M.ROTATE_END,
+                                  config: { duration: M.DURATION_END, easing: M.EASING_END },
                               }),
-                              await e({ scale: P.SCALE_INITIAL, rotate: P.ROTATE_INITIAL, immediate: !0 }),
-                              r === D.length - 1 && n(s + 1))
-                            : await e({ scale: P.SCALE_INITIAL, rotate: P.ROTATE_INITIAL });
+                              await e({ scale: M.SCALE_INITIAL, rotate: M.ROTATE_INITIAL, immediate: !0 }),
+                              r === P.length - 1 && n(s + 1))
+                            : await e({ scale: M.SCALE_INITIAL, rotate: M.ROTATE_INITIAL });
                     },
                 };
             }),
         );
     return (0, l.jsx)(l.Fragment, {
         children: r.map((e, t) => {
-            let s = D[t];
+            let s = P[t];
             return (0, l.jsx)(
                 d.animated.svg,
                 {
                     style: e,
-                    className: L.Sw,
+                    className: A.Sw,
                     xmlns: "http://www.w3.org/2000/svg",
                     viewBox: "0 0 12.14 12.24",
                     children: (0, l.jsx)("path", {
@@ -411,7 +421,7 @@ function v(e) {
         }),
     });
 }
-class M extends o.PureComponent {
+class U extends o.PureComponent {
     static Scenes = j;
     static getNextScene(e) {
         switch (e) {
@@ -442,13 +452,13 @@ class M extends o.PureComponent {
             pauseWhileUnfocused: a,
         } = this.props;
         return (0, l.jsxs)("div", {
-            className: u()(L.JL, e),
+            className: u()(A.JL, e),
             children: [
-                (0, l.jsx)(E.t, {
-                    className: L.i_,
+                (0, l.jsx)(m.t, {
+                    className: A.i_,
                     importData: this.importData,
                     nextScene: s ? "idle" : t,
-                    sceneSegments: R,
+                    sceneSegments: y,
                     onScenePlay: n,
                     onSceneComplete: r,
                     pauseWhileUnfocused: a,

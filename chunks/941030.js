@@ -6,12 +6,12 @@ var i = n(477900),
     l = n(116903),
     o = n(602034),
     d = n(837381),
-    c = n(646514),
-    u = n(658675),
+    u = n(646514),
+    c = n(658675),
     _ = n(820081),
     E = n(475825),
-    A = n(289873),
-    f = n(834730),
+    f = n(289873),
+    A = n(834730),
     h = n(992251);
 function I() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "listbox",
@@ -21,7 +21,7 @@ function I() {
 n(321073);
 var p = n(869431),
     m = n(594615);
-let g = c.A.modules.select.OPTION_HEIGHT.resolve(),
+let g = u.A.modules.select.OPTION_HEIGHT.resolve(),
     T = g + 4,
     S = [];
 function N(e) {
@@ -32,15 +32,15 @@ function C(e) {
         {
             id: n,
             tabIndex: a = 0,
-            required: c = !1,
-            disabled: u = !1,
+            required: u = !1,
+            disabled: c = !1,
             selectionMode: _ = "single",
             items: p,
             groups: C = S,
-            defaultSelectedItems: L,
-            selectedItems: y,
-            onSelectionChange: D,
-            activeDescendantIndex: b,
+            defaultSelectedItems: y,
+            selectedItems: L,
+            onSelectionChange: b,
+            activeDescendantIndex: D,
             shouldFocusWrap: v = !1,
             renderListItem: P,
             renderEmptyState: M,
@@ -54,26 +54,27 @@ function C(e) {
         B = n ?? F,
         V = r.useRef(null),
         H = r.useMemo(() => p.map((e, t) => ({ ...e, index: t })), [p]),
-        [j, W] = r.useState(L ?? []),
-        Y = null != y,
-        K = Y ? y : j,
+        [j, W] = r.useState(y ?? []),
+        Y = null != L,
+        K = Y ? L : j,
         $ = (0, l.Ay)({
             id: B,
-            defaultFocused: null != b ? I(B, b) : void 0,
+            defaultFocused: null != D ? I(B, D) : void 0,
             async scrollToEnd() {},
             async scrollToStart() {},
-            isEnabled: !u,
+            isEnabled: !c,
             wrap: v,
             preserveFocusPosition: !1,
             useVirtualFocus: -1 === a,
         }),
-        X = r.useRef(C);
+        z = r.useRef(C),
+        X = r.useRef(H);
     (r.useLayoutEffect(() => {
-        X.current = C;
-    }, [C]),
+        ((z.current = C), (X.current = H));
+    }, [C, H]),
         r.useEffect(() => {
-            requestAnimationFrame(() => {
-                if (null != b) {
+            let e = requestAnimationFrame(() => {
+                if (null != D && D < X.current.length) {
                     let [e, t] = (function (e, t) {
                         let n = 0;
                         for (let i = 0; i < e.length; i++) {
@@ -82,20 +83,21 @@ function C(e) {
                             n += r;
                         }
                         return [0, t];
-                    })(X.current, b);
+                    })(z.current, D);
                     V.current?.scrollToIndex({ section: e, row: t });
                 }
             });
-        }, [B, b]));
-    let { activeIndex: z, handleKeyDown: q } = R(k, H);
+            return () => cancelAnimationFrame(e);
+        }, [B, D, H.length]));
+    let { activeIndex: q, handleKeyDown: Q } = R(k, H);
     r.useEffect(() => {
-        if (null != z && k && -1 !== a) {
-            let e = (0, o.t$)(B, I(B, z)),
+        if (null != q && k && -1 !== a) {
+            let e = (0, o.t$)(B, I(B, q)),
                 t = document.querySelector((0, o.Mz)(e));
             t?.focus();
         }
-    }, [z, H, k, B, a]);
-    let Q = r.useCallback(
+    }, [q, H, k, B, a]);
+    let J = r.useCallback(
             (e, t) =>
                 N(
                     H[
@@ -110,10 +112,10 @@ function C(e) {
                     : g,
             [H, C],
         ),
-        J = r.useCallback(
+        Z = r.useCallback(
             (e) => {
                 let t;
-                if (!0 === c && 1 === K.length && K.includes(e)) return;
+                if (!0 === u && 1 === K.length && K.includes(e)) return;
                 let n =
                     ((t = [...K]),
                     "multiple" === _
@@ -122,20 +124,20 @@ function C(e) {
                             : t.push(e)
                         : (t = [e]),
                     t);
-                (Y || W(n), D?.(n));
+                (Y || W(n), b?.(n));
             },
-            [c, K, D, Y, _],
+            [u, K, b, Y, _],
         ),
-        Z = r.useCallback((e, t) => {
+        ee = r.useCallback((e, t) => {
             let { label: n, description: r } = e,
                 a = N(e);
             return (0, i.jsxs)("div", {
                 className: m.uN,
                 "data-has-description": a || void 0,
                 children: [
-                    (0, i.jsx)(f.E, { variant: "body-md/medium", color: "currentColor", className: m.vF, children: n }),
+                    (0, i.jsx)(A.E, { variant: "body-md/medium", color: "currentColor", className: m.vF, children: n }),
                     a &&
-                        (0, i.jsx)(f.E, {
+                        (0, i.jsx)(A.E, {
                             id: t,
                             variant: "body-sm/normal",
                             color: "text-subtle",
@@ -150,7 +152,7 @@ function C(e) {
         t = (0, i.jsx)("div", {
             className: m.vG,
             "aria-busy": !0,
-            children: (0, i.jsx)(A.y, { type: A.t.PULSING_ELLIPSIS, className: m.S, itemClassName: m.Ci }),
+            children: (0, i.jsx)(f.y, { type: f.t.PULSING_ELLIPSIS, className: m.S, itemClassName: m.Ci }),
         });
     else if (H.length > 0) {
         let e = C.length > 0;
@@ -173,14 +175,14 @@ function C(e) {
             },
             role: void 0,
             tabIndex: a,
-            rowHeight: Q,
+            rowHeight: J,
             sections: e ? C.map((e) => e.count) : [H.length],
             sectionHeight: 26 * !!e,
             renderSection: e
                 ? (e) => {
                       let { section: t } = e;
                       return (0, i.jsx)(
-                          f.E,
+                          A.E,
                           {
                               "aria-hidden": !0,
                               variant: "body-sm/semibold",
@@ -211,12 +213,12 @@ function C(e) {
                         tabIndex: a,
                         selectionMode: _,
                         selected: l,
-                        disabled: u || n.disabled,
-                        focused: t === b,
+                        disabled: c || n.disabled,
+                        focused: t === D,
                         onClick: () => {
-                            u || n.disabled || J(n);
+                            c || n.disabled || Z(n);
                         },
-                        children: P?.(n, s) ?? Z(n, s),
+                        children: P?.(n, s) ?? ee(n, s),
                     },
                     n.index,
                 );
@@ -235,7 +237,7 @@ function C(e) {
                     "aria-busy": w,
                     ref: n,
                     onKeyDown: (e) => {
-                        (r?.(e), q(e));
+                        (r?.(e), Q(e));
                     },
                     ...l,
                     role: "listbox",
@@ -257,23 +259,23 @@ function O(e) {
             tabIndex: a,
             selected: l,
             disabled: o,
-            focused: c,
+            focused: u,
             selectionMode: E,
-            onClick: A,
+            onClick: f,
         } = e,
-        f = (0, d.rm)(n);
+        A = (0, d.rm)(n);
     return (0, i.jsxs)("div", {
-        ...f,
+        ...A,
         id: n,
         className: s()(m.Vu, p.nM),
         role: "option",
-        tabIndex: -1 === a ? -1 : f.tabIndex,
-        onClick: A,
+        tabIndex: -1 === a ? -1 : A.tabIndex,
+        onClick: f,
         "aria-disabled": o,
         "aria-selected": l,
         "aria-describedby": r,
-        "data-focus-visible": c,
-        "data-marquee-active": c,
+        "data-focus-visible": u,
+        "data-marquee-active": u,
         children: [
             t,
             (0, i.jsx)("div", {
@@ -281,7 +283,7 @@ function O(e) {
                 "aria-hidden": !0,
                 children:
                     "multiple" === E
-                        ? (0, i.jsx)(u.P, { checked: l })
+                        ? (0, i.jsx)(c.P, { checked: l })
                         : l
                           ? (0, i.jsx)(_.CheckmarkSmallBoldIcon, { color: "currentColor", size: "refresh_sm" })
                           : null,

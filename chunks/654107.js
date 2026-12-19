@@ -5,15 +5,15 @@ var i = n(582128),
     l = n(121894),
     o = n(855986),
     d = n(775602),
-    c = n(998304),
-    u = n(515718);
+    u = n(998304),
+    c = n(515718);
 let _ = (0, s.v)(() => ({ palette: {}, fetching: {} }));
 async function E(e) {
     if (!_.getState().fetching[e]) {
         (0, l.r)(() => _.setState((t) => ({ fetching: { ...t.fetching, [e]: !0 } })));
         try {
-            let t = await (0, u.S4)(e),
-                n = (0, c.Q7)(t[0]);
+            let t = await (0, c.S4)(e),
+                n = (0, u.Q7)(t[0]);
             (0, l.r)(() => {
                 _.setState((i) => ({
                     fetching: { ...i.fetching, [e]: !1 },
@@ -25,7 +25,7 @@ async function E(e) {
         }
     }
 }
-function A(e, t) {
+function f(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         r = _((t) => (null == e ? void 0 : t.palette[e])),
         s = (0, o.bG)([d.Ay], () => (n && d.Ay.desaturateUserColors ? d.Ay.saturation : 1));
@@ -50,7 +50,7 @@ n.d(
     {
         Ay: function (e, t) {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
-                [i] = A(e, t, n);
+                [i] = f(e, t, n);
             return i;
         },
         D1: function (e) {
@@ -59,6 +59,6 @@ n.d(
         l0: async function (e) {
             null == _.getState().palette[e] && (await E(e));
         },
-        rh: A,
+        rh: f,
     },
 );

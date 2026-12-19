@@ -1,8 +1,8 @@
 var t = l(477900),
     i = l(582128),
     s = l(164636),
-    r = l(195118),
-    a = l(31188),
+    r = l(499462),
+    a = l(913183),
     c = l(97808),
     o = l(778712),
     d = l(140735),
@@ -13,14 +13,14 @@ var t = l(477900),
     A = l(646514),
     j = l(926418),
     g = l(73392),
-    b = l(665691),
-    p = l(696451),
+    p = l(665691),
+    b = l(696451),
     E = l(290863),
     f = l(994500),
     I = l(287809),
     N = l(427262),
     C = l(742589),
-    T = l(792996),
+    T = l(146587),
     _ = l(999900);
 l.d(
     n,
@@ -36,7 +36,7 @@ l.d(
                 L = (0, s.bG)([f.A], () => f.A.getNickname(n)),
                 R = N.Ay.useUserTag(D),
                 S = (0, g.a)({ displayNameStyles: D?.displayNameStyles }),
-                G = (0, b.bG)({ channelId: e.channel.id }),
+                G = (0, p.bG)({ channelId: e.channel.id }),
                 y = i.useRef(null),
                 [O, k] = i.useState(!1),
                 P = i.useRef(void 0),
@@ -49,7 +49,7 @@ l.d(
                     }, 250);
                 }, []);
             i.useEffect(() => () => clearTimeout(P.current), []);
-            let V = (0, s.cf)([p.Ay], () => p.Ay.getNicknameGuildsMapping(n), [n]),
+            let V = (0, s.cf)([b.Ay], () => b.Ay.getNicknameGuildsMapping(n), [n]),
                 z = i.useMemo(
                     () =>
                         Object.entries(V)
@@ -102,7 +102,7 @@ l.d(
                                             : Y,
                                 }),
                                 w &&
-                                    (0, t.jsxs)(r.x, {
+                                    (0, t.jsxs)(r.x0, {
                                         targetElementRef: y,
                                         shouldShow: O,
                                         onRequestClose: () => k(!1),

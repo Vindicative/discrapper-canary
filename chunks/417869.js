@@ -39,22 +39,22 @@ class d extends o.A {
         return this.name;
     }
 }
-var c = n(537975);
-let u = new Set([n(652215).fg2.CONTACTS]),
+var u = n(537975);
+let c = new Set([n(652215).fg2.CONTACTS]),
     _ = !0,
     E = [],
-    A = [],
-    f = {},
+    f = [],
+    A = {},
     h = new Set(),
     I = {},
     p = {};
 function m(e) {
-    ((E = e.filter((e) => !u.has(e.type) && a.A.isSupported(e.type))), (A = e.filter((e) => u.has(e.type))), (_ = !1));
+    ((E = e.filter((e) => !c.has(e.type) && a.A.isSupported(e.type))), (f = e.filter((e) => c.has(e.type))), (_ = !1));
 }
 class g extends i.Ay.Store {
     static displayName = "ConnectedAccountsStore";
     isJoining(e) {
-        return f[e] || !1;
+        return A[e] || !1;
     }
     joinErrorMessage(e) {
         return p[e];
@@ -66,13 +66,13 @@ class g extends i.Ay.Store {
         return E;
     }
     getLocalAccounts() {
-        return A;
+        return f;
     }
     getAccount(e, t) {
         return E.find((n) => (null == e || n.id === e) && n.type === t);
     }
     getLocalAccount(e) {
-        return A.find((t) => t.type === e);
+        return f.find((t) => t.type === e);
     }
     isSuggestedAccountType(e) {
         return I[e] || !1;
@@ -100,7 +100,7 @@ let T = new g(r.h, {
                               ...e,
                               integrations: e.integrations.map((e) => ({
                                   ...e,
-                                  guild: (0, c.yF)({ ...e.guild, features: [] }),
+                                  guild: (0, u.yF)({ ...e.guild, features: [] }),
                               })),
                           }),
                   ),
@@ -108,13 +108,17 @@ let T = new g(r.h, {
             : (0, s.q)();
     },
     USER_CONNECTIONS_INTEGRATION_JOINING: function (e) {
-        f[e.integrationId] = e.joining;
+        A[e.integrationId] = e.joining;
     },
     USER_CONNECTION_UPDATE: function (e) {
-        let { platformType: t, id: n, revoked: i, accessToken: r, showActivity: a } = e,
-            s = E.find((e) => e.id === n && e.type === t);
-        if (null == s) return !1;
-        (null != i && (s.revoked = i), null != r && (s.accessToken = r), null != a && (s.showActivity = a));
+        let { platformType: t, id: n, revoked: i, accessToken: r, showActivity: a, visibility: s, friendSync: l } = e,
+            o = E.find((e) => e.id === n && e.type === t);
+        if (null == o) return !1;
+        (null != i && (o.revoked = i),
+            null != r && (o.accessToken = r),
+            null != a && (o.showActivity = a),
+            null != s && (o.visibility = s),
+            null != l && (o.friendSync = l));
     },
     USER_CONNECTIONS_INTEGRATION_JOINING_ERROR: function (e) {
         p[e.integrationId] = void 0 !== e.error ? e.error : "";

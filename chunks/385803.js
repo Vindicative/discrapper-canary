@@ -3,10 +3,10 @@ var i,
     a = n(873298),
     s = n(195255),
     l = n(818348),
-    o = n(792996),
-    d = n(701256);
-let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
-    u = [
+    o = n(146587),
+    d = n(296042);
+let u = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
+    c = [
         {
             type: s.F.BACKGROUND_GRADIENT_PRESET,
             id: a.ju.MINT_APPLE,
@@ -285,7 +285,7 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
             midpointPercentage: 50,
         },
     ],
-    A = {
+    f = {
         type: s.F.BACKGROUND_GRADIENT_PRESET,
         id: a.ju.BLURPLE_TWILIGHT,
         theme: _,
@@ -297,7 +297,7 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
         getName: () => o.intl.string(o.t.Mfoe3p),
         midpointPercentage: 50,
     },
-    f = {
+    A = {
         type: s.F.BACKGROUND_GRADIENT_PRESET,
         id: a.ju.EASTER_EGG,
         theme: l.NJ.LIGHT,
@@ -324,8 +324,8 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
         midpointPercentage: 35,
         unsupported_overlayOpacityMultiplier: 0.8,
     },
-    I = [...u, ...E, A, f];
-([...E, ...u],
+    I = [...c, ...E, f, A];
+([...E, ...c],
     s.F.STANDARD_BACKGROUND_THEME,
     s.F.STANDARD_BACKGROUND_THEME,
     l.NJ.LIGHT,
@@ -347,14 +347,14 @@ n.d(
     t,
     {},
     {
-        G$: u,
+        G$: c,
         Jm: I,
         Qm: function (e) {
             return e.id !== a.ju.EASTER_EGG;
         },
         ag: p,
         eJ: h,
-        f5: c,
+        f5: u,
         iA: E,
         ni: m,
     },

@@ -1,14 +1,107 @@
-let i = (0, n(196765).v)(() => ({ isOpen: !1, openedAt: null, applicationId: null }));
+let i;
+var r = n(196765),
+    a = n(129230),
+    s = n(53677),
+    l = n(652215);
+let o = (0, r.v)(() => ({
+    isOpen: !1,
+    openedAt: null,
+    applicationId: null,
+    storageNoticeTrigger: null,
+    autoclipsBlockedForDiskSpace: !1,
+    showDiskFullPopover: !1,
+    largeLibraryPopover: null,
+    largeLibraryPopoverShownInfo: null,
+}));
+function d() {
+    o.setState({ showDiskFullPopover: !1 });
+}
+function u() {
+    return o.getState().autoclipsBlockedForDiskSpace;
+}
+function c(e) {
+    (e || (i = void 0), o.setState({ autoclipsBlockedForDiskSpace: e }));
+}
+function _() {
+    o.setState({ isOpen: !1, openedAt: null, applicationId: null, storageNoticeTrigger: null });
+}
+function E(e, t, n) {
+    a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_ACTION, { ...(0, s.lc)(), prompt_type: e, trigger: t, action: n });
+}
 n.d(
     t,
     {},
     {
+        HQ: function () {
+            if (!u()) return;
+            let e = i ?? (0, s.lc)();
+            (c(!1),
+                a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
+                    ...e,
+                    status: "active",
+                    previous_status: "paused",
+                    reason: "session_reset",
+                }));
+        },
+        I: function () {
+            let { isOpen: e, storageNoticeTrigger: t } = o.getState();
+            (e && null != t && E("post_session_disk_space_notice", t, "dismiss"), _());
+        },
+        Lg: function () {
+            (o.getState().showDiskFullPopover && E("disk_full_popover", "free_space", "dismiss"), d());
+        },
         M8: function (e) {
-            i.setState({ isOpen: !0, openedAt: Date.now(), applicationId: e });
+            let { storageNoticeTrigger: t = null } =
+                arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+            o.setState({ isOpen: !0, openedAt: Date.now(), applicationId: e, storageNoticeTrigger: t });
         },
-        kF: function () {
-            i.setState({ isOpen: !1, openedAt: null, applicationId: null });
+        RJ: function (e, t) {
+            (u() &&
+                a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
+                    ...(0, s.lc)(),
+                    current_clip_session_id: e,
+                    status: "active",
+                    previous_status: "paused",
+                    reason: "disk_space_recovered",
+                    ...(null != t ? { free_bytes: t } : {}),
+                }),
+                c(!1),
+                d());
         },
-        sY: i,
+        RL: d,
+        Uo: function (e) {
+            o.setState({ largeLibraryPopoverShownInfo: e });
+        },
+        Vr: function (e) {
+            o.setState({ largeLibraryPopover: e, largeLibraryPopoverShownInfo: null });
+        },
+        XD: function () {
+            o.setState({ showDiskFullPopover: !0 });
+        },
+        aQ: E,
+        fk: u,
+        h8: function () {
+            o.setState({ largeLibraryPopover: null, largeLibraryPopoverShownInfo: null });
+        },
+        jd: function (e, t) {
+            return (
+                !u() &&
+                (c(!0),
+                (i = { ...(0, s.lc)(), current_clip_session_id: e }),
+                a.default.track(l.HAw.CLIPS_AUTOCLIP_STATUS_CHANGED, {
+                    ...i,
+                    status: "paused",
+                    previous_status: "active",
+                    reason: "disk_space",
+                    ...(null != t ? { free_bytes: t } : {}),
+                }),
+                !0)
+            );
+        },
+        kF: _,
+        sY: o,
+        zk: function (e, t) {
+            a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_SHOWN, { ...(0, s.lc)(), prompt_type: e, trigger: t });
+        },
     },
 );

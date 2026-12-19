@@ -1,4 +1,4 @@
-(n.d(t, { TB: () => Z, lx: () => $, Wv: () => K, q1: () => z, nR: () => q, kY: () => X }), n(938796));
+(n.d(t, { TB: () => Z, lx: () => $, Wv: () => K, q1: () => X, nR: () => q, kY: () => z }), n(938796));
 var i = n(665260),
     r = n(855986),
     a = n(155718),
@@ -6,15 +6,15 @@ var i = n(665260),
     l = n(323073),
     o = n(551639),
     d = n(799704),
-    c = n(309010),
-    u = n(967198);
+    u = n(309010),
+    c = n(967198);
 function _(e) {
-    let t = c.Ay.getChannelId(u.A.getGuildId());
+    let t = u.Ay.getChannelId(c.A.getGuildId());
     return t === e || d.Ay.getCurrentSidebarChannelId(t) === e;
 }
 var E = n(47167),
-    A = n(626584),
-    f = n(427930),
+    f = n(626584),
+    A = n(427930),
     h = n(857071);
 n(250953);
 var I = n(380335),
@@ -123,10 +123,10 @@ var S = n(152007),
         });
     },
 }));
-var L = n(95701),
-    y = n(734057),
-    D = n(71393),
-    b = n(495867),
+var y = n(95701),
+    L = n(734057),
+    b = n(71393),
+    D = n(495867),
     v = n(994500),
     P = n(894768),
     M = n(543465);
@@ -160,7 +160,7 @@ let H = new V(k.h, {
 var j = n(652215);
 n(5867);
 var W = n(37411),
-    Y = n(792996);
+    Y = n(146587);
 function K(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
     if (t.hasFlag(j.nhx.SPAMMER) || n.isManaged() || (0, l.qR)(n)) return !1;
@@ -179,8 +179,8 @@ function $(e, t) {
     let r = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         a = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
     if (null != e.flags && (0, i.Lt)(e.flags, j.pr7.SUPPRESS_NOTIFICATIONS)) return !1;
-    let l = y.A.getChannel(t);
-    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (l = y.A.getChannel(l?.parent_id));
+    let l = L.A.getChannel(t);
+    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (l = L.A.getChannel(l?.parent_id));
     let o = U.default.getCurrentUser(),
         d = U.default.getUser(e.author?.id);
     if (
@@ -200,7 +200,7 @@ function $(e, t) {
         let n = s.Ay.getCurrentEmbeddedActivity();
         if (n?.applicationId === e.application_id && n.location.channel_id === t) return !1;
     }
-    if (L.Le.has(l.type)) {
+    if (y.Le.has(l.type)) {
         if (S.A.isMuted(l.id)) return !1;
         let t = (0, N.l)(l);
         return (
@@ -210,17 +210,17 @@ function $(e, t) {
         );
     }
     {
-        let t = !L.OU.has(l.type) || b.A.getChannelId() === l.id;
+        let t = !y.OU.has(l.type) || D.A.getChannelId() === l.id;
         if (M.Ay.allowAllMessages(l) && t) return !0;
         let n = M.Ay.isSuppressEveryoneEnabled(l.getGuildId()),
             i = M.Ay.isSuppressRolesEnabled(l.getGuildId());
         return (0, g.bG)({ rawMessage: e, userId: o.id, suppressEveryone: n, suppressRoles: i });
     }
 }
-function X(e, t) {
-    if (c.Ay.getChannelId(u.A.getGuildId()) !== t) return !1;
-    let n = y.A.getChannel(t);
-    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = y.A.getChannel(n?.parent_id));
+function z(e, t) {
+    if (u.Ay.getChannelId(c.A.getGuildId()) !== t) return !1;
+    let n = L.A.getChannel(t);
+    e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = L.A.getChannel(n?.parent_id));
     let i = U.default.getCurrentUser(),
         r = U.default.getUser(e.author?.id);
     return !(
@@ -236,7 +236,7 @@ function X(e, t) {
         M.Ay.allowNoMessages(n)
     );
 }
-function z(e, t) {
+function X(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
         r = U.default.getCurrentUser(),
@@ -305,11 +305,11 @@ function Z(e, t, n) {
         case j.rbe.ANNOUNCEMENT_THREAD:
         case j.rbe.PUBLIC_THREAD:
         case j.rbe.PRIVATE_THREAD:
-            let o = y.A.getChannel(e.parent_id);
+            let o = L.A.getChannel(e.parent_id);
             t.type === j.lAJ.THREAD_STARTER_MESSAGE && null != o
-                ? (l = Q(l, o, y.A.getChannel(o.parent_id)))
+                ? (l = Q(l, o, L.A.getChannel(o.parent_id)))
                 : (0, T.A)(t)
-                  ? null != D.A.getGuild(e.getGuildId()) && (l = Q(l, e, o))
+                  ? null != b.A.getGuild(e.getGuildId()) && (l = Q(l, e, o))
                   : (l = Q(l, e, o));
             break;
         case j.rbe.GROUP_DM:
@@ -318,14 +318,14 @@ function Z(e, t, n) {
     let d = t.content;
     if ((0, T.A)(t) && null == (d = G.A.stringify(t, e)))
         throw (
-            new A.A("NotificationTextUtils").warn("SystemMessageUtils.stringify(...) could not convert", {
+            new f.A("NotificationTextUtils").warn("SystemMessageUtils.stringify(...) could not convert", {
                 message: t,
             }),
             Error("failed to stringify system message")
         );
-    let c = "sticker_items" in t ? t.sticker_items : "stickerItems" in t ? t.stickerItems : t.stickers,
-        u = [];
-    if ("message_reference" in t ? (0, f.m)(t) : (0, f.A)(t)) r = Y.intl.string(Y.t["9ddYKt"]);
+    let u = "sticker_items" in t ? t.sticker_items : "stickerItems" in t ? t.stickerItems : t.stickers,
+        c = [];
+    if ("message_reference" in t ? (0, A.m)(t) : (0, A.A)(t)) r = Y.intl.string(Y.t["9ddYKt"]);
     else if (null != t.activity && null != t.application)
         r =
             t.activity.type === j.xL.JOIN
@@ -342,7 +342,7 @@ function Z(e, t, n) {
     else if (null != t.activity && t.activity.type === j.xL.LISTEN) {
         let t = J(e, Y.t.SaDdmN, Y.t.qsODhp, Y.t.WeiMTW);
         r = Y.intl.formatToPlainString(t, { user: s });
-    } else if (null != c && c.length > 0) r = Y.intl.formatToPlainString(Y.t.zY4v1B, { stickerName: c[0].name });
+    } else if (null != u && u.length > 0) r = Y.intl.formatToPlainString(Y.t.zY4v1B, { stickerName: u[0].name });
     else if (t.type === j.lAJ.PREMIUM_REFERRAL)
         r = Y.intl.formatToPlainString(Y.t.lieTqU, { username: x.Ay.getName(n) });
     else if (null != t.poll) r = Y.intl.formatToPlainString(Y.t.ImizdM, { question: t.poll.question.text });
@@ -353,10 +353,10 @@ function Z(e, t, n) {
     } else if (null != t.components && t.components.length > 0 && t.components[0].type === a.I5.CHECKPOINT_CARD)
         r = Y.intl.string(Y.t.HWnMTQ);
     else if (
-        (({ content: r, emoji: u } = p.Ay.unparseWithMeta(d, e.id, !0)),
+        (({ content: r, emoji: c } = p.Ay.unparseWithMeta(d, e.id, !0)),
         0 !== d.length && e.type === j.rbe.DM && !n.bot && d.startsWith("> -# *"))
     )
-        for (let e of ((r = r.substring(0, 1) + r.substring(4)), u)) e.position -= 2;
+        for (let e of ((r = r.substring(0, 1) + r.substring(4)), c)) e.position -= 2;
     return (
         0 === r.length &&
             (r = (function (e) {
@@ -380,6 +380,6 @@ function Z(e, t, n) {
                 }
                 return "";
             })(t)),
-        { icon: n.getAvatarURL(e.guild_id, 128), title: l, body: r, emoji: u }
+        { icon: n.getAvatarURL(e.guild_id, 128), title: l, body: r, emoji: c }
     );
 }

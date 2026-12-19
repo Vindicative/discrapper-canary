@@ -1,9 +1,10 @@
 e.exports = {
-    wx: "header_dJk4eQ",
-    b: "closeButton_dJk4eQ",
-    rf: "body_dJk4eQ",
-    qr: "footer_dJk4eQ",
-    j_: "destination_dJk4eQ",
-    sm: "destinationIcon_dJk4eQ",
-    Yr: "destinationText_dJk4eQ",
+    gY: "lowestSurface_dJk4eQ",
+    S8: "firstPublish_dJk4eQ",
+    hP: "slides_dJk4eQ",
+    M6: "slide_dJk4eQ",
+    wu: "footerStart_dJk4eQ",
+    JY: "footerStartWithBack_dJk4eQ",
+    AS: "narrowClose_dJk4eQ",
+    G4: "footerCancel_dJk4eQ",
 };

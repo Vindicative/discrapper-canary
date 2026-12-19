@@ -1,67 +1,81 @@
 var r = i(367513),
-    n = i(138399),
-    l = i(608299),
-    o = i(23658),
-    a = i(48325),
+    n = i(966608),
+    a = i(732276),
+    l = i(16407),
+    o = i(48325),
     s = i(111542),
     d = i(149468),
-    p = i(628983),
-    m = i(795129),
-    u = i(409481),
-    f = i(274652),
-    c = i(346293),
-    g = i(458914),
-    h = i(522602),
-    E = i(287809),
+    m = i(628983),
+    p = i(795129),
+    u = i(553625),
+    E = i(409481),
+    _ = i(274652),
+    h = i(346293),
+    c = i(458914),
+    f = i(522602),
+    g = i(287809),
     A = i(129230),
     I = i(453771),
-    T = i(448645),
-    _ = i(292348),
-    y = i(382287),
-    S = i(652215),
+    T = i(125584),
+    y = i(927578),
+    S = i(292348),
+    P = i(382287),
+    U = i(652215),
     C = i(381941),
-    U = i(682901),
-    w = i(792996);
-function P(e, t, i) {
-    let r = E.default.getCurrentUser(),
+    w = i(682901),
+    L = i(146587);
+function z(e, t, i) {
+    let r = g.default.getCurrentUser(),
         n = e.guild_id,
-        l = I.o2(n),
-        a = (0, u.C)(l),
+        a = I.o2(n),
+        o = (0, E.C)(a),
         s = Array.from(t).map((e) => e.size),
-        p = Array.from(t).map((e) => (null != e.type ? e.type : "unknown")),
-        m = s.reduce((e, t) => e + t, 0),
-        f = s.length > 0 ? Math.max(...s) : 0,
-        g = s.length;
-    if (f > a) {
+        m = Array.from(t).map((e) => (null != e.type ? e.type : "unknown")),
+        p = s.reduce((e, t) => e + t, 0),
+        _ = s.length > 0 ? Math.max(...s) : 0,
+        c = s.length;
+    if (
+        ((0, d.zV)(U.HAw.FILE_UPLOAD_ALERT_VIEWED, {
+            channel_id: e.id,
+            guild_id: n,
+            alert_type: _ > o && !(0, y.YE)(r, w.PremiumTypes.TIER_2) ? u.Y.NITRO_UPSELL : u.Y.OVER_MAX_SIZE,
+            num_attachments: c,
+            total_attachment_size: p,
+            has_image: m.some((e) => e.startsWith("image/")),
+            has_video: m.some((e) => e.startsWith("video/")),
+            is_premium: (0, y.YE)(r, w.PremiumTypes.TIER_2),
+        }),
+        _ > o)
+    ) {
         let t = i?.reduce((e, t) => e + t, 0);
         ((0, d.zV)(
-            S.HAw.FILE_SIZE_LIMIT_EXCEEDED,
-            (0, c.s)({
+            U.HAw.FILE_SIZE_LIMIT_EXCEEDED,
+            (0, h.s)({
                 channelId: e.id,
                 guildId: n,
-                userIndividualFileSizeLimit: l,
-                numAttachments: g,
+                userIndividualFileSizeLimit: a,
+                numAttachments: c,
                 preCompressionFileSizes: s,
-                preCompressionAggregateSize: m,
+                preCompressionAggregateSize: p,
                 postCompressionFileSizes: i,
                 postCompressionAggregateSize: t,
-                attachmentMimeTypes: p,
+                attachmentMimeTypes: m,
                 errorType: C.ty.UPLOAD_ATTACHMENT_MAX_SIZE_ERROR,
             }),
         ),
-            (0, o.openUploadError)({
-                title: w.intl.string(w.t["/tGlcj"]),
-                help: (0, y.WQ)(r, n, a),
-                showPremiumUpsell: !(0, T.YE)(r, U.PremiumTypes.TIER_2),
-                fileSize: f,
-                effectiveMaxSize: a,
+            (0, l.openUploadError)({
+                title: L.intl.string(L.t["/tGlcj"]),
+                help: (0, P.WQ)(r, n, o),
+                showPremiumUpsell: !(0, y.YE)(r, w.PremiumTypes.TIER_2),
+                fileSize: _,
+                effectiveMaxSize: o,
             }));
         return;
     }
-    (0, o.openUploadError)({
-        title: w.intl.string(w.t["/tGlcj"]),
-        help: w.intl.formatToPlainString(w.t.tUOJdH, {
-            maxSize: I.Hb((0, _.jS)({ location: "showUploadFileSizeExceededError" })),
+    (0, l.openUploadError)({
+        title: L.intl.string(L.t["/tGlcj"]),
+        help: L.intl.formatToPlainString(L.t.tUOJdH, {
+            maxSize: I.Hb((0, S.jS)({ location: "showUploadFileSizeExceededError" })),
         }),
     });
 }
@@ -73,63 +87,69 @@ i.d(
             let {
                 filesMetadata: d,
                 requireConfirm: u = !0,
-                isThumbnail: c = !1,
-                origin: E,
+                isThumbnail: E = !1,
+                origin: h,
             } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
             if (e.length < 1) return;
             if (null != d && d.length !== e.length) throw Error("Unexpected mismatch between files and file metadata");
-            let I = t.getGuildId(),
-                T = Array.from(e),
-                _ = T.map((e) => ({ originalContentType: e.type, preCompressionSize: e.size }));
+            let g = t.getGuildId(),
+                I = Array.from(e),
+                y = I.map((e) => ({ originalContentType: e.type, preCompressionSize: e.size }));
             if (
                 (await Promise.resolve(),
-                (await Promise.all(T.map(async (e) => !(e.size > 0) && (await (0, m._)(e)) === 0))).some(Boolean))
+                (0, T.WA)(
+                    y.map((e) => {
+                        let { preCompressionSize: t } = e;
+                        return t;
+                    }),
+                ),
+                (await Promise.all(I.map(async (e) => !(e.size > 0) && (await (0, p._)(e)) === 0))).some(Boolean))
             )
-                return void (0, o.openUploadError)({
-                    title: w.intl.string(w.t.B3vFdU),
-                    help: w.intl.string(w.t["9ZpT2C"]),
+                return void (0, l.openUploadError)({
+                    title: L.intl.string(L.t.B3vFdU),
+                    help: L.intl.string(L.t["9ZpT2C"]),
                 });
-            let U = T.map((e, t) => ({
+            let S = I.map((e, t) => ({
                     file: e,
-                    platform: f.x.WEB,
-                    isThumbnail: c,
-                    origin: E,
-                    compressionMetadata: _[t],
+                    platform: _.x.WEB,
+                    isThumbnail: E,
+                    origin: h,
+                    compressionMetadata: y[t],
                     ...d?.[t],
                 })),
-                z = await Promise.all(U.map(s.N)),
-                L = z.map((e) => e.file);
-            if ((0, y.fJ)({ files: L, guildId: I })) return void P(t, L);
-            if (h.A.getUploadCount(t.id, i) + z.length > 10) {
-                ((0, o.openUploadError)({
-                    title: w.intl.string(w.t.wOr6hB),
-                    help: w.intl.formatToPlainString(w.t["qqyp/e"], { limit: 10 }),
+                w = await Promise.all(S.map(s.N)),
+                R = w.map((e) => e.file);
+            if ((0, P.fJ)({ files: R, guildId: g })) return void z(t, R);
+            if (f.A.getUploadCount(t.id, i) + w.length > 10) {
+                ((0, l.openUploadError)({
+                    title: L.intl.string(L.t.wOr6hB),
+                    help: L.intl.formatToPlainString(L.t["qqyp/e"], { limit: 10 }),
                 }),
-                    A.default.track(S.HAw.UPLOAD_FILE_LIMIT_ERROR, {
-                        existing_count: h.A.getUploadCount(t.id, i),
-                        new_count: z.length,
+                    A.default.track(U.HAw.UPLOAD_FILE_LIMIT_ERROR, {
+                        existing_count: f.A.getUploadCount(t.id, i),
+                        new_count: w.length,
                     }));
                 return;
             }
             if (
-                ((t.type !== S.rbe.GUILD_VOICE && t.type !== S.rbe.GUILD_STAGE_VOICE) ||
-                    p.A.getChatOpen(t.id) ||
+                ((t.type !== U.rbe.GUILD_VOICE && t.type !== U.rbe.GUILD_STAGE_VOICE) ||
+                    m.A.getChatOpen(t.id) ||
                     r.A.updateChatOpen(t.id, !0),
                 u)
             )
-                l.A.addFiles({ files: z, channelId: t.id, draftType: i });
+                a.A.addFiles({ files: w, channelId: t.id, draftType: i });
             else {
-                let e = z.map((e) => new a.bK(e, t.id));
+                let e = w.map((e) => new o.bK(e, t.id));
                 n.A.sendMessage(t.id, { content: "", tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] }, void 0, {
                     eagerDispatch: !1,
                     attachmentsToUpload: e,
                     location: C.Hx.INSTANT_UPLOAD,
                     onAttachmentUploadError: (e, i, r) => {
-                        (0, g.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: i, reason: r });
+                        (0, c.k)({ file: e, guildId: t.getGuildId(), analyticsLocations: [], code: i, reason: r });
                     },
                 });
             }
         },
-        V: P,
+        V: z,
     },
 );

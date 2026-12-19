@@ -1,5 +1,5 @@
 var i = n(477900),
-    r = n(821609),
+    r = n(43990),
     a = n(783420),
     s = n(938973);
 n.d(
@@ -12,36 +12,45 @@ n.d(
                     onClick: n,
                     postSuccessGuild: l,
                     onSubscribeModalClose: o,
-                    premiumModalAnalyticsLocation: d,
+                    onSubscriptionConfirmation: d,
+                    premiumModalAnalyticsLocation: u,
                     applicationId: c,
-                    confirmationFooter: u,
-                    buttonTextOverride: _,
-                    defaultTextOverride: E,
+                    confirmationFooter: _,
+                    buttonTextOverride: E,
+                    defaultTextOverride: f,
                     iconOverride: A,
-                    variantOverride: f,
-                    enableMarketingSubscribeCopyTest: h = !1,
-                    disabled: I,
-                    ...p
+                    variantOverride: h,
+                    enableMarketingSubscribeCopyTest: I = !1,
+                    text: p,
+                    disabled: m,
+                    ...g
                 } = e,
-                { subscribeButtonProps: m } = (0, s.B)({
+                { subscribeButtonProps: T } = (0, s.B)({
                     subscriptionTier: t,
-                    buttonTextOverride: _,
-                    defaultTextOverride: E,
+                    buttonTextOverride: E,
+                    defaultTextOverride: f,
                     iconOverride: A,
-                    variantOverride: f,
-                    enableMarketingSubscribeCopyTest: h,
+                    variantOverride: h,
+                    enableMarketingSubscribeCopyTest: I,
                 });
             return (0, i.jsx)(a.A, {
                 onClick: n,
                 subscriptionTier: t,
                 postSuccessGuild: l,
                 onSubscribeModalClose: o,
-                premiumModalAnalyticsLocation: d,
+                onSubscriptionConfirmation: d,
+                premiumModalAnalyticsLocation: u,
                 applicationId: c,
-                confirmationFooter: u,
+                confirmationFooter: _,
                 children: (e) => {
                     let { onClick: t } = e;
-                    return (0, i.jsx)(r.$, { onClick: t, ...m, ...p, disabled: !0 === m.disabled || !0 === I });
+                    return (0, i.jsx)(r.$, {
+                        onClick: t,
+                        ...T,
+                        ...g,
+                        text: p ?? T.text,
+                        disabled: !0 === T.disabled || !0 === m,
+                    });
                 },
             });
         },

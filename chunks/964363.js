@@ -3,19 +3,19 @@ var i,
     r = n(127258),
     a = n(620632),
     s = n(73153),
-    l = n(138399),
+    l = n(966608),
     o = n(155718),
     d = n(7909),
-    c = n(46653),
-    u = n(661191),
+    u = n(46653),
+    c = n(661191),
     _ = n(706727),
     E = n(436283),
-    A = n(337591);
-let f = "_errors";
+    f = n(337591);
+let A = "_errors";
 var h = n(652215),
     I = n(911929);
 function p(e) {
-    return null == e || "" === e || Number.isNaN(e) ? Date.now() : u.default.extractTimestamp(e) + 9e5;
+    return null == e || "" === e || Number.isNaN(e) ? Date.now() : c.default.extractTimestamp(e) + 9e5;
 }
 async function m(e) {
     let {
@@ -23,13 +23,13 @@ async function m(e) {
             messageId: n,
             messageFlags: i,
             customId: s,
-            componentId: A,
-            applicationId: f,
+            componentId: f,
+            applicationId: A,
             channelId: I,
             guildId: p,
             localState: m,
         } = e,
-        T = u.default.fromTimestamp(Date.now());
+        T = c.default.fromTimestamp(Date.now());
     if (!E.Ay.canQueueInteraction(n, T)) return;
     try {
         await d.A.unarchiveThreadIfNecessary(I);
@@ -38,13 +38,13 @@ async function m(e) {
     }
     ((0, _.tU)(T, {
         messageId: n,
-        data: { interactionType: r.G.MESSAGE_COMPONENT, applicationId: f, customId: s, componentId: A },
+        data: { interactionType: r.G.MESSAGE_COMPONENT, applicationId: A, customId: s, componentId: f },
         onFailure: (e, t) => {
             var n, i;
             return ((n = I), (i = e), void (null == t && null != i && l.A.sendClydeError(n, i)));
         },
     }),
-        null != m && (0, _.Sw)(n, T, m, A));
+        null != m && (0, _.Sw)(n, T, m, f));
     let S = {
         type: r.G.MESSAGE_COMPONENT,
         nonce: T,
@@ -52,8 +52,8 @@ async function m(e) {
         channel_id: I,
         message_flags: i,
         message_id: n,
-        application_id: f,
-        session_id: c.default.getSessionId(),
+        application_id: A,
+        session_id: u.default.getSessionId(),
         data: {
             component_type: t,
             custom_id: s,
@@ -65,6 +65,7 @@ async function m(e) {
                     case o.I5.RADIO_GROUP:
                     case o.I5.CHECKBOX_GROUP:
                     case o.I5.CHECKBOX:
+                    case o.I5.COLOR_PICKER:
                         return null;
                     case o.I5.STRING_SELECT:
                         return e;
@@ -81,7 +82,7 @@ async function m(e) {
         },
     };
     await a.Bo.post({ url: h.Rsh.INTERACTIONS, body: S, timeout: 3e3, rejectWithError: (0, a.fT)() }, (e) => {
-        g(T, e, f, I, p);
+        g(T, e, A, I, p);
     });
 }
 function g(e, t, n, i, r) {
@@ -90,10 +91,10 @@ function g(e, t, n, i, r) {
             if (!(t.status >= 400) || !(t.status < 500) || !t.body) return void (0, _.C1)(e, t.body?.code);
             else if (t.body.code === h.t02.INVALID_FORM_BODY && t.body.errors) {
                 let a = (function e(t, n) {
-                    let i = t[f];
+                    let i = t[A];
                     if (null != i && Array.isArray(i)) return i[0];
                     for (let [i, r] of Object.entries(t))
-                        if (i !== f && null != r && "object" == typeof r) return e(r, n ?? i);
+                        if (i !== A && null != r && "object" == typeof r) return e(r, n ?? i);
                     return null;
                 })(t.body.errors, void 0);
                 (null != a &&
@@ -134,12 +135,12 @@ function S(e, t) {
         a = e.state === h.cmJ.SENT && p(e.id) < Date.now(),
         s =
             e.state === h.cmJ.SEND_FAILED &&
-            (null == (n = e.id) || "" === n || Number.isNaN(n) ? Date.now() : u.default.extractTimestamp(n) + 3e3) <
+            (null == (n = e.id) || "" === n || Number.isNaN(n) ? Date.now() : c.default.extractTimestamp(n) + 3e3) <
                 Date.now(),
         l = t?.data.interactionType === r.G.APPLICATION_COMMAND,
         o = e.isCommandType();
-    if ((l && i === A.m.QUEUED) || (o && e.state === h.cmJ.SENDING && null != t)) return 0;
-    if ((l && i === A.m.CREATED) || (e.hasFlag(h.pr7.LOADING) && !a)) return 1;
+    if ((l && i === f.m.QUEUED) || (o && e.state === h.cmJ.SENDING && null != t)) return 0;
+    if ((l && i === f.m.CREATED) || (e.hasFlag(h.pr7.LOADING) && !a)) return 1;
     if (null != e.interaction && e.hasFlag(h.pr7.LOADING) && a) return 3;
     if (null != e.interaction && !e.hasFlag(h.pr7.LOADING) && s) return 3;
     if (o && e.state === h.cmJ.SEND_FAILED) return 2;

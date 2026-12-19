@@ -5,18 +5,18 @@ var i,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _ = n(873298),
     E = (((i = {}).BAD = "bad"), (i.NEUTRAL = "neutral"), (i.GOOD = "good"), i),
-    A =
+    f =
         (((r = {}).AV = "AV"),
         (r.SOCIAL = "SOCIAL"),
         (r.SEARCH = "SEARCH"),
         (r.SAFETY = "SAFETY"),
         (r.BUILDER = "BUILDER"),
         r);
-let f = [
+let A = [
     _.iL.VIDEO_BACKGROUND,
     _.iL.STREAM,
     _.iL.ACTIVITY,
@@ -82,10 +82,10 @@ var h =
         (d.DESYNC = "DESYNC"),
         (d.NO_GAME_AUDIO = "NO_GAME_AUDIO"),
         d),
-    T = (((c = {}).FREEFORM = "FREEFORM"), (c.TOXIC_OR_INAPPROPRIATE = "TOXIC_OR_INAPPROPRIATE"), c),
-    S = (((u = {}).UNSPECIFIED = "UNSPECIFIED"), (u.SELF = "SELF"), (u.SOMEONE = "SOMEONE"), (u.OTHERS = "OTHERS"), u);
+    T = (((u = {}).FREEFORM = "FREEFORM"), (u.TOXIC_OR_INAPPROPRIATE = "TOXIC_OR_INAPPROPRIATE"), u),
+    S = (((c = {}).UNSPECIFIED = "UNSPECIFIED"), (c.SELF = "SELF"), (c.SOMEONE = "SOMEONE"), (c.OTHERS = "OTHERS"), c);
 n.d(
     t,
     { MW: () => _.iL },
-    { AO: m, CW: T, Eq: h, P0: E, Rj: ["bad", "neutral", "good"], UV: S, X: p, bO: I, fs: 864e13, h0: A, j6: g, uf: f },
+    { AO: m, CW: T, Eq: h, P0: E, Rj: ["bad", "neutral", "good"], UV: S, X: p, bO: I, fs: 864e13, h0: f, j6: g, uf: A },
 );

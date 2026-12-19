@@ -1,12 +1,12 @@
 e.d(a, { default: () => d });
 var n = e(477900),
     i = e(582128),
-    l = e(189213),
+    l = e(404938),
     r = e(95477),
     s = e(573648),
     o = e(652215),
     c = e(738104),
-    u = e(792996);
+    u = e(146587);
 function d(t) {
     let { onClose: a, transitionState: e, location: d, successRedirect: g, platformType: h } = t,
         [m, p] = i.useState(""),

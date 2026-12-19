@@ -1,10 +1,10 @@
-n.d(t, { r: () => E, w: () => A });
+n.d(t, { r: () => E, w: () => f });
 var i = n(435558),
     r = n.n(i),
     a = n(620632),
     s = n(73153),
     l = n(315069),
-    o = n(792996);
+    o = n(146587);
 class d extends l.A {
     id;
     liveBuildId;
@@ -19,12 +19,12 @@ class d extends l.A {
         return null != this.name ? this.name : this.id === e ? o.intl.string(o.t.AHqj6c) : o.intl.string(o.t["62f4nE"]);
     }
 }
-var c = n(189081),
-    u = n(144914),
+var u = n(189081),
+    c = n(144914),
     _ = n(652215);
 async function E() {
-    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c.A.entitledBranchIds;
-    if (!(0, u.S)() || 0 === e.length) return [];
+    let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u.A.entitledBranchIds;
+    if (!(0, c.S)() || 0 === e.length) return [];
     let t = r().chunk(e, 50);
     try {
         let e = t.map(async (e) =>
@@ -44,7 +44,7 @@ async function E() {
         return (s.h.dispatch({ type: "APPLICATION_BRANCHES_FETCH_FAIL", branchIds: e }), []);
     }
 }
-async function A(e) {
+async function f(e) {
     try {
         let t = await a.Bo.get({ url: _.Rsh.OWNED_APPLICATION_BRANCHES(e), oldFormErrors: !0, rejectWithError: !0 }),
             n = Array.isArray(t.body) ? t.body.map(d.createFromServer) : [];

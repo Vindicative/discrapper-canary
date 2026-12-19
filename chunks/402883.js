@@ -1,4 +1,4 @@
-n.d(t, { D: () => c });
+n.d(t, { D: () => u });
 var i = n(582128),
     r = n(66455),
     a = n(710778),
@@ -6,14 +6,14 @@ var i = n(582128),
     l = n(451988),
     o = n(844222);
 let d = i.createElement("span");
-function c(e) {
+function u(e) {
     var t, n;
-    let c,
-        u,
+    let u,
+        c,
         _,
         E,
-        A,
         f,
+        A,
         h,
         I,
         p,
@@ -26,34 +26,34 @@ function c(e) {
             asContainer: C = !1,
             containerTag: O = "span",
             ariaHidden: R = !1,
-            ...L
+            ...y
         } = e,
-        y =
-            ((c = i.useRef(null)),
+        L =
+            ((u = i.useRef(null)),
             {
                 triggerRef: i.useCallback(
                     (e) => {
-                        ((c.current = e), null != N && (0, a.cZ)(N, e));
+                        ((u.current = e), null != N && (0, a.cZ)(N, e));
                     },
                     [N],
                 ),
-                targetElementRef: c,
+                targetElementRef: u,
             }),
-        D = i.useId(),
-        { isVisible: b, triggerProps: v } = (function (e) {
+        b = i.useId(),
+        { isVisible: D, triggerProps: v } = (function (e) {
             let {
                     targetElementRef: t,
                     shouldShow: n = !0,
                     delay: r,
                     onTooltipShow: a,
                     onTooltipHide: d,
-                    forceOpen: c = !1,
-                    overflowOnly: u = !1,
+                    forceOpen: u = !1,
+                    overflowOnly: c = !1,
                     hideOnClick: _ = !0,
                 } = e,
                 { keyboardModeEnabled: E } = i.useContext(o.C),
-                A = i.useRef(null),
-                f = t ?? A,
+                f = i.useRef(null),
+                A = t ?? f,
                 [h, I] = i.useState(!1),
                 p = i.useRef(null),
                 m = i.useRef(!1);
@@ -67,12 +67,12 @@ function c(e) {
                 ),
                 [],
             );
-            let g = null != f.current,
-                T = !1 !== n && (h || c) && g && !m.current,
+            let g = null != A.current,
+                T = !1 !== n && (h || u) && g && !m.current,
                 S = i.useCallback(() => {
-                    if (m.current || (u && null == f.current)) return;
-                    if (u && null != f.current) {
-                        let e = f.current;
+                    if (m.current || (c && null == A.current)) return;
+                    if (c && null != A.current) {
+                        let e = A.current;
                         if ((0, s.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth) return;
                     }
                     let e = r ?? 0,
@@ -85,7 +85,7 @@ function c(e) {
                             },
                             !1,
                         );
-                }, [r, a, u, f]),
+                }, [r, a, c, A]),
                 N = i.useCallback(() => {
                     (p.current?.stop(), I(!1), d?.());
                 }, [d]),
@@ -94,27 +94,27 @@ function c(e) {
                 }, [N, _]),
                 O = i.useCallback(
                     (e) => {
-                        (null == f.current && (f.current = e.currentTarget), (m.current = !1), S());
+                        (null == A.current && (A.current = e.currentTarget), (m.current = !1), S());
                     },
-                    [S, f],
+                    [S, A],
                 ),
                 R = i.useCallback(
                     (e) => {
-                        E && (null == f.current && (f.current = e.currentTarget), (m.current = !1), S());
+                        E && (null == A.current && (A.current = e.currentTarget), (m.current = !1), S());
                     },
-                    [E, S, f],
+                    [E, S, A],
                 ),
-                L = i.useCallback(() => {
+                y = i.useCallback(() => {
                     (p.current?.stop(), N());
                 }, [N]),
-                y = i.useMemo(
-                    () => ({ onMouseEnter: O, onMouseLeave: L, onFocus: R, onBlur: N, onContextMenu: N, onClick: C }),
-                    [O, L, R, N, C],
+                L = i.useMemo(
+                    () => ({ onMouseEnter: O, onMouseLeave: y, onFocus: R, onBlur: N, onContextMenu: N, onClick: C }),
+                    [O, y, R, N, C],
                 );
             return (
                 i.useEffect(() => {
                     if (!T) return;
-                    let e = f.current?.ownerDocument ?? document;
+                    let e = A.current?.ownerDocument ?? document;
                     function t(e) {
                         ("Escape" === e.key || "Esc" === e.key) && ((m.current = !0), N());
                     }
@@ -124,10 +124,10 @@ function c(e) {
                             e.removeEventListener("keydown", t);
                         }
                     );
-                }, [T, N, f]),
+                }, [T, N, A]),
                 i.useEffect(() => {
                     if (!T) return;
-                    let e = f.current?.ownerDocument ?? document;
+                    let e = A.current?.ownerDocument ?? document;
                     function t() {
                         N();
                     }
@@ -137,15 +137,15 @@ function c(e) {
                             e.removeEventListener("click", t);
                         }
                     );
-                }, [T, N, f]),
-                { isVisible: T, triggerProps: y }
+                }, [T, N, A]),
+                { isVisible: T, triggerProps: L }
             );
-        })({ targetElementRef: y.targetElementRef, ...L }),
-        P = R ? void 0 : D,
+        })({ targetElementRef: L.targetElementRef, ...y }),
+        P = R ? void 0 : b,
         M =
             ((t = i.isValidElement(S) ? S : d),
-            (n = y.triggerRef),
-            (u = i.useCallback(
+            (n = L.triggerRef),
+            (c = i.useCallback(
                 (e) => {
                     null == e ? n(null) : "function" == typeof e.getBoundingClientRect && n(e);
                 },
@@ -153,29 +153,29 @@ function c(e) {
             )),
             (_ = t.props.ref),
             (E = (0, r.A)(_)),
-            (A = i.useCallback(
+            (f = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(E.current, e), u(e));
+                    ((0, a.cZ)(E.current, e), c(e));
                 },
-                [E, u],
+                [E, c],
             )),
-            (f = i.useRef(_)),
+            (A = i.useRef(_)),
             i.useEffect(() => {
-                f.current = _;
+                A.current = _;
             }, [_]),
             (I = (h = t.props).buttonRef),
             (p = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(I, e), A(e));
+                    ((0, a.cZ)(I, e), f(e));
                 },
-                [I, A],
+                [I, f],
             )),
             (m = h.innerRef),
             (g = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(m, e), A(e));
+                    ((0, a.cZ)(m, e), f(e));
                 },
-                [m, A],
+                [m, f],
             )),
             (T = {
                 onMouseEnter: (0, a.cy)(h.onMouseEnter, v.onMouseEnter),
@@ -187,13 +187,13 @@ function c(e) {
             }),
             null != P && "" !== P && (T["aria-describedby"] = (0, a.iO)(h["aria-describedby"], P)),
             "string" == typeof t.type
-                ? (T.ref = A)
+                ? (T.ref = f)
                 : "buttonRef" in t.props
-                  ? ((T.buttonRef = p), (T.ref = A))
+                  ? ((T.buttonRef = p), (T.ref = f))
                   : "innerRef" in t.props
-                    ? ((T.innerRef = g), (T.ref = A))
-                    : ((T.ref = A),
-                      "function" == typeof t.type && t.type.prototype?.isReactComponent != null && (T.innerRef = A)),
+                    ? ((T.innerRef = g), (T.ref = f))
+                    : ((T.ref = f),
+                      "function" == typeof t.type && t.type.prototype?.isReactComponent != null && (T.innerRef = f)),
             i.cloneElement(t, T)),
         U = (function (e, t, n, i, r, s, l) {
             if (!e) return null;
@@ -222,6 +222,6 @@ function c(e) {
                       }),
                   };
             return (0, a.EE)({ tag: l, children: t, triggerHandlers: o, triggerRef: i });
-        })(C, S, v, y.triggerRef, D, R, O);
-    return { tooltipId: D, isVisible: b, targetElementRef: y.targetElementRef, trigger: U ?? M, describedById: P };
+        })(C, S, v, L.triggerRef, b, R, O);
+    return { tooltipId: b, isVisible: D, targetElementRef: L.targetElementRef, trigger: U ?? M, describedById: P };
 }

@@ -1,5 +1,5 @@
 var l = i(73153),
-    n = i(574332),
+    n = i(287912),
     d = i(159001),
     a = i(960736),
     u = i(253932),
@@ -71,7 +71,7 @@ i.d(
                         this.close(e.code);
                     },
                     (e) => {
-                        l.h.dispatch({ type: "INVITE_MODAL_ERROR", message: (0, o.s)(e.code) });
+                        l.h.dispatch({ type: "INVITE_MODAL_ERROR", message: (0, o.sp)(e.code) });
                     },
                 );
             },

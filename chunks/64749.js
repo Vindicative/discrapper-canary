@@ -15,8 +15,8 @@ var i = n(477900),
     j = n(534514),
     f = n(475825),
     N = n(39255),
-    p = n(47167),
-    A = n(713654),
+    A = n(47167),
+    p = n(713654),
     I = n(915089),
     b = n(967144),
     S = n(69282),
@@ -26,7 +26,7 @@ var i = n(477900),
     T = n(317525),
     y = n(994500),
     R = n(287809),
-    G = n(792996),
+    G = n(146587),
     L = n(830175);
 let D = (0, I.Ld)(),
     O = "body-sm/medium";
@@ -36,12 +36,12 @@ function M(e) {
 function k(e) {
     return 0 === e.type;
 }
-function P(e) {
+function U(e) {
     let t = `${!e.name.includes(_.QP) ? "@" : ""}${e.name}`;
     return { tag: { type: N._.ROLE, label: t }, row: { id: e.id, display: t, type: 1, record: e } };
 }
-function U(e) {
-    let t = (0, p.m1)(e, R.default, y.A);
+function P(e) {
+    let t = (0, A.m1)(e, R.default, y.A);
     return { tag: { type: N._.CHANNEL, label: t }, row: { id: e.id, display: t, type: 0, record: e } };
 }
 let w = l.memo(function (e) {
@@ -65,7 +65,7 @@ let w = l.memo(function (e) {
 function F(e) {
     let { channel: t, row: n, className: l } = e,
         s = null != t.parent_id,
-        a = (0, A.gU)(t);
+        a = (0, p.gU)(t);
     return (0, i.jsxs)("div", {
         className: r()(L.xZ, L.sM, { [L.p7]: s }, l),
         children: [
@@ -94,8 +94,8 @@ n.d(
                     selectedRoleIds: c = new Set(),
                     onChange: u,
                     placeholder: m,
-                    helperText: p,
-                    className: A,
+                    helperText: A,
+                    className: p,
                 } = e,
                 b = (0, I.GV)(),
                 S = (0, d.bG)([T.A], () => T.A.getRolesSnapshot(t)),
@@ -107,10 +107,10 @@ n.d(
                             return (
                                 e.forEach((e) => {
                                     let t = v.A.getChannel(e);
-                                    null != t && (i[e] = U(t));
+                                    null != t && (i[e] = P(t));
                                 }),
                                 t.forEach((e) => {
-                                    e in n && (i[e] = P(n[e]));
+                                    e in n && (i[e] = U(n[e]));
                                 }),
                                 i
                             );
@@ -173,7 +173,7 @@ n.d(
             let $ = l.useCallback(
                     (e) => {
                         let t = { ...C };
-                        (k(e) ? (t[e.id] = U(e.record)) : M(e) && (t[e.id] = P(e.record)),
+                        (k(e) ? (t[e.id] = P(e.record)) : M(e) && (t[e.id] = U(e.record)),
                             J(t),
                             R(""),
                             Z(),
@@ -212,7 +212,7 @@ n.d(
                     [C, _, t],
                 );
             return (0, i.jsxs)("div", {
-                className: r()(L.MT, A),
+                className: r()(L.MT, p),
                 children: [
                     (0, i.jsxs)("div", {
                         className: L.M6,
@@ -236,7 +236,7 @@ n.d(
                                 sections: [_.length],
                                 inputProps: {
                                     "aria-controls": D,
-                                    "aria-describedby": null != p ? b : void 0,
+                                    "aria-describedby": null != A ? b : void 0,
                                     "aria-expanded": V,
                                     onFocus: (e) => Q(!0, 2, e),
                                     onBlur: (e) => Q(!1, 2, e),
@@ -301,18 +301,18 @@ n.d(
                                 }),
                         ],
                     }),
-                    null != p &&
+                    null != A &&
                         (0, i.jsx)(g.E, {
                             id: b,
                             variant: "body-xs/normal",
                             color: "text-muted",
                             className: L.cy,
-                            children: p,
+                            children: A,
                         }),
                 ],
             });
         },
-        eW: U,
-        th: P,
+        eW: P,
+        th: U,
     },
 );

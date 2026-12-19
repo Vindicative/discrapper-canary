@@ -5,13 +5,13 @@ var i = n(435558),
     l = n(432005),
     o = n(95701),
     d = n(383233),
-    c = n(619019),
-    u = n(734057),
+    u = n(619019),
+    c = n(734057),
     _ = n(596344),
     E = n(661191);
 n(37411);
-var A = n(652215);
-let f = new Set(),
+var f = n(652215);
+let A = new Set(),
     h = {},
     I = {};
 function p(e, t) {
@@ -38,8 +38,8 @@ function g(e) {
     (e.threads?.forEach(S), e.threadMessages?.forEach(T));
 }
 function T(e) {
-    if (e.type === A.lAJ.THREAD_STARTER_MESSAGE) return;
-    let t = u.A.getChannel(e.channel_id);
+    if (e.type === f.lAJ.THREAD_STARTER_MESSAGE) return;
+    let t = c.A.getChannel(e.channel_id);
     null != t &&
         p(t, (t) => {
             ((t.mostRecentRawMessage = e), (t.mostRecentMessage = null));
@@ -56,7 +56,7 @@ function S(e) {
 }
 function N(e) {
     if (null != e && !(e.id in h)) {
-        let t = u.A.getChannel(e.id);
+        let t = c.A.getChannel(e.id);
         if (null != t) return (S(t), !0);
     }
     return !1;
@@ -81,7 +81,7 @@ function R(e) {
             n.forEach(N));
     });
 }
-function L() {
+function y() {
     for (let e in h) {
         let t = h[e];
         if (null != t && null != t.mostRecentMessage) {
@@ -91,10 +91,10 @@ function L() {
         }
     }
 }
-class y extends a.Ay.Store {
+class L extends a.Ay.Store {
     static displayName = "ThreadMessageStore";
     initialize() {
-        this.waitFor(u.A, _.A);
+        this.waitFor(c.A, _.A);
     }
     getCount(e) {
         return h[e]?.count ?? null;
@@ -117,15 +117,15 @@ class y extends a.Ay.Store {
         return h;
     }
 }
-let D = new y(s.h, {
+let b = new L(s.h, {
     CONNECTION_OPEN: function (e) {
-        ((I = {}), f.clear(), e.guilds.forEach(g));
+        ((I = {}), A.clear(), e.guilds.forEach(g));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { threadMessages: t } = e;
         for (let e in (h = { ...t })) {
             let n = t[e].mostRecentMessage;
-            null != n && (t[e].mostRecentMessage = new d.Ay({ ...n, author: new c.A(n.author) }));
+            null != n && (t[e].mostRecentMessage = new d.Ay({ ...n, author: new u.A(n.author) }));
         }
     },
     GUILD_CREATE: function (e) {
@@ -147,9 +147,9 @@ let D = new y(s.h, {
         let { threads: t, mostRecentMessages: n } = e;
         (t.forEach(S),
             n?.forEach((e) => {
-                let t = u.A.getChannel(e.channel_id);
+                let t = c.A.getChannel(e.channel_id);
                 null != t &&
-                    e.type !== A.lAJ.THREAD_STARTER_MESSAGE &&
+                    e.type !== f.lAJ.THREAD_STARTER_MESSAGE &&
                     p(t, (t) => {
                         ((t.mostRecentRawMessage = e), (t.mostRecentMessage = null));
                     });
@@ -157,9 +157,9 @@ let D = new y(s.h, {
     },
     LOAD_THREADS_SUCCESS: O,
     LOAD_ARCHIVED_THREADS_SUCCESS: O,
-    RELATIONSHIP_ADD: L,
-    RELATIONSHIP_UPDATE: L,
-    RELATIONSHIP_REMOVE: L,
+    RELATIONSHIP_ADD: y,
+    RELATIONSHIP_UPDATE: y,
+    RELATIONSHIP_REMOVE: y,
     SEARCH_MESSAGES_SUCCESS: R,
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: R,
     THREAD_DELETE: function (e) {
@@ -175,12 +175,12 @@ let D = new y(s.h, {
         var t, n;
         let { message: i, optimistic: r, isPushNotification: a, sendMessageOptions: s } = e;
         if (r || a || null != s) return !1;
-        let l = u.A.getChannel(i.channel_id);
+        let l = c.A.getChannel(i.channel_id);
         if (
             null == l ||
             !o.Le.has(l.type) ||
             ((t = l),
-            (n = i).type === A.lAJ.THREAD_STARTER_MESSAGE ||
+            (n = i).type === f.lAJ.THREAD_STARTER_MESSAGE ||
                 (t.isForumPost() && n.id === E.default.castChannelIdAsMessageId(t.id)))
         )
             return !1;
@@ -203,12 +203,12 @@ let D = new y(s.h, {
             i = h[n];
         if (null == i) return !1;
         let r = E.default.castChannelIdAsMessageId(n) !== t,
-            a = !f.has(t);
+            a = !A.has(t);
         m(i, (e) => {
             let n = e.mostRecentRawMessage ?? e.mostRecentMessage;
             (null != n && n.id === t && ((e.mostRecentMessage = null), (e.mostRecentRawMessage = null)),
                 (e.count = r && a ? Math.max(e.count - 1, 0) : e.count),
-                f.add(t));
+                A.add(t));
         });
     },
     MESSAGE_DELETE_BULK: function (e) {
@@ -217,7 +217,7 @@ let D = new y(s.h, {
         if (null == i) return !1;
         let r = t.filter((e) => {
             let t = E.default.castChannelIdAsMessageId(n) !== e,
-                i = !f.has(e);
+                i = !A.has(e);
             return t && i;
         }).length;
         r > 0 &&
@@ -225,24 +225,24 @@ let D = new y(s.h, {
                 let n = e.mostRecentRawMessage ?? e.mostRecentMessage;
                 (null != n && t.includes(n.id) && ((e.mostRecentMessage = null), (e.mostRecentRawMessage = null)),
                     (e.count -= r),
-                    t.forEach((e) => f.add(e)));
+                    t.forEach((e) => A.add(e)));
             });
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let t = !1;
         for (let n of e.messages) t = N(n.thread) || t;
         if (e.isAfter || e.isBefore || e.hasMoreAfter) return t;
-        let n = u.A.getChannel(e.channelId);
+        let n = c.A.getChannel(e.channelId);
         if (null == n || !o.Le.has(n.type)) return t;
         p(n, (t) => {
             if (0 === e.messages.length) ((t.mostRecentRawMessage = null), (t.mostRecentMessage = null), (t.count = 0));
             else {
                 let n = e.messages[0] ?? null;
                 ((t.count = e.messages.length >= 1e5 ? 1e5 : t.count),
-                    n?.type !== A.lAJ.THREAD_STARTER_MESSAGE &&
+                    n?.type !== f.lAJ.THREAD_STARTER_MESSAGE &&
                         ((t.mostRecentRawMessage = n), (t.mostRecentMessage = null)));
             }
         });
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

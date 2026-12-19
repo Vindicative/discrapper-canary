@@ -1,4 +1,4 @@
-n.d(t, { O: () => A, c: () => x });
+n.d(t, { O: () => A, c: () => f });
 var i,
     l = n(477900),
     s = n(582128),
@@ -13,7 +13,7 @@ var i,
         i),
     u = n(627363),
     m = n(834730),
-    h = n(792996),
+    h = n(146587),
     g = n(311408);
 function p(e) {
     let { visibility: t, variant: n } = e,
@@ -55,12 +55,12 @@ function p(e) {
 }
 function A(e) {
     let { applicationId: t, channel: n, variant: i, children: s } = e,
-        { data: r } = (0, u.YY)(t);
+        { data: r } = (0, u.YY)(t, { opportunistic: !0 });
     return null == r
         ? null
-        : (0, l.jsx)(x, { contentClassification: r?.contentClassification, channel: n, variant: i, children: s(r) });
+        : (0, l.jsx)(f, { contentClassification: r?.contentClassification, channel: n, variant: i, children: s(r) });
 }
-function x(e) {
+function f(e) {
     let t,
         { contentClassification: n, channel: i, variant: s, children: u } = e,
         m =

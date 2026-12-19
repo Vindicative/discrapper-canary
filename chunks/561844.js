@@ -5,13 +5,13 @@ var i = n(115560),
     l = n(903063),
     o = n(149468),
     d = n(69114),
-    c = n(265059),
-    u = n(111162),
+    u = n(265059),
+    c = n(111162),
     _ = n(129230),
     E = n(723702),
-    A = n(122760);
+    f = n(122760);
 n(506988);
-var f = n(710969),
+var A = n(710969),
     h = n(792620),
     I = n(814793),
     p = n(590202),
@@ -23,19 +23,19 @@ function S(e, t) {
 }
 function N(e, t, n) {
     let i = (0, s.sN)(n).uuid;
-    return { client_ad_session_id: i, billing_session_id: S(i, (0, f.xn)(e, t)) };
+    return { client_ad_session_id: i, billing_session_id: S(i, (0, A.xn)(e, t)) };
 }
 function C(e, t, n, i) {
     let r = N(t, n, i),
-        a = (0, f.Kc)(e, t);
+        a = (0, A.Kc)(e, t);
     return { ...r, ad_content_id: e, ...a, creative_type: a.creative_type ?? n };
 }
 function O(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = arguments.length > 3 ? arguments[3] : void 0;
     if (
-        (c.A.displayTools && "quest_preview" === c.A.lastOpenTabId) ||
-        (u.default.isLoggingAnalyticsEvents && console.info("[Quest] AnalyticsUtils.track", e, t), i)
+        (u.A.displayTools && "quest_preview" === u.A.lastOpenTabId) ||
+        (c.default.isLoggingAnalyticsEvents && console.info("[Quest] AnalyticsUtils.track", e, t), i)
     )
         return;
     let r = T.has(e);
@@ -45,31 +45,32 @@ function O(e, t) {
 function R(e) {
     let {
             questId: t,
-            event: n,
-            properties: i,
-            trackGuildAndChannelMetadata: a,
-            shouldExtendSession: s = !1,
-            sourceQuestContent: l,
+            quest: n,
+            event: i,
+            properties: a,
+            trackGuildAndChannelMetadata: s,
+            shouldExtendSession: l = !1,
+            sourceQuestContent: o,
         } = e,
-        o = A.A.quests.get(t);
-    null != o &&
+        d = f.A.quests.get(t) ?? n;
+    null != d &&
         O(
-            n,
+            i,
             {
                 ...{
-                    quest_id: o.id,
-                    quest_type: (0, I.pv)(o.config),
-                    application_ids: (0, h._3)(o) ?? [],
-                    quest_status: (0, p.NI)(o),
-                    ...C(o.id, l, r.p.QUEST, s),
+                    quest_id: d.id,
+                    quest_type: (0, I.pv)(d.config),
+                    application_ids: (0, h._3)(d) ?? [],
+                    quest_status: (0, p.NI)(d),
+                    ...C(d.id, o, r.p.QUEST, l),
                 },
-                ...i,
+                ...a,
             },
-            a,
-            o.preview,
+            s,
+            d.preview,
         );
 }
-function L(e) {
+function y(e) {
     let {
         adContentId: t,
         relatedQuestId: n,
@@ -93,11 +94,11 @@ function L(e) {
                         relatedQuestId: a,
                         noFillDecision: s,
                     } = e,
-                    l = null != a ? A.A.getQuest(a) : null;
+                    l = null != a ? f.A.getQuest(a) : null;
                 return {
                     ...C(t, i, n, r),
-                    metadata_sealed: (0, f.L4)(i, t) ?? null,
-                    traffic_metadata_sealed: (0, f.Gp)(i, void 0, t) ?? null,
+                    metadata_sealed: (0, A.L4)(i, t) ?? null,
+                    traffic_metadata_sealed: (0, A.Gp)(i, void 0, t) ?? null,
                     ...(null != s
                         ? {
                               decision_id: s.decisionId,
@@ -122,7 +123,7 @@ function L(e) {
         !1,
     );
 }
-async function y(e) {
+async function L(e) {
     let {
             questContent: t,
             questContentPosition: n,
@@ -131,16 +132,16 @@ async function y(e) {
             impressionId: l,
             clickId: o,
         } = e,
-        c = Date.now(),
-        u = await (0, a.N)((0, p.jO)(t));
+        u = Date.now(),
+        c = await (0, a.N)((0, p.jO)(t));
     return {
-        client_track_timestamp: c,
+        client_track_timestamp: u,
         ...(0, p.fF)(t, n, r),
         ...(0, d.A)(),
         cta_name: s,
         impression_id: l,
-        apple_advertising_id: null != u && (0, E.un)() ? u.advertisingId : null,
-        android_advertising_id: null != u && (0, E.m0)() ? u.advertisingId : null,
+        apple_advertising_id: null != c && (0, E.un)() ? c.advertisingId : null,
+        android_advertising_id: null != c && (0, E.m0)() ? c.advertisingId : null,
         click_id: o ?? (0, i.A)(),
     };
 }
@@ -162,7 +163,7 @@ n.d(
             o.Ay.trackWithMetadata(g.HAw.QUEST_EMBED_FALLBACK_VIEWED, { quest_id: e, reason: t });
         },
         Dq: { MAIN_CTA: "main_cta", RATING_STAT: "rating_stat", SEE_MORE: "see_more" },
-        LW: y,
+        LW: L,
         OQ: function (e) {
             let { searchSessionId: t } = e,
                 n = (0, s.sN)().uuid;
@@ -172,11 +173,11 @@ n.d(
                 search_session_id: t,
             });
         },
-        Qg: L,
+        Qg: y,
         Wc: function (e) {
             let { adContentId: t, adCreativeType: n, questContent: i, sourceQuestContent: r, mode: a, prevMode: s } = e,
                 l = (0, p.fF)(i);
-            L({
+            y({
                 adContentId: t,
                 adCreativeType: n,
                 event: g.HAw.QUEST_BAR_MODE_CHANGED,
@@ -206,12 +207,12 @@ n.d(
                     trackGuildAndChannelMetadata: o,
                     sourceQuestContent: d,
                 } = e,
-                c = (0, f.Gp)(d, t);
+                u = (0, A.Gp)(d, t);
             R({
                 questId: t,
                 event: g.HAw.QUEST_CONTENT_CLICKED,
                 properties: {
-                    ...(await y({
+                    ...(await L({
                         questContent: n,
                         questContentPosition: r,
                         questContentRowIndex: a,
@@ -219,12 +220,12 @@ n.d(
                         impressionId: s,
                         clickId: l,
                     })),
-                    metadata_sealed: (0, f.L4)(d) ?? null,
-                    traffic_metadata_sealed: c ?? null,
+                    metadata_sealed: (0, A.L4)(d) ?? null,
+                    traffic_metadata_sealed: u ?? null,
                     search_session_id: (0, m.tv)()?.uuid ?? null,
                 },
                 trackGuildAndChannelMetadata: o,
-                shouldExtendSession: (0, f.xn)(n),
+                shouldExtendSession: (0, A.xn)(n),
                 sourceQuestContent: d,
             });
         },
@@ -250,7 +251,7 @@ n.d(
                 };
             switch (s) {
                 case g.HAw.QUEST_APP_STORE_OVERLAY_CLOSED:
-                    L({
+                    y({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -259,7 +260,7 @@ n.d(
                     });
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_RETURNED:
-                    L({
+                    y({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -268,7 +269,7 @@ n.d(
                     });
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_BACKGROUNDED:
-                    L({
+                    y({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -278,7 +279,7 @@ n.d(
                     break;
                 case g.HAw.QUEST_APP_STORE_OVERLAY_OPEN_SUCCEEDED:
                 case g.HAw.QUEST_APP_STORE_OVERLAY_OPEN_FAILED:
-                    L({
+                    y({
                         adContentId: t,
                         adCreativeType: n,
                         event: s,
@@ -293,7 +294,14 @@ n.d(
             R({
                 questId: i,
                 event: g.HAw.QUEST_BAR_MODE_CHANGED,
-                properties: { content_id: s.content_id, content_name: s.content_name, mode: r, previous_mode: a },
+                properties: {
+                    content_id: s.content_id,
+                    content_name: s.content_name,
+                    mode: r,
+                    previous_mode: a,
+                    metadata_sealed: (0, A.L4)(n, i) ?? null,
+                    traffic_metadata_sealed: (0, A.Gp)(n, i) ?? null,
+                },
                 sourceQuestContent: n,
             });
         },
@@ -371,7 +379,7 @@ n.d(
                     impressionId: s,
                 } = e,
                 l = (0, p.fF)(i);
-            L({
+            y({
                 adContentId: t,
                 adCreativeType: n,
                 event: g.HAw.QUEST_CONTENT_RENDERING_FAILURE,
@@ -393,7 +401,7 @@ n.d(
             _.default.track(g.HAw.QUEST_HOME_CAROUSEL_SCROLL, {
                 scrolling_type: t,
                 client_ad_session_id: d,
-                billing_session_id: S(d, (0, f.xn)(l)),
+                billing_session_id: S(d, (0, A.xn)(l)),
                 scrolling_direction: n,
                 scroll_window_start_index: i,
                 scroll_window_end_index: r,

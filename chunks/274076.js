@@ -7,7 +7,7 @@ var i = n(503698),
     o = n(650588),
     u = n(45938),
     c = n(242874),
-    d = n(446263),
+    d = n(635676),
     m = n(354972),
     p = n(129068);
 n.d(
@@ -20,49 +20,45 @@ n.d(
                     giftRecipient: n,
                     selectedGiftStyle: i,
                     emojiConfetti: h,
-                    soundEffect: C,
-                    setEmojiConfetti: f,
-                    setSoundEffect: E,
+                    soundEffect: f,
+                    setEmojiConfetti: C,
+                    setSoundEffect: g,
                 } = (0, s.Pv)(),
-                S = (0, u.lo)(n, t),
-                g = S === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
-                I = S !== u.tB.DEFAULT;
+                E = (0, u.lo)(n, t),
+                S = E === u.tB.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD,
+                I = E !== u.tB.DEFAULT;
             return (0, l.jsxs)("div", {
                 children: [
                     I &&
-                        (0, l.jsxs)("div", {
+                        (0, l.jsx)("div", {
                             className: p.Os,
+                            children: (0, l.jsx)("div", {
+                                "aria-hidden": !0,
+                                style: { display: "contents" },
+                                children:
+                                    null != i
+                                        ? (0, l.jsx)(d.A, {
+                                              giftStyle: i,
+                                              defaultAnimationState: c.oA.ACTION,
+                                              idleAnimationState: c.oA.LOOP,
+                                              shouldAnimate: !0,
+                                              className: p.lY,
+                                          })
+                                        : (0, l.jsx)(a.y, { className: p.u1 }),
+                            }),
+                        }),
+                    I &&
+                        S &&
+                        (0, l.jsxs)("div", {
+                            className: r()(p.b7, p.Ow),
                             children: [
-                                (0, l.jsx)("div", {
-                                    "aria-hidden": !0,
-                                    style: { display: "contents" },
-                                    children:
-                                        null != i
-                                            ? (0, l.jsx)(d.A, {
-                                                  giftStyle: i,
-                                                  defaultAnimationState: c.oA.ACTION,
-                                                  idleAnimationState: c.oA.LOOP,
-                                                  shouldAnimate: !0,
-                                                  className: p.lY,
-                                              })
-                                            : (0, l.jsx)(a.y, { className: p.u1 }),
+                                (0, l.jsx)(o.A, {
+                                    sound: f,
+                                    onSelect: function (e) {
+                                        null != g && g(null == e ? void 0 : e);
+                                    },
                                 }),
-                                g &&
-                                    (0, l.jsxs)("div", {
-                                        className: r()(p.b7, p.Ow),
-                                        children: [
-                                            (0, l.jsx)(o.A, {
-                                                sound: C,
-                                                onSelect: function (e) {
-                                                    null != E && E(null == e ? void 0 : e);
-                                                },
-                                            }),
-                                            (0, l.jsx)(m.A, {
-                                                setEmojiConfetti: f,
-                                                emojiConfetti: null == h ? void 0 : h,
-                                            }),
-                                        ],
-                                    }),
+                                (0, l.jsx)(m.A, { setEmojiConfetti: C, emojiConfetti: null == h ? void 0 : h }),
                             ],
                         }),
                     (0, l.jsx)("div", { className: p.__invalid_selectPlanDivider }),

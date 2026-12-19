@@ -5,12 +5,12 @@ var i = n(91871),
     l = n(536637),
     o = n.n(l),
     d = n(855986),
-    c = n(73153),
-    u = n(587895),
-    _ = n(644727),
+    u = n(73153),
+    c = n(587895),
+    _ = n(787763),
     E = n(651743),
-    A = n(773669),
-    f = n(134861),
+    f = n(773669),
+    A = n(134861),
     h = n(760751),
     I = n(189081),
     p = n(351906),
@@ -22,17 +22,17 @@ var i = n(91871),
     C = n(583613),
     O = n(403362),
     R = n(674378),
-    L = n(723702),
-    y = n(253400),
-    D = n(144914),
-    b = n(227841),
+    y = n(723702),
+    L = n(253400),
+    b = n(144914),
+    D = n(227841),
     v = n(652215);
 let P = o()().subtract(1, "week"),
     M = [],
     U = "",
     w = !1;
 function G(e, t) {
-    return e.application.name.localeCompare(t.application.name, A.default.locale, { sensitivity: "base" });
+    return e.application.name.localeCompare(t.application.name, f.default.locale, { sensitivity: "base" });
 }
 let x = {
         [v.DpB.NAME]: G,
@@ -93,7 +93,7 @@ function W() {
             .map((i) =>
                 (function (e, t, n, i, r) {
                     if (!r && t.has(e.id)) return null;
-                    let a = u.A.getApplication(e.id);
+                    let a = c.A.getApplication(e.id);
                     if (null == a) return null;
                     let s = j(a, n);
                     return (t.add(e.id), (0, R.XZ)(e) || T.A.isInstalled(e.id, e.branchId))
@@ -106,17 +106,17 @@ function W() {
                               isNew: null != e && o()(e.createdAt).isAfter(P) && 0 === s,
                               isLaunching: E.A.launchingGames.has(e.id),
                               isRunning: i.has(e.id),
-                              isLaunchable: (0, D.A)({
+                              isLaunchable: (0, b.A)({
                                   LibraryApplicationStore: I.A,
                                   LaunchableGameStore: E.A,
                                   DispatchApplicationStore: T.A,
-                                  ConnectedAppsStore: f.A,
+                                  ConnectedAppsStore: A.A,
                                   applicationId: e.id,
                                   branchId: e.branchId,
                               }),
                               isUpdatingFlags: I.A.isUpdatingFlags(e.id, e.branchId),
                               shouldShowInLibrary: (0, R.Tr)(a, e, p.A),
-                              defaultAction: (0, b.F)(e, T.A, S.A),
+                              defaultAction: (0, D.F)(e, T.A, S.A),
                           }
                         : null;
                 })(i, n, t, e, !0),
@@ -126,7 +126,7 @@ function W() {
             ...i
                 .map((i) =>
                     (function (e, t, n, i) {
-                        let r = null != e ? u.A.getApplication(e) : null;
+                        let r = null != e ? c.A.getApplication(e) : null;
                         if (null == r || null == e || t.has(e)) return null;
                         let a = j(r, n);
                         return (
@@ -139,11 +139,11 @@ function W() {
                                 isNew: !1,
                                 isLaunching: E.A.launchingGames.has(e),
                                 isRunning: i.has(e),
-                                isLaunchable: (0, D.A)({
+                                isLaunchable: (0, b.A)({
                                     LibraryApplicationStore: I.A,
                                     LaunchableGameStore: E.A,
                                     DispatchApplicationStore: T.A,
-                                    ConnectedAppsStore: f.A,
+                                    ConnectedAppsStore: A.A,
                                     applicationId: e,
                                     branchId: null,
                                 }),
@@ -162,8 +162,8 @@ function W() {
         (w = null != h.A.lastFetched && I.A.fetched),
         !s().isEqual(a, M) &&
             ((M = a),
-            L.isPlatformEmbedded &&
-                y.Ay.setSystemTrayApplications(
+            y.isPlatformEmbedded &&
+                L.Ay.setSystemTrayApplications(
                     F(M)
                         .map((e) => e.application)
                         .slice(0, 5),
@@ -174,8 +174,8 @@ function W() {
 class Y extends d.Ay.Store {
     static displayName = "ApplicationViewStore";
     initialize() {
-        (this.syncWith([u.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, f.A], W, 200),
-            this.syncWith([g.A, A.default], () => !0));
+        (this.syncWith([c.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, A.A], W, 200),
+            this.syncWith([g.A, f.default], () => !0));
     }
     get applicationFilterQuery() {
         return U;
@@ -193,7 +193,7 @@ class Y extends d.Ay.Store {
         return B(this.libraryApplicationViewItems, U);
     }
     get sortedFilteredLibraryApplicationViewItems() {
-        return V(this.filteredLibraryApplicationViewItems, g.A.sortKey, g.A.sortDirection, A.default.locale);
+        return V(this.filteredLibraryApplicationViewItems, g.A.sortKey, g.A.sortDirection, f.default.locale);
     }
     get hiddenLibraryApplicationViewItems() {
         return H(M);
@@ -202,7 +202,7 @@ class Y extends d.Ay.Store {
         return w;
     }
 }
-let K = new Y(c.h, {
+let K = new Y(u.h, {
     LIBRARY_APPLICATION_FILTER_UPDATE: function (e) {
         let { query: t } = e;
         U = t;

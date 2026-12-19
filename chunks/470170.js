@@ -1,4 +1,4 @@
-n.d(t, { s: () => A });
+n.d(t, { s: () => f });
 var i = n(477900),
     r = n(582128);
 let a =
@@ -7,7 +7,7 @@ var s = n(729901),
     l = n(611361),
     o = n(799226),
     d = n(752540);
-let c = {
+let u = {
         HoverDarkmode: { posy: "number", posx: "number" },
         ButtonFillDarkmode: {},
         BaseGlowRemapped: {},
@@ -15,7 +15,7 @@ let c = {
         HoverLightmode: { posy: "number", posx: "number" },
         ButtonFillLightmode: {},
     },
-    u = {
+    c = {
         HoverDarkmode: ["Instance"],
         ButtonFillDarkmode: [],
         BaseGlowRemapped: [],
@@ -43,26 +43,26 @@ let c = {
             return ((0, d.Of)("posy", i, t?.posy, n?.posy, r), (0, d.Of)("posx", i, t?.posx, n?.posx, r), null);
         },
     };
-function A(e) {
-    let { artboard: t = "HoverDarkmode", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...A } = e,
-        { status: f, buffer: h } = (0, o.CE)(a),
+function f(e) {
+    let { artboard: t = "HoverDarkmode", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...f } = e,
+        { status: A, buffer: h } = (0, o.CE)(a),
         I = (0, o.m2)(a),
         p = r.useCallback(() => {
             let e = E[t];
             return null == e ? null : (0, i.jsx)(e, { dataBinding: l, onDataBindingChange: d });
         }, [t, l, d]);
-    return f === o.BW.Loading
+    return A === o.BW.Loading
         ? null
         : (0, i.jsx)(s.w, {
               ...(I ? { key: "override" } : {}),
               buffer: h,
               artboard: t,
               stateMachine: n,
-              artboardProperties: c,
-              artboardViewModelInstances: u,
+              artboardProperties: u,
+              artboardViewModelInstances: c,
               artboardStateMachines: _,
               renderDataBinding: p,
-              ...A,
+              ...f,
           });
 }
-A.riveSrc = a;
+f.riveSrc = a;

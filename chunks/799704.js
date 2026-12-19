@@ -6,14 +6,14 @@ var i = n(607399),
     l = n(95701),
     o = n(734057),
     d = n(652215),
-    c = n(587895),
-    u = n(343446),
+    u = n(587895),
+    c = n(343446),
     _ = n(945810),
     E = n(925166),
-    A = n(115504),
-    f = n(517381),
+    f = n(115504),
+    A = n(517381),
     h = n(940382),
-    I = n(188567),
+    I = n(203982),
     p = n(661191),
     m = n(71393),
     g = n(576705),
@@ -23,10 +23,10 @@ var i = n(607399),
     C = n(746080),
     O = n(818348);
 let R = "message_requests",
-    L = !1,
     y = !1,
-    D = !0,
+    L = !1,
     b = !0,
+    D = !0,
     v = !1,
     P = !1,
     M = {},
@@ -51,11 +51,11 @@ function B() {
     return E.A.getConfig({ location: "ChannelSectionStore" }).appBarToggleEnabled;
 }
 function V() {
-    return B() ? v : b;
+    return B() ? v : D;
 }
 function H(e, t) {
-    (t?.trackClose === !0 && V() && !e && F() && (0, A.RQ)({ open: !1, source: A.TY.EXTERNAL, analyticsLocations: [] }),
-        B() ? (v = e) : (b = e));
+    (t?.trackClose === !0 && V() && !e && F() && (0, f.RQ)({ open: !1, source: f.TY.EXTERNAL, analyticsLocations: [] }),
+        B() ? (v = e) : (D = e));
 }
 function j(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -78,7 +78,7 @@ function W() {
     return e;
 }
 function Y() {
-    let e = null != G && f.A.hasSearchState(G);
+    let e = null != G && A.A.hasSearchState(G);
     return e !== w && ((w = e), !0);
 }
 class K extends r.Ay.PersistedStore {
@@ -97,22 +97,22 @@ class K extends r.Ay.PersistedStore {
     ];
     initialize(e) {
         (null != e &&
-            ((L = e.isMembersOpen ?? !1),
-            (y = e.isSummariesOpen ?? !1),
-            (D = e.isProfileOpen ?? !0),
-            (b = e.isFriendsOpen ?? !0),
+            ((y = e.isMembersOpen ?? !1),
+            (L = e.isSummariesOpen ?? !1),
+            (b = e.isProfileOpen ?? !0),
+            (D = e.isFriendsOpen ?? !0),
             (v = e.isAppBarToggleOpen ?? !1),
             (M = e.sidebars ?? {}),
             (U = e.guildSidebars ?? {})),
             this.syncWith([g.A], W),
-            this.waitFor(c.A, o.A, u.A, _.Bt, m.A, g.A, f.A, T.Ay, S.A, N.default));
+            this.waitFor(u.A, o.A, c.A, _.Bt, m.A, g.A, A.A, T.Ay, S.A, N.default));
     }
     getState() {
         return {
-            isMembersOpen: L,
-            isSummariesOpen: y,
-            isProfileOpen: D,
-            isFriendsOpen: b,
+            isMembersOpen: y,
+            isSummariesOpen: L,
+            isProfileOpen: b,
+            isFriendsOpen: D,
             isAppBarToggleOpen: v,
             sidebars: M,
             guildSidebars: U,
@@ -125,11 +125,11 @@ class K extends r.Ay.PersistedStore {
             ? d.YvQ.SIDEBAR_CHAT
             : V() && F()
               ? d.YvQ.FRIENDS
-              : t && D
+              : t && b
                 ? d.YvQ.PROFILE
-                : y
+                : L
                   ? d.YvQ.SUMMARIES
-                  : L && !t
+                  : y && !t
                     ? d.YvQ.MEMBERS
                     : d.YvQ.NONE;
     }
@@ -179,13 +179,13 @@ let $ = new K(a.h, {
         return !!w && ((w = !1), !0);
     },
     CHANNEL_TOGGLE_MEMBERS_SECTION: function () {
-        (w && I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), y && (y = j(y)), (L = j(L, !0)));
+        (w && I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), L && (L = j(L)), (y = j(y, !0)));
     },
     USER_PROFILE_SIDEBAR_TOGGLE_SECTION: function () {
-        (D || I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), (D = j(D, !0)));
+        (b || I._.dispatch(d.jej.SEARCH_RESULTS_CLOSE), (b = j(b, !0)));
     },
     CHANNEL_TOGGLE_SUMMARIES_SECTION: function () {
-        (L && (L = j(L)), (y = j(y, !0)));
+        (y && (y = j(y)), (L = j(L, !0)));
     },
     SIDEBAR_VIEW_CHANNEL: function (e) {
         let { sidebarType: t, baseChannelId: n, channelId: i, details: r } = e;
@@ -239,7 +239,7 @@ let $ = new K(a.h, {
     CHANNEL_SELECT: function (e) {
         let { channelId: t, messageId: n } = e,
             r = !1;
-        if ((i.Fr && L && ((L = !1), (y = !1), (r = !0)), null == t || null == n)) return r;
+        if ((i.Fr && y && ((y = !1), (L = !1), (r = !0)), null == t || null == n)) return r;
         let a = M[t];
         return (a?.type === h.PE.VIEW_CHANNEL && a.channelId === t) ||
             !(function (e) {

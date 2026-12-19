@@ -1,34 +1,34 @@
-var l,
-    i = n(477900);
+var i,
+    r = n(477900);
 n(582128);
 var a = n(503698),
-    r = n.n(a),
-    s = n(646514),
+    s = n.n(a),
+    l = n(646514),
     o = n(805251),
-    u = n(286134),
-    c = n(792996),
-    d = n(874888),
-    m = (((l = {}).RED = "RED"), (l.GRAY = "GRAY"), l);
-let A = u.oY;
-function p(e) {
-    let { className: t, style: n, shape: l, look: a = "RED", size: m = A.LARGE, count: p } = e,
-        h = null != p && p > 1 ? c.intl.formatToPlainString(c.t.hOnBrr, { count: p }) : c.intl.string(c.t.dI3q4h),
-        f = "GRAY" === a;
-    return null == l || l === u.Qo.ROUND
-        ? (0, i.jsx)("span", {
-              className: r()(d.Z, t),
+    d = n(286134),
+    u = n(146587),
+    c = n(874888),
+    _ = (((i = {}).RED = "RED"), (i.GRAY = "GRAY"), i);
+let E = d.oY;
+function f(e) {
+    let { className: t, style: n, shape: i, look: a = "RED", size: _ = E.LARGE, count: f } = e,
+        A = null != f && f > 1 ? u.intl.formatToPlainString(u.t.hOnBrr, { count: f }) : u.intl.string(u.t.dI3q4h),
+        h = "GRAY" === a;
+    return null == i || i === d.Qo.ROUND
+        ? (0, r.jsx)("span", {
+              className: s()(c.Z, t),
               style: n,
-              children: (0, i.jsx)(o.E, { type: { text: h }, variant: f ? "secondary" : "notification" }),
+              children: (0, r.jsx)(o.E, { type: { text: A }, variant: h ? "secondary" : "notification" }),
           })
-        : f
-          ? (0, i.jsx)(u.Ay, { text: h, className: r()(t, d.O), disableColor: !0, shape: l, size: m, style: n })
-          : (0, i.jsx)(u.Ay, {
-                text: h,
+        : h
+          ? (0, r.jsx)(d.Ay, { text: A, className: s()(t, c.O), disableColor: !0, shape: i, size: _, style: n })
+          : (0, r.jsx)(d.Ay, {
+                text: A,
                 className: t,
-                color: s.A.colors.BADGE_NOTIFICATION_BACKGROUND.css,
-                shape: l,
-                size: m,
+                color: l.A.colors.BADGE_NOTIFICATION_BACKGROUND.css,
+                shape: i,
+                size: _,
                 style: n,
             });
 }
-((p.Looks = m), (p.Sizes = A), n.d(t, {}, { Ay: p, ed: A, gv: m }));
+((f.Looks = _), (f.Sizes = E), n.d(t, {}, { Ay: f, ed: E, gv: _ }));

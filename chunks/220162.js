@@ -1,4 +1,4 @@
-n.d(t, { A: () => D });
+n.d(t, { A: () => b });
 var i = n(477900);
 n(582128);
 var r = n(192308),
@@ -7,12 +7,12 @@ var r = n(192308),
     l = n(587895),
     o = n(652896),
     d = n(834757),
-    c = n(869146),
-    u = n(46653),
+    u = n(869146),
+    c = n(46653),
     _ = n(734057),
     E = n(290863),
-    A = n(495867),
-    f = n(753181),
+    f = n(495867),
+    A = n(86596),
     h = n(435558),
     I = n(506774),
     p = n(439372),
@@ -60,7 +60,7 @@ function R(e) {
             return !1;
     return !0;
 }
-class L extends p.A {
+class y extends p.A {
     feedbackTypeToShow = null;
     possiblyShowFeedbackModal(e, t, n) {
         !(function (e) {
@@ -83,8 +83,8 @@ class L extends p.A {
         } else t?.();
     }, 200);
 }
-var y = n(652215);
-let D = new (class extends L {
+var L = n(652215);
+let b = new (class extends y {
     actions = {
         VOICE_CHANNEL_SHOW_FEEDBACK: (e) => this.handleVoiceChannelFeedback(e),
         STREAM_CLOSE: (e) => this.handleStreamClose(e),
@@ -97,18 +97,14 @@ let D = new (class extends L {
         this.possiblyShowFeedbackModal(N.MW.VOICE, () => {
             (0, r.mM)(async () => {
                 let { default: e } = await Promise.all([
-                    n.e(142753),
-                    n.e(415695),
+                    n.e(646103),
                     n.e(570385),
-                    n.e(36781),
-                    n.e(713710),
+                    n.e(312513),
                     n.e(268582),
-                    n.e(314243),
-                    n.e(776750),
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(139032),
+                    n.e(331962),
                     n.e(910404),
                     n.e(259375),
                     n.e(364174),
@@ -121,31 +117,27 @@ let D = new (class extends L {
         let { streamKey: t, canShowFeedback: a } = e,
             s = (0, o.Iy)(t),
             l = (0, d.Ee)(s, E.A),
-            c = f.A.getVideoStats(t) ?? {},
+            u = A.A.getVideoStats(t) ?? {},
             _ = {
-                media_session_id: f.A.getMediaSessionId(t),
-                rtc_connection_id: f.A.getRtcConnectionId(t),
-                stream_region: f.A.getRegion(t),
-                max_viewers: f.A.getMaxViewers(t),
-                parent_media_session_id: f.A.getRTCConnection(t)?.parentMediaSessionId,
-                ...c,
+                media_session_id: A.A.getMediaSessionId(t),
+                rtc_connection_id: A.A.getRtcConnectionId(t),
+                stream_region: A.A.getRegion(t),
+                max_viewers: A.A.getMaxViewers(t),
+                parent_media_session_id: A.A.getRTCConnection(t)?.parentMediaSessionId,
+                ...u,
             };
         a &&
             this.possiblyShowFeedbackModal(N.MW.STREAM, () => {
                 (0, r.mM)(async () => {
                     let { default: e } = await Promise.all([
-                        n.e(142753),
-                        n.e(415695),
+                        n.e(646103),
                         n.e(570385),
-                        n.e(36781),
-                        n.e(713710),
+                        n.e(312513),
                         n.e(268582),
-                        n.e(314243),
-                        n.e(776750),
                         n.e(161379),
                         n.e(346102),
                         n.e(988295),
-                        n.e(139032),
+                        n.e(331962),
                         n.e(910404),
                         n.e(259375),
                         n.e(617171),
@@ -155,7 +147,7 @@ let D = new (class extends L {
                         (0, i.jsx)(e, {
                             stream: s,
                             streamApplication: l,
-                            isStreamer: s.ownerId === u.default.getId(),
+                            isStreamer: s.ownerId === c.default.getId(),
                             ...t,
                             analyticsData: _,
                         });
@@ -167,17 +159,14 @@ let D = new (class extends L {
         this.possiblyShowFeedbackModal(N.MW.VIDEO_BACKGROUND, () => {
             (0, r.mM)(async () => {
                 let { default: e } = await Promise.all([
-                    n.e(142753),
-                    n.e(415695),
+                    n.e(646103),
                     n.e(570385),
-                    n.e(36781),
+                    n.e(312513),
                     n.e(268582),
-                    n.e(314243),
-                    n.e(776750),
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(139032),
+                    n.e(331962),
                     n.e(910404),
                     n.e(326484),
                     n.e(319197),
@@ -188,28 +177,25 @@ let D = new (class extends L {
     };
     handleActivityClose = (e) => {
         let { applicationId: t, location: o, showFeedback: d } = e,
-            u = l.A.getApplication(t),
+            c = l.A.getApplication(t),
             E = (0, s.H)(o),
-            f = _.A.getChannel(E),
-            h = { rtc_connection_id: A.A.getRTCConnectionId(), media_session_id: A.A.getMediaSessionId() },
-            I = c.A.getWindowOpen(y.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
-        null != u &&
+            A = _.A.getChannel(E),
+            h = { rtc_connection_id: f.A.getRTCConnectionId(), media_session_id: f.A.getMediaSessionId() },
+            I = u.A.getWindowOpen(L.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
+        null != c &&
             d &&
             this.possiblyShowFeedbackModal(N.MW.ACTIVITY, () => {
                 (0, r.mM)(
                     async () => {
                         let { default: e } = await Promise.all([
-                            n.e(142753),
-                            n.e(415695),
+                            n.e(646103),
                             n.e(570385),
-                            n.e(36781),
+                            n.e(312513),
                             n.e(268582),
-                            n.e(314243),
-                            n.e(776750),
                             n.e(161379),
                             n.e(346102),
                             n.e(988295),
-                            n.e(139032),
+                            n.e(331962),
                             n.e(910404),
                             n.e(326484),
                             n.e(995068),
@@ -217,8 +203,8 @@ let D = new (class extends L {
                         return (t) =>
                             (0, i.jsx)(e, {
                                 ...t,
-                                activityApplication: u,
-                                channel: f,
+                                activityApplication: c,
+                                channel: A,
                                 embeddedActivityLocation: o,
                                 analyticsData: h,
                             });
@@ -232,17 +218,14 @@ let D = new (class extends L {
         this.possiblyShowFeedbackModal(N.MW.IN_APP_REPORTS, () => {
             (0, r.mM)(async () => {
                 let { default: e } = await Promise.all([
-                    n.e(142753),
-                    n.e(415695),
+                    n.e(646103),
                     n.e(570385),
-                    n.e(36781),
+                    n.e(312513),
                     n.e(268582),
-                    n.e(314243),
-                    n.e(776750),
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(139032),
+                    n.e(331962),
                     n.e(910404),
                     n.e(326484),
                     n.e(87591),

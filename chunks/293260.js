@@ -7,13 +7,13 @@ if (221552 == i.j) var l = i(477782);
 if (221552 == i.j) var r = i(173936);
 var a = i(317525),
     d = i(370480),
-    u = i(792996);
+    u = i(146587);
 let p = "guild-connection-roles";
 function g(e) {
     (0, s.mM)(
         async () => {
             let { default: n } = await Promise.all([
-                i.e(587882),
+                i.e(302910),
                 i.e(727797),
                 i.e(24922),
                 i.e(150200),

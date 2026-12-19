@@ -1,8 +1,8 @@
 var i = n(477900),
     s = n(582128),
-    a = n(559106),
-    r = n(976860),
-    l = n(650583);
+    o = n(559106),
+    l = n(976860),
+    u = n(650583);
 n.d(
     t,
     {},
@@ -11,8 +11,8 @@ n.d(
             let {
                     href: t,
                     children: n,
-                    onClick: o,
-                    onKeyPress: u,
+                    onClick: r,
+                    onKeyPress: a,
                     focusProps: c,
                     transitionExtras: d,
                     ref: E,
@@ -21,23 +21,23 @@ n.d(
                 C = s.useCallback(
                     (e) => {
                         e.repeat ||
-                            ((e.key === l.dh.SPACE || e.key === l.dh.ENTER) &&
-                                (e.preventDefault(), null != t && (0, r.pX)(t, d), o?.()),
-                            u?.(e));
+                            ((e.key === u.dh.SPACE || e.key === u.dh.ENTER) &&
+                                (e.preventDefault(), null != t && (0, l.pX)(t, d), r?.()),
+                            a?.(e));
                     },
-                    [t, u, o, d],
+                    [t, a, r, d],
                 ),
-                f = s.useCallback(
+                p = s.useCallback(
                     (e) => {
                         e.metaKey ||
                             e.shiftKey ||
                             0 !== e.button ||
-                            (e.preventDefault(), e.stopPropagation(), null != t && (0, r.pX)(t, d), o?.());
+                            (e.preventDefault(), e.stopPropagation(), null != t && (0, l.pX)(t, d), r?.());
                     },
-                    [t, o, d],
+                    [t, r, d],
                 ),
-                T = (0, i.jsx)("a", { ref: E, href: t, onClick: f, onKeyPress: C, ..._, children: n });
-            return (0, i.jsx)(a.vN, { ...c, children: T });
+                f = (0, i.jsx)("a", { ref: E, href: t, onClick: p, onKeyPress: C, ..._, children: n });
+            return (0, i.jsx)(o.vN, { ...c, children: f });
         },
     },
 );

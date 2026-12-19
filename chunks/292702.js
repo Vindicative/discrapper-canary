@@ -1,4 +1,4 @@
-n.d(t, { A: () => y });
+n.d(t, { A: () => L });
 var i = n(485967),
     r = n(626584),
     a = n(216132),
@@ -6,21 +6,21 @@ var i = n(485967),
     l = n(223769),
     o = n(46653),
     d = n(134861),
-    c = n(540999),
-    u = n(855986),
+    u = n(540999),
+    c = n(855986),
     _ = n(73153),
     E = n(652215);
-let A = 0;
-class f extends u.Ay.Store {
+let f = 0;
+class A extends c.Ay.Store {
     static displayName = "InstanceIdStore";
     getId() {
-        return A;
+        return f;
     }
 }
-let h = new f(_.h, {
+let h = new A(_.h, {
     RPC_SERVER_READY: function (e) {
         let { port: t } = e;
-        A = E.xEi - t;
+        f = E.xEi - t;
     },
 });
 var I = n(962052),
@@ -54,7 +54,8 @@ function C(e) {
 async function O(e) {
     if (
         (Array.isArray(e) || (e = [e]),
-        c.A.isDeveloper ||
+        (e = e.filter((e) => /^\d+$/.test(e.id))),
+        u.A.isDeveloper ||
             (e = e.filter(
                 (e) =>
                     null == e.thirdPartySkus ||
@@ -82,7 +83,7 @@ function R(e, t, n) {
               250 * i <= 12e4 ? R(e, t, n, i + 1) : n();
           }, 250);
 }
-function L(e) {
+function y(e) {
     return (
         T.info("launch", e),
         new Promise((t, n) => {
@@ -92,7 +93,7 @@ function L(e) {
         })
     );
 }
-let y = {
+let L = {
     waitSubscribed: (e, t) => new Promise((n, i) => R(() => l.A.isSubscribed(e, t), n, i)),
     waitFrameSubscribed: (e, t) => {
         var n;
@@ -111,18 +112,18 @@ let y = {
         O({ id: e })
             .then((e) => null != e)
             .catch(() => !1),
-    launch: (e) => O(C(e)).then(L),
+    launch: (e) => O(C(e)).then(y),
     launchDispatchApplication(e, t, n, r, a) {
         let {
             launchOptions: l,
             defaultLaunchOptionId: d,
-            installPath: c,
-            applicationId: u,
+            installPath: u,
+            applicationId: c,
             branchId: _,
-            buildId: A,
-            shouldPatch: f,
+            buildId: f,
+            shouldPatch: A,
         } = e;
-        if (null == l || null == d || null == c) throw Error(`Couldn't construct launchable for ${e.applicationId}`);
+        if (null == l || null == d || null == u) throw Error(`Couldn't construct launchable for ${e.applicationId}`);
         null == a && (a = d);
         let p = l[a];
         if (null == p) throw Error(`Couldn't construct launchable for ${e.applicationId}. No launch option.`);
@@ -131,11 +132,11 @@ let y = {
                 let t = e[0];
                 if (null == t) return Promise.reject(Error("branch is null"));
                 let { liveBuildId: n } = t;
-                if (f && n !== A) return Promise.reject(Error("live build id changed"));
+                if (A && n !== f) return Promise.reject(Error("live build id changed"));
             })
-            .then(() => I.A.runLaunchSetup(u, _))
+            .then(() => I.A.runLaunchSetup(c, _))
             .then(() => {
-                let e = (0, s.A)(c),
+                let e = (0, s.A)(u),
                     i = {
                         DISCORD_INSTANCE_ID: h.getId().toString(),
                         DISCORD_ACCESS_TOKEN: t ?? "",
@@ -143,7 +144,7 @@ let y = {
                         DISCORD_CURRENT_BRANCH: r,
                         DISCORD_STORAGE_PATH: E.gkb.ROOT_STORAGE_PATH(e, o.default.getId()),
                     };
-                return I.A.launch(u, _, p.name, i);
+                return I.A.launch(c, _, p.name, i);
             });
     },
     removeShortcuts: (e) => ((0, p.uF)() ? N().then((t) => t.removeShortcuts?.(e) ?? !1) : Promise.resolve(!1)),
@@ -153,7 +154,7 @@ let y = {
             s = `${r}\\icon.ico`;
         return N().then((i) => i.createShortcuts?.(e, t, n, a, s) ?? !1);
     },
-    launchGame: (e) => (d.A.isConnected(e) ? Promise.resolve() : O({ id: e }).then(L)),
+    launchGame: (e) => (d.A.isConnected(e) ? Promise.resolve() : O({ id: e }).then(y)),
     isProtocolRegistered: (e) =>
         N()
             .then((t) => t.isProtocolSchemeRegistered?.(e) ?? !1)

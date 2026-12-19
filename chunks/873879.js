@@ -5,13 +5,13 @@ var i = n(284009),
 let l = /\n{2,}$/,
     o = /(?:^|\n)( *)$/,
     d = "(?:[*-]|\\d+\\.)",
-    c = "(%INDENT_CAPTURE_PATTERN%)(" + d + ") +",
-    u = RegExp("^" + c.replace("%INDENT_CAPTURE_PATTERN%", " *")),
-    _ = c + "[^\\n]*(?:\\n(?!%INDENT_CAPTURE_PATTERN%" + d + " )[^\\n]*)*(\n|$)",
+    u = "(%INDENT_CAPTURE_PATTERN%)(" + d + ") +",
+    c = RegExp("^" + u.replace("%INDENT_CAPTURE_PATTERN%", " *")),
+    _ = u + "[^\\n]*(?:\\n(?!%INDENT_CAPTURE_PATTERN%" + d + " )[^\\n]*)*(\n|$)",
     E = / *\n$/,
-    A = "^( *)(" + d + ") [\\s\\S]+?(?:\\n(?! )(?!\\1" + d + " )|$)",
-    f = new RegExp(A),
-    h = RegExp("^\\n" + A.slice(1)),
+    f = "^( *)(" + d + ") [\\s\\S]+?(?:\\n(?! )(?!\\1" + d + " )|$)",
+    A = new RegExp(f),
+    h = RegExp("^\\n" + f.slice(1)),
     I = /^\n/,
     p = /\n *$/,
     m = /^[ \t\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+$/,
@@ -26,7 +26,7 @@ let l = /\n{2,}$/,
             }
             let n = null == t.prevCapture ? "" : t.prevCapture[0],
                 i = o.exec(n);
-            return null == i || m.test(i[0]) ? null : f.exec(e);
+            return null == i || m.test(i[0]) ? null : A.exec(e);
         },
         parse: (e, t, n) => {
             let i = e[2],
@@ -34,12 +34,12 @@ let l = /\n{2,}$/,
                 s = a ? Math.min(1e9, Math.max(1, +i)) : void 0,
                 o = I.test(e[0]),
                 d = e[0].replace(I, "").replace(l, "\n"),
-                c = u.exec(d),
-                A = null != c ? c[0].length : 0,
-                f = null != c ? c[1].length : 0,
-                h = ` {${f},${f + 1}}`,
+                u = c.exec(d),
+                f = null != u ? u[0].length : 0,
+                A = null != u ? u[1].length : 0,
+                h = ` {${A},${A + 1}}`,
                 p = RegExp(_.replaceAll("%INDENT_CAPTURE_PATTERN%", h), "gm"),
-                m = RegExp("^ {1," + A + "}", "gm"),
+                m = RegExp("^ {1," + f + "}", "gm"),
                 g = d.match(p);
             r()(null != g, "markup list items can not be parsed.");
             let T = !1;
@@ -48,15 +48,15 @@ let l = /\n{2,}$/,
                 start: s,
                 items: g.map((e, i) => {
                     let r,
-                        a = e.replace(u, "").replace(m, ""),
+                        a = e.replace(c, "").replace(m, ""),
                         s = i === g.length - 1,
                         l = -1 !== a.indexOf("\n\n") || (s && T);
                     T = l;
                     let o = n.inline,
                         d = n._list,
-                        c = n._listLevel;
+                        u = n._listLevel;
                     ((n._list = !0),
-                        (n._listLevel = (c ?? 0) + 1),
+                        (n._listLevel = (u ?? 0) + 1),
                         l ? ((n.inline = !1), (r = a.replace(E, "\n\n"))) : ((n.inline = !0), (r = a.replace(E, ""))));
                     let _ = t(r, { ...n, allowHeading: !1 }).map(
                         (e) => (
@@ -64,7 +64,7 @@ let l = /\n{2,}$/,
                             e
                         ),
                     );
-                    return ((n.inline = o), (n._list = d), (n._listLevel = c), _);
+                    return ((n.inline = o), (n._list = d), (n._listLevel = u), _);
                 }),
                 consumedLeadingNewline: o,
             };

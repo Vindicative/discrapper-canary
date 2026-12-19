@@ -6,7 +6,7 @@ var e = a(477900),
     r = a(855986),
     d = a(534514),
     c = a(834730),
-    u = a(821609),
+    u = a(43990),
     h = a(765671),
     x = a(4616),
     g = a(743674),
@@ -16,7 +16,7 @@ var e = a(477900),
     j = a(998304),
     p = a(817818),
     C = a(197463),
-    y = a(792996),
+    y = a(146587),
     b = a(51686),
     k = a(660238);
 a.d(
@@ -27,7 +27,7 @@ a.d(
             let { guildId: s, channelId: a } = l,
                 { ref: n, width: A, height: N } = (0, h.Ay)(),
                 f = i.useCallback(() => {
-                    null != s && null != a && ((0, p.sy)(s), (0, C.default)({ guildId: s, returnChannelId: a }));
+                    null != s && ((0, p.sy)(s), (0, C.default)({ guildId: s, returnChannelId: a }));
                 }, [s, a]),
                 w = (0, r.bG)([o.A], () => o.A.getGuild(s)),
                 D = i.useMemo(() => (null == w ? null : v.Ay.getGuildSplashURL({ id: w.id, splash: w.splash })), [w]),

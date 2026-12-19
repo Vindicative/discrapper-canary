@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(7584),
     o = n(176201),
     d = n(676608),
-    c = n(113051),
-    u = n(734057),
+    u = n(113051),
+    c = n(734057),
     _ = n(317525),
     E = n(71393),
-    A = n(287809),
-    f = n(562153),
+    f = n(287809),
+    A = n(562153),
     h = n(427262),
     I = n(258072),
     p = n(717125),
@@ -23,12 +23,12 @@ var i = n(435558),
     C = n(486020),
     O = n(147036),
     R = n(240248),
-    L = n(465365),
-    y = n(704726),
-    D = n(652215),
-    b = n(792996);
+    y = n(465365),
+    L = n(704726),
+    b = n(652215),
+    D = n(146587);
 function v(e) {
-    let t = u.A.getChannel(e);
+    let t = c.A.getChannel(e);
     return t?.getGuildId();
 }
 function P(e) {
@@ -52,8 +52,8 @@ function U(e) {
     return { type: "channel", content: [x("")], iconType: e ? "post" : "message" };
 }
 function w(e, t) {
-    let n = u.A.getChannel(e),
-        i = (0, g.p)(e, u.A, p.A, S.A).isSubscriptionGated,
+    let n = c.A.getChannel(e),
+        i = (0, g.p)(e, c.A, p.A, S.A).isSubscriptionGated,
         r = (0, O.QG)(n) ?? "text";
     if (null != t) {
         let a = t.find((t) => t.id === e);
@@ -77,10 +77,10 @@ function w(e, t) {
               type: n.type,
               id: n.id,
               guildId: n.guild_id,
-              name: (0, m.m1)(n, A.default, N.A),
+              name: (0, m.m1)(n, f.default, N.A),
               isDm: n.isPrivate(),
               isForumPost: n.isForumPost(),
-              isMentionable: (0, L.Y)(n.type),
+              isMentionable: (0, y.Y)(n.type),
               canViewChannel: (0, T.nc)(n),
               roleSubscriptionGated: i,
               iconType: r,
@@ -105,7 +105,7 @@ function k(e, t, n, i, r) {
         originalLink: r,
         inContent: null == a || s ? null : [P(a)],
         content: [
-            M({ name: b.intl.string(b.t.zLZPmk).toLowerCase(), type: D.rbe.UNKNOWN, iconType: "text" }, "italics"),
+            M({ name: D.intl.string(D.t.zLZPmk).toLowerCase(), type: b.rbe.UNKNOWN, iconType: "text" }, "italics"),
         ],
     };
 }
@@ -115,8 +115,8 @@ function F(e, t, n, i) {
         return (
             (n = {
                 type: "channel",
-                content: [x(e.roleSubscriptionGated ? e.name : b.intl.string(b.t["/YzI63"]))],
-                channelType: e.roleSubscriptionGated ? e.type : D.rbe.UNKNOWN,
+                content: [x(e.roleSubscriptionGated ? e.name : D.intl.string(D.t["/YzI63"]))],
+                channelType: e.roleSubscriptionGated ? e.type : b.rbe.UNKNOWN,
                 iconType: "locked",
             }),
             { type: "channelMention", guildId: e.guildId, channelId: e.id, messageId: t, inContent: null, content: [n] }
@@ -126,8 +126,8 @@ function F(e, t, n, i) {
     let r = { type: "channelMention", channelId: e.id, guildId: e.guildId, messageId: t, originalLink: i },
         a = E.A.getGuild(e.guildId);
     if (null == a)
-        if (e.isDm) return { ...r, guildId: D.ME, inContent: [M(e)], content: [U(!1)] };
-        else return null != i ? G(i) : x(`#${b.intl.string(b.t.J90oLW)}`);
+        if (e.isDm) return { ...r, guildId: b.ME, inContent: [M(e)], content: [U(!1)] };
+        else return null != i ? G(i) : x(`#${D.intl.string(D.t.J90oLW)}`);
     let s = e.guildId === n;
     return {
         ...r,
@@ -137,12 +137,12 @@ function F(e, t, n, i) {
                 s = U(t.isForumPost);
             if (n && i) {
                 if (t.isForumPost) {
-                    let e = u.A.getChannel(t.parentId);
+                    let e = c.A.getChannel(t.parentId);
                     if (null != e)
                         return {
                             inContent: [
                                 M({
-                                    name: (0, m.m1)(e, A.default, N.A),
+                                    name: (0, m.m1)(e, f.default, N.A),
                                     type: e.type,
                                     iconType: (0, O.QG)(e) ?? "forum",
                                 }),
@@ -163,7 +163,7 @@ function F(e, t, n, i) {
     };
 }
 let B = {
-        order: y.Ay.order,
+        order: L.Ay.order,
         requiredFirstCharacters: ["<"],
         match: (e) => /^<#(\d+)>/.exec(e),
         parse(e, t, n) {
@@ -189,8 +189,8 @@ let B = {
                 o = (0, T.te)(l);
             if (null == a) return G(i);
             let d = w(a, null),
-                c = null == d ? k(r, a, s, v(n.channelId), i) : F(d, s, v(n.channelId), i);
-            return "channelMention" === c.type ? { ...c, conversationId: o } : c;
+                u = null == d ? k(r, a, s, v(n.channelId), i) : F(d, s, v(n.channelId), i);
+            return "channelMention" === u.type ? { ...u, conversationId: o } : u;
         },
     },
     H = {
@@ -215,13 +215,13 @@ var j = n(223637),
     Y = n(873879),
     K = n(143145),
     $ = n(683412),
-    X = n(121681),
-    z = n(690521);
+    z = n(121681),
+    X = n(690521);
 let q = {
     s: { requiredFirstCharacters: ["~"], match: s().inlineRegex(/^~~([\s\S]+?)~~(?!_)/) },
-    highlight: { order: y.Ay.order, match: () => null },
+    highlight: { order: L.Ay.order, match: () => null },
     emoji: {
-        order: y.Ay.order,
+        order: L.Ay.order,
         requiredFirstCharacters: [":"],
         match(e) {
             let t = l.Ay.EMOJI_NAME_AND_DIVERSITY_RE.exec(e);
@@ -232,7 +232,7 @@ let q = {
                 i = l.Ay.convertNameToSurrogate(n);
             return null == i || "" === i
                 ? { type: "text", content: t }
-                : { name: `:${n}:`, surrogate: i, src: z.Ay.getURL(i) };
+                : { name: `:${n}:`, surrogate: i, src: X.Ay.getURL(i) };
         },
     },
     customEmoji: {
@@ -242,7 +242,7 @@ let q = {
         parse(e, t, n) {
             let [i, r, a, s] = e,
                 { guildId: l } = n,
-                o = X.Ay.getDisambiguatedEmojiContext(l).getById(s),
+                o = z.Ay.getDisambiguatedEmojiContext(l).getById(s),
                 d = null == o || o.require_colons;
             return (null != o && (a = o.name), { emojiId: s, name: d ? `:${a}:` : a, animated: "a" === r });
         },
@@ -264,7 +264,7 @@ let q = {
                             type: "emoji",
                             name: e.emojiName,
                             surrogate: e.surrogate,
-                            src: z.Ay.getURL(e.surrogate),
+                            src: X.Ay.getURL(e.surrogate),
                             originalMatch: t,
                         }
                     );
@@ -299,7 +299,7 @@ function es(e) {
     return { type: "link", content: [{ type: "text", content: n }], target: i, title: void 0 };
 }
 function el(e) {
-    let t = u.A.getChannel(e);
+    let t = c.A.getChannel(e);
     return t?.getGuildId();
 }
 let eo = {
@@ -393,7 +393,7 @@ let eo = {
         em: s().defaultRules.em,
         u: s().defaultRules.u,
         br: s().defaultRules.br,
-        text: y.Ay,
+        text: L.Ay,
         inlineCode: {
             ...s().defaultRules.inlineCode,
             parse(e, t, n) {
@@ -402,7 +402,7 @@ let eo = {
             },
         },
         emoticon: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["\xaf"],
             match: (e) => /^(\xaf\\_\(\u30c4\)_\/\xaf)/.exec(e),
             parse: (e) => ({ type: "text", content: e[1] }),
@@ -414,7 +414,7 @@ let eo = {
             parse: (e, t, n) => ({ lang: e[1] ?? "", content: e[2] ?? "", inQuote: n.inQuote || n.formatInline || !1 }),
         },
         roleMention: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => /^<@&(\d+)>/.exec(e),
             parse(e, t, n) {
@@ -427,7 +427,7 @@ let eo = {
                               ? E.A.getGuild(el(n.channelId))
                               : null,
                     s = null != a ? _.A.getRole(a.id, r) : null;
-                if (null == s) return { type: "text", content: `@${b.intl.string(b.t["YV4F/n"])}` };
+                if (null == s) return { type: "text", content: `@${D.intl.string(D.t["YV4F/n"])}` };
                 let l = (0, d.aF)(a?.id, s) && !(0, o.Qv)(s);
                 return {
                     type: "mention",
@@ -450,7 +450,7 @@ let eo = {
             },
         },
         mention: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<", "@"],
             match(e) {
                 let t = /^<@!?(\d+)>|^(@(?:everyone|here))/.exec(e);
@@ -465,14 +465,14 @@ let eo = {
                           let n,
                               i,
                               { fullMatch: r, id: a, everyoneOrHere: s } = e,
-                              l = A.default.getUser(a),
-                              o = u.A.getChannel(t.channelId);
+                              l = f.default.getUser(a),
+                              o = c.A.getChannel(t.channelId);
                           null != l &&
                               ((i = l.id),
                               (n = l.toString()),
-                              null != o && (n = f.Ay.getNickname(o.getGuildId(), t.channelId, l) ?? h.Ay.getName(l)));
-                          let d = null != a && D.Ut1.test(a.trim()),
-                              c = d && t.unknownUserMentionPlaceholder ? `@${b.intl.string(b.t.sKdZ6U)}` : r;
+                              null != o && (n = A.Ay.getNickname(o.getGuildId(), t.channelId, l) ?? h.Ay.getName(l)));
+                          let d = null != a && b.Ut1.test(a.trim()),
+                              u = d && t.unknownUserMentionPlaceholder ? `@${D.intl.string(D.t.sKdZ6U)}` : r;
                           return {
                               type: "mention",
                               userId: i,
@@ -481,12 +481,12 @@ let eo = {
                               guildId: o?.getGuildId(),
                               parsedUserId: d ? a : null,
                               roleName: s,
-                              content: [{ type: "text", content: null != n ? `@${n}` : c }],
+                              content: [{ type: "text", content: null != n ? `@${n}` : u }],
                           };
                       })({ fullMatch: e[0], id: e[1], everyoneOrHere: e[2] }, n),
         },
         silentPrefix: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["@"],
             match: (e, t, n) => (null == n || "" === n ? /^(@silent(?![^\s]))/.exec(e) : null),
             parse: function (e) {
@@ -533,7 +533,7 @@ let eo = {
             parse: (e) => ({ type: "gameMention", gameId: e[1] }),
         },
         emoji: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: [":"],
             match(e) {
                 let t = l.Ay.EMOJI_NAME_RE.exec(e);
@@ -545,19 +545,19 @@ let eo = {
             },
         },
         soundboard: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
-            match: (e) => c.ds.exec(e),
-            parse: (e, t, n) => (0, c.Ay)(e, n),
+            match: (e) => u.ds.exec(e),
+            parse: (e, t, n) => (0, u.Ay)(e, n),
         },
         customEmoji: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
             match: (e) => /^<a?:(\w+):(\d+)>/.exec(e),
             parse: (e) => ({ type: "text", content: `:${e[1]}:` }),
         },
         timestamp: {
-            order: y.Ay.order - 1,
+            order: L.Ay.order - 1,
             requiredFirstCharacters: ["<"],
             match: (e) => J.l9.exec(e),
             parse(e) {
@@ -573,15 +573,15 @@ let eo = {
             parse: s().defaultRules.u.parse,
         },
         spoiler: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["|"],
-            match: (e) => D.VFs.exec(e),
+            match: (e) => b.VFs.exec(e),
             parse: (e, t, n) => ({ content: t(e[1], n), channelId: n.channelId }),
         },
         staticRouteLink: {
-            order: y.Ay.order,
+            order: L.Ay.order,
             requiredFirstCharacters: ["<"],
-            match: (e) => D.P0V.exec(e),
+            match: (e) => b.P0V.exec(e),
             parse(e, t, n) {
                 let [, i, r] = e,
                     a = n.guildId ?? el(n.channelId) ?? void 0,
@@ -607,8 +607,8 @@ let eo = {
         subtext: $.A,
     },
     ed = (0, Z.A)([eo, q]),
-    ec = r().omit(ed, ["inlineCode", "codeBlock", "br", "blockQuote", "subtext", "soundboard"]),
-    eu = r().omit(ed, [
+    eu = r().omit(ed, ["inlineCode", "codeBlock", "br", "blockQuote", "subtext", "soundboard"]),
+    ec = r().omit(ed, [
         "inlineCode",
         "codeBlock",
         "br",
@@ -652,8 +652,8 @@ let eo = {
         ]),
         ["blockQuote", "codeBlock", "br"],
     ),
-    eA = r().omit(ed, ["codeBlock", "br", "blockQuote"]),
-    ef = r().omit(ed, [
+    ef = r().omit(ed, ["codeBlock", "br", "blockQuote"]),
+    eA = r().omit(ed, [
         "codeBlock",
         "br",
         "attachmentLink",
@@ -666,7 +666,10 @@ let eo = {
     ]),
     eh = r().omit(ed, ["codeBlock", "blockQuote", "br"]),
     eI = r().omit(ed, ["codeBlock", "br", "inlineCode"]),
-    ep = r().pick(ed, ["escape", "emoticon", "text", "strong", "em", "u", "s", "inlineCode", "timestamp"]);
+    ep = {
+        ...r().pick(ed, ["escape", "emoticon", "text", "strong", "em", "u", "s", "inlineCode", "timestamp"]),
+        emoji: { ...ed.emoji, match: (e, t, n) => (t.nested ? ed.emoji.match(e, t, n) : null) },
+    };
 function em(e, t) {
     return 0 === e.length || 0 === t || "" === e.charAt(t - 1).trim();
 }
@@ -711,13 +714,13 @@ let eT = (0, Z.A)([
     ]),
     eS = {
         RULES: ed,
-        CHANNEL_TOPIC_RULES: ec,
-        VOICE_CHANNEL_STATUS_RULES: eu,
+        CHANNEL_TOPIC_RULES: eu,
+        VOICE_CHANNEL_STATUS_RULES: ec,
         EMBED_TITLE_RULES: e_,
         INLINE_REPLY_RULES: eE,
-        GUILD_VERIFICATION_FORM_RULES: eA,
+        GUILD_VERIFICATION_FORM_RULES: ef,
         GUILD_EVENT_RULES: eh,
-        PROFILE_BIO_RULES: ef,
+        PROFILE_BIO_RULES: eA,
         AUTO_MODERATION_SYSTEM_MESSAGE_RULES: eT,
         NATIVE_SEARCH_RESULT_LINK_RULES: eI,
         POLL_RULES: ep,

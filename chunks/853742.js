@@ -5,22 +5,22 @@ var i = n(149468),
     l = n(734057),
     o = n(31717),
     d = n(129230),
-    c = n(723702),
-    u = n(969043),
+    u = n(723702),
+    c = n(969043),
     _ = n(768953),
     E = n(944279),
-    A = n(652215);
+    f = n(652215);
 n.d(
     t,
     {},
     {
         Bd: function (e) {
             let { forumDemoId: t } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_UPSELL_MODAL_CLICKED, { forum_demo_id: t });
+            i.Ay.trackWithMetadata(f.HAw.FORUM_UPSELL_MODAL_CLICKED, { forum_demo_id: t });
         },
         Cd: function (e) {
             let { guildId: t, channelId: n, sortOrder: r } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_POSTS_SORTED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_POSTS_SORTED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -30,12 +30,12 @@ n.d(
             });
         },
         El: function () {
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_ENABLE_AUTOMOD_CLICKED);
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_ENABLE_AUTOMOD_CLICKED);
         },
         Lj: function (e) {
             let { guildId: t, channelId: n, postId: r, applicationId: a, voiceChatEnabled: s } = e;
             function l() {
-                i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_POST_CREATED, {
+                i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_POST_CREATED, {
                     ...(0, E.$L)({ channelId: r }),
                     guild_id: t,
                     channel_id: n,
@@ -43,11 +43,11 @@ n.d(
                     voice_chat_enabled: s,
                 });
             }
-            u.A.isLoading(r) ? u.A.addConditionalChangeListener(() => !!u.A.isLoading(r) || (l(), !1)) : l();
+            c.A.isLoading(r) ? c.A.addConditionalChangeListener(() => !!c.A.isLoading(r) || (l(), !1)) : l();
         },
         Ml: function (e) {
             let { guildId: t, channelId: n, postId: r, location: a } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_POST_CLICKED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_POST_CLICKED, {
                 ...(0, E.$L)({ channelId: r }),
                 guild_id: t,
                 channel_id: n,
@@ -57,18 +57,18 @@ n.d(
         },
         OG: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.THREAD_CREATION_STARTED, {
+            i.Ay.trackWithMetadata(f.HAw.THREAD_CREATION_STARTED, {
                 ...(0, r.C)(l.A.getChannel(n)),
                 channel_id: n,
                 guild_id: t,
             });
         },
         Q_: function () {
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_ENABLE_PREVIEW_CLICKED);
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_ENABLE_PREVIEW_CLICKED);
         },
         Sc: function (e) {
             let { guildId: t, channelId: n, numSearchResults: r } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_SEARCHED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_SEARCHED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -77,7 +77,7 @@ n.d(
         },
         UA: function (e) {
             let { guildId: t, channelId: n, tagId: r, filterTagIds: a, added: s, location: l } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_TAG_FILTER_CLICKED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_TAG_FILTER_CLICKED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -89,7 +89,7 @@ n.d(
         },
         Z_: function (e) {
             let { guildId: t, channelId: n, sessionId: r, postIds: a, additionalTimes: s } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_SEEN_BATCH, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_SEEN_BATCH, {
                 ...(0, E.fO)({ channelId: n, sessionId: r }),
                 guild_id: t,
                 channel_id: n,
@@ -104,11 +104,11 @@ n.d(
             let a = o.A.getThreadSettings(n),
                 s = r.template?.trim(),
                 d = o.A.getDraft(n, o.C.FirstThreadMessage),
-                c = null == d || 0 === d.length || d?.trim() === s,
-                u = a?.appliedTags == null || a?.appliedTags?.size === 0,
+                u = null == d || 0 === d.length || d?.trim() === s,
+                c = a?.appliedTags == null || a?.appliedTags?.size === 0,
                 _ = a?.name == null || a?.name?.trim()?.length === 0;
-            (c && u && _) ||
-                i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_NEW_POST_DRAFT_CREATED, {
+            (u && c && _) ||
+                i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_NEW_POST_DRAFT_CREATED, {
                     ...(0, E.fO)({ channelId: n }),
                     guild_id: t,
                     channel_id: n,
@@ -125,7 +125,7 @@ n.d(
                 filterTagIds: s,
                 sortOrder: o,
             } = e;
-            d.default.track(A.HAw.FORUM_CHANNEL_MORE_POSTS_LOADED, {
+            d.default.track(f.HAw.FORUM_CHANNEL_MORE_POSTS_LOADED, {
                 ...(0, i.H$)(t),
                 ...(0, i.dI)(l.A.getChannel(n)),
                 ...(0, E.fO)({ channelId: n }),
@@ -140,7 +140,7 @@ n.d(
         },
         ad: function (e) {
             let { guildId: t, channelId: n, forumLayout: r } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_LAYOUT_UPDATED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_LAYOUT_UPDATED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -149,11 +149,11 @@ n.d(
         },
         bh: function (e) {
             let { onboardingCTA: t } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_ONBOARDING_CLICKED, { onboarding_cta_type: t });
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_ONBOARDING_CLICKED, { onboarding_cta_type: t });
         },
         hT: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_SEARCH_CLEARED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_SEARCH_CLEARED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -161,15 +161,15 @@ n.d(
         },
         jC: function (e) {
             let { postId: t, location: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_POST_LINK_COPIED, { forum_post_id: t, location: n });
+            i.Ay.trackWithMetadata(f.HAw.FORUM_POST_LINK_COPIED, { forum_post_id: t, location: n });
         },
         jh: function (e) {
             let { added: t } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_CLICKED, { added: t });
+            i.Ay.trackWithMetadata(f.HAw.FORUM_ADD_MEDIA_TO_ORIGINAL_POST_CLICKED, { added: t });
         },
         jr: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_CREATE_NEW_POST_CLICKED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_CREATE_NEW_POST_CLICKED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -177,7 +177,7 @@ n.d(
         },
         pO: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_SCROLLED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_SCROLLED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
@@ -185,39 +185,39 @@ n.d(
         },
         py: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_NEW_POST_DRAFT_CLEARED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_NEW_POST_DRAFT_CLEARED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
             });
         },
         rH: function (e) {
-            (i.Ay.trackWithMetadata(A.HAw.CHANNEL_OPENED, {
+            (i.Ay.trackWithMetadata(f.HAw.CHANNEL_OPENED, {
                 ...(0, i.H$)(e.guild_id),
                 ...(0, i.dI)(e),
                 ...(0, r.C)(e, !0),
                 ...(0, a.q)(e.id),
                 channel_view: "Split View",
-                platform: (0, c.uo)(),
+                platform: (0, u.uo)(),
             }),
                 (0, s.A)({ channelId: e.id }));
         },
         ri: function (e) {
             let { isMobile: t } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_MEDIA_UPLOADER_CLICKED, { is_mobile: t });
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_MEDIA_UPLOADER_CLICKED, { is_mobile: t });
         },
         sB: function (e) {
             let { guildId: t, channelId: n } = e;
-            i.Ay.trackWithMetadata(A.HAw.FORUM_CHANNEL_CREATE_NEW_POST_KEYBIND_USED, {
+            i.Ay.trackWithMetadata(f.HAw.FORUM_CHANNEL_CREATE_NEW_POST_KEYBIND_USED, {
                 ...(0, E.fO)({ channelId: n }),
                 guild_id: t,
                 channel_id: n,
             });
         },
         zd: function () {
-            i.Ay.trackWithMetadata(A.HAw.OPEN_MODAL, {
+            i.Ay.trackWithMetadata(f.HAw.OPEN_MODAL, {
                 type: "Forum Channel Upsell Modal",
-                location: { section: A.JJy.CHANNEL_WELCOME_CTA },
+                location: { section: f.JJy.CHANNEL_WELCOME_CTA },
             });
         },
     },

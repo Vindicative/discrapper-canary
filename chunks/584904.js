@@ -10,8 +10,8 @@ var i = e(503698),
     d = e(939496),
     A = e(518477),
     x = e(996988),
-    m = e(792996),
-    f = e(260155);
+    m = e(146587),
+    g = e(260155);
 e.d(
     n,
     {},
@@ -21,7 +21,7 @@ e.d(
                     children: n,
                     className: e,
                     profileModalScrollTarget: i,
-                    onAction: g,
+                    onAction: f,
                     onClose: p,
                     "aria-labelledby": _,
                     ref: I,
@@ -29,29 +29,29 @@ e.d(
                 } = t,
                 { themeType: T } = (0, d.E)(),
                 { analyticsLocations: N } = (0, s.Ay)(),
-                { context: h } = (0, o.NJ)();
-            return T === x.d.MODAL || T === x.d.MODAL_V2 || h?.userId == null
+                { context: C } = (0, o.NJ)();
+            return T === x.d.MODAL_V2 || C?.userId == null
                 ? (0, l.jsx)("article", {
                       "aria-labelledby": _,
-                      children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(f.Nr, e), ...E, children: n }),
+                      children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(g.Nr, e), ...E, children: n }),
                   })
                 : (0, l.jsx)("article", {
                       "aria-labelledby": _,
                       children: (0, l.jsx)(r.s, {
-                          className: f.OV,
+                          className: g.OV,
                           "aria-label": m.intl.string(m.t.pD1L1u),
                           focusProps: { ringTarget: I },
                           onClick: () => {
-                              (g?.({ action: "PRESS_CARD" }),
+                              (f?.({ action: "PRESS_CARD" }),
                                   (0, c.openUserProfileModal)({
                                       tabSection: A.RP.ACTIVITY,
                                       sourceAnalyticsLocations: N,
                                       scrollTarget: i,
-                                      ...h,
+                                      ...C,
                                   }),
                                   p?.());
                           },
-                          children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(f.Nr, e), ...E, children: n }),
+                          children: (0, l.jsx)(u.A.Overlay, { ref: I, className: a()(g.Nr, e), ...E, children: n }),
                       }),
                   });
         },

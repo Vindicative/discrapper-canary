@@ -1,42 +1,42 @@
 n.d(t, {
     fE: () => eC,
-    M2: () => ef,
+    M2: () => eA,
     uK: () => eT,
     r6: () => eg,
-    IV: () => ey,
+    IV: () => eL,
     tc: () => eN,
     ey: () => eS,
     u6: () => K,
     Z9: () => w,
     im: () => Y,
     TD: () => G,
-    A8: () => z,
+    A8: () => X,
     $M: () => q,
     u1: () => $,
     YJ: () => U,
     IC: () => j,
     jV: () => Q,
-    bw: () => X,
+    bw: () => z,
     Ky: () => e_,
     JQ: () => er,
     ZK: () => eh,
     ne: () => M,
-    J0: () => L,
-    xe: () => eL,
-    jZ: () => eD,
-    I8: () => eu,
+    J0: () => y,
+    xe: () => ey,
+    jZ: () => eb,
+    I8: () => ec,
     TK: () => ed,
     Gr: () => el,
     $o: () => es,
-    hP: () => ec,
+    hP: () => eu,
     YP: () => eo,
-    Oj: () => eA,
+    Oj: () => ef,
     LD: () => eE,
     re: () => eR,
-    jf: () => y,
+    jf: () => L,
     _D: () => eP,
     x: () => eM,
-    uZ: () => eb,
+    uZ: () => eD,
     QP: () => ep,
     Ze: () => ev,
     hr: () => H,
@@ -52,12 +52,12 @@ var i = n(536637),
     l = n(627784),
     o = n(136857),
     d = n(202613),
-    c = n(615405),
-    u = n(166403),
+    u = n(615405),
+    c = n(166403),
     _ = n(129230),
     E = n(949192),
-    A = n(448645),
-    f = n(107351),
+    f = n(927578),
+    A = n(107351),
     h = n(643909),
     I = n(284009),
     p = n.n(I),
@@ -66,7 +66,7 @@ var i = n(536637),
     T = n(295562),
     S = n(708146),
     N = n(652215),
-    C = n(792996);
+    C = n(146587);
 async function O(e) {
     try {
         return (
@@ -93,14 +93,14 @@ async function O(e) {
     }
 }
 let R = new Set(["setup_intent_authentication_failure", "payment_intent_authentication_failure"]);
-function L(e, t, n) {
+function y(e, t, n) {
     let i,
         {
             defaultErrorMessage: r = C.intl.string(C.t.khEaRI),
             captureException: a = !0,
             selectedElementType: o = null,
             tags: d,
-            extra: c,
+            extra: u,
         } = null != n ? n : {};
     if ((0, E.Lt)(t)) {
         let n = null != t.message ? `${r}: ${t.message}` : r;
@@ -119,16 +119,16 @@ function L(e, t, n) {
             (i = new l.Ey(n)));
     } else i = t instanceof l.Ey ? t : new l.Ey("string" == typeof t ? r : t);
     s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_CREATE_FAIL", error: i });
-    let u = { site: e, selectedElementType: o, tags: d, extra: c };
-    return a ? S.r.report(u, t, { failure_message: i.message }) : new S.r(u, t);
+    let c = { site: e, selectedElementType: o, tags: d, extra: u };
+    return a ? S.r.report(c, t, { failure_message: i.message }) : new S.r(c, t);
 }
-async function y(e) {
+async function L(e) {
     let {
         body: { state: t },
     } = await a.Bo.post({ url: N.Rsh.BILLING_POPUP_BRIDGE(e), oldFormErrors: !0, rejectWithError: !0 });
     return (s.h.dispatch({ type: "BILLING_POPUP_BRIDGE_STATE_UPDATE", state: t, paymentSourceType: e }), t);
 }
-async function D(e, t, n, i) {
+async function b(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
     s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_CREATE_START" });
     try {
@@ -168,14 +168,14 @@ async function D(e, t, n, i) {
         );
     }
 }
-var b = n(219538),
+var D = n(219538),
     v = n(818348);
 let P = new m.A("BillingPaymentGatewayActionCreators.tsx");
 function M(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
         i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : C.intl.string(C.t.khEaRI);
-    return L("payment_method_confirmation", e, {
+    return y("payment_method_confirmation", e, {
         captureException: t,
         defaultErrorMessage: i,
         selectedElementType: n,
@@ -183,53 +183,53 @@ function M(e) {
     });
 }
 async function U(e, t) {
-    if (null == e || null == t) throw L("payment_method_confirmation", "Stripe or elements not loaded");
+    if (null == e || null == t) throw y("payment_method_confirmation", "Stripe or elements not loaded");
     let n = t.getElement(h.CardNumberElement);
-    if (null == n) throw L("payment_method_confirmation", "Unable to load card elements from Stripe");
+    if (null == n) throw y("payment_method_confirmation", "Unable to load card elements from Stripe");
     let { token: i, error: r } = await e.createToken(n);
-    if (null != r) throw L("payment_method_confirmation", r);
-    if (null == i) throw L("payment_method_confirmation", "token not available with successful stripe call");
+    if (null != r) throw y("payment_method_confirmation", r);
+    if (null == i) throw y("payment_method_confirmation", "token not available with successful stripe call");
     return i.id;
 }
 async function w(e, t, n, i) {
-    if (null == e) throw L("payment_method_confirmation", "Stripe not loaded");
-    if (null == t) throw L("payment_method_confirmation", "Bank required for EPS");
-    let { email: r, name: a, line1: l, line2: o, city: d, state: c, postalCode: u, country: _ } = n;
-    if (null == a) throw L("payment_method_confirmation", "Name required for EPS");
+    if (null == e) throw y("payment_method_confirmation", "Stripe not loaded");
+    if (null == t) throw y("payment_method_confirmation", "Bank required for EPS");
+    let { email: r, name: a, line1: l, line2: o, city: d, state: u, postalCode: c, country: _ } = n;
+    if (null == a) throw y("payment_method_confirmation", "Name required for EPS");
     s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_CREATE_START" });
     let E = await O(n),
-        { paymentMethod: A, error: f } = await e.createPaymentMethod({
+        { paymentMethod: f, error: A } = await e.createPaymentMethod({
             type: "eps",
             eps: { bank: t },
             billing_details: {
-                address: { line1: l, line2: o, city: d, state: c, postal_code: u, country: _ },
+                address: { line1: l, line2: o, city: d, state: u, postal_code: c, country: _ },
                 name: a,
                 email: r,
             },
         });
-    if (null != f) throw L("payment_method_confirmation", f);
-    if (null == A) throw L("payment_method_confirmation", "paymentMethod not available with successful stripe call");
-    return D(N.kM_.STRIPE, A.id, n, { billingAddressToken: E, analyticsLocation: i, bank: t });
+    if (null != A) throw y("payment_method_confirmation", A);
+    if (null == f) throw y("payment_method_confirmation", "paymentMethod not available with successful stripe call");
+    return b(N.kM_.STRIPE, f.id, n, { billingAddressToken: E, analyticsLocation: i, bank: t });
 }
 async function G(e, t, n, i) {
-    if (null == e) throw L("payment_method_confirmation", "Stripe not loaded");
-    let { email: r, name: a, line1: l, line2: o, city: d, state: c, postalCode: u, country: _ } = n;
-    if (null == r) throw L("payment_method_confirmation", "Email required for Przelewy24");
+    if (null == e) throw y("payment_method_confirmation", "Stripe not loaded");
+    let { email: r, name: a, line1: l, line2: o, city: d, state: u, postalCode: c, country: _ } = n;
+    if (null == r) throw y("payment_method_confirmation", "Email required for Przelewy24");
     s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_CREATE_START" });
     let E = await O(n),
-        A = t.p24Bank,
-        { paymentMethod: f, error: h } = await e.createPaymentMethod({
+        f = t.p24Bank,
+        { paymentMethod: A, error: h } = await e.createPaymentMethod({
             type: "p24",
-            p24: { bank: A },
+            p24: { bank: f },
             billing_details: {
-                address: { line1: l, line2: o, city: d, state: c, postal_code: u, country: _ },
+                address: { line1: l, line2: o, city: d, state: u, postal_code: c, country: _ },
                 name: a,
                 email: r,
             },
         });
-    if (null != h) throw L("payment_method_confirmation", h);
-    if (null == f) throw L("payment_method_confirmation", "paymentMethod not available with successful stripe call");
-    return D(N.kM_.STRIPE, f.id, n, { billingAddressToken: E, analyticsLocation: i, bank: A });
+    if (null != h) throw y("payment_method_confirmation", h);
+    if (null == A) throw y("payment_method_confirmation", "paymentMethod not available with successful stripe call");
+    return b(N.kM_.STRIPE, A.id, n, { billingAddressToken: E, analyticsLocation: i, bank: f });
 }
 function x(e, t, n) {
     if (null != t) throw n(t);
@@ -276,13 +276,13 @@ async function H(e, t) {
 async function j(e) {
     let { stripePaymentMethodId: t, billingAddress: n, analyticsLocation: i } = e,
         r = await O(n);
-    return D(N.kM_.STRIPE, t, n, { billingAddressToken: r, analyticsLocation: i });
+    return b(N.kM_.STRIPE, t, n, { billingAddressToken: r, analyticsLocation: i });
 }
 let W = new Set([v.he.CARD, v.he.PAYMENT_REQUEST]);
 async function Y() {
     let e;
     for (var t = arguments.length, n = Array(t), i = 0; i < t; i++) n[i] = arguments[i];
-    let [r, a, { billingAddress: l, paymentSourceType: o, lastConfirmedSetupIntentRef: d, createSetupIntent: c }, u] =
+    let [r, a, { billingAddress: l, paymentSourceType: o, lastConfirmedSetupIntentRef: d, createSetupIntent: u }, c] =
         n;
     if (null == r) throw M("Stripe not loaded", !0);
     if (null == a) throw M("Stripe Elements not loaded", !0);
@@ -296,6 +296,7 @@ async function Y() {
         null != t
             ? (e = { setupIntent: t, error: void 0 })
             : (o === v.he.CARD && B.hasCreatedPaymentMethod && (await V(r, a, o)),
+              k(a, o),
               (e = await r.confirmSetup({ redirect: "if_required", elements: a })));
         let n = e.error;
         if (
@@ -309,14 +310,16 @@ async function Y() {
                 setupIntentStatus: n.setup_intent.status,
                 paymentSourceType: o,
             });
-            let { client_secret: t } = await c();
+            let { client_secret: t } = await u();
             (k(a, o),
                 await F(a, o),
+                k(a, o),
                 (e = await r.confirmSetup({ redirect: "if_required", clientSecret: t, elements: a })));
         }
         let { setupIntent: i } = x(e.setupIntent, e.error, (e) => M(e, !0, o));
         ((d.current = i), (E = i.payment_method));
     } else {
+        k(a, o);
         let { paymentMethod: t } = await V(r, a, o);
         if (((E = t.id), o === v.he.PIX)) {
             let n = t.billing_details;
@@ -324,7 +327,7 @@ async function Y() {
             e = { taxId: n.tax_id };
         }
     }
-    return D(N.kM_.STRIPE, E, l, { billingAddressToken: _, analyticsLocation: u, pix: e });
+    return b(N.kM_.STRIPE, E, l, { billingAddressToken: _, analyticsLocation: c, pix: e });
 }
 async function K(e) {
     let {
@@ -335,72 +338,72 @@ async function K(e) {
         token: a,
         confirmedPaymentMethodId: l,
     } = e;
-    if (null == t || null == a) throw L("payment_method_confirmation", "Stripe or token not loaded");
+    if (null == t || null == a) throw y("payment_method_confirmation", "Stripe or token not loaded");
     s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_CREATE_START" });
     let o = await O(n),
         d = l;
     if (null == d) {
         let e = null;
         try {
-            e = (await (0, b.r)()).client_secret;
+            e = (await (0, D.r)()).client_secret;
         } catch (e) {
-            throw L("payment_method_confirmation", e);
+            throw y("payment_method_confirmation", e);
         }
         let i = g._Z(n),
             { setupIntent: s, error: l } = await t.confirmCardSetup(e, {
                 payment_method: { card: { token: a }, billing_details: i },
             }),
-            { setupIntent: o } = x(s, l, (e) => L("payment_method_confirmation", e));
+            { setupIntent: o } = x(s, l, (e) => y("payment_method_confirmation", e));
         r((d = o.payment_method));
     }
-    return D(N.kM_.STRIPE, d, n, { billingAddressToken: o, analyticsLocation: i });
+    return b(N.kM_.STRIPE, d, n, { billingAddressToken: o, analyticsLocation: i });
 }
 function $(e, t, n) {
-    return D(N.kM_.BRAINTREE, e, t, { analyticsLocation: n });
+    return b(N.kM_.BRAINTREE, e, t, { analyticsLocation: n });
 }
-async function X(e, t, n, i) {
-    if (null == e) throw L("payment_method_confirmation", "Stripe not loaded");
+async function z(e, t, n, i) {
+    if (null == e) throw y("payment_method_confirmation", "Stripe not loaded");
     let r = await O(t),
-        { name: a, line1: s, line2: l, city: o, state: d, postalCode: c, country: u } = t,
+        { name: a, line1: s, line2: l, city: o, state: d, postalCode: u, country: c } = t,
         _ = v.kv.get(n);
     p()(null != _, "unsupported payment method type");
-    let { paymentMethod: E, error: A } = await e.createPaymentMethod({
+    let { paymentMethod: E, error: f } = await e.createPaymentMethod({
         type: _,
-        billing_details: { address: { line1: s, line2: l, city: o, state: d, postal_code: c, country: u }, name: a },
+        billing_details: { address: { line1: s, line2: l, city: o, state: d, postal_code: u, country: c }, name: a },
     });
-    if (null != A) throw L("payment_method_confirmation", A);
+    if (null != f) throw y("payment_method_confirmation", f);
     if (null == E)
-        throw L("payment_method_confirmation", "stripePaymentMethod not available with successful stripe call");
-    return D(N.kM_.STRIPE, E.id, t, { billingAddressToken: r, analyticsLocation: i });
+        throw y("payment_method_confirmation", "stripePaymentMethod not available with successful stripe call");
+    return b(N.kM_.STRIPE, E.id, t, { billingAddressToken: r, analyticsLocation: i });
 }
-async function z(e, t, n) {
+async function X(e, t, n) {
     let i = await O(e),
         r = { type: v.Kc.get(t) };
-    return D(N.kM_.ADYEN, JSON.stringify(r), e, { billingAddressToken: i, analyticsLocation: n });
+    return b(N.kM_.ADYEN, JSON.stringify(r), e, { billingAddressToken: i, analyticsLocation: n });
 }
 async function q(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
         s = await O(e),
         l = { type: v.Kc.get(t), ...(i?.paymentMethod ?? {}) },
-        d = await y(t),
-        c = (0, a.TP)() + N.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(t, d ?? "", "success");
+        d = await L(t),
+        u = (0, a.TP)() + N.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(t, d ?? "", "success");
     try {
         return {
-            paymentSource: await D(
+            paymentSource: await b(
                 N.kM_.ADYEN,
                 JSON.stringify(l),
                 e,
-                { billingAddressToken: s, analyticsLocation: n, returnUrl: c },
+                { billingAddressToken: s, analyticsLocation: n, returnUrl: u },
                 r,
             ),
             redirectConfirmation: !1,
         };
     } catch (t) {
-        var u;
+        var c;
         if (t.code !== o.tG.CONFIRMATION_REQUIRED) throw t;
         let e = t.fields.adyen_redirect_url;
-        if (null == e) throw L("payment_method_confirmation", "redirect url cannot be null on a redirect for adyen.");
-        return ((u = e), window.open(u), { redirectConfirmation: !0 });
+        if (null == e) throw y("payment_method_confirmation", "redirect url cannot be null on a redirect for adyen.");
+        return ((c = e), window.open(c), { redirectConfirmation: !0 });
     }
 }
 function Q(e) {
@@ -410,43 +413,43 @@ function Q(e) {
         if (N.DYY.has(e.type)) return null;
         let t = await g.Cv();
         if (null == t) throw new l.Ey("Stripe not loaded", l.Ey.ErrorCodes.UNKNOWN);
-        let { email: n, name: i, line1: r, line2: a, city: s, state: o, postalCode: d, country: c } = e.billingAddress,
-            u = {
+        let { email: n, name: i, line1: r, line2: a, city: s, state: o, postalCode: d, country: u } = e.billingAddress,
+            c = {
                 billing_details: {
-                    address: { line1: r, line2: a, city: s, state: o, postal_code: d, country: c },
+                    address: { line1: r, line2: a, city: s, state: o, postal_code: d, country: u },
                     name: i,
                 },
             };
         switch (e.type) {
             case v.he.GIROPAY:
-                u.type = "giropay";
+                c.type = "giropay";
                 break;
             case v.he.SOFORT:
-                ((u.type = "sofort"), (u.sofort = { country: c ?? "" }), (u.billing_details.email = n));
+                ((c.type = "sofort"), (c.sofort = { country: u ?? "" }), (c.billing_details.email = n));
                 break;
             case v.he.BANCONTACT:
-                u.type = "bancontact";
+                c.type = "bancontact";
                 break;
             case v.he.IDEAL:
-                ((u.type = "ideal"), (u.ideal = { bank: e.bank }));
+                ((c.type = "ideal"), (c.ideal = { bank: e.bank }));
                 break;
             case v.he.PRZELEWY24:
                 if (null == e.bank)
                     throw new l.Ey("p24 missing bank information", l.Ey.ErrorCodes.UNKNOWN_PAYMENT_SOURCE);
-                ((u.type = "p24"), (u.p24 = { bank: e.bank }), (u.billing_details.email = e.email));
+                ((c.type = "p24"), (c.p24 = { bank: e.bank }), (c.billing_details.email = e.email));
                 break;
             case v.he.EPS:
                 if (null == e.bank)
                     throw new l.Ey("EPS missing bank information", l.Ey.ErrorCodes.UNKNOWN_PAYMENT_SOURCE);
-                ((u.type = "eps"), (u.eps = { bank: e.bank }));
+                ((c.type = "eps"), (c.eps = { bank: e.bank }));
                 break;
             case v.he.PIX:
-                ((u.type = "pix"),
-                    (u.billing_details.email = e.email),
-                    (u.billing_details.tax_id = e.pixMetadata?.taxId));
+                ((c.type = "pix"),
+                    (c.billing_details.email = e.email),
+                    (c.billing_details.tax_id = e.pixMetadata?.taxId));
         }
-        p()(null != u.type, "unsupported payment method type");
-        let { paymentMethod: _, error: E } = await t.createPaymentMethod(u);
+        p()(null != c.type, "unsupported payment method type");
+        let { paymentMethod: _, error: E } = await t.createPaymentMethod(c);
         if (null != E || null == _)
             throw new l.Ey(
                 `Unable to create payment source token: code: ${E?.code} message: ${E?.message}`,
@@ -480,7 +483,7 @@ let J = {
             constructStripeConfirmPaymentHandler: (e) => {
                 let { paymentSource: t, stripe: n } = e;
                 if (null == t.bank)
-                    throw L("payment_confirmation", `PaymentSource (${t.id}) missing bank info for p24.`);
+                    throw y("payment_confirmation", `PaymentSource (${t.id}) missing bank info for p24.`);
                 let i = { p24: { bank: t.bank }, billing_details: { name: t.billingAddress.name, email: t.email } };
                 return { stripeConfirmPayment: n.confirmP24Payment, paymentMethod: i };
             },
@@ -498,7 +501,7 @@ let J = {
             constructStripeConfirmPaymentHandler: (e) => {
                 let { paymentSource: t, stripe: n } = e;
                 if (null == t.bank)
-                    throw L("payment_confirmation", `PaymentSource (${t.id}) missing bank info for EPS.`);
+                    throw y("payment_confirmation", `PaymentSource (${t.id}) missing bank info for EPS.`);
                 let i = { eps: { bank: t.bank }, billing_details: { name: t.billingAddress.name } };
                 return { stripeConfirmPayment: n.confirmEpsPayment, paymentMethod: i };
             },
@@ -520,7 +523,7 @@ let J = {
             confirmationType: "stripe_direct_confirmation",
             constructStripeConfirmPaymentHandler: (e) => {
                 let { stripe: t, paymentMethodId: n } = e;
-                if (null == n) throw L("payment_confirmation", "On a sepa payment payment method id cannot be null");
+                if (null == n) throw y("payment_confirmation", "On a sepa payment payment method id cannot be null");
                 return { stripeConfirmPayment: t.confirmSepaDebitPayment, paymentMethod: n };
             },
         },
@@ -552,12 +555,12 @@ class et extends ee {
     handlerRegistry;
     constructor(e, t) {
         var n;
-        if (null == e) throw L("payment_confirmation", "Payment source cannot be null on a redirect.");
+        if (null == e) throw y("payment_confirmation", "Payment source cannot be null on a redirect.");
         if ((super(e, t), (n = this.paymentSourceType), N.CmT.has(n) && n in J))
             this.handlerRegistry = J[this.paymentSourceType];
         else if (this.paymentSourceType in Z) this.handlerRegistry = Z[this.paymentSourceType];
         else
-            throw L(
+            throw y(
                 "payment_confirmation",
                 "Invalid Payment Source Type - redirect or direct confirmation handlers not found.",
             );
@@ -567,7 +570,7 @@ class et extends ee {
             n = this.stripeByMerchantAccountId.get(t);
         if (null != n) return n;
         let i = await g.Cv(e);
-        if (null == i) throw L("payment_confirmation", "Stripe cannot be null on a redirect.");
+        if (null == i) throw y("payment_confirmation", "Stripe cannot be null on a redirect.");
         return (this.stripeByMerchantAccountId.set(t, i), i);
     }
     getPaymentIntentInfo() {
@@ -581,7 +584,7 @@ class et extends ee {
                 paymentSource: this.paymentSource,
                 paymentMethodId: i,
             }),
-            { paymentIntent: d, error: c } = await l(
+            { paymentIntent: d, error: u } = await l(
                 t,
                 {
                     payment_method: o,
@@ -591,15 +594,15 @@ class et extends ee {
                 },
                 { handleActions: !1 },
             );
-        if (null != c) throw L("payment_confirmation", c);
-        if (null == d) throw L("payment_confirmation", "paymentIntent not available with successful api call");
+        if (null != u) throw y("payment_confirmation", u);
+        if (null == d) throw y("payment_confirmation", "paymentIntent not available with successful api call");
         if (d.next_action?.redirect_to_url?.url == null)
-            throw L("payment_confirmation", "confirm payment did not return a redirect url");
+            throw y("payment_confirmation", "confirm payment did not return a redirect url");
         return d.next_action.redirect_to_url.url;
     }
     async confirmRedirectedPaymentSource(e) {
         let { clientSecret: t, paymentMethodId: n, merchantAccountId: i } = e,
-            r = await y(this.paymentSourceType),
+            r = await L(this.paymentSourceType),
             a = await this.getStripeRedirect({ clientSecret: t, state: r, paymentMethodId: n, merchantAccountId: i });
         this.performRedirect(a);
     }
@@ -616,13 +619,13 @@ class et extends ee {
                 paymentMethodId: n,
             }),
             { paymentIntent: o, error: d } = await a(t, { payment_method: s });
-        if (null != d) throw L("payment_confirmation", d);
-        if (null == o) throw L("payment_confirmation", "paymentIntent not available with successful stripe call");
+        if (null != d) throw y("payment_confirmation", d);
+        if (null == o) throw y("payment_confirmation", "paymentIntent not available with successful stripe call");
         return { pendingCustomerAction: l, customerActionCancelled: "requires_action" === o.status };
     }
     async confirmPayment() {
         let { clientSecret: e, paymentMethodId: t, merchantAccountId: n } = await this.getPaymentIntentInfo();
-        if (null == t) throw L("payment_confirmation", "payment method id cannot be null.");
+        if (null == t) throw y("payment_confirmation", "payment method id cannot be null.");
         if ("stripe_redirect_confirmation" === this.handlerRegistry.confirmationType)
             return (
                 await this.confirmRedirectedPaymentSource({
@@ -644,12 +647,12 @@ class et extends ee {
 }
 class en extends ee {
     constructor(e, t) {
-        if (null == e) throw L("payment_confirmation", "Payment source cannot be null on a redirect.");
+        if (null == e) throw y("payment_confirmation", "Payment source cannot be null on a redirect.");
         super(e, t);
     }
     handleAdyenConfirmation() {
         let e = this.payment.adyen_redirect_url;
-        if (null == e) throw L("payment_confirmation", "redirect url cannot be null on a redirect for adyen.");
+        if (null == e) throw y("payment_confirmation", "redirect url cannot be null on a redirect for adyen.");
         return N.CmT.has(this.paymentSource.type)
             ? (this.performRedirect(e), { redirectConfirmation: !0, redirectURL: e })
             : { redirectConfirmation: !1, redirectURL: e };
@@ -685,15 +688,15 @@ async function ea(e, t) {
                 },
                 rejectWithError: !1,
             }),
-            c = d.Ay.createFromServer(o.body);
-        s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_UPDATE_SUCCESS", paymentSource: c });
+            u = d.Ay.createFromServer(o.body);
+        s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_UPDATE_SUCCESS", paymentSource: u });
     } catch (t) {
         let e = (0, o.Wd)(t);
         throw (s.h.dispatch({ type: "BILLING_PAYMENT_SOURCE_UPDATE_FAIL", error: e }), e);
     }
 }
 async function es() {
-    if (!c.A.isPaymentSourceFetching)
+    if (!u.A.isPaymentSourceFetching)
         try {
             let e = a.Bo.get({ url: N.Rsh.BILLING_PAYMENT_SOURCES, oldFormErrors: !0, rejectWithError: !1 });
             s.h.dispatch({ type: "BILLING_PAYMENT_SOURCES_FETCH_START", request: e });
@@ -739,11 +742,11 @@ async function ed(e) {
     let t = await a.Bo.get({ url: N.Rsh.BILLING_PAYMENT(e), rejectWithError: !0 });
     return (s.h.dispatch({ type: "BILLING_PAYMENT_FETCH_SUCCESS", payment: t.body }), t);
 }
-async function ec() {
+async function eu() {
     s.h.dispatch({ type: "BILLING_SUBSCRIPTION_FETCH_START" });
     try {
         let e = ei.En.ADD_PERKS_IF_DETECTED,
-            t = u.A.getLastLazyPerkSync();
+            t = c.A.getLastLazyPerkSync();
         (null == t || r()().diff(t, "hours") >= 1) && ((e = ei.En.FULL_RESYNC), (t = r()()));
         let n = await a.Bo.get({
             url: N.Rsh.BILLING_SUBSCRIPTIONS,
@@ -759,28 +762,30 @@ async function ec() {
         throw (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_FETCH_FAIL" }), e);
     }
 }
-async function eu() {
-    s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START" });
-    try {
-        let e = await a.Bo.get({
-            url: N.Rsh.BILLING_SUBSCRIPTIONS,
-            query: { include_inactive: !0, limit: 2, exclude_unpaid_statuses: !0, subscription_type: v.rz.PREMIUM },
-            oldFormErrors: !0,
-            rejectWithError: !0,
-        });
-        return (
-            s.h.dispatch({
-                type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_SUCCESS",
-                subscription: e.body.length > 0 ? e.body[0] : null,
-            }),
-            s.h.dispatch({
-                type: "BILLING_PREVIOUS_PREMIUM_SUBSCRIPTION_FETCH_SUCCESS",
-                subscription: e.body.length > 1 ? e.body[1] : null,
-            }),
-            e
-        );
-    } catch (e) {
-        s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_FAIL" });
+async function ec() {
+    if (!c.A.getIsFetchingMostRecentSubscription()) {
+        s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START" });
+        try {
+            let e = await a.Bo.get({
+                url: N.Rsh.BILLING_SUBSCRIPTIONS,
+                query: { include_inactive: !0, limit: 2, exclude_unpaid_statuses: !0, subscription_type: v.rz.PREMIUM },
+                oldFormErrors: !0,
+                rejectWithError: !0,
+            });
+            return (
+                s.h.dispatch({
+                    type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_SUCCESS",
+                    subscription: e.body.length > 0 ? e.body[0] : null,
+                }),
+                s.h.dispatch({
+                    type: "BILLING_PREVIOUS_PREMIUM_SUBSCRIPTION_FETCH_SUCCESS",
+                    subscription: e.body.length > 1 ? e.body[1] : null,
+                }),
+                e
+            );
+        } catch (e) {
+            s.h.dispatch({ type: "BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_FAIL" });
+        }
     }
 }
 async function e_(e) {
@@ -790,17 +795,17 @@ async function e_(e) {
         trialId: i,
         code: r,
         currency: d,
-        metadata: c,
-        referralCode: u,
+        metadata: u,
+        referralCode: c,
         loadId: _,
         giftInfoOptions: h,
         expectedInvoicePrice: I,
         expectedRenewalPrice: p,
     } = e;
-    (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_START" }), (t = (0, A.qn)(t)));
+    (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_START" }), (t = (0, f.qn)(t)));
     let m = null;
     if (null != n && v.Kc.has(n.type)) {
-        let e = await y(n.type);
+        let e = await L(n.type);
         m = (0, a.TP)() + N.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(n.type, e ?? "", "success");
     }
     try {
@@ -817,10 +822,10 @@ async function e_(e) {
                 return_url: m,
                 code: r,
                 currency: null != n ? d : v.Yr.USD,
-                metadata: c,
+                metadata: u,
                 gateway_checkout_context: await (0, E.ob)(n),
-                purchase_token: (0, f.r)(),
-                referral_code: u,
+                purchase_token: (0, A.r)(),
+                referral_code: c,
                 load_id: _,
                 gift_info_options: h,
                 expected_invoice_price: I,
@@ -841,14 +846,14 @@ async function e_(e) {
         )
             throw e;
         if (!t.body.payment_id)
-            throw L("payment_confirmation", "payment id cannot be null on redirected confirmations.");
-        return eA(t.body, n);
+            throw y("payment_confirmation", "payment id cannot be null on redirected confirmations.");
+        return ef(t.body, n);
     }
 }
 async function eE(e, t, n, i, r) {
     let d = null;
     if (null != n && v.AD.has(n.type)) {
-        let e = await y(n.type);
+        let e = await L(n.type);
         d = (0, a.TP)() + N.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(n.type, e ?? "", "success");
     }
     try {
@@ -859,7 +864,7 @@ async function eE(e, t, n, i, r) {
                 payment_source_token: null != n ? await Q(n) : null,
                 return_url: d,
                 currency: i,
-                purchase_token: (0, f.r)(),
+                purchase_token: (0, A.r)(),
                 load_id: r,
             },
             oldFormErrors: !0,
@@ -874,14 +879,14 @@ async function eE(e, t, n, i, r) {
         if (e.code !== o.tG.CONFIRMATION_REQUIRED)
             throw (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_FAIL", loadId: r, error: e }), e);
         if (!t.body.payment_id)
-            throw L("payment_confirmation", "payment id cannot be null on redirected confirmations.");
-        return eA(t.body, n);
+            throw y("payment_confirmation", "payment id cannot be null on redirected confirmations.");
+        return ef(t.body, n);
     }
 }
-function eA(e, t) {
+function ef(e, t) {
     return null != t && v.Kc.has(t.type) ? new en(t, e).confirmPayment() : new et(t, e).confirmPayment();
 }
-async function ef(e, t, n) {
+async function eA(e, t, n) {
     s.h.dispatch({ type: "BILLING_SUBSCRIPTION_CANCEL_START" });
     try {
         let i = await a.Bo.del({
@@ -901,11 +906,11 @@ function eh(e, t) {
         e,
         { items: e.items },
         { amount: 0, currency: e.currency },
-        (0, A.UC)(e.items, e.currency, e.paymentSourceId),
+        (0, f.UC)(e.items, e.currency, e.paymentSourceId),
         t,
     );
 }
-async function eI(e, t, n, i, r, d, c) {
+async function eI(e, t, n, i, r, d, u) {
     s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_START" });
     try {
         let l = {
@@ -914,20 +919,20 @@ async function eI(e, t, n, i, r, d, c) {
             payment_source_token: null != t.paymentSource ? await Q(t.paymentSource) : null,
             currency: t.currency,
             gateway_checkout_context: await (0, E.ob)(t.paymentSource),
-            load_id: c,
+            load_id: u,
             pause_duration: t.pauseDuration,
-            purchase_token: (0, f.r)(),
+            purchase_token: (0, A.r)(),
             expected_invoice_price: n,
             expected_renewal_price: i,
         };
         if (null != t.paymentSource && v.Kc.has(t.paymentSource.type)) {
-            let e = await y(t.paymentSource.type);
+            let e = await L(t.paymentSource.type);
             l.return_url =
                 (0, a.TP)() +
                 N.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(t.paymentSource.type, e ?? "", "success");
         }
         null != t.items &&
-            (l.items = (0, A.qn)(t.items).map((e) => {
+            (l.items = (0, f.qn)(t.items).map((e) => {
                 let { planId: t, ...n } = e;
                 return { ...n, plan_id: t };
             }));
@@ -945,13 +950,13 @@ async function eI(e, t, n, i, r, d, c) {
     } catch (n) {
         let e = n instanceof l.Ey ? n : new l.Ey(n);
         if (
-            (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_FAIL", loadId: c, error: e }),
+            (s.h.dispatch({ type: "BILLING_SUBSCRIPTION_UPDATE_FAIL", loadId: u, error: e }),
             e.code !== o.tG.CONFIRMATION_REQUIRED)
         )
             throw e;
         if (!n.body.payment_id)
-            throw L("payment_confirmation", "payment id cannot be null on redirected confirmations.");
-        return eA(n.body, t.paymentSource);
+            throw y("payment_confirmation", "payment id cannot be null on redirected confirmations.");
+        return ef(n.body, t.paymentSource);
     }
 }
 function ep(e, t, n, i, r) {
@@ -959,13 +964,13 @@ function ep(e, t, n, i, r) {
         e,
         { status: N.Dmq.ACTIVE, paymentSource: n, currency: i },
         { amount: 0, currency: e.currency },
-        (0, A.UC)(e.items, e.currency, n?.id),
+        (0, f.UC)(e.items, e.currency, n?.id),
         t,
         r,
     );
 }
 function em(e, t, n, i, r, a) {
-    let s = (0, A.GX)(e, t);
+    let s = (0, f.GX)(e, t);
     return eI(e, { status: N.Dmq.ACTIVE, items: s }, n, i, r, a);
 }
 function eg(e, t, n, i, r) {
@@ -998,9 +1003,9 @@ function eR(e) {
         }).then((e) => (s.h.dispatch({ type: "BILLING_POPUP_BRIDGE_CALLBACK_END", paymentSourceType: t }), e))
     );
 }
-async function eL() {
+async function ey() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-    if (!e && null != c.A.ipCountryCodeRequest) return c.A.ipCountryCodeRequest;
+    if (!e && null != u.A.ipCountryCodeRequest) return u.A.ipCountryCodeRequest;
     try {
         let e = a.Bo.get({ url: N.Rsh.BILLING_COUNTRY_CODE, rejectWithError: !1 });
         s.h.dispatch({ type: "BILLING_IP_COUNTRY_CODE_FETCH_START", request: e });
@@ -1011,7 +1016,7 @@ async function eL() {
         return (s.h.dispatch({ type: "BILLING_IP_COUNTRY_CODE_FAILURE" }), e);
     }
 }
-function ey() {
+function eL() {
     (s.h.dispatch({ type: "PAYMENT_SOURCE_CREATION_CONTEXT_FETCH_START" }),
         a.Bo.get({ url: N.Rsh.BILLING_PAYMENT_SOURCE_CREATION_CONTEXT, oldFormErrors: !0, rejectWithError: !1 })
             .then((e) => {
@@ -1037,9 +1042,9 @@ function ey() {
                 });
             }));
 }
-async function eD() {
+async function eb() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-    if (!e && null != c.A.ipLocationRequest) return c.A.ipLocationRequest;
+    if (!e && null != u.A.ipLocationRequest) return u.A.ipLocationRequest;
     try {
         let e = a.Bo.get({ url: N.Rsh.BILLING_LOCATION, rejectWithError: !1 });
         s.h.dispatch({ type: "BILLING_IP_LOCATION_FETCH_START", request: e });
@@ -1059,7 +1064,7 @@ async function eD() {
         );
     }
 }
-function eb() {
+function eD() {
     s.h.dispatch({ type: "BILLING_SUBSCRIPTION_RESET" });
 }
 function ev(e) {

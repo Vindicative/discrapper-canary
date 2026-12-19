@@ -2,36 +2,36 @@ var i = n(855986),
     r = n(351906),
     a = n(287809),
     s = n(652215),
-    l = n(792996);
+    l = n(146587);
 function o(e) {
     return `${e[0]}\u{2026}`;
 }
 let d = { mode: "full", decoration: "never", identifiable: "auto" };
-function c(e) {
+function u(e) {
     return !!(null != e && e.length > 0);
 }
-function u(e) {
-    return c(e.global_name) ? e.global_name : c(e.globalName) ? e.globalName : c(e.username) ? e.username : "???";
+function c(e) {
+    return u(e.global_name) ? e.global_name : u(e.globalName) ? e.globalName : u(e.username) ? e.username : "???";
 }
 function _(e) {
     if (null == e) return;
     let t = r.A.hidePersonalInformation,
-        n = u(e);
+        n = c(e);
     return (t && n.toLocaleLowerCase() === e.username?.toLocaleLowerCase() && "0" === e.discriminator && (n = o(n)), n);
 }
 function E(e) {
     let t = (0, i.bG)([r.A], () => r.A.hidePersonalInformation);
     if (null == e) return;
-    let n = u(e);
+    let n = c(e);
     return (t && n.toLocaleLowerCase() === e.username?.toLocaleLowerCase() && "0" === e.discriminator && (n = o(n)), n);
 }
-function A(e) {
+function f(e) {
     if (null != e)
-        if (c(e.globalName)) return e.globalName;
-        else if (c(e.global_name)) return e.global_name;
+        if (u(e.globalName)) return e.globalName;
+        else if (u(e.global_name)) return e.global_name;
         else return;
 }
-function f(e) {
+function A(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         { isMobile: n = !1, isVR: i = !1 } = t;
     switch (e) {
@@ -62,7 +62,7 @@ function h(e, t) {
 }
 function I(e, t, n) {
     if (null == e) return l.intl.string(l.t.sKdZ6U);
-    if (!c(e.username)) return "???";
+    if (!u(e.username)) return "???";
     let i = n;
     if (
         ("always" === t.identifiable ? (i = !1) : "never" === t.identifiable && (i = !0),
@@ -97,7 +97,7 @@ n.d(
     t,
     {},
     {
-        $3: u,
+        $3: c,
         Ay: {
             getName: _,
             useName: E,
@@ -110,19 +110,19 @@ n.d(
             getFormattedName: function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
                 if (null == e) return "???";
-                let n = A(e),
+                let n = f(e),
                     i = t ? p(e) : (e.username ?? "???");
                 return n === i ? n : null != n ? `${n} (${i})` : i;
             },
-            getGlobalName: A,
-            humanizeStatus: f,
+            getGlobalName: f,
+            humanizeStatus: A,
             useDirectMessageRecipient: g,
         },
         G2: function (e) {
             return !h(e, { minDaysOld: 0, maxDaysOld: 30 });
         },
         Gn: T,
-        MU: f,
+        MU: A,
         QV: p,
         R1: g,
         mG: _,

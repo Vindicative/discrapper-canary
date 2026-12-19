@@ -27,30 +27,30 @@ let v = r.memo(function (e) {
             paused: E = !1,
             hidden: C = !1,
             children: j,
-            onVideoElement: S,
-            streamPreviewURL: I,
-            videoSpinnerContext: b,
+            onVideoElement: I,
+            streamPreviewURL: b,
+            videoSpinnerContext: S,
             userId: y,
-            streamKey: _,
-            emptyPreviewAspectRatio: N = "16 / 9",
+            streamKey: N,
+            emptyPreviewAspectRatio: _ = "16 / 9",
         } = e,
         [w, k] = r.useState(!0),
-        [R, L] = r.useState(null),
+        [R, D] = r.useState(null),
         T = r.useCallback(
             (e) => {
-                ("cover-landscape" === x && L((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
+                ("cover-landscape" === x && D((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
             },
             [x, n],
         ),
-        D = x;
-    ("cover-landscape" === x && ((D = "cover"), null != R && R.width < R.height && (D = "contain")),
+        L = x;
+    ("cover-landscape" === x && ((L = "cover"), null != R && R.width < R.height && (L = "contain")),
         (function (e) {
             let { location: t, videoSpinnerContext: n, userId: l, streamId: i, loading: a, paused: s = !1 } = e,
                 [o] = r.useState(() => new d.M(t));
             r.useEffect(() => {
                 s || (a ? o.onSpinnerStarted() : null != i && o.trackSpinnerDuration(n, l, i));
             }, [a, s, i, o, n, l]);
-        })({ location: "VideoStream", videoSpinnerContext: b, userId: y, streamId: t, loading: w, paused: E }));
+        })({ location: "VideoStream", videoSpinnerContext: S, userId: y, streamId: t, loading: w, paused: E }));
     let { onReady: M } = (function (e) {
             let { streamId: t, userId: n, videoSpinnerContext: l, streamKey: i, loading: a, paused: s = !1 } = e,
                 o = r.useRef(new c.Ep()),
@@ -74,8 +74,8 @@ let v = r.memo(function (e) {
                     }, [n, p]),
                 }
             );
-        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: b, streamKey: _, paused: E }),
-        O = r.useCallback(() => {
+        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: S, streamKey: N, paused: E }),
+        P = r.useCallback(() => {
             (k(!1), M());
         }, [M]);
     return (0, i.jsxs)("div", {
@@ -84,11 +84,11 @@ let v = r.memo(function (e) {
         children: [
             null != t &&
                 (0, i.jsx)(a, {
-                    className: s()(A.video, (0, h.t)(A, "video", D), { [A.mirror]: v }, p),
+                    className: s()(A.video, (0, h.t)(A, "video", L), { [A.mirror]: v }, p),
                     streamId: t,
                     onResize: T,
-                    onReady: O,
-                    onVideoElement: S,
+                    onReady: P,
+                    onVideoElement: I,
                     paused: E,
                 }),
             j,
@@ -100,11 +100,11 @@ let v = r.memo(function (e) {
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
-                                  null != I
-                                      ? (0, i.jsx)("img", { src: I, alt: "", className: A.previewImage })
+                                  null != b
+                                      ? (0, i.jsx)("img", { src: b, alt: "", className: A.previewImage })
                                       : (0, i.jsx)("div", {
                                             className: A.emptyPreviewWrapper,
-                                            style: { aspectRatio: N },
+                                            style: { aspectRatio: _ },
                                             children: (0, i.jsx)("div", { className: A.emptyPreview }),
                                         }),
                                   (0, i.jsx)(o.y, { className: A.spinner }),

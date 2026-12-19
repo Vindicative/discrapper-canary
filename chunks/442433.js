@@ -7,46 +7,46 @@ let o = null;
 function d(e) {
     i.h.dispatch({ type: "CONTEXT_MENU_OPEN", contextMenu: e });
 }
-function c(e, t, n, i) {
+function u(e, t, n, i) {
     if ((e.stopPropagation(), null != e.currentTarget.contains && !e.currentTarget.contains(e.target))) return;
-    let c = 0,
-        u = 0;
-    if (("pageX" in e && ((c = e.pageX), (u = e.pageY)), 0 === c && 0 === u)) {
+    let u = 0,
+        c = 0;
+    if (("pageX" in e && ((u = e.pageX), (c = e.pageY)), 0 === u && 0 === c)) {
         let t = e.target,
             n = t?.ownerDocument.defaultView?.getSelection();
         if (null != n && n.rangeCount > 0 && null != t) {
             let e = n.getRangeAt(0);
             if (t.contains(e.commonAncestorContainer)) {
                 let t = e.getBoundingClientRect();
-                0 !== t.height && ((c = t.left), (u = t.bottom));
+                0 !== t.height && ((u = t.left), (c = t.bottom));
             }
         }
-        if (0 === c && 0 === u) {
+        if (0 === u && 0 === c) {
             let { left: e = 0, top: n = 0, width: i = 0, height: r = 0 } = t?.getBoundingClientRect() ?? {};
-            ((c = e + i / 2), (u = n + r / 2));
+            ((u = e + i / 2), (c = n + r / 2));
         }
     }
     let _ = {
             render: t,
             renderLazy: i,
             target: e.target ?? e.currentTarget,
-            rect: new DOMRect(c, u, 0, 0),
+            rect: new DOMRect(u, c, 0, 0),
             config: { context: __OVERLAY__ ? l.BRT.OVERLAY : ((0, r.zd)() ?? l.BRT.APP), ...n },
         },
         E = "nativeEvent" in e ? e.nativeEvent : e;
     if (n?.enableSpellCheck && (0, a.xl)() && E.isTrusted) {
         o?.();
         let e = !1;
-        function A() {
-            return !e && ((e = !0), clearTimeout(t), n(), o === A && (o = null), !0);
+        function f() {
+            return !e && ((e = !0), clearTimeout(t), n(), o === f && (o = null), !0);
         }
         let t = setTimeout(() => {
-                A() && ((0, s.$x)(), d(_));
+                f() && ((0, s.$x)(), d(_));
             }, 500),
             n = (0, s.nL)(() => {
-                A() && d(_);
+                f() && d(_);
             });
-        o = A;
+        o = f;
     } else (o?.(), e.preventDefault(), d(_));
 }
 n.d(
@@ -54,7 +54,7 @@ n.d(
     {},
     {
         L3: function (e, t, n) {
-            c(e, void 0, n, t);
+            u(e, void 0, n, t);
         },
         Z_: function (e) {
             o?.();
@@ -65,6 +65,6 @@ n.d(
                 });
             }
         },
-        jA: c,
+        jA: u,
     },
 );

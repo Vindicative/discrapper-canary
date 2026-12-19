@@ -5,31 +5,31 @@ var i = n(310784),
     l = n(498596),
     o = n(406704),
     d = n(71393),
-    c = n(576705),
-    u = n(998304),
+    u = n(576705),
+    c = n(998304),
     _ = n(472282),
     E = n(143413);
 n(381941);
-var A = n(652215);
-function f(e, t) {
+var f = n(652215);
+function A(e, t) {
     return (
         null != e &&
-        e.features.has(A.GuildFeatures.VERIFIED) &&
+        e.features.has(f.GuildFeatures.VERIFIED) &&
         _.A.getCurrentConfig({ guildId: e.id, location: t }).enabled
     );
 }
 function h(e, t) {
     let n = (0, s.bG)([d.A], () => (null != e ? d.A.getGuild(e) : null), [e]),
         { enabled: i } = _.A.useExperiment({ guildId: e ?? void 0, location: t });
-    return null != n && n.features.has(A.GuildFeatures.VERIFIED) && i;
+    return null != n && n.features.has(f.GuildFeatures.VERIFIED) && i;
 }
 function I(e) {
     return (
         null != e &&
         !e.isPrivate() &&
         (0, o.jr)(e) &&
-        e.type !== A.rbe.GUILD_VOICE &&
-        e.type !== A.rbe.GUILD_STAGE_VOICE
+        e.type !== f.rbe.GUILD_VOICE &&
+        e.type !== f.rbe.GUILD_STAGE_VOICE
     );
 }
 n.d(
@@ -42,13 +42,13 @@ n.d(
                 s = (0, a.Hl)(e),
                 o = r()(t),
                 d = r()(s),
-                c = r().mix(o, s, i, "rgb"),
-                _ = r().contrast(d, c) < r().contrast(d, o) ? c : o;
-            return (0, u.lZ)({ foreground: d, background: _, ratio: l.Tr.Text, saturationFactor: n });
+                u = r().mix(o, s, i, "rgb"),
+                _ = r().contrast(d, u) < r().contrast(d, o) ? u : o;
+            return (0, c.lZ)({ foreground: d, background: _, ratio: l.Tr.Text, saturationFactor: n });
         },
-        GP: f,
+        GP: A,
         Zv: function (e, t, n) {
-            return f(e, n) && c.A.can(A.xBc.MANAGE_OFFICIAL_MESSAGES, t) && I(t);
+            return A(e, n) && u.A.can(f.xBc.MANAGE_OFFICIAL_MESSAGES, t) && I(t);
         },
         bW: h,
         kn: function (e, t, n) {
@@ -57,8 +57,8 @@ n.d(
             return (
                 (i = t.guild_id ?? void 0),
                 (r = h(i, n)),
-                (a = (0, s.bG)([c.A], () => c.A.can(A.xBc.MANAGE_OFFICIAL_MESSAGES, t), [t])),
-                !(!r || !a || (0, E.A)(e)) && (e.hasFlag(A.pr7.IS_GUILD_OFFICIAL) ? (0, o.jr)(t) : I(t))
+                (a = (0, s.bG)([u.A], () => u.A.can(f.xBc.MANAGE_OFFICIAL_MESSAGES, t), [t])),
+                !(!r || !a || (0, E.A)(e)) && (e.hasFlag(f.pr7.IS_GUILD_OFFICIAL) ? (0, o.jr)(t) : I(t))
             );
         },
     },

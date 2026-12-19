@@ -4,8 +4,8 @@ var a = n(855986),
     l = n(73153),
     o = n(723702),
     d = n(652215);
-let c = null,
-    u = null,
+let u = null,
+    c = null,
     _ = null;
 (0, o.xl)() &&
     (window.popupBridge = {
@@ -14,16 +14,16 @@ let c = null,
             return (0, s.TP)() + d.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(d.kM_.BRAINTREE, i);
         },
         open: (e) => {
-            ((r = e), window.open(e), A.emitChange());
+            ((r = e), window.open(e), f.emitChange());
         },
     });
 class E extends a.Ay.Store {
     static displayName = "BraintreeStore";
     getClient() {
-        return c;
+        return u;
     }
     getPayPalClient() {
-        return u;
+        return c;
     }
     getVenmoClient() {
         return _;
@@ -32,14 +32,14 @@ class E extends a.Ay.Store {
         return r;
     }
 }
-let A = new E(l.h, {
+let f = new E(l.h, {
     BRAINTREE_CREATE_CLIENT_SUCCESS: function (e) {
         let { client: t } = e;
-        c = t;
+        u = t;
     },
     BRAINTREE_CREATE_PAYPAL_CLIENT_SUCCESS: function (e) {
         let { paypalClient: t } = e;
-        u = t;
+        c = t;
     },
     BILLING_POPUP_BRIDGE_CALLBACK: function (e) {
         let { paymentSourceType: t, state: n, path: r, query: a } = e;
@@ -52,7 +52,7 @@ let A = new E(l.h, {
         t === d.hes.PAYPAL && (i = n);
     },
     BRAINTREE_TEARDOWN_PAYPAL_CLIENT: function () {
-        u = null;
+        c = null;
     },
     BRAINTREE_CREATE_VENMO_CLIENT_SUCCESS: function (e) {
         let { venmoClient: t } = e;
@@ -62,4 +62,4 @@ let A = new E(l.h, {
         _ = null;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

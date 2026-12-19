@@ -4,7 +4,7 @@ var l = n(582128),
     r = n(157559),
     s = n(773669);
 n(723702);
-var a = n(792996);
+var a = n(146587);
 let o = ["png", "gif", "jpg", "jpeg", "jfif", "webp", "avif"],
     u = ["mp4", "mov", "qt", "webm"],
     c = ["mp3", "m4a", "wav", "ogg", "opus", "flac"];
@@ -50,19 +50,19 @@ n.d(
                     (e) => 0 === n.length || e.every((e) => n.some((t) => e.toLowerCase().endsWith(`.${t}`))),
                     [n],
                 ),
-                m = l.useCallback(() => {
+                f = l.useCallback(() => {
                     r.A.show({
                         title: a.intl.string(a.t.azO1Pe),
                         body: a.intl.formatToPlainString(a.t["5U9LSo"], { types: d }),
                     });
                 }, [d]),
-                f = l.useMemo(() => 0 === n.length || n.some((e) => o.includes(e) || u.includes(e)), [n]);
+                m = l.useMemo(() => 0 === n.length || n.some((e) => o.includes(e) || u.includes(e)), [n]);
             return {
                 allowedExtensions: n,
                 typesFormattedString: d,
                 validateFilenames: h,
-                showInvalidFileTypeAlert: m,
-                mediaFilesAllowed: f,
+                showInvalidFileTypeAlert: f,
+                mediaFilesAllowed: m,
             };
         },
     },

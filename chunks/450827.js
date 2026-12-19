@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(439372),
     o = n(95701),
     d = n(619019),
-    c = n(734057),
-    u = n(696451),
+    u = n(734057),
+    c = n(696451),
     _ = n(994500),
     E = n(287809),
-    A = n(403362),
-    f = n(856383),
+    f = n(403362),
+    A = n(856383),
     h = n(661191),
     I = n(427262),
     p = n(652215);
@@ -66,7 +66,7 @@ function S(e, t) {
 }
 function N(e) {
     let { message: t, nicknameContextId: n } = e,
-        i = c.A.getChannel(t.channel_id),
+        i = u.A.getChannel(t.channel_id),
         r = null != n ? n : i?.isPrivate() === !0 ? i?.id : i?.getGuildId(),
         a = [];
     if (null != t.author) {
@@ -133,6 +133,9 @@ class C {
                 this._subscribed &&
                 this._worker.postMessage({ uuid: this._uuid, type: "QUERY_CLEAR" }));
     }
+    hasQueuedQuery() {
+        return null != this._nextQuery;
+    }
     setQuery(e) {
         let { query: t, filters: n, blacklist: i, boosters: r, boosterFallback: a } = e;
         ((this._nextQuery = {
@@ -198,9 +201,9 @@ class O extends l.A {
     updateUsers(e, t) {
         let { _worker: n } = this;
         if (null != n) {
-            for (let n of (e = e.filter(A.Vq)))
+            for (let n of (e = e.filter(f.Vq)))
                 n?.id == null &&
-                    f.A.addBreadcrumb({
+                    A.A.addBreadcrumb({
                         category: "debug",
                         message: "User missing id",
                         data: {
@@ -263,7 +266,7 @@ class O extends l.A {
             Object.values(E.default.getUsers()).forEach((e) => {
                 n[e.id] = m(e);
             });
-            let i = u.Ay.getMutableAllGuildsAndMembers();
+            let i = c.Ay.getMutableAllGuildsAndMembers();
             for (let e in i)
                 for (let t in i[e]) {
                     let r = n[t],
@@ -350,7 +353,7 @@ class O extends l.A {
         let {
                 channel: { id: t },
             } = e,
-            n = T(c.A.getChannel(t));
+            n = T(u.A.getChannel(t));
         if (0 === n.length) return;
         let i = m(E.default.getCurrentUser());
         (g(i, t), n.push(i), this.updateUsers(n, "dm_create"));
@@ -358,7 +361,7 @@ class O extends l.A {
     _handleDMUpdates = (e) => {
         let { channels: t } = e;
         for (let e of t) {
-            let t = T(c.A.getChannel(e.id));
+            let t = T(u.A.getChannel(e.id));
             if (0 === t.length) continue;
             let n = m(E.default.getCurrentUser());
             (g(n, e.id), t.push(n), this.updateUsers(t, "dm_updates"));

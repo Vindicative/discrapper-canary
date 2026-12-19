@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(323073),
     o = n(95701),
     d = n(734057),
-    c = n(71393),
-    u = n(218461),
+    u = n(71393),
+    c = n(217366),
     _ = n(309010),
     E = n(661191),
-    A = n(970278),
-    f = n(152007),
+    f = n(970278),
+    A = n(152007),
     h = n(826767),
     I = n(746080);
 let p = {},
@@ -25,37 +25,37 @@ let p = {},
 function R() {
     for (let e in ((p = {}), (S = {}), (m = {}), (g = {}), (T = {}), (C = _.Ay.getChannelId()), O)) clearTimeout(O[e]);
     ((O = {}),
-        A.A.forEachGuild((e) => {
-            y(e);
+        f.A.forEachGuild((e) => {
+            L(e);
         }),
-        D());
-}
-function L(e) {
-    for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], y(e), g[e])) v(e, t);
+        b());
 }
 function y(e) {
-    let t = A.A.getThreadsForGuild(e);
+    for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], L(e), g[e])) v(e, t);
+}
+function L(e) {
+    let t = f.A.getThreadsForGuild(e);
     for (let e in t)
         for (let n in t[e]) {
             B(n);
             let e = d.A.getChannel(n);
             if (null == e) continue;
-            let t = f.A.joinTimestamp(n);
+            let t = A.A.joinTimestamp(n);
             if (null != t) {
                 let n = { channel: e, joinTimestamp: t.getTime() },
                     { isUnread: i, isRelevant: r, isTimedRelevant: a } = k(e);
                 (V(p, e, n, !1), V(S, e, r ? n : null, !1), V(m, e, i ? n : null, !1), a && F(e, !0));
             } else {
                 V(g, e, e, !1);
-                let t = u.Ay.isForumPostUnread(e.id);
+                let t = c.Ay.isForumPostUnread(e.id);
                 V(T, e, t ? e : null, !1);
             }
         }
 }
-function D() {
+function b() {
     for (let e in ((N = {}), g)) for (let t in g[e]) v(e, t);
 }
-function b(e) {
+function D(e) {
     let t = d.A.getBasicChannel(e);
     null != t && o.wE.has(t.type) && v(t.guild_id, t.id);
 }
@@ -67,9 +67,9 @@ function v(e, t) {
         (null == N[e] && (N[e] = {}), (N[e][t] = 0), null == g[e] || null == g[e][t])
     )
         return;
-    let i = c.A.getGuild(e);
+    let i = u.A.getGuild(e);
     if (null == i) return;
-    let r = u.Ay.getTrackedAckMessageId(t);
+    let r = c.Ay.getTrackedAckMessageId(t);
     if (null == r) {
         let e = Date.now();
         (null != i.joinedAt &&
@@ -80,14 +80,14 @@ function v(e, t) {
     }
     for (let n in g[e][t])
         t === C
-            ? u.Ay.isNewForumThread(n, t, i) && N[e][t]++
-            : E.default.compare(n, r) > 0 && !u.Ay.hasOpenedThread(n) && N[e][t]++;
+            ? c.Ay.isNewForumThread(n, t, i) && N[e][t]++
+            : E.default.compare(n, r) > 0 && !c.Ay.hasOpenedThread(n) && N[e][t]++;
 }
 function P(e, t, n) {
     if (null == t) return !1;
     let i = d.A.getChannel(n),
-        r = f.A.joinTimestamp(n);
-    if (null != i && A.A.isActive(e, t, n)) {
+        r = A.A.joinTimestamp(n);
+    if (null != i && f.A.isActive(e, t, n)) {
         if (null != r) {
             let e = { channel: i, joinTimestamp: r.getTime() },
                 { isUnread: t, isRelevant: n, isTimedRelevant: a } = k(i);
@@ -98,7 +98,7 @@ function P(e, t, n) {
                 V(T, i, null, !0),
                 F(i, a));
         } else {
-            let e = u.Ay.isForumPostUnread(i.id);
+            let e = c.Ay.isForumPostUnread(i.id);
             (V(p, i, null, !0),
                 V(m, i, null, !0),
                 V(S, i, null, !0),
@@ -114,7 +114,7 @@ function M(e) {
 }
 function U(e) {
     let t = d.A.getChannel(e.id);
-    return null != t && !!A.A.isActive(e.guildId, t.parent_id, e.id) && P(t.guild_id, t.parent_id, t.id);
+    return null != t && !!f.A.isActive(e.guildId, t.parent_id, e.id) && P(t.guild_id, t.parent_id, t.id);
 }
 function w(e) {
     let t = d.A.getChannel(e.channelId);
@@ -133,11 +133,11 @@ function w(e) {
             if (i === s && r === l) return !1;
             let o = p[e][n][t.id],
                 d = i ? o : null,
-                c = r ? o : null;
-            (V(m, t, d, !0), V(S, t, c, !0), v(e, n));
+                u = r ? o : null;
+            (V(m, t, d, !0), V(S, t, u, !0), v(e, n));
         } else {
             let e = j(T, t),
-                n = u.Ay.isForumPostUnread(t.id);
+                n = c.Ay.isForumPostUnread(t.id);
             if (n === e) return !1;
             V(T, t, n ? t : null, !0);
         }
@@ -155,18 +155,18 @@ function G() {
         for (let t in g[e])
             for (let n in g[e][t]) {
                 let i = g[e][t][n];
-                u.Ay.isForumPostUnread(n) && V(T, i, i, !1);
+                c.Ay.isForumPostUnread(n) && V(T, i, i, !1);
             }
-    D();
+    b();
 }
 function x() {
     let e = C;
     if ((C = _.Ay.getChannelId()) === e) return !1;
-    (b(e), b(C));
+    (D(e), D(C));
 }
 function k(e) {
-    let t = u.Ay.getMentionCount(e.id) > 0,
-        n = u.Ay.hasUnread(e.id) && !f.A.isMuted(e.id),
+    let t = c.Ay.getMentionCount(e.id) > 0,
+        n = c.Ay.hasUnread(e.id) && !A.A.isMuted(e.id),
         i = e.hasFlag(I.lx.PINNED),
         r = e.isActiveThread(),
         a = r && (0, h.A)(e) > Date.now(),
@@ -214,18 +214,18 @@ function W(e, t, n, i) {
 let Y = {},
     K = {},
     $ = {},
-    X = {},
-    z = {};
+    z = {},
+    X = {};
 class q extends a.Ay.Store {
     static displayName = "ActiveJoinedThreadsStore";
     initialize() {
-        (this.waitFor(A.A, d.A, c.A, f.A, u.Ay, _.Ay), this.syncWith([_.Ay], x));
+        (this.waitFor(f.A, d.A, u.A, A.A, c.Ay, _.Ay), this.syncWith([_.Ay], x));
     }
     hasActiveJoinedUnreadThreads(e, t) {
         return e in m && t in m[e];
     }
     getActiveUnjoinedThreadsForParent(e, t) {
-        return e in g ? (g[e][t] ?? X) : X;
+        return e in g ? (g[e][t] ?? z) : z;
     }
     getActiveJoinedThreadsForParent(e, t) {
         return e in p ? (p[e][t] ?? $) : $;
@@ -258,7 +258,7 @@ class q extends a.Ay.Store {
         return this.getActiveUnjoinedUnreadThreadsForGuild(e)[t] ?? $;
     }
     getNewThreadCountsForGuild(e) {
-        return N[e] ?? z;
+        return N[e] ?? X;
     }
     computeAllActiveJoinedThreads(e) {
         let t = [];
@@ -278,7 +278,7 @@ let Q = new q(s.h, {
     OVERLAY_INITIALIZE: R,
     THREAD_LIST_SYNC: function (e) {
         let { guildId: t } = e;
-        return L(t);
+        return y(t);
     },
     LOAD_THREADS_SUCCESS: R,
     LOAD_ARCHIVED_THREADS_SUCCESS: R,
@@ -286,7 +286,7 @@ let Q = new q(s.h, {
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: R,
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        return L(t.id);
+        return y(t.id);
     },
     GUILD_DELETE: R,
     CURRENT_USER_UPDATE: R,
@@ -354,7 +354,7 @@ let Q = new q(s.h, {
         (w(e), x());
     },
     PASSIVE_UPDATE_V2: function (e) {
-        if (e.channels.length > 0) return L(e.guildId);
+        if (e.channels.length > 0) return y(e.guildId);
     },
     WINDOW_FOCUS: G,
     UPDATE_CHANNEL_DIMENSIONS: function (e) {

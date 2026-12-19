@@ -8,8 +8,8 @@ function o(e) {
     return null != e.eventName && l.has(e.eventName);
 }
 var d = n(861343),
-    c = n(190443);
-let u = new Set([s.d.Goal, s.d.Save, s.d.EpicSave, s.d.Demolition, s.d.Demolished, s.d.BicycleHit, s.d.FlipReset]);
+    u = n(190443);
+let c = new Set([s.d.Goal, s.d.Save, s.d.EpicSave, s.d.Demolition, s.d.Demolished, s.d.BicycleHit, s.d.FlipReset]);
 class _ {
     gameAxisScoreThreshold = 0.25;
     gameStateTimeline = [];
@@ -39,7 +39,7 @@ class _ {
             i = (t - e) / 1e3 + 1;
         for (let t = 0; t < i; t++) {
             let i = e + 1e3 * t,
-                r = A(this.gameStateTimeline, i);
+                r = f(this.gameStateTimeline, i);
             n.push({ timestamp_ms: i, modifier: r.inMatch ? 1 : 0.25 });
         }
         return n;
@@ -51,14 +51,14 @@ class _ {
         return o(e) ? (0, a.K)(e).score : void 0;
     }
     isInGame(e) {
-        return A(this.gameStateTimeline, e).inMatch;
+        return f(this.gameStateTimeline, e).inMatch;
     }
     canAnchorReaction(e) {
-        return null != e.eventName && u.has(e.eventName);
+        return null != e.eventName && c.has(e.eventName);
     }
 }
-let E = { applicationIds: [c.e], create: (e) => new _(e) };
-function A(e, t) {
+let E = { applicationIds: [u.e], create: (e) => new _(e) };
+function f(e, t) {
     let n = e.findLast((e) => e.timestamp_ms <= t);
     return (r()(null != n, "bad timeline!"), n);
 }

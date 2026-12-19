@@ -5,13 +5,13 @@ var i = n(141931),
     s = n(77729),
     l = n(31717),
     o = n(885576),
-    d = n(988468),
-    c = n(495867),
-    u = n(129230),
+    d = n(24898),
+    u = n(495867),
+    c = n(129230),
     _ = n(927813),
     E = n(723702),
-    A = n(321034),
-    f = n(856383),
+    f = n(321034),
+    A = n(856383),
     h = n(253400),
     I = n(652215);
 let p = 15 * _.A.Millis.MINUTE,
@@ -23,10 +23,10 @@ let p = 15 * _.A.Millis.MINUTE,
     C = +_.A.Millis.DAY,
     O = 10 * _.A.Millis.MINUTE,
     R = 60 * _.A.Millis.MINUTE;
-function L() {
+function y() {
     return E.isPlatformEmbedded && (0, E.uF)();
 }
-class y extends a.A {
+class L extends a.A {
     _checkIntervalNativeHeap = null;
     _checkIntervalPA = null;
     _checkIntervalV8 = null;
@@ -40,7 +40,7 @@ class y extends a.A {
     actions = { POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen() };
     _initialize() {}
     _terminate() {
-        L() &&
+        y() &&
             (clearInterval(this._checkIntervalNativeHeap),
             (this._checkIntervalNativeHeap = null),
             clearInterval(this._checkIntervalPA),
@@ -49,13 +49,13 @@ class y extends a.A {
             (this._checkIntervalV8 = null),
             clearTimeout(this._checkIntervalCPUProfiler),
             (this._checkIntervalCPUProfiler = null),
-            A.A.disablePerfMemoryHooks(),
-            A.A.disablePAMemoryProfiler(),
-            A.A.disableProfilingV8Heap(),
-            A.A.stopCPUProfiling());
+            f.A.disablePerfMemoryHooks(),
+            f.A.disablePAMemoryProfiler(),
+            f.A.disableProfilingV8Heap(),
+            f.A.stopCPUProfiling());
     }
     handlePostConnectionOpen() {
-        if (!L()) return;
+        if (!y()) return;
         let e = s.A.app.getReleaseChannel();
         ("development" !== e && "canary" !== e && (this._supportedNativeChannel = !1),
             clearInterval(this._checkIntervalNativeHeap),
@@ -77,20 +77,20 @@ class y extends a.A {
                 }, O))));
     }
     async trackNativeHeapPerformanceStats() {
-        let e = A.A.getMemoryUsageElectronProcessTypeDetails();
+        let e = f.A.getMemoryUsageElectronProcessTypeDetails();
         if (null == e) return;
         let t = e.renderer?.wss_priv_kb ?? 0;
         (!this._nativeHeapHooksInstalled &&
             this._supportedNativeChannel &&
             t > 2097152 &&
-            A.A.enablePerfMemoryHooks({ allocationThresholdKB: 12, enableCallStackTracking: !0 }) &&
+            f.A.enablePerfMemoryHooks({ allocationThresholdKB: 12, enableCallStackTracking: !0 }) &&
             (this._nativeHeapHooksInstalled = !0),
             this._nativeHeapHooksInstalled && (await this.trackNativeHeapHookStats(t)),
             this.doRestartIfNeeded(t));
     }
     async trackNativeHeapHookStats(e) {
         if (e < 3145728) return;
-        let t = A.A.getPerfAttributedMemory();
+        let t = f.A.getPerfAttributedMemory();
         if (null == t) return;
         let n = [],
             i = [],
@@ -108,9 +108,9 @@ class y extends a.A {
                 i.push(t.total_allocation_kb ?? 0),
                 r.push(t.allocation_count ?? 0),
                 a.push(t.module_version ?? ""));
-        let l = A.A.getPerfAttributedMemoryStats(),
+        let l = f.A.getPerfAttributedMemoryStats(),
             o = l?.events_dropped;
-        for (let e of (u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
+        for (let e of (c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
             memory_type: "native_heap",
             module_name: n,
             allocation_total_size_kb: i,
@@ -121,7 +121,7 @@ class y extends a.A {
         s
             .slice(0, 3)
             .map((e) => e[0])
-            .map((e) => A.A.getPerfAttributedMemoryCallstacks(e))
+            .map((e) => f.A.getPerfAttributedMemoryCallstacks(e))
             .filter((e) => null != e)
             .flatMap((e) => e)
             .sort((e, t) => (t.total_alloc_kb ?? 0) - (e.total_alloc_kb ?? 0))
@@ -136,10 +136,10 @@ class y extends a.A {
                 callstack_frame_relative_offsets: e.frame_rel_offsets,
                 events_dropped: o,
             };
-            u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
+            c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
         }
         if (this._pushedNativeDeadlockMinidumpCount < 5) {
-            let t = A.A.getMemoryHeapStats(),
+            let t = f.A.getMemoryHeapStats(),
                 n = t?.usedHeapSize ?? -1,
                 i = t?.totalAvailableSize ?? -1,
                 r = t?.peakMallocedMemory ?? -1;
@@ -165,27 +165,27 @@ class y extends a.A {
         let a = o.A.getIdleSince();
         null == a ||
             a > Date.now() - T ||
-            null != c.A.getRTCConnection() ||
+            null != u.A.getRTCConnection() ||
             (l.A.persist(),
             r.w.set(N, { timeSinceStartup: t, timestamp: Date.now() }),
             h.Ay.setCrashInformation(i.du.IntentionalCrashReason, "excessive-memory-usage"),
-            f.A.addBreadcrumb({
+            A.A.addBreadcrumb({
                 category: "excessive-memory-usage-restart",
                 message: `Restarting due to excessive renderer memory usage: ${e}kB`,
             }),
             h.Ay.crash(3));
     }
     trackPartitionAllocPerformanceStats() {
-        let e = A.A.getPartitionAllocatorStats();
+        let e = f.A.getPartitionAllocatorStats();
         if (null == e) return;
         let t = e.total_alloc_kb ?? 0;
         if (!this._paHeapHooksInstalled && t > 1048576) {
-            let e = A.A.enablePAMemoryProfiler({ allocationThresholdKB: 12, enableCallStackTracking: !0 });
+            let e = f.A.enablePAMemoryProfiler({ allocationThresholdKB: 12, enableCallStackTracking: !0 });
             null != e && e && (this._paHeapHooksInstalled = !0);
         }
         if (this._paHeapHooksInstalled) {
             if (t < 1572864) return;
-            let e = A.A.getPerfAttributedPAMemory();
+            let e = f.A.getPerfAttributedPAMemory();
             if (null == e) return;
             let n = [],
                 i = [],
@@ -200,7 +200,7 @@ class y extends a.A {
             s.slice(0, 10)))
                 null != t &&
                     (n.push(e), i.push(t.total_allocation_kb ?? 0), r.push(t.allocation_count ?? 0), a.push(""));
-            for (let e of (u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
+            for (let e of (c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
                 memory_type: "part_alloc",
                 module_name: n,
                 allocation_total_size_kb: i,
@@ -211,7 +211,7 @@ class y extends a.A {
             s
                 .slice(0, 3)
                 .map((e) => e[0])
-                .map((e) => A.A.getPerfAttributedPAMemoryCallstacks({ typeName: e }))
+                .map((e) => f.A.getPerfAttributedPAMemoryCallstacks({ typeName: e }))
                 .filter((e) => null != e)
                 .flatMap((e) => e)
                 .sort((e, t) => (t.total_alloc_kb ?? 0) - (e.total_alloc_kb ?? 0))
@@ -226,23 +226,23 @@ class y extends a.A {
                     callstack_frame_relative_offsets: e.frame_rel_offsets,
                     events_dropped: void 0,
                 };
-                u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
+                c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
             }
         }
     }
     trackV8HeapAlloc() {
-        let e = A.A.getMemoryHeapStats();
+        let e = f.A.getMemoryHeapStats();
         if (null == e) return;
         let t = e.usedHeapSize ?? 0;
         if (
             (!this._v8ProfilerRunning &&
                 t >= 786432 &&
-                (A.A.enableProfilingV8Heap({ allocationThresholdKB: 64, sampleIntervalBytes: 65536, stackDepth: 64 }),
+                (f.A.enableProfilingV8Heap({ allocationThresholdKB: 64, sampleIntervalBytes: 65536, stackDepth: 64 }),
                 (this._v8ProfilerRunning = !0)),
             this._v8ProfilerRunning)
         ) {
             if (t < 1048576) return;
-            let e = A.A.getProfilerV8MemoryCallstacks();
+            let e = f.A.getProfilerV8MemoryCallstacks();
             if (null != e) {
                 let t = e.map((e) => ({
                     callstack: e,
@@ -269,19 +269,19 @@ class y extends a.A {
                             return i.length > 0 ? `at ${i} (${t}:${r}:${a})` : `at ${t}:${r}:${a}`;
                         }),
                     };
-                    u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, n);
+                    c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, n);
                 }
             }
         }
     }
     trackCPUProfiling() {
-        let e = A.A.startCPUProfiling({ maxSampleCount: 1e4, sampleRateMS: 1, captureJSThreadOnly: !1 });
+        let e = f.A.startCPUProfiling({ maxSampleCount: 1e4, sampleRateMS: 1, captureJSThreadOnly: !1 });
         null != e &&
             (e.success ?? !1) !== !1 &&
             (this._checkIntervalCPUProfiler = setTimeout(async () => {
                 let e = null;
                 try {
-                    e = await A.A.stopCPUProfiling();
+                    e = await f.A.stopCPUProfiling();
                 } catch (e) {}
                 if (null === e || null == e.fg_module_name || null == e.fg_sample_data) return;
                 for (let t = 0; t < e.fg_module_name.length; t++) {
@@ -323,7 +323,7 @@ class y extends a.A {
                 let l = s.join("\n"),
                     o = await h.Ay.gzipAndBase64Encode(l),
                     d = null != o && o.length > 0 ? o : l,
-                    c = {
+                    u = {
                         sample_period_ms: 1,
                         sample_count: e.fg_sample_count,
                         fg_sample_data: d,
@@ -332,12 +332,12 @@ class y extends a.A {
                         fg_instr_rel_addr_high: e.fg_instr_rel_addr_high,
                         fg_instr_rel_addr_low: e.fg_instr_rel_addr_low,
                     };
-                (u.default.track(I.HAw.DESKTOP_PERF_CPU_PROFILE, c),
+                (c.default.track(I.HAw.DESKTOP_PERF_CPU_PROFILE, u),
                     (this._checkIntervalCPUProfiler = setTimeout(() => {
                         this.trackCPUProfiling();
                     }, R)));
             }, 11e3));
     }
 }
-let D = new y();
-n.d(t, {}, { A: D });
+let b = new L();
+n.d(t, {}, { A: b });

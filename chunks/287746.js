@@ -1,32 +1,32 @@
-t.d(l, { A: () => J });
+t.d(l, { A: () => X });
 var e = t(477900),
     n = t(582128),
     s = t(503698),
     a = t.n(s),
-    d = t(855986),
-    o = t(866665),
+    o = t(855986),
+    d = t(866665),
     r = t(885574),
     c = t(140735),
     u = t(707554),
-    A = t(793574),
-    h = t(688810),
+    h = t(793574),
+    A = t(688810),
     x = t(47167),
     g = t(71393),
     C = t(575731),
     m = t(92240),
     j = t(257367),
     p = t(939496),
-    v = t(584904),
-    N = t(351638),
+    N = t(584904),
+    v = t(351638),
     _ = t(316770),
     f = t(435558),
-    O = t(3026),
+    I = t(3026),
     y = t(834730),
-    I = t(778712),
-    E = t(562153),
-    b = t(996988),
-    L = t(378502);
-let S = [
+    E = t(778712),
+    b = t(562153),
+    S = t(996988),
+    O = t(378502);
+let V = [
         [{ top: 15, left: 15, width: 28, height: 28 }],
         [
             { top: 7, left: 7, width: 20, height: 20 },
@@ -44,7 +44,7 @@ let S = [
             { top: 31, left: 31, width: 22, height: 22 },
         ],
     ],
-    D = [
+    T = [
         [{ top: 23, left: 23, width: 52, height: 52 }],
         [
             { top: 13, left: 13, width: 32, height: 32 },
@@ -62,15 +62,15 @@ let S = [
             { top: 52, left: 52, width: 36, height: 36 },
         ],
     ];
-function M(i) {
+function P(i) {
     let { users: l, channel: t } = i,
         { themeType: n } = (0, p.E)(),
-        s = n === b.d.MODAL_V2 ? D : S,
+        s = n === S.d.MODAL_V2 ? T : V,
         a = l.length > 4,
-        d = l.length - 4 + 1,
-        r = d >= 10 ? 3 : 1;
+        o = l.length - 4 + 1,
+        r = o >= 10 ? 3 : 1;
     return (0, e.jsx)("div", {
-        className: L.kL,
+        className: O.kL,
         children: s[(0, f.clamp)(l.length - 1, 0, s.length - 1)].map((i, n) => {
             let s = l[n];
             return null == s
@@ -78,23 +78,23 @@ function M(i) {
                 : (0, e.jsx)(
                       "div",
                       {
-                          className: L.n1,
+                          className: O.n1,
                           style: i,
                           children:
                               a && n === r
                                   ? (0, e.jsx)("div", {
-                                        className: L.mB,
+                                        className: O.mB,
                                         children: (0, e.jsx)(y.E, {
                                             variant: "footnote/semibold",
                                             lineClamp: 1,
-                                            children: (0, e.jsx)(O.A, { children: d > 99 ? ">99" : `+${d}` }),
+                                            children: (0, e.jsx)(I.A, { children: o > 99 ? ">99" : `+${o}` }),
                                         }),
                                     })
-                                  : (0, e.jsx)(o.m, {
-                                        text: E.Ay.getName(t.guild_id, t.id, s),
+                                  : (0, e.jsx)(d.m, {
+                                        text: b.Ay.getName(t.guild_id, t.id, s),
                                         children: (0, e.jsx)("img", {
-                                            className: L.my,
-                                            src: s.getAvatarURL(t.guild_id, (0, I.FT)(I._3.SIZE_80)),
+                                            className: O.my,
+                                            src: s.getAvatarURL(t.guild_id, (0, E.FT)(E._3.SIZE_80)),
                                             alt: "",
                                         }),
                                     }),
@@ -104,10 +104,10 @@ function M(i) {
         }),
     });
 }
-var V = t(939249),
-    T = t(22231),
-    P = t(532622),
-    w = t(271683),
+var w = t(939249),
+    D = t(22231),
+    L = t(532622),
+    M = t(271683),
     G = t(882840),
     U = t(208971),
     k = t(46054),
@@ -115,127 +115,126 @@ var V = t(939249),
     R = t(129230),
     B = t(531648),
     H = t(652215),
-    z = t(792996),
+    z = t(146587),
     Q = t(105065);
 function Y(i) {
     let { voiceChannel: l, onAction: t, onClose: s } = i,
-        { themeType: d } = (0, p.E)(),
-        { analyticsLocations: o } = (0, h.Ay)(),
+        { themeType: o } = (0, p.E)(),
+        { analyticsLocations: d } = (0, A.Ay)(),
         r = (0, F.b)(l),
-        c = (0, P.Ay)(l, !0),
+        c = (0, L.Ay)(l, !0),
         u = (0, U.G)((0, G.l)(l)),
-        A = n.useMemo(
+        h = n.useMemo(
             () => (null == u || "" === u ? null : k.A.parseVoiceChannelStatus(u, !0, { channelId: l.id })),
             [u, l.id],
         );
     return (n.useEffect(() => {
-        null != A &&
+        null != h &&
             R.default.track(H.HAw.VOICE_CHANNEL_TOPIC_VIEWED, {
                 channel_id: l.id,
                 guild_id: l.guild_id,
-                location_stack: o,
+                location_stack: d,
             });
-    }, [A, l.id, l.guild_id, o]),
+    }, [h, l.id, l.guild_id, d]),
     c && r)
-        ? (0, e.jsxs)(V.D, {
+        ? (0, e.jsxs)(w.D, {
               className: Q.vk,
               onClick: (i) => {
                   (i.stopPropagation(),
                       t({ action: "PRESS_VOICE_CHANNEL_STATUS" }),
-                      d === b.d.POPOUT && s?.(),
-                      (0, w.A)({ channel: l, sourceAnalyticsLocations: o }));
+                      o === S.d.POPOUT && s?.(),
+                      (0, M.A)({ channel: l, sourceAnalyticsLocations: d }));
               },
               children: [
                   (0, e.jsx)(B.A, {
-                      text: A ?? z.intl.string(z.t.Mgpxiw),
+                      text: h ?? z.intl.string(z.t.Mgpxiw),
                       variant: "body-xs/normal",
                       color: "text-subtle",
                       className: Q.Qq,
                   }),
-                  (0, e.jsx)(T.PencilIcon, {
+                  (0, e.jsx)(D.PencilIcon, {
                       color: "currentColor",
                       size: "xxs",
-                      className: a()(Q.rD, null != A ? Q.R : void 0),
+                      className: a()(Q.rD, null != h ? Q.R : void 0),
                       "aria-label": z.intl.string(z.t.bt75uw),
                   }),
               ],
           })
-        : null != A
-          ? (0, e.jsx)(B.A, { text: A, variant: "body-xs/normal", color: "text-subtle", className: Q.Qq })
+        : null != h
+          ? (0, e.jsx)(B.A, { text: h, variant: "body-xs/normal", color: "text-subtle", className: Q.Qq })
           : null;
 }
 var $ = t(70963),
     Z = t(285909),
     q = t(260155);
-function J(i) {
-    let { user: l, currentUser: t, voiceChannel: s, className: f, onClose: O } = i,
+function X(i) {
+    let { user: l, currentUser: t, voiceChannel: s, className: f, onClose: I } = i,
         { themeType: y } = (0, p.E)(),
-        { analyticsLocations: I } = (0, h.Ay)(A.A.USER_PROFILE_VOICE_ACTIVITY_CARD),
-        E = (0, m.A)({
+        { analyticsLocations: E } = (0, A.Ay)(h.A.USER_PROFILE_VOICE_ACTIVITY_CARD),
+        b = (0, m.A)({
             display: "voice",
             activity: { type: "VOICE" },
             voiceChannelId: s.id,
             user: l,
-            analyticsLocations: I,
+            analyticsLocations: E,
         }),
-        L = (0, j.A)({ userId: l.id, onAction: E }),
-        S = (0, d.bG)([g.A], () => g.A.getGuild(s.guild_id)),
-        D = (0, C.A)(s),
-        V = (0, x.Ay)(s),
-        T = n.useId();
-    function P() {
+        O = (0, j.A)({ userId: l.id, onAction: b }),
+        V = (0, o.bG)([g.A], () => g.A.getGuild(s.guild_id)),
+        T = (0, C.A)(s),
+        w = (0, x.Ay)(s),
+        D = n.useId();
+    function L() {
         return (0, e.jsx)("div", {
             className: q.o1,
-            children: (0, e.jsx)($.Ay, { channel: s, onAction: E, onClose: O }),
+            children: (0, e.jsx)($.Ay, { channel: s, onAction: b, onClose: I }),
         });
     }
-    let w =
+    let M =
         s.isDM() || s.isGroupDM()
             ? z.intl.string(z.t["9FaEzi"])
             : s.isGuildStageVoice()
               ? z.intl.string(z.t.QygGCN)
               : z.intl.string(z.t.msxteM);
-    return (0, e.jsx)(h.f5, {
-        value: I,
-        children: (0, e.jsxs)(v.A, {
-            ref: L,
+    return (0, e.jsx)(A.f5, {
+        value: E,
+        children: (0, e.jsxs)(N.A, {
+            ref: O,
             className: a()(q.Nr, f),
-            onAction: E,
-            onClose: O,
-            "aria-labelledby": T,
+            onAction: b,
+            onClose: I,
+            "aria-labelledby": D,
             children: [
-                (0, e.jsx)(N.A, {
-                    text: w,
+                (0, e.jsx)(v.A, {
+                    text: M,
                     tags: (function () {
                         if (l.id !== t.id) return null;
                         let i = s.isDM() || s.isGroupDM() ? z.intl.string(z.t["+DsWbX"]) : z.intl.string(z.t.xOVEjc);
-                        return (0, e.jsx)(o.m, {
+                        return (0, e.jsx)(d.m, {
                             text: i,
                             children: (0, e.jsx)(r.CircleInformationIcon, { size: "xxs" }),
                         });
                     })(),
-                    contextMenu: (0, e.jsx)(Z.A, { display: "voice", user: l, onClose: O }),
+                    contextMenu: (0, e.jsx)(Z.A, { display: "voice", user: l, onClose: I }),
                 }),
-                (0, e.jsx)(c.A, { children: (0, e.jsx)(u.H, { id: T, children: `${w}, ${V}` }) }),
+                (0, e.jsx)(c.A, { children: (0, e.jsx)(u.H, { id: D, children: `${M}, ${w}` }) }),
                 (0, e.jsx)("div", {
                     className: q.rf,
                     children: (0, e.jsxs)("div", {
                         className: q.Qs,
                         children: [
-                            (0, e.jsx)(M, { users: D, channel: s }),
+                            (0, e.jsx)(P, { users: T, channel: s }),
                             (0, e.jsxs)("div", {
                                 className: q.zH,
                                 children: [
-                                    (0, e.jsx)(_.A, { channel: s, guild: S, onAction: E, onClose: O }),
-                                    s.isGuildVoice() && (0, e.jsx)(Y, { voiceChannel: s, onAction: E, onClose: O }),
-                                    y === b.d.MODAL_V2 && P(),
+                                    (0, e.jsx)(_.A, { channel: s, guild: V, onAction: b, onClose: I }),
+                                    s.isGuildVoice() && (0, e.jsx)(Y, { voiceChannel: s, onAction: b, onClose: I }),
+                                    y === S.d.MODAL_V2 && L(),
                                 ],
                             }),
-                            y === b.d.MODAL && P(),
                         ],
                     }),
                 }),
-                y !== b.d.MODAL && y !== b.d.MODAL_V2 && P(),
+                y !== S.d.MODAL_V2 && L(),
             ],
         }),
     });

@@ -18,8 +18,9 @@ function r(e) {
         role: a ?? "img",
     });
 }
+r.asset = { kind: "illustration", width: 288, height: 192 };
 var a = n(192308),
-    o = n(821609),
+    o = n(43990),
     d = n(695366),
     c = n(150934),
     u = n(696986),
@@ -31,9 +32,9 @@ var a = n(192308),
     j = n(260509),
     f = n(71393),
     N = n(287809),
-    p = n(493540),
-    A = n(469993),
-    I = n(792996);
+    A = n(493540),
+    p = n(469993),
+    I = n(146587);
 function b(e) {
     let t,
         {
@@ -105,7 +106,7 @@ function v(e) {
             let t = (0, x.bG)([f.A], () => f.A.getGuild(e)),
                 [n, i] = l.useState(),
                 [s, r] = l.useState(!1),
-                a = (0, A.ME)(t);
+                a = (0, p.ME)(t);
             return {
                 canSubmitAcceptance: (0, x.bG)(
                     [N.default],
@@ -121,7 +122,7 @@ function v(e) {
                     if (null != e && a) {
                         (r(!0), i(void 0));
                         try {
-                            await p.Bo(e);
+                            await A.Bo(e);
                         } catch (e) {
                             i(new E.A(e));
                         } finally {

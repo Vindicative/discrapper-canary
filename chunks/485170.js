@@ -1,3 +1,0 @@
-p.exports = JSON.parse(
-    '{"2ChYpV":["\u041D\u0443-\u043A\u0430, \u0447\u0442\u043E \u0442\u0430\u043C"],"XtNqyy":["\u041F\u043E\u0434\u043F\u0438\u0441\u0430\u0442\u044C\u0441\u044F \u043D\u0430 Nitro"]}',
-);

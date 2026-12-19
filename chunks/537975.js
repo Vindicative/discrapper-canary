@@ -1,8 +1,8 @@
 n.d(t, {
-    Me: () => A,
+    Me: () => f,
     tJ: () => O,
     dangerouslyConstructGuildRecordFromUntypedObject: () => S,
-    kI: () => f,
+    kI: () => A,
     Y1: () => h,
     yF: () => T,
     xi: () => m,
@@ -12,7 +12,7 @@ n.d(t, {
     $O: () => C,
     Wj: () => E,
     Yh: () => g,
-    fh: () => u,
+    fh: () => c,
     yN: () => N,
 });
 var i = n(284009),
@@ -30,12 +30,12 @@ function l(e) {
 }
 var o = n(679787),
     d = n(260509),
-    c = n(652215);
-function u(e) {
+    u = n(652215);
+function c(e) {
     return (0, s.Wj)("Guild", e);
 }
 function _(e, t, n) {
-    var i, r, c, u, _;
+    var i, r, u, c, _;
     return (0, s.e)("Guild", n, {
         id: e.id,
         joinedAt: t.joinedAt,
@@ -88,17 +88,17 @@ function _(e, t, n) {
         premiumFeatures:
             null != e.premium_features
                 ? {
-                      features: (c = e.premium_features).features,
-                      additionalEmojiSlots: c.additional_emoji_slots,
-                      additionalStickerSlots: c.additional_sticker_slots,
-                      additionalSoundSlots: c.additional_sound_slots,
+                      features: (u = e.premium_features).features,
+                      additionalEmojiSlots: u.additional_emoji_slots,
+                      additionalStickerSlots: u.additional_sticker_slots,
+                      additionalSoundSlots: u.additional_sound_slots,
                   }
                 : null,
         moderatorReporting:
             null != e.moderator_reporting
                 ? {
-                      moderatorReportingEnabled: (u = e.moderator_reporting).moderator_reporting_enabled,
-                      moderatorReportChannelId: u.moderator_report_channel_id,
+                      moderatorReportingEnabled: (c = e.moderator_reporting).moderator_reporting_enabled,
+                      moderatorReportChannelId: c.moderator_report_channel_id,
                   }
                 : null,
         guildSpaceSettings: e.guild_space_settings ?? null,
@@ -133,7 +133,7 @@ function E(e, t) {
           (0, s.h1)(t, { joinedAt: n, premiumSubscriberCount: i }))
         : _(e.properties, { joinedAt: n, premiumSubscriberCount: i }, t);
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return {
         ...e,
         joinedAt: null != e.joinedAt ? e.joinedAt.toISOString() : null,
@@ -146,7 +146,7 @@ function A(e, t, n) {
         member: null != n ? { userId: n.userId, roles: n.roles } : null,
     };
 }
-function f(e, t) {
+function A(e, t) {
     return null == e.properties
         ? t
         : _(e.properties, { joinedAt: t.joinedAt, premiumSubscriberCount: t.premiumSubscriberCount }, t);
@@ -323,7 +323,7 @@ function N(e) {
         max_video_channel_users: e.maxVideoChannelUsers,
         max_members: e.maxMembers,
         nsfw_level: e.nsfwLevel,
-        nsfw: [c.ftr.AGE_RESTRICTED, c.ftr.EXPLICIT].includes(e.nsfwLevel),
+        nsfw: [u.ftr.AGE_RESTRICTED, u.ftr.EXPLICIT].includes(e.nsfwLevel),
         owner_configured_content_level: e.ownerConfiguredContentLevel,
         hub_type: e.hubType,
         latest_onboarding_question_id: e.latestOnboardingQuestionId,

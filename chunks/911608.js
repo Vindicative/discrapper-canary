@@ -15,12 +15,12 @@ n.d(
                 maxValue: r = 100,
                 isIndeterminate: o,
                 valueLabel: d,
-                formatOptions: c,
-                size: u = "lg",
+                formatOptions: u,
+                size: c = "lg",
                 animate: _ = !0,
                 className: E,
-                "aria-label": A,
-                "aria-labelledby": f,
+                "aria-label": f,
+                "aria-labelledby": A,
             } = e;
             return (0, i.jsx)(s.z, {
                 value: t,
@@ -28,21 +28,21 @@ n.d(
                 maxValue: r,
                 isIndeterminate: o,
                 valueLabel: d,
-                formatOptions: c,
-                "aria-label": A,
-                "aria-labelledby": f,
-                className: a()(l.track, l[u], E),
+                formatOptions: u,
+                "aria-label": f,
+                "aria-labelledby": A,
+                className: a()(l.track, l[c], E),
                 children: (e) => {
                     let { percentage: t } = e;
                     return o
                         ? (0, i.jsxs)(i.Fragment, {
                               children: [
-                                  (0, i.jsx)("div", { className: a()(l.indeterminateBar1, l[u], _ && l.animating) }),
-                                  (0, i.jsx)("div", { className: a()(l.indeterminateBar2, l[u], _ && l.animating) }),
+                                  (0, i.jsx)("div", { className: a()(l.indeterminateBar1, l[c], _ && l.animating) }),
+                                  (0, i.jsx)("div", { className: a()(l.indeterminateBar2, l[c], _ && l.animating) }),
                               ],
                           })
                         : (0, i.jsx)("div", {
-                              className: a()(l.fill, l[u], _ && l.animating),
+                              className: a()(l.fill, l[c], _ && l.animating),
                               style: { transform: `translate3d(${(t ?? 0) - 100}%, 0, 0)` },
                           });
                 },

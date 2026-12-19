@@ -1,28 +1,28 @@
-var i = n(582128),
-    s = n(451988),
-    a = n(661191),
-    r = n(820672);
-n.d(
-    t,
+var a = e(582128),
+    i = e(451988),
+    r = e(661191),
+    l = e(820672);
+e.d(
+    n,
     {},
     {
-        A: function (e) {
-            let t = null != e ? a.default.extractTimestamp(e) + r.M : null,
-                n = i.useCallback(
-                    (e) => {
-                        if (null == t) return () => {};
-                        let n = new s.Ep();
+        A: function (t) {
+            let n = null != t ? r.default.extractTimestamp(t) + l.M : null,
+                e = a.useCallback(
+                    (t) => {
+                        if (null == n) return () => {};
+                        let e = new i.Ep();
                         return (
-                            !(function i() {
-                                let s = t - Date.now();
-                                s > 0 ? n.start(s, i) : e();
+                            !(function a() {
+                                let i = n - Date.now();
+                                i > 0 ? e.start(i, a) : t();
                             })(),
-                            () => n.stop()
+                            () => e.stop()
                         );
                     },
-                    [t],
+                    [n],
                 );
-            return i.useSyncExternalStore(n, () => null != t && t <= Date.now());
+            return a.useSyncExternalStore(e, () => null != n && n <= Date.now());
         },
     },
 );

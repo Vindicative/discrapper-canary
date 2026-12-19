@@ -7,7 +7,7 @@ var l = n(477900),
     o = n(769591),
     c = n(496990),
     d = n(834730),
-    u = n(821609),
+    u = n(43990),
     h = n(744898),
     m = n(613412),
     g = n(139286);
@@ -26,21 +26,21 @@ var A = n(832712),
     x = n(652215),
     I = n(790782),
     S = n(355097),
-    y = n(792996),
-    b = n(113528);
+    b = n(146587),
+    y = n(113528);
 function _(e) {
     let { channel: t, clearUnreadsNotice: n } = e;
     return (0, l.jsxs)("div", {
-        className: b.l,
+        className: y.l,
         children: [
             (0, l.jsx)(p, { id: t.id }),
             (0, l.jsx)("div", {
-                className: b.p,
-                children: (0, l.jsx)(d.E, { variant: "body-sm/medium", children: y.intl.format(y.t.P6Y2N1, {}) }),
+                className: y.p,
+                children: (0, l.jsx)(d.E, { variant: "body-sm/medium", children: b.intl.format(b.t.P6Y2N1, {}) }),
             }),
             (0, l.jsx)(u.$, {
                 variant: "secondary",
-                text: y.intl.string(y.t.KyUKhT),
+                text: b.intl.string(b.t.KyUKhT),
                 icon: h.UndoIcon,
                 size: "sm",
                 onClick: () => {
@@ -61,19 +61,19 @@ function _(e) {
         ],
     });
 }
-var j = n(228098),
-    v = n(157259),
-    T = n(941504),
-    N = n(503698),
-    M = n.n(N),
+var T = n(228098),
+    j = n(157259),
+    N = n(941504),
+    v = n(503698),
+    M = n.n(v),
     R = n(149468),
     D = n(129230),
-    k = n(7909),
-    L = n(406704),
-    P = n(215741);
-function O(e) {
+    L = n(7909),
+    k = n(406704),
+    O = n(215741);
+function P(e) {
     let { channel: t, narrow: n } = e,
-        s = (0, L.lK)(t);
+        s = (0, k.lK)(t);
     return (
         i.useEffect(() => {
             D.default.track(x.HAw.CHANNEL_BANNER_VIEWED, {
@@ -83,18 +83,18 @@ function O(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(P.JD, { [P.sc]: n }),
+            className: M()(O.JD, { [O.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: P.E5,
+                    className: O.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
-                    children: t.isForumPost() ? y.intl.string(y.t["833FDn"]) : y.intl.string(y.t.rEeodK),
+                    children: t.isForumPost() ? b.intl.string(b.t["833FDn"]) : b.intl.string(b.t.rEeodK),
                 }),
                 s
                     ? (0, l.jsx)(u.$, {
                           variant: "secondary",
-                          text: y.intl.string(y.t["0dvvEi"]),
+                          text: b.intl.string(b.t["0dvvEi"]),
                           onClick: function () {
                               (D.default.track(x.HAw.CHANNEL_BANNER_CTA_CLICKED, {
                                   ...(0, R.H$)(t.getGuildId()),
@@ -102,7 +102,7 @@ function O(e) {
                                   banner_type: "thread",
                                   cta_type: "unarchive",
                               }),
-                                  k.A.unarchiveThread(t, !1));
+                                  L.A.unarchiveThread(t, !1));
                           },
                           size: "sm",
                       })
@@ -111,9 +111,9 @@ function O(e) {
         })
     );
 }
-function G(e) {
+function U(e) {
     let { channel: t, narrow: n } = e,
-        s = (0, L.H_)(t);
+        s = (0, k.H_)(t);
     return (
         i.useEffect(() => {
             D.default.track(x.HAw.CHANNEL_BANNER_VIEWED, {
@@ -123,18 +123,18 @@ function G(e) {
             });
         }, [t]),
         (0, l.jsxs)("div", {
-            className: M()(P.JD, { [P.sc]: n }),
+            className: M()(O.JD, { [O.sc]: n }),
             children: [
                 (0, l.jsx)(d.E, {
-                    className: P.E5,
+                    className: O.E5,
                     variant: "body-sm/normal",
                     color: "text-default",
-                    children: t.isForumPost() ? y.intl.string(y.t.E7oO8u) : y.intl.string(y.t["V/JF2N"]),
+                    children: t.isForumPost() ? b.intl.string(b.t.E7oO8u) : b.intl.string(b.t["V/JF2N"]),
                 }),
                 s
                     ? (0, l.jsx)(u.$, {
                           variant: "secondary",
-                          text: y.intl.string(y.t.zA9d1J),
+                          text: b.intl.string(b.t.zA9d1J),
                           onClick: function () {
                               (D.default.track(x.HAw.CHANNEL_BANNER_CTA_CLICKED, {
                                   ...(0, R.H$)(t.getGuildId()),
@@ -142,7 +142,7 @@ function G(e) {
                                   banner_type: "thread",
                                   cta_type: "unlock",
                               }),
-                                  k.A.unlockThread(t));
+                                  L.A.unlockThread(t));
                           },
                           size: "sm",
                       })
@@ -151,10 +151,10 @@ function G(e) {
         })
     );
 }
-var U = n(626360);
+var G = n(626360);
 let w = i.memo(function (e) {
     let { channel: t, narrow: n } = e,
-        d = (0, j.A)(t),
+        d = (0, T.A)(t),
         u = (0, s.A)(),
         { showUnreadsNotice: h, clearUnreadsNotice: m } = (function (e) {
             let t = (0, o.os)("useShouldRenderBanner"),
@@ -169,18 +169,18 @@ let w = i.memo(function (e) {
             let d = i.useCallback(() => l(""), []);
             return { showUnreadsNotice: n === e.id, clearUnreadsNotice: d };
         })(t),
-        g = (0, T.GH)(t, "channel_chat_notice");
+        g = (0, N.GH)(t, "channel_chat_notice");
     return t.isMediaThread()
         ? null
         : t.isArchivedLockedThread()
-          ? (0, l.jsx)(O, { channel: t, narrow: n })
+          ? (0, l.jsx)(P, { channel: t, narrow: n })
           : t.isLockedThread()
-            ? (0, l.jsx)(G, { channel: t, narrow: n })
+            ? (0, l.jsx)(U, { channel: t, narrow: n })
             : h
               ? (0, l.jsx)(_, { channel: t, clearUnreadsNotice: m })
               : g.visible
-                ? (0, l.jsx)(T.KT, { channel: t, onDismiss: g.dismiss })
-                : d && u.includes(U.i.OPT_IN_CHANNEL)
-                  ? (0, l.jsx)(v.A, { channel: t, narrow: n })
+                ? (0, l.jsx)(N.KT, { channel: t, onDismiss: g.dismiss })
+                : d && u.includes(G.i.OPT_IN_CHANNEL)
+                  ? (0, l.jsx)(j.A, { channel: t, narrow: n })
                   : null;
 });

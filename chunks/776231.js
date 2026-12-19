@@ -3,32 +3,22 @@ var i = n(435558),
     a = n(635377),
     s = n.n(a),
     l = n(488428),
-    o = n(158390),
-    d = n(515718),
+    o = n(373570),
+    d = n(273431),
+    u = n(515718),
     c = n(209489),
-    u = n(998218),
-    _ = n(835517),
-    E = n(459830),
+    _ = n(998218),
+    E = n(835517),
+    f = n(459830),
     A = n(652215);
-let f = /\.webp($|\?|#)/i,
-    h = /\.avif($|\?|#)/i,
-    I = [
+let h = [
         16, 20, 22, 24, 28, 32, 40, 44, 48, 56, 60, 64, 80, 96, 100, 128, 160, 240, 256, 300, 320, 480, 512, 600, 640,
         1024, 1280, 1536, 2048, 3072, 4096,
     ],
-    p = new (s())({ max: 1e3 });
-function m(e, t, n) {
-    let { callbacks: i, url: r } = t;
-    if (e) p.del(r);
-    else {
-        let { width: e, height: i } = n;
-        ((t = { url: r, loaded: !0, width: e, height: i }), p.set(r, t));
-    }
-    null != i && i.forEach((n) => n(e, t));
-}
+    I = new (s())({ max: 1e3 });
 n.d(
     t,
-    { mZ: () => _.A },
+    { mZ: () => E.A },
     {
         AE: function (e) {
             let {
@@ -36,43 +26,43 @@ n.d(
                     width: i,
                     height: a,
                     maxWidth: s,
-                    maxHeight: o,
+                    maxHeight: d,
                     ratio: c = 1,
                     format: A = null,
-                    quality: I = null,
-                    animated: p = !1,
-                    srcIsAnimated: m = !1,
+                    quality: h = null,
+                    animated: I = !1,
+                    srcIsAnimated: p = !1,
                 } = e,
-                g = i,
-                T = a;
-            (c < 1 && ((g = Math.round(i * c)), (T = Math.round(a * c))),
-                null != s && (g = Math.min(g, s)),
-                null != o && (T = Math.min(T, o)));
-            let S = (0, _.A)();
+                m = i,
+                g = a;
+            (c < 1 && ((m = Math.round(i * c)), (g = Math.round(a * c))),
+                null != s && (m = Math.min(m, s)),
+                null != d && (g = Math.min(g, d)));
+            let T = (0, E.A)();
             return (function (e) {
                 let {
                     src: t,
                     sourceWidth: i,
                     sourceHeight: a,
                     targetWidth: s,
-                    targetHeight: o,
+                    targetHeight: d,
                     format: c = null,
                     quality: A = null,
-                    animated: I = !1,
-                    srcIsAnimated: p = !1,
+                    animated: h = !1,
+                    srcIsAnimated: I = !1,
                 } = e;
-                if (t.startsWith("data:image") || u.A.isDiscordCdnUrl(t)) return t;
-                let [m, g] = (function (e) {
+                if (t.startsWith("data:image") || _.A.isDiscordCdnUrl(t)) return t;
+                let [p, m] = (function (e) {
                     let [t, n] = e.split("?"),
                         i = l.qg(n);
                     return (delete i[""], [t, i]);
                 })(t);
-                (null != c && (g.format = c),
-                    null != A && (g.quality = A),
-                    I && p && (f.test(t) || h.test(t)) && (g.animated = !0),
-                    h.test(t) && (g.format = "webp"));
-                let T = (0, d.Uj)({ width: s, height: o, maxWidth: 4096, maxHeight: 4096 });
-                if (((s = T.width), (o = T.height), s !== i || o !== a)) {
+                (null != c && (m.format = c),
+                    null != A && (m.quality = A),
+                    h && (0, o.Go)(t, I) && ((m.animated = !0), (0, o.mp)(t) && (m.format = "webp")),
+                    o.p4.test(t) && (m.format = "webp"));
+                let g = (0, u.Uj)({ width: s, height: d, maxWidth: 4096, maxHeight: 4096 });
+                if (((s = g.width), (d = g.height), s !== i || d !== a)) {
                     let e = (function (e) {
                             try {
                                 let { getAttachmentImageLadderConfig: t } = n(502571),
@@ -82,92 +72,123 @@ n.d(
                                 return null;
                             }
                         })("ImageLoaderUtils.getSrcWithWidthAndHeight"),
-                        t = { width: s, height: o };
+                        t = { width: s, height: d };
                     (null != e &&
-                        (t = (0, E.v7)({
+                        (t = (0, f.v7)({
                             targetWidth: s,
-                            targetHeight: o,
+                            targetHeight: d,
                             sourceWidth: i,
                             sourceHeight: a,
-                            maxUpscale: (0, E.iE)(e, (0, _.A)()),
+                            maxUpscale: (0, f.iE)(e, (0, E.A)()),
                             ladder: e.ladder,
                         })),
-                        (t.width !== i || t.height !== a) && ((g.width = 0 | t.width), (g.height = 0 | t.height)));
+                        (t.width !== i || t.height !== a) && ((m.width = 0 | t.width), (m.height = 0 | t.height)));
                 }
-                return (r().isEmpty(g) || (m += "?" + l.As(g)), m);
+                return (r().isEmpty(m) || (p += "?" + l.As(m)), p);
             })({
                 src: t,
                 sourceWidth: i,
                 sourceHeight: a,
-                targetWidth: (g *= S),
-                targetHeight: (T *= S),
+                targetWidth: (m *= T),
+                targetHeight: (g *= T),
                 format: A,
-                quality: I,
-                animated: p,
-                srcIsAnimated: m,
+                quality: h,
+                animated: I,
+                srcIsAnimated: p,
             });
         },
         LE: function (e) {
-            let t = p.get(e);
+            let t = I.get(e);
             return null != t && t.loaded;
         },
         kr: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
             if (t) {
-                let t = I.filter((t) => t <= e).pop();
+                let t = h.filter((t) => t <= e).pop();
                 if (null != t && e / t <= 1.25) return t;
             }
-            return I.find((t) => e <= t) ?? I[I.length - 1];
+            return h.find((t) => e <= t) ?? h[h.length - 1];
+        },
+        sM: function (e) {
+            I.peek(e)?.loaded === !0 && I.del(e);
         },
         yt: function (e, t) {
-            let n = p.get(e);
-            if (null != n && n.loaded)
+            let n,
+                i = I.get(e);
+            if (null != i && i.loaded) {
+                if (null == t) return A.tEg;
+                let e = new AbortController();
                 return (
-                    null != t &&
-                        c.A.awaitOnline().then(() => {
-                            null != n &&
-                                null != n.callbacks &&
-                                n.callbacks.forEach((t) => {
-                                    null != n ? t(!1, n) : t(!0, { url: e, loaded: !0 });
-                                });
-                        }),
-                    A.tEg
-                );
-            {
-                let i;
-                return (
-                    null == n &&
-                        ((n = { url: e, loaded: !1 }),
-                        p.set(e, n),
-                        (function e(t) {
-                            let n = new Image();
-                            ((n.onerror = (function (t, n) {
-                                null == t.backoff && (t.backoff = new o.A());
-                                let { backoff: i } = t;
-                                return async () => {
-                                    (await c.A.isOnline(),
-                                        i.fails < 5
-                                            ? i.fail(() => {
-                                                  e(t);
-                                              })
-                                            : m(!0, t, n));
-                                };
-                            })(t, n)),
-                                (n.onload = () => {
-                                    let { backoff: e } = t;
-                                    (null != e && e.succeed(), m(!1, t, n));
-                                }),
-                                (n.src = t.url));
-                        })(n)),
-                    null != t &&
-                        ((i = t.bind(null)), null == n.callbacks && (n.callbacks = new Set()), n.callbacks.add(i)),
-                    () => {
-                        null != i &&
-                            null != n &&
-                            (null != n.callbacks && n.callbacks.delete(i), null != n.backoff && n.backoff.cancel());
-                    }
+                    !(async function (e, t, n) {
+                        try {
+                            await c.A.awaitOnline(n);
+                        } catch {
+                            return;
+                        }
+                        n.aborted || e(!1, t);
+                    })(t, i, e.signal),
+                    () => e.abort()
                 );
             }
+            null == i &&
+                ((i = { url: e, loaded: !1, listeners: 0 }),
+                I.set(e, i),
+                (async function (e) {
+                    let t,
+                        n = new AbortController();
+                    e.abortController = n;
+                    let { signal: i } = n;
+                    try {
+                        t = await (0, d.A)(
+                            () => {
+                                var t;
+                                return (
+                                    (t = e.url),
+                                    new Promise((e, n) => {
+                                        let r = new Image();
+                                        function a() {
+                                            ((r.onload = null), (r.onerror = null), r.removeAttribute("src"));
+                                        }
+                                        ((r.onerror = () => {
+                                            (i.removeEventListener("abort", a), n(Error("Image failed to load")));
+                                        }),
+                                            (r.onload = () => {
+                                                (i.removeEventListener("abort", a), e(r));
+                                            }),
+                                            i.addEventListener("abort", a, { once: !0 }),
+                                            (r.src = t));
+                                    })
+                                );
+                            },
+                            { maxAttempts: 6, jitter: !0, onUserChange: "ignore", signal: i },
+                        );
+                    } catch {
+                        if (i.aborted) return;
+                        t = null;
+                    }
+                    !(function (e, t) {
+                        let { callbacks: n, url: i } = e,
+                            r = null == t;
+                        if (null == t) I.del(i);
+                        else {
+                            let { width: n, height: r } = t;
+                            ((e = { url: i, loaded: !0, width: n, height: r }), I.set(i, e));
+                        }
+                        null != n && n.forEach((t) => t(r, e));
+                    })(e, t);
+                })(i));
+            let r = i;
+            ((r.listeners = (r.listeners ?? 0) + 1),
+                null != t &&
+                    ((n = t.bind(null)), null == r.callbacks && (r.callbacks = new Set()), r.callbacks.add(n)));
+            let a = !1;
+            return () => {
+                !a &&
+                    ((a = !0),
+                    null != n && r.callbacks?.delete(n),
+                    (r.listeners = (r.listeners ?? 1) - 1),
+                    r.listeners > 0 || (r.abortController?.abort(), I.peek(r.url) === r && I.del(r.url)));
+            };
         },
     },
 );

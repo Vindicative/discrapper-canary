@@ -1,51 +1,51 @@
-var l = t(477900);
-t(582128);
-var a = t(192308),
-    i = t(332173),
-    r = t(37632),
-    s = t(665303),
-    o = t(897898),
-    c = t(734057),
-    u = t(987877),
-    d = t(143145);
-function m(e) {
-    let { node: n, output: t, state: m, options: h } = e,
-        p = c.A.getChannel(n.channelId),
-        x = m.noStyleAndInteraction
+var i = n(477900);
+n(582128);
+var r = n(192308),
+    a = n(332173),
+    s = n(37632),
+    l = n(665303),
+    o = n(753502),
+    d = n(734057),
+    u = n(987877),
+    c = n(143145);
+function _(e) {
+    let { node: t, output: n, state: _, options: E } = e,
+        f = d.A.getChannel(t.channelId),
+        A = _.noStyleAndInteraction
             ? void 0
             : (e) => {
-                  (h.shouldStopPropagation && e?.stopPropagation(),
-                      (0, u.o)(n.guildId, n.channelId, n.messageId, n.conversationId),
-                      h.shouldCloseDefaultModals && (0, a.s7)());
+                  (E.shouldStopPropagation && e?.stopPropagation(),
+                      (0, u.o)(t.guildId, t.channelId, t.messageId, t.conversationId),
+                      E.shouldCloseDefaultModals && (0, r.s7)());
               },
-        g = (0, s.A)({ channelId: n.channelId, originalLink: n.originalLink, messageId: n.messageId }),
-        j = !m.noStyleAndInteraction && null != n.channelId && (null != p || null != n.originalLink),
-        f = j && null != p && null == n.messageId;
-    return (0, l.jsxs)(
-        i.A,
+        h = (0, l.A)({ channelId: t.channelId, originalLink: t.originalLink, messageId: t.messageId }),
+        I = !_.noStyleAndInteraction && null != t.channelId && (null != f || null != t.originalLink),
+        p = I && null != f && null == t.messageId;
+    return (0, i.jsxs)(
+        a.A,
         {
             role: "link",
-            onClick: x,
-            onContextMenu: j ? g : void 0,
-            onMouseDown: f ? o.q : void 0,
-            onClickCapture: f ? (e) => (0, o.A)(e, p) : void 0,
-            onAuxClick: f ? (e) => (0, o.A)(e, p) : void 0,
+            onClick: A,
+            onContextMenu: I ? h : void 0,
+            onMouseDown: p ? o.qQ : void 0,
+            onClickCapture: p ? (e) => (0, o.Ay)(e, f) : void 0,
+            onAuxClick: p ? (e) => (0, o.Ay)(e, f) : void 0,
             className: "channelMention",
             children: [
-                null != n.inContent ? t(n.inContent, m) : null,
-                null != n.inContent ? (0, l.jsx)(r.A, {}) : null,
-                (0, d.tj)(n, t, m),
+                null != t.inContent ? n(t.inContent, _) : null,
+                null != t.inContent ? (0, i.jsx)(s.A, {}) : null,
+                (0, c.tj)(t, n, _),
             ],
         },
-        m.key,
+        _.key,
     );
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            return { react: (n, t, a) => (0, l.jsx)(m, { node: n, output: t, state: a, options: e }) };
+            return { react: (t, n, r) => (0, i.jsx)(_, { node: t, output: n, state: r, options: e }) };
         },
     },
 );

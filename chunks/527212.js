@@ -5,9 +5,9 @@ var i = n(582128),
     s = n(583613),
     l = n(919395),
     o = n(486020),
-    d = n(448645),
-    c = n(289173),
-    u = n(682901);
+    d = n(927578),
+    u = n(289173),
+    c = n(682901);
 function _(e, t) {
     return null == t || "" === t ? e : t;
 }
@@ -58,13 +58,13 @@ class E {
         return this._userProfile.widgets;
     }
     get gameWidgets() {
-        return this._userProfile.widgets?.filter(c.fu);
+        return this._userProfile.widgets?.filter(u.fu);
     }
     get primaryColor() {
         return this.themeColors?.[0] ?? this.accentColor;
     }
     get canUsePremiumProfileCustomization() {
-        return d.Ay.isPremiumAtLeast(this.premiumType, u.PremiumTypes.TIER_2);
+        return d.Ay.isPremiumAtLeast(this.premiumType, c.PremiumTypes.TIER_2);
     }
     get canEditThemes() {
         return this.canUsePremiumProfileCustomization;
@@ -140,22 +140,22 @@ class E {
         return this._userProfile.legacyUsername;
     }
 }
-var A = n(851767),
-    f = n(917445);
+var f = n(851767),
+    A = n(917445);
 function h(e, t) {
-    return (0, r.bG)([a.default, A.A], () => (null == e ? null : m(e, t, [a.default, A.A])));
+    return (0, r.bG)([a.default, f.A], () => (null == e ? null : m(e, t, [a.default, f.A])));
 }
 function I(e, t) {
     return (
         i.useEffect(() => {
-            (0, f.A)(e, void 0, { guildId: t ?? void 0 });
+            (0, A.A)(e, void 0, { guildId: t ?? void 0 });
         }, [t, e]),
         h(e, t)
     );
 }
 let p = (0, s.L_)((e, t) => new E(e, t));
 function m(e, t) {
-    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.default, A.A];
+    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.default, f.A];
     if (null === e) return null;
     let r = n.getUser(e),
         s = i.getUserProfile(e),

@@ -1,12 +1,12 @@
-n.d(t, { k: () => A });
-var r = n(582128),
-    i = n(855986),
-    s = n(183636),
-    l = n(506988),
-    a = n(971276),
-    u = n(887947),
-    o = n(157695);
-let c = (0, n(945810).mj)({
+n.d(t, { k: () => f });
+var i = n(582128),
+    r = n(855986),
+    a = n(183636),
+    s = n(506988),
+    l = n(971276),
+    o = n(887947),
+    d = n(157695);
+let u = (0, n(945810).mj)({
     name: "2026-11-ad-refresh-immediate-on-focus",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -23,33 +23,33 @@ let c = (0, n(945810).mj)({
         9: { enabled: !0 },
     },
 });
-var d = n(107195),
-    f = n(221596);
-function E(e, t, n, r, i) {
-    if (!(!(0, a.s)() || (e.length > 0 && e.every((e) => (0, d.sv)(e))))) {
-        if ("focused" !== s.A.getState()) {
-            e.length > 0 && (0, u.F)(t, Math.min(...e.map((e) => e.ttlMillis)), i);
+var c = n(107195),
+    _ = n(577090);
+function E(e, t, n, i, r) {
+    if (!(!(0, l.s)() || (e.length > 0 && e.every((e) => (0, c.sv)(e))))) {
+        if ("focused" !== a.A.getState()) {
+            e.length > 0 && (0, o.F)(t, Math.min(...e.map((e) => e.ttlMillis)), r);
             return;
         }
-        !o.A.isFetchingAdToDeliverByPlacement(t) && o.A.canRefreshAd(t) && n(t, r);
+        !d.A.isFetchingAdToDeliverByPlacement(t) && d.A.canRefreshAd(t) && n(t, i);
     }
 }
-function A(e, t) {
-    let { fetch: n, callerSource: a, refetchOnFocus: u } = t,
-        { enabled: d } = c.useConfig(
-            { location: e === l.p9.QUEST_HOME_BANNER_DESKTOP ? f.rE.QUEST_HOME_HERO : f.rE.QUESTS_BAR },
-            { autoTrackExposure: null != e && null == u },
+function f(e, t) {
+    let { fetch: n, callerSource: l, refetchOnFocus: o } = t,
+        { enabled: c } = u.useConfig(
+            { location: e === s.p9.QUEST_HOME_BANNER_DESKTOP ? _.rE.QUEST_HOME_HERO : _.rE.QUESTS_BAR },
+            { autoTrackExposure: null != e && null == o },
         ),
-        A = u ?? d,
-        C = s.A.useState(),
-        _ = A ? C : null,
-        T = (0, i.bG)([o.A], () => (null == e ? null : o.A.getAdDecisionsForPlacement(e)), [e]);
-    (0, r.useEffect)(() => {
-        if (null == e || null == T) return;
-        E(T, e, n, `${a}-open`, A);
+        f = o ?? c,
+        A = a.A.useState(),
+        h = f ? A : null,
+        I = (0, r.bG)([d.A], () => (null == e ? null : d.A.getAdDecisionsForPlacement(e)), [e]);
+    (0, i.useEffect)(() => {
+        if (null == e || null == I) return;
+        E(I, e, n, `${l}-open`, f);
         let t = setInterval(() => {
-            E(o.A.getAdDecisionsForPlacement(e), e, n, `${a}-interval`, A);
+            E(d.A.getAdDecisionsForPlacement(e), e, n, `${l}-interval`, f);
         }, 3e4);
         return () => clearInterval(t);
-    }, [T, e, n, a, _, A]);
+    }, [I, e, n, l, h, f]);
 }

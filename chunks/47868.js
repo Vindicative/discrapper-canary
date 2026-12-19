@@ -7,7 +7,7 @@ var i = t(477900),
     c = t(534514),
     u = t(834730),
     d = t(320448),
-    A = t(792996),
+    A = t(146587),
     h = t(906212);
 t.d(
     n,
@@ -20,20 +20,20 @@ t.d(
                     icon: s,
                     title: m,
                     description: g,
-                    userCount: x,
-                    onClick: C,
-                    highlight: f,
-                    onDismiss: p,
+                    userCount: C,
+                    onClick: x,
+                    highlight: p,
+                    onDismiss: f,
                 } = e,
                 E = l.useCallback(
                     (e) => {
-                        (e.stopPropagation(), p?.());
+                        (e.stopPropagation(), f?.());
                     },
-                    [p],
+                    [f],
                 );
             return (0, i.jsxs)(o.D, {
-                className: a()(h.kL, n, null != f && { [h.U6]: f }),
-                onClick: C,
+                className: a()(h.kL, n, null != p && { [h.U6]: p }),
+                onClick: x,
                 children: [
                     (0, i.jsx)("div", { className: a()(h.Kk, t), children: s }),
                     (0, i.jsxs)("div", {
@@ -46,7 +46,7 @@ t.d(
                                 className: h.mG,
                                 children: g,
                             }),
-                            null != x && x > 0
+                            null != C && C > 0
                                 ? (0, i.jsxs)(i.Fragment, {
                                       children: [
                                           (0, i.jsx)(u.E, {
@@ -59,14 +59,14 @@ t.d(
                                               variant: "body-xs/normal",
                                               color: "text-strong",
                                               className: h.mG,
-                                              children: A.intl.format(A.t.NywdIj, { count: x }),
+                                              children: A.intl.format(A.t.NywdIj, { count: C }),
                                           }),
                                       ],
                                   })
                                 : null,
                         ],
                     }),
-                    null != p
+                    null != f
                         ? (0, i.jsx)("div", { className: h.r, children: (0, i.jsx)(r.J, { size: "xs", onClick: E }) })
                         : (0, i.jsx)(d.ChevronSmallRightIcon, { size: "xs", color: "currentColor", className: h.OW }),
                 ],

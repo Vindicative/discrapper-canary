@@ -1,30 +1,34 @@
-e.r(t);
-var s = e(477900),
-    u = e(582128),
-    d = e(806163),
-    l = e(718446),
-    r = e(899847),
-    c = e(33666),
-    i = e(281906),
-    o = e(107766),
-    p = e(652215),
-    a = e(355097);
-e.d(
-    t,
+t.r(n);
+var l = t(477900),
+    u = t(582128),
+    s = t(806163),
+    a = t(718446),
+    d = t(899847),
+    i = t(888292),
+    o = t(200197),
+    c = t(33666),
+    r = t(555291),
+    p = t(107766),
+    A = t(652215),
+    _ = t(355097);
+t.d(
+    n,
     {},
     {
         default: function () {
-            let n = (0, c.A)(),
-                { teenId: t, linkCode: e } = (0, d.g)(),
-                E = "teen" !== n && null != t && null != e;
+            let e = (0, c.A)(),
+                n = (0, o.A)(),
+                { enabled: t } = i.A.useConfig({ location: "family_center_age_gate" }),
+                { teenId: f, linkCode: C } = (0, s.g)(),
+                E = null != f && null != C && ("teen" !== e || t);
             return (u.useEffect(() => {
-                E && null != t && null != e && (r.Ay.setPendingConnection(t, e), (0, o.Ew)(t, e));
-            }, [E, t, e]),
+                E && null != f && null != C && (d.Ay.setPendingConnection(f, C), (0, p.Ew)(f, C));
+            }, [E, f, C]),
             E)
-                ? (0, s.jsx)(d.rd, { to: p.BVt.FAMILY_CENTER })
-                : "teen" === n
-                  ? (0, s.jsx)(d.rd, { to: (0, l.T)(a.od.FAMILY_CENTER) })
-                  : (0, s.jsx)(i.A, {});
+                ? (0, l.jsx)(s.rd, { to: A.BVt.FAMILY_CENTER })
+                : null == e || n
+                  ? (0, l.jsx)(r.A, {})
+                  : (0, l.jsx)(s.rd, { to: (0, a.T)(_.od.FAMILY_CENTER) });
         },
     },
 );

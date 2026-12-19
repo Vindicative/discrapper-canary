@@ -1,13 +1,13 @@
-var n = e(288106),
-    i = e(604913);
-e.d(
-    r,
+var r = n(288106),
+    i = n(604913);
+n.d(
+    t,
     {},
     {
-        $: function (t) {
-            switch (t?.tenantMetadata?.collectibles?.type) {
+        $: function (e) {
+            switch (e?.tenantMetadata?.collectibles?.type) {
                 case i.hE.COLLECT_AND_CLAIM:
-                    return t.rewardStatus === n.GM.IN_PROGRESS;
+                    return e.rewardStatus === r.GM.IN_PROGRESS;
                 case i.hE.TARGETED_OFFER:
                     return !0;
                 default:

@@ -5,15 +5,15 @@ var i = n(620632),
     l = n(724165),
     o = n(61310),
     d = n(451909),
-    c = n(287809),
-    u = n(129230),
-    _ = n(188567),
+    u = n(287809),
+    c = n(129230),
+    _ = n(203982),
     E = n(814390),
-    A = n(652215),
-    f = n(682901),
-    h = n(792996);
+    f = n(652215),
+    A = n(682901),
+    h = n(146587);
 function I(e) {
-    u.default.track(A.HAw.PREMIUM_FEATURE_TRY_OUT, { feature_name: e, feature_tier: f.tz.PREMIUM_STANDARD });
+    c.default.track(f.HAw.PREMIUM_FEATURE_TRY_OUT, { feature_name: e, feature_tier: A.tz.PREMIUM_STANDARD });
 }
 n.d(
     t,
@@ -21,14 +21,14 @@ n.d(
     {
         EW: function (e) {
             (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_DISPLAY_NAME_STYLES", displayNameStyles: e }),
-                I(f.Ae.DISPLAY_NAME_STYLES));
+                I(A.Ae.DISPLAY_NAME_STYLES));
         },
         Go: function (e) {
             (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR_DECORATION", avatarDecoration: e }),
-                I(f.Ae.AVATAR_DECORATION));
+                I(A.Ae.AVATAR_DECORATION));
         },
         Gr: function (e, t) {
-            let n = c.default.getCurrentUser()?.id;
+            let n = u.default.getCurrentUser()?.id;
             null != n &&
                 a.h.dispatch({ type: "USER_PROFILE_PIN_BADGES_ON_CLIENT", badges: e, ttlInSeconds: t, userId: n });
         },
@@ -36,8 +36,8 @@ n.d(
             a.h.dispatch({ type: "USER_PROFILE_SETTINGS_RESET_PENDING_PROFILE_CHANGES" });
         },
         VQ: function () {
-            (_._.dispatch(A.jej.SHAKE_PROFILE_MODAL),
-                _._.dispatch(A.jej.EMPHASIZE_NOTICE),
+            (_._.dispatch(f.jej.SHAKE_PROFILE_MODAL),
+                _._.dispatch(f.jej.EMPHASIZE_NOTICE),
                 r.O.announce(`${h.intl.string(h.t.GP7JLE)} ${h.intl.string(h.t.gKoO1D)}`));
         },
         XQ: function () {
@@ -45,30 +45,30 @@ n.d(
         },
         a: function (e) {
             (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_THEME_COLORS", themeColors: e }),
-                I(f.Ae.PROFILE_THEME_COLOR));
+                I(A.Ae.PROFILE_THEME_COLOR));
         },
         e$: function (e) {
-            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR", avatar: e }), I(f.Ae.ANIMATED_AVATAR));
+            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_AVATAR", avatar: e }), I(A.Ae.ANIMATED_AVATAR));
         },
         gi: async function (e, t, n) {
-            let r = c.default.getCurrentUser()?.id;
+            let r = u.default.getCurrentUser()?.id;
             if (null == r) return;
-            let u = (0, E.h)();
-            null != e.bio && u && (e.bio = d.Ay.parse(void 0, e.bio).content);
+            let c = (0, E.h)();
+            null != e.bio && c && (e.bio = d.Ay.parse(void 0, e.bio).content);
             try {
                 a.h.dispatch({ type: "USER_PROFILE_UPDATE_START", userId: r, guildId: t });
                 let { url: s, bannerSurface: d } =
                         null != t
-                            ? { url: A.Rsh.USER_GUILD_PROFILE(t, A.ME), bannerSurface: o.f.USER_GUILD_PROFILE_BANNER }
-                            : { url: A.Rsh.USER_PROFILE(A.ME), bannerSurface: o.f.USER_DEFAULT_PROFILE_BANNER },
-                    c = await i.Bo.patch({
+                            ? { url: f.Rsh.USER_GUILD_PROFILE(t, f.ME), bannerSurface: o.f.USER_GUILD_PROFILE_BANNER }
+                            : { url: f.Rsh.USER_PROFILE(f.ME), bannerSurface: o.f.USER_DEFAULT_PROFILE_BANNER },
+                    u = await i.Bo.patch({
                         url: s,
                         body: e,
                         headers: l.A.buildHeadersForMd5({ [d]: n }),
                         oldFormErrors: !0,
                         rejectWithError: !1,
                     });
-                return (a.h.dispatch({ type: "USER_PROFILE_UPDATE_SUCCESS", userId: r, guildId: t, ...c.body }), c);
+                return (a.h.dispatch({ type: "USER_PROFILE_UPDATE_SUCCESS", userId: r, guildId: t, ...u.body }), u);
             } catch (i) {
                 let e = new s.LG(i),
                     n = i?.body ?? {};
@@ -79,10 +79,10 @@ n.d(
             a.h.dispatch({ type: "USER_PROFILE_SETTINGS_RESET_TRY_IT_OUT_CHANGES" });
         },
         w5: function (e) {
-            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_PRESET", ...e }), I(f.Ae.PRESET));
+            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_PRESET", ...e }), I(A.Ae.PRESET));
         },
         xe: function (e) {
-            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_BANNER", banner: e }), I(f.Ae.PROFILE_BANNER));
+            (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_TRY_IT_OUT_BANNER", banner: e }), I(A.Ae.PROFILE_BANNER));
         },
     },
 );

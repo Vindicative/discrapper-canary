@@ -12,8 +12,8 @@ var i = n(477900),
     g = n(696451),
     p = n(71393),
     A = n(287809),
-    x = n(285059),
-    f = n(698441),
+    f = n(285059),
+    x = n(698441),
     I = n(496092),
     E = n(955817),
     v = n(444092),
@@ -31,13 +31,13 @@ n.d(
                 { analyticsLocations: T } = (0, a.Ay)(),
                 {
                     guildScheduledEvent: S,
-                    guild: k,
-                    channel: R,
+                    guild: R,
+                    channel: k,
                     isMember: L,
                 } = (0, s.cf)(
-                    [f.Ay, p.A, h.A, g.Ay, A.default],
+                    [x.Ay, p.A, h.A, g.Ay, A.default],
                     () => {
-                        let e = f.Ay.getGuildScheduledEvent(N) ?? void 0,
+                        let e = x.Ay.getGuildScheduledEvent(N) ?? void 0,
                             t = p.A.getGuild(n),
                             i = h.A.getChannel(e?.channel_id);
                         return {
@@ -65,14 +65,14 @@ n.d(
                             }
                         );
                     }
-                    (x.A.getGuildEventUserCountsForEmbed(n, N, null != y ? [y] : []),
-                        x.A.getGuildEventsForCurrentUser(n));
+                    (f.A.getGuildEventUserCountsForEmbed(n, N, null != y ? [y] : []),
+                        f.A.getGuildEventsForCurrentUser(n));
                 }
             }, [N, n, S?.id, b, y]),
             b)
                 ? (0, i.jsx)(C.Ay, {
-                      guild: k,
-                      channel: R,
+                      guild: R,
+                      channel: k,
                       guildScheduledEvent: S,
                       isMember: L,
                       onAcceptInstantInvite: function () {
@@ -84,15 +84,15 @@ n.d(
                                             (0, u.showInaccessibleLinkModal)({ kind: "channel" });
                                     });
                           }
-                          (0, c.g0)({ guildId: n, guild: k, isMember: L, analyticsLocations: T, onGateConfirm: e }) ===
+                          (0, c.g0)({ guildId: n, guild: R, isMember: L, analyticsLocations: T, onGateConfirm: e }) ===
                               c.Wx.PROCEED && e();
                       },
                       onTransitionToInviteChannel: function () {
                           (0, d.V)(n)
                               ? (0, o.Ze)(n)
-                              : R?.isGuildStageVoice()
-                                ? (0, m.av)(R)
-                                : R?.isGuildVoice() && I.default.joinVoiceEvent(R.guild_id, R.id);
+                              : k?.isGuildStageVoice()
+                                ? (0, m.av)(k)
+                                : k?.isGuildVoice() && I.default.joinVoiceEvent(k.guild_id, k.id);
                       },
                       recurrenceId: y,
                   })

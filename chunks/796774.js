@@ -6,16 +6,16 @@ var i = n(435558),
     l = n(157559),
     o = n(181658),
     d = n(39418),
-    c = n(594061),
-    u = n(129230),
+    u = n(594061),
+    c = n(129230),
     _ = n(449054),
     E = n(209932),
-    A = n(807348),
-    f = n(933204);
+    f = n(807348),
+    A = n(933204);
 n(980504);
 var h = n(652215),
     I = n(355097),
-    p = n(792996);
+    p = n(146587);
 let m = !1;
 function g(e) {
     return new Promise((t) => {
@@ -48,8 +48,13 @@ n.d(
                                         url: h.Rsh.SOUNDBOARD_SOUNDS_CATALOG,
                                         rejectWithError: (0, a.fT)(),
                                     }),
-                                    t = e.default_sounds.map((e) => (0, A.N0)(e, "0"));
-                                s.h.dispatch({ type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS", soundboardSounds: t });
+                                    t = e.default_sounds.map((e) => (0, f.N0)(e, "0")),
+                                    n = e.premium_sounds.map((e) => (0, f.N0)(e, "0"));
+                                s.h.dispatch({
+                                    type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_SUCCESS",
+                                    soundboardSounds: t,
+                                    premiumSounds: n,
+                                });
                             } catch (e) {
                                 (s.h.dispatch({ type: "SOUNDBOARD_FETCH_DEFAULT_SOUNDS_FAILURE" }),
                                     (0, d.o)(new o.A(e)));
@@ -59,7 +64,7 @@ n.d(
                     );
                 })(),
                 (function () {
-                    let e = (0, f.I)();
+                    let e = (0, A.I)();
                     if (0 === e.length) return Promise.resolve();
                     let t = g(["SOUNDBOARD_SOUNDS_RECEIVED"]);
                     return (
@@ -71,12 +76,12 @@ n.d(
             ]);
             if (i) {
                 let e = performance.now();
-                u.default.track(h.HAw.EXPRESSION_PICKER_SOUNDBOARD_SOUNDS_LOADED, { elapsed_ms: e - t });
+                c.default.track(h.HAw.EXPRESSION_PICKER_SOUNDBOARD_SOUNDS_LOADED, { elapsed_ms: e - t });
             }
             return r;
         },
         Rp: function (e) {
-            c.bW.updateAsync(
+            u.bW.updateAsync(
                 "favoriteSoundboardSounds",
                 (t) =>
                     r().size(t.soundIds) >= 250
@@ -93,7 +98,7 @@ n.d(
             s.h.dispatch({ type: "GUILD_SOUNDBOARD_SOUND_PLAY_START", soundId: e, userId: t });
         },
         eS: function (e) {
-            c.bW.updateAsync(
+            u.bW.updateAsync(
                 "favoriteSoundboardSounds",
                 (t) => {
                     ((t.soundIds = t.soundIds.filter((t) => t !== e)),
@@ -115,7 +120,7 @@ n.d(
                     body: { name: n, sound: i, volume: r, emoji_id: s, emoji_name: l },
                     rejectWithError: (0, a.fT)(),
                 });
-            return (0, A.N0)(o.body, t);
+            return (0, f.N0)(o.body, t);
         },
         nh: async function (e, t) {
             try {
@@ -142,7 +147,10 @@ n.d(
                     body: { name: i, volume: r, emoji_id: s, emoji_name: l },
                     rejectWithError: (0, a.fT)(),
                 });
-            return (0, A.N0)(o.body, t);
+            return (0, f.N0)(o.body, t);
+        },
+        xt: function () {
+            s.h.dispatch({ type: "SOUNDBOARD_MARK_NITRO_SOUNDS_SEEN" });
         },
     },
 );

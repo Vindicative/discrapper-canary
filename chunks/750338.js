@@ -5,19 +5,19 @@ var a = n(477900),
     l = n(435558),
     d = n(831259),
     c = n(805251),
-    o = n(821609),
+    o = n(43990),
     u = n(745396),
-    m = n(834730),
-    b = n(534514),
-    p = n(825484),
-    f = n(315629),
+    b = n(834730),
+    m = n(534514),
+    f = n(825484),
+    p = n(315629),
     h = n(241524),
-    N = n(303136),
-    g = n(607470),
-    E = n(129230),
+    g = n(303136),
+    E = n(607470),
+    N = n(129230),
     x = n(676279),
     A = n(406860),
-    R = n(186961),
+    R = n(395742),
     _ = n(652215),
     v = n(693591),
     O = n(505051);
@@ -30,37 +30,37 @@ n.d(
                     name: t,
                     title: n,
                     caption: i,
-                    description: P,
-                    descriptionCta: I,
-                    previewImage: C,
-                    videoUrl: M,
-                    shouldLoadVideo: T,
+                    description: I,
+                    descriptionCta: C,
+                    previewImage: P,
+                    videoUrl: T,
+                    shouldLoadVideo: M,
                     index: j,
-                    customVideoStyle: U,
-                    isReducedMotion: y,
-                    onClick: S,
-                    badgeText: L,
+                    customVideoStyle: y,
+                    isReducedMotion: U,
+                    onClick: L,
+                    badgeText: S,
                     badgeVariant: k = "gradient",
                     size: B,
-                    backgroundVideoUrl: G,
-                    previewImageStyle: V = R.Tb.CONTAINED,
+                    backgroundVideoUrl: V,
+                    previewImageStyle: Y = R.Tb.CONTAINED,
                     actions: w,
                     mediaRef: D,
-                    boxArtContainerClassName: Y,
-                    containerClassName: H,
+                    boxArtContainerClassName: H,
+                    containerClassName: G,
                 } = e,
                 X = (0, x.TM)(),
                 W = s.useRef(null),
-                F = s.useRef(0),
-                { sectionRef: z, handleVisibilityChange: K } = (0, A.A)({ boxType: t }),
+                K = s.useRef(0),
+                { sectionRef: z, handleVisibilityChange: F } = (0, A.A)({ boxType: t }),
                 q = (0, h.A)("(min-width: 1140px)"),
-                $ = V === R.Tb.OVERLAY && (B !== R.A0.LARGE || !q),
-                J = B === R.A0.LARGE && q && V === R.Tb.OVERLAY,
-                Z = null != G && q && B === R.A0.LARGE,
+                $ = Y === R.Tb.OVERLAY && (B !== R.A0.LARGE || !q),
+                J = B === R.A0.LARGE && q && Y === R.Tb.OVERLAY,
+                Z = null != V && q && B === R.A0.LARGE,
                 Q = s.useMemo(
                     () =>
                         (0, l.debounce)(() => {
-                            E.default.track(_.HAw.PREMIUM_WHATS_NEW_BOX_CTA_CLICKED, { box_type: (0, l.snakeCase)(t) });
+                            N.default.track(_.HAw.PREMIUM_WHATS_NEW_BOX_CTA_CLICKED, { box_type: (0, l.snakeCase)(t) });
                         }, 800),
                     [t],
                 ),
@@ -68,26 +68,26 @@ n.d(
                     className: r()(O.captionWrapper, O[`${B}`]),
                     children:
                         "string" == typeof i
-                            ? (0, a.jsx)(m.E, { variant: "body-sm/normal", color: "text-muted", children: i })
+                            ? (0, a.jsx)(b.E, { variant: "body-sm/normal", color: "text-muted", children: i })
                             : i,
                 });
             function et() {
-                (null == W.current || y || ((W.current.currentTime = F.current), W.current.play()),
-                    y || D?.current?.play());
+                (null == W.current || U || ((W.current.currentTime = K.current), W.current.play()),
+                    U || D?.current?.play());
             }
             function en() {
-                (null == W.current || y || ((F.current = W.current.currentTime), W.current.pause()),
-                    y || D?.current?.pause());
+                (null == W.current || U || ((K.current = W.current.currentTime), W.current.pause()),
+                    U || D?.current?.pause());
             }
             let ea = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
             function es() {
-                let e = null != I && null != S,
+                let e = null != C && null != L,
                     t = null != w && w.length > 0;
                 if (!e && !t) return null;
-                let n = e ? [{ variant: "secondary", onClick: S, text: I }] : w;
+                let n = e ? [{ variant: "secondary", onClick: L, text: C }] : w;
                 return (0, a.jsx)("div", {
                     className: O.bentoBoxButton,
-                    children: (0, a.jsx)(p.e, {
+                    children: (0, a.jsx)(f.e, {
                         children: n?.map((e, t) => {
                             let { onClick: n, ...s } = e;
                             return (0, a.jsx)(
@@ -110,26 +110,26 @@ n.d(
                     children: [
                         (0, a.jsxs)("div", {
                             children: [
-                                null == L
+                                null == S
                                     ? null
                                     : "gradient" === k
                                       ? (0, a.jsx)("div", {
                                             className: O.badgeContainer,
                                             children: (0, a.jsx)("div", {
                                                 className: O.badge,
-                                                children: (0, a.jsx)(b.D, {
+                                                children: (0, a.jsx)(m.D, {
                                                     variant: "body-xs/semibold",
                                                     color: "text-overlay-light",
-                                                    children: L,
+                                                    children: S,
                                                 }),
                                             }),
                                         })
                                       : (0, a.jsx)("div", {
                                             className: O.badgeContainer,
-                                            children: (0, a.jsx)(c.E, { type: { text: L }, variant: k }),
+                                            children: (0, a.jsx)(c.E, { type: { text: S }, variant: k }),
                                         }),
                                 null != i && B === R.A0.LARGE && ee,
-                                (0, a.jsx)(b.D, {
+                                (0, a.jsx)(m.D, {
                                     variant: ea,
                                     color: "text-strong",
                                     className: O.header,
@@ -137,11 +137,11 @@ n.d(
                                 }),
                             ],
                         }),
-                        (0, a.jsx)(m.E, {
+                        (0, a.jsx)(b.E, {
                             variant: "body-md/medium",
                             color: "text-strong",
                             className: O.description,
-                            children: P,
+                            children: I,
                         }),
                         (0, a.jsx)(es, {}),
                     ],
@@ -149,23 +149,23 @@ n.d(
             }
             function er() {
                 return (0, a.jsxs)("div", {
-                    className: r()(O.boxArtContainer, O[`${B}`], Y),
+                    className: r()(O.boxArtContainer, O[`${B}`], H),
                     children: [
-                        null == M && (0, u.O)(C) && "string" != typeof C
-                            ? C
+                        null == T && (0, u.O)(P) && "string" != typeof P
+                            ? P
                             : (0, a.jsx)(
-                                  g.A,
+                                  E.A,
                                   {
                                       playsInline: !0,
-                                      preload: T ? "auto" : "none",
+                                      preload: M ? "auto" : "none",
                                       muted: !0,
-                                      poster: C,
+                                      poster: P,
                                       loop: !0,
-                                      className: r()(J ? O.overlayImage : O.boxVideo, { [U]: null != U }),
+                                      className: r()(J ? O.overlayImage : O.boxVideo, { [y]: null != y }),
                                       ref: W,
-                                      children: (0, a.jsx)("source", { src: M, type: X ? v.a.MP4 : v.a.WEBM }),
+                                      children: (0, a.jsx)("source", { src: T, type: X ? v.a.MP4 : v.a.WEBM }),
                                   },
-                                  M,
+                                  T,
                               ),
                         null != i &&
                             B !== R.A0.LARGE &&
@@ -178,9 +178,9 @@ n.d(
             let el = j % 2 != 0;
             return (0, a.jsx)(d.L, {
                 innerRef: z,
-                onChange: K,
+                onChange: F,
                 threshold: 0.5,
-                children: (0, a.jsxs)(f.h, {
+                children: (0, a.jsxs)(p.h, {
                     ref: z,
                     id: t,
                     className: r()(
@@ -188,7 +188,7 @@ n.d(
                         O.boxContainer,
                         O[`${B}`],
                         O.gradientBackground,
-                        H,
+                        G,
                         $ && O.overlayImageMode,
                         J && O.overlayMode,
                     ),
@@ -201,10 +201,10 @@ n.d(
                         Z &&
                             (0, a.jsx)("div", {
                                 className: O.backgroundVideoContainer,
-                                children: (0, a.jsx)(N.A, {
-                                    preload: T ? "auto" : "none",
+                                children: (0, a.jsx)(g.A, {
+                                    preload: M ? "auto" : "none",
                                     className: O.backgroundVideo,
-                                    src: G,
+                                    src: V,
                                 }),
                             }),
                         (0, a.jsx)(function () {

@@ -1,178 +1,214 @@
-l.d(i, { default: () => K });
+l.d(i, { default: () => ei });
 var t = l(477900),
     n = l(582128),
     s = l(613412),
     a = l(164636),
-    r = l(189213),
-    d = l(224640),
-    o = l(289873),
-    c = l(331322),
-    u = l(821609),
+    r = l(404938),
+    o = l(234103),
+    c = l(289873),
+    d = l(331322),
+    u = l(43990),
     m = l(778712),
     _ = l(825484),
     I = l(123292),
     A = l(700156),
     E = l(966327),
-    g = l(964486),
+    p = l(964486),
     x = l(793574),
-    p = l(688810),
-    N = l(915089),
-    f = l(960736),
-    h = l(999527),
-    v = l(963055),
+    g = l(688810),
+    h = l(915089),
+    v = l(960736),
+    N = l(999527),
+    f = l(963055),
     j = l(398884),
     L = l(327891),
-    P = l(71393),
+    C = l(71393),
     y = l(287809),
-    C = l(129230),
-    b = l(486020),
-    M = l(723702),
-    D = l(253400),
+    b = l(129230),
+    P = l(486020),
+    k = l(4274),
+    D = l(723702),
+    M = l(253400),
     R = l(972387),
     T = l(539895),
-    k = l(503698),
-    U = l.n(k),
-    O = l(939249),
-    S = l(403581),
-    V = l(404374),
-    q = l(739053),
-    z = l(82498),
-    G = l(772366),
-    W = l(652215),
-    w = l(682901),
-    F = l(792996),
-    X = l(396554);
-function Z(e) {
-    let { className: i } = e,
-        { analyticsLocations: l, sourceAnalyticsLocations: s } = (0, p.Ay)(x.A.PREMIUM_UPSELL_TOOLTIP);
-    return (
-        n.useEffect(() => {
-            (C.default.track(W.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: w.e.GUILD_CAP_INLINE_INVITE_MODAL,
-                location: { page: W.liQ.NATIVE_INVITE_MODAL },
-                location_stack: s,
-            }),
-                (0, q.sq)(W.U7l.PREMIUM_UPSELL_VIEWED, s, () => (0, z.uq)(w.e.GUILD_CAP_INLINE_INVITE_MODAL)));
-        }, [s]),
-        (0, t.jsxs)(O.D, {
-            onClick: () =>
-                (0, G.A)({
-                    analyticsSource: { page: W.ThZ.EXTERNAL_INVITE_LINK_MODAL },
-                    analyticsLocation: {
-                        page: W.ThZ.EXTERNAL_INVITE_LINK_MODAL,
-                        section: W.JJy.GUILD_CAP_UPSELL_MODAL,
-                    },
-                    analyticsLocations: l,
-                }),
-            className: U()(X.fA, i),
-            children: [
-                (0, t.jsx)(S.NitroWheelIcon, { size: "md", className: X.Y2, color: V.k0.PREMIUM_TIER_2 }),
-                (0, t.jsx)("span", { className: X.Cq, children: F.intl.string(F.t["4/W4Pz"]) }),
-                (0, t.jsx)("span", { className: X.MY, children: F.intl.string(F.t.b6KOkI) }),
-            ],
-        })
-    );
+    O = l(503698),
+    U = l.n(O),
+    S = l(834730),
+    V = l(315629),
+    z = l(939249),
+    q = l(403581),
+    W = l(404374),
+    G = l(694080),
+    w = l(82498),
+    F = l(968969),
+    K = l(772366),
+    Z = l(326616),
+    B = l(652215),
+    H = l(682901),
+    Q = l(146587),
+    X = l(396554),
+    Y = l(182039);
+function $() {
+    let e = (0, Z.A)({ location: "invite_server_cap_cta", fallback: Q.intl.string(Q.t.b6KOkI) });
+    return (0, t.jsx)(S.E, { variant: "body-sm/semibold", color: "text-link", children: e });
 }
-function H(e) {
-    let { transitionState: i, inviteCode: l } = e,
-        { analyticsLocations: n } = (0, p.Ay)(x.A.INVITE_MODAL);
-    return (0, t.jsx)(p.f5, {
-        value: n,
+function J(e) {
+    let { className: i } = e,
+        l = F.oj.useConfig({ location: "invite_server_cap_inline" }),
+        { analyticsLocations: s, sourceAnalyticsLocations: a } = (0, g.Ay)(x.A.PREMIUM_UPSELL_TOOLTIP);
+    function r() {
+        (0, K.A)({
+            analyticsSource: { page: B.ThZ.EXTERNAL_INVITE_LINK_MODAL },
+            analyticsLocation: { page: B.ThZ.EXTERNAL_INVITE_LINK_MODAL, section: B.JJy.GUILD_CAP_UPSELL_MODAL },
+            analyticsLocations: s,
+        });
+    }
+    return (n.useEffect(() => {
+        (b.default.track(B.HAw.PREMIUM_UPSELL_VIEWED, {
+            type: H.e.GUILD_CAP_INLINE_INVITE_MODAL,
+            location: { page: B.liQ.NATIVE_INVITE_MODAL },
+            location_stack: a,
+        }),
+            (0, G.sq)(B.U7l.PREMIUM_UPSELL_VIEWED, a, () => (0, w.uq)(H.e.GUILD_CAP_INLINE_INVITE_MODAL)));
+    }, [a]),
+    l)
+        ? (0, t.jsx)(V.h, {
+              color: "nitro-pink",
+              className: U()(Y.v, i),
+              children: (0, t.jsxs)(d.B, {
+                  as: z.D,
+                  direction: "horizontal",
+                  align: "center",
+                  wrap: !0,
+                  gap: 8,
+                  padding: 16,
+                  fullWidth: !1,
+                  onClick: r,
+                  className: Y.Q,
+                  children: [
+                      (0, t.jsx)(q.NitroWheelIcon, { size: "md", color: "currentColor" }),
+                      (0, t.jsx)(S.E, { variant: "body-sm/medium", children: Q.intl.string(Q.t["4/W4Pz"]) }),
+                      (0, t.jsx)($, {}),
+                  ],
+              }),
+          })
+        : (0, t.jsxs)(z.D, {
+              onClick: r,
+              className: U()(X.fA, i),
+              children: [
+                  (0, t.jsx)(q.NitroWheelIcon, { size: "md", className: X.Y2, color: W.k0.PREMIUM_TIER_2 }),
+                  (0, t.jsx)("span", { className: X.Cq, children: Q.intl.string(Q.t["4/W4Pz"]) }),
+                  (0, t.jsx)("span", { className: X.MY, children: Q.intl.string(Q.t.b6KOkI) }),
+              ],
+          });
+}
+function ee(e) {
+    let { transitionState: i, inviteCode: l, transientResolveFailure: n } = e,
+        { analyticsLocations: s } = (0, g.Ay)(x.A.INVITE_MODAL),
+        a = (0, k.Vh)(n);
+    return (0, t.jsx)(g.f5, {
+        value: s,
         children: (0, t.jsx)(r.a, {
-            "aria-label": F.intl.string(F.t.u9zxnX),
-            title: F.intl.string(F.t.u9zxnX),
-            subtitle: F.intl.string(F.t.FWkU6P),
+            "aria-label": a.title,
+            title: a.title,
+            subtitle: a.description,
             transitionState: i,
             onClose: () => (R.A.close(l), Promise.resolve()),
             size: "sm",
-            actions: [{ text: F.intl.string(F.t.wcqOoF), onClick: () => R.A.close(l) }],
+            actions: [{ text: Q.intl.string(Q.t.wcqOoF), onClick: () => R.A.close(l) }],
         }),
     });
 }
-function K(e) {
+function ei(e) {
     let i,
         l,
         r,
         { transitionState: k } = e;
     (0, a.bG)([y.default], () => y.default.getCurrentUser()?.premiumType);
-    let U = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
-        { invite: O, error: S, submitting: V, invite_instance_id: q } = (0, a.cf)([T.A], () => T.A.getProps());
+    let O = (0, a.bG)([y.default], () => y.default.getCurrentUser()),
+        {
+            invite: U,
+            transientResolveFailure: S,
+            error: V,
+            submitting: z,
+            invite_instance_id: q,
+        } = (0, a.cf)([T.A], () => T.A.getProps());
     n.useEffect(() => {
-        null != O && null != O.guild && (0, f.dR)(O.approximate_member_count ?? 0, O.code, O.guild.id);
-    }, [O, O?.approximate_member_count, O?.code, O?.guild?.id]);
-    let z = (0, f.uE)();
+        null != U && null != U.guild && (0, v.dR)(U.approximate_member_count ?? 0, U.code, U.guild.id);
+    }, [U, U?.approximate_member_count, U?.code, U?.guild?.id]);
+    let W = (0, v.uE)();
     (n.useEffect(() => {
         !__OVERLAY__ &&
-            M.isPlatformEmbedded &&
-            (document.hasFocus() || ((0, M.uF)() ? D.Ay.minimize() : D.Ay.restore(), D.Ay.focus()));
+            D.isPlatformEmbedded &&
+            (document.hasFocus() || ((0, D.uF)() ? M.Ay.minimize() : M.Ay.restore(), M.Ay.focus()));
     }, []),
-        (0, g.Ay)(() => {
-            let e = O?.state === W.elq.EXPIRED || O?.state === W.elq.BANNED || O?.state === W.elq.ERROR;
-            C.default.track(W.HAw.OPEN_MODAL, {
+        (0, p.Ay)(() => {
+            let e = U?.state === B.elq.EXPIRED || U?.state === B.elq.BANNED || U?.state === B.elq.ERROR;
+            b.default.track(B.HAw.OPEN_MODAL, {
                 type: e ? "Invalid Invite" : "Accept Invite",
-                invite_code: O?.code,
-                guild_id: O?.guild?.id,
+                invite_code: U?.code,
+                guild_id: U?.guild?.id,
             });
         }));
-    let G = (0, N.GV)(),
-        { analyticsLocations: w } = (0, p.Ay)(x.A.INVITE_MODAL);
-    if (null == O || null == U)
-        return (0, t.jsx)(d.d, {
+    let G = (0, h.GV)(),
+        { analyticsLocations: w } = (0, g.Ay)(x.A.INVITE_MODAL);
+    if (null == U || null == O)
+        return (0, t.jsx)(o.d, {
             size: "md",
             "aria-labelledby": G,
             transitionState: k,
-            onClose: () => (R.A.close(O?.code), Promise.resolve()),
-            children: (0, t.jsx)("div", { className: X.g4, children: (0, t.jsx)(o.y, {}) }),
+            onClose: () => (R.A.close(U?.code), Promise.resolve()),
+            children: (0, t.jsx)("div", { className: X.g4, children: (0, t.jsx)(c.y, {}) }),
         });
-    if (O.state === W.elq.EXPIRED || O.state === W.elq.BANNED || O.state === W.elq.ERROR)
-        return (0, t.jsx)(H, { transitionState: k, inviteCode: O.code });
-    if (null == O.channel)
-        return (0, t.jsx)(d.d, {
+    if (U.state === B.elq.EXPIRED || U.state === B.elq.BANNED || U.state === B.elq.ERROR)
+        return (0, t.jsx)(ee, { transitionState: k, inviteCode: U.code, transientResolveFailure: S });
+    if (null == U.channel)
+        return (0, t.jsx)(o.d, {
             size: "md",
             "aria-labelledby": G,
             transitionState: k,
-            onClose: () => (R.A.close(O.code), Promise.resolve()),
-            children: (0, t.jsx)("div", { className: X.g4, children: (0, t.jsx)(o.y, {}) }),
+            onClose: () => (R.A.close(U.code), Promise.resolve()),
+            children: (0, t.jsx)("div", { className: X.g4, children: (0, t.jsx)(c.y, {}) }),
         });
-    function K() {
-        if (null == O) return;
-        let { guild: e } = O;
-        (0, v.qC)({
+    function F() {
+        if (null == U) return;
+        let { guild: e } = U;
+        (0, f.qC)({
             guild: e,
-            isMember: null != e && null != P.A.getGuild(e.id),
-            onConfirm: () => R.A.acceptInvite(O, q),
-        }) || R.A.acceptInvite(O, q);
+            isMember: null != e && null != C.A.getGuild(e.id),
+            onConfirm: () => R.A.acceptInvite(U, q),
+        }) || R.A.acceptInvite(U, q);
     }
-    function Y() {
-        (C.default.track(W.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: O?.code, guild_id: O?.guild?.id }),
-            R.A.close(O?.code));
+    function K() {
+        (b.default.track(B.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: U?.code, guild_id: U?.guild?.id }),
+            R.A.close(U?.code));
     }
-    let { guild: $, channel: B, inviter: Q, target_application: J } = O,
-        ee = null == O.guild && null == O.channel && null != Q,
-        ei = null != $;
-    if (null != J) ((i = $?.name), (l = L.Ay.createFromServer(J).getCoverImageURL(1024)));
-    else if (null != $) ((i = $.name), (l = b.Ay.getGuildSplashURL({ id: $.id, splash: $.splash })));
-    else if (((null == (i = B.name) || "" === i) && null != Q && (i = Q.username), null == i))
+    let { guild: Z, channel: H, inviter: Y, target_application: $ } = U,
+        ei = null == U.guild && null == U.channel && null != Y,
+        el = null != Z;
+    if (null != $) ((i = Z?.name), (l = L.Ay.createFromServer($).getCoverImageURL(1024)));
+    else if (null != Z) ((i = Z.name), (l = P.Ay.getGuildSplashURL({ id: Z.id, splash: Z.splash })));
+    else if (((null == (i = H.name) || "" === i) && null != Y && (i = Y.username), null == i))
         throw Error("no name for group DM invite");
-    let el = null != $ && (0, j.Sn)();
+    let et = null != Z && (0, j.Sn)();
     return (
-        (r = ee
-            ? F.intl.string(F.t["e/6Ogt"])
-            : F.intl.format(F.t["9sWQNT"], {
-                  usernameHook: () => (0, t.jsx)("span", { className: X.Pb, children: z }),
+        (r = ei
+            ? Q.intl.string(Q.t["e/6Ogt"])
+            : Q.intl.format(Q.t["9sWQNT"], {
+                  usernameHook: () => (0, t.jsx)("span", { className: X.Pb, children: W }),
               })),
-        (0, t.jsx)(p.f5, {
+        (0, t.jsx)(g.f5, {
             value: w,
-            children: (0, t.jsx)(d.d, {
+            children: (0, t.jsx)(o.d, {
                 size: null != l ? "xl" : "sm",
                 "aria-labelledby": G,
-                "aria-label": $?.name ?? B?.name ?? "",
+                "aria-label": Z?.name ?? H?.name ?? "",
                 transitionState: k,
-                onClose: () => (Y(), Promise.resolve()),
+                onClose: () => (K(), Promise.resolve()),
                 trackingProps: {
                     impression: {
                         impressionName: s.ImpressionNames.INVITE_ACCEPT,
-                        impressionProperties: { guild_id: $?.id, invite_code: O.code },
+                        impressionProperties: { guild_id: Z?.id, invite_code: U.code },
                     },
                 },
                 children: (0, t.jsxs)("div", {
@@ -185,32 +221,32 @@ function K(e) {
                                 children: [
                                     (0, t.jsx)("div", {
                                         id: G,
-                                        children: (0, t.jsx)(A.A, { invite: O, disableUser: ei, error: S }),
+                                        children: (0, t.jsx)(A.A, { invite: U, disableUser: el, error: V }),
                                     }),
                                     (0, t.jsxs)("div", {
                                         children: [
-                                            el ? (0, t.jsx)(Z, {}) : null,
-                                            (0, t.jsxs)(c.B, {
+                                            et ? (0, t.jsx)(J, {}) : null,
+                                            (0, t.jsxs)(d.B, {
                                                 gap: 8,
                                                 align: "center",
                                                 children: [
-                                                    (0, t.jsx)(h.A, { invite: O, location: "AcceptInviteModal" }),
-                                                    null == J
+                                                    (0, t.jsx)(N.A, { invite: U, location: "AcceptInviteModal" }),
+                                                    null == $
                                                         ? (0, t.jsx)(u.$, {
-                                                              onClick: K,
-                                                              loading: V,
-                                                              disabled: el,
+                                                              onClick: F,
+                                                              loading: z,
+                                                              disabled: et,
                                                               variant: "primary",
                                                               fullWidth: !0,
-                                                              text: el ? F.intl.string(F.t.ZNCziL) : r,
+                                                              text: et ? Q.intl.string(Q.t.ZNCziL) : r,
                                                               icon:
-                                                                  el || null == U
+                                                                  et || null == O
                                                                       ? void 0
                                                                       : () =>
                                                                             (0, t.jsx)(E.A, {
                                                                                 "aria-hidden": !0,
                                                                                 size: m._3.SIZE_16,
-                                                                                user: U,
+                                                                                user: O,
                                                                                 className: X.Mp,
                                                                             }),
                                                           })
@@ -219,22 +255,22 @@ function K(e) {
                                                               children: [
                                                                   (0, t.jsx)(u.$, {
                                                                       variant: "secondary",
-                                                                      text: F.intl.string(F.t.eylRaY),
-                                                                      onClick: K,
-                                                                      loading: V,
+                                                                      text: Q.intl.string(Q.t.eylRaY),
+                                                                      onClick: F,
+                                                                      loading: z,
                                                                   }),
                                                                   (0, t.jsx)(u.$, {
                                                                       variant: "primary",
-                                                                      text: F.intl.string(F.t.RscU7I),
-                                                                      onClick: K,
-                                                                      loading: V,
+                                                                      text: Q.intl.string(Q.t.RscU7I),
+                                                                      onClick: F,
+                                                                      loading: z,
                                                                   }),
                                                               ],
                                                           }),
                                                     (0, t.jsx)(I.Q, {
-                                                        onClick: Y,
+                                                        onClick: K,
                                                         variant: "secondary",
-                                                        text: F.intl.string(F.t.ndsK4Z),
+                                                        text: Q.intl.string(Q.t.ndsK4Z),
                                                         textVariant: "body-sm/medium",
                                                     }),
                                                 ],

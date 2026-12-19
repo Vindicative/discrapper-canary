@@ -1,16 +1,16 @@
 var i = n(477900);
 n(582128);
-var s = n(793574),
-    l = n(688810),
+var l = n(793574),
+    s = n(688810),
     r = n(151271),
-    a = n(401507),
-    o = n(690521),
-    c = n(448645),
+    o = n(401507),
+    a = n(690521),
+    c = n(927578),
     u = n(732139),
     d = n(652215),
     m = n(307731),
     f = n(682901),
-    E = n(792996);
+    g = n(146587);
 n.d(
     t,
     {},
@@ -19,42 +19,44 @@ n.d(
             let t,
                 {
                     onClose: n,
-                    onUpsellClicked: I,
-                    channel: h,
-                    emojiDescriptor: g,
-                    pickerIntention: A,
-                    analyticsLocation: p,
+                    onUpsellClicked: h,
+                    channel: E,
+                    emojiDescriptor: p,
+                    pickerIntention: I,
+                    analyticsLocation: A,
+                    fillsPanel: y,
                 } = e,
-                _ = (0, r.RQ)((e) => e.searchQuery),
-                { analyticsLocations: N } = (0, l.Ay)(s.A.EMOJI_PICKER);
+                x = (0, r.RQ)((e) => e.searchQuery),
+                { analyticsLocations: S } = (0, s.Ay)(l.A.EMOJI_PICKER);
             t =
-                A === m.EmojiIntention.REACTION
+                I === m.EmojiIntention.REACTION
                     ? f.e.EMOJI_PICKER_REACTION_EMOJI_CLICKED
-                    : null == g
+                    : null == p
                       ? f.e.EMOJI_PICKER_FLOATING_UPSELL
-                      : g.subCategory === u.tm.TOP_GUILD_EMOJI
+                      : p.subCategory === u.tm.TOP_GUILD_EMOJI
                         ? f.e.EMOJI_PICKER_TOP_SERVER_EMOJI_CLICKED
-                        : g.subCategory === u.tm.NEWLY_ADDED_EMOJI
+                        : p.subCategory === u.tm.NEWLY_ADDED_EMOJI
                           ? f.e.EMOJI_PICKER_NEWLY_ADDED_EMOJI_CLICKED
                           : f.e.EMOJI_PICKER_EMOJI_CLICKED;
-            let C = null != g ? g.emoji : void 0,
-                y = null != C && C.animated,
-                x = null != C && !o.Ay.isInternalEmojiForGuildId(C, h?.getGuildId()),
-                j = null != C ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
-            return (0, i.jsx)(a.A, {
-                title: E.intl.string(E.t["0+11FF"]),
-                description: E.intl.string(E.t.dURIzS),
+            let j = null != p ? p.emoji : void 0,
+                C = null != j && j.animated,
+                _ = null != j && !a.Ay.isInternalEmojiForGuildId(j, E?.getGuildId()),
+                N = null != j ? d.ZSU.EMOJI : d.ZSU.EMOJI_PICKER_FLOATING_UPSELL;
+            return (0, i.jsx)(o.A, {
+                title: g.intl.string(g.t["0+11FF"]),
+                description: g.intl.string(g.t.dURIzS),
                 analyticsLocationSection: d.JJy.EMOJI_UPSELL_POPOUT,
                 onClose: n,
-                onUpsellClicked: I,
+                onUpsellClicked: h,
+                fillsPanel: y,
                 upsellViewedTrackingData: {
                     type: t,
-                    is_external: x,
-                    location: { ...p, object: j },
-                    location_stack: N,
+                    is_external: _,
+                    location: { ...A, object: N },
+                    location_stack: S,
                     sku_id: (0, c.mH)(c.Ay.getSkuIdForPremiumType(f.PremiumTypes.TIER_2)),
-                    has_search_query: null != _ && "" !== _,
-                    is_animated: y,
+                    has_search_query: null != x && "" !== x,
+                    is_animated: C,
                 },
                 isEmojiPickerOverlay: !0,
             });

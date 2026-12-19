@@ -5,11 +5,11 @@ var i = n(477900),
     a = n(855986);
 if (588245 != n.j) var o = n(834730);
 if (588245 != n.j) var d = n(866665);
-if (588245 != n.j) var u = n(821609);
+if (588245 != n.j) var u = n(43990);
 if (588245 != n.j) var c = n(150934);
 if (588245 != n.j) var h = n(95362);
 var m = n(964486),
-    g = n(225123),
+    g = n(448388),
     p = n(643784),
     f = n(730441);
 let x = 1e3 / 60,
@@ -135,7 +135,7 @@ function j(e, t) {
         onResetFrameData: h,
     };
 }
-function C(e) {
+function y(e) {
     let t = e.dispatcher.getIsSchedulerBackgrounded(),
         n = r.useRef(t);
     n.current = t;
@@ -147,9 +147,9 @@ function C(e) {
         [n, i]
     );
 }
-function y(e) {
+function C(e) {
     let { socket: t, isAverageFrameTime: n } = e,
-        [l, s] = C(t),
+        [l, s] = y(t),
         {
             currentFPS: a,
             averageFrameTime: c,
@@ -160,21 +160,21 @@ function y(e) {
             bufferFramecountRef: E,
             frameCheckerEffect: S,
         } = j(n, l),
-        [y, T, b] = v(t),
-        [_, N] = I(y, S),
-        w = performance.now() - s.current < 5e3,
-        R = T(c, E.current);
+        [C, b, T] = v(t),
+        [_, w] = I(C, S),
+        N = performance.now() - s.current < 5e3,
+        R = b(c, E.current);
     (0, m.Ay)(
         () => (
             _(),
             () => {
-                N();
+                w();
             }
         ),
     );
     let O = r.useCallback(() => {
-        (g(), b(), _());
-    }, [g, b, _]);
+        (g(), T(), _());
+    }, [g, T, _]);
     return (0, i.jsxs)("div", {
         className: p.st,
         children: [
@@ -211,7 +211,7 @@ function y(e) {
                         className: p.af,
                         children: ["(Dropped: ", ((f.current / A.current) * 100).toFixed(4), "%)"],
                     }),
-                    w &&
+                    N &&
                         (0, i.jsx)(d.m, {
                             position: "left",
                             text: "We don't track frames while the app is in the background, because requestAnimationFrame doesn't fire in the background",
@@ -270,7 +270,7 @@ function y(e) {
                             color: R > 1 ? "text-feedback-critical" : "text-subtle",
                             children: [R.toFixed(2), "ms"],
                         }),
-                        w &&
+                        N &&
                             (0, i.jsx)(d.m, {
                                 position: "left",
                                 text: "We don't track frames while the app is in the background, because requestAnimationFrame doesn't fire in the background",
@@ -293,7 +293,7 @@ function y(e) {
         ],
     });
 }
-function T(e) {
+function b(e) {
     let { socket: t, isAverageFrameTime: n, onToggleAverageFrameTime: l } = e,
         [s, a] = r.useState(t.dispatcher.getIsRequestIdleCallbackEnabled()),
         o = r.useRef(null);
@@ -330,7 +330,7 @@ function T(e) {
         })
     );
 }
-function b(e) {
+function T(e) {
     let { socket: t } = e,
         n = t.dispatcher.getDispatchTimings(),
         [l, a] = r.useState(!1);
@@ -471,7 +471,7 @@ function _(e) {
         ],
     });
 }
-function N() {
+function w() {
     let [, e] = r.useState({});
     r.useEffect(() => {
         let t = setInterval(() => {
@@ -490,26 +490,26 @@ n.d(
             let e = (0, a.bG)([g.A], () => g.A.getSocket()),
                 [t, n] = r.useState(!1);
             return (
-                N(),
+                w(),
                 (0, i.jsx)("div", {
                     className: s()(f.nd, p.nd),
                     children: (0, i.jsxs)(h.Ip, {
                         className: p.nd,
                         children: [
-                            (0, i.jsx)(y, { socket: e, isAverageFrameTime: t }),
-                            (0, i.jsx)(T, { socket: e, isAverageFrameTime: t, onToggleAverageFrameTime: n }),
-                            (0, i.jsx)(b, { socket: e }),
+                            (0, i.jsx)(C, { socket: e, isAverageFrameTime: t }),
+                            (0, i.jsx)(b, { socket: e, isAverageFrameTime: t, onToggleAverageFrameTime: n }),
+                            (0, i.jsx)(T, { socket: e }),
                             (0, i.jsx)(_, { socket: e }),
                         ],
                     }),
                 })
             );
         },
-        DQ: C,
+        DQ: y,
         Dj: j,
         F5: v,
         L6: x,
-        ZX: N,
+        ZX: w,
         km: I,
     },
 );

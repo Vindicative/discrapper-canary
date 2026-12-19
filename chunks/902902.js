@@ -6,12 +6,12 @@ var i = n(855986),
     l = n(994500),
     o = n(925166),
     d = n(652215);
-let c = [d.eA$.PENDING_INCOMING, d.eA$.PENDING_OUTGOING],
-    u = new Map(),
+let u = [d.eA$.PENDING_INCOMING, d.eA$.PENDING_OUTGOING],
+    c = new Map(),
     _ = new Map(),
     E = [],
-    A = [],
-    f = !1;
+    f = [],
+    A = !1;
 function h(e, t) {
     return (t.since ?? "").localeCompare(e.since ?? "");
 }
@@ -25,7 +25,7 @@ function m() {
     return o.A.getConfig({ location: "FriendRequestsStore" }).sidebarEnabled;
 }
 function g(e) {
-    if (!f) return !1;
+    if (!A) return !1;
     let t = { incoming: !1, outgoing: !1 };
     for (let n of e)
         !(function (e, t) {
@@ -56,13 +56,13 @@ function g(e) {
                 i = n.map((e) => e.key);
             for (let n of _.get(e) ?? []) {
                 if (i.includes(n)) continue;
-                let e = u.get(n);
-                null != e && (u.delete(n), p(t, e.type));
+                let e = c.get(n);
+                null != e && (c.delete(n), p(t, e.type));
             }
             for (let e of n) {
-                let n = u.get(e.key);
+                let n = c.get(e.key);
                 (null == n || n.type !== e.type || n.since !== e.since || n.applicationId !== e.applicationId) &&
-                    (u.set(e.key, e), p(t, e.type), null != n && p(t, n.type));
+                    (c.set(e.key, e), p(t, e.type), null != n && p(t, n.type));
             }
             i.length > 0 ? _.set(e, i) : _.delete(e);
         })(n, t);
@@ -71,27 +71,27 @@ function g(e) {
         if (!t && !n) return !1;
         let i = [],
             r = [];
-        for (let e of u.values()) e.type === d.eA$.PENDING_INCOMING ? t && i.push(e) : n && r.push(e);
-        return (t && (E = i.sort(h)), n && (A = r.sort(h)), !0);
+        for (let e of c.values()) e.type === d.eA$.PENDING_INCOMING ? t && i.push(e) : n && r.push(e);
+        return (t && (E = i.sort(h)), n && (f = r.sort(h)), !0);
     })(t);
 }
 function T() {
-    let e = u.size > 0;
-    return (u.clear(), _.clear(), (E = []), (A = []), e);
+    let e = c.size > 0;
+    return (c.clear(), _.clear(), (E = []), (f = []), e);
 }
 function S() {
     let e = T();
-    if (!(f = m())) return e;
+    if (!(A = m())) return e;
     let t = new Set();
     for (let e of (l.A.getMutableRelationships().forEach((e, n) => {
         (e === d.eA$.PENDING_INCOMING || e === d.eA$.PENDING_OUTGOING) && t.add(n);
     }),
-    c))
+    u))
         for (let { id: n } of s.A.getGameRelationshipsByType(e)) t.add(n);
     return g(t) || e;
 }
 function N() {
-    return m() !== f && S();
+    return m() !== A && S();
 }
 function C(e) {
     let { relationship: t } = e;
@@ -106,7 +106,7 @@ class O extends i.Ay.Store {
         return E;
     }
     getOutgoingRequests() {
-        return A;
+        return f;
     }
 }
 let R = new O(r.h, {
@@ -129,7 +129,7 @@ let R = new O(r.h, {
         let n = new Set(t),
             i = new Set();
         return (
-            u.forEach((e) => {
+            c.forEach((e) => {
                 let { userId: t, applicationId: r, isGameRelationship: a } = e;
                 !a || (null != r && n.has(r) && i.add(t));
             }),

@@ -2,20 +2,71 @@ n(321073);
 var i,
     r,
     a = n(129230),
-    s = n(696016),
-    l = n(652215),
-    o = n(731854),
-    d =
+    s = n(376595),
+    l = n(457538),
+    o = n(696016),
+    d = n(652215),
+    u = n(731854);
+function c(e) {
+    let t = Math.max(0, Math.min(e.length, (e.editMetadata?.start ?? 0) * 1e3)),
+        n = Math.max(t, Math.min(e.length, (e.editMetadata?.end ?? e.length / 1e3) * 1e3));
+    return { start: t, end: n };
+}
+function _(e) {
+    if (e.decision?.timestamp == null) return;
+    let { start: t, end: n } = c(e),
+        i = e.decision.timestamp - e.length;
+    return { absoluteStart: i + t, absoluteEnd: i + n };
+}
+function E(e, t) {
+    return e.editMetadata?.mutedSpeakerIds?.includes(t) === !0 || 0 === (0, l.ud)(e.editMetadata?.speakerVolumes)[t];
+}
+var f =
         (((i = {})[(i.UNKNOWN = 0)] = "UNKNOWN"),
         (i[(i.KILL = 1)] = "KILL"),
         (i[(i.MULTIKILL = 2)] = "MULTIKILL"),
         (i[(i.DEATH = 3)] = "DEATH"),
         i),
-    c =
+    A =
         (((r = {})[(r.UNKNOWN = 0)] = "UNKNOWN"),
         (r[(r.LAUGHTER = 1)] = "LAUGHTER"),
         (r[(r.SHOUTING = 2)] = "SHOUTING"),
         r);
+function h(e) {
+    return (e & u.ME.VOICE) === u.ME.VOICE;
+}
+function I(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+        n = [],
+        i = _(e);
+    if (null == i || e.editMetadata?.voiceAudio === !1) return n;
+    let { absoluteStart: r, absoluteEnd: a } = i,
+        s = e.timeline
+            .flatMap((t) => {
+                let { timestamp: n, signal: i } = t;
+                return i.type !== o.Gy.SPEAKING || E(e, i.userId) ? [] : [{ timestamp: n, signal: i }];
+            })
+            .sort((e, t) => e.timestamp - t.timestamp),
+        l = new Map(),
+        d = 0;
+    for (; d < s.length && s[d].timestamp < r; d++) {
+        let { signal: e } = s[d];
+        l.set(e.userId, h(e.speakingFlags));
+    }
+    for (let [e, i] of l)
+        (i || t) && n.push({ timestamp_ms: 0, speaking: { user_id: e, speaking_flags: i ? u.ME.VOICE : 0 } });
+    for (; d < s.length && s[d].timestamp <= a; d++) {
+        let { timestamp: e, signal: t } = s[d],
+            i = h(t.speakingFlags);
+        (l.get(t.userId) ?? !1) !== i &&
+            (l.set(t.userId, i),
+            n.push({
+                timestamp_ms: Math.round(e - r),
+                speaking: { user_id: t.userId, speaking_flags: t.speakingFlags },
+            }));
+    }
+    return n;
+}
 n.d(
     t,
     {},
@@ -25,91 +76,93 @@ n.d(
             let t = e.editMetadata?.end != null ? 1e3 * e.editMetadata.end : e.length;
             return new Date(e.syncTimestamp - (e.length - t)).toISOString();
         },
-        B: c,
-        Q_: d,
+        B: A,
+        H5: c,
+        HC: h,
+        Kb: I,
+        Q_: f,
         Uq: function (e) {
             return new Date(e).toISOString();
         },
         gD: function (e) {
-            return e.slice(0, 100);
+            let t = _(e),
+                n = new Set(
+                    e.editMetadata?.soundboardAudio !== !1 && null != t
+                        ? (0, s.b)(e.timeline, t.absoluteStart, t.absoluteEnd).flatMap((e) => e.soundboardUserIds)
+                        : [],
+                );
+            return e.users.filter((t) => !E(e, t) || n.has(t)).slice(0, 100);
         },
         lz: function (e) {
-            if (
-                ((e.timeline?.length ?? 0) === 0 && (e.audioEvents?.length ?? 0) === 0) ||
-                e.decision?.timestamp == null
-            )
-                return;
-            let t = e.editMetadata ?? { start: 0, end: e.length / 1e3 },
-                n = e.decision.timestamp - e.length,
-                i = n + 1e3 * t.start,
-                r = n + 1e3 * t.end,
-                d = e.timeline
-                    .filter(
-                        (t) =>
-                            (e.editMetadata?.voiceAudio !== !1 && t.signal.type === s.Gy.SPEAKING) ||
-                            t.signal.type === s.Gy.GAME_EVENT,
-                    )
-                    .sort((e, t) => e.timestamp - t.timestamp),
-                c = e.editMetadata?.voiceAudio !== !1 ? (e.audioEvents ?? []) : [];
-            if (0 === d.length && 0 === c.length) return;
-            let u = new Map(),
-                _ = [];
-            for (let e of d) {
-                if (e.signal.type !== s.Gy.SPEAKING) continue;
-                if (e.timestamp >= i) break;
-                let t = (e.signal.speakingFlags & o.ME.VOICE) === o.ME.VOICE;
-                u.set(e.signal.userId, t);
-            }
-            for (let [e, t] of u)
-                t && _.push({ timestamp_ms: 0, speaking: { user_id: e, speaking_flags: o.ME.VOICE } });
-            for (let e of d)
-                if (e.signal.type === s.Gy.SPEAKING) {
-                    if (e.timestamp < i) continue;
-                    if (e.timestamp > r) break;
-                    let t = (e.signal.speakingFlags & o.ME.VOICE) === o.ME.VOICE;
-                    if ((u.get(e.signal.userId) ?? !1) === t) continue;
-                    (u.set(e.signal.userId, t),
-                        _.push({
-                            timestamp_ms: Math.round(e.timestamp - i),
-                            speaking: { user_id: e.signal.userId, speaking_flags: e.signal.speakingFlags },
-                        }));
-                } else if (e.signal.type === s.Gy.GAME_EVENT) {
-                    if (e.timestamp < i) continue;
-                    if (e.timestamp > r) break;
-                    let t = 0;
-                    switch (e.signal.eventType) {
-                        case s.rb.KILL:
-                            t = 1;
-                            break;
-                        case s.rb.MULTIKILL:
-                            t = 2;
-                            break;
-                        case s.rb.DEATH:
-                            t = 3;
+            let t = _(e);
+            if (null == t || ((e.timeline?.length ?? 0) === 0 && (e.audioEvents?.length ?? 0) === 0)) return;
+            let { absoluteStart: n, absoluteEnd: i } = t,
+                r = e.editMetadata?.voiceAudio !== !1 ? (e.audioEvents ?? []) : [],
+                l = I(e);
+            if (e.editMetadata?.soundboardAudio !== !1) {
+                let t = e.timeline.filter((e) => e.signal.type === o.Gy.SOUNDBOARD);
+                if (t.length > 0) {
+                    let r = [
+                        ...e.timeline.filter(
+                            (t) =>
+                                e.editMetadata?.voiceAudio !== !1 &&
+                                t.signal.type === o.Gy.SPEAKING &&
+                                !E(e, t.signal.userId),
+                        ),
+                        ...t,
+                    ];
+                    l.length = 0;
+                    let a = new Set();
+                    for (let { timestamp: e, speakingUserIds: t, soundboardUserIds: o } of (0, s.b)(r, n, i)) {
+                        let i = new Set([...t, ...o]);
+                        for (let t of new Set([...a, ...i]))
+                            a.has(t) !== i.has(t) &&
+                                l.push({
+                                    timestamp_ms: Math.round(e - n),
+                                    speaking: { user_id: t, speaking_flags: i.has(t) ? u.ME.VOICE : u.ME.NONE },
+                                });
+                        a = i;
                     }
-                    _.push({
-                        timestamp_ms: Math.round(e.timestamp - i),
-                        game: { type: t, event_name: e.signal.eventName },
+                }
+            }
+            for (let t of e.timeline)
+                if (t.signal.type === o.Gy.GAME_EVENT) {
+                    if (t.timestamp < n || t.timestamp > i) continue;
+                    let e = 0;
+                    switch (t.signal.eventType) {
+                        case o.rb.KILL:
+                            e = 1;
+                            break;
+                        case o.rb.MULTIKILL:
+                            e = 2;
+                            break;
+                        case o.rb.DEATH:
+                            e = 3;
+                    }
+                    l.push({
+                        timestamp_ms: Math.round(t.timestamp - n),
+                        game: { type: e, event_name: t.signal.eventName },
                     });
                 }
-            for (let e of c)
-                e.peakMs < i ||
-                    e.peakMs > r ||
-                    _.push({
-                        timestamp_ms: Math.round(e.peakMs - i),
-                        emotion: { type: e.type === s.Gy.LAUGHTER ? 1 : 2 },
+            for (let e of r)
+                e.peakMs < n ||
+                    e.peakMs >= i ||
+                    l.push({
+                        timestamp_ms: Math.round(e.peakMs - n),
+                        emotion: { type: e.type === o.Gy.LAUGHTER ? 1 : 2 },
                     });
-            _.sort((e, t) => e.timestamp_ms - t.timestamp_ms);
-            let E = _.slice(0, 1e3);
+            l.sort((e, t) => e.timestamp_ms - t.timestamp_ms);
+            let c = l.slice(0, 1e3);
             return (
-                E.length !== _.length &&
-                    a.default.track(l.HAw.CLIP_TIMELINE_TRIMMED, {
+                c.length !== l.length &&
+                    a.default.track(d.HAw.CLIP_TIMELINE_TRIMMED, {
                         clip_uuid: e.id,
-                        clip_event_timeline_size: _.length,
+                        clip_event_timeline_size: l.length,
                         clip_runtime: "v3",
                     }),
-                E.length > 0 ? E : void 0
+                c.length > 0 ? c : void 0
             );
         },
+        oZ: _,
     },
 );

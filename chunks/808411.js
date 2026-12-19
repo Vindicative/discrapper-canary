@@ -16,7 +16,7 @@ l.d(
                 [l, p] = n.useState(4),
                 [m, b] = n.useState(2),
                 [h, x] = n.useState(d.fh.LIGHT),
-                [y, f] = n.useState(d.qP.BLUE),
+                [f, y] = n.useState(d.qP.BLUE),
                 [v, g] = n.useState("darkslategray"),
                 [E, S] = n.useState("blanchedalmond"),
                 [j, C] = n.useState("pink"),
@@ -29,7 +29,7 @@ l.d(
                         }),
                     [],
                 ),
-                _ = n.useMemo(
+                k = n.useMemo(
                     () =>
                         Object.entries(d.qP).map((e) => {
                             let [t, l] = e;
@@ -44,7 +44,7 @@ l.d(
                         minimum: e,
                         maximum: l,
                         weight: h,
-                        variant: y,
+                        variant: f,
                         override: { default: { background: v, gradientStart: E, gradientEnd: j } },
                         glowing: T,
                     }),
@@ -85,10 +85,10 @@ l.d(
                             hideLabel: !0,
                             placeholder: "Variant",
                             onSelectionChange: (e) => {
-                                null !== e && f(e);
+                                null !== e && y(e);
                             },
-                            value: y,
-                            options: _,
+                            value: f,
+                            options: k,
                             selectionMode: "single",
                             fullWidth: !0,
                         }),

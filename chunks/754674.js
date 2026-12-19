@@ -29,24 +29,24 @@ n.d(
     {},
     {
         Gm: function (e, t, n, i) {
-            let l = e.find((e) => {
+            let s = e.find((e) => {
                 let { id: n } = e;
                 return n === t;
             });
-            if (null == l) return null;
-            let s = r(e),
-                d = [
-                    s[0].filter((e) => {
+            if (null == s) return null;
+            let l = r(e),
+                o = [
+                    l[0].filter((e) => {
                         let { id: n } = e;
                         return n !== t;
                     }),
-                    s[1].filter((e) => {
+                    l[1].filter((e) => {
                         let { id: n } = e;
                         return n !== t;
                     }),
                 ],
-                u = d[+(1 === n)];
-            return (u.splice(Math.max(0, Math.min(i, u.length)), 0, l), a(d));
+                d = o[+(1 === n)];
+            return (d.splice(Math.max(0, Math.min(i, d.length)), 0, s), a(o));
         },
         O6: function (e, t, n, i) {
             let r =
@@ -65,17 +65,17 @@ n.d(
                           })
                 )[n];
             if (null == a) return r.length;
-            let l = r.findIndex((e) => {
+            let s = r.findIndex((e) => {
                 let { id: t } = e;
                 return t === a.id;
             });
-            return -1 === l ? r.length : l;
+            return -1 === s ? r.length : s;
         },
         QD: function (e, t, n) {
             let i = r(e),
-                l = i[+(n?.column === 1)],
-                s = n?.index ?? l.length;
-            return (l.splice(Math.max(0, Math.min(s, l.length)), 0, t), a(i));
+                s = i[+(n?.column === 1)],
+                l = n?.index ?? s.length;
+            return (s.splice(Math.max(0, Math.min(l, s.length)), 0, t), a(i));
         },
         Rl: r,
         W$: function (e) {

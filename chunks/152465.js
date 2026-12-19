@@ -1,1 +1,21 @@
-e.exports = "/assets/2c7eca20aaabeaea.svg";
+var i = n(582128),
+    r = n(855986),
+    a = n(267102),
+    s = n(309010),
+    l = n(652215);
+let o = i.createContext(void 0);
+n.d(
+    t,
+    {},
+    {
+        I: function (e) {
+            let { guildId: t, context: n } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                d = i.useContext(o),
+                u = void 0 !== e ? e : d,
+                c = (0, a.Us)(),
+                _ = (0, r.bG)([s.Ay], () => s.Ay.getChannelId(t), [t]);
+            return void 0 !== u ? u : (n ?? c) === l.BRT.POPOUT ? null : (_ ?? null);
+        },
+        j: o,
+    },
+);

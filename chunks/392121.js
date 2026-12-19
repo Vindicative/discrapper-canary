@@ -94,7 +94,6 @@ let r = (0, n(945810).mj)({
         i.M.USER_PROFILE_WIDGET_SUGGESTIONS,
         i.M.PRIVATE_PROFILE_INLINE_NOTICE,
         i.M.QUEST_HOME_NEW_QUEST_BADGE,
-        i.M.PREMIUM_GROUP_POPOVER_UPSELL_V2,
         i.M.PROFILE_FRAME_USER_PROFILE_NEW_BADGE,
         i.M.GUILD_THEME_NUX,
         i.M.BOUNTIES_RECURRING_SWIPE_UP_NUX,
@@ -107,6 +106,7 @@ let r = (0, n(945810).mj)({
         i.M.CUSTOM_TYPING_INDICATOR_MOBILE_NEW_PRESETS_SETTINGS_BADGE,
         i.M.BADGES_USER_PROFILE_NEW_BADGE,
         i.M.SOUNDBOARD_DESKTOP_NUX,
+        i.M.STREAM_DRAWING_STREAMER_EDUCATION_POPOVER,
         i.M.TINY_BRONCO,
         i.M.TINY_BRONCO_SETTINGS,
         i.M.TINY_BRONCO_NOTICE,
@@ -125,7 +125,10 @@ let r = (0, n(945810).mj)({
         i.M.AUTOCLIPPING_EARLY_ACCESS_LAUNCH_ANNOUNCEMENT,
         i.M.ORB_WALLET_SHOP_CTA_CARD_MOBILE,
         i.M.ORB_WALLET_NITRO_UPSELL_CTA_CARD_MOBILE,
+        i.M.ORB_WALLET_ORBS_ARCADE_CTA_CARD_MOBILE,
         i.M.BUILD_A_BEAR_RELAUNCH_COACHMARK,
+        i.M.DEFAULT_NITRO_SOUNDS_CAROUSEL_PREVIEW,
+        i.M.CLIPS_PROFILE_WIDGET_NUX_BADGE,
     ]);
 function s(e) {
     return (
@@ -284,7 +287,6 @@ let l = {
     680: { is_server_arbitrated: !1 },
     681: { is_server_arbitrated: !0 },
     682: { is_server_arbitrated: !1 },
-    684: { is_server_arbitrated: !0 },
     686: { is_server_arbitrated: !0 },
     690: { is_server_arbitrated: !1 },
     691: { is_server_arbitrated: !0 },
@@ -417,7 +419,6 @@ let l = {
     899: { is_server_arbitrated: !1 },
     900: { is_server_arbitrated: !1 },
     901: { is_server_arbitrated: !1 },
-    902: { is_server_arbitrated: !0 },
     903: { is_server_arbitrated: !1 },
     904: { is_server_arbitrated: !1 },
     905: { is_server_arbitrated: !1 },
@@ -427,6 +428,20 @@ let l = {
     912: { is_server_arbitrated: !1 },
     913: { is_server_arbitrated: !1 },
     914: { is_server_arbitrated: !1 },
+    915: { is_server_arbitrated: !1 },
+    916: { is_server_arbitrated: !1 },
+    917: { is_server_arbitrated: !0 },
+    918: { is_server_arbitrated: !0 },
+    919: { is_server_arbitrated: !1 },
+    920: { is_server_arbitrated: !1 },
+    921: { is_server_arbitrated: !1 },
+    922: { is_server_arbitrated: !1 },
+    923: { is_server_arbitrated: !1 },
+    924: { is_server_arbitrated: !1 },
+    925: { is_server_arbitrated: !0 },
+    926: { is_server_arbitrated: !1 },
+    927: { is_server_arbitrated: !1 },
+    928: { is_server_arbitrated: !1 },
 };
 function o(e) {
     return l[e]?.is_server_arbitrated === !0;

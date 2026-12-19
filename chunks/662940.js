@@ -1,11 +1,12 @@
 var s,
-    i = n(927813),
+    i = n(412703),
+    r = n(927813),
     o = n(792620),
-    r = n(814793),
-    a = n(79545),
-    l = n(221596),
-    c = n(792996),
-    u =
+    a = n(814793),
+    l = n(79545),
+    u = n(577090),
+    c = n(146587),
+    C =
         588245 != n.j
             ? (((s = {})[(s.PLAY = 0)] = "PLAY"),
               (s[(s.WATCH = 1)] = "WATCH"),
@@ -14,29 +15,30 @@ var s,
               (s[(s.ARENA = 4)] = "ARENA"),
               s)
             : null;
-function C(t) {
+function d(t) {
     return (0, o.GL)(t)
-        ? 4 * !!(0, r.ui)(t)
+        ? 4 * !!(0, a.ui)(t)
         : (0, o.vv)(t)
           ? 1
           : (0, o.Ki)(t)
-            ? t.config.features.includes(l.Li.CLOUD_GAMING_ACTIVITY)
+            ? t.config.features.includes(u.Li.CLOUD_GAMING_ACTIVITY)
                 ? 3
                 : 2
             : 0;
 }
-function d(t) {
+function E(t) {
     let e = new Date(t.startsAt).getTime(),
         n = Date.now();
-    return e <= n && n - e < 2 * i.A.Millis.DAY;
+    return e <= n && n - e < 2 * r.A.Millis.DAY;
 }
 n.d(
     e,
     {},
     {
-        Bq: d,
+        Bq: E,
         C0: function (t) {
-            switch (C(t)) {
+            if ((0, o.Hi)(t)) return c.intl.string(c.t.bnuYkB);
+            switch (d(t)) {
                 case 0:
                     return c.intl.string(c.t.U7cCLU);
                 case 1:
@@ -51,42 +53,43 @@ n.d(
         },
         CK: function (t, e, n, s) {
             switch (t) {
-                case a.UA.UNENROLLED:
+                case l.UA.UNENROLLED:
                     if (s) return c.intl.string(c.t.G6np6x);
-                case a.UA.ENROLLED:
-                case a.UA.INCOMPLETE:
+                case l.UA.ENROLLED:
+                case l.UA.INCOMPLETE:
                     if (null != n) return `${n.progress}/${n.target}`;
+                    if (e.taskType === i.n.ACHIEVEMENT_IN_PLATFORM) return c.intl.string(c.t.bnuYkB);
                     return (0, o.xm)(e);
-                case a.UA.COMPLETED:
-                case a.UA.CLAIMED:
-                case a.UA.EXPIRED:
-                case a.UA.EXPIRED_CLAIMABLE:
-                case a.UA.EXPIRED_CLAIMED:
+                case l.UA.COMPLETED:
+                case l.UA.CLAIMED:
+                case l.UA.EXPIRED:
+                case l.UA.EXPIRED_CLAIMABLE:
+                case l.UA.EXPIRED_CLAIMED:
                     return null;
             }
         },
         Dd: function (t, e, n) {
-            let s = d(t);
+            let s = E(t);
             if (n) return null;
             switch (e) {
-                case a.UA.UNENROLLED:
+                case l.UA.UNENROLLED:
                     if (s) return c.intl.string(c.t.X6ziWN);
                     return null;
-                case a.UA.COMPLETED:
-                case a.UA.EXPIRED_CLAIMABLE:
-                case a.UA.CLAIMED:
+                case l.UA.COMPLETED:
+                case l.UA.EXPIRED_CLAIMABLE:
+                case l.UA.CLAIMED:
                     return c.intl.string(c.t.uOGFB6);
-                case a.UA.EXPIRED:
-                case a.UA.EXPIRED_CLAIMED:
+                case l.UA.EXPIRED:
+                case l.UA.EXPIRED_CLAIMED:
                     return c.intl.string(c.t["zX/gnV"]);
                 default:
                     return null;
             }
         },
-        UK: u,
-        pv: C,
+        UK: C,
+        pv: d,
         vj: function (t) {
-            switch (C(t)) {
+            switch (d(t)) {
                 case 3:
                     return c.intl.string(c.t.C2kQR8);
                 case 1:

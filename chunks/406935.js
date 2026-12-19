@@ -45,7 +45,7 @@ class o extends l.G {
     }
 }
 let d = new o();
-class c extends l.G {
+class u extends l.G {
     constructor() {
         super("google.protobuf.FloatValue", [{ no: 1, name: "value", kind: "scalar", T: 2 }]);
     }
@@ -85,7 +85,7 @@ class c extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let u = new c();
+let c = new u();
 class _ extends l.G {
     constructor() {
         super("google.protobuf.Int64Value", [{ no: 1, name: "value", kind: "scalar", T: 3 }]);
@@ -129,7 +129,7 @@ class _ extends l.G {
     }
 }
 let E = new _();
-class A extends l.G {
+class f extends l.G {
     constructor() {
         super("google.protobuf.UInt64Value", [{ no: 1, name: "value", kind: "scalar", T: 4 }]);
     }
@@ -171,7 +171,7 @@ class A extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let f = new A();
+let A = new f();
 class h extends l.G {
     constructor() {
         super("google.protobuf.Int32Value", [{ no: 1, name: "value", kind: "scalar", T: 5 }]);
@@ -376,4 +376,4 @@ class C extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-(new C(), n.d(t, {}, { $b: d, ZQ: m, _t: T, as: I, hU: N, j1: E, ol: f, uN: u }));
+(new C(), n.d(t, {}, { $b: d, ZQ: m, _t: T, as: I, hU: N, j1: E, ol: A, uN: c }));

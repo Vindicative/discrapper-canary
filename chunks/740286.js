@@ -1,29 +1,37 @@
-var i = n(679677),
+var i = n(65125),
     r = n(26279),
-    a = n(792996);
-let s = new Set([i.j.SPENDING_LIMIT_REACHED, i.j.SPENDING_LIMIT_WILL_EXCEED]),
-    l = new Set([i.j.INSUFFICIENT_ORB_BALANCE]),
-    o = new Set([r.Re.DRAFT, r.Re.SIGNING_FAILED]);
-function d(e) {
-    return s.has(e);
+    a = n(146587),
+    s = n(63240);
+let l = new Set([i.j.SPENDING_LIMIT_REACHED, i.j.SPENDING_LIMIT_WILL_EXCEED]),
+    o = new Set([i.j.INSUFFICIENT_ORB_BALANCE]),
+    d = new Set([r.Re.DRAFT, r.Re.SIGNING_FAILED]);
+function u(e) {
+    return l.has(e);
+}
+function c(e) {
+    return e === i.j.ORDER_HYDRATION_DRIFT;
 }
 n.d(
     t,
     {},
     {
-        GD: function (e, t) {
-            if (!o.has(e)) return null;
+        VX: function (e, t) {
+            if (!d.has(e)) return null;
             let n = null;
-            for (let { reason_code: e, actionable: i } of t)
-                if (!i) {
-                    if (d(e)) return e;
-                    null != n || l.has(e) || (n = e);
+            for (let e of t) {
+                let { reason_code: t, actionable: i } = e;
+                if (!(i || c(t))) {
+                    if (u(t)) return e;
+                    null != n || o.has(t) || (n = e);
                 }
+            }
             return n;
         },
-        bH: d,
-        f$: function (e, t) {
-            switch (e) {
+        bH: u,
+        f$: function (e) {
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : a.intl.string(a.t["5mlOCW"]),
+                n = "number" == typeof e ? null : e;
+            switch ("number" == typeof e ? e : e.reason_code) {
                 case i.j.SPENDING_LIMIT_REACHED:
                 case i.j.SPENDING_LIMIT_WILL_EXCEED:
                     return a.intl.string(a.t["73Islf"]);
@@ -33,9 +41,18 @@ n.d(
                     return a.intl.string(a.t.m371Mx);
                 case i.j.BUNDLE_PARTIALLY_OWNED:
                     return a.intl.string(a.t.v9oC0p);
+                case i.j.FRACTIONAL_PREMIUM_ACTIVE_MOBILE_SUBSCRIPTION:
+                    return a.intl.string(a.t.NbveHD);
+                case i.j.FRACTIONAL_PREMIUM_SUBSCRIPTION_GROUP_MEMBER:
+                    return a.intl.formatToPlainString(s.default.Mssjzg, {
+                        premiumGroupProductName: a.intl.string(s.default.aFBQ3d),
+                    });
+                case i.j.EMAIL_VERIFICATION_REQUIRED:
+                    return a.intl.string(a.t["0LgOKH"]);
                 default:
-                    return t;
+                    return null != n && null != n.message ? n.message : t;
             }
         },
+        hR: c,
     },
 );

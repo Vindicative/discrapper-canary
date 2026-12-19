@@ -1,4 +1,4 @@
-(n.d(t, { A: () => A }), n(938796));
+(n.d(t, { A: () => f }), n(938796));
 var i = n(536637),
     r = n.n(i),
     a = n(665260),
@@ -6,7 +6,7 @@ var i = n(536637),
     l = n(327891),
     o = n(384726),
     d = n(575593);
-function c(e) {
+function u(e) {
     if (null != e)
         return {
             staticImagePath: e.static_image_path,
@@ -14,7 +14,7 @@ function c(e) {
             videoPath: e.video_path,
         };
 }
-function u(e) {
+function c(e) {
     return {
         src: e.src,
         loop: e.loop,
@@ -33,7 +33,7 @@ function u(e) {
 }
 let _ = new Set(["500428425362931713", "451550535720501248", "471376328319303681", "466696214818193408"]);
 var E = n(652215);
-class A extends s.A {
+class f extends s.A {
     id;
     type;
     applicationId;
@@ -79,7 +79,7 @@ class A extends s.A {
     previewAssetPaths;
     static createFromServer(e) {
         let { price: t } = e;
-        return new A({
+        return new f({
             id: e.id,
             type: e.type,
             applicationId: e.application_id,
@@ -123,7 +123,7 @@ class A extends s.A {
             externalPurchaseUrl: e.external_purchase_url,
             deleted: e.deleted ?? !1,
             bundledSkuIds: e.bundled_sku_ids ?? [],
-            bundledSkus: e.bundled_skus?.map((e) => A.createFromServer(e)) ?? [],
+            bundledSkus: e.bundled_skus?.map((e) => f.createFromServer(e)) ?? [],
             tenantMetadata: (function (e) {
                 if (null != e)
                     return {
@@ -158,7 +158,7 @@ class A extends s.A {
                                                         id: e.id,
                                                         type: e.type,
                                                         asset: e.asset,
-                                                        assets: c(e.assets),
+                                                        assets: u(e.assets),
                                                         label: e.label,
                                                     };
                                                 case d.R.NAMEPLATE:
@@ -166,7 +166,7 @@ class A extends s.A {
                                                         id: e.id,
                                                         type: e.type,
                                                         asset: e.asset,
-                                                        assets: c(e.assets),
+                                                        assets: u(e.assets),
                                                         label: e.label,
                                                         palette: e.palette,
                                                     };
@@ -181,7 +181,7 @@ class A extends s.A {
                                                         staticFrameSrc: e.staticFrameSrc,
                                                         thumbnailPreviewSrc: e.thumbnailPreviewSrc,
                                                         reducedMotionSrc: e.reducedMotionSrc,
-                                                        effects: e.effects?.map(u),
+                                                        effects: e.effects?.map(c),
                                                     };
                                                 case d.R.PROFILE_FRAME:
                                                     return {

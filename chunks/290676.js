@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(321073), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => y }), n(321073), n(323874), n(14289), n(35956));
 var i = n(435558),
     r = n.n(i),
     a = n(478676),
@@ -6,20 +6,20 @@ var i = n(435558),
     l = n(651188),
     o = n(167189),
     d = n(780788),
-    c = n(439864),
-    u = n(219065),
+    u = n(439864),
+    c = n(219065),
     _ = n(594061),
     E = n(315069),
-    A = n(652215);
-class f extends E.A {
+    f = n(652215);
+class A extends E.A {
     id;
     path;
     inviteCode;
     static fromPath(e) {
-        return new f({ id: e, path: e });
+        return new A({ id: e, path: e });
     }
     static fromInviteCode(e) {
-        return new f({ id: `invite:${e}`, path: A.BVt.INVITE(e), inviteCode: e });
+        return new A({ id: `invite:${e}`, path: f.BVt.INVITE(e), inviteCode: e });
     }
     constructor(e) {
         (super(), (this.id = e.id), (this.path = e.path), (this.inviteCode = e.inviteCode));
@@ -28,7 +28,7 @@ class f extends E.A {
 n(808728);
 var h = n(994500),
     I = n(287809),
-    p = n(997625),
+    p = n(53799),
     m = n(695184),
     g = n(240248),
     T = n(998218),
@@ -39,7 +39,7 @@ let O = Object.freeze({});
 function R(e, t) {
     return t.frecencyBoosters ? (0, p.X3)(e) : {};
 }
-class L {
+class y {
     query = "";
     options = O;
     results = [];
@@ -60,6 +60,9 @@ class L {
     _limit;
     _refetchForSingleCategoryLimit;
     _refetched = !1;
+    _searchId = 0;
+    _dispatchedSearchId = 0;
+    _pendingUserQuery = null;
     constructor(e, t, n = 100, i = O, r = 0) {
         ((this.onResultsChange = e),
             this.setOptions(i, !0),
@@ -91,6 +94,7 @@ class L {
     }
     setResultTypes(e) {
         ((this.resultTypes = null != e ? new Set(e) : null),
+            this._include(C.rD.USER) || (this._pendingUserQuery = null),
             (this._userResults = this._include(C.rD.USER) ? this._userResults : []),
             (this._groupDMResults = this._include(C.rD.GROUP_DM) ? this._groupDMResults : []),
             (this._textChannelResults = this._include(C.rD.TEXT_CHANNEL) ? this._textChannelResults : []),
@@ -162,13 +166,19 @@ class L {
                                 this._refetchForSingleCategoryLimit,
                             ));
     }
+    get isSearching() {
+        return this._dispatchedSearchId !== this._searchId || null != this._pendingUserQuery;
+    }
     search(e, t) {
-        if (((this.query = e), (this._refetched = !1), "" === e.trim())) {
-            (this.clear(), this.updateAllResults());
+        ((this.query = e), (this._refetched = !1));
+        let n = ++this._searchId;
+        if ("" === e.trim()) {
+            (this.clear(), (this._dispatchedSearchId = n), this.updateAllResults());
             return;
         }
         (this.options.frecencyBoosters ? _.bW.loadIfNecessary() : Promise.resolve()).finally(() => {
-            (this.queryUsers(e, t, this._limit),
+            n === this._searchId &&
+                (this.queryUsers(e, t, this._limit),
                 (this._groupDMResults = this.queryGroupDMs(e, this._limit)),
                 (this._textChannelResults = this.queryTextChannels(e, this._limit)),
                 (this._voiceChannelResults = this.queryVoiceChannels(e, this._limit)),
@@ -177,6 +187,7 @@ class L {
                 (this._gameProfileResults = this.queryGameProfiles(e, this._limit)),
                 (this._linkResults = this.queryLink(e, this._limit)),
                 (this._inAppNavigations = this.queryInAppNavigations(e, this._limit)),
+                (this._dispatchedSearchId = n),
                 this._isAsyncSearch()
                     ? (clearTimeout(this._asyncTimeout), (this._asyncTimeout = setTimeout(this.updateAllResults, 300)))
                     : this._include(C.rD.USER) || this.updateAllResults());
@@ -185,6 +196,7 @@ class L {
     clear() {
         let { userSearchContext: e } = this;
         (null != e && e.clearQuery(),
+            (this._pendingUserQuery = null),
             (this.results = []),
             (this._userResults = []),
             (this._groupDMResults = []),
@@ -247,23 +259,28 @@ class L {
     }
     queryUsers(e, t, n) {
         let { userSearchContext: i } = this;
-        if (null == i || !this._include(C.rD.USER)) return;
+        if (null == i || !this._include(C.rD.USER)) {
+            this._pendingUserQuery = null;
+            return;
+        }
         let { allowSnowflake: r, userFilters: a } = this.options,
             s = R(C.rD.USER, this.options);
         if (a?.thread != null) {
-            let t = u.A.getMemberListSections(a.thread),
-                i = [];
+            (i.clearQuery(), (this._pendingUserQuery = null));
+            let t = c.A.getMemberListSections(a.thread),
+                l = [];
             for (let e in t) {
                 let n = t[e];
                 for (let e of n.userIds)
                     (!a?.friends || h.A.isFriend(e)) &&
-                        (this._userBlacklist?.includes(e) || i.push({ userId: e, nick: n.usersById[e]?.displayName }));
+                        (this._userBlacklist?.includes(e) || l.push({ userId: e, nick: n.usersById[e]?.displayName }));
             }
-            this._userResults = p.Ay.queryUsers({ query: e, users: i, limit: n, boosters: s, allowSnowflake: r });
+            this._userResults = p.Ay.queryUsers({ query: e, users: l, limit: n, boosters: s, allowSnowflake: r });
             return;
         }
         (void 0 !== t && m.A.requestMembers(t, e, 100),
             i.setLimit(n),
+            (this._pendingUserQuery = e),
             i.setQuery({ query: e, filters: a, blacklist: this._userBlacklist, boosters: s }));
     }
     queryGroupDMs(e, t) {
@@ -278,7 +295,7 @@ class L {
     }
     queryGameProfiles(e, t) {
         if (!this._include(C.rD.GAME_PROFILE)) return [];
-        let n = (0, c.q)(e, l.m.DEFAULT) ?? [],
+        let n = (0, u.q)(e, l.m.DEFAULT) ?? [],
             i = e.toLocaleLowerCase();
         return n
             .slice(0, t)
@@ -300,17 +317,17 @@ class L {
         if (!this._include(C.rD.LINK)) return [];
         let i = (0, d.br)(e);
         if (i?.type === o.I.INVITE)
-            return [{ type: C.rD.LINK, record: f.fromInviteCode(i.code), score: (0, p.zy)(11) }];
+            return [{ type: C.rD.LINK, record: A.fromInviteCode(i.code), score: (0, p.zy)(11) }];
         let r = s().sanitizeUrl(e);
         try {
             n = new URL(r);
         } catch (e) {
             return [];
         }
-        let { pathname: a, hostname: l = "", host: c } = n,
-            u = T.A.isDiscordHostname(l) || window.location.host === c;
-        return null !== a && u && T.A.isAppRoute(a)
-            ? [{ type: C.rD.LINK, record: f.fromPath(a), score: (0, p.zy)(11) }]
+        let { pathname: a, hostname: l = "", host: u } = n,
+            c = T.A.isDiscordHostname(l) || window.location.host === u;
+        return null !== a && c && T.A.isAppRoute(a)
+            ? [{ type: C.rD.LINK, record: A.fromPath(a), score: (0, p.zy)(11) }]
             : [];
     }
     queryInAppNavigations(e, t) {
@@ -319,16 +336,20 @@ class L {
             : [];
     }
     parseUserResults = (e) => {
-        let { results: t } = e;
-        if (!this._include(C.rD.USER)) return;
-        for (let { id: e, score: n, comparator: i } of ((this._userResults = []), t)) {
+        let { query: t, results: n } = e;
+        if (!this._include(C.rD.USER) || this._isAsyncSearch()) return;
+        for (let { id: e, score: i, comparator: r } of (t === this._pendingUserQuery &&
+            this.userSearchContext?.hasQueuedQuery() !== !0 &&
+            (this._pendingUserQuery = null),
+        (this._userResults = []),
+        n)) {
             let t = I.default.getUser(e);
             null != t &&
-                this._userResults.push({ type: C.rD.USER, record: t, score: (0, p.zy)(n), comparator: i ?? void 0 });
+                this._userResults.push({ type: C.rD.USER, record: t, score: (0, p.zy)(i), comparator: r ?? void 0 });
         }
-        let n = this._willRefetchIfSingleCategoryResults();
-        (!n && this._userResults.length > this._limit && (this._userResults.length = this._limit),
-            n && this.refetchIfSingleCategoryResults(),
+        let i = this._willRefetchIfSingleCategoryResults();
+        (!i && this._userResults.length > this._limit && (this._userResults.length = this._limit),
+            i && this.refetchIfSingleCategoryResults(),
             this.updateAllResults());
     };
     updateAllResults = () => {

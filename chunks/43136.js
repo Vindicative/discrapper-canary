@@ -12,8 +12,8 @@ var m = n(241524),
     g = n(607470),
     p = n(682163),
     A = n(340639),
-    x = n(253932),
-    f = n(696451),
+    f = n(253932),
+    x = n(696451),
     I = n(287809),
     E = n(792831),
     v = n(427262),
@@ -22,7 +22,7 @@ var m = n(241524),
     j = n(381969),
     N = n(920814),
     y = n(235665),
-    b = n(792996),
+    b = n(146587),
     T = n(761520);
 function S(e) {
     let { onClick: t } = e;
@@ -36,9 +36,9 @@ function S(e) {
         ],
     });
 }
-function k(e) {
+function R(e) {
     let { coverImageAsset: t, isPreview: n = !1 } = e,
-        l = x.kt.useSetting(),
+        l = f.kt.useSetting(),
         s = (0, C.j)() && l,
         [r, a] = (0, A.A)(t, s),
         o = s
@@ -69,25 +69,25 @@ n.d(
             let { guild: t, subscriptionsSettings: n } = e,
                 s = t.id,
                 { nickname: o, nickcolor: g } = (0, a.cf)(
-                    [f.Ay, I.default],
+                    [x.Ay, I.default],
                     () => {
                         let e = I.default.getCurrentUser();
                         r()(null != e, "user cannot be null");
-                        let t = f.Ay.getMember(s, e.id);
+                        let t = x.Ay.getMember(s, e.id);
                         return { nickname: t?.nick ?? v.Ay.getName(e), nickcolor: t?.colorString ?? void 0 };
                     },
                     [s],
                 ),
-                { isTruncated: A, ExpandableTextContainer: x } = (0, _.e)(),
+                { isTruncated: A, ExpandableTextContainer: f } = (0, _.e)(),
                 E = (n?.description?.trim().length ?? 0) > 0,
-                [C, R] = l.useState(1),
+                [C, k] = l.useState(1),
                 L = (0, m.A)("(max-width: 1439px)"),
                 { selectedTab: M, isPhantomPreview: P } = (0, j.k)(),
                 D = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
                 O = E
                     ? (0, i.jsxs)(i.Fragment, {
                           children: [
-                              (0, i.jsx)(x, {
+                              (0, i.jsx)(f, {
                                   lineClamp: L || 2 === C ? 2 : 3,
                                   children: (0, i.jsx)(d.E, {
                                       variant: "body-sm/normal",
@@ -134,7 +134,7 @@ n.d(
                                 children: [
                                     (0, i.jsx)("div", {
                                         ref: (e) => {
-                                            null != e && e.clientHeight > 30 && R(2);
+                                            null != e && e.clientHeight > 30 && k(2);
                                         },
                                         children: (0, i.jsx)(u.D, {
                                             variant: "heading-xl/semibold",
@@ -162,10 +162,10 @@ n.d(
                             }),
                         ],
                     }),
-                    (0, i.jsx)(k, { coverImageAsset: n?.cover_image_asset, isPreview: P }),
+                    (0, i.jsx)(R, { coverImageAsset: n?.cover_image_asset, isPreview: P }),
                 ],
             });
         },
-        C: k,
+        C: R,
     },
 );

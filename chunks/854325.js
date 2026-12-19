@@ -13,12 +13,12 @@ var i = n(205693),
     l = n(352430),
     o = n(912630),
     d = n(965162),
-    c = n(665096),
-    u = n(284009),
-    _ = n.n(u),
+    u = n(665096),
+    c = n(284009),
+    _ = n.n(c),
     E = n(577718),
-    A = n(723702);
-let f = (0, n(945810).mj)({
+    f = n(723702);
+let A = (0, n(945810).mj)({
     name: "2026-08-virtual-backgrounds-ios",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -35,7 +35,7 @@ async function m(e, t, n) {
     if (null == n) return p(e, t, i.gO.NONE);
     if ("blur" === n) return p(e, t, i.gO.BACKGROUND_BLUR);
     if ("string" == typeof n || "number" == typeof n) {
-        let e = (0, c.A)()[n];
+        let e = (0, u.A)()[n];
         ((s = e.isVideo ?? !1), (r = e.source));
     } else {
         let e = n.asset;
@@ -95,7 +95,7 @@ function S() {
     if (null == e) return;
     let t = (0, s.i)(e);
     (0, h.A)() &&
-        (!(0, A.un)() || f.getConfig({ location: "applyBackgroundOption" }).enabled) &&
+        (!(0, f.un)() || A.getConfig({ location: "applyBackgroundOption" }).enabled) &&
         !o.A.hasBeenApplied &&
         null != t &&
         g(t, { track: !1 }).catch(I.tEg);

@@ -8,8 +8,8 @@ var l = n(143236),
     c = n(253932),
     d = n(856383),
     h = n(597184);
-let m = ["gameMentionInput", "timestampMentionInput"];
-function f() {
+let f = ["gameMentionInput", "timestampMentionInput"];
+function m() {
     return {
         query: null,
         selectedIndex: null,
@@ -26,7 +26,7 @@ class p extends l.EventEmitter {
     nextUpdateContextChanged = !1;
     updateTimeout;
     constructor(e) {
-        (super(), (this.props = e), (this.state = f()));
+        (super(), (this.props = e), (this.state = m()));
     }
     updateProps(e) {
         let t = this.props.focused !== e.focused,
@@ -132,14 +132,14 @@ class p extends l.EventEmitter {
                 findCommandOptionAutocompleteType: r,
                 findMatchingAutocompleteType: o,
                 getOptions: u,
-            } = await Promise.all([n.e(435751), n.e(423798), n.e(223862)]).then(n.bind(n, 496533));
+            } = await Promise.all([n.e(232802), n.e(309290)]).then(n.bind(n, 131057));
         if (null == this.props.editorRef.current) return;
         let d = u(this.props),
-            f = this.props.editorRef.current.getSlateEditor();
-        null != f &&
+            m = this.props.editorRef.current.getSlateEditor();
+        null != m &&
             (t =
-                null != (e = a.VW.getSelectedParentOfType(f, m))
-                    ? a.VW.getTextFromRange(f, a.VW.range(f, e[1]))
+                null != (e = a.VW.getSelectedParentOfType(m, f))
+                    ? a.VW.getTextFromRange(m, a.VW.range(m, e[1]))
                     : null);
         let p = o({
                 channel: this.props.channel,
@@ -155,26 +155,26 @@ class p extends l.EventEmitter {
             g = d.commands !== h.Ze.DISABLED ? r(this.props.activeCommandOption, this.props.currentWord) : null;
         if (null == p && null != g) p = g;
         else if (null == p || (null != g && p.type !== g.type)) return void this.clearQuery();
-        let { type: x, typeInfo: E, query: y } = p,
-            S = i || (l && (this.state.query?.queryText !== y || this.state.query?.typeInfo !== E)),
+        let { type: x, typeInfo: S, query: E } = p,
+            y = i || (l && (this.state.query?.queryText !== E || this.state.query?.typeInfo !== S)),
             A = c.ML.getSetting();
         d.allowStickers = d.allowStickers ? A : d.allowStickers;
         let C = c.eK.getSetting();
         d.allowSoundmoji = d.allowSoundmoji ? C : d.allowSoundmoji;
-        let { results: I, metadata: b } = E.queryResults(this.props.channel, this.props.guild, y, d, S),
-            v = 0;
-        for (let e of Object.values(I)) Array.isArray(e) && (v += e.length);
-        l && y.length > 0 && y !== this.state.query?.queryText && (0, s.AR)(x, d);
-        let N = !0 === I.isLoading,
-            j = this.shouldShow(v, N, E),
-            T = this.state.selectedIndex;
-        (!j || N ? (T = null) : null != T && T >= v && (T = v - 1),
-            j && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
+        let { results: I, metadata: b } = S.queryResults(this.props.channel, this.props.guild, E, d, y),
+            N = 0;
+        for (let e of Object.values(I)) Array.isArray(e) && (N += e.length);
+        l && E.length > 0 && E !== this.state.query?.queryText && (0, s.AR)(x, d);
+        let v = !0 === I.isLoading,
+            T = this.shouldShow(N, v, S),
+            k = this.state.selectedIndex;
+        (!T || v ? (k = null) : null != k && k >= N && (k = N - 1),
+            T && !this.state.isVisible && (0, s.uA)(x, this.props.channel, b),
             this.endGameSearchSessionIfLeaving(x),
             this.setState({
-                query: { type: x, typeInfo: E, queryText: y, results: I, resultCount: v, options: d, isLoading: N },
-                isVisible: j,
-                selectedIndex: T,
+                query: { type: x, typeInfo: S, queryText: E, results: I, resultCount: N, options: d, isLoading: v },
+                isVisible: T,
+                selectedIndex: k,
                 hadInitialResults: !0,
                 isInitialAfterError: !0 !== this.state.hadInitialResults && (e?.[0].error ?? !1),
             }));
@@ -209,4 +209,4 @@ class p extends l.EventEmitter {
             }
     }
 }
-n.d(t, {}, { Ay: p, Ur: f, mk: m });
+n.d(t, {}, { Ay: p, Ur: m, mk: f });

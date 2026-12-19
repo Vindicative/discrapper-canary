@@ -5,12 +5,12 @@ var a = n(478437),
     l = n(52133),
     o = n(73153),
     d = n(811024),
-    c = n(933958),
-    u = n(969151),
+    u = n(933958),
+    c = n(969151),
     _ = n(297334),
     E = n(890615),
-    A = n(698441),
-    f = n(508654),
+    f = n(698441),
+    A = n(508654),
     h = n(446600),
     I = n(95701),
     p = n(616356),
@@ -22,9 +22,9 @@ var a = n(478437),
     C = n(309010),
     O = n(543465),
     R = n(977997),
-    L = n(661191),
-    y = n(652215);
-let D = Object.freeze({
+    y = n(661191),
+    L = n(652215);
+let b = Object.freeze({
         audio: !1,
         video: !1,
         screenshare: !1,
@@ -33,7 +33,7 @@ let D = Object.freeze({
         activity: !1,
         isCurrentUserConnected: !1,
     }),
-    b = new Map(),
+    D = new Map(),
     v = 0,
     P = 0,
     M = null,
@@ -41,16 +41,16 @@ let D = Object.freeze({
     w = null,
     G = -1;
 function x() {
-    return 0 !== b.size && (v++, P++, !0);
+    return 0 !== D.size && (v++, P++, !0);
 }
 function k(e) {
-    if (null == e || e === y.ME) return !1;
+    if (null == e || e === L.ME) return !1;
     M?.selectedVoiceGuildId === e && P++;
-    let t = b.get(e);
-    return !(null == t || (t.version === v && t.value === D && O.Ay.isMuted(e))) && ((t.version = -1), !0);
+    let t = D.get(e);
+    return !(null == t || (t.version === v && t.value === b && O.Ay.isMuted(e))) && ((t.version = -1), !0);
 }
 function F() {
-    return 0 !== b.size && (b.clear(), v++, P++, !0);
+    return 0 !== D.size && (D.clear(), v++, P++, !0);
 }
 function B(e, t, n) {
     if (null == t) return !1;
@@ -59,7 +59,7 @@ function B(e, t, n) {
         null != i &&
         i.type !== a.r.GUILD_STAGE_VOICE &&
         n !== i.id &&
-        !!S.A.canBasicChannel(y.hVb.VIEW_CHANNEL, i) &&
+        !!S.A.canBasicChannel(L.hVb.VIEW_CHANNEL, i) &&
         !O.Ay.isChannelMuted(e, t)
     );
 }
@@ -76,13 +76,13 @@ class j extends s.Ay.Store {
     initialize() {
         ((i = C.Ay.getVoiceChannelId()),
             (r = N.A.getBlockedOrIgnoredIDs()),
-            this.waitFor(p.A, m.default, g.A, c.Ay, A.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
-            this.syncWith([p.A, g.A, c.Ay, A.Ay, T.A, S.A, h.A, O.Ay], x),
+            this.waitFor(p.A, m.default, g.A, u.Ay, f.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
+            this.syncWith([p.A, g.A, u.Ay, f.Ay, T.A, S.A, h.A, O.Ay], x),
             this.syncWith([N.A], V),
             this.syncWith([C.Ay], H));
     }
     getGuildMediaState(e) {
-        let t = b.get(e);
+        let t = D.get(e);
         if (null != t && t.version === v) return t.value;
         let n = (function (e) {
                 let t = (function () {
@@ -115,9 +115,9 @@ class j extends s.Ay.Store {
                     })(),
                     n = O.Ay.isMuted(e),
                     i = t.selectedVoiceGuildId === e;
-                if (!i && n) return D;
-                let r = c.Ay.getEmbeddedActivitiesForGuild(e).filter((e) => {
-                    let n = g.A.getBasicChannel((0, u.H)(e.location));
+                if (!i && n) return b;
+                let r = u.Ay.getEmbeddedActivitiesForGuild(e).filter((e) => {
+                    let n = g.A.getBasicChannel((0, c.H)(e.location));
                     return (
                         n?.type !== a.r.GUILD_SPACE &&
                         (0 === t.blockedOrIgnoredUserIds.size || !(0, _.PH)([...e.userIds], t.blockedOrIgnoredUserIds))
@@ -130,7 +130,7 @@ class j extends s.Ay.Store {
                         video: t.selectedVoiceChannelHasVideo,
                         screenshare: null != p.A.getActiveStreamForUser(t.currentUserId, e),
                         liveStage: n,
-                        activeEvent: (0, f.wX)(e)?.channel_id === t.selectedVoiceChannelId,
+                        activeEvent: (0, A.wX)(e)?.channel_id === t.selectedVoiceChannelId,
                         activity: r.length > 0,
                         isCurrentUserConnected: !0,
                     };
@@ -138,7 +138,7 @@ class j extends s.Ay.Store {
                 let s = T.A.getGuild(e)?.afkChannelId,
                     l = R.A.getVoiceStates(e),
                     o = !1,
-                    A = !1;
+                    f = !1;
                 for (let n in l)
                     if (!t.blockedOrIgnoredUserIds.has(n) && B(e, l[n].channelId, s)) {
                         o = !0;
@@ -146,40 +146,40 @@ class j extends s.Ay.Store {
                     }
                 for (let n of R.A.getUsersWithVideo(e))
                     if (!t.blockedOrIgnoredUserIds.has(n) && B(e, l[n]?.channelId, s)) {
-                        A = !0;
+                        f = !0;
                         break;
                     }
-                let y = t.streamChannelIdsByGuild.get(e),
-                    b = null != y && y.some((t) => !O.Ay.isChannelMuted(e, t)),
-                    x = L.default.keys(h.A.getStageInstancesByGuild(e)).some((e) => {
+                let L = t.streamChannelIdsByGuild.get(e),
+                    D = null != L && L.some((t) => !O.Ay.isChannelMuted(e, t)),
+                    x = y.default.keys(h.A.getStageInstancesByGuild(e)).some((e) => {
                         let t = g.A.getBasicChannel(e);
                         return null != t && (0, E.A)(t, S.A);
                     }),
-                    k = (0, u.H)(r[0]?.location),
+                    k = (0, c.H)(r[0]?.location),
                     F = (0, d.pE)(g.A.getChannel(k))
                         ? r.length > 0
                         : r.some((e) => {
-                              let t = g.A.getChannel((0, u.H)(e.location));
+                              let t = g.A.getChannel((0, c.H)(e.location));
                               return null != t && (0, I.gV)(t.type);
                           });
                 return {
                     audio: o,
-                    video: A,
-                    screenshare: b,
+                    video: f,
+                    screenshare: D,
                     liveStage: x,
-                    activeEvent: null != (0, f.wX)(e),
+                    activeEvent: null != (0, A.wX)(e),
                     activity: F,
                     isCurrentUserConnected: !1,
                 };
             })(e),
             i = null != t && (0, l.A)(t.value, n) ? t.value : n;
-        return (b.set(e, { value: i, version: v }), i);
+        return (D.set(e, { value: i, version: v }), i);
     }
 }
 let W = new j(o.h, {
     CONNECTION_OPEN: function () {
         let e = x();
-        for (let e of b.keys()) null == T.A.getGuild(e) && b.delete(e);
+        for (let e of D.keys()) null == T.A.getGuild(e) && D.delete(e);
         return e;
     },
     CONNECTION_OPEN_SUPPLEMENTAL: x,
@@ -190,7 +190,7 @@ let W = new j(o.h, {
     GUILD_DELETE: function (e) {
         let { guild: t } = e,
             n = x();
-        return (b.delete(t.id), n);
+        return (D.delete(t.id), n);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e,

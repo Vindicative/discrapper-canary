@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(611361),
     o = n(799226),
     d = n(752540);
-let c = {
+let u = {
         Base: { EntryTrigger: "trigger", ExitTrigger: "trigger", PosX: "number", PosY: "number" },
         "Nitro Illustration \u2014 Star": {},
         "Nitro Illustration \u2014 Key": {},
@@ -16,7 +16,7 @@ let c = {
         "Nitro Illustration \u2014 Lightning": {},
         "Nitro Illustration \u2014 Spaceship": {},
     },
-    u = {
+    c = {
         Base: ["Instance"],
         "Nitro Illustration \u2014 Star": [],
         "Nitro Illustration \u2014 Key": [],
@@ -51,26 +51,26 @@ let c = {
             );
         },
     };
-function A(e) {
-    let { artboard: t = "Base", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...A } = e,
-        { status: f, buffer: h } = (0, o.CE)(a.A),
+function f(e) {
+    let { artboard: t = "Base", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...f } = e,
+        { status: A, buffer: h } = (0, o.CE)(a.A),
         I = (0, o.m2)(a.A),
         p = r.useCallback(() => {
             let e = E[t];
             return null == e ? null : (0, i.jsx)(e, { dataBinding: l, onDataBindingChange: d });
         }, [t, l, d]);
-    return f === o.BW.Loading
+    return A === o.BW.Loading
         ? null
         : (0, i.jsx)(s.w, {
               ...(I ? { key: "override" } : {}),
               buffer: h,
               artboard: t,
               stateMachine: n,
-              artboardProperties: c,
-              artboardViewModelInstances: u,
+              artboardProperties: u,
+              artboardViewModelInstances: c,
               artboardStateMachines: _,
               renderDataBinding: p,
-              ...A,
+              ...f,
           });
 }
-((A.riveSrc = a.A), n.d(t, {}, { e: A }));
+((f.riveSrc = a.A), n.d(t, {}, { e: f }));

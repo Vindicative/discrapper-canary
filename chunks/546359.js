@@ -6,12 +6,12 @@ var i = n(350835),
     l = n(714114),
     o = n(773669),
     d = n(734057),
-    c = n(576705),
-    u = n(290863),
+    u = n(576705),
+    c = n(290863),
     _ = n(994500),
     E = n(287809),
-    A = n(977997),
-    f = n(913659),
+    f = n(977997),
+    A = n(913659),
     h = n(661191),
     I = n(636889),
     p = n(427262),
@@ -23,17 +23,17 @@ let T = { key: "active_now", type: m.ik.ACTIVE_NOW },
     C = Object.freeze([]),
     O = m.Vj.ACTIVE_NOW,
     R = !0,
-    L = !1,
-    y = new Map(),
-    D = new Map(),
-    b = [],
+    y = !1,
+    L = new Map(),
+    b = new Map(),
+    D = [],
     v = null;
 function P(e) {
     if (!_.A.isFriend(e)) return null;
     let t = E.default.getUser(e);
     if (null == t) return null;
-    let n = u.A.getStatus(e),
-        r = u.A.getActivities(e),
+    let n = c.A.getStatus(e),
+        r = c.A.getActivities(e),
         a = r.findIndex((e) => {
             let { type: t } = e;
             return t === i.$.PLAYING || t === i.$.COMPETING;
@@ -48,7 +48,7 @@ function P(e) {
         status: n,
         gameAppId: s?.application_id ?? null,
         gameName: s?.name ?? null,
-        gameAssetUrl: (0, f.uD)(s?.application_id, o, 64) ?? null,
+        gameAssetUrl: (0, A.uD)(s?.application_id, o, 64) ?? null,
         gameActivityIndex: null != s ? a : null,
         isListening: r.some((e) => {
             let { type: t } = e;
@@ -107,7 +107,7 @@ function F(e) {
         rows: [],
         snapshot: null,
     };
-    return (D.set(t.key, t), I.Yr(b, t, g.Ut), (v = null), t);
+    return (b.set(t.key, t), I.Yr(D, t, g.Ut), (v = null), t);
 }
 function B(e, t) {
     let n = e.groupsByChannelId.get(t);
@@ -121,20 +121,20 @@ function B(e, t) {
 }
 function V(e) {
     let t = !1;
-    for (let n of b) {
+    for (let n of D) {
         let i = n.groupsByChannelId.get(e);
         null != i && ((i.snapshot = null), k(n), (t = !0));
     }
     return t;
 }
 function H() {
-    for (let e of (D.clear(), (b = []), (v = null), y.values())) {
+    for (let e of (b.clear(), (D = []), (v = null), L.values())) {
         let t = M(e, O),
-            n = D.get(t.key) ?? F(t),
+            n = b.get(t.key) ?? F(t),
             i = U(e);
         null != i ? B(n, i).rows.push(e) : n.rows.push(e);
     }
-    for (let e of b) {
+    for (let e of D) {
         let t = x(e);
         for (let n of (e.rows.sort(t), e.groups)) n.rows.sort(t);
     }
@@ -148,8 +148,8 @@ function j(e) {
                 ? t.push(
                       (function (e) {
                           if (null == e.snapshot) {
-                              let t = Object.keys(A.A.getVoiceStatesForChannel(e.channelId)).length,
-                                  n = null != A.A.getVoiceStateForChannel(e.channelId),
+                              let t = Object.keys(f.A.getVoiceStatesForChannel(e.channelId)).length,
+                                  n = null != f.A.getVoiceStateForChannel(e.channelId),
                                   i = t - e.rows.length - !!n;
                               e.snapshot = {
                                   type: m.VZ.VOICE_GROUP,
@@ -175,23 +175,23 @@ function j(e) {
     return e.snapshot;
 }
 function W(e) {
-    return !!L && e();
+    return !!y && e();
 }
 function Y() {
-    if (!L) {
-        for (let e of (y.clear(), _.A.getFriendIDs())) {
+    if (!y) {
+        for (let e of (L.clear(), _.A.getFriendIDs())) {
             let t = P(e);
-            null != t && y.set(e, t);
+            null != t && L.set(e, t);
         }
-        (H(), (L = !0));
+        (H(), (y = !0));
     }
 }
 function K() {
-    let e = L;
-    return ((L = !1), y.clear(), D.clear(), (b = []), (v = null), e);
+    let e = y;
+    return ((y = !1), L.clear(), b.clear(), (D = []), (v = null), e);
 }
 function $(e) {
-    let t = y.get(e),
+    let t = L.get(e),
         n = P(e);
     return (
         !((null == t && null == n) || (null != t && null != n && (0, a.A)(t, n))) &&
@@ -199,7 +199,7 @@ function $(e) {
             (function (e) {
                 let t,
                     n = M(e, O),
-                    i = D.get(n.key);
+                    i = b.get(n.key);
                 if (null == i) return;
                 let r = x(i),
                     a = U(e);
@@ -214,13 +214,13 @@ function $(e) {
                 (k(i),
                     0 === i.rows.length &&
                         0 === i.groups.length &&
-                        (D.delete(i.key), -1 !== (t = b.indexOf(i)) && b.splice(t, 1), (v = null)));
+                        (b.delete(i.key), -1 !== (t = D.indexOf(i)) && D.splice(t, 1), (v = null)));
             })(t),
         null != n
-            ? (y.set(e, n),
+            ? (L.set(e, n),
               !(function (e) {
                   let t = M(e, O),
-                      n = D.get(t.key) ?? F(t),
+                      n = b.get(t.key) ?? F(t),
                       i = x(n),
                       r = U(e);
                   if (null != r) {
@@ -229,16 +229,16 @@ function $(e) {
                   } else I.Yr(n.rows, e, i);
                   k(n);
               })(n))
-            : y.delete(e),
+            : L.delete(e),
         !0)
     );
 }
-function X(e) {
+function z(e) {
     let t = !1;
     for (let n of e) _.A.isFriend(n) && (t = $(n) || t);
     return t;
 }
-function z() {
+function X() {
     return W(() =>
         (function () {
             let e = !1;
@@ -254,15 +254,15 @@ function q(e) {
 function Q(e) {
     return W(() => {
         let t = !1;
-        for (let n of y.values()) n.voiceChannelId === e && (t = $(n.userId) || t);
+        for (let n of L.values()) n.voiceChannelId === e && (t = $(n.userId) || t);
         return t;
     });
 }
 function J() {
     return W(() => {
         let e = !1;
-        for (let t of Array.from(y.values()))
-            A.A.getVoiceStateForUser(t.userId)?.channelId != null && (e = $(t.userId) || e);
+        for (let t of Array.from(L.values()))
+            f.A.getVoiceStateForUser(t.userId)?.channelId != null && (e = $(t.userId) || e);
         return e;
     });
 }
@@ -278,9 +278,9 @@ class ee extends r.Ay.PersistedStore {
         ((O = e?.groupingMode ?? m.Vj.ACTIVE_NOW),
             (R = e?.voiceGroupingEnabled ?? !0),
             K(),
-            this.waitFor(d.A, o.default, c.A, u.A, _.A, E.default, A.A),
+            this.waitFor(d.A, o.default, u.A, c.A, _.A, E.default, f.A),
             this.syncWith([o.default], Z),
-            this.syncWith([c.A], J));
+            this.syncWith([u.A], J));
     }
     getState() {
         return { groupingMode: O, voiceGroupingEnabled: R };
@@ -292,10 +292,10 @@ class ee extends r.Ay.PersistedStore {
         return R;
     }
     getSections() {
-        return (Y(), null == v && (v = 0 === b.length ? C : b.map(j)), v);
+        return (Y(), null == v && (v = 0 === D.length ? C : D.map(j)), v);
     }
     getRow(e) {
-        return (Y(), y.get(e));
+        return (Y(), L.get(e));
     }
 }
 let et = new ee(s.h, {
@@ -304,10 +304,10 @@ let et = new ee(s.h, {
     LOGOUT: function () {
         ((O = m.Vj.ACTIVE_NOW), (R = !0), K());
     },
-    CONNECTION_OPEN_SUPPLEMENTAL: z,
-    PRESENCES_REPLACE: z,
-    GUILD_CREATE: z,
-    GUILD_DELETE: z,
+    CONNECTION_OPEN_SUPPLEMENTAL: X,
+    PRESENCES_REPLACE: X,
+    GUILD_CREATE: X,
+    GUILD_DELETE: X,
     PRESENCE_UPDATES: function (e) {
         let { updates: t } = e;
         return W(() => {
@@ -344,14 +344,14 @@ let et = new ee(s.h, {
     PASSIVE_UPDATE_V2: function (e) {
         let { guildId: t, voiceStates: n, removedVoiceStateUsers: i } = e;
         return W(() => {
-            let e = X(n.map((e) => e.userId));
+            let e = z(n.map((e) => e.userId));
             return (
-                (e = X(i) || e),
+                (e = z(i) || e),
                 (n.length > 0 || i.length > 0) &&
                     (e =
                         (function (e) {
                             let t = !1;
-                            for (let n of b) {
+                            for (let n of D) {
                                 let i = !1;
                                 for (let t of n.groups)
                                     d.A.getChannel(t.channelId)?.getGuildId() === e && ((t.snapshot = null), (i = !0));

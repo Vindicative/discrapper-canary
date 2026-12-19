@@ -1,11 +1,11 @@
 let i, r, a, s, l, o, d;
-n.d(t, { Ay: () => X, cX: () => F });
-var c = n(435558),
-    u = n.n(c),
+n.d(t, { Ay: () => z, cX: () => F });
+var u = n(435558),
+    c = n.n(u),
     _ = n(136722),
     E = n(855986),
-    A = n(506774),
-    f = n(73153),
+    f = n(506774),
+    A = n(73153),
     h = n(717125),
     I = n(891897),
     p = n(976860),
@@ -15,12 +15,12 @@ var c = n(435558),
     S = n(734057),
     N = n(808728),
     C = n(71393),
-    O = n(988468),
+    O = n(24898),
     R = n(576705),
-    L = n(967198),
-    y = n(652215),
-    D = n(746080);
-let b = "SelectedChannelStore",
+    y = n(967198),
+    L = n(652215),
+    b = n(746080);
+let D = "SelectedChannelStore",
     v = {},
     P = {},
     M = {},
@@ -30,16 +30,16 @@ function w(e) {
 }
 function G() {
     __OVERLAY__ ||
-        A.w.set(b, {
+        f.w.set(D, {
             selectedChannelId: a,
             selectedVoiceChannelId: l,
             lastChannelFollowingDestination: s,
             lastConnectedTime: o,
             selectedChannelIds: v,
             mostRecentSelectedTextChannelIds: M,
-            knownThreadIds: u()(v)
+            knownThreadIds: c()(v)
                 .values()
-                .concat(u().values(M))
+                .concat(c().values(M))
                 .filter(g.Vq)
                 .uniq()
                 .filter((e) => {
@@ -64,18 +64,18 @@ function k(e, t) {
 }
 function F(e) {
     let t = S.A.getMutableBasicGuildChannelsForGuild(e),
-        n = u().find(t, (e) => e.type === y.rbe.GUILD_VOICE);
+        n = c().find(t, (e) => e.type === L.rbe.GUILD_VOICE);
     return n?.id;
 }
 function B() {
     let e = !1,
         t = C.A.getGuildsArray();
     return (
-        u().each(v, (t, n) => {
-            (null != t && (S.A.hasChannel(t) || t === a || U.has(t) || (0, D.mP)(t))) ||
+        c().each(v, (t, n) => {
+            (null != t && (S.A.hasChannel(t) || t === a || U.has(t) || (0, b.mP)(t))) ||
                 (delete v[n], delete P[n], (e = !0));
         }),
-        u().each(M, (t, n) => {
+        c().each(M, (t, n) => {
             (null != t && (S.A.hasChannel(t) || U.has(t))) || (delete M[n], (e = !0));
         }),
         t.forEach((e) => {
@@ -87,21 +87,22 @@ function B() {
     );
 }
 function V(e, t, n) {
-    let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-    if ((arguments.length > 4 && void 0 !== arguments[4] && arguments[4], U.delete(e), null == t)) {
-        let n = L.A.getGuildId();
+    let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
+        r = !(arguments.length > 4) || void 0 === arguments[4] || arguments[4];
+    if ((U.delete(e), null == t)) {
+        let n = y.A.getGuildId();
         v[w(n)] === e && (t = n);
     }
-    let r = null != C.A.getGuild(t) ? t : null,
-        a = !1;
-    l === e && ((l = null), (a = !0));
-    let s = w(r),
-        o = i && null != n ? n : x(s),
-        d = v[s] === e;
-    (d && ((v[s] = o), (a = !0)),
-        null != r && M[r] === e && (delete M[r], (a = !0)),
-        L.A.getGuildId() === r && d && (0, p.bG)(y.BVt.CHANNEL(t, o)),
-        a && G());
+    let a = null != C.A.getGuild(t) ? t : null,
+        s = !1;
+    r && l === e && ((l = null), (s = !0));
+    let o = w(a),
+        d = i && null != n ? n : x(o),
+        u = v[o] === e;
+    (u && ((v[o] = d), (s = !0)),
+        null != a && M[a] === e && (delete M[a], (s = !0)),
+        y.A.getGuildId() === a && u && (0, p.bG)(L.BVt.CHANNEL(t, d)),
+        s && G());
 }
 function H(e) {
     let { type: t, channel: n } = e;
@@ -129,7 +130,7 @@ class $ extends E.Ay.Store {
     static displayName = "SelectedChannelStore";
     initialize() {
         if (!__OVERLAY__) {
-            let e = A.w.get(b) ?? {
+            let e = f.w.get(D) ?? {
                 selectedChannelId: a,
                 selectedVoiceChannelId: l,
                 lastChannelFollowingDestination: s,
@@ -145,11 +146,11 @@ class $ extends E.Ay.Store {
                 null != e.selectedChannelIds && (v = { ...e.selectedChannelIds, null: null }));
         }
         (this.mustEmitChanges((e) => "CONNECTION_OPEN" !== e.type && "VOICE_STATE_UPDATES" !== e.type),
-            this.waitFor(T.default, S.A, h.A, N.A, C.A, O.Ay, R.A, L.A));
+            this.waitFor(T.default, S.A, h.A, N.A, C.A, O.Ay, R.A, y.A));
     }
     getChannelId(e) {
         let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-            n = w(e === y.ME ? null : (e ?? L.A.getGuildId() ?? null));
+            n = w(e === L.ME ? null : (e ?? y.A.getGuildId() ?? null));
         return t ? (v[n] ?? x(n)) : v[n];
     }
     getVoiceChannelId() {
@@ -171,11 +172,11 @@ class $ extends E.Ay.Store {
         return s;
     }
 }
-let X = new $(f.h, {
+let z = new $(A.h, {
     CONNECTION_OPEN: function (e) {
         if (((i = e.sessionId), null != l)) {
             let e = S.A.getChannel(l);
-            (null != e && (e.isPrivate() || R.A.can(_.kg(y.xBc.VIEW_CHANNEL, y.xBc.CONNECT), e))) || (l = null);
+            (null != e && (e.isPrivate() || R.A.can(_.kg(L.xBc.VIEW_CHANNEL, L.xBc.CONNECT), e))) || (l = null);
         }
         B() && G();
     },
@@ -205,8 +206,8 @@ let X = new $(f.h, {
     CHANNEL_CREATE: function (e) {
         let { channel: t } = e;
         switch (t.type) {
-            case y.rbe.GUILD_ANNOUNCEMENT:
-            case y.rbe.GUILD_TEXT:
+            case L.rbe.GUILD_ANNOUNCEMENT:
+            case L.rbe.GUILD_TEXT:
                 let n = t.guild_id;
                 if ((null != n && null == M[n] && (M[n] = t.id), null != n && null == v[n])) return ((v[n] = x(n)), !0);
         }
@@ -247,7 +248,7 @@ let X = new $(f.h, {
         if (null == t) {
             let e = S.A.getChannel(l),
                 t = e?.guild_id;
-            null != t && t !== L.A.getGuildId() && v[t] === l && (v[t] = x(t));
+            null != t && t !== y.A.getGuildId() && v[t] === l && (v[t] = x(t));
         }
         ((l = t), G());
     },
@@ -282,6 +283,6 @@ let X = new $(f.h, {
         return null != l && null != d && ((o = Date.now()), G(), !1);
     },
     LOGOUT: function () {
-        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), A.w.remove(b));
+        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), f.w.remove(D));
     },
 });

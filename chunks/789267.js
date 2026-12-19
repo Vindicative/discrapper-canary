@@ -1,6 +1,6 @@
 i.d(s, { default: () => S });
 var t = i(477900),
-    a = i(189213),
+    a = i(404938),
     r = i(834730),
     n = i(363487),
     l = i(582128),
@@ -18,7 +18,7 @@ var t = i(477900),
     N = i(439156),
     I = i(742534),
     b = i(867060),
-    A = i(792996),
+    A = i(146587),
     y = i(434031);
 function k(e) {
     let { canUseBoosts: s, guildId: i, powerup: a, isNewPerk: n, forceStaticImages: o } = e,

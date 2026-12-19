@@ -7,7 +7,7 @@ var i = e(696986),
     c = e(322092),
     r = e(652215),
     d = e(355097),
-    h = e(792996);
+    h = e(146587);
 e.d(
     t,
     {},
@@ -25,7 +25,7 @@ e.d(
                                 ctaMessage: h.intl.string(h.t.RXsxqb),
                                 onClick: function () {
                                     (a.A.setState({ subsection: d.nR }),
-                                        (0, u.openUserSettings)(l.X.SUBSCRIPTIONS_PANEL));
+                                        (0, u.openUserSettings)(l.WebUserSettings.SUBSCRIPTIONS_PANEL));
                                 },
                             }),
                         ],

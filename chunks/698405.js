@@ -1,79 +1,79 @@
 var i,
     l = n(477900),
-    o = n(582128),
-    a = n(855986),
-    r = n(862482),
+    a = n(582128),
+    r = n(855986),
+    o = n(862482),
     s = n(305866),
     c = n(534514),
-    u = n(834730),
-    d = n(821609),
+    d = n(834730),
+    u = n(43990),
     m = n(778858),
-    f = n(915089),
-    h = n(403362),
-    g = n(857071),
-    p = n(652215),
-    A = n(792996),
-    N = n(521790),
-    E = (((i = {})[(i.CHAT = 0)] = "CHAT"), (i[(i.REACTIONS = 1)] = "REACTIONS"), i);
+    p = n(915089),
+    g = n(403362),
+    A = n(857071),
+    I = n(652215),
+    h = n(146587),
+    f = n(521790),
+    y = (((i = {})[(i.CHAT = 0)] = "CHAT"), (i[(i.REACTIONS = 1)] = "REACTIONS"), i);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { type: t, guild: i, closePopout: E, ctaRef: j } = e,
-                I = (0, f.GV)(),
-                [T, R] = o.useState(!1),
-                b = (0, a.bG)([g.A], () => g.A.isLurking(i.id), [i.id]);
-            o.useEffect(() => {
-                T && !b && E();
-            }, [T, b, E]);
-            let x = null,
-                v = A.intl.string(A.t.d7b1p6);
+            let { type: t, guild: i, closePopout: y, ctaRef: x } = e,
+                v = (0, p.GV)(),
+                [E, C] = a.useState(!1),
+                T = (0, r.bG)([A.A], () => A.A.isLurking(i.id), [i.id]);
+            a.useEffect(() => {
+                E && !T && y();
+            }, [E, T, y]);
+            let N = null,
+                S = h.intl.string(h.t.d7b1p6);
             switch (t) {
                 case 0:
-                    x = A.intl.string(A.t.Xiwf1Q);
+                    N = h.intl.string(h.t.Xiwf1Q);
                     break;
                 case 1:
-                    x = A.intl.string(A.t.GXvlU9);
+                    N = h.intl.string(h.t.GXvlU9);
                     break;
                 default:
-                    return (0, h.xb)(t);
+                    return (0, g.xb)(t);
             }
-            return null == x
+            return null == N
                 ? null
                 : (0, l.jsxs)(s.l, {
-                      className: N.kL,
-                      "aria-labelledby": I,
+                      className: f.kL,
+                      "aria-labelledby": v,
                       children: [
-                          (0, l.jsx)("img", { alt: "", className: N.Sl, src: n(303528) }),
+                          (0, l.jsx)("img", { alt: "", className: f.Sl, src: n(303528) }),
                           (0, l.jsxs)("div", {
-                              className: N.Qs,
+                              className: f.Qs,
                               children: [
-                                  (0, l.jsx)(c.D, { variant: "heading-sm/semibold", id: I, children: x }),
-                                  (0, l.jsx)(u.E, { color: "text-default", variant: "body-sm/normal", children: v }),
+                                  (0, l.jsx)(c.D, { variant: "heading-sm/semibold", id: v, children: N }),
+                                  (0, l.jsx)(d.E, { color: "text-default", variant: "body-sm/normal", children: S }),
                                   (0, l.jsxs)("div", {
-                                      className: N.UD,
+                                      className: f.UD,
                                       children: [
-                                          (0, l.jsx)(d.$, {
+                                          (0, l.jsx)(u.$, {
                                               variant: "primary",
-                                              text: A.intl.string(A.t["9VLmlZ"]),
-                                              buttonRef: j,
+                                              text: h.intl.string(h.t["9VLmlZ"]),
+                                              buttonRef: x,
                                               onClick: async function () {
-                                                  R(!0);
+                                                  C(!0);
                                                   try {
-                                                      (await m.A.joinGuild(i.id, { source: p.Q4z.CHAT_INPUT_BLOCKER }),
-                                                          E());
+                                                      (await m.A.joinGuild(i.id, { source: I.Q4z.CHAT_INPUT_BLOCKER }),
+                                                          y());
                                                   } catch {
-                                                      R(!1);
+                                                      C(!1);
                                                   }
                                               },
-                                              loading: T,
+                                              loading: E,
                                           }),
-                                          (0, l.jsx)(r.$n, {
-                                              onClick: E,
-                                              look: r.$n.Looks.BLANK,
-                                              className: N.ZT,
-                                              children: A.intl.string(A.t["2m+Sqk"]),
+                                          (0, l.jsx)(o.$n, {
+                                              onClick: y,
+                                              look: o.$n.Looks.BLANK,
+                                              className: f.ZT,
+                                              children: h.intl.string(h.t["2m+Sqk"]),
                                           }),
                                       ],
                                   }),
@@ -82,6 +82,6 @@ n.d(
                       ],
                   });
         },
-        w: E,
+        w: y,
     },
 );

@@ -6,15 +6,15 @@ var i = n(284009),
     l = n(379800),
     o = n(855986),
     d = n(73153),
-    c = n(626584),
-    u = n(777334),
+    u = n(626584),
+    c = n(777334),
     _ = n(41984),
     E = n(111162),
-    A = n(723702),
-    f = n(253400),
+    f = n(723702),
+    A = n(253400),
     h = n(475815),
     I = n(652215);
-let p = new c.A("PopoutWindowStore"),
+let p = new u.A("PopoutWindowStore"),
     m = {},
     g = {},
     T = {},
@@ -25,8 +25,8 @@ let p = new c.A("PopoutWindowStore"),
 function R() {
     return w.emitChange();
 }
-let L = s().debounce(R, 150);
-function y(e) {
+let y = s().debounce(R, 150);
+function L(e) {
     let t = T[e];
     null == t ||
         t.closed ||
@@ -35,10 +35,10 @@ function y(e) {
             y: t.screenY,
             width: t.innerWidth,
             height: t.innerHeight,
-            alwaysOnTop: !!A.isPlatformEmbedded && g[e],
+            alwaysOnTop: !!f.isPlatformEmbedded && g[e],
         });
 }
-function D(e, t, i) {
+function b(e, t, i) {
     let a = e.document,
         s = new URL(t).origin,
         l = new URL(`${window.location.protocol}//${window.location.host}`).origin,
@@ -51,17 +51,17 @@ function D(e, t, i) {
         r()(null != a.head, "Document head was null"),
         a.head.appendChild(d));
 }
-function b(e) {
+function D(e) {
     let t = T[e];
     if (null != t) {
         let n, i;
-        (t.closed || y(e),
+        (t.closed || L(e),
             p.info("Unmounting popout window", e),
             (n = T[e]),
             r()(null != n, "Popout window was null during unmount"),
             n.removeEventListener("focus", R),
             n.removeEventListener("blur", R),
-            n.removeEventListener("resize", L),
+            n.removeEventListener("resize", y),
             (i = S[e]),
             r()(null != i, "Window root was null while unmounting"),
             i.unmount(),
@@ -95,9 +95,9 @@ function v(e) {
                             ((0, h.a3)(i, R),
                                 t.addEventListener("focus", R),
                                 t.addEventListener("blur", R),
-                                t.addEventListener("resize", L));
+                                t.addEventListener("resize", y));
                             for (let e of document.querySelectorAll('link[rel="stylesheet"]'))
-                                D(t, e.href, e.integrity);
+                                b(t, e.href, e.integrity);
                             let a = (0, l.createRoot)(i.getElementById(O));
                             (r()(null != a, "No render target for popout!"), (S[e] = a), a.render(n(e)));
                         })(i),
@@ -106,7 +106,7 @@ function v(e) {
                     )
                 );
             case I.hK1.UNLOADED:
-                return b(n.key);
+                return D(n.key);
         }
 }
 function P(e) {
@@ -168,22 +168,22 @@ class U extends o.Ay.PersistedStore {
     }
     unmountWindow(e) {
         return (
-            this.isWindowFullyInitialized(e) || p.warn(`Attempted to unmount partially initialized window ${e}`), b(e)
+            this.isWindowFullyInitialized(e) || p.warn(`Attempted to unmount partially initialized window ${e}`), D(e)
         );
     }
 }
 let w = new U(d.h, {
         POPOUT_WINDOW_OPEN: function (e) {
             let { key: t, features: n, render: i } = e;
-            if (A.isPlatformEmbedded && !f.Ay.supportsFeature(I.BYE.POPOUT_WINDOWS))
+            if (f.isPlatformEmbedded && !A.Ay.supportsFeature(I.BYE.POPOUT_WINDOWS))
                 throw Error("Popout windows not supported on this native module version!");
             let r = !0 === n.outOfProcessOverlay,
                 a = T[t],
                 s = null != a && !a.closed;
-            if (s && !r) return (A.isPlatformEmbedded ? f.Ay.focus(t) : null != a && a.focus(), !1);
+            if (s && !r) return (f.isPlatformEmbedded ? A.Ay.focus(t) : null != a && a.focus(), !1);
             if (s && r) return (p.info("Already has open window, skipping focus"), !1);
-            let { defaultWidth: l, defaultHeight: o, defaultAlwaysOnTop: d = !1, ...c } = n,
-                E = { ...c, width: l ?? c.width, height: o ?? c.height },
+            let { defaultWidth: l, defaultHeight: o, defaultAlwaysOnTop: d = !1, ...u } = n,
+                E = { ...u, width: l ?? u.width, height: o ?? u.height },
                 h = d,
                 S = m[t];
             if (null != S) {
@@ -212,13 +212,13 @@ let w = new U(d.h, {
                 R.windowKey = t;
             } catch (e) {
                 throw (
-                    (0, u.pj)(e, r ? _.Ue.OutOfProcess : null, {
+                    (0, c.pj)(e, r ? _.Ue.OutOfProcess : null, {
                         extra: {
                             windowKey: t,
                             totalWindowCount: Object.keys(T).length,
                             features: E,
                             encodedFeatures: O,
-                            isPlatformEmbedded: A.isPlatformEmbedded,
+                            isPlatformEmbedded: f.isPlatformEmbedded,
                         },
                     }),
                     e
@@ -227,23 +227,23 @@ let w = new U(d.h, {
             (r ? p.verbose("Opening out of process overlay window", t) : R.focus(),
                 (T[t] = R),
                 (N[t] = i),
-                A.isPlatformEmbedded &&
-                    (f.Ay.setAlwaysOnTop(t, h), (g[t] = h), f.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e))),
+                f.isPlatformEmbedded &&
+                    (A.Ay.setAlwaysOnTop(t, h), (g[t] = h), A.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e))),
                 C.add(t));
         },
         POPOUT_WINDOW_ADD_STYLESHEET: function (e) {
             let { url: t, integrity: n } = e;
-            for (let e of Object.values(T)) null == e || e.closed || D(e, t, n);
+            for (let e of Object.values(T)) null == e || e.closed || b(e, t, n);
         },
         POPOUT_WINDOW_CLOSE: function (e) {
             let { key: t } = e,
                 n = T[t];
-            null != n && !n.closed && (y(t), E.default.preventPopoutClose || P(n));
+            null != n && !n.closed && (L(t), E.default.preventPopoutClose || P(n));
         },
         POPOUT_WINDOW_SET_ALWAYS_ON_TOP: function (e) {
             let { key: t, alwaysOnTop: n } = e;
-            A.isPlatformEmbedded &&
-                (f.Ay.setAlwaysOnTop(t, n), (g[t] = n), f.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e)));
+            f.isPlatformEmbedded &&
+                (A.Ay.setAlwaysOnTop(t, n), (g[t] = n), A.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e)));
         },
         LOGOUT: M,
     }),

@@ -10,11 +10,11 @@ var d =
         (i[(i.INAPPROPRIATE_CONVERSATION_TIER_2 = 3)] = "INAPPROPRIATE_CONVERSATION_TIER_2"),
         (i[(i.LIKELY_ATO = 4)] = "LIKELY_ATO"),
         i),
-    c = (((r = {})[(r.UPVOTE = 0)] = "UPVOTE"), (r[(r.DOWNVOTE = 1)] = "DOWNVOTE"), r);
-let u = [],
+    u = (((r = {})[(r.UPVOTE = 0)] = "UPVOTE"), (r[(r.DOWNVOTE = 1)] = "DOWNVOTE"), r);
+let c = [],
     _ = {},
     E = new Set();
-function A(e) {
+function f(e) {
     let { safetyWarnings: t } = e;
     (null != t &&
         ((_[e.id] = t),
@@ -28,10 +28,10 @@ function A(e) {
             : E.delete(e.id)),
         null == t && (null != _[e.id] && delete _[e.id], E.delete(e.id)));
 }
-function f() {
+function A() {
     ((_ = {}),
         Object.values(l.A.getMutablePrivateChannels()).forEach((e) => {
-            A(e);
+            f(e);
         }));
 }
 class h extends a.Ay.Store {
@@ -42,7 +42,7 @@ class h extends a.Ay.Store {
         return _[e]?.find((e) => e.id === t);
     }
     getChannelSafetyWarnings(e) {
-        return _[e] ?? u;
+        return _[e] ?? c;
     }
     hasShownInitialTooltipForChannel(e) {
         return E.has(e);
@@ -50,7 +50,7 @@ class h extends a.Ay.Store {
 }
 let I = new h(s.h, {
     CHANNEL_CREATE: function (e) {
-        A(e.channel);
+        f(e.channel);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
@@ -58,11 +58,11 @@ let I = new h(s.h, {
     },
     CHANNEL_UPDATES: function (e) {
         e.channels.forEach((e) => {
-            A(e);
+            f(e);
         });
     },
-    CONNECTION_OPEN: f,
-    CONNECTION_OPEN_SUPPLEMENTAL: f,
+    CONNECTION_OPEN: A,
+    CONNECTION_OPEN_SUPPLEMENTAL: A,
     CHANNEL_SAFETY_WARNING_FEEDBACK: function (e) {
         let { channelId: t, warningId: n, feedbackType: i } = e,
             r = _[t];
@@ -85,4 +85,4 @@ let I = new h(s.h, {
         E.add(t);
     },
 });
-n.d(t, {}, { Ay: I, _j: d, fy: c });
+n.d(t, {}, { Ay: I, _j: d, fy: u });

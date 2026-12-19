@@ -15,18 +15,18 @@ n.d(
                     height: l,
                     secondaryColor: o = "transparent",
                     secondaryColorClass: d = "",
-                    color: c = r.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: u = "",
+                    color: u = r.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: c = "",
                     ..._
                 } = e,
                 E = (0, s.J)(t),
-                A = E?.width ?? n,
-                f = E?.height ?? l;
+                f = E?.width ?? n,
+                A = E?.height ?? l;
             return (0, i.jsxs)("svg", {
                 ...(0, a.A)(_),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: A,
-                height: f,
+                width: f,
+                height: A,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: [
@@ -38,11 +38,11 @@ n.d(
                         className: d,
                     }),
                     (0, i.jsx)("path", {
-                        fill: "string" == typeof c ? c : c.css,
+                        fill: "string" == typeof u ? u : u.css,
                         fillRule: "evenodd",
                         d: "M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm5.7-13.3a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7Z",
                         clipRule: "evenodd",
-                        className: u,
+                        className: c,
                     }),
                 ],
             });

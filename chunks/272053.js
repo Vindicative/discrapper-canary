@@ -32,8 +32,8 @@ let o = new (class {
         let o = l.A.getPanelScrollerNode();
         if (null == o) return;
         let d = a.A.getField("currentCategoryKey"),
-            c = new Map(i);
-        (c.set(t, { categoryKey: d, scrollOffset: o.scrollTop }), a.A.setState({ scrollPositionSnapshots: c }));
+            u = new Map(i);
+        (u.set(t, { categoryKey: d, scrollOffset: o.scrollTop }), a.A.setState({ scrollPositionSnapshots: u }));
     }
     deletePanelSnapshot(e) {
         let t = new Map(a.A.getField("scrollPositionSnapshots"));
@@ -87,15 +87,15 @@ let o = new (class {
         let o = n.parentPanelKey;
         if (null == o) return;
         let d = a.A.getField("currentPanelKey"),
-            c = a.A.getField("scrollPositionSnapshots"),
-            u = n.node.type === r.Z6.PANEL ? c.get(o) : void 0,
-            _ = u?.categoryKey ?? this.getNextCategoryKey({ targetEntry: n }),
+            u = a.A.getField("scrollPositionSnapshots"),
+            c = n.node.type === r.Z6.PANEL ? u.get(o) : void 0,
+            _ = c?.categoryKey ?? this.getNextCategoryKey({ targetEntry: n }),
             E = null != d ? this.accessibleDirectory.entry(d) : void 0,
-            A = E?.parentSidebarItemKey === n.parentSidebarItemKey,
-            f = n.parentPanelKey === d,
+            f = E?.parentSidebarItemKey === n.parentSidebarItemKey,
+            A = n.parentPanelKey === d,
             h = async () => {
                 (t.onTransitionStart?.(),
-                    A
+                    f
                         ? this.maybeCreatePanelSnapshot({ currentPanelKey: d, nextPanelKey: o })
                         : this.deleteAllPanelSnapshots(),
                     n.node.type === r.Z6.PANEL && l.A.enableSidebarCategoryAutoSelect(),
@@ -109,28 +109,28 @@ let o = new (class {
                                 : a.A.getField("showNavigationMobile"),
                     }),
                     null != n.parentSidebarItemKey && s.A.notifyNavigated(n.parentSidebarItemKey));
-                let c = null != t.animatePanelScroll ? t.animatePanelScroll : f,
+                let u = null != t.animatePanelScroll ? t.animatePanelScroll : A,
                     E = null != t.animateSidebarScroll && t.animateSidebarScroll;
-                null != u
-                    ? (await this.scrollToOffset({ scrollOffset: u.scrollOffset }), this.deletePanelSnapshot(o))
+                null != c
+                    ? (await this.scrollToOffset({ scrollOffset: c.scrollOffset }), this.deletePanelSnapshot(o))
                     : await this.scrollToTarget({
                           targetKey: e,
                           targetPanelKey: o,
                           targetAccordionKey: n.parentAccordionKey,
                           scrollBlock: t.panelScrollBlock ?? "start",
-                          animatePanelScroll: c,
+                          animatePanelScroll: u,
                           animateSidebarScroll: E,
                       });
                 let h = document.querySelector(`[data-nav-anchor-key="${e}"]`);
                 (null != h
                     ? h.focus({ preventScroll: !0 })
                     : document.querySelector("[data-nav-anchor-key]")?.focus({ preventScroll: !0 }),
-                    f || this.onViewChange?.(o),
-                    (!c || i.Ay.useReducedMotion) &&
+                    A || this.onViewChange?.(o),
+                    (!u || i.Ay.useReducedMotion) &&
                         n.node.type !== r.Z6.CATEGORY &&
                         a.A.setState({ requestFlashKey: e }));
             };
-        f ? h() : this.navigateWithValidation?.(e, h);
+        A ? h() : this.navigateWithValidation?.(e, h);
     }
     async scrollToOffset(e) {
         let { scrollOffset: t } = e;

@@ -5,12 +5,12 @@ var i = n(435558),
     l = n(855986),
     o = n(73153),
     d = n(767581),
-    c = n(853742),
-    u = n(95701),
+    u = n(853742),
+    c = n(95701),
     _ = n(734057),
-    E = n(218461),
-    A = n(661191),
-    f = n(152007);
+    E = n(217366),
+    f = n(661191),
+    A = n(152007);
 let h = new Map();
 function I(e, t, n, i) {
     let r = `${e}|${t}|${i}|`;
@@ -23,7 +23,7 @@ function m(e) {
     let { channelId: t, sortOrder: n, tagFilter: i, tagSetting: s, hasMore: l } = e,
         o = !l,
         d = _.A.getChannel(e.threads[e.threads.length - 1]),
-        c = null == d ? null : p(d, n);
+        u = null == d ? null : p(d, n);
     e.threads = r()(_.A.getAllThreadsForParent(t))
         .filter((e) => e.isArchivedThread())
         .filter((e) => {
@@ -35,13 +35,13 @@ function m(e) {
                     case a.n.MATCH_ALL:
                         for (let t of i.values()) if (e.appliedTags?.includes(t) !== !0) return !1;
                 }
-            if (o || null == c) return !0;
+            if (o || null == u) return !0;
             {
                 let t = null == e ? null : p(e, n);
-                return null != t && A.default.compare(t, c) >= 0;
+                return null != t && f.default.compare(t, u) >= 0;
             }
         })
-        .sort((e, t) => A.default.compare(p(e, n), p(t, n)))
+        .sort((e, t) => f.default.compare(p(e, n), p(t, n)))
         .map((e) => e.id)
         .reverse()
         .value();
@@ -50,7 +50,7 @@ let g = [];
 class T extends l.Ay.Store {
     static displayName = "ArchivedThreadsStore";
     initialize() {
-        this.waitFor(_.A, f.A, E.Ay);
+        this.waitFor(_.A, A.A, E.Ay);
     }
     getCanLoadMore(e, t, n, i) {
         let r = h.get(I(e, t, n, i));
@@ -139,12 +139,12 @@ let S = new T(o.h, {
             n = I(e.channelId, e.sortOrder, t, e.tagSetting),
             i = h.get(n);
         if (null == i) return !1;
-        let r = e.threads.filter((e) => u.A_.has(e.type)).map((e) => e.id);
+        let r = e.threads.filter((e) => c.A_.has(e.type)).map((e) => e.id);
         i.threads = i.threads.concat(r);
         let a = _.A.getChannel(i.channelId);
         (null != a &&
             a.isForumLikeChannel() &&
-            (0, c._Z)({
+            (0, u._Z)({
                 guildId: a.guild_id,
                 channelId: a.id,
                 numArchivedThreads: i.threads.length,

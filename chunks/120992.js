@@ -10,11 +10,11 @@ n.d(
     {
         c: function (e) {
             let { applicationId: t, skuIDs: n } = e,
-                c = (0, a.A)("shop_include_unpublished"),
-                o = l.useMemo(() => n.filter((e) => !u.oz.includes(e)), [n]);
+                o = (0, a.A)("shop_include_unpublished"),
+                c = l.useMemo(() => n.filter((e) => !u.oz.includes(e)), [n]);
             l.useEffect(() => {
-                for (let e of o) s.A.isFetching(e) || null != s.A.get(e) || (0, i.EX)(t, e, r.g.VARIANTS_GROUP, c);
-            }, [t, o, c]);
+                for (let e of c) s.A.isFetching(e) || null != s.A.get(e) || (0, i.EX)(t, e, r.g.VARIANTS_GROUP, o);
+            }, [t, c, o]);
         },
     },
 );

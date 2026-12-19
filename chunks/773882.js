@@ -1,11 +1,11 @@
 var l = n(477900),
     i = n(582128),
     r = n(166532),
-    a = n(984184),
+    a = n(83276),
     s = n(660505),
     o = n(69882),
     u = n(682689),
-    c = n(792996);
+    c = n(146587);
 n.d(
     t,
     {},
@@ -23,17 +23,17 @@ n.d(
                 m = n?.total === 0,
                 p = e.handleStepChange,
                 h = e.handlePaymentSourceAdd,
-                C = i.useCallback(() => {
+                f = i.useCallback(() => {
                     if (t) return void p(r.pn.GIFT_CUSTOMIZATION);
                 }, [p, t]),
-                f = i.useCallback(
+                C = i.useCallback(
                     () =>
                         d
                             ? (0, l.jsx)(o.Ed, { shouldShowUnifiedHeader: !0 })
                             : (0, l.jsx)(a.RL, { handlePaymentSourceAdd: h }),
                     [d, h],
                 ),
-                E = i.useMemo(
+                g = i.useMemo(
                     () =>
                         (function (e) {
                             let { isGift: t, isFree: n } = e,
@@ -45,11 +45,11 @@ n.d(
                         })({ isGift: t, isFree: m }),
                     [t, m],
                 ),
-                S = i.useMemo(
-                    () => ({ tenantProvidedReviewButtonProps: E, onBack: C, backButtonEligible: t }),
-                    [C, E, t],
+                E = i.useMemo(
+                    () => ({ tenantProvidedReviewButtonProps: g, onBack: f, backButtonEligible: t }),
+                    [f, g, t],
                 );
-            return (0, l.jsx)(s.Y, { ...e, renderStepBody: f, tenantCheckoutFooterProps: S });
+            return (0, l.jsx)(s.Y, { ...e, renderStepBody: C, tenantCheckoutFooterProps: E });
         },
     },
 );

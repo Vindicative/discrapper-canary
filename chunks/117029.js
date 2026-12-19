@@ -6,71 +6,71 @@ var l = n(477900),
     o = n(451988),
     u = n(939249),
     c = n(866665),
-    d = n(408278),
-    m = n(92259),
-    p = n(893007),
-    g = n(218429),
-    f = n(964486),
+    d = n(92259),
+    m = n(893007),
+    p = n(218429),
+    g = n(964486),
+    f = n(943935),
     h = n(461782),
-    A = n(988468),
+    A = n(24898),
     x = n(40056),
-    v = n(792996),
+    v = n(146587),
     E = n(950183),
     C = n(507199);
 function j(e) {
     (e.preventDefault(), e.stopPropagation());
 }
-function S(e) {
+function I(e) {
     return (1 & e.buttons) == 1;
 }
-let I = i.memo(function (e) {
+let b = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: I, onPreventIdle: b, onAllowIdle: y } = i.useContext(h.k3),
+        { onActive: b, onPreventIdle: S, onAllowIdle: y } = i.useContext(h.k3),
         {
-            enabled: _,
-            zoomLevel: N,
+            enabled: N,
+            zoomLevel: _,
             minZoom: w,
             maxZoom: k,
             isDragging: R,
-            isWheeling: L,
+            isWheeling: D,
             isSlidering: T,
-            setIsSlidering: D,
+            setIsSlidering: L,
             doZoom: M,
-            isZooming: O,
-            videoAspectRatio: P,
+            isZooming: P,
+            videoAspectRatio: O,
             wrapperRef: G,
             panOffset: V,
             setPanOffset: F,
             clampPanOffset: H,
         } = i.useContext(x.e9),
-        [U, z] = i.useState(!1),
-        W = i.useRef(null),
-        $ = N > w,
+        [U, W] = i.useState(!1),
+        z = i.useRef(null),
+        $ = _ > w,
         B = i.useCallback(() => {
-            b("interact");
-        }, [b]),
+            S("interact");
+        }, [S]),
         K = i.useCallback(() => {
-            (z(!1), y("interact"));
+            (W(!1), y("interact"));
         }, [y]),
         Y = i.useMemo(() => {
-            let e = 120 * Math.min(P, 32 / 9);
+            let e = 120 * Math.min(O, 32 / 9);
             return { "--custom-zoom-minimap-width": `${e}px`, "--custom-zoom-minimap-height": "120px" };
-        }, [P]),
+        }, [O]),
         Z = i.useCallback(
             (e) => {
-                if (null == W.current || null == G.current) return;
-                let t = W.current.getBoundingClientRect(),
+                if (null == z.current || null == G.current) return;
+                let t = z.current.getBoundingClientRect(),
                     n = G.current.clientWidth,
                     l = G.current.clientHeight,
                     i = e.x - t.left,
                     r = e.y - t.top;
-                F(H({ x: (0.5 - i / t.width) * n * N, y: (0.5 - r / t.height) * l * N }));
+                F(H({ x: (0.5 - i / t.width) * n * _, y: (0.5 - r / t.height) * l * _ }));
             },
-            [H, N, G, F],
+            [H, _, G, F],
         ),
         X = i.useCallback(
             (e) => {
-                S(e) && (e.preventDefault(), e.stopPropagation(), z(!0), Z({ x: e.clientX, y: e.clientY }));
+                I(e) && (e.preventDefault(), e.stopPropagation(), W(!0), Z({ x: e.clientX, y: e.clientY }));
             },
             [Z],
         ),
@@ -82,7 +82,7 @@ let I = i.memo(function (e) {
         ),
         q = i.useCallback(
             (e) => {
-                !U || S(e) || (e.preventDefault(), e.stopPropagation(), z(!1));
+                !U || I(e) || (e.preventDefault(), e.stopPropagation(), W(!1));
             },
             [U],
         ),
@@ -90,67 +90,67 @@ let I = i.memo(function (e) {
         ee = i.useMemo(() => {
             let e = null != G.current ? G.current.clientWidth : 1,
                 t = null != G.current ? G.current.clientHeight : 1,
-                n = 1 / N,
-                l = 1 / N,
-                i = 0.5 - V.x / (e * N),
-                r = 0.5 - V.y / (t * N);
+                n = 1 / _,
+                l = 1 / _,
+                i = 0.5 - V.x / (e * _),
+                r = 0.5 - V.y / (t * _);
             return {
                 "--custom-zoom-indicator-left": `${100 * (0, s.clamp)(i - n / 2, 0, 1 - n)}%`,
                 "--custom-zoom-indicator-top": `${100 * (0, s.clamp)(r - l / 2, 0, 1 - l)}%`,
                 "--custom-zoom-indicator-width": `${100 * n}%`,
                 "--custom-zoom-indicator-height": `${100 * l}%`,
                 "--custom-zoom-indicator-transition":
-                    R || U || L || T
+                    R || U || D || T
                         ? "none"
                         : "top 0.1s ease-out, left 0.1s ease-out, width 0.1s ease-out, height 0.1s ease-out",
             };
-        }, [R, U, L, T, V, N, G]),
+        }, [R, U, D, T, V, _, G]),
         et = i.useCallback(
             (e) => {
-                (e.preventDefault(), e.stopPropagation(), M(N - 0.25, x.qd, "button"));
+                (e.preventDefault(), e.stopPropagation(), M(_ - 0.25, x.qd, "button"));
             },
-            [M, N],
+            [M, _],
         ),
         en = i.useCallback(
             (e) => {
-                (e.preventDefault(), e.stopPropagation(), M(N + 0.25, x.qd, "button"));
+                (e.preventDefault(), e.stopPropagation(), M(_ + 0.25, x.qd, "button"));
             },
-            [M, N],
+            [M, _],
         ),
         el = i.useRef(null),
         ei = i.useCallback(
             (e) => {
-                (D(!0),
+                (L(!0),
                     M(e, x.qd, "slider"),
-                    I(),
+                    b(),
                     null == el.current && (el.current = new o.Ep()),
                     el.current.start(100, () => {
-                        D(!1);
+                        L(!1);
                     }));
             },
-            [M, I, D],
+            [M, b, L],
         );
-    return ((0, f.l0)(() => {
+    return ((0, g.l0)(() => {
         el.current?.stop();
     }),
-    _ && null != n)
+    N && null != n)
         ? (0, l.jsxs)("div", {
-              className: a()(C.ne, { [C.Ge]: O || $ }),
+              className: a()(C.ne, { [C.Ge]: P || $ }),
               onMouseEnter: B,
               onMouseLeave: K,
               onClick: j,
               children: [
-                  (O || $) &&
+                  (P || $) &&
                       (0, l.jsx)(u.D, {
                           onClick: j,
                           onMouseEnter: B,
                           onMouseLeave: K,
                           children: (0, l.jsxs)("div", {
-                              ref: W,
+                              ref: z,
                               className: C.Wc,
                               style: Y,
                               onPointerDown: function (e) {
-                                  S(e) && e.currentTarget.setPointerCapture(e.pointerId);
+                                  I(e) && e.currentTarget.setPointerCapture(e.pointerId);
                               },
                               onMouseDown: X,
                               onMouseMove: Q,
@@ -169,26 +169,25 @@ let I = i.memo(function (e) {
                   (0, l.jsxs)("div", {
                       className: C.xu,
                       children: [
-                          (O || $) &&
+                          (P || $) &&
                               (0, l.jsxs)(l.Fragment, {
                                   children: [
                                       (0, l.jsx)(c.m, {
                                           text: v.intl.string(v.t.M6Cmwy),
                                           position: "top",
-                                          children: (0, l.jsx)(d.K, {
-                                              icon: m.MagnifyingGlassMinusIcon,
+                                          asContainer: !0,
+                                          children: (0, l.jsx)(f.A, {
+                                              icon: d.MagnifyingGlassMinusIcon,
                                               onClick: et,
-                                              disabled: N <= w,
-                                              variant: "overlay-secondary",
-                                              size: "sm",
+                                              disabled: _ <= w,
                                               "aria-label": v.intl.string(v.t.M6Cmwy),
                                           }),
                                       }),
-                                      (0, l.jsx)(p.A, {
+                                      (0, l.jsx)(m.A, {
                                           minValue: w,
                                           maxValue: k,
                                           step: 0.01,
-                                          value: N,
+                                          value: _,
                                           onChange: ei,
                                           formatValue: (e) => `${Math.round(100 * e)}%`,
                                           "aria-label": v.intl.string(v.t.grzPmr),
@@ -198,12 +197,11 @@ let I = i.memo(function (e) {
                           (0, l.jsx)(c.m, {
                               text: v.intl.string(v.t["9hMafy"]),
                               position: "top",
-                              children: (0, l.jsx)(d.K, {
-                                  icon: g.MagnifyingGlassPlusIcon,
+                              asContainer: !0,
+                              children: (0, l.jsx)(f.A, {
+                                  icon: p.MagnifyingGlassPlusIcon,
                                   onClick: en,
-                                  disabled: N >= k,
-                                  variant: "overlay-secondary",
-                                  size: "sm",
+                                  disabled: _ >= k,
                                   "aria-label": v.intl.string(v.t["9hMafy"]),
                               }),
                           }),
@@ -213,4 +211,4 @@ let I = i.memo(function (e) {
           })
         : null;
 });
-n.d(t, {}, { A: I });
+n.d(t, {}, { A: b });

@@ -5,12 +5,12 @@ var i,
     l,
     o,
     d,
-    c = n(927813),
-    u = n(537975),
+    u = n(927813),
+    c = n(537975),
     _ = n(652215),
-    E = n(792996);
-let A = c.A.Millis.WEEK;
-var f = (((i = {}).UNREAD = "UNREAD"), (i.TODAY = "TODAY"), (i.YESTERDAY = "YESTERDAY"), (i.OLDER = "OLDER"), i),
+    E = n(146587);
+let f = u.A.Millis.WEEK;
+var A = (((i = {}).UNREAD = "UNREAD"), (i.TODAY = "TODAY"), (i.YESTERDAY = "YESTERDAY"), (i.OLDER = "OLDER"), i),
     h = (((r = {}).ALL = "all"), (r.MENTIONS = "mentions"), (r.BOOKMARKS = "bookmarks"), r),
     I =
         (((a = {}).ALL_MESSAGES_CHANNEL = "ALL_MESSAGES_CHANNEL"),
@@ -41,8 +41,8 @@ n.d(
         Hy: "notifications_inbox_guild_id",
         Io: h,
         Th: T,
-        Ur: f,
-        V$: A,
+        Ur: A,
+        V$: f,
         VA: g,
         Ve: m,
         XU: "Notifications Inbox",
@@ -55,7 +55,7 @@ n.d(
                         : "mentions" === e
                           ? E.intl.string(E.t.jbV6MM)
                           : E.intl.string(E.t.HcoRu0)),
-                (0, u.yF)({ id: _.gNP, name: t, description: "", icon: void 0, features: [] })
+                (0, c.yF)({ id: _.gNP, name: t, description: "", icon: void 0, features: [] })
             );
         },
         j5: "notifications-inbox",

@@ -1,0 +1,454 @@
+.container_vZOSei {
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-16)
+}
+
+.header_vZOSei {
+    align-items: center;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between
+}
+
+.compactHeader_vZOSei {
+    flex-direction: row;
+    position: relative
+}
+
+.dismissButton_vZOSei {
+    color: var(--icon-subtle);
+    cursor: pointer;
+    transition: color 50ms ease-in
+}
+
+.dismissButton_vZOSei:hover {
+    color: var(--icon-strong);
+    transition: color .15s ease-out
+}
+
+.compactHeader_vZOSei .dismissButton_vZOSei {
+    align-items: center;
+    display: flex;
+    inset-block-start: 50%;
+    inset-inline-end: calc(var(--space-4)*-1);
+    justify-content: center;
+    min-height: var(--space-24);
+    min-width: var(--space-24);
+    position: absolute;
+    transform: translateY(-50%)
+}
+
+.list_rrcttU {
+    display: grid;
+    gap: var(--space-12);
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.slot_rrcttU {
+    aspect-ratio: 16/9;
+    min-width: 0
+}
+
+.slot_rrcttU,
+.tile_rrcttU {
+    position: relative
+}
+
+.tile_rrcttU {
+    --custom-suggested-clip-fade: opacity 220ms cubic-bezier(0.37, 0, 0.63, 1);
+    display: block
+}
+
+.thumbnail_rrcttU,
+.video_rrcttU,
+.videoPlaying_rrcttU {
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.video_rrcttU,
+.videoPlaying_rrcttU {
+    inset: 0;
+    position: absolute;
+    transition: var(--custom-suggested-clip-fade)
+}
+
+.video_rrcttU {
+    opacity: 0
+}
+
+.videoPlaying_rrcttU {
+    opacity: 1
+}
+
+.full-motion .thumbnail_rrcttU {
+    transition: var(--custom-clips-tile-zoom)
+}
+
+.full-motion .video_rrcttU,
+.full-motion .videoPlaying_rrcttU {
+    transition: var(--custom-suggested-clip-fade), var(--custom-clips-tile-zoom)
+}
+
+.full-motion .tile_rrcttU:hover :is(.thumbnail_rrcttU, .video_rrcttU, .videoPlaying_rrcttU) {
+    transform: scale(1.04)
+}
+
+.gameIcon_rrcttU {
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-low);
+    height: 20px;
+    inset-inline-start: var(--space-4);
+    pointer-events: none;
+    position: absolute;
+    top: var(--space-4);
+    width: 20px;
+    z-index: 1
+}
+
+.controls_-VCihl {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.time_-VCihl {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums
+}
+
+.volume_-VCihl {
+    flex-shrink: 0;
+    position: relative
+}
+
+.volume_-VCihl,
+.volumeSlider_-VCihl {
+    align-items: center;
+    display: flex
+}
+
+.volumeSlider_-VCihl {
+    background-color: var(--background-scrim);
+    border-radius: var(--radius-sm);
+    bottom: calc(100% + var(--space-8));
+    box-shadow: var(--shadow-high);
+    inset-inline-start: 50%;
+    opacity: 0;
+    padding: var(--space-8) var(--space-12);
+    pointer-events: none;
+    position: absolute;
+    transform: translate(-50%, 4px);
+    transition: opacity 50ms ease-in;
+    width: 88px
+}
+
+.full-motion .volumeSlider_-VCihl {
+    transition: opacity 50ms ease-in, transform 50ms ease-in
+}
+
+[dir=rtl] .volumeSlider_-VCihl {
+    transform: translate(50%, 4px)
+}
+
+.volumeSliderExpanded_-VCihl {
+    opacity: 1;
+    pointer-events: inherit;
+    transform: translate(-50%);
+    transition: opacity .15s ease-out
+}
+
+.full-motion .volumeSliderExpanded_-VCihl {
+    transition: opacity .15s ease-out, transform .15s ease-out
+}
+
+[dir=rtl] .volumeSliderExpanded_-VCihl {
+    transform: translate(50%)
+}
+
+.volumeSlider_-VCihl:after {
+    content: "";
+    height: var(--space-8);
+    inset-inline: 0;
+    position: absolute;
+    top: 100%
+}
+
+.clickable_wt0TKq {
+    border-radius: var(--radius-sm);
+    cursor: pointer
+}
+
+.icon_wt0TKq {
+    box-shadow: var(--shadow-low)
+}
+
+.emptyState_gjSLrr {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-16) 0;
+    text-align: center
+}
+
+.gallery_gjSLrr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12)
+}
+
+.suggestedClipsCollapse_gjSLrr {
+    --custom-suggested-clips-exit-ease: cubic-bezier(0.2, 0, 0, 1);
+    display: grid;
+    grid-template-rows: 1fr
+}
+
+.suggestedClipsClip_gjSLrr {
+    min-height: 0
+}
+
+.suggestedClips_gjSLrr {
+    padding-top: var(--space-16)
+}
+
+.emptyState_gjSLrr+.suggestedClipsCollapse_gjSLrr .suggestedClips_gjSLrr {
+    padding-top: 0
+}
+
+.suggestedClipsCollapseExit_gjSLrr {
+    grid-template-rows: 0fr;
+    margin-top: calc(var(--space-8)*-1);
+    opacity: 0
+}
+
+.suggestedClipsCollapseExit_gjSLrr .suggestedClipsClip_gjSLrr {
+    overflow: hidden
+}
+
+.full-motion .suggestedClipsCollapseExit_gjSLrr {
+    transition: grid-template-rows .2s var(--custom-suggested-clips-exit-ease), margin-top .2s var(--custom-suggested-clips-exit-ease), opacity .12s var(--custom-suggested-clips-exit-ease)
+}
+
+.previewFrame_gjSLrr {
+    --custom-clips-gallery-preview-radius: var(--radius-md);
+    --custom-clips-gallery-preview-inset: var(--space-12);
+    --custom-clips-ease-out-quad: cubic-bezier(0.5, 1, 0.89, 1);
+    --custom-clips-ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1);
+    --custom-clips-ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+    border-radius: var(--custom-clips-gallery-preview-radius);
+    box-shadow: var(--shadow-medium);
+    isolation: isolate;
+    position: relative
+}
+
+.previewFrame_gjSLrr:before {
+    background: linear-gradient(138deg, hsla(0, 0%, 100%, .12), transparent 50%);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1
+}
+
+.previewFrame_gjSLrr:after {
+    border: 1px solid var(--border-normal);
+    border-radius: inherit;
+    box-sizing: border-box;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1
+}
+
+.mediaClip_gjSLrr {
+    border-radius: inherit;
+    overflow: hidden;
+    position: relative
+}
+
+.preview_gjSLrr {
+    aspect-ratio: 16/9
+}
+
+.playHitArea_gjSLrr {
+    cursor: pointer;
+    inset: 0;
+    position: absolute
+}
+
+.topRow_gjSLrr {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.titleSlot_gjSLrr {
+    --custom-title-turn-spring: cubic-bezier(0.51, 1.58, 0.14, 0.96);
+    position: relative
+}
+
+.titleRow_gjSLrr,
+.titleSlot_gjSLrr {
+    display: flex;
+    flex: 1;
+    min-width: 0
+}
+
+.titleRow_gjSLrr {
+    align-items: center;
+    gap: var(--space-4)
+}
+
+.titleRow_gjSLrr>:last-child:not(.previewGameIcon_gjSLrr) {
+    flex: 1;
+    margin-inline: 0;
+    min-width: 0
+}
+
+.previewGameIcon_gjSLrr {
+    display: flex;
+    flex-shrink: 0
+}
+
+.titleRow_gjSLrr>* {
+    --custom-title-lag: 0ms;
+    transition: opacity 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s)
+}
+
+.titleRow_gjSLrr>:last-child:not(:only-child) {
+    --custom-title-lag: 40ms
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .titleHidden_gjSLrr>*,
+html:not(.keyboard-mode) .titleHidden_gjSLrr>* {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag)
+}
+
+.full-motion .titleRow_gjSLrr>* {
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s)
+}
+
+.full-motion .previewFrame_gjSLrr:not(:focus-within) .titleHidden_gjSLrr>*,
+.full-motion:not(.keyboard-mode) .titleHidden_gjSLrr>* {
+    transform: translateY(calc(var(--space-12)*-1));
+    transition: transform .36s var(--custom-title-turn-spring) var(--custom-title-lag), opacity 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag)
+}
+
+.titleRowOut_gjSLrr {
+    inset: 0;
+    position: absolute
+}
+
+.titleRowOut_gjSLrr>.heldIcon_gjSLrr {
+    visibility: hidden
+}
+
+.full-motion .titleRowOut_gjSLrr>* {
+    animation: clip-swap-title-rise-out_gjSLrr .36s var(--custom-title-turn-spring) var(--custom-title-lag) both, clip-swap-fade-out_gjSLrr 90ms var(--custom-clips-ease-out-quad) var(--custom-title-lag) both
+}
+
+.full-motion .titleRowIn_gjSLrr>* {
+    animation: clip-swap-title-drop-in_gjSLrr .36s var(--custom-title-turn-spring) var(--custom-title-lag) backwards, clip-swap-fade-in_gjSLrr 90ms var(--custom-clips-ease-in-out-quad) calc(var(--custom-title-lag) + .11s) backwards
+}
+
+.full-motion .titleRowIn_gjSLrr>.heldIcon_gjSLrr {
+    animation: none
+}
+
+.previewFrame_gjSLrr .outgoingMedia_gjSLrr {
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.full-motion .outgoingMedia_gjSLrr {
+    animation: clip-swap-fade-out_gjSLrr .22s var(--custom-clips-ease-in-out-sine) 40ms both
+}
+
+.capturedFrame_gjSLrr canvas {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+@keyframes clip-swap-fade-out_gjSLrr {
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes clip-swap-fade-in_gjSLrr {
+    0% {
+        opacity: 0
+    }
+}
+
+@keyframes clip-swap-title-rise-out_gjSLrr {
+    to {
+        transform: translateY(calc(var(--space-12)*-1))
+    }
+}
+
+@keyframes clip-swap-title-drop-in_gjSLrr {
+    0% {
+        transform: translateY(calc(var(--space-12)*-1))
+    }
+}
+
+.topBackdrop_gjSLrr {
+    transition: opacity .2s var(--custom-clips-ease-in-out-sine)
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .topBackdropHidden_gjSLrr,
+html:not(.keyboard-mode) .topBackdropHidden_gjSLrr {
+    opacity: 0;
+    transition: opacity .24s var(--custom-clips-ease-in-out-sine)
+}
+
+.topActions_gjSLrr {
+    flex-shrink: 0
+}
+
+.topActions_gjSLrr,
+.uploadControls_gjSLrr {
+    display: flex;
+    gap: var(--space-8)
+}
+
+.uploadControls_gjSLrr {
+    inset-inline-end: var(--custom-clips-gallery-preview-inset);
+    position: absolute;
+    top: var(--custom-clips-gallery-preview-inset)
+}
+
+.videoControlsOverlay_gjSLrr {
+    opacity: 0;
+    transition: opacity 50ms ease-in
+}
+
+.previewFrame_gjSLrr:not(:focus-within) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr),
+.previewFrame_gjSLrr:not(:focus-within) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr)>*,
+html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr),
+html:not(.keyboard-mode) .videoControlsOverlay_gjSLrr:not(.videoControlsOverlayVisible_gjSLrr)>* {
+    pointer-events: none
+}
+
+.videoControlsOverlayVisible_gjSLrr,
+.keyboard-mode .previewFrame_gjSLrr:focus-within .videoControlsOverlay_gjSLrr {
+    opacity: 1;
+    transition: opacity .15s ease-out
+}
+
+/*# sourceMappingURL=0a56287c553c0825.css.map*/

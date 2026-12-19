@@ -6,22 +6,22 @@ var i,
     l = n(812729),
     o = n.n(l),
     d = n(240248),
-    c = n(652215),
-    u = n(792996),
+    u = n(652215),
+    c = n(146587),
     _ = (((i = {})[(i.CUSTOMIZE = 0)] = "CUSTOMIZE"), (i[(i.BROWSE = 1)] = "BROWSE"), i),
     E = (((r = {})[(r.MULTIPLE_CHOICE = 0)] = "MULTIPLE_CHOICE"), (r[(r.DROPDOWN = 1)] = "DROPDOWN"), r),
-    A =
+    f =
         (((a = {})[(a.ONBOARDING_DEFAULT = 0)] = "ONBOARDING_DEFAULT"),
         (a[(a.ONBOARDING_ADVANCED = 1)] = "ONBOARDING_ADVANCED"),
         a),
-    f =
+    A =
         (((s = {})[(s.APPLICATION = 0)] = "APPLICATION"),
         (s[(s.PROVIDER_CONNECTED_ACCOUNT = 1)] = "PROVIDER_CONNECTED_ACCOUNT"),
         s);
 function h() {
     return {
         id: String(Date.now()),
-        title: u.intl.string(u.t.vY91C9),
+        title: c.intl.string(c.t.vY91C9),
         options: [],
         singleSelect: !1,
         required: !1,
@@ -49,16 +49,16 @@ function I(e) {
     };
 }
 let p = new Set([
-        c.fg2.PLAYSTATION_STAGING,
-        c.fg2.CONTACTS,
-        c.fg2.DOMAIN,
-        c.fg2.TWITTER_LEGACY,
-        c.fg2.MASTODON,
-        c.fg2.INSTAGRAM,
-        c.fg2.LEAGUE_OF_LEGENDS,
-        c.fg2.SKYPE,
+        u.fg2.PLAYSTATION_STAGING,
+        u.fg2.CONTACTS,
+        u.fg2.DOMAIN,
+        u.fg2.TWITTER_LEGACY,
+        u.fg2.MASTODON,
+        u.fg2.INSTAGRAM,
+        u.fg2.LEAGUE_OF_LEGENDS,
+        u.fg2.SKYPE,
     ]),
-    m = Object.values(c.fg2).filter((e) => !p.has(e));
+    m = Object.values(u.fg2).filter((e) => !p.has(e));
 function g(e) {
     return 0 === e.connection_type ? `app:${e.application_id}` : `provider:${e.provider_id}`;
 }
@@ -117,7 +117,7 @@ n.d(
                 type: e.type,
             };
         },
-        SD: A,
+        SD: f,
         Sq: g,
         Uh: function (e) {
             return {
@@ -168,6 +168,6 @@ n.d(
                   ? { type: 1, providerId: n }
                   : null;
         },
-        wZ: f,
+        wZ: A,
     },
 );

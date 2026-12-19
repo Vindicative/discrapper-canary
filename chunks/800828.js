@@ -6,18 +6,18 @@ var i = n(855986),
     l = n(652215);
 let o = (e, t) => `${t}-${e}`,
     d = (e) => `application-id-${e}`,
-    c = (e) => `user-id-${e}`,
-    u = (e) => `relationship-type-${e}`,
+    u = (e) => `user-id-${e}`,
+    c = (e) => `relationship-type-${e}`,
     _ = new r.J(
         function (e) {
             let t = [];
-            return (t.push(d(e.applicationId)), t.push(c(e.id)), t.push(u(e.type)), t);
+            return (t.push(d(e.applicationId)), t.push(u(e.id)), t.push(c(e.type)), t);
         },
         (e) => `${e.since}`,
     ),
     E = 0,
-    A = 0,
-    f = 0;
+    f = 0,
+    A = 0;
 function h() {
     let e = 0,
         t = 0,
@@ -32,8 +32,8 @@ function h() {
         }
     }),
         (E = e),
-        (A = t),
-        (f = n));
+        (f = t),
+        (A = n));
 }
 function I(e) {
     _.set(o(e.id, e.applicationId), e);
@@ -50,16 +50,16 @@ class m extends i.Ay.Store {
         return E;
     }
     getPendingOutgoingCount() {
-        return A;
+        return f;
     }
     getGameFriendCount() {
-        return f;
+        return A;
     }
     getGameFriendsForApplication(e) {
         return _.values(d(e), !0).filter((e) => e.type === l.eA$.FRIEND);
     }
     getGameRelationshipsForUser(e) {
-        return _.values(c(e), !0);
+        return _.values(u(e), !0);
     }
     getGameRelationshipsForUserByType(e, t) {
         return this.getGameRelationshipsForUser(e).filter((e) => e.type === t);
@@ -74,7 +74,7 @@ class m extends i.Ay.Store {
         return _;
     }
     getGameRelationshipsByType(e) {
-        return _.values(u(e), !0);
+        return _.values(c(e), !0);
     }
     getGameRelationshipsVersion() {
         return _.version;

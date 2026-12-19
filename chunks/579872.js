@@ -2,7 +2,7 @@ n(321073);
 var i = n(477900);
 n(582128);
 var r = n(192308),
-    a = n(792996);
+    a = n(146587);
 n.d(
     t,
     {},
@@ -15,16 +15,14 @@ n.d(
                     confirmText: l,
                     confirmVariant: o = "primary",
                     cancelText: d,
-                    onConfirm: c,
-                    onCancel: u,
+                    onConfirm: u,
+                    onCancel: c,
                     onCloseCallback: _,
                     contextKey: E,
                 } = e;
                 (0, r.mM)(
                     async () => {
-                        let { Modal: e } = await Promise.all([n.e(454048), n.e(304823), n.e(223976)]).then(
-                            n.bind(n, 732955),
-                        );
+                        let { Modal: e } = await Promise.all([n.e(304823), n.e(223976)]).then(n.bind(n, 732955));
                         return function (n) {
                             let r = [];
                             return (
@@ -33,14 +31,14 @@ n.d(
                                     r.push({
                                         text: d,
                                         onClick: async () => {
-                                            (u?.(), await n.onClose());
+                                            (c?.(), await n.onClose());
                                         },
                                         variant: "secondary",
                                     }),
                                 r.push({
                                     text: null != l ? l : a.intl.string(a.t.BddRzS),
                                     onClick: async () => {
-                                        (c?.(), await n.onClose());
+                                        (u?.(), await n.onClose());
                                     },
                                     variant: o,
                                 }),

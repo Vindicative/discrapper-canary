@@ -8,27 +8,28 @@ var i = n(477900),
     l = n(492462),
     o = n(806163),
     d = n(855986),
-    c = n(62617),
-    u = n(380832);
+    u = n(62617),
+    c = n(380832);
 function _(e) {
     let { alt: t, ariaLabel: n, ariaHidden: a, role: s, width: l, height: o, className: d, style: _ } = e,
         E = r.useMemo(
-            () => (0, c.H)({ width: l, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: _ }),
+            () => (0, u.H)({ width: l, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: _ }),
             [l, o, _],
         );
     return (0, i.jsx)("img", {
         style: E,
-        src: u.A,
-        className: (0, c.Z)(d),
+        src: c.A,
+        className: (0, u.Z)(d),
         alt: t,
         "aria-label": n,
         "aria-hidden": a,
         role: s ?? "img",
     });
 }
+_.asset = { kind: "illustration", width: 288, height: 162 };
 var E = n(815390),
-    A = n(289873),
-    f = n(534514),
+    f = n(289873),
+    A = n(534514),
     h = n(834730),
     I = n(573435),
     p = n(726249),
@@ -40,11 +41,11 @@ var E = n(815390),
     C = n(309010),
     O = n(129230),
     R = n(486020),
-    L = n(188567),
-    y = n(998218),
-    D = n(321987),
-    b = n(652215),
-    v = n(792996),
+    y = n(203982),
+    L = n(998218),
+    b = n(321987),
+    D = n(652215),
+    v = n(146587),
     P = n(6612);
 function M(e) {
     let { message: t, footer: n, headerClassName: r, illustration: a, showsCloseWindowText: l, spinner: o } = e;
@@ -53,9 +54,9 @@ function M(e) {
         (0, i.jsxs)("div", {
             className: P.iE,
             children: [
-                o ? (0, i.jsx)(A.y, {}) : null,
+                o ? (0, i.jsx)(f.y, {}) : null,
                 null != a ? a : (0, i.jsx)("div", { className: s()(P.wx, r) }),
-                (0, i.jsx)(f.D, { variant: "heading-lg/semibold", className: P.Qq, children: t }),
+                (0, i.jsx)(A.D, { variant: "heading-lg/semibold", className: P.Qq, children: t }),
                 null != n ? n : null,
                 l
                     ? (0, i.jsx)(h.E, {
@@ -79,34 +80,34 @@ function w(e) {
             t?.id != null &&
                 ((0, T.u)(t?.id),
                 s?.(),
-                O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_GO_TO_GUILD_CLICKED, {
+                O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_GO_TO_GUILD_CLICKED, {
                     application_id: n?.id,
                     guild_id: t?.id,
                 }));
         }, [s, n?.id, t?.id]),
         o = m.h.getField("entrypoint"),
-        c = r.useCallback(() => {
-            (s?.(), O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: n?.id }));
+        u = r.useCallback(() => {
+            (s?.(), O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: n?.id }));
         }, [s, n?.id]),
-        u = window.location.pathname.startsWith(b.BVt.APPLICATION_DIRECTORY),
+        c = window.location.pathname.startsWith(D.BVt.APPLICATION_DIRECTORY),
         _ = r.useCallback(() => {
             n?.id != null &&
                 (s?.(),
                 null != o && (0, g.pX)(""),
                 setImmediate(() => {
-                    (L._.dispatchToLastSubscribed(b.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
-                        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_OPEN_APP_CLICKED, { application_id: n.id }));
+                    (y._.dispatchToLastSubscribed(D.jej.OPEN_APP_LAUNCHER, { applicationId: n.id }),
+                        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_OPEN_APP_CLICKED, { application_id: n.id }));
                 }));
         }, [n?.id, s, o]),
         E = (0, d.bG)([C.Ay, S.A], () => S.A.getChannel(C.Ay.getChannelId())),
-        A = (0, d.bG)([N.A], () => N.A.can(b.xBc.SEND_MESSAGES, E)),
-        f = null != t,
-        h = null == t && A && (!u || null != o),
+        f = (0, d.bG)([N.A], () => N.A.can(D.xBc.SEND_MESSAGES, E)),
+        A = null != t,
+        h = null == t && f && (!c || null != o),
         I = [];
     return (
         (null != t || null != s) &&
-            (null != s && I.push({ variant: "secondary", text: v.intl.string(v.t.cpT0Cq), onClick: c }),
-            f &&
+            (null != s && I.push({ variant: "secondary", text: v.intl.string(v.t.cpT0Cq), onClick: u }),
+            A &&
                 I.push({
                     variant: "primary",
                     text:
@@ -116,14 +117,14 @@ function w(e) {
                     onClick: l,
                 }),
             h && I.push({ variant: "primary", text: v.intl.string(v.t["0cCDKP"]), onClick: _ })),
-        (0, i.jsx)(D.f, { ...a, actions: I, children: (0, i.jsx)(G, { guild: t, application: n, ...a }) })
+        (0, i.jsx)(b.f, { ...a, actions: I, children: (0, i.jsx)(G, { guild: t, application: n, ...a }) })
     );
 }
 function G(e) {
     let { guild: t, application: n, ...a } = e,
         s = v.intl.string(v.t.se5gLj);
     r.useEffect(() => {
-        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: n?.id });
+        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: n?.id });
     }, [n?.id]);
     let l = r.useMemo(
             () =>
@@ -141,12 +142,12 @@ function x(e) {
     let { application: t, ...n } = e,
         { onClose: a } = n;
     r.useEffect(() => {
-        O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: t.id });
+        O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_VIEWED, { application_id: t.id });
     }, [t.id]);
     let s = r.useCallback(() => {
-        (a?.(), O.default.track(b.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: t.id }));
+        (a?.(), O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: t.id }));
     }, [a, t.id]);
-    return (0, i.jsx)(D.f, {
+    return (0, i.jsx)(b.f, {
         ...n,
         actions: [{ variant: "primary", text: v.intl.string(v.t["31Bci5"]), onClick: s }],
         children: (0, i.jsxs)("div", {
@@ -163,7 +164,7 @@ function x(e) {
                 (0, i.jsxs)("div", {
                     className: P.fv,
                     children: [
-                        (0, i.jsx)(f.D, {
+                        (0, i.jsx)(A.D, {
                             variant: "heading-xl/semibold",
                             color: "text-strong",
                             children: v.intl.format(v.t["1Q+p1k"], { appName: t.name }),
@@ -180,7 +181,7 @@ function x(e) {
     });
 }
 function k(e) {
-    return (0, i.jsx)(D.f, {
+    return (0, i.jsx)(b.f, {
         ...e,
         title: v.intl.string(v.t.j2d6Km),
         subtitle: v.intl.string(v.t["/B7kXy"]),
@@ -192,9 +193,9 @@ function F(e) {
 }
 function B() {
     let e = (0, o.zy)();
-    return (0, i.jsx)(D.$, {
+    return (0, i.jsx)(b.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(D.f, {
+        children: (0, i.jsx)(b.f, {
             transitionState: E.i.ENTERED,
             hideHeader: !0,
             children: (0, i.jsx)(G, {
@@ -209,15 +210,15 @@ function V(e) {
     let { location: t } = e;
     r.useEffect(() => {
         if (null == t || "" === t.search) return;
-        let e = null != document.referrer && "" !== document.referrer ? y.A.toURLSafe(document.referrer) : null;
-        (null == e || e.host !== window.location.host || e.pathname !== b.BVt.OAUTH2_AUTHORIZE) &&
-            (0, g.pX)(b.BVt.INDEX);
+        let e = null != document.referrer && "" !== document.referrer ? L.A.toURLSafe(document.referrer) : null;
+        (null == e || e.host !== window.location.host || e.pathname !== D.BVt.OAUTH2_AUTHORIZE) &&
+            (0, g.pX)(D.BVt.INDEX);
     }, [t]);
     let n = null != t ? (0, l.qg)(t.search) : {},
         a = n.error_description ?? n.error ?? v.intl.string(v.t.mqn873);
-    return (0, i.jsx)(D.$, {
+    return (0, i.jsx)(b.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(D.f, {
+        children: (0, i.jsx)(b.f, {
             transitionState: E.i.ENTERED,
             hideHeader: !0,
             children: (0, i.jsx)(F, { message: a, showsCloseWindowText: !0 }),

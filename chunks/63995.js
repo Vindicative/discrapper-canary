@@ -6,12 +6,12 @@ var i = n(812729),
     l = n(855986),
     o = n(713402),
     d = n(73153),
-    c = n(652896),
-    u = n(616356),
+    u = n(652896),
+    c = n(616356),
     _ = n(46653),
     E = n(734057),
-    A = n(71393),
-    f = n(576705),
+    f = n(71393),
+    A = n(576705),
     h = n(994500),
     I = n(485296),
     p = n(287809),
@@ -26,14 +26,14 @@ let C = "NO_GUILD",
         (e) => e.id,
     ),
     R = new Set(),
-    L = {};
-function y(e) {
+    y = {};
+function L(e) {
     return O.values(e ?? void 0, !0).map((e) => {
         let { id: t } = e;
         return t;
     });
 }
-function D(e) {
+function b(e) {
     R.has(e) ||
         (R.add(e),
         s()(E.A.getMutableGuildChannelsForGuild(e))
@@ -42,21 +42,21 @@ function D(e) {
                 P(e) && O.set(e.id, e);
             }));
 }
-function b(e) {
-    let t = L[e];
+function D(e) {
+    let t = y[e];
     if (null != t) return t;
     let n = E.A.getChannel(e);
-    return null != n && n.isGuildStageVoice() && (D(n.guild_id), P(n)) ? v(e) : null;
+    return null != n && n.isGuildStageVoice() && (b(n.guild_id), P(n)) ? v(e) : null;
 }
 function v(e) {
-    let t = L[e];
-    return (null == t && ((t = new T.Ay(e)), (L[e] = t), t.rebuild()), t);
+    let t = y[e];
+    return (null == t && ((t = new T.Ay(e)), (y[e] = t), t.rebuild()), t);
 }
 function P(e) {
     return null != e && e.isGuildStageVoice() && g.Ay.countVoiceStatesForChannel(e.id) > 0;
 }
 function M(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y();
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L();
     return t.reduce((t, n) => {
         let i,
             r = v(n);
@@ -71,19 +71,19 @@ function M(e) {
     }, !1);
 }
 function U(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y();
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L();
     return M((t) => t.updateParticipant(e), t);
 }
 function w(e) {
-    return null != e && (delete L[e], O.delete(e), !0);
+    return null != e && (delete y[e], O.delete(e), !0);
 }
 function G() {
-    (R.clear(), O.clear(), (L = {}));
+    (R.clear(), O.clear(), (y = {}));
 }
 function x(e, t, n) {
     if (null == n || e.has(n)) return;
     let i = E.A.getChannel(n);
-    i?.isGuildStageVoice() && (t.add(n), null == L[n] && e.add(n));
+    i?.isGuildStageVoice() && (t.add(n), null == y[n] && e.add(n));
 }
 function k(e) {
     let { user: t } = e;
@@ -96,43 +96,43 @@ function F(e) {
 function B(e) {
     let { guild: t } = e;
     var n = t.id;
-    for (let e of O.values(n)) (O.delete(e.id), delete L[e.id]);
+    for (let e of O.values(n)) (O.delete(e.id), delete y[e.id]);
     R.delete(n);
 }
 function V(e) {
     let { streamKey: t } = e,
-        { channelId: n, guildId: i, ownerId: r } = (0, c.Iy)(t);
+        { channelId: n, guildId: i, ownerId: r } = (0, u.Iy)(t);
     return null != i && !!R.has(i) && U(r, [n]);
 }
 let H = [];
 class j extends l.Ay.Store {
     static displayName = "StageChannelParticipantStore";
     initialize() {
-        this.waitFor(_.default, p.default, E.A, I.A, m.A, f.A, g.Ay, A.A, S.Ay, h.A, N.A, u.A);
+        this.waitFor(_.default, p.default, E.A, I.A, m.A, A.A, g.Ay, f.A, S.Ay, h.A, N.A, c.A);
     }
     getParticipantsVersion(e) {
-        return null == e ? -1 : (b(e)?.version ?? -1);
+        return null == e ? -1 : (D(e)?.version ?? -1);
     }
     getMutableParticipants(e, t) {
-        return null == e ? H : (b(e)?.toArray(t) ?? H);
+        return null == e ? H : (D(e)?.toArray(t) ?? H);
     }
     getMutableRequestToSpeakParticipants(e) {
-        return b(e)?.getRequestToSpeakParticipants() ?? H;
+        return D(e)?.getRequestToSpeakParticipants() ?? H;
     }
     getRequestToSpeakParticipantsVersion(e) {
-        return b(e)?.requestToSpeakVersion ?? -1;
+        return D(e)?.requestToSpeakVersion ?? -1;
     }
     getParticipantCount(e, t) {
-        return b(e)?.size(t) ?? 0;
+        return D(e)?.size(t) ?? 0;
     }
     getChannels(e) {
-        return (D(e ?? C), O.values(e ?? C));
+        return (b(e ?? C), O.values(e ?? C));
     }
     getChannelsVersion() {
         return O.version;
     }
     getParticipant(e, t) {
-        return b(e)?.getParticipant(t) ?? null;
+        return D(e)?.getParticipant(t) ?? null;
     }
 }
 let W = new j(d.h, {
@@ -184,7 +184,7 @@ let W = new j(d.h, {
     },
     GUILD_ROLE_UPDATE: function (e) {
         let { guildId: t } = e;
-        if (R.has(t)) return M((e) => e.rebuild(), y(t));
+        if (R.has(t)) return M((e) => e.rebuild(), L(t));
     },
     RTC_CONNECTION_VIDEO: function (e) {
         let { channelId: t, guildId: n, userId: i } = e;
@@ -199,7 +199,7 @@ let W = new j(d.h, {
     GUILD_DELETE: B,
     PASSIVE_UPDATE_V2: function (e) {
         let t = !1;
-        for (let n of y(e.guildId)) t = v(n).rebuild() || t;
+        for (let n of L(e.guildId)) t = v(n).rebuild() || t;
         return t;
     },
 });

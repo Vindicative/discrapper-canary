@@ -1,16 +1,18 @@
 (n.d(t, {
-    Bo: () => y,
+    Bo: () => b,
     oh: () => h,
     bG: () => 50035,
-    Wl: () => c,
+    Wl: () => u,
     $F: () => l.LG,
     ni: () => d,
     TP: () => D,
-    RU: () => f,
-    fT: () => G,
-    Cu: () => M,
-    tr: () => w,
-    IA: () => v,
+    Cp: () => p,
+    RU: () => A,
+    mu: () => I,
+    fT: () => x,
+    Cu: () => U,
+    tr: () => G,
+    IA: () => P,
 }),
     n(321073));
 var i = n(333405),
@@ -30,7 +32,7 @@ function d(e) {
     }
     return t;
 }
-class c {
+class u {
     message;
     code;
     retryAfter;
@@ -76,12 +78,12 @@ class c {
         return null != this.fields[e] ? this.fields[e][0] : null;
     }
 }
-var u = n(264572).hp;
+var c = n(264572).hp;
 let _ = new s.Vy("HTTPUtils"),
     E = new Set([502, 504, 507, 598, 599, 522, 523, 524]),
-    A = new Set([429, 503]);
-function f(e) {
-    return A.has(e);
+    f = new Set([429, 503]);
+function A(e) {
+    return f.has(e);
 }
 class h extends Error {
     method;
@@ -117,14 +119,18 @@ function I(e, t) {
         if ("number" == typeof e && Number.isFinite(e) && e > 0) return e;
     }
 }
-function p(e, t, n, i, s, l) {
+function p(e, t) {
+    return 1e3 * (I(e, t) ?? 5);
+}
+function m(e, t, n, i, s, l) {
+    let o = arguments.length > 6 && void 0 !== arguments[6] && arguments[6];
     if (t.signal?.aborted) {
         let e = Object.assign(Error("Request aborted", { cause: l }), { code: "ABORTED" });
-        (T(t), i(e), null != s && s({ ok: !1, hasErr: !0, err: e }));
+        (o ? T(t.url) : S(t), i(e), null != s && s({ ok: !1, hasErr: !0, err: e }));
         return;
     }
-    let o = r()[e](t.url);
-    if ((null != t.onRequestCreated && t.onRequestCreated(o), null != t.query)) {
+    let u = r()[e](t.url);
+    if ((null != t.onRequestCreated && t.onRequestCreated(u), null != t.query)) {
         let e = t.query;
         if ("object" == typeof e) {
             let t = { ...e };
@@ -133,47 +139,47 @@ function p(e, t, n, i, s, l) {
             }),
                 (e = t));
         }
-        o.query(e);
+        u.query(e);
     }
     if (
-        (t.body && o.send(t.body),
-        null != t.headers && o.set(t.headers),
-        !0 === t.withCredentials && o.withCredentials(),
-        null != t.reason && o.set("X-Audit-Log-Reason", encodeURIComponent(t.reason)),
+        (t.body && u.send(t.body),
+        null != t.headers && u.set(t.headers),
+        !0 === t.withCredentials && u.withCredentials(),
+        null != t.reason && u.set("X-Audit-Log-Reason", encodeURIComponent(t.reason)),
         t.attachments?.forEach((e) => {
-            o.attach(e.name, e.file, e.filename);
+            u.attach(e.name, e.file, e.filename);
         }),
         t.fields?.forEach((e) => {
-            o.field(e.name, e.value);
+            u.field(e.name, e.value);
         }),
         null != t.context)
     ) {
         let e = (function (e) {
             try {
-                return u.from(JSON.stringify(e)).toString("base64");
+                return c.from(JSON.stringify(e)).toString("base64");
             } catch (e) {
                 return null;
             }
         })(t.context);
-        null != e && o.set("X-Context-Properties", e);
+        null != e && u.set("X-Context-Properties", e);
     }
-    (null != t.retried && 0 !== t.retried && o.set("X-Failed-Requests", `${t.retried}`),
-        null != t.timeout && 0 !== t.timeout && o.timeout(t.timeout),
-        t.binary && o.responseType("blob"),
+    (null != t.retried && 0 !== t.retried && u.set("X-Failed-Requests", `${t.retried}`),
+        null != t.timeout && 0 !== t.timeout && u.timeout(t.timeout),
+        t.binary && u.responseType("blob"),
         null != t.onRequestProgress &&
-            o.on("progress", (e) => {
+            u.on("progress", (e) => {
                 t.onRequestProgress?.(e);
             }));
-    let c = () => {
+    let _ = () => {
             ((t.backoff = null != t.backoff ? t.backoff : new a.A()),
                 (t.retried = (null != t.retried ? t.retried : 0) + 1),
-                t.backoff.fail(() => P(t.url).then(() => p(e, t, n, i, s, l))));
+                t.backoff.fail(() => M(t.url).then(() => m(e, t, n, i, s, l))));
         },
-        _ = b?.prepareRequest?.(o);
-    (o.ok((e) => null != e.status),
-        o.then(
+        f = v?.prepareRequest?.(u);
+    (u.ok((e) => null != e.status),
+        u.then(
             (r) => {
-                if (null != t.retries && t.retries-- > 0 && E.has(r.status)) return c();
+                if (null != t.retries && t.retries-- > 0 && E.has(r.status)) return _();
                 let a = {
                     ok: r.ok,
                     headers: r.headers,
@@ -182,16 +188,16 @@ function p(e, t, n, i, s, l) {
                     status: r.status,
                     retryAfter: I(r.headers, r.body),
                 };
-                T(t, a);
+                S(t, a);
                 let o = !1,
                     u = (r, a) => {
                         let d = { ...t, headers: { ...t.headers, ...r }, interceptResponse: a };
-                        ((o = !0), p(e, d, n, i, s, l));
+                        ((o = !0), m(e, d, n, i, s, l));
                     },
-                    A = (e) => {
+                    c = (e) => {
                         o || (i(e), s?.({ ok: !1, hasErr: !0, err: e }));
                     };
-                if (t?.interceptResponse?.(r, u, A) !== !0 && b?.interceptResponse?.(r, u, A, _) !== !0) {
+                if (t?.interceptResponse?.(r, u, c) !== !0 && v?.interceptResponse?.(r, u, c, f) !== !0) {
                     if (r.ok) n(a);
                     else {
                         if (t.oldFormErrors && a?.body?.code === 50035) {
@@ -216,18 +222,18 @@ function p(e, t, n, i, s, l) {
             },
             (e) => {
                 null != t.retries && t.retries-- > 0 && "ABORTED" !== e.code
-                    ? c()
-                    : (T(t),
+                    ? _()
+                    : (S(t),
                       null != l && null == e.cause && (e.cause = l),
                       i(e),
                       null != s && s({ ok: !1, hasErr: !0, err: e }));
             },
         ),
-        t.signal?.aborted ? o.abort() : t.signal?.addEventListener("abort", () => o.abort(), { once: !0 }));
+        t.signal?.aborted ? u.abort() : t.signal?.addEventListener("abort", () => u.abort(), { once: !0 }));
 }
-let m = new Map();
-function g(e) {
-    let t = m.get(e);
+let g = new Map();
+function T(e) {
+    let t = g.get(e);
     if (null == t)
         return void _.verbose(
             "rateLimitExpirationHandler: rate limit for",
@@ -236,24 +242,24 @@ function g(e) {
         );
     let n = t.queue.shift();
     if (null == n) {
-        (_.verbose("rateLimitExpirationHandler: removing key for", e), m.delete(e));
+        (_.verbose("rateLimitExpirationHandler: removing key for", e), g.delete(e));
         return;
     }
     (_.verbose("rateLimitExpirationHandler: moving to next record for ", e), n());
 }
-function T(e, t) {
-    let n = m.get(e.url);
-    if (null != t && f(t.status)) {
+function S(e, t) {
+    let n = g.get(e.url);
+    if (null != t && A(t.status)) {
         let i = n?.backoff ?? new a.A(1e3, 6e4),
-            r = 1e3 * (I(t.headers, t.body) ?? 5),
+            r = p(t.headers, t.body),
             s = i.fail(void 0, r),
             l = Date.now() + s;
         if (null != n && n.retryAfterTimestamp >= l)
             return void _.verbose("cleanupRequestEntry: already has rate limit for ", e.url);
         (null != n && (_.verbose("cleanupRequestEntry: extending rate limit for ", e.url), clearTimeout(n.timeoutId)),
             _.verbose(`cleanupRequestEntry: rate limit for ${e.url} retry after ${s}ms`));
-        let o = setTimeout(() => g(e.url), s);
-        m.set(e.url, {
+        let o = setTimeout(() => T(e.url), s);
+        g.set(e.url, {
             queue: n?.queue ?? [],
             retryAfterTimestamp: l,
             latestErrorMessage: String(t.body?.message),
@@ -264,13 +270,13 @@ function T(e, t) {
     } else
         null != n &&
             n.retryAfterTimestamp < Date.now() &&
-            (_.verbose("cleanupRequestEntry: rate limit for ", e.url, "expired"), g(e.url));
+            (_.verbose("cleanupRequestEntry: rate limit for ", e.url, "expired"), T(e.url));
 }
-function S(e, t, n) {
+function N(e, t, n) {
     let i = Error(`HTTP ${e.toUpperCase()} initiated here`);
     return new Promise((r, a) => {
         "string" == typeof t && (t = { url: t, rejectWithError: !1 });
-        let s = m.get(t.url);
+        let s = g.get(t.url);
         if (null != s && t.failImmediatelyWhenRateLimited) {
             let e, t;
             return (
@@ -280,36 +286,36 @@ function S(e, t, n) {
             );
         }
         null != s
-            ? (_.verbose("makeRequest: queueing request for ", t.url), s.queue.push(p.bind(null, e, t, r, a, n, i)))
-            : p(e, t, r, a, n, i);
+            ? (_.verbose("makeRequest: queueing request for ", t.url), s.queue.push(m.bind(null, e, t, r, a, n, i, !0)))
+            : m(e, t, r, a, n, i);
     });
 }
-let N = S.bind(null, "get"),
-    C = S.bind(null, "post"),
-    O = S.bind(null, "put"),
-    R = S.bind(null, "patch"),
-    L = S.bind(null, "del"),
-    y = { get: N, post: C, put: O, patch: R, del: L };
+let C = N.bind(null, "get"),
+    O = N.bind(null, "post"),
+    R = N.bind(null, "put"),
+    y = N.bind(null, "patch"),
+    L = N.bind(null, "del"),
+    b = { get: C, post: O, put: R, patch: y, del: L };
 if (n.g.isServerRendering) {
     let e = (e, t) => Promise.resolve({ ok: !0, status: 200, headers: {}, body: null, text: "" });
-    ((N = e), (C = e), (O = e), (R = e), (L = e));
+    ((C = e), (O = e), (R = e), (y = e), (L = e));
 }
 function D() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     return "https:" + window.GLOBAL_ENV.API_ENDPOINT + (e ? `/v${window.GLOBAL_ENV.API_VERSION}` : "");
 }
-let b = null;
-function v(e) {
-    b = e;
+let v = null;
+function P(e) {
+    v = e;
 }
-let P = () => Promise.resolve();
-function M(e) {
-    P = e;
+let M = () => Promise.resolve();
+function U(e) {
+    M = e;
 }
-let U = () => !0;
-function w(e) {
-    U = e;
+let w = () => !0;
+function G(e) {
+    w = e;
 }
-function G() {
-    return U();
+function x() {
+    return w();
 }

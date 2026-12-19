@@ -2,17 +2,17 @@ var i = n(350835),
     r = n(451988),
     a = n(439372),
     s = n(855511),
-    l = n(644727),
+    l = n(787763),
     o = n(977556),
-    d = n(988468),
-    c = n(495867),
-    u = n(894768),
+    d = n(24898),
+    u = n(495867),
+    c = n(894768),
     _ = n(485296),
     E = n(607567),
-    A = n(927813),
-    f = n(149468),
+    f = n(927813),
+    A = n(149468),
     h = n(652215);
-let I = +A.A.Millis.MINUTE;
+let I = +f.A.Millis.MINUTE;
 class p extends a.A {
     _currentUserSpeaking = !1;
     _anyoneElseSpeaking = !1;
@@ -23,11 +23,11 @@ class p extends a.A {
             ? (this.stores = new Map())
             : ((this.stores = new Map()
                   .set(_.A, () => this._handleSpeakingStoreChanged())
-                  .set(c.A, () => this._handleRTCConnectionStoreChanged())),
+                  .set(u.A, () => this._handleRTCConnectionStoreChanged())),
               this._reset());
     }
     _handleRTCConnectionStoreChanged = () => {
-        let e = c.A.getChannelId();
+        let e = u.A.getChannelId();
         if (this._voiceChannelId !== e) {
             if (((this._voiceChannelId = e), null == e)) return void this._reset();
             null == this._reportInterval &&
@@ -50,36 +50,36 @@ class p extends a.A {
     }
     _trackStartSpeaking() {
         if (this._currentUserSpeaking) {
-            let e = c.A.getChannelId(),
-                t = c.A.getGuildId();
-            (0, f.zV)(h.HAw.START_SPEAKING, {
+            let e = u.A.getChannelId(),
+                t = u.A.getGuildId();
+            (0, A.zV)(h.HAw.START_SPEAKING, {
                 mode: d.Ay.getMode(),
                 priority: _.A.isCurrentUserPrioritySpeaking(),
                 channel: e,
                 server: t,
                 channel_id: e,
                 guild_id: t,
-                rtc_connection_id: c.A.getRTCConnectionId(),
-                media_session_id: c.A.getMediaSessionId(),
+                rtc_connection_id: u.A.getRTCConnectionId(),
+                media_session_id: u.A.getMediaSessionId(),
                 voice_state_count: E.Ay.countVoiceStatesForChannel(this._voiceChannelId),
                 ...this.getGameMetadata(),
-                ...c.A.getPacketStats(),
+                ...u.A.getPacketStats(),
             });
         }
     }
     _trackStartListening() {
         if (d.Ay.isDeaf() || !this._anyoneElseSpeaking) return;
-        let e = c.A.getChannelId(),
-            t = c.A.getGuildId();
-        (0, f.zV)(h.HAw.START_LISTENING, {
+        let e = u.A.getChannelId(),
+            t = u.A.getGuildId();
+        (0, A.zV)(h.HAw.START_LISTENING, {
             mute: d.Ay.isMute(),
             anyone_priority: _.A.isAnyonePrioritySpeaking(),
             channel: e,
             server: t,
             channel_id: e,
             guild_id: t,
-            rtc_connection_id: c.A.getRTCConnectionId(),
-            media_session_id: c.A.getMediaSessionId(),
+            rtc_connection_id: u.A.getRTCConnectionId(),
+            media_session_id: u.A.getMediaSessionId(),
             voice_state_count: E.Ay.countVoiceStatesForChannel(this._voiceChannelId),
             ...this.getGameMetadata(),
         });
@@ -87,10 +87,10 @@ class p extends a.A {
     _terminate() {
         (this._reset(),
             _.A.removeChangeListener(this._handleSpeakingStoreChanged),
-            c.A.removeChangeListener(this._handleRTCConnectionStoreChanged));
+            u.A.removeChangeListener(this._handleRTCConnectionStoreChanged));
     }
     getGameMetadata() {
-        let e = u.A.findActivity((e) => e.type === i.$.PLAYING),
+        let e = c.A.findActivity((e) => e.type === i.$.PLAYING),
             t = l.Ay.getCurrentGameForAnalytics();
         return {
             game_platform: (0, s.A)(e),

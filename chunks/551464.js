@@ -1,1 +1,1 @@
-e.exports = "/assets/21f5a5ed99c27d76.svg";
+p.exports = JSON.parse('{"oRVh5u":["Po\u010D\xedta\u010D"],"Wm4OMS":["Notebook"]}');

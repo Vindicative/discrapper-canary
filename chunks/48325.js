@@ -6,12 +6,12 @@ var r,
     l = n(158390),
     o = n(620632),
     d = n(724165),
-    c = n(626584),
-    u = n(865116),
+    u = n(626584),
+    c = n(865116),
     _ = n(860840),
     E = n(795129),
-    A = n(274652);
-let f = (0, n(945810).mj)({
+    f = n(274652);
+let A = (0, n(945810).mj)({
     name: "2025-09-image-attachment-mezzanine-v2",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -32,10 +32,10 @@ var h = n(964404),
     C = n(565150),
     O = n(313034),
     R = n(972711),
-    L = n(452661),
-    y = n(652215);
-let D = () => Promise.all([n.e(632467), n.e(392837)]).then(n.bind(n, 673060)),
-    b = new c.A("CloudUpload.tsx"),
+    y = n(452661),
+    L = n(652215);
+let b = () => Promise.all([n.e(632467), n.e(392837)]).then(n.bind(n, 673060)),
+    D = new u.A("CloudUpload.tsx"),
     v = new Set([429]);
 class P extends Error {
     kind;
@@ -161,11 +161,11 @@ class w extends C.Ay {
             (this.currentSize = e.file?.size ?? 0),
             (this.reactNativeFileIndex = n),
             null != i && (this.allowOptimization = i),
-            e.platform === A.x.WEB &&
+            e.platform === f.x.WEB &&
                 null != e.compressionMetadata &&
                 ((this.mimeType = e.compressionMetadata.originalContentType),
                 (this.preCompressionSize = e.compressionMetadata.preCompressionSize)),
-            e.platform === A.x.WEB && null != e.originalMd5 && (this._originalMd5 = e.originalMd5),
+            e.platform === f.x.WEB && null != e.originalMd5 && (this._originalMd5 = e.originalMd5),
             this.applyItemConversionAnalytics(),
             (this._abortController = new AbortController()),
             null != this.origin &&
@@ -184,7 +184,7 @@ class w extends C.Ay {
         (this.emit("progress", n, i, r), (this.loaded = n));
     };
     retryOpts() {
-        return this.item.platform === A.x.REACT_NATIVE
+        return this.item.platform === f.x.REACT_NATIVE
             ? {
                   timeout: +g.A.Millis.HOUR,
                   backoff: new l.A(0.5 * g.A.Millis.SECOND, 30 * g.A.Millis.MINUTE),
@@ -193,7 +193,7 @@ class w extends C.Ay {
             : { timeout: +g.A.Millis.HOUR, retries: 12, backoff: new l.A() };
     }
     createAttachmentUrlRetryOpts() {
-        return this.item.platform === A.x.REACT_NATIVE
+        return this.item.platform === f.x.REACT_NATIVE
             ? {
                   timeout: { response: 30 * g.A.Millis.SECOND, deadline: 30 * g.A.Millis.MINUTE },
                   backoff: new l.A(0.5 * g.A.Millis.SECOND, 60 * g.A.Millis.SECOND),
@@ -205,19 +205,19 @@ class w extends C.Ay {
         return d.A.buildHeadersForMd5(this._originalMd5);
     }
     supportsResume() {
-        return this._libdiscoreEnabled || this.item.platform !== A.x.REACT_NATIVE;
+        return this._libdiscoreEnabled || this.item.platform !== f.x.REACT_NATIVE;
     }
     async uploadFileToCloud() {
         let e, t;
         if (null == this.responseUrl) throw Error("_uploadFileToCloud - responseUrl is not set");
         return (
-            b.log(
+            D.log(
                 `Uploading ${this.id}`,
-                this.item.platform === A.x.REACT_NATIVE
+                this.item.platform === f.x.REACT_NATIVE
                     ? `filename=${this.item.filename}, uri=${this.item.uri}`
                     : `filename=${this.item.file.name}`,
             ),
-            this.item.platform === A.x.REACT_NATIVE
+            this.item.platform === f.x.REACT_NATIVE
                 ? (t =
                       null != (e = { type: this.item.mimeType, uri: this.item.uri, name: this.item.filename }).type &&
                       "application/json" !== e.type
@@ -227,7 +227,7 @@ class w extends C.Ay {
             (0, R.gd)(this.item) &&
                 ((this._uploadHttpClient = new R.gp()),
                 (this._libdiscoreEnabled = !0),
-                b.log("Using libdiscore client for file upload")),
+                D.log("Using libdiscore client for file upload")),
             await this.uploadFileWithResumption(this.responseUrl, e, t)
         );
     }
@@ -256,7 +256,7 @@ class w extends C.Ay {
     async startOrResumeUpload(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
         if (
-            (b.log(`Attempting to upload attachment with resumeFrom: ${t} and attempts: ${this.uploadAttempts}`), t > 0)
+            (D.log(`Attempting to upload attachment with resumeFrom: ${t} and attempts: ${this.uploadAttempts}`), t > 0)
         )
             (this.uploadAnalytics.uploadResumptionCount++,
                 (e.headers = {
@@ -305,13 +305,13 @@ class w extends C.Ay {
                 return await this.startOrResumeUpload(l, o);
             } catch (e) {
                 if (e instanceof P && e.canRetry()) {
-                    (b.warn(`Error uploading ${this.id}: ${e.message}, attempting resumption`),
+                    (D.warn(`Error uploading ${this.id}: ${e.message}, attempting resumption`),
                         (this.uploadAnalytics.uploadResumptionReason = e.messageShort),
                         await T.A.awaitOnline());
                     let t = r.fail();
-                    (b.log(`Waiting ${t}ms before attachment upload attempt ${this.uploadAttempts + 1}`),
+                    (D.log(`Waiting ${t}ms before attachment upload attempt ${this.uploadAttempts + 1}`),
                         await new Promise((e) => setTimeout(e, t)));
-                } else throw (b.warn(`Unrecoverable error uploading ${this.id}: ${e.message}`), e);
+                } else throw (D.warn(`Unrecoverable error uploading ${this.id}: ${e.message}`), e);
             }
         }
         throw Error(`Upload failed after ${this.uploadAttempts} attempts`);
@@ -339,18 +339,18 @@ class w extends C.Ay {
         let e = !1,
             t =
                 this.allowOptimization &&
-                this.item.platform === A.x.WEB &&
+                this.item.platform === f.x.WEB &&
                 !0 !== this.item.imageConversionEvaluated &&
                 null != this.item.file
-                    ? (0, L.E5)(this.item.file)
+                    ? (0, y.E5)(this.item.file)
                         ? "heic"
-                        : (0, L.Tn)(this.item.file)
+                        : (0, y.Tn)(this.item.file)
                           ? "jxr"
                           : null
                     : null;
-        if (null != t && this.item.platform === A.x.WEB && null != this.item.file) {
+        if (null != t && this.item.platform === f.x.WEB && null != this.item.file) {
             (null == this.mimeType || "" === this.mimeType) &&
-                (this.mimeType = "heic" === t ? (0, L.II)(this.item.file) : (0, L.NX)(this.item.file));
+                (this.mimeType = "heic" === t ? (0, y.II)(this.item.file) : (0, y.NX)(this.item.file));
             let n = this.item.file,
                 i = await w.tryConvertToJpeg({
                     file: this.item.file,
@@ -372,7 +372,7 @@ class w extends C.Ay {
         if (this.isCancelled()) return void this.handleComplete(this.id);
         if (
             this.allowOptimization &&
-            this.item.platform === A.x.WEB &&
+            this.item.platform === f.x.WEB &&
             !e &&
             !0 !== this.item.imageConversionEvaluated
         ) {
@@ -389,7 +389,7 @@ class w extends C.Ay {
         let n = await i.getUploadPayload(this),
             r = (0, O.B)(this.item.target);
         if (null == n.filename || "" === n.filename) {
-            (b.error("File does not have a filename.", JSON.stringify(n)), this.handleError(y.t02.INVALID_FILE_ASSET));
+            (D.error("File does not have a filename.", JSON.stringify(n)), this.handleError(L.t02.INVALID_FILE_ASSET));
             return;
         }
         if (0 === this.currentSize && null != this.item.file)
@@ -397,20 +397,20 @@ class w extends C.Ay {
                 let e = await (0, E._)(this.item.file);
                 e > 0 && (this.currentSize = e);
             } catch (e) {
-                b.warn("Failed to detect file size, proceeding with original", {
+                D.warn("Failed to detect file size, proceeding with original", {
                     filename: n.filename,
                     error: e instanceof Error ? e.message : String(e),
                 });
             }
-        if (0 === this.currentSize) return void this.handleError(y.t02.ENTITY_EMPTY);
+        if (0 === this.currentSize) return void this.handleError(L.t02.ENTITY_EMPTY);
         let a = r.getMaxFileSize(this.channelId);
-        if ((this.currentSize ?? 0) > a) return void this.handleError(y.t02.ENTITY_TOO_LARGE);
-        if (u.Ay.get("upload_fail_50") && 0.5 > Math.random())
+        if ((this.currentSize ?? 0) > a) return void this.handleError(L.t02.ENTITY_TOO_LARGE);
+        if (c.Ay.get("upload_fail_50") && 0.5 > Math.random())
             return void setTimeout(() => {
                 this.handleError(500);
             }, 1e3);
         try {
-            b.log(`Requesting upload url for ${this.id}`);
+            D.log(`Requesting upload url for ${this.id}`);
             let e = await this.trackTime("getUploadUrlTimeMs", async () => {
                 let e = r.getCreateAttachmentURL(this.channelId);
                 return await o.Bo.post({
@@ -425,8 +425,8 @@ class w extends C.Ay {
                 this.setUploadedFilename(e.body.attachments[0].upload_filename));
         } catch (t) {
             let e = t?.body?.code ?? t.status;
-            (e !== y.t02.ENTITY_TOO_LARGE &&
-                (b.error(`Requesting upload url failed with code ${e ?? JSON.stringify(t.body)} for ${this.id}`),
+            (e !== L.t02.ENTITY_TOO_LARGE &&
+                (D.error(`Requesting upload url failed with code ${e ?? JSON.stringify(t.body)} for ${this.id}`),
                 S.A.captureException(t)),
                 this.handleError(e));
             return;
@@ -438,30 +438,30 @@ class w extends C.Ay {
         } catch (e) {
             this.isCancelled()
                 ? this.handleComplete(e)
-                : (b.info(`Error: status ${e.status} for ${this.id}`), this.handleError(e));
+                : (D.info(`Error: status ${e.status} for ${this.id}`), this.handleError(e));
         }
     }
     async reactNativeCompressAndExtractData() {
         if (!(0, O.B)(this.item.target).shouldReactNativeCompressUploads)
             return (
                 (this.uploadAnalytics.compressAndExtractDisabled = !0),
-                b.log("reactNativeCompressAndExtractData() disabled by upload target"),
+                D.log("reactNativeCompressAndExtractData() disabled by upload target"),
                 this
             );
         if (!0 === this.reactNativeFilePrepped)
             return (
                 (this.uploadAnalytics.fileAlreadyPrepped = !0),
-                b.log(`reactNativeCompressAndExtractData() file already prepped - ${this.id}`),
+                D.log(`reactNativeCompressAndExtractData() file already prepped - ${this.id}`),
                 this
             );
-        b.log(`Starting compression/conversion for ${this.id}`);
+        D.log(`Starting compression/conversion for ${this.id}`);
         let e = await this.trackTime(
             "compressTimeMs",
             async () => await (0, m.Si)(this, this.reactNativeFileIndex ?? 0),
         );
         if (null == e || null == e.file)
             throw (
-                b.error(`Failed to get compressed file for ${this.id}`),
+                D.error(`Failed to get compressed file for ${this.id}`),
                 Error(`Failed to get compressed file for ${this.id}`)
             );
         let t = e.uri,
@@ -502,7 +502,7 @@ class w extends C.Ay {
             null == n || null == t || null == e.file.type)
         )
             throw (
-                b.error(`Insufficient file data: ${{ filename: n, uri: t, type: e.file.type }} for ${this.id}`),
+                D.error(`Insufficient file data: ${{ filename: n, uri: t, type: e.file.type }} for ${this.id}`),
                 Error(`Insufficient file data: ${{ filename: n, uri: t, type: e.file.type }}`)
             );
         let i = n.split(".").pop()?.toLowerCase(),
@@ -510,9 +510,9 @@ class w extends C.Ay {
         this.uploadAnalytics.convertedMimeType = r;
         let a = e.fileSize ?? (await (0, N.dm)(t)).size;
         if (((this.postCompressionSize = a), (this.currentSize = a), null == a))
-            throw (b.error(`Size missing from file data for ${this.id}`), Error("Size missing from file data"));
+            throw (D.error(`Size missing from file data for ${this.id}`), Error("Size missing from file data"));
         return (
-            b.log(
+            D.log(
                 `Completed compression and conversion. Output size=${a} bytes; filename=${n}; uri=${t}; originalMimeType=${this.mimeType}; mimeType=${r} for ${this.id}`,
             ),
             (this.item = { ...this.item, uri: t, filename: n, mimeType: r }),
@@ -522,23 +522,23 @@ class w extends C.Ay {
     }
     static async tryConvertToWebP(e, t, n) {
         let i, r;
-        if (null == D) return null;
+        if (null == b) return null;
         let a = (function (e) {
             let { location: t } = e;
-            return f.getConfig({ location: t });
+            return A.getConfig({ location: t });
         })({ location: "CloudUpload.maybeConvertToWebP" });
-        if (!a.enabled) return (b.warn(`webp conversion skipped for ${n}: not enabled`), null);
-        if (null == e) return (b.warn(`webp conversion skipped for ${n}: no file`), null);
+        if (!a.enabled) return (D.warn(`webp conversion skipped for ${n}: not enabled`), null);
+        if (null == e) return (D.warn(`webp conversion skipped for ${n}: no file`), null);
         if (null != a.maxFileSizeBytes && e.size > a.maxFileSizeBytes)
-            return (b.warn(`webp conversion skipped for ${n}: too big`), null);
+            return (D.warn(`webp conversion skipped for ${n}: too big`), null);
         if (t()) return null;
         let s = performance.now(),
             l = { compressTimeMs: 0 };
         try {
-            let a = await D();
+            let a = await b();
             if (((r = a.ConversionFailureReason), (i = await a.maybeConvertToWebP(e)), t())) return null;
             if (i.success && null != i.convertedBlob)
-                (b.log(
+                (D.log(
                     `webp conversion worked for ${n}: ${i.sizeBefore} -> ${i.sizeAfter} bytes (${i.compressionRatio.toFixed(2)}x)`,
                 ),
                     (l.convertedFile = new File([i.convertedBlob], e.name, {
@@ -549,10 +549,10 @@ class w extends C.Ay {
                     (l.hashTimeMs = i.hashTimeMs ?? void 0));
             else {
                 let e = i.reason ?? r.UNKNOWN_ERROR;
-                (b.log(`webp conversion skipped for ${n}: ${e}`), (l.conversionFailureReason = e));
+                (D.log(`webp conversion skipped for ${n}: ${e}`), (l.conversionFailureReason = e));
             }
         } catch (e) {
-            (b.warn(`webp conversion failed for ${n}:`, e),
+            (D.warn(`webp conversion failed for ${n}:`, e),
                 (l.conversionFailureReason = r?.UNKNOWN_ERROR ?? "unknown_error"));
         }
         let o = Math.round(performance.now() - s);
@@ -568,7 +568,7 @@ class w extends C.Ay {
             return a;
         } catch (e) {
             return (
-                b.warn(`${i} conversion threw for ${a}:`, e),
+                D.warn(`${i} conversion threw for ${a}:`, e),
                 {
                     convertedFile: null,
                     analytics: { convertedMimeType: null, conversionFailureReason: "unknown_error", compressTimeMs: 0 },
@@ -585,12 +585,12 @@ class w extends C.Ay {
     }
     handleComplete(e) {
         (this.setStatus("COMPLETED"),
-            b.log(`Upload complete for ${this.id}`),
+            D.log(`Upload complete for ${this.id}`),
             this.emit("complete", e),
             this.removeAllListeners());
     }
     _cancel(e, t) {
-        (b.log(t),
+        (D.log(t),
             (this._aborted = !0),
             this._abortController.abort(),
             this.trackUploadFinished(e),
@@ -624,7 +624,7 @@ class w extends C.Ay {
     }
     applyItemConversionAnalytics() {
         let e = this.item;
-        e.platform === A.x.WEB &&
+        e.platform === f.x.WEB &&
             null != e.imageConversionAnalytics &&
             this.applyConversionAnalytics(e.imageConversionAnalytics);
     }
@@ -690,7 +690,7 @@ class w extends C.Ay {
         this.uploadedFilename = e;
     }
     trackUploadStart() {
-        p.default.track(y.HAw.ATTACHMENT_UPLOAD_STARTED, {
+        p.default.track(L.HAw.ATTACHMENT_UPLOAD_STARTED, {
             file_size: this.currentSize,
             mime_type: this.mimeType ?? "unknown",
             video_upload_quality: h.Ay.videoUploadQuality,
@@ -704,7 +704,7 @@ class w extends C.Ay {
     }
     trackUploadFinished(e) {
         let t = null != this.startTime ? performance.now() - this.startTime : -1;
-        p.default.track(y.HAw.ATTACHMENT_UPLOAD_FINISHED, {
+        p.default.track(L.HAw.ATTACHMENT_UPLOAD_FINISHED, {
             duration_ms: t,
             file_size: this.currentSize,
             pre_compression_file_size: this.preCompressionSize,

@@ -1,91 +1,112 @@
-var l = e(620632),
-    i = e(73153),
-    _ = e(803306),
-    u = e(382483),
-    a = e(287809),
-    o = e(517244),
-    r = e(513845),
-    s = e(233470),
-    c = e(260498),
-    p = e(385081),
-    d = e(722701),
-    E = e(652215);
-async function R(n, t) {
-    let { guildId: e, alsoRemovePreviewBot: i, deleteChannels: _ } = t;
+var l = n(51906),
+    i = n(620632),
+    _ = n(73153),
+    u = n(803306),
+    a = n(382483),
+    o = n(385113),
+    r = n(91242),
+    s = n(201718),
+    c = n(287809),
+    p = n(517244),
+    d = n(513845),
+    E = n(233470),
+    h = n(260498),
+    A = n(951178),
+    R = n(694233),
+    w = n(369851),
+    I = n(385081),
+    f = n(722701),
+    k = n(652215);
+async function v(t, e) {
+    let { guildId: n, alsoRemovePreviewBot: l, deleteChannels: _ } = e;
     try {
-        return await l.Bo.post({
-            url: E.Rsh.CONJURE_PROJECT_UNPUBLISH(n),
-            body: { guild_id: e, also_remove_preview_bot: i, delete_channels: _ },
+        return await i.Bo.post({
+            url: k.Rsh.CONJURE_PROJECT_UNPUBLISH(t),
+            body: { guild_id: n, also_remove_preview_bot: l, delete_channels: _ },
             rejectWithError: !1,
         });
     } finally {
-        (0, s.GO)(n);
+        (0, E.GO)(t);
     }
 }
-async function h(n, t, e) {
-    (i.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: n }),
-        await Promise.all([(0, s.$N)(n), (0, u.un)(n, { force: !0 }).catch(() => {})]),
-        null !== e && A(n, t, e));
+async function U(t, e, n) {
+    (_.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: t }),
+        await Promise.all([(0, E.$N)(t), (0, a.un)(t, { force: !0 }).catch(() => {})]),
+        n && (e ? (0, p.k)(t) : (0, d.R2)(t, { refresh: !0 })));
+    let l = c.default.getCurrentUser()?.id;
+    null != l &&
+        null != o.A.getConfig(t) &&
+        (async function (t) {
+            try {
+                await s.A.fetchUserApplicationIdentitiesWithProfiles(t);
+            } catch {}
+        })(l);
 }
-function A(n, t, e) {
-    t ? e?.integrationInstalled !== !0 || e.botPermissionsChanged || (0, o.k)(n) : (0, r.R2)(n);
-}
-e.d(
-    t,
+n.d(
+    e,
     {},
     {
-        Is: function (n, t, e) {
-            (0, p.Hy)(n, {
+        Is: function (t, e, n) {
+            (0, I.Hy)(t, {
                 location: "publish",
-                code: p.xf.PUBLISH_FAILED,
-                message: `publish${e ? "-preview" : ""} failed`,
-                details: t,
-                isPreview: e,
+                code: I.xf.PUBLISH_FAILED,
+                message: `publish${n ? "-preview" : ""} failed`,
+                details: e,
+                isPreview: n,
             });
         },
-        YI: R,
-        _b: function (n) {
-            return h(n, !0, null);
+        YI: v,
+        _b: function (t) {
+            return U(t, !0, !1);
         },
-        qt: async function (n) {
-            let t = n.id,
-                e = "guild" === n.install_scope ? { alsoRemovePreviewBot: !1 } : {},
-                l = await R(t, e).catch(() => null);
+        qt: async function (t) {
+            let e = t.id,
+                n = "guild" === t.install_scope ? { alsoRemovePreviewBot: !1 } : {},
+                l = await v(e, n).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let u = d.A.getPublishStatus(t);
-            null != u &&
-                i.h.dispatch({
+            let i = f.A.getPublishStatus(e);
+            null != i &&
+                _.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
-                    projectId: t,
+                    projectId: e,
                     publishState: "not_live",
-                    surface: u.surface,
-                    previewAppChannels: u.previewAppChannels,
-                    previewDevicePermissions: u.previewDevicePermissions,
+                    surface: i.surface,
+                    previewAppChannels: i.previewAppChannels,
+                    previewDevicePermissions: i.previewDevicePermissions,
                     views:
-                        null == u.views
+                        null == i.views
                             ? null
                             : {
-                                  ...u.views,
+                                  ...i.views,
                                   mounts: { activity: null, voiceChannel: null, appChannels: [] },
                                   placed: !1,
                                   missingViews: [],
                               },
                 });
-            let o = a.default.getCurrentUser()?.id;
-            return (null != o && (0, _.eO)(o).catch(() => {}), !0);
+            let a = c.default.getCurrentUser()?.id;
+            return (null != a && (0, u.eO)(a).catch(() => {}), !0);
         },
-        tZ: async function (n, t) {
-            let { isPreview: e, install: l } = t,
-                i = c.Ay.getProject(n),
-                _ = null == i ? null : e ? i.preview_application_id : i.application_id,
-                u = !e || null != l,
-                a = null != _ ? h(_, e, u ? l : null) : null,
-                { bot_permissions_changed: o, integration_installed: r, project: p } = (await (0, s.U1)(n)).body,
-                d = e ? p.preview_application_id : p.application_id;
-            if (null != d) {
-                let n = { integrationInstalled: r, botPermissionsChanged: o };
-                d !== _ || null == a ? await h(d, e, n) : (await a, u || A(d, e, n));
-            }
+        tZ: async function (t, e) {
+            let { isPreview: n } = e,
+                i = h.Ay.getProject(t),
+                _ = null == i ? null : n ? i.preview_application_id : i.application_id,
+                u = !n || r.A.getAllFrames().some((t) => t.applicationId === _),
+                a = null != _ ? U(_, n, u) : null;
+            (0, l.yO)(a);
+            let o = await (0, R.i)(t, () => (0, E.U1)(t)),
+                { project: s, share_links_enabled: c } = o.body;
+            o.ok &&
+                (0, A.O8)(s) &&
+                !(0, A.Um)(s) &&
+                ((0, A.XE)(s) || !0 === c) &&
+                (!n || !(0, A._7)(s) || (s.supported_surfaces?.length ?? 0) === 0) &&
+                (0, w.g)(t);
+            let p = n ? s.preview_application_id : s.application_id;
+            if (null != p)
+                if (p !== _ || null == a) {
+                    let t = !n || r.A.getAllFrames().some((t) => t.applicationId === p);
+                    await U(p, n, t);
+                } else await a;
         },
     },
 );

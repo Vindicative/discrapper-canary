@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(673383);
 let o = new Map(),
     d = new Set();
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "GameOrganizationInviteStore";
     getInvite(e) {
         return o.get(e) ?? null;
@@ -20,10 +20,10 @@ class c extends i.Ay.Store {
         return d;
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     GAME_ORGANIZATION_INVITE_RESOLVE: function (e) {
         let { code: t } = e;
-        if (o.get(t)?.state === l.Zb.RESOLVED) return !1;
+        if (o.has(t)) return !1;
         (o = new Map(o)).set(t, { code: t, state: l.Zb.RESOLVING });
     },
     GAME_ORGANIZATION_INVITE_RESOLVE_SUCCESS: function (e) {
@@ -31,7 +31,7 @@ let u = new c(r.h, {
         (o = new Map(o)).set(
             t,
             (function (e) {
-                let { game_organization: t, application: n, application_config: i, guild: r } = e;
+                let { game_organization: t, application: n, guild: i } = e;
                 return {
                     code: e.code,
                     state: l.Zb.RESOLVED,
@@ -40,16 +40,14 @@ let u = new c(r.h, {
                     guildId: e.guild.id,
                     organization: (0, a.p)(t),
                     application: (0, s.Xw)(n),
-                    displayNoun: i?.display_noun ?? null,
-                    characterMode: i?.character_mode ?? l.Wy.SINGLE,
-                    linkedGuild: (0, s.y1)(r),
+                    linkedGuild: (0, s.y1)(i),
                 };
             })(n),
         );
     },
     GAME_ORGANIZATION_INVITE_RESOLVE_FAILURE: function (e) {
         let { code: t, error: n } = e;
-        if (o.get(t)?.state === l.Zb.RESOLVED) return !1;
+        if (o.get(t)?.state === l.Zb.RESOLVED && 404 !== n.status) return !1;
         (o = new Map(o)).set(t, { code: t, state: l.Zb.ERROR, error: n });
     },
     GAME_ORGANIZATION_INVITE_ACCEPT_SUCCESS: function (e) {
@@ -65,4 +63,4 @@ let u = new c(r.h, {
         (n ? i.add(t) : i.delete(t), (d = i));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

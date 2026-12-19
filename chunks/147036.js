@@ -6,27 +6,27 @@ var i = n(136722),
     l = n(461715),
     o = n(105530),
     d = n(95701),
-    c = n(734057),
-    u = n(808728),
+    u = n(734057),
+    c = n(808728),
     _ = n(576705),
     E = n(309010),
-    A = n(607567),
-    f = n(488926),
+    f = n(607567),
+    A = n(488926),
     h = n(661191);
 n(427262);
 var I = n(652215),
     p = n(682901),
-    m = n(792996);
+    m = n(146587);
 let { GUILD_VOICE: g, GUILD_CATEGORY: T, GUILD_STAGE_VOICE: S } = I.rbe;
 function N(e, t) {
     return e === t || e === T;
 }
 function C(e, t, n) {
-    let r = f.x3;
+    let r = A.x3;
     return (
         ((0, d.tr)(t) || t === T) && (r = i.WQ(r, I.xBc.VIEW_CHANNEL)),
         (N(t, g) || N(t, S)) && ((r = i.WQ(r, I.xBc.VIEW_CHANNEL)), (r = i.WQ(r, I.xBc.CONNECT))),
-        { id: e, type: n, deny: f.x3, allow: r }
+        { id: e, type: n, deny: A.x3, allow: r }
     );
 }
 function O(e, t, n, i) {
@@ -46,10 +46,10 @@ n.d(
                 (n.length > 0 || l) &&
                     o.push(
                         ((a = r.r2.ROLE),
-                        (s = f.x3),
+                        (s = A.x3),
                         ((0, d.tr)(t) || t === T) && (s = i.WQ(s, I.xBc.VIEW_CHANNEL)),
                         N(t, g) && ((s = i.WQ(s, I.xBc.VIEW_CHANNEL)), (s = i.WQ(s, I.xBc.CONNECT))),
-                        { id: e, type: a, allow: f.x3, deny: s }),
+                        { id: e, type: a, allow: A.x3, deny: s }),
                     ),
                 n.forEach((e) => {
                     o.push(C(e, t, r.r2.ROLE));
@@ -74,7 +74,7 @@ n.d(
             }
         },
         IP: function (e) {
-            return [{ id: e, type: r.r2.ROLE, deny: I.xBc.SEND_MESSAGES, allow: f.x3 }];
+            return [{ id: e, type: r.r2.ROLE, deny: I.xBc.SEND_MESSAGES, allow: A.x3 }];
         },
         Jg: function (e) {
             let { type: t } = e;
@@ -131,16 +131,16 @@ n.d(
                 r = n.getGuild(i),
                 a = r?.maxVideoChannelUsers ?? -1,
                 l = r?.maxStageVideoChannelUsers ?? -1,
-                o = A.Ay.countVoiceStatesForChannel(e.id),
-                d = A.Ay.getVoiceStatesForChannel(e),
-                c = _.A.can(I.xBc.MOVE_MEMBERS, e) && _.A.can(I.xBc.CONNECT, e),
-                u = !1;
-            u =
+                o = f.Ay.countVoiceStatesForChannel(e.id),
+                d = f.Ay.getVoiceStatesForChannel(e),
+                u = _.A.can(I.xBc.MOVE_MEMBERS, e) && _.A.can(I.xBc.CONNECT, e),
+                c = !1;
+            c =
                 e.type === S
                     ? null != i && (t.hasVideo(e.id) || (0, s.t)(d)) && l > 0 && o >= l
-                    : null != i && t.hasVideo(e.id) && a > 0 && o >= a + +!!c;
+                    : null != i && t.hasVideo(e.id) && a > 0 && o >= a + +!!u;
             let E = e.userLimit > 0 && o >= e.userLimit;
-            return u || (E && !c);
+            return c || (E && !u);
         },
         QG: function (e) {
             if (null == e) return "text";
@@ -164,14 +164,14 @@ n.d(
                 a = e.getGuildId(),
                 s = (0, l.$m)(a, t);
             if (null != t && s) {
-                var o, d, c;
+                var o, d, u;
                 ((o = t.id),
                     (d = e.id),
-                    (c = h.default.castChannelIdAsMessageId(e.id)),
+                    (u = h.default.castChannelIdAsMessageId(e.id)),
                     (r =
                         null == a || null == o || null == d
-                            ? O(a, o, c)
-                            : `${location.protocol}//${location.host}${I.BVt.CHANNEL_THREAD_VIEW(a, o, d, c)}`));
+                            ? O(a, o, u)
+                            : `${location.protocol}//${location.host}${I.BVt.CHANNEL_THREAD_VIEW(a, o, d, u)}`));
             } else r = i ?? O(a, e.id, n);
             return r;
         },
@@ -201,10 +201,10 @@ n.d(
         },
         vJ: function (e) {
             let t,
-                n = c.A.getChannel(E.Ay.getLastSelectedChannelId());
+                n = u.A.getChannel(E.Ay.getLastSelectedChannelId());
             if (null != n && n.getGuildId() === e && n.type === I.rbe.GUILD_TEXT) t = n.id;
             else {
-                let n = u.A.getDefaultChannel(e);
+                let n = c.A.getDefaultChannel(e);
                 t = null != n ? n.id : null;
             }
             return I.BVt.CHANNEL(e, t);

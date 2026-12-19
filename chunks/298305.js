@@ -16,17 +16,17 @@ function T(e) {
     let { skuId: t, size: n, src: g, className: I } = e,
         x = (0, i.bG)([d.default], () => d.default.getCurrentUser()),
         T = (0, i.bG)([o.Ay], () => o.Ay.useReducedMotion),
-        { product: p, isFetching: h } = (0, u.q)(t);
-    if (h || null == p) return (0, r.jsx)(l.y, { type: l.t.PULSING_ELLIPSIS });
-    let f = p.items[0];
-    if (null == f || !(0, m.T)(f)) return null;
-    let j = (0, c.A)({ legacyAssetId: f.asset, skuId: f.skuId, size: n, canAnimate: !T });
+        { product: f, isFetching: p } = (0, u.q)(t);
+    if (p || null == f) return (0, r.jsx)(l.y, { type: l.t.PULSING_ELLIPSIS });
+    let h = f.items[0];
+    if (null == h || !(0, m.T)(h)) return null;
+    let E = (0, c.A)({ legacyAssetId: h.asset, skuId: h.skuId, size: n, canAnimate: !T });
     return (0, r.jsx)(a.Js, {
         "aria-label": x?.username,
         size: n,
         className: I,
         src: g ?? x?.getAvatarURL(void 0, (0, s.FT)(n), !T),
-        avatarDecoration: j,
+        avatarDecoration: E,
     });
 }
 n.d(

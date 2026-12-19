@@ -1,21 +1,21 @@
-n.d(t, { r: () => y });
+n.d(t, { r: () => L });
 var i = n(115560),
     r = n(323889),
     a = n(69114),
     s = n(122760),
     l = n(561844),
-    o = n(590202),
-    d = n(47167),
-    c = n(633965),
-    u = n(734057),
+    o = n(590202);
+n(257280);
+var d = n(47167),
+    u = n(633965),
+    c = n(734057),
     _ = n(71393),
     E = n(994500),
-    A = n(967198),
-    f = n(287809),
+    f = n(967198),
+    A = n(287809),
     h = n(486020),
-    I = n(710969);
-n(23766);
-var p = n(823784),
+    I = n(710969),
+    p = n(823784),
     m = n(851936),
     g = n(129230),
     T = n(723702),
@@ -31,13 +31,13 @@ async function O(e) {
             impressionId: s,
             clickId: o,
             questContentPosition: d,
-            questContentRowIndex: c,
-            trackGuildAndChannelMetadata: u,
+            questContentRowIndex: u,
+            trackGuildAndChannelMetadata: c,
         } = e,
         _ = await (0, l.LW)({
             questContent: i,
             questContentPosition: d,
-            questContentRowIndex: c,
+            questContentRowIndex: u,
             questContentCTA: n,
             impressionId: s,
             clickId: o,
@@ -46,6 +46,7 @@ async function O(e) {
         let t = e.adCreativeId;
         (0, l.av)({
             questId: t,
+            quest: e.quest,
             event: C.HAw.QUEST_CONTENT_CLICKED,
             properties: {
                 ..._,
@@ -53,7 +54,7 @@ async function O(e) {
                 traffic_metadata_sealed: (0, I.Gp)(a, t) ?? null,
                 search_session_id: (0, p.tv)()?.uuid ?? null,
             },
-            trackGuildAndChannelMetadata: u,
+            trackGuildAndChannelMetadata: c,
             shouldExtendSession: (0, I.xn)(i),
             sourceQuestContent: a,
         });
@@ -65,7 +66,7 @@ async function O(e) {
         adCreativeType: t,
         event: C.HAw.QUEST_CONTENT_CLICKED,
         properties: { ..._, search_session_id: (0, p.tv)()?.uuid ?? null },
-        trackGuildAndChannelMetadata: u,
+        trackGuildAndChannelMetadata: c,
         shouldExtendSession: (0, I.xn)(i),
         sourceQuestContent: a,
     });
@@ -82,10 +83,10 @@ function R(e) {
             shouldExtendSession: N,
             adUser: O,
             questContentPosition: R,
-            questContentRowIndex: L,
-            trackGuildAndChannelMetadata: y,
+            questContentRowIndex: y,
+            trackGuildAndChannelMetadata: L,
         } = e,
-        D = {
+        b = {
             min_view_time_seconds: m,
             min_viewport_percentage: g,
             triggered_by_status_change: s,
@@ -95,10 +96,10 @@ function R(e) {
             ...(function (e) {
                 let t = (0, I.xn)(e),
                     n = (0, I.vZ)(e),
-                    i = (0, c.pc)(),
-                    r = (0, c.Ld)();
+                    i = (0, u.pc)(),
+                    r = (0, u.Ld)();
                 if (!n?.is_campaign_ias_enabled || !t || void 0 === i || void 0 === r) return null;
-                let a = A.A.getGuildId(),
+                let a = f.A.getGuildId(),
                     s = null != a ? _.A.getGuild(a) : null,
                     l = {
                         guilds: (function () {
@@ -129,9 +130,9 @@ function R(e) {
                                 ? []
                                 : r()
                                       .map((e) => {
-                                          let t = u.A.getChannel(e);
+                                          let t = c.A.getChannel(e);
                                           if (void 0 === t) return null;
-                                          let n = { id: t.id, name: (0, d.m1)(t, f.default, E.A) };
+                                          let n = { id: t.id, name: (0, d.m1)(t, A.default, E.A) };
                                           return (t.topic.length > 0 && (n.channel_topic = t.topic), n);
                                       })
                                       .filter((e) => null !== e),
@@ -150,18 +151,18 @@ function R(e) {
             })(t),
             impression_id: i,
             is_quest_enrollment_blocked: S,
-            ...(0, o.fF)(t, R, L),
+            ...(0, o.fF)(t, R, y),
         };
     if (e.adCreativeType === r.p.QUEST) {
         let t = e.adCreativeId;
         (0, l.av)({
             event: C.HAw.QUEST_CONTENT_VIEWED,
             questId: t,
-            trackGuildAndChannelMetadata: y,
+            trackGuildAndChannelMetadata: L,
             shouldExtendSession: N,
             sourceQuestContent: n,
             properties: {
-                ...D,
+                ...b,
                 metadata_sealed: (0, I.L4)(n, t) ?? null,
                 search_session_id: (0, p.tv)()?.uuid ?? null,
                 traffic_metadata_sealed: (0, I.Gp)(n, t) ?? null,
@@ -175,16 +176,16 @@ function R(e) {
         noFillDecision: e.noFillDecision,
         relatedQuestId: e.relatedQuestId,
         adCreativeType: e.adCreativeType,
-        trackGuildAndChannelMetadata: y,
+        trackGuildAndChannelMetadata: L,
         shouldExtendSession: N,
         sourceQuestContent: n,
-        properties: { ...D },
+        properties: { ...b },
     });
 }
-function L(e) {
+function y(e) {
     (0, m.L)().error("captureAdUserAction failed to report an ad user action", e);
 }
-function y(e) {
+function L(e) {
     try {
         switch (e.type) {
             case N.F.END_CONTENT_LOAD:
@@ -253,12 +254,12 @@ function y(e) {
                         return;
                     }
                     await O(e);
-                })(e).catch(L);
+                })(e).catch(y);
                 break;
             case N.F.CLICK_EXTERNAL_ADVERTISER_CTA:
                 (async function (e) {
                     await O(e);
-                })(e).catch(L);
+                })(e).catch(y);
                 break;
             case N.F.VIEW_INTERNAL_SURFACE_IMPRESSION:
                 (async function (e) {
@@ -273,12 +274,12 @@ function y(e) {
                         return;
                     }
                     R(e);
-                })(e).catch(L);
+                })(e).catch(y);
                 break;
             case N.F.VIEW_EXTERNAL_PAID_AD_PLACEMENT_IMPRESSION:
                 R(e);
         }
     } catch (e) {
-        L(e);
+        y(e);
     }
 }

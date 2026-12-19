@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(406318);
 let o = {},
     d = {},
-    c = null;
-async function u(e, t) {
+    u = null;
+async function c(e, t) {
     (null == o[e] && (o[e] = new Set()), o[e].add(t), null == d[e] && (d[e] = Date.now()), E(e) && (await _(e)));
 }
 function _(e) {
@@ -28,10 +28,10 @@ function E(e) {
     let r = Date.now() - i;
     return null != i && r >= ((a.A.getMemberCount(e) ?? 0) >= 75e3 ? 5e3 : 2e3);
 }
-function A(e) {
+function f(e) {
     ((o[e] = new Set()), (d[e] = null));
 }
-class f extends r.A {
+class A extends r.A {
     actions = {
         INITIALIZE_MEMBER_SAFETY_STORE: () => this.handleInitialize(),
         GUILD_MEMBER_ADD: (e) => this.handleGuildMemberUpdate(e.guildId, e.user.id),
@@ -40,28 +40,28 @@ class f extends r.A {
         MEMBER_SAFETY_GUILD_MEMBER_SEARCH_SUCCESS: (e) => this.handleGuildMemberSearchSuccess(e),
     };
     handleInitialize() {
-        null == c &&
-            null == c &&
-            (c = setInterval(() => {
+        null == u &&
+            null == u &&
+            (u = setInterval(() => {
                 s.default.forEachKey(o, (e) => {
                     E(e) && _(e);
                 });
             }, 1e4));
     }
     handleGuildMemberUpdate(e, t) {
-        if (l.A.isInitialized(e)) return u(e, t);
+        if (l.A.isInitialized(e)) return c(e, t);
     }
     handleGuildMemberRemove(e, t) {
-        if (l.A.isInitialized(e)) return u(e, t);
+        if (l.A.isInitialized(e)) return c(e, t);
     }
     handleGuildDelete(e) {
         let t = e.guild.id;
-        l.A.isInitialized(t) && A(t);
+        l.A.isInitialized(t) && f(t);
     }
     handleGuildMemberSearchSuccess(e) {
         let { guildId: t } = e;
-        l.A.isInitialized(t) && A(t);
+        l.A.isInitialized(t) && f(t);
     }
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

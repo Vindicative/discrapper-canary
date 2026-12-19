@@ -2,7 +2,7 @@ var l = n(477900),
     r = n(582128),
     i = n(786300),
     a = n(195269);
-let [s, u, c] = (0, i.A)();
+let [s, u, o] = (0, i.A)();
 n.d(
     t,
     {},
@@ -12,21 +12,21 @@ n.d(
             let { children: t } = e,
                 { purchaseErrorBlockRef: n } = (0, a.L)(),
                 [i, u] = r.useState(null),
-                [c, o] = r.useState(null),
-                [d, h] = r.useState(null),
-                p = r.useMemo(
+                [o, c] = r.useState(null),
+                [d, p] = r.useState(null),
+                h = r.useMemo(
                     () => ({
                         purchaseErrorBlockRef: n,
                         bodyNode: i,
                         setBodyNode: u,
-                        footerNode: c,
-                        setFooterNode: o,
+                        footerNode: o,
+                        setFooterNode: c,
                         modalOverlayNode: d,
-                        setModalOverlayNode: h,
+                        setModalOverlayNode: p,
                     }),
-                    [n, i, c, d],
+                    [n, i, o, d],
                 );
-            return (0, l.jsx)(s, { value: p, children: t });
+            return (0, l.jsx)(s, { value: h, children: t });
         },
     },
 );

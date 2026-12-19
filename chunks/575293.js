@@ -8,127 +8,127 @@ var l = n(477900),
     c = n(276293),
     d = n(602853),
     h = n(646514),
-    m = n(939249),
-    f = n(935286),
+    f = n(939249),
+    m = n(935286),
     p = n(628284),
     g = n(775602),
     x = n(47167),
-    E = n(713654),
-    y = n(418842),
-    S = n(734057),
+    S = n(713654),
+    E = n(418842),
+    y = n(734057),
     A = n(696451),
     C = n(71393),
     I = n(225142),
     b = n(374084),
-    v = n(101611),
-    N = n(473529),
-    j = n(111487),
-    T = n(652215),
-    k = n(792996),
-    _ = n(160639);
-let O = { compact: 58, cozy: 74, default: 64 };
-function R(e) {
+    N = n(101611),
+    v = n(473529),
+    T = n(111487),
+    k = n(652215),
+    _ = n(146587),
+    j = n(160639);
+let R = { compact: 58, cozy: 74, default: 64 };
+function O(e) {
     let { action: t } = e,
-        n = (0, o.bG)([S.A], () => S.A.getChannel(t.channelId)),
+        n = (0, o.bG)([y.A], () => y.A.getChannel(t.channelId)),
         i = (0, x.Ay)(n, !0);
     return null == n
         ? (0, l.jsx)(u.E, {
               variant: "footnote/normal",
               color: "text-default",
-              children: k.intl.format(k.t.MkzlDL, { channelName: k.intl.string(k.t.J90oLW) }),
+              children: _.intl.format(_.t.MkzlDL, { channelName: _.intl.string(_.t.J90oLW) }),
           })
         : (0, l.jsx)(u.E, {
               variant: "footnote/normal",
               color: "text-default",
-              children: k.intl.format(k.t.MkzlDL, { channelName: i }),
+              children: _.intl.format(_.t.MkzlDL, { channelName: i }),
           });
 }
-function w(e) {
+function P(e) {
     let { channelId: t, emojiId: n, emojiName: i } = e,
-        r = (0, o.bG)([S.A], () => S.A.getChannel(t));
+        r = (0, o.bG)([y.A], () => y.A.getChannel(t));
     if (null == r) return null;
-    let s = (0, E.gU)(r) ?? c.TextIcon;
-    return (0, l.jsx)(j.A, {
+    let s = (0, S.gU)(r) ?? c.TextIcon;
+    return (0, l.jsx)(T.A, {
         emojiId: n,
         emojiName: i,
-        size: j.g.MEDIUM,
-        defaultComponent: (0, l.jsx)(s, { className: _.p }),
+        size: T.g.MEDIUM,
+        defaultComponent: (0, l.jsx)(s, { className: j.p }),
     });
 }
-function M(e) {
+function w(e) {
     let { guildId: t, channel: n, className: r } = e,
-        { channelAction: c, completed: x } = (0, v.j4)(t, n),
-        E = (0, v.Lr)(t, c?.channelId),
-        S = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
+        { channelAction: c, completed: x } = (0, N.j4)(t, n),
+        S = (0, N.Lr)(t, c?.channelId),
+        y = (0, o.bG)([g.Ay], () => g.Ay.useReducedMotion),
         A = c?.actionType === b.NewMemberActionTypes.VIEW,
         C = (0, d.r)(h.A.colors.WHITE),
-        N = O[(0, y.C)()],
-        [j, T] = i.useState(!1),
-        [M] = i.useState(new a.A.Value(0)),
+        v = R[(0, E.C)()],
+        [T, k] = i.useState(!1),
+        [w] = i.useState(new a.A.Value(0)),
         [L] = i.useState(new a.A.Value(0));
     (i.useEffect(() => {
         x
-            ? a.A.timing(M, { toValue: 0, duration: S ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
-                  T(!0),
+            ? a.A.timing(w, { toValue: 0, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 500 * !A }).start(() =>
+                  k(!0),
               )
-            : a.A.timing(M, { toValue: 1, duration: S ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
-    }, [x, M, A, S]),
+            : a.A.timing(w, { toValue: 1, duration: y ? 1 : 350, easing: a.A.Easing.quad, delay: 400 }).start();
+    }, [x, w, A, y]),
         i.useEffect(() => {
-            x && j && a.A.timing(L, { toValue: 1, duration: 350 * !S, easing: a.A.Easing.quad, delay: 400 }).start();
-        }, [x, L, j, S]));
-    let P = i.useCallback(() => {
-        null != E && (0, I.qo)(t, E.channelId);
-    }, [t, E]);
-    return null == c || (A && !j)
+            x && T && a.A.timing(L, { toValue: 1, duration: 350 * !y, easing: a.A.Easing.quad, delay: 400 }).start();
+        }, [x, L, T, y]));
+    let D = i.useCallback(() => {
+        null != S && (0, I.qo)(t, S.channelId);
+    }, [t, S]);
+    return null == c || (A && !T)
         ? null
         : (0, l.jsx)("div", {
-              className: s()(_.kL, r),
+              className: s()(j.kL, r),
               children:
-                  j && null != E
+                  T && null != S
                       ? (0, l.jsx)(a.A.div, {
-                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
-                            children: (0, l.jsxs)(m.D, {
-                                className: s()(_.vK, _.vk, { [_.pJ]: n.isForumChannel() }),
-                                onClick: P,
+                            style: { marginBottom: L.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
+                            children: (0, l.jsxs)(f.D, {
+                                className: s()(j.vK, j.vk, { [j.pJ]: n.isForumChannel() }),
+                                onClick: D,
                                 children: [
-                                    (0, l.jsx)(w, {
-                                        channelId: E.channelId,
-                                        emojiId: E.emoji?.id,
-                                        emojiName: E?.emoji?.name,
+                                    (0, l.jsx)(P, {
+                                        channelId: S.channelId,
+                                        emojiId: S.emoji?.id,
+                                        emojiName: S?.emoji?.name,
                                     }),
                                     (0, l.jsxs)("div", {
-                                        className: _.Qq,
+                                        className: j.Qq,
                                         children: [
                                             (0, l.jsx)(u.E, {
                                                 variant: "body-md/semibold",
                                                 color: "text-strong",
-                                                children: k.intl.format(k.t["/beONw"], { step: E.title }),
+                                                children: _.intl.format(_.t["/beONw"], { step: S.title }),
                                             }),
-                                            (0, l.jsx)(R, { action: E }),
+                                            (0, l.jsx)(O, { action: S }),
                                         ],
                                     }),
                                     (0, l.jsx)("div", {
-                                        className: _.kJ,
-                                        children: (0, l.jsx)(f.ArrowSmallRightIcon, {
+                                        className: j.kJ,
+                                        children: (0, l.jsx)(m.ArrowSmallRightIcon, {
                                             size: "xs",
                                             color: C.hex(),
-                                            className: _.fz,
+                                            className: j.fz,
                                         }),
                                     }),
                                 ],
                             }),
                         })
                       : (0, l.jsxs)(a.A.div, {
-                            className: s()(_.vK, { [_.pJ]: n.isForumChannel() }),
-                            style: { marginBottom: M.interpolate({ inputRange: [0, 1], outputRange: [-N, 0] }) },
+                            className: s()(j.vK, { [j.pJ]: n.isForumChannel() }),
+                            style: { marginBottom: w.interpolate({ inputRange: [0, 1], outputRange: [-v, 0] }) },
                             children: [
-                                (0, l.jsx)(w, {
+                                (0, l.jsx)(P, {
                                     channelId: c.channelId,
                                     emojiId: c.emoji?.id,
                                     emojiName: c?.emoji?.name,
                                 }),
                                 (0, l.jsxs)("div", {
-                                    className: _.Qq,
+                                    className: j.Qq,
                                     children: [
                                         (0, l.jsx)(u.E, {
                                             variant: "body-md/semibold",
@@ -138,7 +138,7 @@ function M(e) {
                                         (0, l.jsx)(u.E, {
                                             variant: "footnote/normal",
                                             color: "text-muted",
-                                            children: k.intl.string(k.t["ElGg8+"]),
+                                            children: _.intl.string(_.t["ElGg8+"]),
                                         }),
                                     ],
                                 }),
@@ -146,7 +146,7 @@ function M(e) {
                                     ? (0, l.jsx)(p.CircleCheckIcon, {
                                           size: "custom",
                                           color: "currentColor",
-                                          className: _.so,
+                                          className: j.so,
                                           secondaryColor: C.hex(),
                                           width: 20,
                                           height: 20,
@@ -162,11 +162,11 @@ n.d(
     {
         A: function (e) {
             let { guildId: t, channel: n, className: i } = e,
-                r = (0, N.d)(t),
+                r = (0, v.d)(t),
                 s = (0, o.bG)([A.Ay], () => A.Ay.getSelfMember(t)?.isPending === !0),
-                a = (0, v.jY)(t),
-                u = (0, o.bG)([C.A], () => C.A.getGuild(t)?.features.has(T.GuildFeatures.GUILD_SERVER_GUIDE));
-            return a || s || !r || !u ? null : (0, l.jsx)(M, { guildId: t, channel: n, className: i });
+                a = (0, N.jY)(t),
+                u = (0, o.bG)([C.A], () => C.A.getGuild(t)?.features.has(k.GuildFeatures.GUILD_SERVER_GUIDE));
+            return a || s || !r || !u ? null : (0, l.jsx)(w, { guildId: t, channel: n, className: i });
         },
     },
 );

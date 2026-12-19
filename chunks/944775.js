@@ -11,7 +11,7 @@ var i = n(73153),
     h = n(177303),
     f = n(980504),
     g = n(652215),
-    m = n(792996);
+    m = n(146587);
 let p = {
         width: f.ed.width,
         height: f.ed.height,
@@ -29,7 +29,7 @@ let p = {
     A = f.ed.padding,
     y = p.width - A,
     v = p.height - A;
-function E() {
+function x() {
     (0, o.close)(g.MLl.SOUNDBOARD);
 }
 n.d(
@@ -49,14 +49,14 @@ n.d(
                         windowKey: n,
                         withTitleBar: !1,
                         title: m.intl.string(m.t["IiA///"]),
-                        onBlur: E,
+                        onBlur: x,
                         children: (0, r.jsx)(h.A, {
                             guildId: t,
                             channel: i,
                             width: y,
                             height: v,
                             keepOpen: e,
-                            onClose: E,
+                            onClose: x,
                             analyticsSource: "global",
                         }),
                     }),
@@ -69,7 +69,7 @@ n.d(
                 n = d.default.disableClickableRegions;
             d.default.isLocked(e) || t || n || i.h.dispatch({ type: "OVERLAY_SET_INPUT_LOCKED", locked: !0, pid: e });
         },
-        cu: E,
+        cu: x,
         hK: function (e, t) {
             let n = l.A.isOverlayV3EnabledForPID(t),
                 r = d.default.disableClickableRegions;

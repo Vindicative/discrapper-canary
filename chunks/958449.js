@@ -3,7 +3,7 @@ var i = t(477900),
     s = t(416696),
     a = t(797394),
     r = t(693409),
-    o = t(792996);
+    o = t(146587);
 t.d(
     n,
     {},
@@ -19,11 +19,11 @@ t.d(
                     centerButton: h,
                     onMouseEnter: m,
                     onMouseLeave: g,
-                    renderNUXHighlight: x,
-                    buttonRef: C,
-                    ...f
+                    renderNUXHighlight: C,
+                    buttonRef: x,
+                    ...p
                 } = e,
-                p = h ? r.l : r.A;
+                f = h ? r.l : r.A;
             t = A
                 ? o.intl.string(o.t.GFr0GR)
                 : u
@@ -33,25 +33,25 @@ t.d(
                   : c
                     ? o.intl.string(o.t.fjBNo1)
                     : o.intl.string(o.t.uQn9B8);
-            let { Component: E, events: I, play: j } = (0, s.c)(u ? "disable" : "enable"),
-                v = A ? a.ScreenDenyIcon : E;
+            let { Component: E, events: I, play: N } = (0, s.c)(u ? "disable" : "enable"),
+                j = A ? a.ScreenDenyIcon : E;
             return (
-                l.useEffect(() => () => j(), [u, j]),
-                (0, i.jsx)(p, {
-                    buttonRef: C,
+                l.useEffect(() => () => N(), [u, N]),
+                (0, i.jsx)(f, {
+                    buttonRef: x,
                     isTrayButton: !0,
                     label: t,
                     disabled: !c,
-                    iconComponent: v,
+                    iconComponent: j,
                     isActive: u,
-                    color: (x ? (n = "premiumGradient") : u && (n = "green"), n),
+                    color: (C ? (n = "premiumGradient") : u && (n = "green"), n),
                     onMouseEnter: (e) => {
                         (m?.(e), I.onMouseEnter());
                     },
                     onMouseLeave: (e) => {
                         (g?.(e), I.onMouseLeave());
                     },
-                    ...f,
+                    ...p,
                 })
             );
         },

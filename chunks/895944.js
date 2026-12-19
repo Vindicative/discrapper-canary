@@ -5,8 +5,8 @@ var i,
     l = n(287809),
     o = n(927813),
     d = n(921894),
-    c = n(26508),
-    u =
+    u = n(26508),
+    c =
         (((i = {}).NOT_ELIGIBLE_FOR_ANY_PROGRAM_REWARD = "NOT_ELIGIBLE_FOR_ANY_PROGRAM_REWARD"),
         (i.CACHE_SHOULD_NOT_FETCH = "CACHE_SHOULD_NOT_FETCH"),
         i);
@@ -30,7 +30,7 @@ function E() {
     })();
     _.setTtl("LESS_THAN_24H_BEFORE_REWARD" === e ? (t ?? 864e5) : 864e5);
 }
-class A extends r.Ay.PersistedStore {
+class f extends r.Ay.PersistedStore {
     static displayName = "ProgramRewardsStore";
     static persistKey = "ProgramRewardsStore";
     initialize(e) {
@@ -60,10 +60,10 @@ class A extends r.Ay.PersistedStore {
         return null != _.getValue();
     }
     isReady() {
-        return !this.isFetching() && (this.hasCachedValue() || !(0, c.CZ)() || this.isError());
+        return !this.isFetching() && (this.hasCachedValue() || !(0, u.CZ)() || this.isError());
     }
     shouldFetch() {
-        return (0, c.CZ)()
+        return (0, u.CZ)()
             ? _.shouldFetch()
                 ? { shouldFetch: !0 }
                 : { shouldFetch: !1, reason: "CACHE_SHOULD_NOT_FETCH" }
@@ -115,7 +115,7 @@ class A extends r.Ay.PersistedStore {
         getPurgeVars: () => ({ rewards: null }),
     });
 }
-let f = new A(a.h, {
+let A = new f(a.h, {
     LOGOUT: function () {
         _.clear();
     },
@@ -139,4 +139,4 @@ let f = new A(a.h, {
     CURRENT_USER_UPDATE: E,
     CONNECTION_OPEN: E,
 });
-n.d(t, {}, { A: f, V: u });
+n.d(t, {}, { A: A, V: c });

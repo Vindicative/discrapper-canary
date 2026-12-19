@@ -1,6 +1,6 @@
 var i = n(858899),
     r = n(442325),
-    a = n(792996);
+    a = n(146587);
 n.d(
     t,
     {},
@@ -11,6 +11,7 @@ n.d(
                 ((0, i.P0)({
                     text: a.intl.formatToPlainString(a.t["I8l3Z+"], { count: r.A.getMaxTabs() }),
                     variant: "critical",
+                    toastKey: "channel-tabs-max-tabs-reached",
                 }),
                 !1)
             );

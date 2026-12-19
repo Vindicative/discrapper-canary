@@ -1,13 +1,13 @@
 e.d(n, { default: () => g });
 var i = e(477900),
     s = e(582128),
-    l = e(189213),
+    l = e(404938),
     r = e(765178),
     a = e(167417),
     S = e(859706),
     u = e(975571),
     c = e(652215),
-    o = e(792996);
+    o = e(146587);
 let M = ["MESSAGE_SPAM", "DM_SPAM", "MENTION_SPAM", "SUSPICIOUS_USERS", "SETTINGS_SPAM"];
 function g(t) {
     let { guildId: n, transitionState: e, onClose: g } = t,

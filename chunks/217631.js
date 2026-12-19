@@ -1,19 +1,19 @@
 n.d(t, { A: () => u });
 var i = n(477900);
 n(582128);
-var a = n(805251),
-    l = n(406810),
-    r = n(497901),
-    o = n(116716),
-    s = n(792996);
+var l = n(805251),
+    r = n(406810),
+    a = n(497901),
+    o = n(677934),
+    s = n(146587);
 function d(e) {
     let { endsAt: t } = e,
-        n = (0, r.A)(t);
+        n = (0, a.A)(t);
     return null == n
         ? null
-        : (0, i.jsx)(a.E, {
+        : (0, i.jsx)(l.E, {
               type: { text: s.intl.formatToPlainString(o.default.TaUsG9, { days: n }).toLocaleUpperCase() },
-              icon: l.ClockIcon,
+              icon: r.ClockIcon,
           });
 }
 var c = n(712620);

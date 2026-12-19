@@ -10,10 +10,10 @@ function d(e, t) {
         i = null != n ? { ...n } : { code: e, state: s.QB.RESOLVING };
     (t(i), (l = new Map(l)).set(e, i));
 }
-function c(e) {
-    u(e.guildTemplate);
-}
 function u(e) {
+    c(e.guildTemplate);
+}
+function c(e) {
     return d(e.code, (t) => {
         let n = (0, a.A)(e);
         for (let e in n) t[e] = n[e];
@@ -42,17 +42,17 @@ class E extends i.Ay.Store {
         return o;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     GUILD_TEMPLATE_RESOLVE: function (e) {
         let { code: t } = e;
         (l = new Map(l)).set(t, { code: t, state: s.QB.RESOLVING });
     },
-    GUILD_TEMPLATE_CREATE_SUCCESS: c,
-    GUILD_TEMPLATE_SYNC_SUCCESS: c,
-    GUILD_TEMPLATE_RESOLVE_SUCCESS: c,
+    GUILD_TEMPLATE_CREATE_SUCCESS: u,
+    GUILD_TEMPLATE_SYNC_SUCCESS: u,
+    GUILD_TEMPLATE_RESOLVE_SUCCESS: u,
     GUILD_TEMPLATE_LOAD_FOR_GUILD_SUCCESS: function (e) {
         let { guildTemplates: t } = e;
-        t.forEach((e) => u(e));
+        t.forEach((e) => c(e));
     },
     GUILD_TEMPLATE_RESOLVE_FAILURE: _,
     GUILD_TEMPLATE_DELETE_SUCCESS: _,
@@ -78,4 +78,4 @@ let A = new E(r.h, {
         o = null;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

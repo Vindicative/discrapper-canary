@@ -4,11 +4,11 @@ var n = r(855986),
     l = r(73153),
     o = r(723702),
     a = r(652215),
-    s = r(792996);
+    s = r(146587);
 let u = "webm",
     c = (0, o.j9)() ? "tinywebp" : u,
-    d = !(function (t) {
-        switch (t) {
+    f = !(function (e) {
+        switch (e) {
             case "fixed_height.mp4":
             case "fixed_height_small.mp4":
             case "fixed_width.mp4":
@@ -28,36 +28,36 @@ let u = "webm",
     })(c)
         ? i.TL.IMAGE
         : i.TL.VIDEO,
-    _ = null,
-    f = "",
-    E = "",
-    I = [],
+    d = null,
+    g = "",
+    I = "",
+    _ = [],
     h = [],
-    S = [],
+    E = [],
     m = [];
-function g(t) {
-    return t.replace(/^https?:/, "");
+function p(e) {
+    return e.replace(/^https?:/, "");
 }
-function p(t) {
+function S(e) {
     try {
-        let e = new URL(t).pathname.toLowerCase();
-        if (e.endsWith(".mp4") || e.endsWith(".webm")) return i.TL.VIDEO;
+        let t = new URL(e).pathname.toLowerCase();
+        if (t.endsWith(".mp4") || t.endsWith(".webm")) return i.TL.VIDEO;
     } catch {}
     return i.TL.IMAGE;
 }
-class R extends n.Ay.Store {
+class y extends n.Ay.Store {
     static displayName = "GIFPickerViewStore";
     getAnalyticsID() {
-        return _;
+        return d;
     }
     getQuery() {
-        return f;
+        return g;
     }
     getResultQuery() {
-        return E;
+        return I;
     }
     getResultItems() {
-        return I;
+        return _;
     }
     getTrendingCategories() {
         return h;
@@ -65,56 +65,59 @@ class R extends n.Ay.Store {
     getSelectedFormat() {
         return c;
     }
+    getSelectedFormatType() {
+        return f;
+    }
     getSuggestions() {
-        return S;
+        return E;
     }
     getTrendingSearchTerms() {
         return m;
     }
 }
-let F = new R(l.h, {
-    GIF_PICKER_INITIALIZE: function (t) {
-        _ = t.analyticsID;
+let R = new y(l.h, {
+    GIF_PICKER_INITIALIZE: function (e) {
+        d = e.analyticsID;
     },
-    GIF_PICKER_QUERY: function (t) {
-        "" === (f = t.query) && ((E = ""), (I = []), (S = []));
+    GIF_PICKER_QUERY: function (e) {
+        "" === (g = e.query) && ((I = ""), (_ = []), (E = []));
     },
-    GIF_PICKER_QUERY_SUCCESS: function (t) {
-        if (null != t.query && f === E) return !1;
-        (null != t.query && (E = t.query),
-            (I = t.items.map((t) => {
-                let { width: e, height: r, src: n, gif_src: i, url: l, id: o } = t;
-                return { width: e, height: r, src: g(n), gifSrc: g(i), url: l, id: o, format: d };
+    GIF_PICKER_QUERY_SUCCESS: function (e) {
+        if (null != e.query && g === I) return !1;
+        (null != e.query && (I = e.query),
+            (_ = e.items.map((e) => {
+                let { width: t, height: r, src: n, gif_src: i, url: l, id: o } = e;
+                return { width: t, height: r, src: p(n), gifSrc: p(i), url: l, id: o, format: f };
             })));
     },
-    GIF_PICKER_QUERY_FAILURE: function (t) {
-        let { query: e } = t;
-        if (null == e) return !1;
-        ((E = e), (I = []));
+    GIF_PICKER_QUERY_FAILURE: function (e) {
+        let { query: t } = e;
+        if (null == t) return !1;
+        ((I = t), (_ = []));
     },
-    GIF_PICKER_TRENDING_FETCH_SUCCESS: function (t) {
-        let e = t.trendingCategories;
+    GIF_PICKER_TRENDING_FETCH_SUCCESS: function (e) {
+        let t = e.trendingCategories;
         h = [
-            ...(null != t.trendingGIFPreview
+            ...(null != e.trendingGIFPreview
                 ? [
                       {
                           type: a.dD.TRENDING_GIFS,
                           name: s.intl.string(s.t.H6zNFz),
-                          src: g(t.trendingGIFPreview.src),
-                          format: p(t.trendingGIFPreview.src),
+                          src: p(e.trendingGIFPreview.src),
+                          format: S(e.trendingGIFPreview.src),
                       },
                   ]
                 : []),
-            ...e.map((t) => ({ ...t, src: g(t.src), type: a.dD.TRENDING_CATEGORY, format: p(t.src) })),
+            ...t.map((e) => ({ ...e, src: p(e.src), type: a.dD.TRENDING_CATEGORY, format: S(e.src) })),
         ];
     },
-    GIF_PICKER_SUGGESTIONS_SUCCESS: function (t) {
-        let { items: e } = t;
-        S = e;
+    GIF_PICKER_SUGGESTIONS_SUCCESS: function (e) {
+        let { items: t } = e;
+        E = t;
     },
-    GIF_PICKER_TRENDING_SEARCH_TERMS_SUCCESS: function (t) {
-        let { items: e } = t;
-        m = e;
+    GIF_PICKER_TRENDING_SEARCH_TERMS_SUCCESS: function (e) {
+        let { items: t } = e;
+        m = t;
     },
 });
-r.d(e, {}, { A: F });
+r.d(t, {}, { A: R });

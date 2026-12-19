@@ -2,7 +2,7 @@ var l = e(477900);
 e(582128);
 var i = e(834730),
     a = e(853390),
-    r = e(792996),
+    r = e(146587),
     s = e(767395);
 e.d(
     n,
@@ -18,7 +18,7 @@ e.d(
                 A = c > 0 ? Math.round((d / c) * 100) : 0,
                 x = (0, a.Ar)(d),
                 m = (0, a.Ar)(c),
-                f = r.intl.formatToPlainString(r.t.bnnNER, { elapsed: x, duration: m });
+                g = r.intl.formatToPlainString(r.t.bnnNER, { elapsed: x, duration: m });
             return (0, l.jsxs)("div", {
                 className: s.kL,
                 children: [
@@ -36,7 +36,7 @@ e.d(
                         "aria-valuenow": A,
                         "aria-valuemin": 0,
                         "aria-valuemax": 100,
-                        "aria-valuetext": f,
+                        "aria-valuetext": g,
                         children: (0, l.jsx)("div", { className: s.qB, style: { width: `${100 * u}%` } }),
                     }),
                     (0, l.jsx)(i.E, {

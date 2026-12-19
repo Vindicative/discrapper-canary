@@ -2,7 +2,7 @@ var n = r(582128),
     i = function () {
         ((this.locks = []), (this.listeners = []));
     };
-function o(e, t, r) {
+function a(e, t, r) {
     void 0 === r && (r = !1);
     var n = document.createTreeWalker(e, NodeFilter.SHOW_ELEMENT, {
             acceptNode: function (e) {
@@ -10,11 +10,11 @@ function o(e, t, r) {
             },
         }),
         i = t.compareDocumentPosition(e),
-        o = null;
+        a = null;
     (i & Node.DOCUMENT_POSITION_PRECEDING || r
-        ? (o = n.firstChild())
-        : i & Node.DOCUMENT_POSITION_FOLLOWING && (o = n.lastChild()),
-        (null != o ? o : e).focus());
+        ? (a = n.firstChild())
+        : i & Node.DOCUMENT_POSITION_FOLLOWING && (a = n.lastChild()),
+        (null != a ? a : e).focus());
 }
 ((i.prototype.add = function (e, t) {
     var r = { uid: e, setEnabled: t, enabled: !1 };
@@ -62,7 +62,7 @@ function o(e, t, r) {
             return r(t, e.locks);
         });
     }));
-var a = new i(),
+var o = new i(),
     s = 0,
     l = (0, n.memo)(function () {
         var e,
@@ -72,7 +72,7 @@ var a = new i(),
             (e = t[1]),
             (0, n.useEffect)(
                 function () {
-                    return a.subscribe(e);
+                    return o.subscribe(e);
                 },
                 [e],
             ),
@@ -93,11 +93,11 @@ r.d(
                 l,
                 u = t.returnRef,
                 c = t.disableReturnRef,
-                f = t.attachTo;
-            void 0 === f && (f = document);
-            var d = t.disable,
-                p = f instanceof HTMLElement ? f.ownerDocument : f,
-                h =
+                d = t.attachTo;
+            void 0 === d && (d = document);
+            var f = t.disable,
+                h = d instanceof HTMLElement ? d.ownerDocument : d,
+                p =
                     ((r = (0, n.useState)(function () {
                         return "lock-" + s++;
                     })[0]),
@@ -105,11 +105,11 @@ r.d(
                     (0, n.useLayoutEffect)(
                         function () {
                             return (
-                                a.add(r, function (e) {
+                                o.add(r, function (e) {
                                     return (i.current = e);
                                 }),
                                 function () {
-                                    return a.remove(r);
+                                    return o.remove(r);
                                 }
                             );
                         },
@@ -118,50 +118,50 @@ r.d(
                     i);
             ((0, n.useEffect)(
                 function () {
-                    d && (h.current = !1);
+                    f && (p.current = !1);
                 },
-                [d, h],
+                [f, p],
             ),
                 (0, n.useLayoutEffect)(
                     function () {
                         var t = e.current;
                         function r(t) {
                             requestAnimationFrame(function () {
-                                if (h.current) {
+                                if (p.current) {
                                     var r = e.current;
                                     if (null != r) {
-                                        var n = t.target || p.body;
-                                        r.contains(n) || (t.preventDefault(), t.stopImmediatePropagation(), o(r, n));
+                                        var n = t.target || h.body;
+                                        r.contains(n) || (t.preventDefault(), t.stopImmediatePropagation(), a(r, n));
                                     }
                                 }
                             });
                         }
                         function n(t) {
-                            if (h.current) {
+                            if (p.current) {
                                 var r = e.current;
                                 if (null != r) {
-                                    (null != t.relatedTarget && t.relatedTarget !== p.body) ||
+                                    (null != t.relatedTarget && t.relatedTarget !== h.body) ||
                                         (t.preventDefault(), r.focus());
-                                    var n = t.target || p.body;
-                                    r.contains(n) || o(r, n);
+                                    var n = t.target || h.body;
+                                    r.contains(n) || a(r, n);
                                 }
                             }
                         }
                         return (
                             null == t ||
-                                null == p.activeElement ||
-                                t.contains(p.activeElement) ||
+                                null == h.activeElement ||
+                                t.contains(h.activeElement) ||
                                 null != t.querySelector("[autofocus]") ||
-                                o(t, p.activeElement, !0),
-                            f.addEventListener("focusin", r, { capture: !0 }),
-                            f.addEventListener("focusout", n, { capture: !0 }),
+                                a(t, h.activeElement, !0),
+                            d.addEventListener("focusin", r, { capture: !0 }),
+                            d.addEventListener("focusout", n, { capture: !0 }),
                             function () {
-                                (f.removeEventListener("focusin", r, { capture: !0 }),
-                                    f.removeEventListener("focusout", n, { capture: !0 }));
+                                (d.removeEventListener("focusin", r, { capture: !0 }),
+                                    d.removeEventListener("focusout", n, { capture: !0 }));
                             }
                         );
                     },
-                    [f, p, e, h],
+                    [d, h, e, p],
                 ),
                 (l = (0, n.useRef)(document.activeElement)),
                 (0, n.useLayoutEffect)(function () {
@@ -176,6 +176,6 @@ r.d(
                 }, []));
         },
         Ut: l,
-        rx: a,
+        rx: o,
     },
 );

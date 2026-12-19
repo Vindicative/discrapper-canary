@@ -2,261 +2,324 @@
 var i = n(855986),
     r = n(73153),
     a = n(283047),
-    s = n(340344),
-    l = n(650048),
-    o = n(309010),
-    d = n(967198),
-    c = n(287809),
-    u = n(20517),
-    _ = n(858760),
-    E = n(652215),
-    A = n(746080);
-function f() {
-    return c.default.getCurrentUser()?.isStaff() === !0 ? 25 : 9;
+    s = n(598476),
+    l = n(976860),
+    o = n(46653),
+    d = n(650048),
+    u = n(309010),
+    c = n(967198),
+    _ = n(287809),
+    E = n(20517),
+    f = n(858760),
+    A = n(652215),
+    h = n(746080);
+function I() {
+    return _.default.getCurrentUser()?.isStaff() === !0 ? 25 : 9;
 }
-let h = [],
-    I = null,
-    p = null,
-    m = 1,
+let p = [],
+    m = null,
     g = null,
-    T = null,
-    S = !1,
-    N = !1,
+    T = 1,
+    S = null,
+    N = null,
     C = !1,
-    O = [],
-    R = new Set(),
-    L = null,
+    O = !1,
+    R = !1,
     y = [],
-    D = new a.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 10 });
-function b() {
-    let e = new Set(D.frequently);
-    for (let t of Object.keys(D.usageHistory)) e.has(t) || delete D.usageHistory[t];
+    L = new Set(),
+    b = null,
+    D = new Map(),
+    v = [],
+    P = new a.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 10 });
+function M() {
+    let e = new Set(P.frequently);
+    for (let t of Object.keys(P.usageHistory)) e.has(t) || delete P.usageHistory[t];
 }
-function v(e) {
+function U(e) {
     var t;
-    return "route" === e.kind && e.routePath === E.BVt.FRIENDS
-        ? (R.add(e.id), !1)
-        : (R.delete(e.id),
-          !("channel" !== e.kind || (0, A.jq)(e.channelId)) &&
-              ((t = e.channelId), D.track(t), b(), (O = O.filter((e) => e.channelId !== t)), !0));
+    return "route" === e.kind && e.routePath === A.BVt.FRIENDS
+        ? (L.add(e.id), !1)
+        : (L.delete(e.id),
+          !("channel" !== e.kind || (0, h.jq)(e.channelId)) &&
+              ((t = e.channelId), P.track(t), M(), G({ kind: "channel", channelId: t, guildId: null }), !0));
 }
-function P(e) {
+function w(e) {
     return (t) => {
         let n = !1 !== e(t),
-            i = h.find((e) => e.id === I),
-            r = null != i && R.has(i.id) && v(i);
+            i = p.find((e) => e.id === m),
+            r = null != i && L.has(i.id) && U(i);
         return n || r;
     };
 }
-function M(e) {
-    if ((R.delete(e.id), "channel" !== e.kind)) return;
-    let { channelId: t, guildId: n } = e;
-    O = [{ channelId: t, guildId: n, closedAt: Date.now() }, ...O.filter((e) => e.channelId !== t)].slice(0, 10);
-}
-function U(e) {
-    null != p && (e.has(p.tabId) || e.has(p.openerId)) && (p = null);
-}
-function w() {
-    (null != I && p?.tabId === I && R.has(I)) || (p = null);
-}
 function G(e) {
-    h = h.map((t) => {
-        if (t.id !== I) return t;
-        let n = [...t.entries.slice(0, t.index + 1), e].slice(-50);
-        return k(t, e, n, n.length - 1);
-    });
+    y = y.filter((t) => !(0, E.Pp)(t.location, e));
 }
-function x(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : I,
-        n = null != t ? (h.find((e) => e.id === t) ?? h.find((e) => e.id === I)) : void 0,
-        i = null != n ? n.entries.slice(Math.max(0, n.index - 10), n.index + 1).map((e) => ({ ...e })) : [],
-        r = i.at(-1),
-        a = null != r && (0, u.Pp)(r, e) ? i : [...i, e].slice(-11);
-    return { id: String(m++), ...e, pinned: !1, entries: a, index: a.length - 1 };
+function x(e, t) {
+    L.delete(e.id);
+    let n = X(e);
+    (G(n), (y = [{ location: n, index: t, pinned: e.pinned }, ...y].slice(0, 10)));
 }
-function k(e, t, n, i) {
-    return { id: e.id, pinned: !0 === e.pinned, ...t, entries: n, index: i };
+function k(e) {
+    null != g && (e.has(g.tabId) || e.has(g.openerId)) && (g = null);
 }
-function F(e) {
-    h = W(h.map((t) => (t.id === e ? { ...t, pinned: !1 } : t)));
+function F() {
+    (null != m && g?.tabId === m && L.has(m)) || (g = null);
 }
 function B(e) {
-    let t = x(e);
-    ((h = [t]), (I = t.id));
+    p = p.map((t) => {
+        if (t.id !== m) return t;
+        let n = [...t.entries.slice(0, t.index + 1), e].slice(-50);
+        return H(t, e, n, n.length - 1);
+    });
 }
-function V() {
-    let e = (0, u.rv)(window.location);
-    if (null != e) return e;
-    let t = o.Ay.getCurrentlySelectedChannelId();
-    return null == t || (0, A.jq)(t) ? null : { kind: "channel", channelId: t, guildId: d.A.getGuildId() ?? null };
+function V(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m,
+        n = null != t ? (p.find((e) => e.id === t) ?? p.find((e) => e.id === m)) : void 0,
+        i = null != n ? n.entries.slice(Math.max(0, n.index - 10), n.index + 1).map((e) => ({ ...e })) : [],
+        r = i.at(-1),
+        a = null != r && (0, E.Pp)(r, e) ? i : [...i, e].slice(-11);
+    return { id: String(T++), ...e, pinned: !1, entries: a, index: a.length - 1 };
 }
-function H(e, t) {
-    let n = h.findIndex((t) => t.id === e);
-    return -1 === n ? [] : h.filter((e, i) => !e.pinned && i !== n && ("all" === t || i > n));
+function H(e, t, n, i) {
+    return { id: e.id, pinned: !0 === e.pinned, ...t, entries: n, index: i };
 }
 function j(e) {
+    p = q(p.map((t) => (t.id === e ? { ...t, pinned: !1 } : t)));
+}
+function W(e) {
+    let t = V(e);
+    ((p = [t]), (m = t.id));
+}
+function Y() {
+    let e = (0, E.rv)(window.location);
+    if (null != e) return e;
+    let t = u.Ay.getCurrentlySelectedChannelId();
+    return null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: c.A.getGuildId() ?? null };
+}
+function K(e) {
+    return `tab:${e}:`;
+}
+function $(e) {
+    let t = [...e].map(K);
+    for (let e of D.keys()) t.some((t) => e.startsWith(t)) && D.delete(e);
+}
+function z(e, t) {
+    let n = p.findIndex((t) => t.id === e);
+    return -1 === n ? [] : p.filter((e, i) => !e.pinned && i !== n && ("all" === t || i > n));
+}
+function X(e) {
     return "route" === e.kind
         ? { kind: "route", routePath: e.routePath, routeLabel: e.routeLabel }
         : { kind: "channel", channelId: e.channelId, guildId: e.guildId };
 }
-function W(e) {
+function q(e) {
     return [...e.filter((e) => e.pinned), ...e.filter((e) => !e.pinned)];
 }
-function Y(e) {
-    if (!C || ((g = null), (T = null), null == e)) return !1;
-    if (0 === h.length) return B(e);
-    let t = h.find((e) => e.id === I);
-    if (null == t || (0, u.Pp)(t, e)) return !1;
-    if ((w(), t.pinned)) {
-        let t = h.find((t) => (0, u.Pp)(t, e));
+function Q(e) {
+    if (!R || ((S = null), (N = null), null == e)) return !1;
+    if (0 === p.length) return W(e);
+    let t = p.find((e) => e.id === m);
+    if (null == t || (0, E.Pp)(t, e)) return !1;
+    let n = J(t, e);
+    if (null != n) return Z(n);
+    if ((F(), t.pinned)) {
+        let t = p.find((t) => (0, E.Pp)(t, e));
         if (null != t) {
-            ((T = t.id), (I = t.id));
+            ((N = t.id), (m = t.id));
             return;
         }
-        if (h.length >= f() && null != I) {
-            ((g = I), F(I), G(e));
+        if (p.length >= I() && null != m) {
+            ((S = m), j(m), B(e));
             return;
         }
-        let n = x(e);
-        ((h = [...h, n]), null != I && (p = { tabId: n.id, openerId: I, survivesSwitchToOpener: !0 }), (I = n.id));
+        let n = V(e);
+        ((p = [...p, n]), null != m && (g = { tabId: n.id, openerId: m, survivesSwitchToOpener: !0 }), (m = n.id));
         return;
     }
-    G(e);
+    B(e);
 }
-function K(e) {
-    let t = h.find((e) => e.id === I);
-    if (!C || null == t) return !1;
+function J(e, t) {
+    if ("POP" !== (0, l.JK)().action || (0, E.Pp)(e, t)) return null;
+    for (let n of [-1, 1]) {
+        let i = e.entries[e.index + n];
+        if (null != i && (0, E.Pp)(i, t)) return n;
+    }
+    return null;
+}
+function Z(e) {
+    let t = p.find((e) => e.id === m);
+    if (!R || null == t) return !1;
     let n = t.index + e,
         i = t.entries[n];
     if (null == i) return !1;
-    (w(), (h = h.map((e) => (e.id === I ? k(e, i, e.entries, n) : e))));
+    (F(), (p = p.map((e) => (e.id === m ? H(e, i, e.entries, n) : e))));
 }
-function $() {
+function ee() {
     let e;
-    if (!N) {
-        N = !0;
-        let e = z();
+    if (!O) {
+        O = !0;
+        let e = en();
         return (
             (function () {
-                let e = V() ?? (0, u.rv)({ pathname: l.A.defaultRoute });
+                if (performance.getEntriesByType("navigation")[0]?.type === "reload" && p.some((e) => e.id === m))
+                    return !1 !== Q(Y());
+                if (window.location.pathname === A.BVt.APP && p.length > 1 && p.some((e) => e.id === m)) return !1;
+                let e = Y() ?? (0, E.rv)({ pathname: d.A.defaultRoute });
                 if (null == e) return !1;
-                let t = h.at(-1);
-                if (null == t || (t.pinned && h.length < f())) {
-                    let t = x(e, null);
-                    return ((h = [...h, t]), (I = t.id), !0);
+                let t = p.at(-1);
+                if (null == t || (t.pinned && p.length < I())) {
+                    let t = V(e, null);
+                    return ((p = [...p, t]), (m = t.id), !0);
                 }
-                return ((I = t.id), t.pinned && F(t.id), (0, u.Pp)(t, e) || G(e), !0);
+                return ((m = t.id), t.pinned && j(t.id), (0, E.Pp)(t, e) || B(e), !0);
             })() || e
         );
     }
-    return 0 === h.length ? null != (e = V()) && (B(e), !0) : z();
+    return 0 === p.length ? null != (e = Y()) && (W(e), !0) : en();
 }
-function X(e) {
-    let t = (0, _.Z6)(e);
-    return t !== C && ((C = t) && S && $(), !0);
+function et(e) {
+    let t = (0, f.Z6)(e);
+    return t !== R && ((R = t) && C && ee(), !0);
 }
-function z() {
-    let e = h.length - f();
+function en() {
+    let e = p.length - I();
     if (e <= 0) return !1;
     let t = new Set(
-        h
-            .filter((e) => e.id !== I)
+        p
+            .filter((e) => e.id !== m)
             .slice(-e)
             .map((e) => e.id),
     );
-    return ((h = h.filter((e) => !t.has(e.id))), U(t), !0);
+    return ((p = p.filter((e) => !t.has(e.id))), k(t), !0);
 }
-function q(e) {
+function ei(e) {
     let { channel: t } = e;
-    if (!C) return !1;
-    let n = (e) => "channel" === e.kind && e.channelId === t.id && e.id !== I;
-    if (!h.some(n)) return !1;
-    (U(new Set(h.filter(n).map((e) => e.id))), (h = h.filter((e) => !n(e))));
+    if (!R) return !1;
+    let n = (e) => "channel" === e.kind && e.channelId === t.id && e.id !== m;
+    if (!p.some(n)) return !1;
+    let i = new Set(p.filter(n).map((e) => e.id));
+    (k(i), $(i), (p = p.filter((e) => !n(e))));
 }
-class Q extends i.Ay.PersistedStore {
+let er = {},
+    ea = null;
+function es() {
+    let e = {};
+    for (let [t, { totalUses: n, recentUses: i }] of Object.entries(P.usageHistory))
+        e[t] = { totalUses: n, recentUses: i };
+    return { tabs: p, activeTabId: m, openedChannels: e };
+}
+function el(e) {
+    (null != ea && (er = { ...er, [ea]: es() }), (ea = e));
+    let t = null != e ? er[e] : null;
+    ((p = q(
+        (t?.tabs ?? []).map((e) =>
+            (function (e) {
+                if (!Array.isArray(e.entries) || e.entries.length <= 50) return e;
+                let t = Math.min(Math.max(e.index, 0), e.entries.length - 1),
+                    n = Math.min(t, e.entries.length - 50);
+                return { ...e, entries: e.entries.slice(n, n + 50), index: t - n };
+            })(H(e, X(e), e.entries, e.index)),
+        ),
+    )),
+        (m = t?.activeTabId ?? null),
+        (T =
+            p.reduce((e, t) => {
+                let n = Number(t.id);
+                return Number.isFinite(n) && n > e ? n : e;
+            }, 0) + 1),
+        null == m || p.some((e) => e.id === m) || (m = p[0]?.id ?? null),
+        (g = null),
+        (L = new Set()),
+        (y = []),
+        D.clear(),
+        P.overwriteHistory(
+            (function (e) {
+                let t = {};
+                if (null == e || "object" != typeof e) return t;
+                for (let [n, i] of Object.entries(e)) {
+                    let e = Array.isArray(i?.recentUses)
+                        ? i.recentUses.filter((e) => "number" == typeof e && e > 0)
+                        : [];
+                    "number" == typeof i?.totalUses &&
+                        0 !== e.length &&
+                        (t[n] = { totalUses: i.totalUses, recentUses: e, frecency: -1, score: 0 });
+                }
+                return t;
+            })(t?.openedChannels),
+        ),
+        M(),
+        (O = !1));
+}
+function eo(e) {
+    if (!(e in er)) return !1;
+    let { [e]: t, ...n } = er;
+    return ((er = n), !0);
+}
+class ed extends i.Ay.PersistedStore {
     static displayName = "ChannelTabsStore";
     static persistKey = "ChannelTabsStore";
-    static migrations = [(e) => ({ tabs: [], activeTabId: null, enabled: e?.enabled ?? !1 })];
+    static migrations = [
+        (e) => ({ tabs: [], activeTabId: null, enabled: e?.enabled ?? !1 }),
+        (e) => {
+            let t = o.default.getId();
+            return null == e || null == t ? {} : { [t]: e };
+        },
+    ];
     initialize(e) {
-        (this.waitFor(s.A, l.A, o.Ay, d.A, c.default),
-            this.syncWith([s.A], () => X("ChannelTabsStore.syncWith")),
-            (h = W(
-                (e?.tabs ?? []).map((e) =>
-                    (function (e) {
-                        if (!Array.isArray(e.entries) || e.entries.length <= 50) return e;
-                        let t = Math.min(Math.max(e.index, 0), e.entries.length - 1),
-                            n = Math.min(t, e.entries.length - 50);
-                        return { ...e, entries: e.entries.slice(n, n + 50), index: t - n };
-                    })(k(e, j(e), e.entries, e.index)),
-                ),
-            )),
-            (I = e?.activeTabId ?? null),
-            (m =
-                h.reduce((e, t) => {
-                    let n = Number(t.id);
-                    return Number.isFinite(n) && n > e ? n : e;
-                }, 0) + 1),
-            null == I || h.some((e) => e.id === I) || (I = h[0]?.id ?? null),
-            D.overwriteHistory(
-                (function (e) {
-                    let t = {};
-                    if (null == e || "object" != typeof e) return t;
-                    for (let [n, i] of Object.entries(e)) {
-                        let e = Array.isArray(i?.recentUses)
-                            ? i.recentUses.filter((e) => "number" == typeof e && e > 0)
-                            : [];
-                        "number" == typeof i?.totalUses &&
-                            0 !== e.length &&
-                            (t[n] = { totalUses: i.totalUses, recentUses: e, frecency: -1, score: 0 });
-                    }
-                    return t;
-                })(e?.openedChannels),
-            ),
-            b(),
-            X("ChannelTabsStore.initialize"));
+        (this.waitFor(s.A, o.default, d.A, u.Ay, c.A, _.default),
+            this.syncWith([s.A], () => et("ChannelTabsStore.syncWith")),
+            (er = e ?? {}),
+            (ea = null),
+            el(o.default.getId()),
+            et("ChannelTabsStore.initialize"));
     }
     getState() {
-        let e = {};
-        for (let [t, { totalUses: n, recentUses: i }] of Object.entries(D.usageHistory))
-            e[t] = { totalUses: n, recentUses: i };
-        return { tabs: h, activeTabId: I, openedChannels: e };
+        return null == ea ? er : { ...er, [ea]: es() };
     }
     getTabs() {
-        return h;
+        return p;
     }
     getActiveTabId() {
-        return I;
+        return m;
     }
     getActiveTab() {
-        return h.find((e) => e.id === I) ?? null;
+        return p.find((e) => e.id === m) ?? null;
     }
     getTabUnpinnedAtLimit() {
-        return h.find((e) => e.id === g) ?? null;
+        return p.find((e) => e.id === S) ?? null;
     }
     getTabRefocusedFromPinned() {
-        return h.find((e) => e.id === T) ?? null;
+        return p.find((e) => e.id === N) ?? null;
     }
     getOtherTabsToClose(e, t) {
-        return H(e, t);
+        return z(e, t);
     }
     getCloseOtherTabsCount(e) {
-        return H(e, "all").length;
+        return z(e, "all").length;
     }
     getCloseTabsToRightCount(e) {
-        return H(e, "right").length;
+        return z(e, "right").length;
     }
     getRecentlyClosed() {
-        return O;
+        return y;
     }
     getFrequentlyOpenedChannelIds() {
-        let e = D.frequently;
-        return (e !== L && ((L = e), (y = e.filter((e) => (D.usageHistory[e]?.totalUses ?? 0) >= 2))), y);
+        let e = P.frequently;
+        return (e !== b && ((b = e), (v = e.filter((e) => (P.usageHistory[e]?.totalUses ?? 0) >= 2))), v);
+    }
+    getAppStartRoute() {
+        let e = R && p.length > 1 ? this.getActiveTab() : null;
+        return null == e
+            ? null
+            : "route" === e.kind
+              ? { path: e.routePath, isPage: !0 }
+              : { path: A.BVt.CHANNEL(e.guildId ?? A.ME, e.channelId), isPage: !1 };
     }
     getMaxTabs() {
-        return f();
+        return I();
     }
     isAtMaxTabs() {
-        return h.length >= f();
+        return p.length >= I();
     }
     canGoBackInActiveTab() {
         let e = this.getActiveTab();
@@ -266,16 +329,28 @@ class Q extends i.Ay.PersistedStore {
         let e = this.getActiveTab();
         return null != e && e.index < e.entries.length - 1;
     }
+    getScrollPositionKey(e, t) {
+        let n = R ? this.getActiveTab() : null,
+            i = null != n ? `${K(n.id)}${n.index}:${e}` : `page:${e}`;
+        return `${i}:${t}`;
+    }
+    getSavedScrollPosition(e) {
+        return D.get(e);
+    }
 }
-let J = new Q(r.h, {
+let eu = new ed(r.h, {
     CHANNEL_TABS_OPEN: function (e) {
-        if (!C || h.length >= f()) return !1;
-        let t = x(j(e.location), void 0 === e.sourceTabId ? I : e.sourceTabId);
-        ((h = [...h, t]),
-            null == I
-                ? (I = t.id)
-                : !0 !== e.background && ((p = { tabId: t.id, openerId: I, survivesSwitchToOpener: !1 }), (I = t.id)),
-            v(t));
+        if (!R || p.length >= I()) return !1;
+        let t = !0 === e.pinned,
+            n = { ...V(X(e.location), void 0 === e.sourceTabId ? m : e.sourceTabId), pinned: t },
+            i = p.filter((e) => e.pinned).length,
+            r = t ? Math.min(e.index ?? i, i) : Math.max(i, Math.min(e.index ?? p.length, p.length));
+        ((p = [...p.slice(0, r), n, ...p.slice(r)]),
+            G(n),
+            null == m
+                ? (m = n.id)
+                : !0 !== e.background && ((g = { tabId: n.id, openerId: m, survivesSwitchToOpener: !1 }), (m = n.id)),
+            U(n));
     },
     CHANNEL_TABS_CLOSE: function (e) {
         var t;
@@ -283,73 +358,118 @@ let J = new Q(r.h, {
             i,
             r,
             { tabId: a } = e;
-        if (!C) return !1;
-        let s = h.findIndex((e) => e.id === a);
-        if (-1 === s || 1 === h.length) return !1;
-        let l = h[s];
-        (l.id === I &&
-            (I = ((n = h[(t = s)].id),
-            (i = p?.tabId === n ? p.openerId : p?.openerId === n ? p.tabId : null),
-            (r = [...h.slice(t + 1), ...h.slice(0, t).reverse()]).find((e) => e.id === i) ?? r[0]).id),
-            (h = h.filter((e) => e.id !== a)),
-            U(new Set([a])),
-            M(l));
+        if (!R) return !1;
+        let s = p.findIndex((e) => e.id === a);
+        if (-1 === s || 1 === p.length) return !1;
+        let l = p[s];
+        (l.id === m &&
+            (m = ((n = p[(t = s)].id),
+            (i = g?.tabId === n ? g.openerId : g?.openerId === n ? g.tabId : null),
+            (r = [...p.slice(t + 1), ...p.slice(0, t).reverse()]).find((e) => e.id === i) ?? r[0]).id),
+            (p = p.filter((e) => e.id !== a)),
+            k(new Set([a])),
+            $(new Set([a])),
+            x(l, s));
     },
     CHANNEL_TABS_CLOSE_OTHERS: function (e) {
-        let { tabId: t, mode: n } = e,
-            i = H(t, n);
+        let { tabId: t, mode: n } = e;
+        if (!R) return !1;
+        let i = z(t, n);
         if (0 === i.length) return !1;
-        let r = new Set(i.map((e) => e.id));
-        (null != I && r.has(I) && (I = t), (h = h.filter((e) => !r.has(e.id))), U(r), i.reverse().forEach(M));
+        let r = new Set(i.map((e) => e.id)),
+            a = new Map(p.map((e, t) => [e.id, t]));
+        (null != m && r.has(m) && (m = t),
+            (p = p.filter((e) => !r.has(e.id))),
+            k(r),
+            $(r),
+            i.reverse().forEach((e) => x(e, a.get(e.id) ?? p.length)));
     },
     CHANNEL_TABS_SET_ACTIVE: function (e) {
         let { tabId: t } = e;
-        if (!C || I === t || null == h.find((e) => e.id === t)) return !1;
-        if (null != p) {
-            let e = I === p.tabId;
-            ((e ? t === p.openerId : I === p.openerId && t === p.tabId) && (!e || p.survivesSwitchToOpener)) ||
-                (p = null);
+        if (!R || m === t || null == p.find((e) => e.id === t)) return !1;
+        if (null != g) {
+            let e = m === g.tabId;
+            ((e ? t === g.openerId : m === g.openerId && t === g.tabId) && (!e || g.survivesSwitchToOpener)) ||
+                (g = null);
         }
-        I = t;
+        m = t;
     },
     CHANNEL_TABS_MOVE: function (e) {
         let { tabId: t, toIndex: n } = e;
-        if (!C) return !1;
-        let i = h.findIndex((e) => e.id === t);
+        if (!R) return !1;
+        let i = p.findIndex((e) => e.id === t);
         if (-1 === i) return !1;
-        let r = h.filter((e) => e.pinned).length,
-            [a, s] = h[i].pinned ? [0, r - 1] : [r, h.length - 1],
+        let r = p.filter((e) => e.pinned).length,
+            [a, s] = p[i].pinned ? [0, r - 1] : [r, p.length - 1],
             l = Math.max(a, Math.min(n, s));
         if (i === l) return !1;
-        let o = [...h],
+        let o = [...p],
             [d] = o.splice(i, 1);
-        (o.splice(l, 0, d), (h = o));
+        (o.splice(l, 0, d), (p = o));
     },
     CHANNEL_TABS_SET_PINNED: function (e) {
         let { tabId: t, pinned: n } = e,
-            i = h.find((e) => e.id === t);
-        if (!C || null == i || i.pinned === n) return !1;
-        let r = h.filter((e) => e.id !== i.id),
+            i = p.find((e) => e.id === t);
+        if (!R || null == i || i.pinned === n) return !1;
+        let r = p.filter((e) => e.id !== i.id),
             a = r.filter((e) => e.pinned).length;
-        h = [...r.slice(0, a), { ...i, pinned: n }, ...r.slice(a)];
+        p = [...r.slice(0, a), { ...i, pinned: n }, ...r.slice(a)];
     },
-    CHANNEL_TABS_BACK: P(() => K(-1)),
-    CHANNEL_TABS_FORWARD: P(() => K(1)),
-    CHANNEL_TABS_NAVIGATE_ROUTE: P(function (e) {
-        let { routePath: t, routeLabel: n } = e;
-        return Y({ kind: "route", routePath: t, routeLabel: n });
+    CHANNEL_TABS_SAVE_SCROLL_POSITION: function (e) {
+        let { key: t, scrollTop: n } = e;
+        return (D.delete(t), D.set(t, n), D.size > 200 && D.delete(D.keys().next().value), !1);
+    },
+    CHANNEL_TABS_BACK: w(() => Z(-1)),
+    CHANNEL_TABS_FORWARD: w(() => Z(1)),
+    CHANNEL_TABS_NAVIGATE_ROUTE: w(function (e) {
+        var t;
+        let n,
+            i,
+            { routePath: r, routeLabel: a, replace: s } = e;
+        if (!R) return !1;
+        ((S = null), (N = null));
+        let l = { kind: "route", routePath: r, routeLabel: a },
+            o = p.find((e) => e.id === m);
+        if (null == o || "route" !== o.kind) return Q(l);
+        let d = J(o, l);
+        if (null != d) return Z(d);
+        if (
+            !(
+                s ||
+                (o.pinned &&
+                    ((t = o.routePath),
+                    (n = (0, E.aZ)(t)),
+                    (i = (0, E.aZ)(r)),
+                    "other" !== n.page && n.page === i.page && n.guildId === i.guildId))
+            )
+        )
+            return Q(l);
+        if ((0, E.Pp)(o, l)) return !1;
+        if (s) {
+            let e = o.entries.map((e, t) => (t === o.index ? l : e));
+            p = p.map((t) => (t.id === m ? H(t, l, e, o.index) : t));
+        } else (F(), B(l));
     }),
-    CHANNEL_SELECT: P(function (e) {
+    CHANNEL_SELECT: w(function (e) {
         let { channelId: t, guildId: n } = e;
-        return Y(null == t || (0, A.jq)(t) ? null : { kind: "channel", channelId: t, guildId: n ?? null });
+        return Q(null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: n ?? null });
     }),
-    CHANNEL_DELETE: q,
+    CHANNEL_DELETE: ei,
     CONNECTION_OPEN: function () {
-        return ((S = !0), !!X("ChannelTabsStore.handleConnectionOpen") || (C && $()));
+        C = !0;
+        let e = o.default.getId(),
+            t = e !== ea;
+        return (t && el(e), !!et("ChannelTabsStore.handleConnectionOpen") || (R && ee()) || t);
     },
-    THREAD_DELETE: q,
-    LOGOUT: function () {
-        ((h = []), (I = null), (p = null), (R = new Set()), (O = []), D.overwriteHistory({}));
+    THREAD_DELETE: ei,
+    LOGOUT: function (e) {
+        let { isSwitchingAccount: t } = e,
+            n = ea;
+        (el(null), !0 !== t && null != n && eo(n));
+    },
+    MULTI_ACCOUNT_REMOVE_ACCOUNT: (e) => {
+        let { userId: t } = e;
+        return eo(t);
     },
 });
-n.d(t, {}, { A: J });
+n.d(t, {}, { A: eu });

@@ -1,214 +1,230 @@
-(r.r(t), r.d(t, { Search: () => ti, default: () => tc }));
-var l,
-    n = r(477900),
-    s = r(582128),
-    a = r(64015),
-    o = r.n(a),
-    i = r(855986),
-    c = r(192308),
-    u = r(775602),
-    d = r(138298),
-    h = r(799704),
-    f = r(734057),
-    g = r(71393),
-    m = r(309010),
-    x = r(256796),
-    p = r(517381),
-    S = r(822382),
-    y = r(902008),
-    A = r(617713),
-    b = r(616252),
-    E = r(753806),
-    I = r(775427),
-    R = r(145331);
-r(321073);
-var T = r(503698),
-    j = r.n(T),
-    C = r(719442),
-    v = r(235599),
-    L = r(765178),
-    N = r(265872),
-    _ = r(559106),
-    F = r(884496),
-    O = r(955572),
-    k = r(915089),
-    M = r(188567),
-    P = r(224467),
-    W = r(65600),
-    w = r(536637),
-    H = r.n(w),
-    D = r(95362),
-    Q = r(939538),
-    z = r(692986),
-    $ = r(783977),
-    q = r(834730),
-    G = r(7689),
-    U = r(778712),
-    B = r(809291),
-    Y = r(705912),
-    K = r(133986),
-    Z = r(894880),
-    V = r(624018),
-    X = r(351906),
-    J = r(5990),
-    ee = r(939249),
-    et = r(676068);
+(l.r(t), l.d(t, { Search: () => tc, default: () => tu }));
+var r,
+    n = l(477900),
+    s = l(582128),
+    a = l(500764),
+    i = l.n(a),
+    o = l(855986),
+    c = l(192308),
+    u = l(775602),
+    d = l(138298),
+    h = l(799704),
+    f = l(734057),
+    g = l(71393),
+    m = l(309010),
+    x = l(256796),
+    p = l(517381),
+    S = l(822382),
+    y = l(902008),
+    A = l(844902),
+    E = l(616252),
+    b = l(753806),
+    I = l(775427),
+    R = l(369013);
+l(321073);
+var T = l(503698),
+    j = l.n(T),
+    C = l(719442),
+    L = l(235599),
+    v = l(765178),
+    _ = l(265872),
+    N = l(559106),
+    F = l(884496),
+    O = l(955572),
+    M = l(915089),
+    k = l(203982),
+    P = l(224467),
+    W = l(65600),
+    w = l(536637),
+    H = l.n(w),
+    D = l(95362),
+    Q = l(939538),
+    z = l(692986),
+    G = l(783977),
+    $ = l(834730),
+    q = l(7689),
+    U = l(778712),
+    B = l(809291),
+    Y = l(705912),
+    K = l(911605),
+    Z = l(672499),
+    V = l(624018),
+    X = l(351906),
+    J = l(5990),
+    ee = l(939249),
+    et = l(721430),
+    el = l(676068);
 function er(e) {
-    let { icon: t, label: r, sublabel: l, onClick: s, itemProps: a } = e;
+    let { icon: t, label: l, sublabel: r, onClick: s, itemProps: a } = e;
     return (0, n.jsx)(ee.D, {
-        className: et.DB,
+        className: j()(el.DB, et.u),
         onClick: s,
         ...a,
         children: (0, n.jsxs)("div", {
-            className: et.AS,
-            children: [t, null == l ? r : (0, n.jsxs)("div", { children: [r, l] })],
+            className: el.AS,
+            children: [t, null == r ? l : (0, n.jsxs)("div", { children: [l, r] })],
         }),
     });
 }
-var el = r(866665),
-    en = r(241326),
-    es = r(97808),
-    ea = r(276293),
-    eo = r(950305),
-    ei = r(935063),
-    ec = r(114212),
-    eu = r(967198),
-    ed = r(287809),
-    eh = r(562153),
-    ef = r(315059),
-    eg = r(121806),
-    em = r(988665),
-    ex = r(652215),
-    ep = r(792996);
-function eS(e, t) {
+var en = l(866665),
+    es = l(241326),
+    ea = l(97808),
+    ei = l(276293),
+    eo = l(950305),
+    ec = l(935063),
+    eu = l(114212),
+    ed = l(967198),
+    eh = l(287809),
+    ef = l(562153),
+    eg = l(315059),
+    em = l(121806),
+    ex = l(988665),
+    ep = l(652215),
+    eS = l(146587);
+function ey(e, t) {
     return { type: e, data: t };
 }
-function ey(e) {
+function eA(e) {
     switch (e) {
-        case ex.x2k.HISTORY:
-            return ep.intl.string(ep.t.tSZd5c);
-        case ex.LWr.FILTER_FROM:
-            return ep.intl.string(ep.t.catERA);
-        case ex.LWr.FILTER_MENTIONS:
-            return ep.intl.string(ep.t["l3K4B/"]);
-        case ex.LWr.FILTER_IN:
-            return ep.intl.string(ep.t.vHyCgl);
-        case ex.LWr.FILTER_HAS:
-            return ep.intl.string(ep.t.IC7gHM);
+        case ep.x2k.HISTORY:
+            return eS.intl.string(eS.t.tSZd5c);
+        case ep.LWr.FILTER_FROM:
+            return eS.intl.string(eS.t.catERA);
+        case ep.LWr.FILTER_MENTIONS:
+            return eS.intl.string(eS.t["l3K4B/"]);
+        case ep.LWr.FILTER_IN:
+            return eS.intl.string(eS.t.vHyCgl);
+        case ep.LWr.FILTER_HAS:
+            return eS.intl.string(eS.t.IC7gHM);
+        case ep.LWr.FILTER_PINNED:
+            return eS.intl.string(eS.t["3O97d7"]);
+        case ep.LWr.FILTER_AUTHOR_TYPE:
+            return eS.intl.string(eS.t.PRnhjj);
         default:
             return "";
     }
 }
-function eA(e) {
-    let { modeType: t, result: r, group: l } = e,
-        { text: n, channel: s, group: a } = r,
-        o = n;
-    if ((null != s && (o = (0, S.TZ)(o)), t === ex.o$q.FILTER_ALL)) {
-        let e = P.Ay[a ?? l];
-        e?.key != null && e?.key !== "" && (o = `${e.key} ${o}`);
-    }
-    return o;
-}
-var eb = r(768570);
 function eE(e) {
-    let { icon: t, label: r, sublabel: l, onSelect: s, navId: a, index: o, selected: i } = e;
+    let { modeType: t, result: l, group: r } = e,
+        { text: n, channel: s, group: a } = l,
+        i = n;
+    if ((null != s && (i = (0, S.TZ)(i)), t === ep.o$q.FILTER_ALL)) {
+        let e = P.Ay[a ?? r];
+        e?.key != null && e?.key !== "" && (i = `${e.key} ${i}`);
+    }
+    return i;
+}
+var eb = l(768570);
+function eI(e) {
+    let { icon: t, label: l, sublabel: r, onSelect: s, navId: a, index: i, selected: o } = e;
     return (0, n.jsx)(er, {
         icon: t,
-        label: r,
-        sublabel: l,
+        label: l,
+        sublabel: r,
         onClick: function () {
-            s({ searchAutocompleteSelectAction: eb.oi.CLICK, selectedIndex: o });
+            s({ searchAutocompleteSelectAction: eb.oi.CLICK, selectedIndex: i });
         },
         itemProps: (function (e) {
-            let { navId: t, index: r, selected: l } = e;
-            return { id: `${t}-${r}`, role: "option", tabIndex: -1, "aria-selected": l };
-        })({ navId: a, index: o, selected: i }),
+            let { navId: t, index: l, selected: r } = e;
+            return { id: `${t}-${l}`, role: "option", tabIndex: -1, "aria-selected": r };
+        })({ navId: a, index: i, selected: o }),
     });
-}
-function eI(e) {
-    let { label: t, className: r } = e;
-    return (0, n.jsx)(q.E, { variant: "body-sm/medium", color: "text-strong", className: r, children: t });
 }
 function eR(e) {
-    let { searchTokenType: t, answer: r } = e,
-        l = P.Ay[t]?.key ?? "",
-        s = r ?? (0, S.sh)(t);
-    return (0, n.jsxs)("div", {
-        className: et.Xq,
-        children: [
-            (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-subtle", children: l }),
-            (0, n.jsx)(q.E, { variant: "body-sm/medium", color: "text-muted", children: s }),
-        ],
-    });
+    let { label: t, className: l } = e;
+    return (0, n.jsx)($.E, { variant: "body-sm/medium", color: "text-strong", className: l, children: t });
 }
 function eT(e) {
-    let t = (0, S.E3)(e);
+    let { searchTokenType: t, answer: l } = e,
+        r = P.Ay[t]?.key ?? "",
+        s = l ?? (0, S.sh)(t);
     return (0, n.jsxs)("div", {
-        className: et.aT,
+        className: el.Xq,
         children: [
-            (0, n.jsx)(ef.A, { channel: e, avatarSize: U._3.SIZE_16, iconClassName: et.er, iconSize: "xs" }),
-            (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-strong", className: et.HA, children: t }),
+            (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-subtle", children: r }),
+            (0, n.jsx)($.E, { variant: "body-sm/medium", color: "text-muted", children: s }),
         ],
     });
 }
 function ej(e) {
-    let { searchContext: t } = e;
-    return (0, n.jsx)(el.m, {
-        asContainer: !0,
-        text: ep.intl.string(ep.t.dwAvX1),
-        position: "left",
-        children: (0, n.jsx)(ee.D, {
-            onClick: () => b.A.clearSearchHistory(t),
-            className: et.Wf,
-            title: ep.intl.string(ep.t.dwAvX1),
-            "aria-label": ep.intl.string(ep.t.dwAvX1),
-            children: (0, n.jsx)(en.TrashIcon, { size: "sm", color: "currentColor", className: et.f }),
-        }),
+    let t = (0, S.E3)(e);
+    return (0, n.jsxs)("div", {
+        className: el.aT,
+        children: [
+            (0, n.jsx)(eg.A, { channel: e, avatarSize: U._3.SIZE_16, iconClassName: el.er, iconSize: "xs" }),
+            (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-strong", className: el.HA, children: t }),
+        ],
     });
 }
 function eC(e) {
-    let { title: t, headerId: r, showDivider: l, children: s } = e;
+    let { searchContext: t } = e;
+    return (0, n.jsx)(en.m, {
+        asContainer: !0,
+        text: eS.intl.string(eS.t.dwAvX1),
+        position: "left",
+        children: (0, n.jsx)(ee.D, {
+            onClick: () => E.A.clearSearchHistory(t),
+            className: el.Wf,
+            title: eS.intl.string(eS.t.dwAvX1),
+            "aria-label": eS.intl.string(eS.t.dwAvX1),
+            children: (0, n.jsx)(es.TrashIcon, { size: "sm", color: "currentColor", className: el.f }),
+        }),
+    });
+}
+function eL(e) {
+    let { title: t, headerId: l, showDivider: r, className: s, children: a } = e;
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            l && (0, n.jsx)("div", { className: et.yF }),
-            (0, n.jsx)("ul", { role: "group", "aria-labelledby": r, className: et.jw, children: s }, t),
+            r && (0, n.jsx)("div", { className: el.yF }),
+            (0, n.jsx)("ul", { role: "group", "aria-labelledby": l, className: j()(el.jw, s), children: a }, t),
         ],
     });
 }
 function ev(e) {
-    let { headerId: t, titleText: r, trailingIcon: l } = e;
+    let { headerId: t, titleText: l, trailingIcon: r } = e;
     return (0, n.jsxs)("div", {
         id: t,
-        className: et.x_,
-        children: [(0, n.jsx)(q.E, { variant: "body-xs/semibold", color: "text-subtle", children: r }), l],
+        className: el.x_,
+        children: [(0, n.jsx)($.E, { variant: "body-xs/semibold", color: "text-subtle", children: l }), r],
     });
 }
-function eL(e) {
-    let { navId: t, item: r, startingIndex: l, selectedIndex: a } = e,
-        o = s.useId(),
-        i = l,
-        { rows: c, title: u, trailingIcon: d, isLoading: h = !1 } = r.data;
-    return (0, n.jsxs)(eC, {
+function e_(e) {
+    let { navId: t, item: l, startingIndex: r, selectedIndex: a } = e,
+        i = s.useId(),
+        o = r,
+        { rows: c, title: u, trailingIcon: d, isLoading: h = !1, isSuggested: f = !1 } = l.data;
+    return (0, n.jsxs)(eL, {
         title: u,
-        headerId: o,
-        showDivider: l > 0,
+        headerId: i,
+        showDivider: r > 0,
+        className: f ? el.H6 : void 0,
         children: [
-            (0, n.jsx)(ev, { headerId: o, titleText: u, trailingIcon: d }),
+            (0, n.jsx)(ev, { headerId: i, titleText: u, trailingIcon: d }),
             h &&
                 Array.from({ length: 3 }, (e, t) =>
                     (0, n.jsxs)(
                         "div",
                         {
-                            className: et.AS,
+                            className: el.AS,
                             "aria-hidden": !0,
                             children: [
                                 (0, n.jsx)("div", {
-                                    className: et.Fx,
-                                    children: (0, n.jsx)(ec.F, { width: 20, height: 20, className: et.WX }),
+                                    className: el.Fx,
+                                    children: (0, n.jsx)(eu.F, {
+                                        opacity: 0.06,
+                                        width: 20,
+                                        height: 20,
+                                        className: el.WX,
+                                    }),
                                 }),
                                 (0, n.jsx)("div", {
-                                    className: et.mQ,
-                                    children: (0, n.jsx)(ec.F, { width: 160, height: 16, className: et.WX }),
+                                    className: el.mQ,
+                                    children: (0, n.jsx)(eu.F, {
+                                        opacity: 0.06,
+                                        width: 160,
+                                        height: 16,
+                                        className: el.WX,
+                                    }),
                                 }),
                             ],
                         },
@@ -216,15 +232,15 @@ function eL(e) {
                     ),
                 ),
             c.map((e) => {
-                let { icon: l, label: s, sublabel: o, onSelect: c } = e.data,
-                    d = a === i,
-                    h = i;
+                let { icon: r, label: s, sublabel: i, onSelect: c } = e.data,
+                    d = a === o,
+                    h = o;
                 return (
-                    (i += 1),
+                    (o += 1),
                     (0, n.jsx)(
-                        eE,
-                        { icon: l, label: s, sublabel: o, onSelect: c, navId: t, index: h, selected: d },
-                        `${r.type}-${u}-${h}`,
+                        eI,
+                        { icon: r, label: s, sublabel: i, onSelect: c, navId: t, index: h, selected: d },
+                        `${l.type}-${u}-${h}`,
                     )
                 );
             }),
@@ -232,175 +248,175 @@ function eL(e) {
     });
 }
 function eN(e) {
-    let { size: t, user: r, className: l } = e,
-        s = (0, i.bG)([eu.A], () => eu.A.getGuildId()),
+    let { size: t, user: l, className: r } = e,
+        s = (0, o.bG)([ed.A], () => ed.A.getGuildId()),
         a = (0, U.FT)(t);
-    return (0, n.jsx)(es.eu, { size: t, src: r.getAvatarURL(s, a), "aria-label": r.username, className: l });
+    return (0, n.jsx)(ea.eu, { size: t, src: l.getAvatarURL(s, a), "aria-label": l.username, className: r });
 }
-function e_(e) {
+function eF(e) {
     let { user: t } = e,
-        { selectedGuildId: r, selectedChannelId: l } = (0, i.cf)([eu.A, m.Ay], () => {
-            let e = eu.A.getGuildId(),
+        { selectedGuildId: l, selectedChannelId: r } = (0, o.cf)([ed.A, m.Ay], () => {
+            let e = ed.A.getGuildId(),
                 t = m.Ay.getChannelId(e);
             return { selectedGuildId: e, selectedChannelId: t };
         }),
-        s = eh.Ay.useName(r, l, t);
-    return (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-default", children: s });
+        s = ef.Ay.useName(l, r, t);
+    return (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-default", children: s });
 }
-function eF(e) {
-    let { value: t, avatarSize: r, iconSize: l } = e,
+function eO(e) {
+    let { value: t, avatarSize: l, iconSize: r } = e,
         s = "",
         a = (0, S._o)(t)
-            .map((e, t, r) => (ex.l90.test(e.type) || (0, S.Zh)(e, r[t + 1]) ? e : new em.ou(e.getFullMatch(), em.dL)))
+            .map((e, t, l) => (ep.l90.test(e.type) || (0, S.Zh)(e, l[t + 1]) ? e : new ex.ou(e.getFullMatch(), ex.dL)))
             .map((e, t) => {
                 let a = e.getFullMatch();
                 if (0 === a.trim().length) return null;
                 s += a;
-                let o = ex.l90.test(e.type),
-                    i = ex.T2E.test(e.type),
+                let i = ep.l90.test(e.type),
+                    o = ep.T2E.test(e.type),
                     c = `${e.type}-${a}-${t}`;
-                if (i)
+                if (o)
                     switch (e.type) {
-                        case ex.LWr.ANSWER_USERNAME_FROM:
-                        case ex.LWr.ANSWER_USERNAME_MENTIONS:
-                            return (0, n.jsx)(ek, { token: e, avatarSize: r }, c);
-                        case ex.LWr.ANSWER_IN:
-                            return (0, n.jsx)(eM, { token: e, avatarSize: r, iconSize: l }, c);
+                        case ep.LWr.ANSWER_USERNAME_FROM:
+                        case ep.LWr.ANSWER_USERNAME_MENTIONS:
+                            return (0, n.jsx)(ek, { token: e, avatarSize: l }, c);
+                        case ep.LWr.ANSWER_IN:
+                            return (0, n.jsx)(eP, { token: e, avatarSize: l, iconSize: r }, c);
                         default:
-                            return (0, n.jsx)(eO, { text: a, className: et.Mj }, c);
+                            return (0, n.jsx)(eM, { text: a, className: el.Mj }, c);
                     }
-                return (0, n.jsx)(eO, { text: a, className: o ? et._y : et.Lc }, c);
+                return (0, n.jsx)(eM, { text: a, className: i ? el._y : el.Lc }, c);
             });
-    return { label: (0, n.jsx)("div", { className: et.fH, children: a }), ariaLabel: s };
+    return { label: (0, n.jsx)("div", { className: el.fH, children: a }), ariaLabel: s };
 }
-function eO(e) {
-    let { text: t, className: r } = e;
-    return (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-strong", className: r, children: t });
+function eM(e) {
+    let { text: t, className: l } = e;
+    return (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-strong", className: l, children: t });
 }
 function ek(e) {
-    let { token: t, avatarSize: r } = e,
-        l = t.getFullMatch(),
+    let { token: t, avatarSize: l } = e,
+        r = t.getFullMatch(),
         s = t.getData("userId"),
-        a = (0, i.bG)([ed.default], () => ed.default.getUser(s));
+        a = (0, o.bG)([eh.default], () => eh.default.getUser(s));
     return null == a
-        ? (0, n.jsx)(eO, { text: l, className: et.Mj })
+        ? (0, n.jsx)(eM, { text: r, className: el.Mj })
         : (0, n.jsxs)("div", {
-              className: et.Mj,
+              className: el.Mj,
               children: [
-                  (0, n.jsx)(eN, { size: r, user: a }),
-                  (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-strong", children: a.username }),
+                  (0, n.jsx)(eN, { size: l, user: a }),
+                  (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-strong", children: a.username }),
               ],
           });
 }
-function eM(e) {
-    let { token: t, avatarSize: r, iconSize: l } = e,
+function eP(e) {
+    let { token: t, avatarSize: l, iconSize: r } = e,
         s = t.getFullMatch(),
         a = t.getData("channelIds") ?? [],
-        o = (0, i.bG)([f.A], () => f.A.getChannel(a[0]));
-    if (null == o) return (0, n.jsx)(eO, { text: s, className: et.Mj });
-    let c = (0, S.E3)(o);
+        i = (0, o.bG)([f.A], () => f.A.getChannel(a[0]));
+    if (null == i) return (0, n.jsx)(eM, { text: s, className: el.Mj });
+    let c = (0, S.E3)(i);
     return (0, n.jsxs)("div", {
-        className: j()(et.Mj, et.JG),
+        className: j()(el.Mj, el.JG),
         children: [
-            (0, n.jsx)(ef.A, { channel: o, avatarSize: r, iconClassName: et.Wh, iconSize: l }),
-            (0, n.jsx)(q.E, { variant: "body-sm/semibold", color: "text-strong", children: c }),
+            (0, n.jsx)(eg.A, { channel: i, avatarSize: l, iconClassName: el.Wh, iconSize: r }),
+            (0, n.jsx)($.E, { variant: "body-sm/semibold", color: "text-strong", children: c }),
         ],
     });
 }
-function eP(e) {
-    let { text: t, className: r, size: l } = e,
-        s = (0, eg.KD)(t);
-    return null != s ? (0, n.jsx)(s, { size: l, color: "currentColor", className: r }) : null;
-}
 function eW(e) {
-    let { text: t, className: r, size: l } = e,
-        s = (0, eg.Ht)(t);
-    return null != s ? (0, n.jsx)(s, { size: l, color: "currentColor", className: r }) : null;
+    let { text: t, className: l, size: r } = e,
+        s = (0, em.KD)(t);
+    return null != s ? (0, n.jsx)(s, { size: r, color: "currentColor", className: l }) : null;
 }
-r(163839);
-var ew = (((l = {}).ROW = "row"), (l.GROUP = "group"), l);
-r(667532);
-var eH = r(506774),
-    eD = r(73153);
-let eQ = eb.nC,
-    ez = !1,
+function ew(e) {
+    let { text: t, className: l, size: r } = e,
+        s = (0, em.Ht)(t);
+    return null != s ? (0, n.jsx)(s, { size: r, color: "currentColor", className: l }) : null;
+}
+l(163839);
+var eH = (((r = {}).ROW = "row"), (r.GROUP = "group"), r);
+l(667532);
+var eD = l(506774),
+    eQ = l(73153);
+let ez = eb.nC,
+    eG = !1,
     e$ = {};
-class eq extends i.Ay.Store {
+class eq extends o.Ay.Store {
     static displayName = eb.yQ;
     initialize() {
         var e;
-        let t = eH.w.get(eQ);
+        let t = eD.w.get(ez);
         (t?.history != null &&
             (Object.keys((e = t.history)).forEach((t) => {
                 (Array.isArray(e[t]) && (e[t] = e[t].filter((e) => "string" == typeof e && "" !== e.trim())),
                     (Array.isArray(e[t]) && 0 !== e[t].length) || delete e[t]);
             }),
             (e$ = e)),
-            (ez = !!eH.w.get("tokenized")));
+            (eG = !!eD.w.get("tokenized")));
     }
     isTokenized() {
-        return ez;
+        return eG;
     }
     getHistory(e) {
         return e$[e];
     }
 }
-let eG = new eq(eD.h, {
+let eU = new eq(eQ.h, {
     SEARCH_HISTORY_WEB_CLEAR_ITEMS: function (e) {
         let { id: t } = e;
-        (delete e$[t], eH.w.set(eb.nC, { history: e$ }));
+        (delete e$[t], eD.w.set(eb.nC, { history: e$ }));
     },
     SEARCH_HISTORY_WEB_REMOVE_ITEM: function (e) {
-        let { id: t, query: r } = e;
-        null != e$[t] && ((e$[t] = e$[t].filter((e) => e !== r)), eH.w.set(eb.nC, { history: e$ }));
+        let { id: t, query: l } = e;
+        null != e$[t] && ((e$[t] = e$[t].filter((e) => e !== l)), eD.w.set(eb.nC, { history: e$ }));
     },
     SEARCH_HISTORY_WEB_ADD_ITEM: function (e) {
-        let { id: t, query: r } = e;
-        if ("string" != typeof r || "" === (r = r.trim())) return;
-        let l = (e$[t] = e$[t] ?? []),
-            n = l.indexOf(r);
+        let { id: t, query: l } = e;
+        if ("string" != typeof l || "" === (l = l.trim())) return;
+        let r = (e$[t] = e$[t] ?? []),
+            n = r.indexOf(l);
         (-1 !== n
-            ? (l.splice(n, 1), l.unshift(r))
-            : null != l[0] && "" !== l[0] && r.startsWith(l[0])
-              ? (l[0] = r)
-              : l.unshift(r),
-            l.length > 5 && l.splice(5, l.length),
-            eH.w.set(eb.nC, { history: e$ }));
+            ? (r.splice(n, 1), r.unshift(l))
+            : null != r[0] && "" !== r[0] && l.startsWith(r[0])
+              ? (r[0] = l)
+              : r.unshift(l),
+            r.length > 5 && r.splice(5, r.length),
+            eD.w.set(eb.nC, { history: e$ }));
     },
     LOGOUT: function () {
-        (eH.w.remove(eb.nC), (e$ = {}));
+        (eD.w.remove(eb.nC), (e$ = {}));
     },
 });
-var eU = r(588975),
-    eB = r(674142);
-let eY = [];
-var eK = r(948914);
-let eZ = H()("2015-05-15").local();
-function eV(e) {
-    let { items: t, navId: r, selectedIndex: l } = e,
+var eB = l(588975),
+    eY = l(674142);
+let eK = [];
+var eZ = l(948914);
+let eV = H()("2015-05-15").local();
+function eX(e) {
+    let { items: t, navId: l, selectedIndex: r } = e,
         s = 0;
     return (0, n.jsx)(n.Fragment, {
         children: t.map((e) => {
             switch (e.type) {
-                case ew.ROW:
-                    let { icon: t, label: a, onSelect: o } = e.data,
-                        i = s;
+                case eH.ROW:
+                    let { icon: t, label: a, onSelect: i } = e.data,
+                        o = s;
                     return (
                         (s += 1),
                         (0, n.jsx)(
-                            eE,
-                            { icon: t, label: a, onSelect: o, navId: r, index: i, selected: l === i },
-                            `${e.type}-${i}`,
+                            eI,
+                            { icon: t, label: a, onSelect: i, navId: l, index: o, selected: r === o },
+                            `${e.type}-${o}`,
                         )
                     );
-                case ew.GROUP:
+                case eH.GROUP:
                     let { rows: c, title: u } = e.data,
                         d = s;
                     return (
                         (s += c.length),
                         (0, n.jsx)(
-                            eL,
-                            { navId: r, item: e, startingIndex: d, selectedIndex: l },
+                            e_,
+                            { navId: l, item: e, startingIndex: d, selectedIndex: r },
                             `${e.type}--${u}-${d}`,
                         )
                     );
@@ -410,109 +426,109 @@ function eV(e) {
         }),
     });
 }
-function eX(e) {
-    let { searchContext: t, navId: r, resultsState: l, onSelectedIndexChanged: a, selectedChannel: o, ref: c } = e,
+function eJ(e) {
+    let { searchContext: t, navId: l, resultsState: r, onSelectedIndexChanged: a, selectedChannel: i, ref: c } = e,
         [u, d] = s.useState(-1),
         h = s.useCallback(
             (e) => {
                 (d(e), a(e));
-                let t = document.getElementById(`${r}-${e}`);
+                let t = document.getElementById(`${l}-${e}`);
                 null != t && t.scrollIntoView({ block: "nearest", inline: "nearest" });
             },
-            [r, a],
+            [l, a],
         ),
         f = s.useCallback(
             (e) => {
-                let { query: t, performSearch: r, replace: n } = e;
-                (E.A.setSearchQuery({
+                let { query: t, performSearch: l, replace: n } = e;
+                (b.A.setSearchQuery({
                     query: t,
-                    performSearch: r,
+                    performSearch: l,
                     replace: n,
-                    resultsState: l,
+                    resultsState: r,
                     searchQuerySource: eb.Q_.SEARCH_POPOUT,
                 }),
                     h(-1));
             },
-            [l, h],
+            [r, h],
         ),
         { items: g, itemsData: x } = (function (e) {
-            let { resultsState: t, searchContext: r, selectedChannel: l, setSearchQuery: a } = e,
-                { autocompletes: o, mode: c } = t,
+            let { resultsState: t, searchContext: l, selectedChannel: r, setSearchQuery: a } = e,
+                { autocompletes: i, mode: c } = t,
                 u = (function (e) {
-                    let { autocompletes: t, mode: r } = e;
+                    let { autocompletes: t, mode: l } = e;
                     return s.useCallback(
                         (e) => {
-                            let { getAutocompleteRowItem: l, getAutocompleteGroupItem: n } = e,
+                            let { getAutocompleteRowItem: r, getAutocompleteGroupItem: n } = e,
                                 s = 0,
                                 a = [],
-                                o = [];
+                                i = [];
                             for (let e of t) {
                                 let t = [],
-                                    { group: i, results: c } = e;
+                                    { group: o, results: c } = e;
                                 if (e.results.length > 0) {
                                     for (let e of c) {
-                                        let n = l({ result: e, modeType: r.type, group: i });
+                                        let n = r({ result: e, modeType: l.type, group: o });
                                         t.push(n);
                                     }
                                     s += c.length;
-                                    let e = n({ group: i, rows: t });
-                                    (a.push(e), o.push(...t));
+                                    let e = n({ group: o, rows: t });
+                                    (a.push(e), i.push(...t));
                                 }
                             }
-                            return { autocompleteCount: s, autocompleteGroups: a, allAutocompleteRows: o };
+                            return { autocompleteCount: s, autocompleteGroups: a, allAutocompleteRows: i };
                         },
-                        [t, r.type],
+                        [t, l.type],
                     );
-                })({ autocompletes: o, mode: c }),
+                })({ autocompletes: i, mode: c }),
                 d = (function (e) {
-                    let { setSearchQuery: t, searchContext: r, mode: l } = e,
-                        a = (0, eB.o)(r);
+                    let { setSearchQuery: t, searchContext: l, mode: r } = e,
+                        a = (0, eY.o)(l);
                     return s.useMemo(() => {
                         let e = [
                             {
-                                type: ex.LWr.FILTER_FROM,
-                                isEligible: a.has(ex.LWr.FILTER_FROM),
+                                type: ep.LWr.FILTER_FROM,
+                                isEligible: a.has(ep.LWr.FILTER_FROM),
                                 icon: eo.UserIcon,
-                                label: ep.intl.string(ep.t.ktr6z5),
+                                label: eS.intl.string(eS.t.ktr6z5),
                             },
                             {
-                                type: ex.LWr.FILTER_IN,
-                                isEligible: a.has(ex.LWr.FILTER_IN),
-                                icon: ea.TextIcon,
-                                label: ep.intl.string(ep.t.VMjDvS),
+                                type: ep.LWr.FILTER_IN,
+                                isEligible: a.has(ep.LWr.FILTER_IN),
+                                icon: ei.TextIcon,
+                                label: eS.intl.string(eS.t.VMjDvS),
                             },
                             {
-                                type: ex.LWr.FILTER_HAS,
-                                isEligible: a.has(ex.LWr.FILTER_HAS),
-                                icon: eU.AttachmentIcon,
-                                label: ep.intl.string(ep.t.IhIpc7),
+                                type: ep.LWr.FILTER_HAS,
+                                isEligible: a.has(ep.LWr.FILTER_HAS),
+                                icon: eB.AttachmentIcon,
+                                label: eS.intl.string(eS.t.IhIpc7),
                             },
                             {
-                                type: ex.LWr.FILTER_MENTIONS,
-                                isEligible: a.has(ex.LWr.FILTER_MENTIONS),
-                                icon: ei.AtIcon,
-                                label: ep.intl.string(ep.t.fpKv9Y),
+                                type: ep.LWr.FILTER_MENTIONS,
+                                isEligible: a.has(ep.LWr.FILTER_MENTIONS),
+                                icon: ec.AtIcon,
+                                label: eS.intl.string(eS.t.fpKv9Y),
                             },
                         ];
                         return e
                             .filter((e) => e.isEligible)
                             .map((s) => {
-                                let { icon: a, label: o, type: i } = s;
-                                return eS(ew.ROW, {
-                                    icon: (0, n.jsx)(a, { size: "sm", color: "currentColor", className: et.Fx }),
-                                    label: (0, n.jsx)(eI, { label: o }),
-                                    sublabel: (0, n.jsx)(eR, { searchTokenType: i }),
+                                let { icon: a, label: i, type: o } = s;
+                                return ey(eH.ROW, {
+                                    icon: (0, n.jsx)(a, { size: "sm", color: "currentColor", className: el.Fx }),
+                                    label: (0, n.jsx)(eR, { label: i }),
+                                    sublabel: (0, n.jsx)(eT, { searchTokenType: o }),
                                     onSelect: function (n) {
                                         let { selectedIndex: s, searchAutocompleteSelectAction: a } = n,
-                                            o = P.Ay[i]?.key ?? "",
-                                            c = (0, S.bS)(r);
+                                            i = P.Ay[o]?.key ?? "",
+                                            c = (0, S.bS)(l);
                                         ((0, R.kc)({
-                                            searchContext: r,
+                                            searchContext: l,
                                             searchQuery: W.A.getSearchResultsQuery(c),
-                                            searchQueryString: E.A.getSearchInputText(r),
-                                            searchTokenType: i,
-                                            searchAutocompleteGroup: i,
-                                            searchAutocompleteMode: l,
+                                            searchQueryString: b.A.getSearchInputText(l),
+                                            searchTokenType: o,
+                                            searchAutocompleteGroup: o,
+                                            searchAutocompleteMode: r,
                                             searchAutocompleteResultIndex: s - 1,
                                             searchAutocompleteTotalResults: e.length,
                                             isSearchFilterPrefix: !0,
@@ -521,16 +537,16 @@ function eX(e) {
                                             isInFilterForSelectedChannel: !1,
                                             searchAutocompleteSelectAction: a,
                                         }),
-                                            t({ query: `${o} `, performSearch: !1, replace: !1 }));
+                                            t({ query: `${i} `, performSearch: !1, replace: !1 }));
                                     },
                                 });
                             });
-                    }, [a, r, l, t]);
-                })({ setSearchQuery: a, searchContext: r, mode: c }),
-                h = (0, Y.fu)((0, S.mt)(r), "guild_suggestions"),
+                    }, [a, l, r, t]);
+                })({ setSearchQuery: a, searchContext: l, mode: c }),
+                h = (0, Y.fu)((0, S.mt)(l), "guild_suggestions"),
                 f = s.useMemo(
-                    () => (h && c.type === ex.o$q.EMPTY && "" === t.query.trim() ? (0, V.W)(r, "") : null),
-                    [h, c.type, t.query, r],
+                    () => (h && c.type === ep.o$q.EMPTY && "" === t.query.trim() ? (0, V.W)(l, "") : null),
+                    [h, c.type, t.query, l],
                 ),
                 { suggestedSearches: g, isLoadingSuggestedSearches: x } = (0, Z.H)(f, { source: "guild_suggestions" });
             (s.useLayoutEffect(() => {
@@ -540,28 +556,28 @@ function eX(e) {
                     if (null == f || 0 === g.length) return;
                     let e = !0,
                         t = { smartSearchQuery: f, suggestedSearches: g, suggestionSource: "search_dropdown" };
-                    function r() {
+                    function l() {
                         e && B.A.trackSuggestedSearchesShownDeduped(t, A.A);
                     }
                     return (
-                        null == A.A.getSessionId(f.searchContext) ? A.A.enqueueEvent(f.searchContext, r) : r(),
+                        null == A.A.getSessionId(f.searchContext) ? A.A.enqueueEvent(f.searchContext, l) : l(),
                         () => {
                             e = !1;
                         }
                     );
                 }, [f, g]));
-            let p = (0, i.yK)([X.A, m.Ay, eG], () => {
-                if (X.A.hidePersonalInformation) return eY;
-                let e = (0, S.Jl)(r, m.Ay);
-                if (null == e) return eY;
-                let t = eG.getHistory(e);
-                if (null == t) return eY;
-                let l = new Set(),
+            let p = (0, o.yK)([X.A, m.Ay, eU], () => {
+                if (X.A.hidePersonalInformation) return eK;
+                let e = (0, S.Jl)(l, m.Ay);
+                if (null == e) return eK;
+                let t = eU.getHistory(e);
+                if (null == t) return eK;
+                let r = new Set(),
                     n = [];
                 return (
                     t.forEach((e) => {
-                        let t = r.type === ex.I4_.CHANNEL ? (0, S.EH)(e) : e;
-                        "" === t || l.has(t) || (l.add(t), n.push(t));
+                        let t = l.type === ep.I4_.CHANNEL ? (0, S.EH)(e) : e;
+                        "" === t || r.has(t) || (r.add(t), n.push(t));
                     }),
                     n
                 );
@@ -569,118 +585,113 @@ function eX(e) {
             function y(e) {
                 let {
                         autocompleteCount: t,
-                        selectedIndex: l,
+                        selectedIndex: r,
                         searchAutocompleteSelectAction: n,
                         selectedAutocomplete: s,
                         selectedAutocompleteGroup: a,
                     } = e,
-                    o = c.type,
-                    i = c.filter,
+                    i = c.type,
+                    o = c.filter,
                     { token: u, group: d } = s,
                     h = null != d && (0, P.If)(d) ? d : null,
-                    f = u ?? i ?? h,
+                    f = u ?? o ?? h,
                     g = s.channel,
-                    x = f === ex.LWr.FILTER_IN && null != g && g.id === m.Ay.getChannelId(),
-                    p = (0, S.bS)(r);
+                    x = f === ep.LWr.FILTER_IN && null != g && g.id === m.Ay.getChannelId(),
+                    p = (0, S.bS)(l);
                 (0, R.kc)({
-                    searchContext: r,
+                    searchContext: l,
                     searchQuery: W.A.getSearchResultsQuery(p),
-                    searchQueryString: E.A.getSearchInputText(r),
+                    searchQueryString: b.A.getSearchInputText(l),
                     searchTokenType: f,
                     searchAutocompleteGroup: a,
                     searchAutocompleteMode: c,
-                    searchAutocompleteResultIndex: l,
+                    searchAutocompleteResultIndex: r,
                     searchAutocompleteTotalResults: t,
-                    isSearchFilterPrefix: o === ex.o$q.EMPTY,
-                    isSearchFilterAnswer: o === ex.o$q.FILTER,
-                    isSearchFilterComplete: o === ex.o$q.FILTER_ALL,
+                    isSearchFilterPrefix: i === ep.o$q.EMPTY,
+                    isSearchFilterAnswer: i === ep.o$q.FILTER,
+                    isSearchFilterComplete: i === ep.o$q.FILTER_ALL,
                     isInFilterForSelectedChannel: x,
                     searchAutocompleteSelectAction: n,
                 });
             }
-            let b = s.useCallback(
+            let E = s.useCallback(
                     (e) => {
                         let { hasOtherSearchFiltersVisible: t } = e,
-                            l = t ? ep.intl.string(ep.t.diOL4i) : ep.intl.string(ep.t["M1tf+7"]);
-                        return eS(ew.ROW, {
-                            icon: (0, n.jsx)($.FiltersHorizontalIcon, {
+                            r = t ? eS.intl.string(eS.t.diOL4i) : eS.intl.string(eS.t["M1tf+7"]);
+                        return ey(eH.ROW, {
+                            icon: (0, n.jsx)(G.FiltersHorizontalIcon, {
                                 size: "custom",
                                 color: "currentColor",
                                 width: 20,
                                 height: 20,
-                                className: et.Fx,
+                                className: el.Fx,
                             }),
-                            label: (0, n.jsx)(eI, { label: l }),
+                            label: (0, n.jsx)(eR, { label: r }),
                             sublabel: t
-                                ? (0, n.jsx)(q.E, {
+                                ? (0, n.jsx)($.E, {
                                       variant: "body-sm/medium",
                                       color: "text-muted",
-                                      children: ep.intl.string(ep.t["1axf1T"]),
+                                      children: eS.intl.string(eS.t["1axf1T"]),
                                   })
                                 : void 0,
-                            onSelect: () => E.A.openSearchFiltersModal(r),
+                            onSelect: () => b.A.openSearchFiltersModal(l),
                         });
                     },
-                    [r],
+                    [l],
                 ),
                 I = (0,
                 {
-                    [ex.o$q.EMPTY]: () => {
+                    [ep.o$q.EMPTY]: () => {
                         let e = [];
-                        if (null != l && (0, J.HM)(r) && r.type === ex.I4_.DMS) {
-                            let t = eT(l),
-                                s = eS(ew.ROW, {
-                                    icon: (0, n.jsx)(G.MagnifyingGlassIcon, {
+                        if (null != r && (0, J.HM)(l) && l.type === ep.I4_.DMS) {
+                            let t = ej(r),
+                                s = ey(eH.ROW, {
+                                    icon: (0, n.jsx)(q.MagnifyingGlassIcon, {
                                         size: "sm",
                                         color: "currentColor",
-                                        className: et.Fx,
+                                        className: el.Fx,
                                     }),
-                                    label: (0, n.jsx)(eI, {
-                                        label: ep.intl.format(ep.t["VGEH/0"], { channelName: t }),
-                                        className: et.YL,
+                                    label: (0, n.jsx)(eR, {
+                                        label: eS.intl.format(eS.t["VGEH/0"], { channelName: t }),
+                                        className: el.YL,
                                     }),
                                     onSelect: (e) => {
                                         let { searchAutocompleteSelectAction: t } = e;
                                         return (function (e) {
-                                            let { selectedChannel: t, searchAutocompleteSelectAction: l } = e;
-                                            (0, R.rE)({ searchContext: r, searchAutocompleteSelectAction: l });
-                                            let n = ex.LWr.FILTER_IN,
+                                            let { selectedChannel: t, searchAutocompleteSelectAction: r } = e;
+                                            (0, R.rE)({ searchContext: l, searchAutocompleteSelectAction: r });
+                                            let n = ep.LWr.FILTER_IN,
                                                 s = P.Ay[n],
-                                                o = (0, S.Rt)(t);
+                                                i = (0, S.Rt)(t);
                                             a({
-                                                query: `${s?.key ?? n.toString()} ${o}`,
+                                                query: `${s?.key ?? n.toString()} ${i}`,
                                                 performSearch: !0,
                                                 replace: !1,
                                             });
-                                        })({ selectedChannel: l, searchAutocompleteSelectAction: t });
+                                        })({ selectedChannel: r, searchAutocompleteSelectAction: t });
                                     },
                                 });
                             e.push(s);
                         }
-                        let t = b({ hasOtherSearchFiltersVisible: !0 }),
+                        let t = E({ hasOtherSearchFiltersVisible: !0 }),
                             s = [...d, t];
                         if (
-                            (e.push(eS(ew.GROUP, { rows: s, title: ep.intl.string(ep.t.UdhTtk) })),
+                            (e.push(ey(eH.GROUP, { rows: s, title: eS.intl.string(eS.t.UdhTtk) })),
                             null != f && (g.length > 0 || x))
                         ) {
                             let t = g.map((e, t) => {
-                                var r;
-                                return eS(ew.ROW, {
-                                    ...((r = e.suggestedSearchText),
+                                var l;
+                                return ey(eH.ROW, {
+                                    ...((l = e.suggestedSearchText),
                                     {
-                                        icon: (0, n.jsx)(G.MagnifyingGlassIcon, {
+                                        icon: (0, n.jsx)(q.MagnifyingGlassIcon, {
                                             size: "sm",
                                             color: "currentColor",
-                                            className: et.Fx,
+                                            className: el.Fx,
                                         }),
-                                        label: (0, n.jsx)(q.E, {
-                                            variant: "body-sm/medium",
-                                            color: "text-strong",
-                                            lineClamp: 1,
-                                            children: r,
-                                        }),
+                                        label: (0, n.jsx)(et.b, { variant: "body-sm/medium", children: l }),
                                     }),
-                                    ariaLabel: ep.intl.formatToPlainString(ep.t.WoiGrV, {
+                                    ariaLabel: eS.intl.formatToPlainString(eS.t.WoiGrV, {
                                         suggestion: e.suggestedSearchText,
                                     }),
                                     resultText: e.suggestedSearchText,
@@ -702,33 +713,34 @@ function eX(e) {
                                 });
                             });
                             e.push(
-                                eS(ew.GROUP, {
+                                ey(eH.GROUP, {
                                     rows: t,
-                                    title: ep.intl.string(ep.t.HbJ7eD),
+                                    title: eS.intl.string(eS.t.HbJ7eD),
                                     isLoading: x && 0 === g.length,
+                                    isSuggested: !0,
                                 }),
                             );
                         }
                         if (p.length > 0) {
                             let t = p.map((e, t) => {
-                                    let { label: l, ariaLabel: s } = eF({
+                                    let { label: r, ariaLabel: s } = eO({
                                         value: e,
                                         avatarSize: U._3.SIZE_16,
                                         iconSize: "xs",
                                     });
-                                    return eS(ew.ROW, {
-                                        icon: (0, n.jsx)(G.MagnifyingGlassIcon, {
+                                    return ey(eH.ROW, {
+                                        icon: (0, n.jsx)(q.MagnifyingGlassIcon, {
                                             size: "sm",
                                             color: "currentColor",
-                                            className: et.Fx,
+                                            className: el.Fx,
                                         }),
-                                        label: l,
-                                        ariaLabel: ep.intl.formatToPlainString(ep.t.WoiGrV, { suggestion: s }),
+                                        label: r,
+                                        ariaLabel: eS.intl.formatToPlainString(eS.t.WoiGrV, { suggestion: s }),
                                         resultText: e,
                                         selectionId: `history:${e}`,
                                         onSelect: () => {
                                             ((0, R.oR)({
-                                                searchContext: r,
+                                                searchContext: l,
                                                 searchHistoryIndex: t,
                                                 searchHistoryTotalResults: p.length,
                                             }),
@@ -736,176 +748,176 @@ function eX(e) {
                                         },
                                     });
                                 }),
-                                l = eS(ew.GROUP, {
+                                r = ey(eH.GROUP, {
                                     rows: t,
-                                    trailingIcon: (0, n.jsx)(ej, { searchContext: r }),
-                                    title: ey(ex.x2k.HISTORY),
+                                    trailingIcon: (0, n.jsx)(eC, { searchContext: l }),
+                                    title: eA(ep.x2k.HISTORY),
                                 });
-                            e.push(l);
+                            e.push(r);
                         }
                         return e;
                     },
-                    [ex.o$q.FILTER_ALL]: () => {
+                    [ep.o$q.FILTER_ALL]: () => {
                         let e = [];
                         if ("" !== t.query.trim()) {
-                            let { label: r } = eF({ value: t.query, avatarSize: U._3.SIZE_16, iconSize: "xs" }),
-                                l = eS(ew.ROW, {
-                                    icon: (0, n.jsx)(G.MagnifyingGlassIcon, {
+                            let { label: l } = eO({ value: t.query, avatarSize: U._3.SIZE_16, iconSize: "xs" }),
+                                r = ey(eH.ROW, {
+                                    icon: (0, n.jsx)(q.MagnifyingGlassIcon, {
                                         size: "sm",
                                         color: "currentColor",
-                                        className: et.Fx,
+                                        className: el.Fx,
                                     }),
-                                    label: (0, n.jsx)(eI, {
-                                        label: ep.intl.format(ep.t.rCnaoo, { value: r }),
-                                        className: et.YL,
+                                    label: (0, n.jsx)(eR, {
+                                        label: eS.intl.format(eS.t.rCnaoo, { value: l }),
+                                        className: el.YL,
                                     }),
-                                    ariaLabel: ep.intl.formatToPlainString(ep.t.rCnaoo, { value: t.query }),
+                                    ariaLabel: eS.intl.formatToPlainString(eS.t.rCnaoo, { value: t.query }),
                                     onSelect: () =>
                                         (function (e) {
                                             let { searchEverywhere: t } = e;
-                                            M._.dispatch(ex.jej.PERFORM_SEARCH, {
+                                            k._.dispatch(ep.jej.PERFORM_SEARCH, {
                                                 searchEverywhere: t,
                                                 searchQuerySource: eb.Q_.SEARCH_POPOUT,
                                             });
                                         })({ searchEverywhere: !1 }),
                                 });
-                            e.push(l);
+                            e.push(r);
                         }
-                        let { autocompleteCount: r, autocompleteGroups: l } = u({
+                        let { autocompleteCount: l, autocompleteGroups: r } = u({
                             getAutocompleteRowItem: (e) => {
-                                let { result: t, modeType: l, group: s } = e,
-                                    o = eA({ modeType: l, result: t, group: s }),
-                                    i = (function (e) {
-                                        let { result: t, group: r } = e;
-                                        switch (r) {
-                                            case ex.x2k.HISTORY:
-                                                return (0, n.jsx)(G.MagnifyingGlassIcon, {
+                                let { result: t, modeType: r, group: s } = e,
+                                    i = eE({ modeType: r, result: t, group: s }),
+                                    o = (function (e) {
+                                        let { result: t, group: l } = e;
+                                        switch (l) {
+                                            case ep.x2k.HISTORY:
+                                                return (0, n.jsx)(q.MagnifyingGlassIcon, {
                                                     size: "sm",
                                                     color: "currentColor",
-                                                    className: et.Fx,
+                                                    className: el.Fx,
                                                 });
-                                            case ex.LWr.FILTER_IN:
-                                                return (0, n.jsx)(ea.TextIcon, {
+                                            case ep.LWr.FILTER_IN:
+                                                return (0, n.jsx)(ei.TextIcon, {
                                                     size: "sm",
                                                     color: "currentColor",
-                                                    className: et.Fx,
+                                                    className: el.Fx,
                                                 });
-                                            case ex.LWr.FILTER_FROM:
+                                            case ep.LWr.FILTER_FROM:
                                                 return (0, n.jsx)(eo.UserIcon, {
                                                     size: "sm",
                                                     color: "currentColor",
-                                                    className: et.Fx,
+                                                    className: el.Fx,
                                                 });
-                                            case ex.LWr.FILTER_MENTIONS:
-                                                return (0, n.jsx)(ei.AtIcon, {
+                                            case ep.LWr.FILTER_MENTIONS:
+                                                return (0, n.jsx)(ec.AtIcon, {
                                                     size: "sm",
                                                     color: "currentColor",
-                                                    className: et.Fx,
+                                                    className: el.Fx,
                                                 });
-                                            case ex.LWr.FILTER_HAS:
-                                                return (0, n.jsx)(eP, { text: t.text, size: "sm", className: et.Fx });
+                                            case ep.LWr.FILTER_HAS:
+                                                return (0, n.jsx)(eW, { text: t.text, size: "sm", className: el.Fx });
                                             default:
                                                 return null;
                                         }
                                     })({ result: t, group: s }),
                                     { label: c, ariaLabel: u } = (function (e) {
-                                        let { channel: t, user: r, text: l } = e;
+                                        let { channel: t, user: l, text: r } = e;
                                         return null != t
                                             ? {
                                                   label: (0, n.jsxs)("div", {
-                                                      className: et.YL,
+                                                      className: el.YL,
                                                       children: [
-                                                          (0, n.jsx)(q.E, {
+                                                          (0, n.jsx)($.E, {
                                                               variant: "body-sm/medium",
                                                               color: "text-strong",
-                                                              children: P.Ay[ex.LWr.FILTER_IN].key ?? "",
+                                                              children: P.Ay[ep.LWr.FILTER_IN].key ?? "",
                                                           }),
-                                                          eT(t),
+                                                          ej(t),
                                                       ],
                                                   }),
                                                   ariaLabel: (0, S.E3)(t),
                                               }
-                                            : null != r
+                                            : null != l
                                               ? {
                                                     label: (0, n.jsxs)("div", {
-                                                        className: et.YL,
+                                                        className: el.YL,
                                                         children: [
-                                                            (0, n.jsx)(eN, { size: U._3.SIZE_16, user: r }),
-                                                            (0, n.jsx)(e_, { user: r }),
+                                                            (0, n.jsx)(eN, { size: U._3.SIZE_16, user: l }),
+                                                            (0, n.jsx)(eF, { user: l }),
                                                         ],
                                                     }),
-                                                    ariaLabel: r.username,
+                                                    ariaLabel: l.username,
                                                 }
-                                              : { label: (0, n.jsx)(eI, { label: l }), ariaLabel: l };
+                                              : { label: (0, n.jsx)(eR, { label: r }), ariaLabel: r };
                                     })(t),
                                     d =
-                                        s === ex.LWr.FILTER_FROM || s === ex.LWr.FILTER_MENTIONS
-                                            ? (0, n.jsx)(eR, { searchTokenType: s, answer: t.user?.username })
+                                        s === ep.LWr.FILTER_FROM || s === ep.LWr.FILTER_MENTIONS
+                                            ? (0, n.jsx)(eT, { searchTokenType: s, answer: t.user?.username })
                                             : void 0;
-                                return eS(ew.ROW, {
-                                    icon: i,
+                                return ey(eH.ROW, {
+                                    icon: o,
                                     label: c,
                                     sublabel: d,
                                     ariaLabel: u,
-                                    resultText: o,
+                                    resultText: i,
                                     onSelect: function (e) {
-                                        let { selectedIndex: l, searchAutocompleteSelectAction: n } = e;
+                                        let { selectedIndex: r, searchAutocompleteSelectAction: n } = e;
                                         (y({
-                                            selectedIndex: l,
+                                            selectedIndex: r,
                                             searchAutocompleteSelectAction: n,
                                             selectedAutocomplete: t,
                                             selectedAutocompleteGroup: s,
-                                            autocompleteCount: r,
+                                            autocompleteCount: l,
                                         }),
-                                            a({ query: o, performSearch: !1, replace: !1 }));
+                                            a({ query: i, performSearch: !1, replace: !1 }));
                                     },
                                 });
                             },
                             getAutocompleteGroupItem: (e) => {
-                                let { group: t, rows: r } = e,
-                                    l = ey(t);
-                                return eS(ew.GROUP, { rows: r, title: l });
+                                let { group: t, rows: l } = e,
+                                    r = eA(t);
+                                return ey(eH.GROUP, { rows: l, title: r });
                             },
                         });
-                        if (0 === r) {
-                            let t = b({ hasOtherSearchFiltersVisible: !0 }),
-                                r = [...d, t];
-                            e.push(eS(ew.GROUP, { rows: r, title: ep.intl.string(ep.t.UdhTtk) }));
+                        if (0 === l) {
+                            let t = E({ hasOtherSearchFiltersVisible: !0 }),
+                                l = [...d, t];
+                            e.push(ey(eH.GROUP, { rows: l, title: eS.intl.string(eS.t.UdhTtk) }));
                         } else {
-                            let t = b({ hasOtherSearchFiltersVisible: !1 });
+                            let t = E({ hasOtherSearchFiltersVisible: !1 });
                             e.push(t);
                         }
-                        return (r > 0 && e.push(...l), e);
+                        return (l > 0 && e.push(...r), e);
                     },
-                    [ex.o$q.FILTER]: () => {
+                    [ep.o$q.FILTER]: () => {
                         let { autocompleteCount: e, autocompleteGroups: t } = u({
                             getAutocompleteRowItem: (t) => {
-                                let { result: r, modeType: l, group: s } = t,
-                                    o = eA({ modeType: l, result: r, group: s }),
-                                    i = (function (e) {
-                                        let { result: t, group: r } = e,
-                                            { channel: l, user: s } = t;
-                                        return null != l
-                                            ? (0, n.jsx)(ef.A, {
-                                                  channel: l,
+                                let { result: l, modeType: r, group: s } = t,
+                                    i = eE({ modeType: r, result: l, group: s }),
+                                    o = (function (e) {
+                                        let { result: t, group: l } = e,
+                                            { channel: r, user: s } = t;
+                                        return null != r
+                                            ? (0, n.jsx)(eg.A, {
+                                                  channel: r,
                                                   avatarSize: U._3.SIZE_20,
-                                                  iconClassName: et.Fx,
+                                                  iconClassName: el.Fx,
                                                   iconSize: "refresh_sm",
                                               })
                                             : null != s
-                                              ? (0, n.jsx)(eN, { size: U._3.SIZE_20, user: s, className: et.Fx })
-                                              : r === ex.LWr.FILTER_HAS
-                                                ? (0, n.jsx)(eP, { size: "sm", text: t.text, className: et.Fx })
-                                                : r === ex.LWr.FILTER_AUTHOR_TYPE
-                                                  ? (0, n.jsx)(eW, { size: "sm", text: t.text, className: et.Fx })
+                                              ? (0, n.jsx)(eN, { size: U._3.SIZE_20, user: s, className: el.Fx })
+                                              : l === ep.LWr.FILTER_HAS
+                                                ? (0, n.jsx)(eW, { size: "sm", text: t.text, className: el.Fx })
+                                                : l === ep.LWr.FILTER_AUTHOR_TYPE
+                                                  ? (0, n.jsx)(ew, { size: "sm", text: t.text, className: el.Fx })
                                                   : null;
-                                    })({ result: r, group: s }),
+                                    })({ result: l, group: s }),
                                     { label: c, ariaLabel: u } = (function (e) {
-                                        let { channel: t, user: r, text: l } = e;
+                                        let { channel: t, user: l, text: r } = e;
                                         if (null != t) {
                                             let e = (0, S.E3)(t);
                                             return {
-                                                label: (0, n.jsx)(q.E, {
+                                                label: (0, n.jsx)($.E, {
                                                     variant: "body-sm/semibold",
                                                     color: "text-strong",
                                                     children: e,
@@ -913,45 +925,45 @@ function eX(e) {
                                                 ariaLabel: (0, S.E3)(t),
                                             };
                                         }
-                                        return null != r
+                                        return null != l
                                             ? {
                                                   label: (0, n.jsxs)("div", {
-                                                      className: et.YL,
+                                                      className: el.YL,
                                                       children: [
-                                                          (0, n.jsx)(e_, { user: r }),
-                                                          (0, n.jsx)(q.E, {
+                                                          (0, n.jsx)(eF, { user: l }),
+                                                          (0, n.jsx)($.E, {
                                                               variant: "body-sm/medium",
                                                               color: "text-subtle",
-                                                              children: r.username,
+                                                              children: l.username,
                                                           }),
                                                       ],
                                                   }),
-                                                  ariaLabel: r.username,
+                                                  ariaLabel: l.username,
                                               }
-                                            : { label: (0, n.jsx)(eI, { label: l }), ariaLabel: l };
-                                    })(r);
-                                return eS(ew.ROW, {
-                                    icon: i,
+                                            : { label: (0, n.jsx)(eR, { label: r }), ariaLabel: r };
+                                    })(l);
+                                return ey(eH.ROW, {
+                                    icon: o,
                                     label: c,
                                     ariaLabel: u,
-                                    resultText: o,
+                                    resultText: i,
                                     onSelect: function (t) {
-                                        let { selectedIndex: l, searchAutocompleteSelectAction: n } = t;
+                                        let { selectedIndex: r, searchAutocompleteSelectAction: n } = t;
                                         (y({
-                                            selectedIndex: l,
+                                            selectedIndex: r,
                                             searchAutocompleteSelectAction: n,
-                                            selectedAutocomplete: r,
+                                            selectedAutocomplete: l,
                                             selectedAutocompleteGroup: s,
                                             autocompleteCount: e,
                                         }),
-                                            a({ query: o, performSearch: !0, replace: !1 }));
+                                            a({ query: i, performSearch: !0, replace: !1 }));
                                     },
                                 });
                             },
                             getAutocompleteGroupItem: (e) => {
-                                let { group: t, rows: r } = e,
-                                    l = ey(t);
-                                return eS(ew.GROUP, { rows: r, title: l });
+                                let { group: t, rows: l } = e,
+                                    r = eA(t);
+                                return ey(eH.GROUP, { rows: l, title: r });
                             },
                         });
                         return [...t];
@@ -962,10 +974,10 @@ function eX(e) {
                     return (
                         I.forEach((t) => {
                             switch (t.type) {
-                                case ew.ROW:
+                                case eH.ROW:
                                     e.push(t);
                                     break;
-                                case ew.GROUP:
+                                case eH.GROUP:
                                     t.data.rows.forEach((t) => e.push(t));
                             }
                         }),
@@ -973,41 +985,41 @@ function eX(e) {
                     );
                 }, [I]);
             return { items: I, itemsData: T };
-        })({ resultsState: l, searchContext: t, selectedChannel: o, setSearchQuery: f });
+        })({ resultsState: r, searchContext: t, selectedChannel: i, setSearchQuery: f });
     function p(e) {
-        let { newSelectedIndex: t, searchAutocompleteSelectAction: r } = e,
-            l = t;
+        let { newSelectedIndex: t, searchAutocompleteSelectAction: l } = e,
+            r = t;
         return (
-            null == l && (l = u),
-            !(l < 0) &&
-                !(l > x.length - 1) &&
-                (x[l].data.onSelect({ searchAutocompleteSelectAction: r, selectedIndex: l }), !0)
+            null == r && (r = u),
+            !(r < 0) &&
+                !(r > x.length - 1) &&
+                (x[r].data.onSelect({ searchAutocompleteSelectAction: l, selectedIndex: r }), !0)
         );
     }
     function y(e) {
         let t;
         ((t = u + e) > x.length - 1 ? (t = 0) : t < 0 && (t = x.length - 1), h(t));
     }
-    let b = s.useRef({ itemsData: [], selectedIndex: -1, modeType: l.mode.type, query: l.query });
+    let E = s.useRef({ itemsData: [], selectedIndex: -1, modeType: r.mode.type, query: r.query });
     s.useEffect(() => {
-        let { itemsData: e, selectedIndex: t, modeType: r, query: n } = b.current,
-            s = l.mode.type,
-            a = l.query;
-        if (s !== r) s === ex.o$q.FILTER ? h(0) : h(-1);
-        else if (s === ex.o$q.FILTER && l.query !== n && x.length > 0) h(0);
-        else if (s === ex.o$q.FILTER && 0 === e.length && x.length > 0) h(0);
+        let { itemsData: e, selectedIndex: t, modeType: l, query: n } = E.current,
+            s = r.mode.type,
+            a = r.query;
+        if (s !== l) s === ep.o$q.FILTER ? h(0) : h(-1);
+        else if (s === ep.o$q.FILTER && r.query !== n && x.length > 0) h(0);
+        else if (s === ep.o$q.FILTER && 0 === e.length && x.length > 0) h(0);
         else if (t >= 0 && (t === u || e.length !== x.length)) {
-            let r = e[t],
-                l = r?.data.selectionId ?? r?.data.resultText;
-            if (null != l) {
-                let e = x.findIndex((e) => (e.data.selectionId ?? e.data.resultText) === l);
-                -1 !== e ? h(e) : s === ex.o$q.EMPTY ? h(-1) : t >= x.length && h(Math.max(0, x.length - 1));
+            let l = e[t],
+                r = l?.data.selectionId ?? l?.data.resultText;
+            if (null != r) {
+                let e = x.findIndex((e) => (e.data.selectionId ?? e.data.resultText) === r);
+                -1 !== e ? h(e) : s === ep.o$q.EMPTY ? h(-1) : t >= x.length && h(Math.max(0, x.length - 1));
             } else t >= x.length && h(Math.max(0, x.length - 1));
         }
-        b.current = { itemsData: x, selectedIndex: u, modeType: s, query: a };
-    }, [x, u, l.mode.type, l.query, h]);
+        E.current = { itemsData: x, selectedIndex: u, modeType: s, query: a };
+    }, [x, u, r.mode.type, r.query, h]);
     let I = s.useRef(null),
-        T = l.query;
+        T = r.query;
     return (
         s.useEffect(() => {
             if ("" === T) {
@@ -1016,7 +1028,7 @@ function eX(e) {
             }
             let e = x.length;
             I.current !== e &&
-                ((I.current = e), L.O.announce(ep.intl.formatToPlainString(ep.t.ZGVL3g, { count: e }), "polite"));
+                ((I.current = e), v.O.announce(eS.intl.formatToPlainString(eS.t.ZGVL3g, { count: e }), "polite"));
         }, [x.length, T]),
         s.useImperativeHandle(c, () => ({
             selectedIndex: u,
@@ -1033,16 +1045,16 @@ function eX(e) {
                 (e.stopPropagation(), e.preventDefault());
             },
             role: "listbox",
-            id: r,
+            id: l,
             tabIndex: -1,
-            "aria-activedescendant": `${r}-${u}`,
-            className: g.length > 0 ? eK.kL : void 0,
-            children: (0, n.jsx)(eV, { items: g, navId: r, selectedIndex: u }),
+            "aria-activedescendant": `${l}-${u}`,
+            className: g.length > 0 ? eZ.kL : void 0,
+            children: (0, n.jsx)(eX, { items: g, navId: l, selectedIndex: u }),
         })
     );
 }
-function eJ(e) {
-    let { navId: t, resultsState: r, searchContext: l, ref: a } = e;
+function e0(e) {
+    let { navId: t, resultsState: l, searchContext: r, ref: a } = e;
     return (
         s.useImperativeHandle(a, () => ({
             selectedIndex: -1,
@@ -1058,130 +1070,130 @@ function eJ(e) {
             id: t,
             tabIndex: -1,
             "aria-activedescendant": `${t}--1`,
-            className: j()(eK.kL, eK.Wl),
+            className: j()(eZ.kL, eZ.Wl),
             children: (0, n.jsx)(Q.CalendarPicker, {
                 onSelect: function (e) {
-                    let t = (0, S.bS)(l);
+                    let t = (0, S.bS)(r);
                     ((0, R.kc)({
-                        searchContext: l,
+                        searchContext: r,
                         searchQuery: W.A.getSearchResultsQuery(t),
-                        searchQueryString: E.A.getSearchInputText(l),
-                        searchTokenType: r.mode.filter,
-                        searchAutocompleteGroup: ex.x2k.DATES,
-                        searchAutocompleteMode: r.mode,
+                        searchQueryString: b.A.getSearchInputText(r),
+                        searchTokenType: l.mode.filter,
+                        searchAutocompleteGroup: ep.x2k.DATES,
+                        searchAutocompleteMode: l.mode,
                         isSearchFilterPrefix: !1,
                         isSearchFilterAnswer: !0,
                         isSearchFilterComplete: !1,
                         searchAutocompleteSelectAction: eb.oi.CLICK,
                     }),
-                        E.A.setSearchQuery({
-                            query: e.format(ex.ump) + " ",
+                        b.A.setSearchQuery({
+                            query: e.format(ep.ump) + " ",
                             performSearch: !0,
                             replace: !1,
-                            resultsState: r,
+                            resultsState: l,
                             searchQuerySource: eb.Q_.SEARCH_POPOUT,
                         }));
                 },
                 maxDate: H()().local(),
-                minDate: eZ,
-                calendarClassName: eK.BJ,
+                minDate: eV,
+                calendarClassName: eZ.BJ,
             }),
         })
     );
 }
-let e0 = function (e) {
-    let { searchContext: t, navId: r, onSelectedIndexChanged: l, ref: s } = e,
-        [a, o] = (0, i.yK)([z.A, m.Ay, f.A], () => {
+let e1 = function (e) {
+    let { searchContext: t, navId: l, onSelectedIndexChanged: r, ref: s } = e,
+        [a, i] = (0, o.yK)([z.A, m.Ay, f.A], () => {
             let e = z.A.getState(t),
-                r = m.Ay.getChannelId();
-            return [e, f.A.getChannel(r)];
+                l = m.Ay.getChannelId();
+            return [e, f.A.getChannel(l)];
         });
     return (0, S.av)(a.mode.filter)
-        ? (0, n.jsx)(eJ, { navId: r, resultsState: a, searchContext: t })
-        : (0, n.jsx)(eX, {
+        ? (0, n.jsx)(e0, { navId: l, resultsState: a, searchContext: t })
+        : (0, n.jsx)(eJ, {
               ref: s,
               searchContext: t,
-              navId: r,
-              onSelectedIndexChanged: l,
+              navId: l,
+              onSelectedIndexChanged: r,
               resultsState: a,
-              selectedChannel: o,
+              selectedChannel: i,
           });
 };
-var e1 = r(798549);
-let e5 = "searchToken";
-function e2(e) {
-    let { attributes: t, children: r, leaf: l } = e,
-        s = l[e5];
+var e5 = l(798549);
+let e2 = "searchToken";
+function e7(e) {
+    let { attributes: t, children: l, leaf: r } = e,
+        s = r[e2];
     return s === P.v1.FILTER
-        ? (0, n.jsx)("span", { ...t, className: e1.nM, children: r })
+        ? (0, n.jsx)("span", { ...t, className: e5.nM, children: l })
         : s === P.v1.ANSWER
-          ? (0, n.jsx)("span", { ...t, className: e1.pB, children: r })
-          : (0, n.jsx)("span", { ...t, children: r });
+          ? (0, n.jsx)("span", { ...t, className: e5.pB, children: l })
+          : (0, n.jsx)("span", { ...t, children: l });
 }
-r(76497);
-var e6 = r(935675),
-    e9 = r(372492);
-let e7 = (0, k.Ld)();
-function e3(e, t) {
+l(76497);
+var e6 = l(935675),
+    e9 = l(372492);
+let e3 = (0, M.Ld)();
+function e8(e, t) {
     return { path: [0, 0], offset: Math.min(Math.max(t, 0), C.bP.string(e).length) };
 }
-function e8(e) {
+function e4(e) {
     return W.A.getQueryText(e) ?? "";
 }
-function e4(e, t) {
-    let { selection: r } = e;
-    if (null == r || !C.Q6.isCollapsed(r)) return !1;
-    let l = C.Q6.start(r).offset;
-    for (let r of (0, S._o)(C.bP.string(e))) {
-        let n = P.Ay[r.type];
-        if (null != n && !0 !== n.mutable && (t ? l >= r.start && l < r.end : l > r.start && l <= r.end))
-            return (C.gB.delete(e, { at: { anchor: e3(e, r.start), focus: e3(e, r.end) } }), !0);
+function te(e, t) {
+    let { selection: l } = e;
+    if (null == l || !C.Q6.isCollapsed(l)) return !1;
+    let r = C.Q6.start(l).offset;
+    for (let l of (0, S._o)(C.bP.string(e))) {
+        let n = P.Ay[l.type];
+        if (null != n && !0 !== n.mutable && (t ? r >= l.start && r < l.end : r > l.start && r <= l.end))
+            return (C.gB.delete(e, { at: { anchor: e8(e, l.start), focus: e8(e, l.end) } }), !0);
     }
     return !1;
 }
-let te = { whiteSpace: "pre", wordWrap: "normal" };
-function tt(e) {
-    let [t, r] = e,
-        l = [];
-    if (!C.EY.isText(t) || 0 === t.text.length) return l;
+let tt = { whiteSpace: "pre", wordWrap: "normal" };
+function tl(e) {
+    let [t, l] = e,
+        r = [];
+    if (!C.EY.isText(t) || 0 === t.text.length) return r;
     for (let e of (0, S._o)(t.text)) {
         let t = P.Ay[e.type];
         null != t &&
-            l.push({ anchor: { path: r, offset: e.start }, focus: { path: r, offset: e.end }, [e5]: t.componentType });
+            r.push({ anchor: { path: l, offset: e.start }, focus: { path: l, offset: e.end }, [e2]: t.componentType });
     }
-    return l;
+    return r;
 }
 function tr(e) {
-    return (0, n.jsx)(e2, { ...e });
+    return (0, n.jsx)(e7, { ...e });
 }
-function tl(e) {
-    let { children: t, attributes: r } = e;
-    return (0, n.jsx)("span", { ...r, style: { ...r.style, opacity: 1 }, children: t });
+function tn(e) {
+    let { children: t, attributes: l } = e;
+    return (0, n.jsx)("span", { ...l, style: { ...l.style, opacity: 1 }, children: t });
 }
-let tn = s.memo(function (e) {
+let ts = s.memo(function (e) {
     let {
         editor: t,
-        initialValue: r,
-        placeholder: l,
+        initialValue: l,
+        placeholder: r,
         navId: s,
         isShown: a,
-        onChange: o,
-        onKeyDown: i,
+        onChange: i,
+        onKeyDown: o,
         onFocus: c,
         onBlur: u,
     } = e;
-    return (0, n.jsx)(v.A, {
+    return (0, n.jsx)(L.A, {
         editor: t,
-        value: r,
-        onChange: o,
-        children: (0, n.jsx)(v.Fo, {
+        value: l,
+        onChange: i,
+        children: (0, n.jsx)(L.Fo, {
             className: e9.E,
-            style: te,
-            placeholder: l,
-            decorate: tt,
+            style: tt,
+            placeholder: r,
+            decorate: tl,
             renderLeaf: tr,
-            renderPlaceholder: tl,
-            onKeyDown: i,
+            renderPlaceholder: tn,
+            onKeyDown: o,
             onFocus: c,
             onBlur: u,
             onPasteCapture: function (e) {
@@ -1190,56 +1202,56 @@ let tn = s.memo(function (e) {
             role: "combobox",
             "aria-expanded": a,
             "aria-controls": a ? s : void 0,
-            "aria-label": l,
+            "aria-label": r,
             "aria-autocomplete": "list",
             autoCorrect: "off",
             spellCheck: !1,
         }),
     });
 });
-function ts(e) {
+function ta(e) {
     let {
             className: t,
-            searchContext: r,
-            isSearching: l,
+            searchContext: l,
+            isSearching: r,
             hasResults: a,
-            keyboardModeEnabled: o,
+            keyboardModeEnabled: i,
             onSearch: c,
             placeholder: u,
         } = e,
-        d = (0, S.bS)(r),
-        h = e8(d),
+        d = (0, S.bS)(l),
+        h = e4(d),
         [g] = s.useState(() => {
             let e = (function (e) {
-                let { insertText: t, deleteBackward: r, deleteForward: l } = e;
+                let { insertText: t, deleteBackward: l, deleteForward: r } = e;
                 return (
                     (e.insertBreak = () => {}),
                     (e.deleteBackward = (t) => {
-                        e4(e, !1) || r(t);
+                        te(e, !1) || l(t);
                     }),
                     (e.deleteForward = (t) => {
-                        e4(e, !0) || l(t);
+                        te(e, !0) || r(t);
                     }),
-                    (e.insertText = (r) => {
-                        let { selection: l } = e,
-                            n = null != l ? C.KE.string(e, l).length : 0,
+                    (e.insertText = (l) => {
+                        let { selection: r } = e,
+                            n = null != r ? C.KE.string(e, r).length : 0,
                             s = 512 - (C.bP.string(e).length - n);
                         if (s <= 0) return;
-                        let a = r.replace(/\n/g, "");
+                        let a = l.replace(/\n/g, "");
                         t(a.length > s ? a.slice(0, s) : a);
                     }),
                     (e.insertData = (t) => {
-                        let r = t.getData("text/plain");
-                        "" !== r && e.insertText(r);
+                        let l = t.getData("text/plain");
+                        "" !== l && e.insertText(l);
                     }),
                     e
                 );
-            })((0, v.o$)((0, C.ie)()));
+            })((0, L.o$)((0, C.ie)()));
             return ((e.children = [{ type: "line", children: [{ text: h }] }]), (e.selection = null), e);
         }),
         [p] = s.useState(() => [...g.children]),
         [y, I] = s.useState(!1),
-        [T, k] = s.useState(() => h.length > 0),
+        [T, M] = s.useState(() => h.length > 0),
         w = s.useRef(null),
         H = s.useRef(null),
         D = s.useRef(null),
@@ -1251,30 +1263,30 @@ function ts(e) {
         [],
     );
     let z = s.useRef(!1),
-        $ = s.useCallback(() => C.bP.string(g), [g]),
-        q = s.useCallback(() => {
+        G = s.useCallback(() => C.bP.string(g), [g]),
+        $ = s.useCallback(() => {
             Promise.resolve().then(() => {
-                (null == g.selection && C.gB.select(g, C.KE.end(g, [])), v.rL.focus(g));
+                (null == g.selection && C.gB.select(g, C.KE.end(g, [])), L.rL.focus(g));
             });
         }, [g]),
-        G = s.useCallback(() => {
-            Promise.resolve().then(() => v.rL.blur(g));
+        q = s.useCallback(() => {
+            Promise.resolve().then(() => L.rL.blur(g));
         }, [g]),
         U = s.useCallback(() => {
-            E.A.cleanUpSearchState(r);
-        }, [r]),
+            b.A.cleanUpSearchState(l);
+        }, [l]),
         B = s.useCallback(
             (e) => {
                 if (!Q.current) return;
                 let t = e?.relatedTarget,
-                    l = document.getElementById(e7);
-                (null != t && null != l && l.contains(t)) ||
-                    (A.A.setFocused(r, !1),
+                    r = document.getElementById(e3);
+                (null != t && null != r && r.contains(t)) ||
+                    (A.A.setFocused(l, !1),
                     I(!1),
-                    v.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
-                    0 === $().length && 0 === e8(d).length && U());
+                    L.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
+                    0 === G().length && 0 === e4(d).length && U());
             },
-            [U, d, g, $, r],
+            [U, d, g, G, l],
         ),
         Y = s.useCallback(
             (e) => {
@@ -1289,9 +1301,9 @@ function ts(e) {
         ),
         K = s.useCallback(
             (e) => {
-                if (l) return !1;
-                let { queryString: t, searchEverywhere: r, searchQuerySource: n } = e ?? {};
-                (null == t || "" === t) && (t = $());
+                if (r) return !1;
+                let { queryString: t, searchEverywhere: l, searchQuerySource: n } = e ?? {};
+                (null == t || "" === t) && (t = G());
                 let s = (0, S._o)(t),
                     a = (0, S.Zf)(s);
                 for (let e = 0; e < s.length; e++)
@@ -1302,49 +1314,49 @@ function ts(e) {
                     (c({
                         queryString: t,
                         query: a,
-                        searchEverywhere: r ?? !1,
+                        searchEverywhere: l ?? !1,
                         searchQuerySource: n ?? eb.Q_.SEARCH_TEXT_INPUT,
                     }),
-                    L.O.announce(ep.intl.string(ep.t.pKCxWP)),
+                    v.O.announce(eS.intl.string(eS.t.pKCxWP)),
                     B(),
                     !0)
                 );
             },
-            [$, B, l, c],
+            [G, B, r, c],
         ),
         Z = s.useCallback(() => {
             if (!Q.current) return;
-            !z.current && v.rL.isFocused(g) && I(!0);
-            let e = $();
-            (k(e.length > 0), b.A.updateSearchQueryText(r, e));
+            !z.current && L.rL.isFocused(g) && I(!0);
+            let e = G();
+            (M(e.length > 0), E.A.updateSearchQueryText(l, e));
             let t = (0, S._o)(e),
-                { selection: l } = g,
-                n = null != l ? C.Q6.end(l).offset : e.length,
-                s = null != l ? C.Q6.start(l).offset : e.length,
+                { selection: r } = g,
+                n = null != r ? C.Q6.end(r).offset : e.length,
+                s = null != r ? C.Q6.start(r).offset : e.length,
                 a = (0, S.zZ)(t, n, s);
-            (x.A.updateAutocompleteQuery({ searchContext: r, tokens: t, cursorScope: a, queryString: e }),
+            (x.A.updateAutocompleteQuery({ searchContext: l, tokens: t, cursorScope: a, queryString: e }),
                 (function (e) {
                     let t;
                     try {
-                        t = v.rL.toDOMNode(e, e);
+                        t = L.rL.toDOMNode(e, e);
                     } catch {
                         return;
                     }
                     requestAnimationFrame(() => {
                         let e = t.ownerDocument.getSelection();
                         if (null == e || "Caret" !== e.type || 0 === e.rangeCount) return;
-                        let r = e.getRangeAt(0);
-                        if (!t.contains(r.commonAncestorContainer)) return;
-                        let l = r.getClientRects()[0],
+                        let l = e.getRangeAt(0);
+                        if (!t.contains(l.commonAncestorContainer)) return;
+                        let r = l.getClientRects()[0],
                             n = t.getClientRects()[0];
-                        if (null == l || null == n) return;
-                        let s = l.left - n.left + t.scrollLeft;
+                        if (null == r || null == n) return;
+                        let s = r.left - n.left + t.scrollLeft;
                         s < t.scrollLeft
                             ? (t.scrollLeft = s - 10)
                             : s > t.scrollLeft + t.offsetWidth && (t.scrollLeft = s - t.offsetWidth + 3);
                     });
                 })(g));
-        }, [g, $, r]),
+        }, [g, G, l]),
         V = s.useCallback(() => {
             !0 !== D.current?.selectOption({ searchAutocompleteSelectAction: eb.oi.KEY_PRESS }) &&
                 K({ searchQuerySource: eb.Q_.SEARCH_TEXT_INPUT });
@@ -1356,7 +1368,7 @@ function ts(e) {
                         (e.preventDefault(), V());
                         return;
                     case "Escape":
-                        (e.preventDefault(), e.stopPropagation(), 0 === $().length ? G() : (Y(""), I(!0)));
+                        (e.preventDefault(), e.stopPropagation(), 0 === G().length ? q() : (Y(""), I(!0)));
                         return;
                     case "ArrowUp":
                         (e.preventDefault(), e.stopPropagation(), D.current?.focusPreviousOption());
@@ -1365,63 +1377,63 @@ function ts(e) {
                         (e.preventDefault(), e.stopPropagation(), D.current?.focusNextOption());
                         return;
                     case "Tab":
-                        if (o) return;
+                        if (i) return;
                         (e.stopPropagation(), (0, O.uS)());
                         return;
                 }
             },
-            [G, $, V, o, Y],
+            [q, G, V, i, Y],
         ),
         J = s.useCallback(
             (e) => {
-                let { query: t, anchor: r, focus: l, performSearch: n, replace: s, searchQuerySource: a } = e,
-                    o = $();
+                let { query: t, anchor: l, focus: r, performSearch: n, replace: s, searchQuerySource: a } = e,
+                    i = G();
                 (" " !== t.charAt(t.length - 1) && (t += " "),
-                    null != r && 0 !== r && " " !== o.charAt(r - 1) && " " !== t.charAt(0) && (t = " " + t),
+                    null != l && 0 !== l && " " !== i.charAt(l - 1) && " " !== t.charAt(0) && (t = " " + t),
                     (t = t.replace(/\n/g, "")),
                     (z.current = !0));
                 try {
-                    (!0 !== n && v.rL.focus(g),
+                    (!0 !== n && L.rL.focus(g),
                         !0 === s
                             ? Y(t)
-                            : null != r
-                              ? (C.gB.select(g, { anchor: e3(g, r), focus: e3(g, l ?? r) }),
+                            : null != l
+                              ? (C.gB.select(g, { anchor: e8(g, l), focus: e8(g, r ?? l) }),
                                 C.gB.insertText(g, t.slice(0, 512)))
                               : C.gB.insertText(g, t),
                         !0 !== n && I(!0),
-                        !0 === n && K({ queryString: $(), searchQuerySource: a }));
+                        !0 === n && K({ queryString: G(), searchQuerySource: a }));
                 } finally {
                     Promise.resolve().then(() => {
                         z.current = !1;
                     });
                 }
             },
-            [g, $, Y, K],
+            [g, G, Y, K],
         ),
         ee = s.useCallback(
             (e) => {
                 let { prefillCurrentChannel: t } = e;
-                if (!0 !== t) return void q();
-                let l = f.A.getChannel(m.Ay.getChannelId()),
-                    n = null != l ? (0, S.Rt)(l) : null;
-                null == l || (l.isPrivate() && r.type !== ex.I4_.DMS) || l.isObfuscated() || null == n
-                    ? q()
-                    : ((0, R.Tf)({ searchContext: r }),
+                if (!0 !== t) return void $();
+                let r = f.A.getChannel(m.Ay.getChannelId()),
+                    n = null != r ? (0, S.Rt)(r) : null;
+                null == r || (r.isPrivate() && l.type !== ep.I4_.DMS) || r.isObfuscated() || null == n
+                    ? $()
+                    : ((0, R.Tf)({ searchContext: l }),
                       Promise.resolve().then(() => {
-                          (v.rL.focus(g),
+                          (L.rL.focus(g),
                               J({
-                                  query: P.Ay[ex.LWr.FILTER_IN].key + `${n} `,
+                                  query: P.Ay[ep.LWr.FILTER_IN].key + `${n} `,
                                   replace: !0,
                                   searchQuerySource: eb.Q_.SEARCH_TEXT_INPUT,
                               }));
                       }));
             },
-            [g, q, J, r],
+            [g, $, J, l],
         );
     s.useEffect(() => {
         (0, S.Pe)();
-    }, [r]);
-    let et = (0, i.bG)([W.A], () => W.A.getQueryText(d) ?? "");
+    }, [l]);
+    let et = (0, o.bG)([W.A], () => W.A.getQueryText(d) ?? "");
     (s.useEffect(() => {
         C.bP.string(g) !== et && Y(et);
     }, [et, g, Y]),
@@ -1431,40 +1443,40 @@ function ts(e) {
             let t = C.bP.string(g).length;
             (C.Q6.start(e).offset > t || C.Q6.end(e).offset > t) && C.gB.deselect(g);
         }, [d, g]));
-    let er = (0, i.bG)([W.A], () => W.A.getIsSearchTokensInitialized());
+    let el = (0, o.bG)([W.A], () => W.A.getIsSearchTokensInitialized());
     (s.useEffect(() => {
-        er && g.onChange();
-    }, [g, er]),
+        el && g.onChange();
+    }, [g, el]),
         s.useEffect(
             () => (
-                M._.subscribe(ex.jej.PERFORM_SEARCH, K),
-                M._.subscribe(ex.jej.SET_SEARCH_QUERY, J),
-                M._.subscribe(ex.jej.FOCUS_SEARCH, ee),
+                k._.subscribe(ep.jej.PERFORM_SEARCH, K),
+                k._.subscribe(ep.jej.SET_SEARCH_QUERY, J),
+                k._.subscribe(ep.jej.FOCUS_SEARCH, ee),
                 () => {
-                    (M._.unsubscribe(ex.jej.PERFORM_SEARCH, K),
-                        M._.unsubscribe(ex.jej.SET_SEARCH_QUERY, J),
-                        M._.unsubscribe(ex.jej.FOCUS_SEARCH, ee));
+                    (k._.unsubscribe(ep.jej.PERFORM_SEARCH, K),
+                        k._.unsubscribe(ep.jej.SET_SEARCH_QUERY, J),
+                        k._.unsubscribe(ep.jej.FOCUS_SEARCH, ee));
                 }
             ),
             [ee, J, K],
         ));
-    let el = s.useCallback(
+    let er = s.useCallback(
             (e) => {
-                if ((e.preventDefault(), e.stopPropagation(), 0 === $().length)) return void q();
-                let t = v.rL.isFocused(g);
+                if ((e.preventDefault(), e.stopPropagation(), 0 === G().length)) return void $();
+                let t = L.rL.isFocused(g);
                 (Y(""),
-                    v.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
-                    (0, R.iK)({ searchContext: r }),
+                    L.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
+                    (0, R.iK)({ searchContext: l }),
                     U(),
-                    t ? q() : G());
+                    t ? $() : q());
             },
-            [G, U, g, q, $, Y, r],
+            [q, U, g, $, G, Y, l],
         ),
         en = s.useCallback(
             (e) => {
-                let t = v.rL.toDOMNode(g, g);
+                let t = L.rL.toDOMNode(g, g);
                 null != e && e >= 0
-                    ? t.setAttribute("aria-activedescendant", `${e7}-${e}`)
+                    ? t.setAttribute("aria-activedescendant", `${e3}-${e}`)
                     : t.removeAttribute("aria-activedescendant");
             },
             [g],
@@ -1473,7 +1485,7 @@ function ts(e) {
             (e) => {
                 let t = e.relatedTarget;
                 if (null != t) {
-                    let e = document.getElementById(e7);
+                    let e = document.getElementById(e3);
                     if ((null != e && e.contains(t)) || (null != H.current && H.current.contains(t))) return;
                 }
                 B();
@@ -1484,48 +1496,48 @@ function ts(e) {
             () =>
                 (0, n.jsx)("div", {
                     onBlur: es,
-                    children: (0, n.jsx)(e0, { ref: D, searchContext: r, navId: e7, onSelectedIndexChanged: en }),
+                    children: (0, n.jsx)(e1, { ref: D, searchContext: l, navId: e3, onSelectedIndexChanged: en }),
                 }),
-            [es, en, r],
+            [es, en, l],
         ),
-        eo = s.useCallback(() => {
-            (v.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
+        ei = s.useCallback(() => {
+            (L.rL.toDOMNode(g, g).removeAttribute("aria-activedescendant"),
                 (function (e) {
                     if (null != e.selection) return;
-                    let t = v.rL.findDocumentOrShadowRoot(e),
-                        r = "getSelection" in t ? t.getSelection() : null,
-                        l = null;
-                    if (null != r && r.rangeCount > 0) {
-                        let { anchorNode: t, focusNode: n } = r;
+                    let t = L.rL.findDocumentOrShadowRoot(e),
+                        l = "getSelection" in t ? t.getSelection() : null,
+                        r = null;
+                    if (null != l && l.rangeCount > 0) {
+                        let { anchorNode: t, focusNode: n } = l;
                         null != t &&
                             null != n &&
-                            v.rL.hasDOMNode(e, t) &&
-                            v.rL.hasDOMNode(e, n) &&
-                            (l = v.rL.toSlateRange(e, r, { exactMatch: !1, suppressThrow: !0 }));
+                            L.rL.hasDOMNode(e, t) &&
+                            L.rL.hasDOMNode(e, n) &&
+                            (r = L.rL.toSlateRange(e, l, { exactMatch: !1, suppressThrow: !0 }));
                     }
-                    C.gB.select(e, l ?? C.KE.end(e, []));
+                    C.gB.select(e, r ?? C.KE.end(e, []));
                 })(g),
                 I(!0),
-                A.A.setFocused(r, !0),
-                L.O.announce(ep.intl.string(ep.t["5h0QOP"])));
-        }, [g, r]),
-        ei = u ?? ep.intl.string(ep.t["5h0QOP"]);
-    return (0, n.jsx)(N.Y, {
+                A.A.setFocused(l, !0),
+                v.O.announce(eS.intl.string(eS.t["5h0QOP"])));
+        }, [g, l]),
+        eo = u ?? eS.intl.string(eS.t["5h0QOP"]);
+    return (0, n.jsx)(_.Y, {
         targetElementRef: w,
         renderPopout: ea,
         position: "bottom",
-        animation: N.Y.Animation.NONE,
+        animation: _.Y.Animation.NONE,
         shouldShow: y,
         onRequestClose: () => B(),
         autoInvert: !1,
-        children: (e, l) => {
-            let { isShown: s } = l;
+        children: (e, r) => {
+            let { isShown: s } = r;
             return (0, n.jsx)("div", {
                 className: t,
                 ref: w,
                 children: (0, n.jsx)("div", {
                     className: j()(e6.$P, { [e6.ho]: T || y, [e6.in]: y }),
-                    children: (0, n.jsx)(_.vN, {
+                    children: (0, n.jsx)(N.vN, {
                         ringTarget: H,
                         children: (0, n.jsxs)(
                             "div",
@@ -1533,26 +1545,26 @@ function ts(e) {
                                 className: j()(e6.ON, e9.O),
                                 ref: H,
                                 children: [
-                                    (0, n.jsx)(tn, {
+                                    (0, n.jsx)(ts, {
                                         editor: g,
                                         initialValue: p,
-                                        placeholder: ei,
-                                        navId: e7,
+                                        placeholder: eo,
+                                        navId: e3,
                                         isShown: s,
                                         onChange: Z,
                                         onKeyDown: X,
-                                        onFocus: eo,
+                                        onFocus: ei,
                                         onBlur: B,
                                     }),
                                     (0, n.jsx)(F.B, {
-                                        onClear: el,
+                                        onClear: er,
                                         hasContent: T || a,
                                         className: e6.Kk,
                                         isLoading: !1,
                                     }),
                                 ],
                             },
-                            (0, S.bS)(r),
+                            (0, S.bS)(l),
                         ),
                     }),
                 }),
@@ -1560,49 +1572,49 @@ function ts(e) {
         },
     });
 }
-var ta = r(921242);
-let to = o()(E.A.fetchMessages, 500);
-function ti(e) {
-    let { searchContext: t, className: r } = e,
-        l = (0, S.bS)(t),
-        a = (0, i.bG)([u.Ay], () => u.Ay.keyboardModeEnabled);
+var ti = l(921242);
+let to = i()(b.A.fetchMessages, 500);
+function tc(e) {
+    let { searchContext: t, className: l, placeholder: r } = e,
+        a = (0, S.bS)(t),
+        i = (0, o.bG)([u.Ay], () => u.Ay.keyboardModeEnabled);
     (s.useEffect(() => {
         x.A.initializeAutocomplete(t);
     }, [t]),
         s.useEffect(
             () => (
-                d.A.setSelectedSearchContext(l),
+                d.A.setSelectedSearchContext(a),
                 () => {
                     d.A.setSelectedSearchContext(null);
                 }
             ),
-            [l],
+            [a],
         ));
-    let { isSearching: o, hasResults: E } = (0, i.cf)([p.A], () => {
-            let e = p.A.getTotalCount(l);
-            return { hasResults: null != e && e > 0, isSearching: p.A.getIsFetching(l) };
+    let { isSearching: b, hasResults: I } = (0, o.cf)([p.A], () => {
+            let e = p.A.getTotalCount(a);
+            return { hasResults: null != e && e > 0, isSearching: p.A.getIsFetching(a) };
         }),
-        I = (0, i.bG)([h.Ay, m.Ay, f.A], () => {
+        T = (0, o.bG)([h.Ay, m.Ay, f.A], () => {
             let e = m.Ay.getCurrentlySelectedChannelId(),
                 t = f.A.getChannel(e);
-            return h.Ay.getSection(e, t?.isDM()) === ex.YvQ.SEARCH;
+            return h.Ay.getSection(e, t?.isDM()) === ep.YvQ.SEARCH;
         });
     s.useEffect(() => {
-        A.A.setSidebarOpen(t, I);
-    }, [t, I]);
-    let T = (0, c.Ry)(ta.b);
-    s.useEffect(() => {
-        A.A.setFiltersModalOpen(t, T);
+        A.A.setSidebarOpen(t, T);
     }, [t, T]);
-    let j = s.useCallback(
+    let j = (0, c.Ry)(ti.b);
+    s.useEffect(() => {
+        A.A.setFiltersModalOpen(t, j);
+    }, [t, j]);
+    let C = s.useCallback(
             (e) => {
-                let { queryString: r, query: l, searchEverywhere: n, searchQuerySource: s } = e;
+                let { queryString: l, query: r, searchEverywhere: n, searchQuerySource: s } = e;
                 (A.A.refreshQueryId(t),
-                    (0, R.fd)({ searchContext: t, query: l, queryString: r, searchQuerySource: s }),
-                    b.A.updateSearchMode(t, ex.BBH.NEWEST),
+                    (0, R.fd)({ searchContext: t, query: r, queryString: l, searchQuerySource: s }),
+                    E.A.updateSearchMode(t, ep.BBH.NEWEST),
                     to({
                         searchContext: t,
-                        searchQueryString: r,
+                        searchQueryString: l,
                         searchEverywhere: n,
                         offset: 0,
                         includeSmartSearch: !0,
@@ -1610,40 +1622,42 @@ function ti(e) {
             },
             [t],
         ),
-        C = (0, i.bG)([g.A, f.A], () => {
+        L = (0, o.bG)([g.A, f.A], () => {
             let e = (0, y._)(t) ? t.guildId : null;
             if (null != e) {
                 let t = g.A.getGuild(e);
                 return null == t ? null : t.name;
             }
-            let r = (0, S._b)(t);
-            if (null != r) {
-                let e = f.A.getChannel(r);
+            let l = (0, S._b)(t);
+            if (null != l) {
+                let e = f.A.getChannel(l);
                 return null == e ? null : (0, S.E3)(e);
             }
             return null;
         }),
         v = s.useMemo(
             () =>
-                t.type === ex.I4_.DMS
-                    ? ep.intl.string(ep.t.m7OrlR)
-                    : null != C
-                      ? ep.intl.formatToPlainString(ep.t.LDZtFO, { name: C })
-                      : ep.intl.string(ep.t["5h0QOP"]),
-            [t.type, C],
+                null != r
+                    ? r
+                    : t.type === ep.I4_.DMS
+                      ? eS.intl.string(eS.t.m7OrlR)
+                      : null != L
+                        ? eS.intl.formatToPlainString(eS.t.LDZtFO, { name: L })
+                        : eS.intl.string(eS.t["5h0QOP"]),
+            [t.type, L, r],
         );
-    return (0, n.jsx)(ts, {
-        className: r,
+    return (0, n.jsx)(ta, {
+        className: l,
         searchContext: t,
-        isSearching: o,
-        hasResults: E,
-        keyboardModeEnabled: a,
-        onSearch: j,
+        isSearching: b,
+        hasResults: I,
+        keyboardModeEnabled: i,
+        onSearch: C,
         placeholder: v,
     });
 }
-function tc(e) {
-    let { className: t, guildId: r, channelId: l } = e,
-        s = (0, I.J)({ guildId: r, channelId: l });
-    return null == s ? null : (0, n.jsx)(ti, { className: t, searchContext: s });
+function tu(e) {
+    let { className: t, guildId: l, channelId: r } = e,
+        s = (0, I.J)({ guildId: l, channelId: r });
+    return null == s ? null : (0, n.jsx)(tc, { className: t, searchContext: s });
 }

@@ -5,12 +5,12 @@ var i = n(620632),
     l = n(627363),
     o = n(587895),
     d = n(197111),
-    c = n(969935),
-    u = n(590180),
+    u = n(969935),
+    c = n(590180),
     _ = n(166590),
     E = n(45938),
-    A = n(856383),
-    f = n(652215),
+    f = n(856383),
+    A = n(652215),
     h = n(682901);
 async function I(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
@@ -24,9 +24,9 @@ async function I(e) {
                     await l.Ay.fetchApplication(n.application_id);
                 } catch (e) {}
         }
-        if (n.application_id === f.FYj) {
-            await (0, c.Jp)(n.sku_id);
-            let e = u.A.getProduct(n.sku_id);
+        if (n.application_id === A.FYj) {
+            await (0, u.Jp)(n.sku_id);
+            let e = c.A.getProduct(n.sku_id);
             if (e?.items.some(_.g) === !0) throw new a.eR("Client update required to redeem this gift");
         }
         return (r.h.dispatch({ type: "GIFT_CODE_RESOLVE_SUCCESS", giftCode: n }), { giftCode: n });
@@ -38,8 +38,9 @@ function p(e) {
     return (
         e instanceof s.A
             ? 404 !== e.status &&
-              A.A.captureException(e.error, { tags: { gift_code_resolve_status: String(e.status ?? "unknown") } })
-            : e instanceof Error && A.A.captureException(e),
+              429 !== e.status &&
+              f.A.captureException(e.error, { tags: { gift_code_resolve_status: String(e.status ?? "unknown") } })
+            : e instanceof Error && f.A.captureException(e),
         null
     );
 }
@@ -51,7 +52,7 @@ let m = {
         r.h.dispatch({ type: "GIFT_CODES_FETCH", skuId: e, subscriptionPlanId: t });
         try {
             let n = await i.Bo.get({
-                url: f.Rsh.USER_GIFT_CODES,
+                url: A.Rsh.USER_GIFT_CODES,
                 query: { sku_id: e, subscription_plan_id: t },
                 oldFormErrors: !0,
                 rejectWithError: !0,
@@ -67,7 +68,7 @@ let m = {
         r.h.dispatch({ type: "GIFT_CODE_CREATE_START", skuId: e, subscriptionPlanId: t });
         try {
             let a = await i.Bo.post({
-                url: f.Rsh.USER_GIFT_CODE_CREATE,
+                url: A.Rsh.USER_GIFT_CODE_CREATE,
                 body: { sku_id: e, subscription_plan_id: t, gift_style: n },
                 oldFormErrors: !0,
                 rejectWithError: !0,
@@ -80,14 +81,14 @@ let m = {
     async revokeGiftCode(e) {
         r.h.dispatch({ type: "GIFT_CODE_REVOKE", code: e });
         try {
-            (await i.Bo.del({ url: f.Rsh.USER_GIFT_CODE_REVOKE(e), oldFormErrors: !0, rejectWithError: !0 }),
+            (await i.Bo.del({ url: A.Rsh.USER_GIFT_CODE_REVOKE(e), oldFormErrors: !0, rejectWithError: !0 }),
                 r.h.dispatch({ type: "GIFT_CODE_REVOKE_SUCCESS", code: e }));
         } catch (t) {
             r.h.dispatch({ type: "GIFT_CODE_REVOKE_FAILURE", code: e });
         }
     },
     openNativeGiftCodeModal(e) {
-        d.A.openNativeAppModal(e, f.e$_.GIFT_CODE_BROWSER);
+        d.A.openNativeAppModal(e, A.e$_.GIFT_CODE_BROWSER);
     },
     ...n(75255).A,
 };
@@ -101,7 +102,7 @@ n.d(
         kW: async function (e, t) {
             return (
                 await i.Bo.post({
-                    url: f.Rsh.USER_GIFT_CODE_DELIVERIES,
+                    url: A.Rsh.USER_GIFT_CODE_DELIVERIES,
                     body: { checkout_session_id: t, recipient_ids: e },
                     oldFormErrors: !0,
                     rejectWithError: !0,

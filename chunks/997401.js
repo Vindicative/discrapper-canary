@@ -12,17 +12,17 @@ let i = {
         valueMissing: !1,
         valid: !0,
     },
-    o = { ...i, customError: !0, valid: !1 },
-    a = { isInvalid: !1, validationDetails: i, validationErrors: [] },
+    a = { ...i, customError: !0, valid: !1 },
+    o = { isInvalid: !1, validationDetails: i, validationErrors: [] },
     s = (0, n.createContext)({}),
     l = "__reactAriaFormValidationState";
 function u(e) {
     return e ? (Array.isArray(e) ? e : [e]) : [];
 }
 function c(e) {
-    return e.length ? { isInvalid: !0, validationErrors: e, validationDetails: o } : null;
+    return e.length ? { isInvalid: !0, validationErrors: e, validationDetails: a } : null;
 }
-function f(e, t) {
+function d(e, t) {
     return (
         e === t ||
         (!!e &&
@@ -47,14 +47,14 @@ r.d(
                     displayValidation: r,
                     updateValidation: n,
                     resetValidation: i,
-                    commitValidation: o,
+                    commitValidation: a,
                 } = e[l];
                 return {
                     realtimeValidation: t,
                     displayValidation: r,
                     updateValidation: n,
                     resetValidation: i,
-                    commitValidation: o,
+                    commitValidation: a,
                 };
             }
             return (function (e) {
@@ -63,15 +63,15 @@ r.d(
                     validationState: r,
                     name: i,
                     value: l,
-                    builtinValidation: d,
-                    validate: p,
-                    validationBehavior: h = "aria",
+                    builtinValidation: f,
+                    validate: h,
+                    validationBehavior: p = "aria",
                 } = e;
                 r && (t ||= "invalid" === r);
-                let m = void 0 !== t ? { isInvalid: t, validationErrors: [], validationDetails: o } : null,
-                    v = (0, n.useMemo)(
+                let m = void 0 !== t ? { isInvalid: t, validationErrors: [], validationDetails: a } : null,
+                    g = (0, n.useMemo)(
                         () =>
-                            p && null != l
+                            h && null != l
                                 ? c(
                                       (function (e, t) {
                                           if ("function" == typeof e) {
@@ -79,60 +79,60 @@ r.d(
                                               if (r && "boolean" != typeof r) return u(r);
                                           }
                                           return [];
-                                      })(p, l),
+                                      })(h, l),
                                   )
                                 : null,
-                        [p, l],
+                        [h, l],
                     );
-                d?.validationDetails.valid && (d = void 0);
-                let g = (0, n.useContext)(s),
-                    y = (0, n.useMemo)(
-                        () => (i ? (Array.isArray(i) ? i.flatMap((e) => u(g[e])) : u(g[i])) : []),
-                        [g, i],
+                f?.validationDetails.valid && (f = void 0);
+                let y = (0, n.useContext)(s),
+                    v = (0, n.useMemo)(
+                        () => (i ? (Array.isArray(i) ? i.flatMap((e) => u(y[e])) : u(y[i])) : []),
+                        [y, i],
                     ),
-                    [b, w] = (0, n.useState)(g),
-                    [_, S] = (0, n.useState)(!1);
-                g !== b && (w(g), S(!1));
-                let E = (0, n.useMemo)(() => c(_ ? [] : y), [_, y]),
-                    x = (0, n.useRef)(a),
-                    [C, k] = (0, n.useState)(a),
-                    T = (0, n.useRef)(a),
-                    [M, P] = (0, n.useState)(!1);
+                    [b, _] = (0, n.useState)(y),
+                    [w, E] = (0, n.useState)(!1);
+                y !== b && (_(y), E(!1));
+                let x = (0, n.useMemo)(() => c(w ? [] : v), [w, v]),
+                    T = (0, n.useRef)(o),
+                    [C, P] = (0, n.useState)(o),
+                    S = (0, n.useRef)(o),
+                    [k, A] = (0, n.useState)(!1);
                 return (
                     (0, n.useEffect)(() => {
-                        if (!M) return;
-                        P(!1);
-                        let e = v || d || x.current;
-                        f(e, T.current) || ((T.current = e), k(e));
+                        if (!k) return;
+                        A(!1);
+                        let e = g || f || T.current;
+                        d(e, S.current) || ((S.current = e), P(e));
                     }),
                     {
-                        realtimeValidation: m || E || v || d || a,
-                        displayValidation: "native" === h ? m || E || C : m || E || v || d || C,
+                        realtimeValidation: m || x || g || f || o,
+                        displayValidation: "native" === p ? m || x || C : m || x || g || f || C,
                         updateValidation(e) {
-                            "aria" !== h || f(C, e) ? (x.current = e) : k(e);
+                            "aria" !== p || d(C, e) ? (T.current = e) : P(e);
                         },
                         resetValidation() {
-                            (f(a, T.current) || ((T.current = a), k(a)), "native" === h && P(!1), S(!0));
+                            (d(o, S.current) || ((S.current = o), P(o)), "native" === p && A(!1), E(!0));
                         },
                         commitValidation() {
-                            ("native" === h && P(!0), S(!0));
+                            ("native" === p && A(!0), E(!0));
                         },
                     }
                 );
             })(e);
         },
         Lf: l,
-        YD: a,
+        YD: o,
         cX: function () {
             for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
             let n = new Set(),
-                o = !1,
-                a = { ...i };
+                a = !1,
+                o = { ...i };
             for (let e of t) {
                 for (let t of e.validationErrors) n.add(t);
-                for (let t in ((o ||= e.isInvalid), a)) a[t] ||= e.validationDetails[t];
+                for (let t in ((a ||= e.isInvalid), o)) o[t] ||= e.validationDetails[t];
             }
-            return ((a.valid = !o), { isInvalid: o, validationErrors: [...n], validationDetails: a });
+            return ((o.valid = !a), { isInvalid: a, validationErrors: [...n], validationDetails: o });
         },
         oE: i,
     },

@@ -7,12 +7,12 @@ var i = n(855986),
     o = n(211753);
 n(321073);
 var d = n(611599),
-    c = n(92277),
-    u = n(9302),
+    u = n(92277),
+    c = n(9302),
     _ = n(652215);
 let E = new d.Vy("LegacyOverlayLogger"),
-    A = null,
-    f = !1,
+    f = null,
+    A = !1,
     h = null,
     I = {
         log: console.log.bind(console),
@@ -28,7 +28,7 @@ async function m(e, t) {
         a = null;
     if (null != r)
         try {
-            a = (0, c.g)(r);
+            a = (0, u.g)(r);
         } catch (e) {
             try {
                 a = { _error: "Failed to serialize context", _type: Object.prototype.toString.call(r) };
@@ -39,7 +39,7 @@ async function m(e, t) {
     let s = {
         type: _.kGV.LOG_MESSAGES,
         token: t,
-        pid: (0, u.getPID)(),
+        pid: (0, c.getPID)(),
         payload: { level: n, message: i, timestamp: Date.now(), context: a },
     };
     try {
@@ -97,10 +97,10 @@ var S = n(761821),
     C = n(46653),
     O = n(734057),
     R = n(808728),
-    L = n(83880),
-    y = n(967198),
-    D = n(531685),
-    b = n(672396);
+    y = n(83880),
+    L = n(967198),
+    b = n(531685),
+    D = n(672396);
 let v = Object.freeze({
         selectedGuildId: null,
         selectedChannelId: null,
@@ -112,7 +112,7 @@ let v = Object.freeze({
         disableExternalLinkAlert: !1,
         disablePinTutorial: !1,
         disableClickableRegions: !1,
-        textWidgetOpacity: b.Li.LOWER,
+        textWidgetOpacity: D.Li.LOWER,
         showGameInviteNotification: !0,
         customInviteMessage: void 0,
     }),
@@ -132,9 +132,9 @@ function V(e) {
 __OVERLAY__ &&
     (function (e) {
         if (__OVERLAY__) {
-            if (f) return I.warn("Overlay logger already set up, skipping duplicate setup");
-            ((f = !0),
-                (A = {
+            if (A) return I.warn("Overlay logger already set up, skipping duplicate setup");
+            ((A = !0),
+                (f = {
                     log: (t, n) => m({ level: "log", message: t, context: n }, e),
                     info: (t, n) => m({ level: "info", message: t, context: n }, e),
                     warn: (t, n) => m({ level: "warn", message: t, context: n }, e),
@@ -143,65 +143,65 @@ __OVERLAY__ &&
                 }).info("Overlay logger initialized"),
                 (console.log = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.log(...t), null != A))
+                    if ((I.log(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.log(e);
+                            f.log(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.info = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.info(...t), null != A))
+                    if ((I.info(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.info(e);
+                            f.info(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.warn = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.warn(...t), null != A))
+                    if ((I.warn(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.warn(e);
+                            f.warn(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.error = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.error(...t), null != A))
+                    if ((I.error(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.error(e);
+                            f.error(e);
                         } catch (e) {}
                 }),
                 window.addEventListener(
                     "error",
                     (e) => {
-                        if (null != A)
+                        if (null != f)
                             try {
                                 if (null != e.target && e.target !== window) {
                                     let t = e.target;
-                                    A.error(`Resource failed to load: ${t.src || t.href || "unknown"}`, {
+                                    f.error(`Resource failed to load: ${t.src || t.href || "unknown"}`, {
                                         type: "resource_error",
                                         tagName: t.tagName,
                                         src: t.src,
                                         href: t.href,
                                     });
                                 } else
-                                    A.crash(`Uncaught error: ${e.message}`, {
+                                    f.crash(`Uncaught error: ${e.message}`, {
                                         message: e.message,
                                         filename: e.filename,
                                         lineno: e.lineno,
@@ -217,7 +217,7 @@ __OVERLAY__ &&
                     !0,
                 ),
                 window.addEventListener("unhandledrejection", (e) => {
-                    if (null != A)
+                    if (null != f)
                         try {
                             let t = "Unhandled promise rejection",
                                 n = {};
@@ -226,15 +226,15 @@ __OVERLAY__ &&
                                   (n = { name: e.reason.name, message: e.reason.message, stack: e.reason.stack }))
                                 : ("string" == typeof e.reason && (t = `Unhandled promise rejection: ${e.reason}`),
                                   (n = { reason: e.reason })),
-                                A.crash(t, n));
+                                f.crash(t, n));
                         } catch (t) {
                             I.error("[Failed to log rejection]", t, e);
                         }
                 }),
                 window.addEventListener("securitypolicyviolation", (e) => {
-                    if (null != A)
+                    if (null != f)
                         try {
-                            A.error("Security policy violation", {
+                            f.error("Security policy violation", {
                                 violatedDirective: e.violatedDirective,
                                 effectiveDirective: e.effectiveDirective,
                                 blockedURI: e.blockedURI,
@@ -247,12 +247,12 @@ __OVERLAY__ &&
                         }
                 }),
                 window.addEventListener("beforeunload", () => {
-                    (null != A && A.info("Overlay unloading"), null != h && clearInterval(h));
+                    (null != f && f.info("Overlay unloading"), null != h && clearInterval(h));
                 }),
                 (h = window.setInterval(() => {
-                    if (null != A)
+                    if (null != f)
                         try {
-                            A.log("Heartbeat", {
+                            f.log("Heartbeat", {
                                 timestamp: Date.now(),
                                 memory: performance.memory
                                     ? {
@@ -267,7 +267,7 @@ __OVERLAY__ &&
                 }, 1e4)),
                 I.log("Overlay error handlers and console interception set up"));
         }
-    })((0, u.tQ)());
+    })((0, c.tQ)());
 let H = { ...v },
     j = new Set([
         "AUDIO_SET_INPUT_DEVICE",
@@ -363,16 +363,16 @@ let H = { ...v },
     ]);
 function Y() {
     if (!__OVERLAY__) return !1;
-    let e = P === (0, u.getPID)(),
-        t = w.has((0, u.getPID)()) || F.size > 0;
+    let e = P === (0, c.getPID)(),
+        t = w.has((0, c.getPID)()) || F.size > 0;
     e && t ? (0, s.XC)(window, !0) : (0, s.XC)(window, !1);
 }
 function K() {
-    if (P !== (0, u.getPID)()) return !1;
+    if (P !== (0, c.getPID)()) return !1;
     F.clear();
 }
 function $(e) {
-    let t = (0, u.getPID)();
+    let t = (0, c.getPID)();
     if (null == e.pid || e.pid === t)
         switch (e.type) {
             case _.kGV.STORAGE_SYNC:
@@ -451,8 +451,8 @@ function $(e) {
                     (x = !1));
         }
 }
-let X = new Map();
-class z extends i.Ay.PersistedStore {
+let z = new Map();
+class X extends i.Ay.PersistedStore {
     static displayName = "OverlayStore";
     static persistKey = "OverlayStoreV2";
     static migrations = [
@@ -467,12 +467,12 @@ class z extends i.Ay.PersistedStore {
     ];
     initialize(e) {
         if (
-            (this.waitFor(C.default, O.A, R.A, L.A, y.A, D.A),
+            (this.waitFor(C.default, O.A, R.A, y.A, L.A, b.A),
             this.syncWith([C.default], () => {
                 let e = C.default.getId();
                 H = null != e ? V(e) : { ...v };
             }),
-            __OVERLAY__ && w.delete((0, u.getPID)()),
+            __OVERLAY__ && w.delete((0, c.getPID)()),
             null != e)
         ) {
             M = e;
@@ -490,21 +490,21 @@ class z extends i.Ay.PersistedStore {
         return !w.has(e);
     }
     isInstanceLocked() {
-        return !w.has((0, u.getPID)());
+        return !w.has((0, c.getPID)());
     }
     isInstanceFocused() {
-        return P === (0, u.getPID)();
+        return P === (0, c.getPID)();
     }
     isFocused(e) {
         return P === e;
     }
     isPinned(e) {
-        let t = L.A.getLayout(u.YU);
+        let t = y.A.getLayout(c.YU);
         return (
             null != t &&
             null !=
                 t.widgets.find((t) => {
-                    let n = L.A.getWidget(t);
+                    let n = y.A.getWidget(t);
                     return null != n && n.type === e && !!n.pinned;
                 })
         );
@@ -561,10 +561,10 @@ class z extends i.Ay.PersistedStore {
         return B;
     }
     getTrackedGame(e) {
-        return X.get(e) ?? null;
+        return z.get(e) ?? null;
     }
 }
-let q = new z(a.h, {
+let q = new X(a.h, {
     LOGOUT: function (e) {
         e.isSwitchingAccount || (M = {});
     },
@@ -583,8 +583,8 @@ let q = new z(a.h, {
                     null != n &&
                     ((0, l.tN)({
                         type: _.kGV.DISPATCH,
-                        pid: (0, u.getPID)(),
-                        token: (0, u.tQ)(),
+                        pid: (0, c.getPID)(),
+                        token: (0, c.tQ)(),
                         payloads: [
                             { type: "CHANNEL_PRELOAD", guildId: t === _.ME ? null : t, channelId: n, context: _.QCW },
                             { type: "OVERLAY_SELECT_CHANNEL", guildId: t, channelId: n },
@@ -594,20 +594,20 @@ let q = new z(a.h, {
                 );
             }
             return (
-                (0, l.tN)({ type: _.kGV.DISPATCH, pid: (0, u.getPID)(), token: (0, u.tQ)(), payloads: [e] }),
+                (0, l.tN)({ type: _.kGV.DISPATCH, pid: (0, c.getPID)(), token: (0, c.tQ)(), payloads: [e] }),
                 !j.has(e.type)
             );
         }),
-            (0, l.QZ)($, (0, u.tQ)()),
+            (0, l.QZ)($, (0, c.tQ)()),
             (0, l.Ng)(),
-            (0, l.tN)({ type: _.kGV.CONNECT, pid: (0, u.getPID)(), token: (0, u.tQ)() }));
+            (0, l.tN)({ type: _.kGV.CONNECT, pid: (0, c.getPID)(), token: (0, c.tQ)() }));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { focusedPID: t, trackedGames: n, overlayStoredSettings: i } = e;
         ((P = t),
             __OVERLAY__ &&
                 (n.forEach((e) => {
-                    X.set(e.pid, e);
+                    z.set(e.pid, e);
                 }),
                 o.x.update({ legacyEnabled: i.legacyEnabled, oopEnabled: i.oopEnabled })));
     },
@@ -619,7 +619,7 @@ let q = new z(a.h, {
                 (R.A.hasChannels(e) && (null == t || R.A.hasSelectableChannel(e, t))) ||
                 ((e = null), (t = null)),
             null != t && null == O.A.getChannel(t) && ((e = null), (t = null)),
-            null == e && null == t && (e = y.A.getGuildId()),
+            null == e && null == t && (e = L.A.getGuildId()),
             null != e && null == t)
         ) {
             let n = R.A.getDefaultChannel(e);
@@ -693,7 +693,7 @@ let q = new z(a.h, {
     },
     OVERLAY_ACTIVATE_REGION: function (e) {
         let { region: t } = e;
-        if (P !== (0, u.getPID)() || F.has(t)) return !1;
+        if (P !== (0, c.getPID)() || F.has(t)) return !1;
         F.add(t);
     },
     OVERLAY_DEACTIVATE_ALL_REGIONS: K,
@@ -702,14 +702,14 @@ let q = new z(a.h, {
     },
     WINDOW_RESIZED: function () {
         if (__OVERLAY__) {
-            let e = D.A.windowSize();
-            (0, u.db)(e) || (B = !1);
+            let e = b.A.windowSize();
+            (0, c.db)(e) || (B = !1);
         }
     },
     OVERLAY_SET_ASSOCIATED_GAME: function (e) {
         w.delete(e.previousAssociatedGamePID);
     },
     OVERLAY_TRACKED_GAME_UPDATE: function (e) {
-        __OVERLAY__ && (null != e.trackedGame ? X.set(e.pid, e.trackedGame) : X.delete(e.pid));
+        __OVERLAY__ && (null != e.trackedGame ? z.set(e.pid, e.trackedGame) : z.delete(e.pid));
     },
 });

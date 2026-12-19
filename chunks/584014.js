@@ -1,65 +1,65 @@
-var l = t(582128),
-    s = t(964486),
-    a = t(946261),
-    i = t(536184),
-    r = t(523006),
-    o = t(257645);
-t.d(
-    n,
+var i = n(582128),
+    r = n(964486),
+    a = n(946261),
+    s = n(536184),
+    l = n(523006),
+    o = n(257645);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                { audioRef: t } = l.useContext(r.A),
-                u = l.useRef(null),
-                [c, d] = l.useState(
-                    () => null != n.soundId && t.current?.dataset.soundId === n.soundId && !t.current.paused,
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                { audioRef: n } = i.useContext(l.A),
+                d = i.useRef(null),
+                [u, c] = i.useState(
+                    () => null != t.soundId && n.current?.dataset.soundId === t.soundId && !n.current.paused,
                 );
-            (0, s.Ay)(() => {
-                let { current: e } = t;
-                null != e && null != n.soundId && c && e.addEventListener("pause", () => d(!1), { once: !0 });
+            (0, r.Ay)(() => {
+                let { current: e } = n;
+                null != e && null != t.soundId && u && e.addEventListener("pause", () => c(!1), { once: !0 });
             });
-            let m = l.useCallback(async () => {
+            let _ = i.useCallback(async () => {
                 if (null == e) {
-                    u.current = null;
+                    d.current = null;
                     return;
                 }
-                if (null != u.current && u.current.src === e) return;
-                let n = new (await (0, i.A)(e))();
-                ((n.src = e), (u.current = n));
-            }, [u, e]);
+                if (null != d.current && d.current.src === e) return;
+                let t = new (await (0, s.A)(e))();
+                ((t.src = e), (d.current = t));
+            }, [d, e]);
             return (
-                l.useEffect(() => {
-                    m();
-                }, [m]),
+                i.useEffect(() => {
+                    _();
+                }, [_]),
                 {
-                    isPlaying: c,
-                    playSound: l.useCallback(
+                    isPlaying: u,
+                    playSound: i.useCallback(
                         async function () {
-                            let { volume: e, outputChannel: l = o.a.DEFAULT } =
+                            let { volume: e, outputChannel: i = o.a.DEFAULT } =
                                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-                            (await m(), t.current?.pause());
-                            let { current: s } = u;
+                            (await _(), n.current?.pause());
+                            let { current: r } = d;
                             return (
-                                null != s &&
-                                ((t.current = s),
-                                (s.currentTime = 0),
-                                (s.volume = e ?? 1),
-                                (s.dataset.soundId = n.soundId),
-                                l === o.a.VOICE && s.setSinkId?.(a.B),
-                                s.play(),
-                                (s.onplay = () => d(!0)),
-                                (s.onpause = () => d(!1)),
-                                (s.onended = () => d(!1)),
+                                null != r &&
+                                ((n.current = r),
+                                (r.currentTime = 0),
+                                (r.volume = e ?? 1),
+                                (r.dataset.soundId = t.soundId),
+                                i === o.a.VOICE && r.setSinkId?.(a.B),
+                                r.play(),
+                                (r.onplay = () => c(!0)),
+                                (r.onpause = () => c(!1)),
+                                (r.onended = () => c(!1)),
                                 !0)
                             );
                         },
-                        [t, n.soundId, m],
+                        [n, t.soundId, _],
                     ),
-                    stopSound: l.useCallback(() => {
-                        let { current: e } = t;
-                        null == e || ((null == n.soundId || e.dataset.soundId === n.soundId) && (e.pause(), d(!1)));
-                    }, [t, n.soundId]),
+                    stopSound: i.useCallback(() => {
+                        let { current: e } = n;
+                        null == e || ((null == t.soundId || e.dataset.soundId === t.soundId) && (e.pause(), c(!1)));
+                    }, [n, t.soundId]),
                 }
             );
         },

@@ -1,0 +1,67 @@
+.window_SX_Cl2.hovered_SX_Cl2 {
+    z-index: 1001
+}
+
+.card_SX_Cl2 {
+    position: relative;
+    width: 320px
+}
+
+.guildIcon_SX_Cl2 {
+    border-radius: var(--radius-xs);
+    flex-shrink: 0
+}
+
+.appName_SX_Cl2 {
+    flex: 1;
+    min-width: 0
+}
+
+.preview_SX_Cl2 {
+    background-color: var(--background-base-lowest);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    width: 320px
+}
+
+.preview_SX_Cl2.interactive_SX_Cl2 {
+    cursor: default
+}
+
+.frameLens_SX_Cl2,
+.frameTarget_SX_Cl2 {
+    height: 100%;
+    width: 100%
+}
+
+.frameLens_SX_Cl2,
+.lensChrome_SX_Cl2 {
+    transform-origin: 0 0
+}
+
+.lensChrome_SX_Cl2 {
+    inset-inline-start: 0;
+    position: absolute;
+    top: 0
+}
+
+.soundBadge_SX_Cl2 {
+    bottom: var(--space-8);
+    inset-inline-end: var(--space-8);
+    pointer-events: auto;
+    position: absolute
+}
+
+.keeper_SX_Cl2 {
+    height: 180px;
+    inset-inline-start: -10000px;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    width: 320px
+}
+
+/*# sourceMappingURL=1f4746cefd6f6b50.css.map*/

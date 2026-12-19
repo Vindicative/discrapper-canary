@@ -1,27 +1,27 @@
-n.d(t, { Rs: () => B, fw: () => K, Ay: () => G });
+n.d(t, { Rs: () => D, fw: () => K, Ay: () => G });
 var l,
     r = n(477900),
     i = n(582128),
     a = n(284009),
     s = n.n(a),
     u = n(855986),
-    c = n(834730),
-    o = n(38021),
-    d = n(821609),
-    h = n(830382),
-    p = n(71804),
+    o = n(834730),
+    c = n(38021),
+    d = n(43990),
+    p = n(830382),
+    h = n(71804),
     f = n(682689),
     m = n(998035),
     C = n(418200),
     y = n(419212),
-    _ = n(97352),
-    E = n(67480),
+    E = n(97352),
+    _ = n(67480),
     g = n(975571),
-    S = n(448645),
+    S = n(927578),
     I = n(615396),
     A = n(573359),
-    P = n(462887),
-    x = n(659746);
+    x = n(462887),
+    P = n(659746);
 function v(e) {
     let { color: t = "white", className: n } = e;
     return (0, r.jsx)("svg", {
@@ -67,22 +67,22 @@ function T(e) {
         }),
     });
 }
-var M = n(13792);
-let b = function (e) {
+var b = n(13792);
+let M = function (e) {
     let { type: t, theme: n } = e;
     return (0, r.jsx)("div", {
-        className: M.Eq,
+        className: b.Eq,
         children: (0, r.jsx)("div", {
-            className: M.v9,
+            className: b.v9,
             children: (function (e, t) {
-                let n = (0, P.M)(t) ? "white" : "black";
+                let n = (0, x.M)(t) ? "white" : "black";
                 switch (e) {
-                    case x.Or.PREMIUM_UPDATED:
-                        return (0, r.jsx)(T, { color: n, className: M.gd });
-                    case x.Or.PREMIUM_ACTIVATED:
-                        return (0, r.jsx)(v, { color: n, className: M.gd });
-                    case x.Or.PREMIUM_PAYMENT_STARTED:
-                        return (0, r.jsx)(R, { color: n, className: M.gd });
+                    case P.Or.PREMIUM_UPDATED:
+                        return (0, r.jsx)(T, { color: n, className: b.gd });
+                    case P.Or.PREMIUM_ACTIVATED:
+                        return (0, r.jsx)(v, { color: n, className: b.gd });
+                    case P.Or.PREMIUM_PAYMENT_STARTED:
+                        return (0, r.jsx)(R, { color: n, className: b.gd });
                     default:
                         return null;
                 }
@@ -90,92 +90,92 @@ let b = function (e) {
         }),
     });
 };
-var L = n(585121),
-    k = n(682901),
+var k = n(585121),
+    L = n(682901),
     N = n(88001),
     j = n(652215),
     w = n(26279),
-    U = n(107198),
-    H = n(792996),
-    O = n(379912),
+    U = n(63240),
+    H = n(146587),
+    O = n(998058),
     F = n(896554);
-function D(e) {
+function B(e) {
     let t,
         { planId: n, startingPremiumSubscriptionPlanId: l, paymentSourceType: i } = e,
-        [a, o] = (0, u.yK)([_.A], () => [_.A.get(l), _.A.get(n)]);
-    if ((s()(null != a && null != o, "Missing startingPlan or newPlan"), k.LE.indexOf(l) < k.LE.indexOf(n)))
+        [a, c] = (0, u.yK)([E.A], () => [E.A.get(l), E.A.get(n)]);
+    if ((s()(null != a && null != c, "Missing startingPlan or newPlan"), L.LE.indexOf(l) < L.LE.indexOf(n)))
         switch (n) {
-            case k.gD.PREMIUM_MONTH_TIER_1:
+            case L.gD.PREMIUM_MONTH_TIER_1:
                 ((t = H.intl.string(H.t.knvOVz)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.o6hBiR, {})));
                 break;
-            case k.gD.PREMIUM_MONTH_TIER_2:
+            case L.gD.PREMIUM_MONTH_TIER_2:
                 ((t = H.intl.string(H.t.f8Dquh)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.A4THYt, {})));
                 break;
-            case k.gD.PREMIUM_YEAR_TIER_1:
+            case L.gD.PREMIUM_YEAR_TIER_1:
                 ((t = H.intl.string(H.t.YZd5rw)), j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.MHAxpE, {})));
                 break;
-            case k.gD.PREMIUM_YEAR_TIER_2:
+            case L.gD.PREMIUM_YEAR_TIER_2:
                 ((t = H.intl.formatToPlainString(H.t["M/Lknl"], { numFreeGuildSubscriptions: 2 })),
                     j.NcF.has(i ?? j.hes.UNKNOWN) && (t = H.intl.format(H.t.mULxLW, { numFreeGuildSubscriptions: 2 })));
                 break;
-            case k.gD.PREMIUM_3_MONTH_TIER_2:
-            case k.gD.PREMIUM_6_MONTH_TIER_2:
+            case L.gD.PREMIUM_3_MONTH_TIER_2:
+            case L.gD.PREMIUM_6_MONTH_TIER_2:
                 t = H.intl.string(H.t.aaCoW6);
                 break;
-            case k.gD.PREMIUM_MONTH_TIER_0:
-            case k.gD.PREMIUM_YEAR_TIER_0:
+            case L.gD.PREMIUM_MONTH_TIER_0:
+            case L.gD.PREMIUM_YEAR_TIER_0:
                 t = H.intl.string(H.t["XEoQ7+"]);
                 break;
-            case k.gD.PREMIUM_GROUP_MONTH:
+            case L.gD.PREMIUM_GROUP_MONTH:
                 t = H.intl.formatToPlainString(U.default.pDiwHe, {
                     premiumGroupProductName: (0, N.DP)(),
                     totalSeats: 5,
                 });
                 break;
             default:
-                throw new p.v({ message: `Unexpected planId: ${n}`, extraSentryInformation: { planId: n } });
+                throw new h.v({ message: `Unexpected planId: ${n}`, extraSentryInformation: { planId: n } });
         }
-    else if (a.skuId === k.pe.TIER_2 && o.skuId === k.pe.TIER_1) t = H.intl.string(H.t.PNX4NM);
+    else if (a.skuId === L.pe.TIER_2 && c.skuId === L.pe.TIER_1) t = H.intl.string(H.t.PNX4NM);
     else
-        switch (o.skuId) {
-            case k.pe.TIER_0:
+        switch (c.skuId) {
+            case L.pe.TIER_0:
                 t = H.intl.string(H.t["XEoQ7+"]);
                 break;
-            case k.pe.TIER_1:
+            case L.pe.TIER_1:
                 t = H.intl.string(H.t.nLI1Kr);
                 break;
-            case k.pe.TIER_2:
+            case L.pe.TIER_2:
                 t = 1 !== a.intervalCount ? H.intl.string(H.t.qSZZVA) : H.intl.string(H.t.RNjcNg);
                 break;
             default:
-                throw Error(`Unexpected skuId: ${o.skuId}`);
+                throw Error(`Unexpected skuId: ${c.skuId}`);
         }
-    return (0, r.jsx)(c.E, {
+    return (0, r.jsx)(o.E, {
         variant: "body-md/medium",
         color: "interactive-text-default",
         className: F.Qq,
         children: t,
     });
 }
-var B = (((l = {}).DEEPLINK_TO_DESKTOP_APP = "deeplink_to_desktop_app"), l);
+var D = (((l = {}).DEEPLINK_TO_DESKTOP_APP = "deeplink_to_desktop_app"), l);
 function G(e) {
     let t,
         n,
         {
             planId: l,
             startingPremiumSubscriptionPlanId: a,
-            onClose: p,
+            onClose: h,
             followupSKUInfo: m,
             isDowngrade: C,
             hideClose: y,
-            postSuccessGuild: P,
+            postSuccessGuild: x,
             paymentSourceType: v,
             startingFractionalPremiumEndsAt: R,
             customCTAType: T,
         } = e,
-        M = (0, u.bG)([A.A], () => A.A.isDisplayingWowMomentConfirmation),
+        b = (0, u.bG)([A.A], () => A.A.isDisplayingWowMomentConfirmation),
         {
-            isPremiumGroupPurchase: B,
+            isPremiumGroupPurchase: D,
             customCheckoutFlow: G,
             startingIsInPastDueCheckout: K,
         } = (0, f.t4)((e) => ({
@@ -183,18 +183,18 @@ function G(e) {
             customCheckoutFlow: e.customCheckoutFlow,
             startingIsInPastDueCheckout: e.startingIsInPastDueCheckout,
         })),
-        { theme: Z } = (0, o.wR)(),
-        W = (0, u.bG)([E.A], () => (null != m ? E.A.get(m.id) : null)),
+        { theme: Z } = (0, c.wR)(),
+        W = (0, u.bG)([_.A], () => (null != m ? _.A.get(m.id) : null)),
         Y = (0, I.b2)(R),
-        q = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
-    function z(e) {
-        return B
+        z = G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT;
+    function q(e) {
+        return D
             ? H.intl.formatToPlainString(U.default.pDiwHe, { premiumGroupProductName: (0, N.DP)(), totalSeats: 5 })
-            : e.skuId === k.pe.TIER_0
+            : e.skuId === L.pe.TIER_0
               ? j.NcF.has(v ?? j.hes.UNKNOWN)
                   ? H.intl.format(H.t.o6hBiR, {})
                   : H.intl.string(H.t["AGf/ye"])
-              : e.skuId === k.pe.TIER_1
+              : e.skuId === L.pe.TIER_1
                 ? j.NcF.has(v ?? j.hes.UNKNOWN)
                     ? H.intl.format(H.t.o6hBiR, {})
                     : H.intl.string(H.t.knvOVz)
@@ -206,35 +206,35 @@ function G(e) {
         (i.useEffect(() => {
             if (null == m || null != W) return;
             let { applicationId: e, id: t } = m;
-            (0, h.EX)(e, t).catch(j.FXj);
+            (0, p.EX)(e, t).catch(j.FXj);
         }, [m, W]),
         K)
     )
-        t = (0, r.jsx)(c.E, {
+        t = (0, r.jsx)(o.E, {
             variant: "body-md/medium",
             color: "interactive-text-default",
             className: F.Qq,
             children: H.intl.string(O.default["t+xzd8"]),
         });
     else if ("deeplink_to_desktop_app" === T || G === w.uH.META_QUEST_WEB_REDIRECT_CHECKOUT)
-        t = (0, r.jsx)(c.E, {
+        t = (0, r.jsx)(o.E, {
             variant: "body-md/medium",
             color: "interactive-text-default",
             className: F.Qq,
             children: (0, r.jsxs)("p", { children: [H.intl.string(H.t.bIVRSQ), " ", H.intl.string(H.t["0UJqOy"])] }),
         });
     else if (null != W)
-        t = (0, r.jsx)(c.E, {
+        t = (0, r.jsx)(o.E, {
             variant: "body-md/medium",
             color: "interactive-text-default",
             className: F.Qq,
             children: H.intl.format(H.t["tsQOs+"], { skuName: W.name }),
         });
     else if (Y && !C) {
-        let e = _.A.get(l);
+        let e = E.A.get(l);
         (s()(null != e, "Missing plan"),
-            e.skuId === k.pe.TIER_0
-                ? (t = (0, r.jsxs)(c.E, {
+            e.skuId === L.pe.TIER_0
+                ? (t = (0, r.jsxs)(o.E, {
                       variant: "body-md/medium",
                       color: "interactive-text-default",
                       className: F.Qq,
@@ -247,8 +247,8 @@ function G(e) {
                           }),
                       ],
                   }))
-                : (e.skuId === k.pe.TIER_1 || e.skuId === k.pe.TIER_2) &&
-                  (t = (0, r.jsxs)(c.E, {
+                : (e.skuId === L.pe.TIER_1 || e.skuId === L.pe.TIER_2) &&
+                  (t = (0, r.jsxs)(o.E, {
                       variant: "body-md/medium",
                       color: "interactive-text-default",
                       className: F.Qq,
@@ -261,49 +261,49 @@ function G(e) {
                           }),
                       ],
                   })));
-    } else if (null != a) t = (0, r.jsx)(D, { planId: l, startingPremiumSubscriptionPlanId: a });
-    else if (null != P) {
-        let e = _.A.get(l);
+    } else if (null != a) t = (0, r.jsx)(B, { planId: l, startingPremiumSubscriptionPlanId: a });
+    else if (null != x) {
+        let e = E.A.get(l);
         (s()(null != e, "Missing plan"),
             (t = (0, r.jsxs)(r.Fragment, {
                 children: [
-                    (0, r.jsx)(c.E, {
+                    (0, r.jsx)(o.E, {
                         variant: "body-md/medium",
                         color: "interactive-text-default",
                         className: F.Qq,
-                        children: z(e),
+                        children: q(e),
                     }),
-                    (0, r.jsx)(c.E, {
+                    (0, r.jsx)(o.E, {
                         variant: "body-md/medium",
                         color: "interactive-text-default",
                         className: F.Qq,
-                        children: H.intl.format(H.t["6aZ0NR"], { guildName: P.name }),
+                        children: H.intl.format(H.t["6aZ0NR"], { guildName: x.name }),
                     }),
                 ],
             })));
     } else {
-        let e = _.A.get(l);
+        let e = E.A.get(l);
         (s()(null != e, "Missing plan"),
-            (t = (0, r.jsx)(c.E, {
+            (t = (0, r.jsx)(o.E, {
                 variant: "body-md/medium",
                 color: "interactive-text-default",
                 className: F.Qq,
-                children: z(e),
+                children: q(e),
             })));
     }
     let [Q, V] = i.useState(!1),
         X = i.useCallback(() => {
-            null != p && (p(), G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT && V(!0));
-        }, [p, G]);
-    function $() {
+            null != h && (h(), G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT && V(!0));
+        }, [h, G]);
+    function J() {
         return j.NcF.has(v ?? j.hes.UNKNOWN)
-            ? x.Ay.Types.PREMIUM_PAYMENT_STARTED
+            ? P.Ay.Types.PREMIUM_PAYMENT_STARTED
             : null != a
-              ? x.Ay.Types.PREMIUM_UPDATED
-              : x.Ay.Types.PREMIUM_ACTIVATED;
+              ? P.Ay.Types.PREMIUM_UPDATED
+              : P.Ay.Types.PREMIUM_ACTIVATED;
     }
     if (
-        ((n = B
+        ((n = D
             ? H.intl.string(U.default.clIveA)
             : "deeplink_to_desktop_app" === T || G === w.uH.MOBILE_WEB_REDIRECT_CHECKOUT
               ? H.intl.string(H.t.sRApon)
@@ -311,19 +311,19 @@ function G(e) {
                 ? H.intl.formatToPlainString(H.t["1qGgm4"], { skuName: W.name })
                 : C
                   ? H.intl.string(H.t.QJ9EyM)
-                  : null != P
+                  : null != x
                     ? H.intl.string(H.t.ta3cXY)
                     : H.intl.string(H.t.TkTvBz)),
-        M)
+        b)
     )
-        return (0, r.jsx)(L.A, { type: $(), text: t, buttonText: n, hideClose: y || q, onClose: X, buttonLoading: Q });
-    let J = (0, S.z4)(l);
+        return (0, r.jsx)(k.A, { type: J(), text: t, buttonText: n, hideClose: y || z, onClose: X, buttonLoading: Q });
+    let $ = (0, S.z4)(l);
     return (0, r.jsxs)("div", {
         className: F.EL,
         children: [
-            !J && (0, r.jsx)(b, { type: $(), theme: Z }),
+            !$ && (0, r.jsx)(M, { type: J(), theme: Z }),
             t,
-            y || q
+            y || z
                 ? null
                 : (0, r.jsx)("div", {
                       "data-button-hoisted-classname-wrapper": !0,
@@ -338,15 +338,15 @@ function K(e) {
         {
             giftRecipient: i,
             selectedGiftStyle: a,
-            hasSentMessage: c,
-            giftMessageError: o,
+            hasSentMessage: o,
+            giftMessageError: c,
             isSendingMessage: d,
         } = (0, C.Pv)(),
-        h = (0, u.bG)([_.A], () => _.A.get(t));
-    s()(null != h, "Missing plan");
-    let p = (0, u.bG)([y.A], () => y.A.getGiftCode(h.skuId)),
+        p = (0, u.bG)([E.A], () => E.A.get(t));
+    s()(null != p, "Missing plan");
+    let h = (0, u.bG)([y.A], () => y.A.getGiftCode(p.skuId)),
         {
-            quantity: E,
+            quantity: _,
             checkoutSessionId: g,
             isRecurringGiftCheckout: S,
         } = (0, f.t4)((e) => ({
@@ -356,17 +356,17 @@ function K(e) {
         })),
         I = (0, u.bG)([y.A], () => y.A.isGiftCodeDeliveryReady(g), [g]);
     return (0, r.jsx)(m.A, {
-        giftCode: S ? null : p,
-        giftCount: E,
+        giftCode: S ? null : h,
+        giftCount: _,
         checkoutSessionId: g,
         giftCodeDeliveryReady: I,
         shouldUsePostPurchaseRecipientDelivery: l,
-        subscriptionPlan: h,
+        subscriptionPlan: p,
         onClose: n,
         selectedGiftStyle: a,
-        hasSentMessage: c,
+        hasSentMessage: o,
         giftRecipient: i,
-        giftMessageError: o,
+        giftMessageError: c,
         isSendingMessage: d,
     });
 }

@@ -4,30 +4,30 @@ var i = n(582128),
     a = n.n(r),
     s = n(873298),
     l = n(933958),
-    o = n(225123),
+    o = n(448388),
     d = n(698441),
-    c = n(791513),
-    u = n(863005),
+    u = n(791513),
+    c = n(863005),
     _ = n(152007),
     E = n(353202),
-    A = n(95701),
-    f = n(924985),
+    f = n(95701),
+    A = n(924985),
     h = n(734057),
     I = n(945886),
     p = n(71393),
     m = n(576705),
-    g = n(218461),
+    g = n(217366),
     T = n(309010),
     S = n(543465),
     N = n(403362),
     C = n(181079),
     O = n(266599),
     R = n(93055),
-    L = n(774452);
+    y = n(774452);
 n(349828);
-var y = n(281405),
-    D = n(818348);
-let b = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, f.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
+var L = n(281405),
+    b = n(818348);
+let D = [l.Ay, C.A, o.A, p.A, d.Ay, c.A, _.A, A.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
 function v(e) {
     let { limit: t, includeLoading: n } = e,
         i = C.A.getFavoriteChannels(),
@@ -38,7 +38,7 @@ function v(e) {
         if (
             a.type !== s.Ip.REFERENCE_ORIGINAL ||
             null == a.channelType ||
-            !A.Le.has(a.channelType) ||
+            !f.Le.has(a.channelType) ||
             null != h.A.getChannel(e)
         )
             continue;
@@ -61,7 +61,7 @@ function P(e) {
         let t = n[e],
             i = h.A.getChannel(t.id);
         if (null == i || t.type === s.Ip.CATEGORY) continue;
-        let r = (0, L.R)(n, t, i);
+        let r = (0, y.R)(n, t, i);
         if (null == t.parentId || null == n[t.parentId] || n[t.parentId].type !== s.Ip.CATEGORY) {
             E.push(r);
             continue;
@@ -69,18 +69,18 @@ function P(e) {
         let a = t.parentId;
         (a in p || (p[a] = []), p[a].push(r));
     }
-    function b(e, t) {
+    function D(e, t) {
         let { isCollapsed: i, isMuted: s } = t;
         return a()(e)
             .map((e) => {
-                if (!e.isPrivate() && !m.A.can(D.xB.VIEW_CHANNEL, e)) return null;
+                if (!e.isPrivate() && !m.A.can(b.xB.VIEW_CHANNEL, e)) return null;
                 let l = null != o && (o.id === e.id || d === e.id),
                     E = null != o && o.isThread() && o.parent_id === e.id,
-                    f =
+                    A =
                         (l || E || !i
-                            ? u.A.getActiveJoinedRelevantThreadsForParent(e.guild_id, e.id)
-                            : u.A.getActiveJoinedUnreadThreadsForParent(e.guild_id, e.id)) ?? {},
-                    h = (0, c.wF)(e, f, o, d, r),
+                            ? c.A.getActiveJoinedRelevantThreadsForParent(e.guild_id, e.id)
+                            : c.A.getActiveJoinedUnreadThreadsForParent(e.guild_id, e.id)) ?? {},
+                    h = (0, u.wF)(e, A, o, d, r),
                     p = I.A.isCollapsed(e.id),
                     T = e.isThread() ? _.A.isMuted(e.id) : S.Ay.isChannelMuted(e.guild_id, e.id),
                     N = {
@@ -93,12 +93,12 @@ function P(e) {
                         isCollapsed: p,
                         isMuted: T,
                         isFirstVoiceChannel: !1,
-                        subtitle: (0, c.go)(e, p, !1),
+                        subtitle: (0, u.go)(e, p, !1),
                     };
-                return l || E || !a().isEmpty(f) || g.Ay.getMentionCount(e.id) > 0
+                return l || E || !a().isEmpty(A) || g.Ay.getMentionCount(e.id) > 0
                     ? N
                     : (r && T) ||
-                        (i && (T || s || (0, A.gV)(e.type) || ((0, A.ig)(e.type) && !1 === g.Ay.hasUnread(e.id))))
+                        (i && (T || s || (0, f.gV)(e.type) || ((0, f.ig)(e.type) && !1 === g.Ay.hasUnread(e.id))))
                       ? null
                       : N;
             })
@@ -116,7 +116,7 @@ function P(e) {
             getShownChannelAndThreadIds: () => E.map((e) => e.id),
             isEmpty: () => 0 === E.length,
             get channelList() {
-                return (null == v && (v = b(E, this)), v);
+                return (null == v && (v = D(E, this)), v);
             },
         },
         M = (0, R.m_)(n)
@@ -127,7 +127,7 @@ function P(e) {
                 if (null == i) return null;
                 let r = p[t] ?? [],
                     a = S.Ay.isChannelMuted("373", t),
-                    s = f.A.isCollapsed(t),
+                    s = A.A.isCollapsed(t),
                     l = null;
                 return {
                     isMuted: a,
@@ -140,7 +140,7 @@ function P(e) {
                     getShownChannelAndThreadIds: () => r.map((e) => e.id),
                     isEmpty: () => 0 === r.length,
                     get channelList() {
-                        return (null == l && (l = b(r, this)), l);
+                        return (null == l && (l = D(r, this)), l);
                     },
                 };
             })
@@ -149,7 +149,7 @@ function P(e) {
     for (let e of [P, ...M]) for (let t of ((e.position = ++U), e.channelList)) t.position = ++U;
     let w = { isEmpty: () => !0, getRows: () => [], getRow: () => null },
         G = [];
-    t && G.push(y.r.FAVORITES_SUGGESTIONS);
+    t && G.push(L.r.FAVORITES_SUGGESTIONS);
     let x = { isEmpty: () => 0 === G.length, getRows: () => G, getRow: (e) => G[e] ?? null };
     return {
         id: "373",
@@ -183,15 +183,15 @@ function P(e) {
                 let l = a[s],
                     o = s > 0 ? M[s - 1] : null,
                     d = null != o && i.has(o.id),
-                    c = s + 4;
+                    u = s + 4;
                 for (let i = 0; i < l.channelList.length; i++) {
                     let a = l.channelList[i];
                     if (a.id === e) {
-                        (d ? r : t).push({ section: c, row: i });
+                        (d ? r : t).push({ section: u, row: i });
                         continue;
                     }
                     let s = a.threadIds.indexOf(e);
-                    s >= 0 && n.push({ section: c, row: i, threadOffset: s });
+                    s >= 0 && n.push({ section: u, row: i, threadOffset: s });
                 }
             }
             return [...t, ...n, ...r];
@@ -226,9 +226,9 @@ n.d(
                 t();
                 let i = a().throttle(t, 100);
                 return (
-                    b.forEach((e) => e.addChangeListener(i)),
+                    D.forEach((e) => e.addChangeListener(i)),
                     () => {
-                        (i.cancel(), b.forEach((e) => e.removeChangeListener(i)));
+                        (i.cancel(), D.forEach((e) => e.removeChangeListener(i)));
                     }
                 );
             }, [e]),
@@ -253,6 +253,6 @@ n.d(
                 })(t);
             return { guildChannels: t, shouldShowEmptyState: l && !s, hasNoChannels: l };
         },
-        g: P,
+        computeFavoritesState: P,
     },
 );

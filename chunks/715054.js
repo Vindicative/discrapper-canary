@@ -1,90 +1,65 @@
-var r = n(582128),
-    i = n(158317),
-    a = n(313125),
-    l = n(786953),
-    o = n(792996);
-n.d(
+var n = r(582128),
+    i = r(158317),
+    a = r(313125),
+    l = r(786953),
+    o = r(146587);
+r.d(
     t,
     {},
     {
-        Q: function (e) {
-            let [t, n] = (0, r.useState)(""),
-                [u, s] = (0, r.useState)([]),
-                [c, d] = (0, r.useState)(null),
-                [f, _] = (0, r.useState)(!1),
-                p = e.useOrdersAPI,
-                m = e.order ?? null,
-                w = e.onSignFailure,
+        Q: function () {
+            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+                [t, r] = (0, n.useState)(""),
+                [s, u] = (0, n.useState)([]),
+                [c, d] = (0, n.useState)(!1),
+                f = e.order ?? null,
+                p = e.onSignFailure,
                 {
-                    error: h,
-                    signOrder: g,
-                    reportError: y,
-                } = (0, a.f)({ order: m, errorSource: "orb_redeem_orders_api", onSignFailure: w }),
-                x = p ? h : c,
-                S = e.onSetIsSubmitting,
-                E = (0, r.useCallback)(
+                    error: _,
+                    signOrder: w,
+                    reportError: h,
+                } = (0, a.f)({ order: f, errorSource: "orb_redeem_orders_api", onSignFailure: p }),
+                g = e.onSetIsSubmitting,
+                m = (0, n.useCallback)(
                     (e) => {
-                        (_(e), null != S && S(e));
+                        (d(e), null != g && g(e));
                     },
-                    [S],
+                    [g],
                 ),
-                I = (0, r.useCallback)(
-                    async (e, t, n) => {
-                        E(!0);
-                        let r = await g({ loadId: t, errorExtra: { skuId: e, loadId: t } });
-                        if ("signed" !== r.type) return void E(!1);
+                y = (0, n.useCallback)(
+                    async (e, t, r) => {
+                        m(!0);
+                        let n = await w({ loadId: t, errorExtra: { skuId: e, loadId: t } });
+                        if ("signed" !== n.type) return void m(!1);
                         try {
-                            let t = await (0, i.Vw)(r.order.id);
+                            let t = await (0, i.Vw)(n.order.id);
                             if (0 === t.length) throw new i.j2();
-                            (s(t), (0, l.sn)({ skuId: e, entitlements: t }), n?.(t));
-                        } catch (n) {
-                            y(n, { skuId: e, loadId: t, orderId: r.order.id });
+                            (u(t), (0, l.sn)({ skuId: e, entitlements: t }), r?.(t));
+                        } catch (r) {
+                            h(r, { skuId: e, loadId: t, orderId: n.order.id });
                         } finally {
-                            E(!1);
+                            m(!1);
                         }
                     },
-                    [g, y, E],
-                ),
-                b = (0, r.useCallback)(
-                    (e, t, n) =>
-                        (0, l.J$)({
-                            skuId: e,
-                            loadId: t,
-                            onRedeemStart: function () {
-                                (E(!0), d(null));
-                            },
-                            onRedeemSucceed: function (e) {
-                                (s(e), E(!1), n?.(e));
-                            },
-                            onRedeemFail: function (e) {
-                                (d(e), E(!1));
-                            },
-                        }),
-                    [E],
-                ),
-                v = (0, r.useCallback)(
-                    (e, t, n) => {
-                        p ? I(e, t, n) : b(e, t, n);
-                    },
-                    [p, I, b],
+                    [w, h, m],
                 );
             return (
-                (0, r.useEffect)(() => {
-                    if (null != x)
-                        return void n(o.intl.format(o.t["7gHWrd"], { amount: "1 orb", errorMessage: x.message }));
-                    if (null != u && u.length > 0) {
-                        let e = u.map((e) => e.sku?.name);
-                        n(
+                (0, n.useEffect)(() => {
+                    if (null != _)
+                        return void r(o.intl.format(o.t["7gHWrd"], { amount: "1 orb", errorMessage: _.message }));
+                    if (null != s && s.length > 0) {
+                        let e = s.map((e) => e.sku?.name);
+                        r(
                             o.intl.format(o.t.JxNFav, {
                                 amountDescription: "1 orb",
-                                redeemedItemDescription: `${1 === e.length ? "SKU" : "SKUs"}: ${e.join(", ")}. Entitlement ${1 === u.length ? "ID" : "IDs"}: ${u.map((e) => e.id).join(", ")}`,
+                                redeemedItemDescription: `${1 === e.length ? "SKU" : "SKUs"}: ${e.join(", ")}. Entitlement ${1 === s.length ? "ID" : "IDs"}: ${s.map((e) => e.id).join(", ")}`,
                             }),
                         );
                         return;
                     }
-                    n("");
-                }, [u, x]),
-                { entitlements: u, error: x, isSubmitting: f, responseMessage: t, redeemVirtualCurrency: v }
+                    r("");
+                }, [s, _]),
+                { entitlements: s, error: _, isSubmitting: c, responseMessage: t, redeemVirtualCurrency: y }
             );
         },
     },

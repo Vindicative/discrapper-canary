@@ -9,14 +9,14 @@ var i = n(503698),
     u = n(531260),
     m = n(287809),
     d = n(166403),
-    g = n(448645),
-    I = n(526292),
+    g = n(927578),
+    I = n(887257),
     x = n(423814),
     T = n(77528),
-    p = n(511484),
-    h = n(156601),
-    f = n(682901),
-    j = n(792996),
+    f = n(511484),
+    p = n(156601),
+    h = n(682901),
+    E = n(146587),
     A = n(832773);
 n.d(
     t,
@@ -28,112 +28,111 @@ n.d(
                     premiumTier: n,
                     offerTierMatchesCard: i,
                     offerType: a,
-                    showYearlyPrice: E,
-                    priceOptions: v,
-                    textVariant: R,
-                    className: P,
-                    isApplicationHome: _,
-                    enablePremiumBrandRefresh: y,
-                    headerClassName: N,
-                    headingVariant: M = "heading-sm/medium",
-                    headingColor: S,
+                    showYearlyPrice: v,
+                    priceOptions: R,
+                    textVariant: P,
+                    className: j,
+                    isApplicationHome: y,
+                    enablePremiumBrandRefresh: N,
+                    headerClassName: _,
+                    headingVariant: S = "heading-sm/medium",
+                    headingColor: b,
                 } = e,
                 C = (0, o.bG)([d.A], () => d.A.getPremiumTypeSubscription()),
-                U = (0, o.bG)([m.default], () => m.default.getCurrentUser()),
-                b = (0, u.A)(),
-                L = (0, I.k5)(),
-                k = (0, I.nf)(),
-                O = n === f.PremiumTypes.TIER_0 ? f.pe.TIER_0 : f.pe.TIER_2,
-                w = C?.hasActiveTrial ? U?.premiumType : L ? f.PremiumTypes.TIER_2 : null,
-                G = (0, T.V)(),
-                D = (0, x.O)(),
-                F = n === f.PremiumTypes.TIER_0 ? f.gD.PREMIUM_MONTH_TIER_0 : f.gD.PREMIUM_MONTH_TIER_2,
-                H = (0, p.N1)(F),
-                Z = null != D && (0, p.YJ)(D) === F,
-                V = G?.subscriptionTrial;
-            if (!_ && !t && null != w && n === w && null != C && null != C.planIdFromItems) {
+                M = (0, o.bG)([m.default], () => m.default.getCurrentUser()),
+                U = (0, u.A)(),
+                { discountInfo: L, showsActiveDiscount: k } = (0, I.k)(),
+                O = n === h.PremiumTypes.TIER_0 ? h.pe.TIER_0 : h.pe.TIER_2,
+                w = C?.hasActiveTrial ? M?.premiumType : k ? h.PremiumTypes.TIER_2 : null,
+                D = (0, T.V)(),
+                G = (0, x.O)(),
+                F = n === h.PremiumTypes.TIER_0 ? h.gD.PREMIUM_MONTH_TIER_0 : h.gD.PREMIUM_MONTH_TIER_2,
+                B = (0, f.N1)(F),
+                H = null != G && (0, f.YJ)(G) === F,
+                V = D?.subscriptionTrial;
+            if (!y && !t && null != w && n === w && null != C && null != C.planIdFromItems) {
                 let e = null != C.trialEndsAt ? s()(C?.trialEndsAt).diff(s()(), "d") : 0,
-                    t = f.hd[C.planIdFromItems],
+                    t = h.hd[C.planIdFromItems],
                     n = g.Ay.formatPriceString(g.Ay.getDefaultPrice(t.id), t.interval),
-                    i = a === f.Vk.PREMIUM_TRIAL,
-                    o = C.planIdFromItems === f.gD.PREMIUM_YEAR_TIER_2;
+                    i = a === h.Vk.PREMIUM_TRIAL,
+                    o = C.planIdFromItems === h.gD.PREMIUM_YEAR_TIER_2;
                 return (0, r.jsx)(c.D, {
-                    variant: M,
-                    color: S,
-                    className: l()((i || !o) && A.K, N),
+                    variant: S,
+                    color: b,
+                    className: l()((i || !o) && A.K, _),
                     children:
                         null == C
                             ? null
                             : i
-                              ? j.intl.format(j.t["2CGBri"], { remainingTime: e, price: n })
+                              ? E.intl.format(E.t["2CGBri"], { remainingTime: e, price: n })
                               : o
-                                ? j.intl.format(j.t.z2oQtA, {
-                                      percent: k?.percentage ?? 20,
+                                ? E.intl.format(E.t.z2oQtA, {
+                                      percent: L?.percentage ?? 20,
                                       regularPrice: n,
-                                      renewalDate: g.Ay.getExpectedRenewalDate(C, b),
+                                      renewalDate: g.Ay.getExpectedRenewalDate(C, U),
                                   })
-                                : j.intl.formatToPlainString(j.t["3ZiutU"], {
-                                      percent: k?.percentage ?? 30,
+                                : E.intl.formatToPlainString(E.t["3ZiutU"], {
+                                      percent: L?.percentage ?? 30,
                                       regularPrice: n,
-                                      numMonths: k?.duration ?? 1,
+                                      numMonths: L?.duration ?? 1,
                                   }),
                 });
             }
-            if (!_ && !t && i) {
+            if (!y && !t && i) {
                 let e = g.Ay.formatPriceString(
                     g.Ay.getDefaultPrice(
-                        n === f.PremiumTypes.TIER_0 ? f.gD.PREMIUM_MONTH_TIER_0 : f.gD.PREMIUM_MONTH_TIER_2,
+                        n === h.PremiumTypes.TIER_0 ? h.gD.PREMIUM_MONTH_TIER_0 : h.gD.PREMIUM_MONTH_TIER_2,
                     ),
-                    f.WT.MONTH,
+                    h.WT.MONTH,
                 );
-                if (a === f.Vk.PREMIUM_TRIAL)
+                if (a === h.Vk.PREMIUM_TRIAL)
                     return (0, r.jsx)(c.D, {
-                        variant: M,
-                        color: S,
-                        className: l()(A.K, N),
-                        children: j.intl.format(j.t["9vyovu"], {
-                            planName: (0, g.RH)(f.En[V?.skuId ?? f.pe.NONE] ?? f.gD.PREMIUM_MONTH_TIER_2),
+                        variant: S,
+                        color: b,
+                        className: l()(A.K, _),
+                        children: E.intl.format(E.t["9vyovu"], {
+                            planName: (0, g.RH)(h.En[V?.skuId ?? h.pe.NONE] ?? h.gD.PREMIUM_MONTH_TIER_2),
                             duration: (0, g.re)({
-                                intervalType: V?.interval ?? f.WT.DAY,
+                                intervalType: V?.interval ?? h.WT.DAY,
                                 intervalCount: V?.intervalCount ?? 30,
                                 capitalize: !1,
                             }),
                             price: e,
                         }),
                     });
-                if (null != D && null != H && Z)
+                if (null != G && null != B && H)
                     return (0, r.jsx)(c.D, {
-                        variant: M,
-                        color: S,
-                        className: l()(A.K, N),
-                        children: j.intl.format(j.t.sJTwHQ, {
-                            numMonths: D.discount.intervalCount ?? 1,
-                            discountedPrice: H,
+                        variant: S,
+                        color: b,
+                        className: l()(A.K, _),
+                        children: E.intl.format(E.t.sJTwHQ, {
+                            numMonths: G.discount.intervalCount ?? 1,
+                            discountedPrice: B,
                             regularPrice: e,
                         }),
                     });
             }
             return (0, r.jsxs)(r.Fragment, {
                 children: [
-                    (0, r.jsx)(h.A, {
+                    (0, r.jsx)(p.A, {
                         subscriptionTier: O,
                         isGift: t,
-                        className: null != P ? P : A.q,
-                        priceOptions: v,
-                        variant: R,
-                        isApplicationHome: _,
-                        enablePremiumBrandRefresh: y,
+                        className: null != j ? j : A.q,
+                        priceOptions: R,
+                        variant: P,
+                        isApplicationHome: y,
+                        enablePremiumBrandRefresh: N,
                     }),
-                    E &&
-                        (0, r.jsx)(h.A, {
+                    v &&
+                        (0, r.jsx)(p.A, {
                             subscriptionTier: O,
-                            interval: f.WT.YEAR,
-                            className: null != P ? P : A.q,
+                            interval: h.WT.YEAR,
+                            className: null != j ? j : A.q,
                             isGift: t,
-                            priceOptions: v,
-                            variant: R,
-                            isApplicationHome: _,
-                            enablePremiumBrandRefresh: y,
+                            priceOptions: R,
+                            variant: P,
+                            isApplicationHome: y,
+                            enablePremiumBrandRefresh: N,
                         }),
                 ],
             });

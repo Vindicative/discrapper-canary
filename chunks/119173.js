@@ -74,7 +74,7 @@ var F = n(172218),
     eI = n(616356),
     eE = n(734057),
     eA = n(71393),
-    ef = n(218461),
+    ef = n(217366),
     eS = n(309010),
     ep = n(894768),
     eN = n(562153),
@@ -170,7 +170,7 @@ var eC = n(249015),
     eX = n(661191),
     ez = n(67103),
     eZ = n(652215),
-    eW = n(792996);
+    eW = n(146587);
 function e$(e) {
     return e.find((e) => (0, eL.A)(e, eZ.jUm.JOIN));
 }
@@ -345,13 +345,13 @@ var eJ = n(808380),
     e3 = n(263577),
     e5 = n(790381),
     e2 = n(266080),
-    e6 = n(70191);
-let e4 = { [eJ.Y.XBOX]: e2.A, [eJ.Y.PLAYSTATION]: e5.A };
+    e4 = n(70191);
+let e6 = { [eJ.Y.XBOX]: e2.A, [eJ.Y.PLAYSTATION]: e5.A };
 function e9(e) {
     let { activities: t, gameProfileEntry: n, gameIconSize: l, platformIconSizePx: s } = e,
         a = (0, d.b4)(),
         o = r.useMemo(() => {
-            let e = t.find(e6.A);
+            let e = t.find(e4.A);
             if (null != a) {
                 let n = a.altId ?? a.id;
                 return t.find((e) => e.application_id === n) ?? e;
@@ -364,7 +364,7 @@ function e9(e) {
         : (function (e) {
               let { gameProfileEntry: t, gameApplication: n, gameIconSize: l, platformIconSizePx: r } = e,
                   s = t?.extra?.platform,
-                  a = null != s ? e4[s] : null,
+                  a = null != s ? e6[s] : null,
                   o =
                       null != a
                           ? (0, i.jsx)(a, { width: r, height: r, color: e0.A.colors.INTERACTIVE_ICON_DEFAULT })
@@ -510,7 +510,7 @@ function tt(e) {
             [c, g, x],
         ),
         C = (0, F.K)(_),
-        v = r.useMemo(() => n?.find(e6.A), [n]),
+        v = r.useMemo(() => n?.find(e4.A), [n]),
         D = (0, el.A)({ activity: v, user: t }),
         b = (0, et.zD)(D) ? D : void 0,
         j = r.useCallback(() => {
@@ -635,11 +635,11 @@ let tl = r.memo((e) => {
             },
             [l, c, t.id],
         ),
-        F = n.some(e6.A),
+        F = n.some(e4.A),
         G = (0, d.b4)(),
         L = r.useMemo(() => {
             let e = G?.altId ?? G?.id;
-            return null != e && n.some((t) => (0, e6.A)(t) && t.application_id === e);
+            return null != e && n.some((t) => (0, e4.A)(t) && t.application_id === e);
         }, [n, G]),
         U = C !== eZ.clD.ONLINE && C !== eZ.clD.IDLE && C !== eZ.clD.DND,
         V = (0, ey.h)(t.id),
@@ -1080,7 +1080,7 @@ function tw(e, t) {
         i = r.useCallback(() => l(t), [t]);
     return ((0, tv.RT)(e, t, l, tO), [n, i]);
 }
-var tF = n(361729),
+var tF = n(950775),
     tG = n(690132);
 function tL(e) {
     let {
@@ -1771,7 +1771,7 @@ let t2 = r.memo(function (e) {
     return (0, tW.fU)(s);
 });
 t2.displayName = "OverlayElapsedTime";
-let t6 = r.memo(function () {
+let t4 = r.memo(function () {
     let e = (0, t3.A)(),
         [t, n] = r.useState(() => Date.now());
     r.useEffect(() => {
@@ -1781,7 +1781,7 @@ let t6 = r.memo(function () {
     let l = (0, s.bG)([tQ.A], () => tQ.A.getDuration() ?? 0, [t]) ?? 0;
     return (0, tW.fU)(l / 1e3);
 });
-function t4(e) {
+function t6(e) {
     var t;
     let n,
         { currentUser: l, activity: a, currentGameName: o } = e,
@@ -1925,7 +1925,7 @@ function t4(e) {
                                     className: t5.p0,
                                     variant: "mono-md/bold",
                                     tag: "div",
-                                    children: (0, i.jsx)(t6, {}),
+                                    children: (0, i.jsx)(t4, {}),
                                 })
                           : null,
                 ],
@@ -1989,7 +1989,7 @@ function t9(e) {
     return (0, i.jsxs)("div", {
         className: t5.kL,
         children: [
-            (0, i.jsx)(t4, { currentUser: t, activity: n, currentGameName: l }),
+            (0, i.jsx)(t6, { currentUser: t, activity: n, currentGameName: l }),
             (0, i.jsx)("div", {
                 className: t5.vR,
                 role: "tablist",
@@ -2041,7 +2041,7 @@ function t7(e) {
         ],
     });
 }
-t6.displayName = "OverlayVoiceCallElapsedTime";
+t4.displayName = "OverlayVoiceCallElapsedTime";
 var t8 = n(594831),
     ne = n(645959),
     nt = n(812993),
@@ -2051,7 +2051,7 @@ var t8 = n(594831),
     nr = n(439372),
     ns = n(723176),
     na = n(626584),
-    no = n(225123);
+    no = n(448388);
 n(95701);
 var nu = n(46653),
     nd = n(666103);
@@ -2262,7 +2262,7 @@ var nE = n(814690),
     nC = n(46054),
     nv = n(997141),
     nR = n(146849),
-    nD = n(647660),
+    nD = n(953724),
     nb = n(448761),
     nj = n(470710),
     nk = n(628983),
@@ -2462,64 +2462,64 @@ function nz(e) {
                 }
                 let r = (function (e, t) {
                     let {
-                        currentUserId: n,
-                        authorNick: l,
-                        actorNick: i,
-                        otherUser: r,
-                        otherUserNick: s,
-                        isCallActive: a,
+                        channel: n,
+                        currentUserId: l,
+                        authorNick: i,
+                        actorNick: r,
+                        otherUser: s,
+                        otherUserNick: a,
+                        isCallActive: o,
                     } = t;
-                    return e.type === nb.l.RECIPIENT_ADD && null != s
+                    return e.type === nb.l.RECIPIENT_ADD && null != a
                         ? {
                               type: "text",
                               text: eW.intl.formatToPlainString(eW.t.MMN2Jq, {
-                                  username: l,
+                                  username: i,
                                   usernameHook: g.identity,
-                                  otherUsername: s,
+                                  otherUsername: a,
                                   otherUsernameHook: g.identity,
                               }),
                           }
-                        : e.type === nb.l.RECIPIENT_REMOVE && null != s
+                        : e.type === nb.l.RECIPIENT_REMOVE && null != a
                           ? {
                                 type: "text",
                                 text:
-                                    e.author.id === r?.id
+                                    e.author.id === s?.id
                                         ? eW.intl.formatToPlainString(eW.t["5v2xa8"], {
-                                              username: l,
+                                              username: i,
                                               usernameHook: g.identity,
                                           })
                                         : eW.intl.formatToPlainString(eW.t.L2FyVq, {
-                                              username: l,
+                                              username: i,
                                               usernameHook: g.identity,
-                                              otherUsername: s,
+                                              otherUsername: a,
                                               otherUsernameHook: g.identity,
                                           }),
                             }
                           : e.type === nb.l.CALL
                             ? {
                                   type: "text",
-                                  text: a
+                                  text: o
                                       ? eW.intl.string(eW.t["NGg/fm"])
-                                      : null == e.call || e.call.participants.includes(n)
+                                      : null == e.call || e.call.participants.includes(l)
                                         ? eW.intl.string(eW.t.v05Xd6)
                                         : eW.intl.string(eW.t["2CnhoI"]),
-                                  color: a ? "text-feedback-positive" : void 0,
-                                  trailingIcon: a ? "call-active" : "call-ended",
+                                  color: o ? "text-feedback-positive" : void 0,
+                                  trailingIcon: o ? "call-active" : "call-ended",
                               }
                             : e.type === nb.l.CHANNEL_NAME_CHANGE
                               ? {
                                     type: "text",
-                                    text: eW.intl.formatToPlainString(eW.t.oItgEw, {
-                                        username: l,
-                                        usernameHook: g.identity,
-                                        channelName: e.content,
-                                    }),
+                                    text: eW.intl.formatToPlainString(
+                                        n.isForumPost() ? eW.t.SOQ4hJ : n.isThread() ? eW.t["8qFYH7"] : eW.t.oItgEw,
+                                        { username: i, usernameHook: g.identity, channelName: e.content },
+                                    ),
                                 }
                               : e.type === nb.l.CHANNEL_ICON_CHANGE
                                 ? {
                                       type: "text",
                                       text: eW.intl.formatToPlainString(eW.t.OEdU6X, {
-                                          username: l,
+                                          username: i,
                                           usernameHook: g.identity,
                                       }),
                                   }
@@ -2527,17 +2527,17 @@ function nz(e) {
                                   ? {
                                         type: "text",
                                         text: eW.intl.formatToPlainString(eW.t.vfkjqx, {
-                                            username: l,
+                                            username: i,
                                             usernameHook: g.identity,
                                         }),
                                     }
                                   : e.type === nb.l.USER_JOIN
                                     ? e.author.bot
-                                        ? { type: "text", text: nL.A.getSystemMessageAppAdded(l, i) }
+                                        ? { type: "text", text: nL.A.getSystemMessageAppAdded(i, r) }
                                         : {
                                               type: "text",
                                               text: eW.intl.formatToPlainString(nL.A.getSystemMessageUserJoin(e.id), {
-                                                  username: l,
+                                                  username: i,
                                                   usernameHook: g.identity,
                                               }),
                                           }
@@ -2548,7 +2548,7 @@ function nz(e) {
                                       ? {
                                             type: "text",
                                             text: eW.intl.formatToPlainString(eW.t["57St/7"], {
-                                                username: l,
+                                                username: i,
                                                 usernameHook: g.identity,
                                             }),
                                         }
@@ -2556,7 +2556,7 @@ function nz(e) {
                                         ? {
                                               type: "text",
                                               text: eW.intl.formatToPlainString(eW.t.SGaUAU, {
-                                                  actorName: l,
+                                                  actorName: i,
                                                   actorHook: g.identity,
                                                   threadName: e.content,
                                                   threadOnClick: g.identity,
@@ -2565,13 +2565,13 @@ function nz(e) {
                                         : e.type === nb.l.PREMIUM_REFERRAL
                                           ? {
                                                 type: "text",
-                                                text: eW.intl.formatToPlainString(eW.t.lieTqU, { username: l }),
+                                                text: eW.intl.formatToPlainString(eW.t.lieTqU, { username: i }),
                                             }
                                           : e.type === nb.l.STAGE_START
                                             ? {
                                                   type: "text",
                                                   text: eW.intl.formatToPlainString(eW.t.aZtRW8, {
-                                                      username: l,
+                                                      username: i,
                                                       usernameOnClick: g.identity,
                                                       topic: e.content,
                                                   }),
@@ -2580,7 +2580,7 @@ function nz(e) {
                                               ? {
                                                     type: "text",
                                                     text: eW.intl.formatToPlainString(eW.t.vMJhvG, {
-                                                        username: l,
+                                                        username: i,
                                                         usernameOnClick: g.identity,
                                                         topic: e.content,
                                                     }),
@@ -2589,7 +2589,7 @@ function nz(e) {
                                                 ? {
                                                       type: "text",
                                                       text: eW.intl.formatToPlainString(eW.t.V4uCm4, {
-                                                          username: l,
+                                                          username: i,
                                                           usernameOnClick: g.identity,
                                                       }),
                                                   }
@@ -2597,7 +2597,7 @@ function nz(e) {
                                                   ? {
                                                         type: "text",
                                                         text: eW.intl.formatToPlainString(eW.t.ro3RM0, {
-                                                            username: l,
+                                                            username: i,
                                                             usernameOnClick: g.identity,
                                                             topic: e.content,
                                                         }),
@@ -2934,7 +2934,7 @@ var n5 = n(91868);
 function n2(e) {
     return Array.from(e).sort();
 }
-let n6 = (0, g.throttle)(
+let n4 = (0, g.throttle)(
         (e) => {
             (0, o.Y)(eZ.uss.FRIENDS, {
                 locked: b.default.isInstanceLocked(),
@@ -2946,7 +2946,7 @@ let n6 = (0, g.throttle)(
         3e3,
         { leading: !0, trailing: !1 },
     ),
-    n4 = {
+    n6 = {
         searchType: tC.n.REGEX,
         sortType: tC.r.JARO_WINKLER,
         searchStringGenerator: (e) => {
@@ -2989,7 +2989,7 @@ function n9() {
                 [e],
             )),
         [h, g] = r.useState([]);
-    (0, tv.RT)(l, c, g, n4);
+    (0, tv.RT)(l, c, g, n6);
     let m = r.useRef(null),
         E = (0, _.A)("friends-widget-messages", m),
         [f, S] = (0, s.bG)([tT.A], () => tT.A.getFavoriteTargetIdsForTab(u.x.MESSAGES), [], j.D),
@@ -3164,7 +3164,7 @@ function n9() {
         L = (0, o.Dk)(() => F, [F]),
         U = (0, o.Dk)(() => G, [G]);
     r.useEffect(() => {
-        (0 !== L.size || 0 !== U.size) && n6({ shownUserIds: n2(L), contentInventoryIds: n2(U) });
+        (0 !== L.size || 0 !== U.size) && n4({ shownUserIds: n2(L), contentInventoryIds: n2(U) });
     }, [L, U]);
     let P = r.useCallback((e) => b[e], [b]),
         V = r.useCallback(
@@ -3291,7 +3291,7 @@ let ls = r.memo(function (e) {
         })(t, l),
         I = (0, er.A)({ userId: l, guildId: n }),
         A = (0, s.bG)([eI.A], () => null != n && null != eI.A.getStreamForUser(l, n), [n, l]),
-        f = (0, s.bG)([R.A], () => R.A.findActivity(l, e6.A), [l]),
+        f = (0, s.bG)([R.A], () => R.A.findActivity(l, e4.A), [l]),
         S = (0, e1.h)(f?.application_id),
         N = (0, eN.tx)(n ?? void 0, t, g),
         T = r.useCallback(
@@ -3441,7 +3441,7 @@ function ld(e) {
             [eK.A, R.A],
             () => {
                 for (let e of Object.values(eK.A.getVoiceStatesForChannel(n))) {
-                    let t = R.A.findActivity(e.userId, e6.A);
+                    let t = R.A.findActivity(e.userId, e4.A);
                     if (t?.name != null) return t.name;
                 }
                 return null;
@@ -3979,7 +3979,7 @@ var lE = n(308368),
     lA = n(308528),
     lf = n(442433),
     lS = n(273626),
-    lp = n(49229),
+    lp = n(492366),
     lN = n(597798),
     lT = n(428249),
     ly = n(100663),
@@ -4217,7 +4217,7 @@ let lj = r.memo(function (e) {
                                     null == t)
                                 )
                                     return;
-                                let e = await lA.A.getOrEnsurePrivateChannel(n),
+                                let e = await lA.default.getOrEnsurePrivateChannel(n),
                                     l = eE.A.getChannel(e);
                                 if (null == l) return;
                                 !0 === t.extra.fake_inventory_item
@@ -4294,17 +4294,15 @@ let lj = r.memo(function (e) {
                                     n.e(790484),
                                     n.e(463317),
                                     n.e(926132),
-                                    n.e(834552),
-                                    n.e(708757),
-                                    n.e(585968),
+                                    n.e(723625),
+                                    n.e(776273),
                                     n.e(893190),
                                     n.e(146652),
-                                    n.e(776273),
                                     n.e(189673),
-                                    n.e(576432),
                                     n.e(797558),
-                                    n.e(451162),
+                                    n.e(576432),
                                     n.e(229787),
+                                    n.e(451162),
                                     n.e(576665),
                                     n.e(242204),
                                     n.e(581609),
@@ -4361,44 +4359,41 @@ let lj = r.memo(function (e) {
                                     n.e(216947),
                                     n.e(463317),
                                     n.e(926132),
-                                    n.e(834552),
-                                    n.e(993103),
-                                    n.e(708757),
-                                    n.e(585968),
                                     n.e(393336),
-                                    n.e(893190),
-                                    n.e(713708),
-                                    n.e(146652),
+                                    n.e(723625),
                                     n.e(776273),
+                                    n.e(713708),
+                                    n.e(893190),
+                                    n.e(146652),
                                     n.e(391763),
-                                    n.e(189673),
-                                    n.e(571210),
                                     n.e(491001),
-                                    n.e(576432),
-                                    n.e(797558),
+                                    n.e(571210),
                                     n.e(88342),
-                                    n.e(451162),
-                                    n.e(229787),
+                                    n.e(189673),
                                     n.e(311802),
-                                    n.e(576665),
                                     n.e(698965),
+                                    n.e(797558),
+                                    n.e(576432),
+                                    n.e(229787),
+                                    n.e(451162),
                                     n.e(235313),
+                                    n.e(576665),
                                     n.e(579245),
-                                    n.e(252229),
+                                    n.e(319390),
                                     n.e(245996),
                                     n.e(700792),
+                                    n.e(242204),
                                     n.e(552172),
+                                    n.e(838056),
                                     n.e(529422),
                                     n.e(823427),
-                                    n.e(309291),
-                                    n.e(242204),
-                                    n.e(307059),
-                                    n.e(838056),
                                     n.e(508829),
-                                    n.e(298199),
+                                    n.e(309291),
+                                    n.e(307059),
                                     n.e(581609),
-                                    n.e(861649),
+                                    n.e(298199),
                                     n.e(960816),
+                                    n.e(861649),
                                     n.e(296443),
                                     n.e(123490),
                                     n.e(895049),
@@ -4428,8 +4423,9 @@ let lj = r.memo(function (e) {
                                     n.e(146652),
                                     n.e(391763),
                                     n.e(491001),
-                                    n.e(581609),
+                                    n.e(319390),
                                     n.e(146149),
+                                    n.e(581609),
                                     n.e(153416),
                                     n.e(777927),
                                 ]).then(n.bind(n, 320442));
@@ -4459,8 +4455,9 @@ let lj = r.memo(function (e) {
                                           n.e(391763),
                                           n.e(491001),
                                           n.e(676156),
-                                          n.e(550033),
                                           n.e(343266),
+                                          n.e(550033),
+                                          n.e(319390),
                                           n.e(581609),
                                           n.e(256985),
                                       ]).then(n.bind(n, 95616));
@@ -4475,8 +4472,9 @@ let lj = r.memo(function (e) {
                                           n.e(391763),
                                           n.e(491001),
                                           n.e(676156),
-                                          n.e(550033),
                                           n.e(343266),
+                                          n.e(550033),
+                                          n.e(319390),
                                           n.e(309004),
                                           n.e(544058),
                                           n.e(591377),
@@ -4501,20 +4499,21 @@ let lj = r.memo(function (e) {
                                 let { default: e } = await Promise.all([
                                     n.e(249727),
                                     n.e(926132),
-                                    n.e(993103),
                                     n.e(393336),
                                     n.e(146652),
                                     n.e(391763),
                                     n.e(491001),
                                     n.e(676156),
-                                    n.e(252229),
-                                    n.e(550033),
                                     n.e(343266),
+                                    n.e(550033),
+                                    n.e(319390),
                                     n.e(309004),
                                     n.e(544058),
                                     n.e(581609),
                                     n.e(694138),
-                                    n.e(958262),
+                                    n.e(314479),
+                                    n.e(788881),
+                                    n.e(808540),
                                     n.e(318663),
                                     n.e(221905),
                                 ]).then(n.bind(n, 769192));
@@ -4535,16 +4534,14 @@ let lj = r.memo(function (e) {
                                 let { default: l } = await Promise.all([
                                     n.e(463317),
                                     n.e(926132),
-                                    n.e(834552),
-                                    n.e(708757),
-                                    n.e(585968),
+                                    n.e(723625),
                                     n.e(893190),
                                     n.e(146652),
                                     n.e(21921),
                                     n.e(676418),
                                     n.e(189673),
-                                    n.e(576432),
                                     n.e(797558),
+                                    n.e(576432),
                                     n.e(451162),
                                     n.e(939171),
                                     n.e(242204),

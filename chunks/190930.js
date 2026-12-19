@@ -3,15 +3,15 @@ var a = n(477900),
     l = n(613412),
     r = n(837381),
     s = n(855986),
-    o = n(189213),
+    o = n(404938),
     c = n(834730),
     d = n(858899),
     u = n(289873),
     p = n(683438),
     m = n(331322),
     h = n(308528),
-    A = n(138399),
-    g = n(608299),
+    g = n(966608),
+    A = n(732276),
     y = n(928039),
     f = n(139286),
     _ = n(429913),
@@ -33,7 +33,7 @@ var a = n(477900),
     N = n(933958),
     P = n(652215),
     L = n(381941),
-    H = n(792996),
+    H = n(146587),
     O = n(868494);
 let F = (e, t) =>
     e.type === C.rD.USER
@@ -159,18 +159,18 @@ n.d(
                         (await Promise.all(
                             ee.map(async function (e) {
                                 let n;
-                                n = "user" === e.type ? await h.A.ensurePrivateChannel(e.id) : e.id;
+                                n = "user" === e.type ? await h.default.ensurePrivateChannel(e.id) : e.id;
                                 let a = w.A.getChannel(n);
                                 if (null != Q) {
                                     let e = new File([Q], Q.name, { type: Q.type });
-                                    g.A.addFile({
+                                    A.A.addFile({
                                         file: { file: e, platform: E.x.WEB, origin: "unknown:activity_share" },
                                         channelId: n,
                                         draftType: M.C.ChannelMessage,
                                     });
                                 }
                                 let i = b.A.getUploads(n, M.C.ChannelMessage);
-                                (A.A.sendMessage(
+                                (g.A.sendMessage(
                                     n,
                                     null != q
                                         ? x.Ay.parse(
@@ -197,7 +197,7 @@ n.d(
                                         },
                                     },
                                 ),
-                                    g.A.clearAll(n, M.C.ChannelMessage));
+                                    A.A.clearAll(n, M.C.ChannelMessage));
                             }),
                         ),
                             null != q &&

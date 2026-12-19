@@ -1,47 +1,47 @@
-var l = t(582128),
-    s = t(855986),
-    a = t(946261),
-    i = t(536184),
-    r = t(523006),
-    o = t(253932),
-    u = t(723702),
-    c = t(209932),
-    d = t(458976),
-    m = t(102597),
-    x = t(904054),
-    h = t(257645);
-t.d(
-    n,
+var i = n(582128),
+    r = n(855986),
+    a = n(946261),
+    s = n(536184),
+    l = n(523006),
+    o = n(253932),
+    d = n(723702),
+    u = n(209932),
+    c = n(316747),
+    _ = n(102597),
+    E = n(904054),
+    f = n(257645);
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
-            let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (o.dG.getSetting()?.volume ?? 100),
-                p = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : h.a.DEFAULT,
-                { audioRef: j } = l.useContext(r.A),
-                [g, f] = l.useState(!1),
-                v = (0, s.bG)([c.A], () => c.A.isPlayingSound(e.soundId), [e]);
+        A: function (e, t) {
+            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (o.dG.getSetting()?.volume ?? 100),
+                A = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : f.a.DEFAULT,
+                { audioRef: h } = i.useContext(l.A),
+                [I, p] = i.useState(!1),
+                m = (0, r.bG)([u.A], () => u.A.isPlayingSound(e.soundId), [e]);
             return {
-                playSoundboardSound: l.useCallback(
-                    (t) => {
-                        (null != j.current && j.current.pause(), null != n && (0, d.Ak)(e, n, t));
+                playSoundboardSound: i.useCallback(
+                    (n) => {
+                        (null != h.current && h.current.pause(), null != t && (0, c.Ak)(e, t, n));
                     },
-                    [e, j, n],
+                    [e, h, t],
                 ),
-                isPlayingSound: v,
-                previewSound: l.useCallback(async () => {
-                    let n = (0, m.A)(e.soundId),
-                        l = new (await (0, i.A)(n))();
-                    ((l.src = n),
-                        null != j.current && j.current.pause(),
-                        u.isPlatformEmbedded && p === h.a.VOICE && l.setSinkId?.(a.B),
-                        (j.current = l),
-                        (l.currentTime = 0),
-                        (l.volume = (0, x.A)(e.volume, t)),
-                        l.play(),
-                        f(!0),
-                        l.addEventListener("pause", () => f(!1), { once: !0 }));
-                }, [e, t, j, p]),
-                isPreviewingSound: g,
+                isPlayingSound: m,
+                previewSound: i.useCallback(async () => {
+                    let t = (0, _.A)(e.soundId),
+                        i = new (await (0, s.A)(t))();
+                    ((i.src = t),
+                        null != h.current && h.current.pause(),
+                        d.isPlatformEmbedded && A === f.a.VOICE && i.setSinkId?.(a.B),
+                        (h.current = i),
+                        (i.currentTime = 0),
+                        (i.volume = (0, E.A)(e.volume, n)),
+                        i.play(),
+                        p(!0),
+                        i.addEventListener("pause", () => p(!1), { once: !0 }));
+                }, [e, n, h, A]),
+                isPreviewingSound: I,
             };
         },
     },

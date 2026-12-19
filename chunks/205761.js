@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(283047),
     o = n(617617),
     d = n(734057),
-    c = n(71393),
-    u = n(309010),
+    u = n(71393),
+    c = n(309010),
     _ = n(967198),
     E = n(652215),
-    A = n(355097);
-let f = new l.A({
+    f = n(355097);
+let A = new l.A({
         computeBonus: () => 100,
         computeWeight: (e) => {
             let t = 1;
@@ -28,7 +28,7 @@ let f = new l.A({
                 t
             );
         },
-        lookupKey: (e) => c.A.getGuild(e) ?? d.A.getChannel(e) ?? d.A.getChannel(d.A.getDMFromUserId(e)),
+        lookupKey: (e) => u.A.getGuild(e) ?? d.A.getChannel(e) ?? d.A.getChannel(d.A.getDMFromUserId(e)),
         afterCompute: () => {},
         numFrequentlyItems: 100,
         maxSamples: 10,
@@ -43,19 +43,19 @@ function p(e) {
             ((h = n ?? null),
             null != n &&
                 E.Ut1.test(n) &&
-                ((i = !0), f.track(n), g.pendingUsages.push({ key: n, timestamp: Date.now() }))),
+                ((i = !0), A.track(n), g.pendingUsages.push({ key: n, timestamp: Date.now() }))),
         t !== I &&
             ((I = t ?? null),
             null != t &&
                 E.Ut1.test(t) &&
-                ((i = !0), f.track(t), g.pendingUsages.push({ key: t, timestamp: Date.now() }))),
+                ((i = !0), A.track(t), g.pendingUsages.push({ key: t, timestamp: Date.now() }))),
         i
     );
 }
 function m() {
     let e = o.A.frecencyWithoutFetchingLatest.guildAndChannelFrecency?.guildAndChannels;
     if (null == e) return !1;
-    f.overwriteHistory(
+    A.overwriteHistory(
         r().mapValues(e, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
         g.pendingUsages,
     );
@@ -65,7 +65,7 @@ class T extends a.Ay.PersistedStore {
     static displayName = "FrecencyStore";
     static persistKey = "FrecencyStore";
     initialize(e) {
-        (this.waitFor(d.A, c.A, u.Ay, _.A, o.A),
+        (this.waitFor(d.A, u.A, c.Ay, _.A, o.A),
             null != e && ((e.pendingUsages = e.pendingUsages.filter((e) => null != e && E.Ut1.test(e.key))), (g = e)),
             this.syncWith([o.A], m));
     }
@@ -76,13 +76,13 @@ class T extends a.Ay.PersistedStore {
         return g.pendingUsages.length > 0;
     }
     get frecencyWithoutFetchingLatest() {
-        return f;
+        return A;
     }
     getFrequentlyWithoutFetchingLatest() {
-        return f.frequently;
+        return A.frequently;
     }
     getScoreWithoutFetchingLatest(e) {
-        return f.getFrecency(e) ?? 0;
+        return A.getFrecency(e) ?? 0;
     }
     getScoreForDMWithoutFetchingLatest(e) {
         let t = d.A.getDMFromUserId(e);
@@ -95,7 +95,7 @@ class T extends a.Ay.PersistedStore {
         return 100;
     }
     getVersion() {
-        return f.version;
+        return A.version;
     }
 }
 let S = new T(s.h, {
@@ -106,7 +106,7 @@ let S = new T(s.h, {
             settings: { type: t },
             wasSaved: n,
         } = e;
-        return t === A.oD.FRECENCY_AND_FAVORITES_SETTINGS && !!n && ((g.pendingUsages = []), !0);
+        return t === f.oD.FRECENCY_AND_FAVORITES_SETTINGS && !!n && ((g.pendingUsages = []), !0);
     },
 });
 n.d(t, {}, { A: S });

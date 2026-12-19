@@ -1,4 +1,4 @@
-n.d(t, { ni: () => f, XF: () => c, rE: () => u, Gw: () => E, j7: () => A });
+n.d(t, { ni: () => A, XF: () => u, rE: () => c, Gw: () => E, j7: () => f });
 var i,
     r = n(284009),
     a = n.n(r),
@@ -248,12 +248,12 @@ var i,
         (i.VCT = "VC"),
         (i.LCA = "LC"),
         i),
-    d = n(792996);
-function c(e) {
+    d = n(146587);
+function u(e) {
     let t = s.A.find((t) => t.alpha2 === e);
     if (null != t) return { name: t.name, code: t.phoneCountryCode, alpha2: t.alpha2 };
 }
-function u() {
+function c() {
     let e = (function (e) {
         let t = s.A.find((t) => t.name === e);
         if (null != t) return { name: t.name, code: t.phoneCountryCode, alpha2: t.alpha2 };
@@ -520,11 +520,11 @@ let _ = {
 function E(e) {
     return _[e]();
 }
-function A(e) {
+function f(e) {
     let t = _[e];
     return null != t ? t() : e;
 }
-function f(e) {
+function A(e) {
     let t;
     if (2 === e.length) {
         let t = l.d[e];

@@ -44,11 +44,11 @@ class d {
         this._pendingRequests.add(e);
     }
 }
-var c = n(518782),
-    u = n(734057),
+var u = n(518782),
+    c = n(734057),
     _ = n(696451),
     E = n(309010);
-let A = new (class {
+let f = new (class {
     _onChange;
     _guildMemberExists;
     _guildStates = {};
@@ -94,14 +94,14 @@ let A = new (class {
 })(_.Ay.isMember, (e, t) => {
     a.h.dispatch({ type: "GUILD_MEMBERS_REQUEST", guildIds: [e], userIds: t });
 });
-function f() {
-    A.reset();
+function A() {
+    f.reset();
 }
 function h(e, t) {
-    return (A.request(e, t), !1);
+    return (f.request(e, t), !1);
 }
 function I(e, t) {
-    for (let n of (0, c.e7)(t.guild_space_data?.leaderboard)) h(e, n);
+    for (let n of (0, u.e7)(t.guild_space_data?.leaderboard)) h(e, n);
 }
 function p(e, t) {
     return (
@@ -114,7 +114,7 @@ function p(e, t) {
 }
 function m(e) {
     let { channelId: t, messages: n } = e,
-        i = u.A.getChannel(t);
+        i = c.A.getChannel(t);
     return null != i && null != i.guild_id && p(i.guild_id, n);
 }
 function g(e) {
@@ -136,34 +136,34 @@ function g(e) {
 class T extends r.Ay.Store {
     static displayName = "GuildMemberRequesterStore";
     initialize() {
-        this.waitFor(u.A, _.Ay, E.Ay);
+        this.waitFor(c.A, _.Ay, E.Ay);
     }
     requestMember(e, t) {
         h(e, t);
     }
     isMemberRequestSettled(e, t) {
-        return A.isSettled(e, t);
+        return f.isSettled(e, t);
     }
     getDebugState(e) {
-        return A.getDebugState(e);
+        return f.getDebugState(e);
     }
 }
 let S = new T(a.h, {
-    CONNECTION_CLOSED: f,
-    CONNECTION_OPEN: f,
+    CONNECTION_CLOSED: A,
+    CONNECTION_OPEN: A,
     CONNECTION_RESUMED: function () {
-        return (A.requestUnacknowledged(), !1);
+        return (f.requestUnacknowledged(), !1);
     },
     GUILD_MEMBERS_CHUNK_BATCH: function (e) {
         let { chunks: t } = e,
             n = !1;
         for (let e of t)
             (e.members.forEach((t) => {
-                n = A.acknowledge(e.guildId, t.user.id) || n;
+                n = f.acknowledge(e.guildId, t.user.id) || n;
             }),
                 null != e.notFound &&
                     e.notFound.forEach((t) => {
-                        n = A.acknowledge(e.guildId, t) || n;
+                        n = f.acknowledge(e.guildId, t) || n;
                     }));
         return n;
     },
@@ -179,7 +179,7 @@ let S = new T(a.h, {
     LOAD_RECENT_MENTIONS_SUCCESS: m,
     LOAD_PINNED_MESSAGES_SUCCESS: function (e) {
         let { pins: t, channelId: n } = e,
-            i = u.A.getChannel(n);
+            i = c.A.getChannel(n);
         return (
             null != i &&
             null != i.guild_id &&
@@ -195,17 +195,17 @@ let S = new T(a.h, {
     MESSAGE_CREATE: function (e) {
         let { guildId: t, channelId: n, message: r } = e;
         if (n !== E.Ay.getCurrentlySelectedChannelId()) return !1;
-        let a = t ?? u.A.getChannel(n)?.guild_id;
+        let a = t ?? c.A.getChannel(n)?.guild_id;
         return null != a && (r.type === i.l.GUILD_SPACE_MESSAGE && I(a, r), !1);
     },
     CONVERSATION_MESSAGES_FETCH_SUCCESS: function (e) {
         let { channelId: t, messages: n, messageReferences: i } = e,
-            r = u.A.getChannel(t);
+            r = c.A.getChannel(t);
         return null != r && null != r.guild_id && p(r.guild_id, n.concat(i));
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         let { channelId: t, rawConversations: n } = e,
-            i = u.A.getChannel(t);
+            i = c.A.getChannel(t);
         if (null == i || null == i.guild_id) return !1;
         let r = n
             .map((e) => {

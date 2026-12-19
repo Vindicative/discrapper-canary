@@ -5,7 +5,7 @@ var i = n(587262),
     l = n(237017),
     s = n(765178),
     o = n(425763),
-    a = n(792996);
+    a = n(146587);
 class u {
     announcer;
     constructor(e) {
@@ -323,12 +323,12 @@ class v {
             this.setDndMode(!1));
     }
 }
-let E = (0, l.eV)("keydown", (e) => !!y(e) && (e.preventDefault(), !0)),
+let x = (0, l.eV)("keydown", (e) => !!y(e) && (e.preventDefault(), !0)),
     w = (0, l.eV)(
         "mousedown",
         (e) => -1 === e.type.indexOf("touch") && -1 !== e.type.indexOf("mouse") && ((0, o.ef)(!1), !0),
     ),
-    x = {
+    E = {
         backends: [
             { id: "html5", backend: i.t, transition: w },
             {
@@ -337,11 +337,11 @@ let E = (0, l.eV)("keydown", (e) => !!y(e) && (e.preventDefault(), !0)),
                 context: { window, document },
                 options: { onDndModeChanged: o.ef, announcer: s.O },
                 preview: !0,
-                transition: E,
+                transition: x,
             },
         ],
     };
 function b(e) {
     let { children: t } = e;
-    return (0, r.jsx)(l.QP, { options: x, children: t });
+    return (0, r.jsx)(l.QP, { options: E, children: t });
 }

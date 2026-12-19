@@ -1,22 +1,22 @@
-var l = t(582128),
-    s = t(451988),
-    a = t(444927);
-t.d(
-    n,
+var i = n(582128),
+    r = n(451988),
+    a = n(444927);
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
-            let [t, i] = (0, l.useState)(e),
-                r = (0, a.A)(() => new s.Ep());
+        A: function (e, t) {
+            let [n, s] = (0, i.useState)(e),
+                l = (0, a.A)(() => new r.Ep());
             return (
-                (0, l.useEffect)(() => () => r.stop(), [r]),
+                (0, i.useEffect)(() => () => l.stop(), [l]),
                 [
-                    t,
-                    (0, l.useCallback)(
-                        (t) => {
-                            (i(t), t !== e && r.start(n, () => i(e)));
+                    n,
+                    (0, i.useCallback)(
+                        (n) => {
+                            (s(n), n !== e && l.start(t, () => s(e)));
                         },
-                        [n, e, r],
+                        [t, e, l],
                     ),
                 ]
             );

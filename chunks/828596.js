@@ -5,19 +5,19 @@ var i = n(620632),
     l = n(927813),
     o = n(561573),
     d = n(937427),
-    c = n(918467),
-    u = n(993046),
+    u = n(918467),
+    c = n(993046),
     _ = n(65238),
     E = n(652215);
-let A = 10 * l.A.Millis.MINUTE,
-    f = l.A.Millis.MINUTE,
+let f = 10 * l.A.Millis.MINUTE,
+    A = l.A.Millis.MINUTE,
     h = l.A.Millis.MINUTE;
 function I(e) {
-    let t = c.A.getFetchState(e);
+    let t = u.A.getFetchState(e);
     if (void 0 === t) return !0;
     if ("loading" === t) return !1;
-    let n = c.A.getFetchedAt(e);
-    return null == n || Date.now() - n > ("error" === t ? A : f);
+    let n = u.A.getFetchedAt(e);
+    return null == n || Date.now() - n > ("error" === t ? f : A);
 }
 async function p(e) {
     if (0 !== e.length)
@@ -37,7 +37,7 @@ async function p(e) {
         }
 }
 function m(e) {
-    return e?.type === "error" ? A : h;
+    return e?.type === "error" ? f : h;
 }
 async function g(e) {
     let {
@@ -86,7 +86,7 @@ async function g(e) {
                     rejectWithError: !0,
                 })
             ).body;
-        r.h.dispatch({ type: "SKUS_PRICING_FETCH_SUCCESS", priceId: l, data: (0, u.Oj)(t) });
+        r.h.dispatch({ type: "SKUS_PRICING_FETCH_SUCCESS", priceId: l, data: (0, c.Oj)(t) });
     } catch {
         r.h.dispatch({ type: "SKUS_PRICING_FETCH_FAIL", priceId: l });
     }

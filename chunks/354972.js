@@ -4,105 +4,120 @@ var l = n(477900),
     a = n.n(r),
     s = n(646514),
     o = n(834730),
-    u = n(265872),
-    c = n(305866),
+    u = n(305866),
+    c = n(265872),
     d = n(939249),
     m = n(460905),
-    p = n(201614),
-    h = n(652215),
-    C = n(307731),
-    f = n(792996),
-    E = n(290484);
-let S = { section: h.JJy.VOICE_CHANNEL_EFFECTS_EMOJI_PICKER, openPopoutType: "gift_effect_emoji_picker" },
-    g = C.EmojiIntention.GIFT;
+    p = n(577383),
+    h = n(830314),
+    f = n(418205),
+    C = n(652215),
+    g = n(307731),
+    E = n(146587),
+    S = n(290484);
+let I = { section: C.JJy.VOICE_CHANNEL_EFFECTS_EMOJI_PICKER, openPopoutType: "gift_effect_emoji_picker" },
+    y = g.EmojiIntention.GIFT;
+function A(e) {
+    return (0, l.jsxs)("div", {
+        className: S.ZC,
+        children: [
+            (0, l.jsxs)("div", {
+                className: S.Ry,
+                children: [
+                    (0, l.jsx)(o.E, { variant: "body-md/semibold", children: E.intl.string(E.t.Hl2Ige) }),
+                    (0, l.jsx)(o.E, { variant: "body-sm/normal", children: E.intl.string(E.t.stGFA3) }),
+                ],
+            }),
+            e,
+        ],
+    });
+}
+function v(e) {
+    let { closePopout: t, onSelectEmoji: n } = e;
+    return (0, h.G)("gift_emoji")
+        ? (0, l.jsx)(f.A, {
+              analyticsOverride: I,
+              closePopout: t,
+              onSelectEmoji: n,
+              pickerIntention: y,
+              showAddEmojiButton: !1,
+              headerLead: { title: E.intl.string(E.t.Hl2Ige), subtitle: E.intl.string(E.t.stGFA3) },
+          })
+        : (0, l.jsx)(u.l, {
+              children: (0, l.jsx)(p.default, {
+                  analyticsOverride: I,
+                  closePopout: t,
+                  onSelectEmoji: n,
+                  wrapper: "div",
+                  pickerIntention: y,
+                  showAddEmojiButton: !1,
+                  renderHeader: A,
+                  headerClassName: S.a8,
+                  className: S.vX,
+                  listHeaderClassName: S.vX,
+                  categoryListClassName: S.jv,
+                  searchProps: { accessory: (0, l.jsx)(l.Fragment, {}) },
+              }),
+          });
+}
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { setEmojiConfetti: t, emojiConfetti: n } = e,
-                [r, h] = i.useState(!1),
-                C = i.useRef(null),
-                I = a()(E.Qq, E.Ow);
-            function y(e) {
-                return (0, l.jsxs)("div", {
-                    className: E.ZC,
-                    children: [
-                        (0, l.jsxs)("div", {
-                            className: E.Ry,
-                            children: [
-                                (0, l.jsx)(o.E, { variant: "body-md/semibold", children: f.intl.string(f.t.Hl2Ige) }),
-                                (0, l.jsx)(o.E, { variant: "body-sm/normal", children: f.intl.string(f.t.stGFA3) }),
-                            ],
-                        }),
-                        e,
-                    ],
-                });
-            }
-            function A(e) {
+                [r, u] = i.useState(!1),
+                p = i.useRef(null),
+                h = a()(S.Qq, S.Ow);
+            function f(e) {
                 let { emoji: n } = e;
-                null != t && (t(n), h(!1));
+                null != t && (t(n), u(!1));
             }
-            return (0, l.jsx)(u.Y, {
-                targetElementRef: C,
+            return (0, l.jsx)(c.Y, {
+                targetElementRef: p,
                 shouldShow: r,
                 position: "bottom",
                 align: "left",
-                onRequestClose: () => h(!1),
+                onRequestClose: () => u(!1),
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
-                    return (0, l.jsx)(c.l, {
-                        children: (0, l.jsx)(p.default, {
-                            analyticsOverride: S,
-                            closePopout: t,
-                            onSelectEmoji: A,
-                            wrapper: "div",
-                            pickerIntention: g,
-                            showAddEmojiButton: !1,
-                            renderHeader: y,
-                            headerClassName: E.a8,
-                            className: E.vX,
-                            listHeaderClassName: E.vX,
-                            categoryListClassName: E.jv,
-                            searchProps: { accessory: (0, l.jsx)(l.Fragment, {}) },
-                        }),
-                    });
+                    return (0, l.jsx)(v, { closePopout: t, onSelectEmoji: f });
                 },
                 children: () =>
                     (0, l.jsx)(d.D, {
-                        className: a()(E.kL, E.Ow),
-                        onClick: () => h(!0),
-                        innerRef: C,
+                        className: a()(S.kL, S.Ow),
+                        onClick: () => u(!0),
+                        innerRef: p,
                         children:
                             n?.name == null
                                 ? (0, l.jsxs)("div", {
-                                      className: E.hQ,
+                                      className: S.hQ,
                                       children: [
                                           (0, l.jsx)(m.ReactionIcon, {
                                               size: "custom",
                                               color: s.A.colors.ICON_STRONG,
-                                              className: E.mI,
+                                              className: S.mI,
                                               width: 14,
                                               height: 14,
                                           }),
                                           (0, l.jsx)(o.E, {
-                                              className: I,
+                                              className: h,
                                               variant: "body-sm/semibold",
                                               lineClamp: 1,
-                                              children: f.intl.string(f.t.Hl2Ige),
+                                              children: E.intl.string(E.t.Hl2Ige),
                                           }),
                                       ],
                                   })
                                 : (0, l.jsxs)("div", {
-                                      className: E.hQ,
+                                      className: S.hQ,
                                       children: [
                                           (0, l.jsx)(o.E, {
-                                              className: I,
+                                              className: h,
                                               variant: "body-sm/semibold",
                                               children: null == n.guildId ? n.optionallyDiverseSequence : null,
                                           }),
                                           (0, l.jsx)(o.E, {
-                                              className: I,
+                                              className: h,
                                               variant: "body-sm/semibold",
                                               lineClamp: 1,
                                               children: n.name.replace(/_/g, " "),

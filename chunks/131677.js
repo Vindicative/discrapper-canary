@@ -3,19 +3,19 @@ var i = n(855986),
     a = n(95701),
     s = n(583613),
     l = n(734057),
-    o = n(218461),
+    o = n(217366),
     d = n(309010),
-    c = n(645959);
-let u = [],
+    u = n(645959);
+let c = [],
     _ = new Set();
 function E() {
-    let e = c.A.getPrivateChannelIds().filter((e) => o.Ay.getMentionCount(e) > 0);
-    return (e.length > 20 && (e.length = 20), !(0, s.in)(e, u) && ((u = e), (_ = new Set(e)), !0));
+    let e = u.A.getPrivateChannelIds().filter((e) => o.Ay.getMentionCount(e) > 0);
+    return (e.length > 20 && (e.length = 20), !(0, s.in)(e, c) && ((c = e), (_ = new Set(e)), !0));
 }
-function A() {
+function f() {
     return E();
 }
-function f(e) {
+function A(e) {
     let { channelId: t } = e,
         n = l.A.getChannel(t);
     return null != n && !!(0, a.Gw)(n.type) && E();
@@ -23,17 +23,17 @@ function f(e) {
 class h extends i.Ay.Store {
     static displayName = "PrivateChannelReadStateStore";
     initialize() {
-        this.waitFor(c.A, l.A, d.Ay, o.Ay);
+        this.waitFor(u.A, l.A, d.Ay, o.Ay);
     }
     getUnreadPrivateChannelIds() {
-        return u;
+        return c;
     }
 }
 let I = new h(r.h, {
-    CONNECTION_OPEN: A,
-    OVERLAY_INITIALIZE: A,
-    MESSAGE_CREATE: f,
-    MESSAGE_ACK: f,
+    CONNECTION_OPEN: f,
+    OVERLAY_INITIALIZE: f,
+    MESSAGE_CREATE: A,
+    MESSAGE_ACK: A,
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e,
             n = l.A.getChannel(t);

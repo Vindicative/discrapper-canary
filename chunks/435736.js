@@ -5,31 +5,31 @@ var i = n(196765),
     l = n(97260),
     o = n(439372),
     d = n(826673),
-    c = n(532624),
-    u = n(350535),
+    u = n(532624),
+    c = n(350535),
     _ = n(589051),
     E = n(652215);
-let A = "overlayKeybindExperimentPreviousKeybindSettings",
-    f = new r.Vy("OverlayKeybindExperimentManager"),
-    h = (0, i.v)(() => s.w.get(A, {}));
+let f = "overlayKeybindExperimentPreviousKeybindSettings",
+    A = new r.Vy("OverlayKeybindExperimentManager"),
+    h = (0, i.v)(() => s.w.get(f, {}));
 function I() {
     return h.getState();
 }
 function p(e) {
-    (h.setState((t) => ({ ...t, ...e }), !0), s.w.set(A, h.getState()));
+    (h.setState((t) => ({ ...t, ...e }), !0), s.w.set(f, h.getState()));
 }
 class m extends o.A {
     _hasInitialized = !1;
     _isProcessing = !1;
     initializeKeybind = () => {
         if (null != I().previousKeybind) return;
-        let e = c.Ay.getOverlayKeybind();
-        p({ previousKeybind: (0, u.dI)(e.shortcut) });
+        let e = u.Ay.getOverlayKeybind();
+        p({ previousKeybind: (0, c.dI)(e.shortcut) });
     };
     dispatchSetKeybind = (e) => {
         if (null == e) return;
-        let t = c.Ay.getOverlayKeybind();
-        return l.A.setKeybind({ ...t, shortcut: (0, u.OH)(e) });
+        let t = u.Ay.getOverlayKeybind();
+        return l.A.setKeybind({ ...t, shortcut: (0, c.OH)(e) });
     };
     restoreKeybind = async () => {
         let e = I().previousKeybind;
@@ -50,7 +50,7 @@ class m extends o.A {
             try {
                 await this.processKeybindExperiment();
             } catch (e) {
-                f.error("Experiments processing failed", { error: e });
+                A.error("Experiments processing failed", { error: e });
             } finally {
                 this._isProcessing = !1;
             }
@@ -59,9 +59,9 @@ class m extends o.A {
     maybeInitExperiment = async () => {
         this._hasInitialized ||
             ((this._hasInitialized = !0),
-            f.info("Experiments initializing..."),
+            A.info("Experiments initializing..."),
             await this.processExperiment(),
-            f.info("Experiments initialized"));
+            A.info("Experiments initialized"));
     };
     isNewOverlayUser = () =>
         (null == I().isNewOverlayUser &&
@@ -76,10 +76,10 @@ class m extends o.A {
         (null == I().isUsingDefaultOverlayKeybind &&
             p({
                 isUsingDefaultOverlayKeybind: (function () {
-                    let e = c.Ay.getKeybindForAction(E.hCu.TOGGLE_OVERLAY_INPUT_LOCK, !0);
+                    let e = u.Ay.getKeybindForAction(E.hCu.TOGGLE_OVERLAY_INPUT_LOCK, !0);
                     if (null == e) return !0;
-                    let t = (0, c.aS)();
-                    return (0, u.Xt)(e.shortcut, t.shortcut);
+                    let t = (0, u.aS)();
+                    return (0, c.Xt)(e.shortcut, t.shortcut);
                 })(),
             }),
         null != I().overrideIsUsingDefaultOverlayKeybind)
@@ -99,13 +99,13 @@ class m extends o.A {
     handleExperimentOverrideBucket = async (e) => {
         __OVERLAY__ ||
             this._isProcessing ||
-            (f.info("Experiments processing...", { action: e }), await this.processExperiment());
+            (A.info("Experiments processing...", { action: e }), await this.processExperiment());
     };
     handleKeybindSet = (e) => {
         __OVERLAY__ ||
             this._isProcessing ||
             (e.keybind.action === E.hCu.TOGGLE_OVERLAY_INPUT_LOCK &&
-                p({ previousKeybind: (0, u.dI)(e.keybind.shortcut) }));
+                p({ previousKeybind: (0, c.dI)(e.keybind.shortcut) }));
     };
     handleOverlayReady = () => {
         __OVERLAY__ || (this.isEligibleForExperiment() && (0, _.sq)("OverlayKeybindExperimentManager"));

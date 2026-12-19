@@ -1,6 +1,6 @@
-var r = s(582128),
-    n = s(650583);
-class l extends r.Component {
+var s = l(582128),
+    n = l(650583);
+class i extends s.Component {
     state = { focusedColumn: null, focusedRow: null };
     componentDidMount() {
         document.addEventListener("keydown", this.handleKeyDown, !0);
@@ -33,74 +33,87 @@ class l extends r.Component {
                 );
                 break;
             case n.dh.ENTER:
-                let s = this.calculateFocusedItem();
-                null != s && null != t && (e.preventDefault(), e.stopPropagation(), t(s, { shiftKey: e.shiftKey }));
+                let l = this.calculateFocusedItem();
+                null != l && null != t && (e.preventDefault(), e.stopPropagation(), t(l, { shiftKey: e.shiftKey }));
         }
     };
+    focusFirst() {
+        let { getItemGrid: e, onFocus: t } = this.props;
+        if (null != this.state.focusedColumn) return !0;
+        let l = e();
+        return (
+            null != l?.[0]?.[0] &&
+            (this.setState({ focusedColumn: 0, focusedRow: 0 }, () => {
+                let e = this.calculateFocusedItem();
+                null != e && t?.(e, { isInitial: !0 });
+            }),
+            !0)
+        );
+    }
     focusNext(e) {
-        let { getItemGrid: t, onFocus: s } = this.props,
-            { focusedColumn: r, focusedRow: n } = this.state;
+        let { getItemGrid: t, onFocus: l } = this.props,
+            { focusedColumn: s, focusedRow: n } = this.state;
         if (null == e) return;
-        let l = t();
-        if (null == l || 0 === l.length) return;
-        let i = this.getNext(l, r, n, e);
-        this.setState({ focusedColumn: i.column, focusedRow: i.row }, () => {
+        let i = t();
+        if (null == i || 0 === i.length) return;
+        let r = this.getNext(i, s, n, e);
+        this.setState({ focusedColumn: r.column, focusedRow: r.row }, () => {
             let e = this.calculateFocusedItem();
-            null != e && null != s && s(e);
+            null != e && null != l && l(e);
         });
     }
-    wrapPosition = (e, t, s, r) => {
+    wrapPosition = (e, t, l, s) => {
         let n = e.length,
-            l = Math.max(s * n + t + r, 0) % n,
-            i = this.calculateClosest(e[t][s], e[l]) ?? s,
-            a = 0;
-        return (r < 0 && l > t && (a = -1), r > 0 && l < t && (a = 1), { column: l, row: i + a });
+            i = Math.max(l * n + t + s, 0) % n,
+            r = this.calculateClosest(e[t][l], e[i]) ?? l,
+            o = 0;
+        return (s < 0 && i > t && (o = -1), s > 0 && i < t && (o = 1), { column: i, row: r + o });
     };
-    getNext(e, t, s, r) {
-        let n, l, i, a;
-        if (null == t || null == s) ((l = 0), (i = 0), (n = { column: 0, row: 0 }));
+    getNext(e, t, l, s) {
+        let n, i, r, o;
+        if (null == t || null == l) ((i = 0), (r = 0), (n = { column: 0, row: 0 }));
         else
-            switch (((l = t), (i = s), r)) {
+            switch (((i = t), (r = l), s)) {
                 case "ARROW_UP":
-                    n = { column: l, row: Math.max(i - 1, 0) };
+                    n = { column: i, row: Math.max(r - 1, 0) };
                     break;
                 case "ARROW_DOWN":
-                    n = { column: l, row: Math.min(i + 1, e[l].length - 1) };
+                    n = { column: i, row: Math.min(r + 1, e[i].length - 1) };
                     break;
                 case "ARROW_LEFT":
-                    n = this.wrapPosition(e, l, i, -1);
+                    n = this.wrapPosition(e, i, r, -1);
                     break;
                 case "ARROW_RIGHT":
-                    n = this.wrapPosition(e, l, i, 1);
+                    n = this.wrapPosition(e, i, r, 1);
             }
         return (
-            null != n && (a = e[n.column]?.[n.row]),
-            (null == a || null == n) && ((n = { column: l, row: i }), (a = e[n.column]?.[n.row])),
-            { column: n.column, row: n.row, id: a }
+            null != n && (o = e[n.column]?.[n.row]),
+            (null == o || null == n) && ((n = { column: i, row: r }), (o = e[n.column]?.[n.row])),
+            { column: n.column, row: n.row, id: o }
         );
     }
     calculateClosest(e, t) {
-        let s,
-            r = this.props.getCoordsMap()[e];
-        if (null == r) return;
+        let l,
+            s = this.props.getCoordsMap()[e];
+        if (null == s) return;
         let n = Number.MAX_SAFE_INTEGER;
         for (let e = 0; e < t.length; e++) {
-            let l = this.props.getCoordsMap()[t[e]];
-            if (null == l) continue;
-            let i = Math.abs(l.top - r.top);
-            if (i < n) ((n = i), (s = e));
+            let i = this.props.getCoordsMap()[t[e]];
+            if (null == i) continue;
+            let r = Math.abs(i.top - s.top);
+            if (r < n) ((n = r), (l = e));
             else break;
         }
-        return s;
+        return l;
     }
     calculateFocusedItem() {
         let { getItemGrid: e } = this.props,
-            { focusedRow: t, focusedColumn: s } = this.state,
-            r = e();
-        return null == r || null == s || null == t || null == r[s] || null == r[s][t] ? null : r[s][t];
+            { focusedRow: t, focusedColumn: l } = this.state,
+            s = e();
+        return null == s || null == l || null == t || null == s[l] || null == s[l][t] ? null : s[l][t];
     }
     render() {
         return this.props.children;
     }
 }
-s.d(t, {}, { A: l });
+l.d(t, {}, { A: i });

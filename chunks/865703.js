@@ -1,10 +1,10 @@
-n.d(t, { x: () => g, A: () => p });
+n.d(t, { x: () => h, A: () => E });
 var i,
     l = n(477900),
-    o = n(582128),
-    a = n(503698),
-    r = n.n(a),
-    s = n(73153),
+    s = n(582128),
+    r = n(503698),
+    o = n.n(r),
+    a = n(73153),
     c = n(900210),
     u = n(297494);
 let d = [
@@ -19,7 +19,7 @@ let d = [
         { load: () => n.e(623997).then(n.t.bind(n, 851404, 19)) },
         { load: () => n.e(91770).then(n.t.bind(n, 95553, 19)) },
         { load: () => n.e(109302).then(n.t.bind(n, 16341, 19)) },
-        { load: () => n.e(196515).then(n.t.bind(n, 956481, 19)) },
+        { load: () => n.e(196515).then(n.t.bind(n, 178862, 19)) },
         { load: () => n.e(674149).then(n.t.bind(n, 965892, 19)) },
         { load: () => n.e(484163).then(n.t.bind(n, 211342, 19)) },
         { load: () => n.e(252029).then(n.t.bind(n, 714316, 19)) },
@@ -34,26 +34,26 @@ let d = [
     };
 var f = n(60317);
 n(652215);
-var h = n(631612),
-    g = (((i = {})[(i.NORMAL = 20)] = "NORMAL"), (i[(i.LARGE = 32)] = "LARGE"), i);
-function p(e) {
-    let { className: t, effect: i, onComplete: a, emojiSize: u = 20 } = e,
-        d = o.useRef(null),
-        g = 7.5 * u,
-        p = (g + u) / 2,
-        A = `translateY(${p}px)`;
+var g = n(631612),
+    h = (((i = {})[(i.NORMAL = 20)] = "NORMAL"), (i[(i.LARGE = 32)] = "LARGE"), i);
+function E(e) {
+    let { className: t, effect: i, onComplete: r, onStart: u, emojiSize: d = 20 } = e,
+        h = s.useRef(null),
+        E = 7.5 * d,
+        p = (E + d) / 2,
+        I = `translateY(${p}px)`;
     return (
-        o.useEffect(() => {
+        s.useEffect(() => {
             let e;
             if (null != i)
                 return (
                     !(async function () {
-                        if (null != d.current) {
+                        if (null != h.current) {
                             let t = await (async function (e) {
                                     let { effect: t } = e,
                                         n = await m(t.channelId, t.messageId ?? "", t.emoji.name),
                                         i = await (0, f.f)(
-                                            `${t.channelId}:${t.messageId}:${t.emoji.name}`,
+                                            t.cacheKey ?? `${t.channelId}:${t.messageId}:${t.emoji.name}`,
                                             t.url,
                                             n,
                                             t.color,
@@ -61,21 +61,23 @@ function p(e) {
                                     return ((i.assets[0].p = t.url), i);
                                 })({ effect: i }),
                                 { default: l } = await n.e(996382).then(n.t.bind(n, 883885, 23));
-                            null != d.current &&
+                            null != h.current &&
                                 ((e = l.loadAnimation({
-                                    container: d.current,
+                                    container: h.current,
                                     renderer: "svg",
                                     loop: !1,
                                     autoplay: !0,
                                     animationData: t,
-                                })).addEventListener("complete", () => {
-                                    (a?.(), e.destroy());
+                                })),
+                                null != u && e.addEventListener("DOMLoaded", u),
+                                e.addEventListener("complete", () => {
+                                    (r?.(), e.destroy());
                                 }),
                                 null != i.channelId &&
                                     null != i.messageId &&
                                     null != i.emoji &&
                                     i.key === c.W.HOVER &&
-                                    s.h.dispatch({
+                                    a.h.dispatch({
                                         type: "BURST_REACTION_ANIMATION_ADD",
                                         channelId: i.channelId,
                                         messageId: i.messageId,
@@ -88,13 +90,13 @@ function p(e) {
                         null != e && e.destroy();
                     }
                 );
-        }, [a, i, u]),
+        }, [r, u, i, d]),
         (0, l.jsx)("div", {
-            className: h.Y,
+            className: g.Y,
             children: (0, l.jsx)("div", {
-                className: r()(h.Q, t),
-                style: { transform: A, height: g, width: g },
-                ref: d,
+                className: o()(g.Q, t),
+                style: { transform: I, height: E, width: E },
+                ref: h,
             }),
         })
     );

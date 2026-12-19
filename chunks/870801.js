@@ -1,4 +1,4 @@
-(n.d(t, { AZ: () => C, Ay: () => b, cR: () => L, Qn: () => R }), n(321073));
+(n.d(t, { AZ: () => C, Ay: () => D, cR: () => y, Qn: () => R }), n(321073));
 var i,
     r = n(284009),
     a = n.n(r),
@@ -6,29 +6,29 @@ var i,
     l = n(620632),
     o = n(149468),
     d = n(626584),
-    c = n(865116),
-    u = n(409481),
+    u = n(865116),
+    c = n(409481),
     _ = n(322683),
     E = n(607399),
-    A = n(652215);
-function f() {
+    f = n(652215);
+function A() {
     if (E.Fr) return null;
     let { default: e } = n(228342),
         { default: t } = n(373954),
         { DEV_PID: i, getPID: r } = n(9302),
         a = e.isFocusedPidOutOfProcess() || e.isCurrentPidOutOfProcess(),
-        s = t.isPinned(A.uss.TEXT);
+        s = t.isPinned(f.uss.TEXT);
     switch (!0) {
         case __OVERLAY__ && t.isInstanceLocked():
-            return A.Xmn.OVERLAY_LOCKED_ACTIVATED;
+            return f.Xmn.OVERLAY_LOCKED_ACTIVATED;
         case __OVERLAY__ && s:
-            return A.Xmn.OVERLAY_UNLOCKED_PINNED;
+            return f.Xmn.OVERLAY_UNLOCKED_PINNED;
         case __OVERLAY__ && !t.isInstanceLocked():
-            return A.Xmn.OVERLAY_UNLOCKED;
+            return f.Xmn.OVERLAY_UNLOCKED;
         case a && e.isFocusedPidInputLocked():
-            return A.Xmn.OVERLAY_LOCKED_ACTIVATED;
+            return f.Xmn.OVERLAY_LOCKED_ACTIVATED;
         case a && !e.isFocusedPidInputLocked():
-            return A.Xmn.OVERLAY_UNLOCKED;
+            return f.Xmn.OVERLAY_UNLOCKED;
         default:
             return null;
     }
@@ -53,11 +53,11 @@ function O(e) {
 function R(e) {
     return 1 === e.type;
 }
-function L(e) {
+function y(e) {
     return O(e) ? e.message.nonce : R(e) ? e.message.messageId : e.message.data.id;
 }
-let y = [+p.A.Millis.MINUTE, 5 * p.A.Millis.MINUTE];
-class D extends g.A {
+let L = [+p.A.Millis.MINUTE, 5 * p.A.Millis.MINUTE];
+class b extends g.A {
     maxSize;
     requests = new Map();
     analyticsTimeouts = new Map();
@@ -106,9 +106,9 @@ class D extends g.A {
             super.clear());
     }
     startQueueMetricTimers(e) {
-        let t = y.map((e) =>
+        let t = L.map((e) =>
             setTimeout(() => {
-                (0, o.zV)(A.HAw.SEND_MESSAGE_QUEUED, { queued_duration_ms: e });
+                (0, o.zV)(f.HAw.SEND_MESSAGE_QUEUED, { queued_duration_ms: e });
             }, e),
         );
         this.analyticsTimeouts.set(e, t);
@@ -121,8 +121,8 @@ class D extends g.A {
             if ((null != e && (this.requests.delete(e), this.cancelQueueMetricTimers(e)), n.hasErr)) return t(null, n);
             if (
                 null != n.body &&
-                (n.body.code === A.t02.SLOWMODE_RATE_LIMITED ||
-                    n.body.code === A.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED)
+                (n.body.code === f.t02.SLOWMODE_RATE_LIMITED ||
+                    n.body.code === f.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED)
             )
                 t(null, n);
             else if (429 === n.status) {
@@ -133,26 +133,26 @@ class D extends g.A {
     }
     handleSend(e, t) {
         let { channelId: n, analyticsLocation: i, ...r } = e,
-            a = f() ?? i,
+            a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
-        if (c.Ay.get("send_fail_100")) {
+        if (u.Ay.get("send_fail_100")) {
             (this.logger.log("Skipping message send because send_fail_100 is enabled"),
                 t(null, { ok: !1, hasErr: !1, status: 500, headers: {}, body: "{}", text: "Simulated failure" }));
             return;
         }
         let d = this.createResponseHandler(e.nonce, t),
-            u = new AbortController();
-        (null != e.nonce && this.requests.set(e.nonce, u),
+            c = new AbortController();
+        (null != e.nonce && this.requests.set(e.nonce, c),
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
-                    url: A.Rsh.MESSAGES(n),
+                    url: f.Rsh.MESSAGES(n),
                     body: o,
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
                     ...N.ZG,
-                    signal: u.signal,
+                    signal: c.signal,
                     rejectWithError: !0,
                 },
                 d,
@@ -160,26 +160,26 @@ class D extends g.A {
     }
     handleSendAnnouncement(e, t) {
         let { channelId: n, analyticsLocation: i, ...r } = e,
-            a = f() ?? i,
+            a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
-        if (c.Ay.get("send_fail_100")) {
+        if (u.Ay.get("send_fail_100")) {
             (this.logger.log("Skipping message send because send_fail_100 is enabled"),
                 t(null, { ok: !1, hasErr: !1, status: 500, headers: {}, body: "{}", text: "Simulated failure" }));
             return;
         }
         let d = this.createResponseHandler(e.nonce, t),
-            u = new AbortController();
-        (null != e.nonce && this.requests.set(e.nonce, u),
+            c = new AbortController();
+        (null != e.nonce && this.requests.set(e.nonce, c),
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
-                    url: A.Rsh.MESSAGES_ANNOUNCEMENT(n),
+                    url: f.Rsh.MESSAGES_ANNOUNCEMENT(n),
                     body: o,
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
                     ...N.ZG,
-                    signal: u.signal,
+                    signal: c.signal,
                     rejectWithError: !0,
                 },
                 d,
@@ -190,7 +190,7 @@ class D extends g.A {
             s = new AbortController(),
             o = this.createResponseHandler(i, t),
             d = {
-                url: A.Rsh.MESSAGE(n, i),
+                url: f.Rsh.MESSAGE(n, i),
                 body: a,
                 retries: 1,
                 oldFormErrors: !0,
@@ -209,10 +209,10 @@ class D extends g.A {
                 channelId: r,
                 data: o,
                 nonce: d,
-                attachments: c,
+                attachments: u,
                 maxSizeCallback: _,
                 analytics_location: E,
-                sectionName: f,
+                sectionName: A,
                 source: I,
             } = e,
             p = {
@@ -224,11 +224,11 @@ class D extends g.A {
                 data: o,
                 nonce: d,
                 analytics_location: E,
-                section_name: f,
+                section_name: A,
                 source: I,
             };
-        null != c &&
-            (p.data.attachments = c.map(
+        null != u &&
+            (p.data.attachments = u.map(
                 (e, t) => (
                     a()(e.status === S.jP.COMPLETED, "Uploads must be staged before trying to send a message"),
                     (0, T.OW)(e, t)
@@ -238,14 +238,14 @@ class D extends g.A {
         (this.requests.set(d, g),
             l.Bo.post(
                 {
-                    url: A.Rsh.INTERACTIONS,
+                    url: f.Rsh.INTERACTIONS,
                     body: p,
                     signal: g.signal,
                     rejectWithError: !0,
                     onRequestCreated: (e) => {
                         e.on("progress", (e) => {
                             let { total: t } = e,
-                                n = (0, u.C)((0, m.o2)(i));
+                                n = (0, c.C)((0, m.o2)(i));
                             null != t && t > n && (this.cancelRequest(d), _?.(n));
                         });
                     },
@@ -254,4 +254,4 @@ class D extends g.A {
             ));
     }
 }
-let b = new D();
+let D = new b();

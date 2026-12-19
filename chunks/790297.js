@@ -2,15 +2,15 @@ var l = n(582128),
     r = n(855986),
     s = n(793574),
     a = n(688810),
-    i = n(739053),
+    i = n(694080),
     o = n(82498),
     u = n(129230),
-    c = n(448645),
+    c = n(927578),
     d = n(870216),
     m = n(758836),
-    h = n(652215),
-    g = n(682901);
-function E(e) {
+    g = n(652215),
+    h = n(682901);
+function f(e) {
     let { analyticsSource: t, analyticsLocations: n } = (0, r.cf)([d.A], () => d.A.getAnalytics()),
         l = (function (e) {
             switch (e) {
@@ -49,23 +49,23 @@ n.d(
     {},
     {
         N0: function (e, t) {
-            let { analyticsLocations: n } = E(e);
+            let { analyticsLocations: n } = f(e);
             l.useEffect(() => {
                 null == t ||
                     c.Ay.canUseCollectibles(t) ||
-                    (u.default.track(h.HAw.PREMIUM_UPSELL_VIEWED, { type: g.e.COLLECTIBLES_SHOP, location_stack: n }),
-                    (0, i.sq)(h.U7l.PREMIUM_UPSELL_VIEWED, n, () => (0, o.uq)(g.e.COLLECTIBLES_SHOP)));
+                    (u.default.track(g.HAw.PREMIUM_UPSELL_VIEWED, { type: h.e.COLLECTIBLES_SHOP, location_stack: n }),
+                    (0, i.sq)(g.U7l.PREMIUM_UPSELL_VIEWED, n, () => (0, o.uq)(h.e.COLLECTIBLES_SHOP)));
             }, [n, t]);
         },
-        lC: E,
+        lC: f,
         uS: function (e, t, n, r) {
             let { sourceButton: s, enabled: a = !0 } =
                     arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-                { analyticsLocations: i, analyticsSource: o, currentTabLocation: c, newestAnalyticsLocation: d } = E(t);
+                { analyticsLocations: i, analyticsSource: o, currentTabLocation: c, newestAnalyticsLocation: d } = f(t);
             l.useEffect(() => {
                 if (!a || r !== m.Pf.VISIBLE || d !== c) return;
                 let l = t === m.G2.CATALOG ? s : o;
-                u.default.track(h.HAw.COLLECTIBLES_SHOP_VIEWED, {
+                u.default.track(g.HAw.COLLECTIBLES_SHOP_VIEWED, {
                     location_stack: i,
                     source: l,
                     page_session_id: e,

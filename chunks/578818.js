@@ -7,41 +7,41 @@ var r = n(192308),
     l = n(734057),
     o = n(309010),
     d = n(287809),
-    c = n(716371),
-    u = n(652215);
+    u = n(716371),
+    c = n(652215);
 let _ = !1;
 function E(e) {
     if (__OVERLAY__) return;
     let t = d.default.getCurrentUser();
     if (null == t) return;
     let n = o.Ay.getChannelId(),
-        i = l.A.getDMFromUserId(c.K);
-    if (!t.hasUrgentMessages() || i === n) return A({ channelId: n });
+        i = l.A.getDMFromUserId(u.K);
+    if (!t.hasUrgentMessages() || i === n) return f({ channelId: n });
     _ || ((_ = !0), e());
 }
-function A(e) {
+function f(e) {
     let { channelId: t } = e,
         n = d.default.getCurrentUser(),
-        i = t === l.A.getDMFromUserId(c.K);
-    null != n && n.hasUrgentMessages() && i && ((_ = !1), a.lA(u.nhx.HAS_UNREAD_URGENT_MESSAGES, !1));
+        i = t === l.A.getDMFromUserId(u.K);
+    null != n && n.hasUrgentMessages() && i && ((_ = !1), a.lA(c.nhx.HAS_UNREAD_URGENT_MESSAGES, !1));
 }
-class f extends s.A {
+class A extends s.A {
     handleShowUrgentMessageAlert;
     actions = {
         POST_CONNECTION_OPEN: () => E(this.handleShowUrgentMessageAlert),
         MESSAGE_CREATE: () => E(this.handleShowUrgentMessageAlert),
-        CHANNEL_SELECT: A,
+        CHANNEL_SELECT: f,
     };
     constructor(e) {
         (super(), (this.handleShowUrgentMessageAlert = e));
     }
 }
-let h = new f(() =>
+let h = new A(() =>
     (0, r.mM)(
         async () => {
-            let { default: e } = await Promise.all([n.e(454048), n.e(689913), n.e(758114)]).then(n.bind(n, 752313));
+            let { default: e } = await Promise.all([n.e(689913), n.e(758114)]).then(n.bind(n, 752313));
             return (t) => (0, i.jsx)(e, { ...t });
         },
-        { modalKey: c.r, onCloseRequest: u.FXj },
+        { modalKey: u.r, onCloseRequest: c.FXj },
     ),
 );

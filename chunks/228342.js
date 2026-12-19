@@ -18,17 +18,17 @@ var r = n(855986),
     l = n(391973),
     o = n(684013),
     d = n(77729),
-    c = n(719129),
-    u = n(996308),
+    u = n(719129),
+    c = n(996308),
     _ = n(626584),
     E = n(343446),
-    A = n(644727);
-let f = [],
+    f = n(787763);
+let A = [],
     h = null;
 function I() {
-    0 !== f.length &&
-        (s.h.dispatch({ type: "OVERLAY_ADD_LOGS_BATCH", logs: f }),
-        (f = []),
+    0 !== A.length &&
+        (s.h.dispatch({ type: "OVERLAY_ADD_LOGS_BATCH", logs: A }),
+        (A = []),
         null != h && (clearTimeout(h), (h = null)));
 }
 var p = n(777334),
@@ -40,10 +40,10 @@ var p = n(777334),
     C = n(887287),
     O = n(222506),
     R = n(244055),
-    L = n(761821),
-    y = n(46653),
-    D = n(760751),
-    b = n(83880),
+    y = n(761821),
+    L = n(46653),
+    b = n(760751),
+    D = n(83880),
     v = n(129230),
     P = n(253400),
     M = n(9302),
@@ -87,7 +87,7 @@ let B = !1,
                 (cancelIdleCallback(this.requestIdleCallback), (this.requestIdleCallback = null)),
             F())
                 ? (this.actionsToFlush.size > 0 &&
-                      (u.tN({
+                      (c.tN({
                           type: w.kGV.DISPATCH,
                           pid: null,
                           token: null,
@@ -107,7 +107,7 @@ let B = !1,
                 : ("USER_SETTINGS_PROTO_UPDATE" === e.type &&
                       (e = {
                           ...e,
-                          settings: { type: e.settings.type, proto: (0, L.aw)(e.settings.type, e.settings.proto) },
+                          settings: { type: e.settings.type, proto: (0, y.aw)(e.settings.type, e.settings.proto) },
                       }),
                   this.actionsToFlush.add(e),
                   null == this.timeout &&
@@ -238,6 +238,15 @@ let B = !1,
         "APPLICATION_COMMAND_USED",
         "DCF_HANDLE_DC_SHOWN",
         "DCF_HANDLE_DC_DISMISSED",
+        "MEDIA_PIP_SESSION_REGISTER",
+        "MEDIA_PIP_SESSION_DETACH",
+        "MEDIA_PIP_SESSION_RETAIN",
+        "MEDIA_PIP_SESSION_RESEAT",
+        "MEDIA_PIP_SESSION_CLOSE",
+        "MEDIA_PIP_SESSION_LAYOUT_UPDATE",
+        "MEDIA_PIP_SESSION_STOP_UPDATE",
+        "MEDIA_PIP_SESSION_PLAYBACK_UPDATE",
+        "MEDIA_PIP_SESSIONS_CLEAR",
         "MEDIA_ENGINE_CONNECTION_STATS",
         "RTC_CONNECTION_UPDATE_ID",
         "ACTIVE_AV_ERRORS_CHANGED",
@@ -252,8 +261,8 @@ let B = !1,
         "CLIPS_PROMOTE_CLIP_CANDIDATE",
         "CLIPS_MONTAGE_RENDER_DONE",
     ]),
-    X = new Set(),
-    z = new _.A("OverlayBridgeStore"),
+    z = new Set(),
+    X = new _.A("OverlayBridgeStore"),
     q = {};
 function Q(e) {
     return q[e] ?? {};
@@ -282,11 +291,11 @@ let Z = "none",
             };
         return ((o.isMutexHeld = () => n.length > 0), (o.getLockHolders = () => n), o);
     })({
-        onContention: (e, t) => z.verbose(`overlayLock contention: lastMutexCall ${Z}`),
-        onContentionResolved: () => z.verbose("overlayLock contention: resolved."),
+        onContention: (e, t) => X.verbose(`overlayLock contention: lastMutexCall ${Z}`),
+        onContentionResolved: () => X.verbose("overlayLock contention: resolved."),
         onTimeout: (e, t) => {
             let n = `overlayLock: lastMutexCall ${Z}}`;
-            z.error(n);
+            X.error(n);
             let i = Q((0, M.getPID)());
             (J((0, M.getPID)(), { ...i, error_description: n, success: !1 }),
                 v.default.track(w.HAw.OVERLAY_HOOK_RESULT, Q((0, M.getPID)())));
@@ -313,9 +322,9 @@ function en(e, t) {
                     if (null == e) return;
                     e().then((e) => {
                         if (Array.isArray(e) && 0 !== e.length)
-                            for (let t of (z.log("transitionOverlayPIDStatus: Uploaded minidumps", e), e)) {
+                            for (let t of (X.log("transitionOverlayPIDStatus: Uploaded minidumps", e), e)) {
                                 if (null == t) continue;
-                                let e = null != t.processName ? D.A.getGameByExecutable(t.processName) : null;
+                                let e = null != t.processName ? b.A.getGameByExecutable(t.processName) : null;
                                 v.default.track(w.HAw.OVERLAY_HOOK_CRASHED, {
                                     process_name: t?.processName,
                                     game_name: e?.name ?? null,
@@ -329,11 +338,11 @@ function en(e, t) {
                             }
                     });
                 } catch (e) {
-                    (z.error("tryUploadDiscordHookCrashes", e), (0, p.pj)(e, g.Ue.Hook));
+                    (X.error("tryUploadDiscordHookCrashes", e), (0, p.pj)(e, g.Ue.Hook));
                 }
             })()),
         Y.delete(e),
-        z.info(`pid=${e} status transition ${i ?? "DISCONNECTED"} -> ${t ?? "DISCONNECTED"}`, k));
+        X.info(`pid=${e} status transition ${i ?? "DISCONNECTED"} -> ${t ?? "DISCONNECTED"}`, k));
 }
 async function ei(e) {
     try {
@@ -341,28 +350,28 @@ async function ei(e) {
             if (k.size > 0) {
                 Z = "reconcile.getOverlayURL";
                 let t = await el();
-                ((Z = "reconcile.createHostProcess"), e.createHostProcess(t, ec, ed));
+                ((Z = "reconcile.createHostProcess"), e.createHostProcess(t, eu, ed));
             } else ((Z = "reconcile.destroyHostProcess"), e.destroyHostProcess(), es((0, M.getPID)()));
         else if (B) {
             let t = await el();
-            e.createHostProcess(t, ec, ed);
+            e.createHostProcess(t, eu, ed);
         } else (e.destroyHostProcess(), es((0, M.getPID)()));
     } catch (t) {
-        (z.error("reconcileHostProcess", t), (0, p.pj)(t, g.Ue.Hook), es((0, M.getPID)()));
+        (X.error("reconcileHostProcess", t), (0, p.pj)(t, g.Ue.Hook), es((0, M.getPID)()));
         try {
             e.destroyHostProcess();
         } catch (e) {
-            (z.error("reconcileHostProcess: destroyHostProcess", e), (0, p.pj)(e, g.Ue.Hook));
+            (X.error("reconcileHostProcess: destroyHostProcess", e), (0, p.pj)(e, g.Ue.Hook));
         }
     }
 }
 async function er(e) {
     if (
-        (z.verbose("updateIntendedOverlayPIDs", { isConnectionOpened: V, action: e }),
-        ee.isMutexHeld() || z.error("updateIntendedOverlayPIDs: overlayMutex is not held.", e),
+        (X.verbose("updateIntendedOverlayPIDs", { isConnectionOpened: V, action: e }),
+        ee.isMutexHeld() || X.error("updateIntendedOverlayPIDs: overlayMutex is not held.", e),
         !V && null != e)
     )
-        return void z.verbose("updateIntendedOverlayPIDs: Connection is not opened while updating applications.", e);
+        return void X.verbose("updateIntendedOverlayPIDs: Connection is not opened while updating applications.", e);
     async function t(e) {
         if (!(e in G)) return;
         let t = G[e];
@@ -370,35 +379,35 @@ async function er(e) {
         try {
             (await t.deconstructor(), j.delete(e));
         } catch (n) {
-            ((0, p.pj)(n, g.Ue.Hook), z.error(`Failed to deconstruct tracked game ${e}`, n), (G[e] = t), j.add(e));
+            ((0, p.pj)(n, g.Ue.Hook), X.error(`Failed to deconstruct tracked game ${e}`, n), (G[e] = t), j.add(e));
         }
     }
     let n = !1;
     if (null == e || !B) {
-        for (let i of (z.verbose("updateIntendedOverlayPIDs: Removing all.", G, e), Object.keys(G)))
+        for (let i of (X.verbose("updateIntendedOverlayPIDs: Removing all.", G, e), Object.keys(G)))
             (await t(Number(i)), (n = !0));
         return;
     }
     for (let i of j) {
         if (e.added?.includes(i)) {
-            z.warn("updateIntendedOverlayPIDs: Failed PID was re-added?");
+            X.warn("updateIntendedOverlayPIDs: Failed PID was re-added?");
             continue;
         }
-        (z.verbose(`updateIntendedOverlayPIDs: retrying failed overlay pid ${i}`), await t(i), (n = !0));
+        (X.verbose(`updateIntendedOverlayPIDs: retrying failed overlay pid ${i}`), await t(i), (n = !0));
     }
     for (let t of e.added ?? []) {
         let i = S.default.getTrackedGameByPid(t);
         if (null == i) {
-            z.error(`updateIntendedOverlayPIDs: Tracked game not found for pid=${t}`);
+            X.error(`updateIntendedOverlayPIDs: Tracked game not found for pid=${t}`);
             continue;
         }
-        if ((z.verbose("updateIntendedOverlayPIDs: newGame", i), i.legacyEnabled))
+        if ((X.verbose("updateIntendedOverlayPIDs: newGame", i), i.legacyEnabled))
             switch (
                 (i.pid in G
-                    ? z.error(`Unexpected. ${i.pid} is being added twice?`, G, e)
+                    ? X.error(`Unexpected. ${i.pid} is being added twice?`, G, e)
                     : !(function (e) {
                           if (null != q[e]) return;
-                          let t = A.Ay.getGameOrTransformedSubgameForPID(e);
+                          let t = f.Ay.getGameOrTransformedSubgameForPID(e);
                           q[e] = {
                               overlay_method: g.Ue[g.Ue.Hook],
                               success: !1,
@@ -423,23 +432,23 @@ async function er(e) {
                     (J(i.pid, { mounting_started_at: r, fullscreen_type: await (0, N.E1)(i.pid, 0) }),
                         k.has(i.pid) ||
                             (await (async function (e) {
-                                ee.isMutexHeld() || z.error("_attachPIDMustBeLocked: overlayMutex is not held.", e);
+                                ee.isMutexHeld() || X.error("_attachPIDMustBeLocked: overlayMutex is not held.", e);
                                 let t = Q(e).mounting_started_at ?? new Date().getTime();
                                 J(e, { mounting_started_at: t });
                                 let n = k.get(e);
                                 if (null != n)
-                                    return void z.warn(`Trying to attach to pid=${e}, that is already in status: ${n}`);
+                                    return void X.warn(`Trying to attach to pid=${e}, that is already in status: ${n}`);
                                 (await o.A.updateOverlayState(e, g.AR.WAITING_FOR_OVERLAY_OPEN, "attachPID"),
                                     (Z = "attach.getOverlayModule"));
                                 let i = await (0, U.R)();
                                 if (null == i)
-                                    return void z.error(
+                                    return void X.error(
                                         `Trying to attach to pid=${e}, but overlay module failed loaded`,
                                     );
                                 ((Z = "attach.transitionOverlayPIDStatus"),
                                     en(e, "ATTACHING"),
                                     (Z = "attach.attachToProcess"));
-                                let r = await c.GH(e);
+                                let r = await u.GH(e);
                                 null == r
                                     ? ((Z = "attach.transitionOverlayPIDStatus (CONNECTING)"),
                                       en(e, "CONNECTING", "ATTACHING"),
@@ -448,7 +457,7 @@ async function er(e) {
                                       i.connectProcess(e))
                                     : ((Z = "attach.transitionOverlayPIDStatus (HOOK_FAILED)"),
                                       en(e, "HOOK_FAILED", "ATTACHING"),
-                                      z.warn(`Could not hook to pid=${e}, error=${r}`));
+                                      X.warn(`Could not hook to pid=${e}, error=${r}`));
                             })(i.pid)),
                         (G[i.pid] = {
                             method: i.overlayMethod,
@@ -456,10 +465,10 @@ async function er(e) {
                                 await (async function (e) {
                                     if (
                                         (ee.isMutexHeld() ||
-                                            z.error("_detachPIDMustBeLocked: overlayMutex is not held.", e),
+                                            X.error("_detachPIDMustBeLocked: overlayMutex is not held.", e),
                                         !k.has(e))
                                     )
-                                        return void z.warn(
+                                        return void X.warn(
                                             `Trying to detach from pid ${e}, which is in an unknown state`,
                                         );
                                     en(e, "DISCONNECTING");
@@ -467,12 +476,12 @@ async function er(e) {
                                         Z = "detach.getOverlayModule";
                                         let t = await (0, U.R)();
                                         if (null == t)
-                                            return void z.error(
+                                            return void X.error(
                                                 `Trying to detach from pid=${e}, but overlay module failed loaded`,
                                             );
                                         (e !== M.DEV_PID &&
                                             ((Z = "detach.cancelAttachToProcess"),
-                                            await c.c1(e),
+                                            await u.c1(e),
                                             await (0, a.yy)(16),
                                             (Z = "detach.disconnectProcess"),
                                             await t.disconnectProcess(e)),
@@ -482,7 +491,7 @@ async function er(e) {
                                             await ei(t));
                                     } catch (t) {
                                         ((0, p.pj)(t, g.Ue.Hook),
-                                            z.error(`Error during overlay detachment for pid ${e}:`, t),
+                                            X.error(`Error during overlay detachment for pid ${e}:`, t),
                                             en(e, null));
                                     }
                                 })(i.pid);
@@ -492,19 +501,19 @@ async function er(e) {
                     break;
                 case g.Ue.OutOfProcess:
                 case g.Ue.OutOfProcessLimitedInteraction:
-                    z.error("updateIntendedOverlayPIDs: out of process called for hook overlay", i);
+                    X.error("updateIntendedOverlayPIDs: out of process called for hook overlay", i);
                     break;
                 case g.Ue.Disabled:
-                    z.verbose("updateIntendedOverlayPIDs: disabled", i);
+                    X.verbose("updateIntendedOverlayPIDs: disabled", i);
                     break;
                 default:
-                    z.error(`updateIntendedOverlayPIDs: Unknown overlay method: ${i.overlayMethod}`, i);
+                    X.error(`updateIntendedOverlayPIDs: Unknown overlay method: ${i.overlayMethod}`, i);
             }
     }
-    for (let i of e.removed) (z.verbose("updateIntendedOverlayPIDs: removedGame", i), await t(i), (n = !0));
+    for (let i of e.removed) (X.verbose("updateIntendedOverlayPIDs: removedGame", i), await t(i), (n = !0));
     n && em.emitChange();
 }
-let ea = et("updateIntendedOverlayPIDs", (e) => (z.info("updateIntendedOverlayPIDs", e), er(e))),
+let ea = et("updateIntendedOverlayPIDs", (e) => (X.info("updateIntendedOverlayPIDs", e), er(e))),
     es = et("clearPID", (e) => {
         if (null == e) return (0, M.is)(-1);
         C.A.isOverlayV3EnabledForPID(e) || (0, M.is)(-1);
@@ -518,36 +527,36 @@ function el() {
 }
 let eo = et("setOverlayEnabled", async (e) => {
     if (!(0, M.kA)()) return;
-    if (B === e) return void z.verbose("setOverlayEnabled: no change", { newOverlayEnabled: e });
+    if (B === e) return void X.verbose("setOverlayEnabled: no change", { newOverlayEnabled: e });
     ((B = e), em.emitChange());
     let t = await (0, U.R)();
     null == t
-        ? z.error("setOverlayEnabled: overlay module failed loaded")
+        ? X.error("setOverlayEnabled: overlay module failed loaded")
         : (B || (await er(void 0)), k.size > 0 && (await ei(t)));
 });
 function ed(e) {
     o.A.setFocusedPID(0 === e ? null : e, null);
 }
-function ec(e, t, n) {
-    let i = A.Ay.getGameForPID(e),
-        r = null != i ? D.A.findGame(i) : null;
+function eu(e, t, n) {
+    let i = f.Ay.getGameForPID(e),
+        r = null != i ? b.A.findGame(i) : null;
     (J(e, {
         ...{ game_name: i?.name, game_id: null == r ? null : r.id, success: t, overlay_method: g.Ue[g.Ue.Hook], ...n },
     }),
-        (0, l.Vz)(M.YU, b.A.getDefaultLayout(M.YU), 0, { width: n.graphics_width, height: n.graphics_height }));
+        (0, l.Vz)(M.YU, D.A.getDefaultLayout(M.YU), 0, { width: n.graphics_width, height: n.graphics_height }));
     let a = Q(e);
     (v.default.track(w.HAw.OVERLAY_HOOK_RESULT, a),
-        z.info(`Overlay connection to ${e} ${t ? "succeeded" : "failed"}`, a),
+        X.info(`Overlay connection to ${e} ${t ? "succeeded" : "failed"}`, a),
         t
             ? (o.A.updateOverlayState(e, g.AR.OVERLAY_RENDERING, "onConnectComplete"), en(e, "CONNECTED", "CONNECTING"))
             : (o.A.updateOverlayState(e, g.AR.OVERLAY_CRASHED, "onConnectComplete"),
               en(e, "CONNECT_FAILED", "CONNECTING")));
 }
-function eu() {
-    let e = y.default.getToken(),
-        t = y.default.getId();
+function ec() {
+    let e = L.default.getToken(),
+        t = L.default.getId();
     null != e &&
-        u.tN({
+        c.tN({
             type: w.kGV.DISPATCH,
             pid: null,
             token: null,
@@ -568,13 +577,14 @@ function e_(e) {
 function eE(e) {
     switch (e.type) {
         case w.kGV.CONNECT:
-            let t = y.default.getToken();
+            let t = L.default.getToken();
             if (null == t) break;
-            ((0, l.Vz)(M.YU, b.A.getDefaultLayout(M.YU), 0),
+            ((0, l.Vz)(M.YU, D.A.getDefaultLayout(M.YU), 0),
                 Promise.all([
                     (function (e, t) {
                         let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : new T.A();
-                        return Promise.all([n.e(190889), n.e(45565)])
+                        return n
+                            .e(45565)
                             .then(n.bind(n, 33164))
                             .then((n) => {
                                 let { default: r } = n;
@@ -585,8 +595,8 @@ function eE(e) {
                 ]).then((t) => {
                     let [n, i] = t,
                         { pid: r, token: a } = e;
-                    (u.tN({ type: w.kGV.STORAGE_SYNC, pid: r, token: a, states: i }),
-                        u.tN({ type: w.kGV.DISPATCH, pid: r, token: a, payloads: [n] }),
+                    (c.tN({ type: w.kGV.STORAGE_SYNC, pid: r, token: a, states: i }),
+                        c.tN({ type: w.kGV.DISPATCH, pid: r, token: a, payloads: [n] }),
                         en(r, "READY"),
                         (0, M.is)(r),
                         o.A.overlayReady(r));
@@ -604,8 +614,8 @@ function eE(e) {
         case w.kGV.LOG_MESSAGES:
             var i;
             ((i = e.payload),
-                f.push(i),
-                f.length >= 100
+                A.push(i),
+                A.length >= 100
                     ? I()
                     : null == h &&
                       (h = setTimeout(() => {
@@ -613,20 +623,20 @@ function eE(e) {
                       }, 1e3)));
     }
 }
-async function eA(e, t) {
+async function ef(e, t) {
     let n = await (0, U.R)();
-    if (null == n) return void z.error("setInputLocked: overlay module failed loaded");
+    if (null == n) return void X.error("setInputLocked: overlay module failed loaded");
     let i = t ?? H;
     if (null != i && "DISCONNECTING" === k.get(i))
-        return void z.warn("Overlay module is no longer valid during input lock");
+        return void X.warn("Overlay module is no longer valid during input lock");
     try {
         null != i && i !== M.DEV_PID && n.sendCommand(i, { message: "intercept_input", intercept: !e });
     } catch (e) {
-        ((0, p.pj)(e, g.Ue.Hook), z.error("Error during input lock", e));
+        ((0, p.pj)(e, g.Ue.Hook), X.error("Error during input lock", e));
     }
 }
-function ef(e, t) {
-    e ? setTimeout(() => eA(e, t), 200) : eA(e, t);
+function eA(e, t) {
+    e ? setTimeout(() => ef(e, t), 200) : ef(e, t);
 }
 let eh = null;
 function eI() {
@@ -637,10 +647,10 @@ class ep extends r.Ay.Store {
     initialize() {
         !(0, M.kA)() ||
             __OVERLAY__ ||
-            (this.waitFor(y.default, E.A, D.A, b.A, S.default, O.A, R.A, C.A, A.Ay),
+            (this.waitFor(L.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, f.Ay),
             this.syncWith([E.A], eI),
-            u.Le(eE, e_),
-            y.default.addChangeListener(eu),
+            c.Le(eE, e_),
+            L.default.addChangeListener(ec),
             s.h.addInterceptor(K.queueDispatch));
     }
     isFocusedPidInputLocked() {
@@ -708,7 +718,7 @@ let em = new ep(
                       ((V = !1),
                           o.A.setFocusedPID(null, null),
                           ea(void 0),
-                          z.verbose("OverlayBridgeStore: handleConnectionClosed"));
+                          X.verbose("OverlayBridgeStore: handleConnectionClosed"));
                   },
                   EXPERIMENT_OVERRIDE_BUCKET: function () {
                       return !0;
@@ -734,27 +744,27 @@ let em = new ep(
                           (j.has(n) && ea(void 0), null != i && null != G[n]) &&
                           (t || "READY" === i || "CRASHED" === i)
                       ) {
-                          if ((t ? Y.delete(n) : Y.add(n), X.clear(), null != eh && (clearTimeout(eh), (eh = null), t)))
+                          if ((t ? Y.delete(n) : Y.add(n), z.clear(), null != eh && (clearTimeout(eh), (eh = null), t)))
                               return;
                           t
-                              ? ef(t, n)
+                              ? eA(t, n)
                               : (eh = setTimeout(() => {
-                                    (ef(t, n), (eh = null));
+                                    (eA(t, n), (eh = null));
                                 }, 100));
                       }
                   },
                   OVERLAY_ACTIVATE_REGION: function (e) {
                       let { region: t } = e;
-                      (X.add(t), ef(!1, H));
+                      (z.add(t), eA(!1, H));
                   },
                   OVERLAY_DEACTIVATE_ALL_REGIONS: function () {
-                      (X.clear(), ef(!0, H));
+                      (z.clear(), eA(!0, H));
                   },
                   RPC_SERVER_READY: function (e) {
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "540a416e1f9e378d88ac727b42e0269f8c583a76"),
+                      (n.append("build_id", "a41e410735d4bed07eb74de8bee37e6e6e936dab"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));
@@ -769,11 +779,11 @@ let em = new ep(
                               error: n instanceof Error ? n.message : n,
                               error_description: n instanceof Error ? n.stack : void 0,
                           }),
-                          z.verbose(`OverlayBridgeStore: handleOverlayCrashed: ${t}`),
+                          X.verbose(`OverlayBridgeStore: handleOverlayCrashed: ${t}`),
                           (0, p.St)(i, g.Ue.Hook));
                   },
                   OVERLAY_UPDATE_OVERLAY_METHOD: function (e) {
-                      (z.verbose("Updating OverlayMethod", {
+                      (X.verbose("Updating OverlayMethod", {
                           pid: e.pid,
                           overlayMethod: e.overlayMethod,
                           overlayLabel: (0, N.gK)(e.overlayMethod),

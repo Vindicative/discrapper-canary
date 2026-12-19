@@ -9,7 +9,7 @@ var n = a(319400),
     p = a(295562),
     h = a(320028);
 function l(e) {
-    if (e !== n.MS.HCAPTCHA) return;
+    if (e !== n.MS.HCAPTCHA && e !== n.MS.TURNSTILE) return;
     let t = (0, s.zd)();
     if (null != t) return (0, r.TI)(t);
     let a = (0, s.g5)();
@@ -30,10 +30,9 @@ a.d(
                             a.e(531279),
                             a.e(458790),
                             a.e(504917),
-                            a.e(454048),
                             a.e(639416),
-                            a.e(846522),
-                        ]).then(a.bind(a, 198725));
+                            a.e(475918),
+                        ]).then(a.bind(a, 571041));
                         return (a) =>
                             (0, c.jsx)(e, {
                                 onCaptchaVerify: (e, a) => t({ captcha_key: e, captcha_rqtoken: a }),
@@ -58,10 +57,9 @@ a.d(
                                 a.e(531279),
                                 a.e(458790),
                                 a.e(504917),
-                                a.e(454048),
                                 a.e(639416),
-                                a.e(846522),
-                            ]).then(a.bind(a, 198725));
+                                a.e(475918),
+                            ]).then(a.bind(a, 571041));
                             return (a) =>
                                 (0, c.jsx)(r, {
                                     onCaptchaVerify: (t, a) =>

@@ -1,40 +1,58 @@
-var a = i(477900);
-i(582128);
-var d = i(192308);
-i.d(
+var u = l(477900);
+l(582128);
+var n = l(192308);
+l.d(
     t,
     {},
     {
-        A: function (e, t) {
-            let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "copy",
-                c = arguments.length > 3 ? arguments[3] : void 0;
-            (0, d.mM)(async () => {
-                let { default: d } = await Promise.all([
-                    i.e(311913),
-                    i.e(207991),
-                    i.e(474172),
-                    i.e(783988),
-                    i.e(344695),
-                    i.e(55348),
-                    i.e(916758),
-                    i.e(947802),
-                    i.e(741111),
-                    i.e(421060),
-                    i.e(763096),
-                    i.e(386594),
-                    i.e(967874),
-                    i.e(79216),
-                    i.e(202622),
-                    i.e(736621),
-                    i.e(752516),
-                    i.e(916519),
-                    i.e(46233),
-                    i.e(117928),
-                    i.e(36509),
-                    i.e(505198),
-                    i.e(79077),
-                ]).then(i.bind(i, 430660));
-                return (i) => (0, a.jsx)(d, { ...i, project: e, mode: r, currentGuildId: t, shareTicket: c });
+        A: function (e, t, r) {
+            (0, n.mM)(async () => {
+                let { default: n } = await Promise.all([
+                    l.e(646103),
+                    l.e(931510),
+                    l.e(673606),
+                    l.e(929792),
+                    l.e(268582),
+                    l.e(161379),
+                    l.e(763096),
+                    l.e(123216),
+                    l.e(592028),
+                    l.e(425906),
+                    l.e(182408),
+                    l.e(916758),
+                    l.e(356664),
+                    l.e(295175),
+                    l.e(741111),
+                    l.e(356675),
+                    l.e(984105),
+                    l.e(414712),
+                    l.e(94376),
+                    l.e(443643),
+                    l.e(421060),
+                    l.e(381821),
+                    l.e(967874),
+                    l.e(773144),
+                    l.e(899202),
+                    l.e(664430),
+                    l.e(375234),
+                    l.e(736621),
+                    l.e(906550),
+                    l.e(570226),
+                    l.e(117928),
+                    l.e(462994),
+                    l.e(916519),
+                    l.e(36509),
+                    l.e(358775),
+                    l.e(973610),
+                    l.e(859859),
+                    l.e(866568),
+                    l.e(944047),
+                    l.e(778822),
+                    l.e(850140),
+                    l.e(993408),
+                    l.e(943543),
+                ]).then(l.bind(l, 94506));
+                return (l) => (0, u.jsx)(n, { ...l, project: e, currentGuildId: t, shareTicket: r });
             });
         },
     },

@@ -5,36 +5,36 @@ var a = n(435558),
     l = n(855986),
     o = n(73153),
     d = n(652896),
-    c = n(616356),
-    u = n(46653),
-    _ = n(988468),
+    u = n(616356),
+    c = n(46653),
+    _ = n(24898),
     E = n(485296),
-    A = n(628983),
-    f = n(806931);
+    f = n(628983),
+    A = n(806931);
 function h() {
     let e,
         t = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     if (null == i) e = null;
     else {
-        null != (e = A.A.getSelectedParticipantId(i)) && A.A.isParticipantPoppedOut(i, e) && (e = null);
-        let t = c.A.getLastActiveStream(),
-            n = null != e ? A.A.getParticipant(i, e) : null;
+        null != (e = f.A.getSelectedParticipantId(i)) && f.A.isParticipantPoppedOut(i, e) && (e = null);
+        let t = u.A.getLastActiveStream(),
+            n = null != e ? f.A.getParticipant(i, e) : null;
         if (
-            ((n?.type !== f.lp.ACTIVITY && (n?.type !== f.lp.USER || n.voiceState?.selfVideo)) || (e = null),
+            ((n?.type !== A.lp.ACTIVITY && (n?.type !== A.lp.USER || n.voiceState?.selfVideo)) || (e = null),
             null != t && null == e)
         ) {
-            let n = A.A.getParticipant(i, (0, d._z)(t))?.id;
-            null == n || A.A.isParticipantPoppedOut(i, n) || (e = n);
+            let n = f.A.getParticipant(i, (0, d._z)(t))?.id;
+            null == n || f.A.isParticipantPoppedOut(i, n) || (e = n);
         }
         if (null == e) {
             let t,
                 n,
-                a = u.default.getId(),
+                a = c.default.getId(),
                 s = Date.now(),
                 l = [],
                 o = [];
-            for (let e of A.A.getVideoParticipants(i)) {
-                if (e.user.id === a || _.Ay.isLocalVideoDisabled(e.user.id) || A.A.isParticipantPoppedOut(i, e.id))
+            for (let e of f.A.getVideoParticipants(i)) {
+                if (e.user.id === a || _.Ay.isLocalVideoDisabled(e.user.id) || f.A.isParticipantPoppedOut(i, e.id))
                     continue;
                 l.push(e.user.id);
                 let t = E.A.getSpeakingDuration(e.user.id, s);
@@ -53,10 +53,10 @@ function p() {
 class m extends l.Ay.Store {
     static displayName = "VideoSpeakerStore";
     initialize() {
-        (this.waitFor(A.A, u.default, E.A, c.A, _.Ay), this.syncWith([A.A, c.A], p));
+        (this.waitFor(f.A, c.default, E.A, u.A, _.Ay), this.syncWith([f.A, u.A], p));
     }
     getSpeaker(e) {
-        return (i !== e && ((i = e), (r = null), h(!1)), r ?? u.default.getId());
+        return (i !== e && ((i = e), (r = null), h(!1)), r ?? c.default.getId());
     }
 }
 let g = new m(o.h, { AUDIO_SET_LOCAL_VIDEO_DISABLED: p });

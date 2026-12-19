@@ -6,12 +6,12 @@ var i = n(582128),
     l = n(855986),
     o = n(80682),
     d = n(55730),
-    c = n(627363),
-    u = n(473503),
+    u = n(627363),
+    c = n(473503),
     _ = n(691060),
     E = n(454908),
-    A = n(826767),
-    f = n(474078),
+    f = n(826767),
+    A = n(474078),
     h = n(734057),
     I = n(652215),
     p = n(746080);
@@ -56,7 +56,7 @@ n.d(
                     a = [];
                 for (let n of t) {
                     let t = h.A.getChannel(n);
-                    null != t && !t.hasFlag(p.lx.PINNED) && (0, A.A)(t) <= e ? a.push(n) : i.push(n);
+                    null != t && !t.hasFlag(p.lx.PINNED) && (0, f.A)(t) <= e ? a.push(n) : i.push(n);
                 }
                 return { activeThreadIds: i, archivedThreadIds: [...a, ...n] };
             }, [r, t, n]);
@@ -64,7 +64,7 @@ n.d(
         YG: g,
         Zu: function (e) {
             let t = e.trim().split("\n")[0] ?? "";
-            return (0, f.A)(t.slice(0, 100), !0);
+            return (0, A.A)(t.slice(0, 100), !0);
         },
         _k: function (e) {
             let t = (function (e) {
@@ -73,14 +73,14 @@ n.d(
                     let { data: n } = (0, E.I)(t?.gameId);
                     return n?.getOfficialApplicationId();
                 })(e),
-                n = (0, c.YY)(t);
+                n = (0, u.YY)(t);
             return (0, i.useMemo)(() => {
                 let { data: e, ...t } = n;
                 return { application: e, ...t };
             }, [n]);
         },
         n5: function (e, t) {
-            return (0, u.OA)(e, { enabled: t, allowArchived: !0 });
+            return (0, c.OA)(e, { enabled: t, allowArchived: !0 });
         },
         t4: T,
         yk: function (e, t) {

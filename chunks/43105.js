@@ -1,76 +1,73 @@
-var l = a(477900),
-    n = a(582128),
-    i = a(503698),
-    s = a.n(i),
-    r = a(566345),
-    o = a(195118),
-    c = a(208756),
-    d = a(31188),
-    g = a(916845),
-    h = a(627330),
-    u = a(489387);
-function p(e) {
+var n = l(477900),
+    a = l(582128),
+    i = l(503698),
+    s = l.n(i),
+    r = l(566345),
+    c = l(499462),
+    o = l(208756),
+    d = l(913183),
+    u = l(916845),
+    g = l(627330),
+    h = l(489387);
+function x(e) {
     let {
             title: t,
-            body: a,
+            body: l,
             badge: i,
-            graphic: p,
-            size: x = "md",
+            graphic: x,
+            size: p = "md",
             actions: m,
             textLink: j,
-            gradientColor: k,
-            onRequestClose: C,
-            popoverRef: v,
+            gradientColor: C,
+            onRequestClose: v,
+            popoverRef: k,
             position: b,
             caretConfig: f,
-            scrollBehavior: R,
-            trackTargetPosition: S,
+            scrollBehavior: S,
+            trackTargetPosition: q,
             ...w
         } = e,
-        y = n.useCallback(
+        y = a.useCallback(
             (e, t) => {
-                C?.(t);
+                v?.(t);
             },
-            [C],
+            [v],
         ),
-        q = n.useCallback(() => {
-            C?.("user:explicit");
-        }, [C]),
-        E = {
+        R = a.useCallback(() => {
+            v?.("user:explicit");
+        }, [v]),
+        V = {
             targetElementRef: w.targetElementRef,
             shouldShow: w.shouldShow,
             hasVideo: w.hasVideo,
             position: b,
             caretConfig: f,
             onRequestClose: y,
-            gradientColor: k,
-            scrollBehavior: R,
-            trackTargetPosition: S,
+            gradientColor: C,
+            scrollBehavior: S,
+            trackTargetPosition: q,
             ...("edge" === w.alignmentStrategy
                 ? { alignmentStrategy: "edge", align: w.align }
                 : { alignmentStrategy: "trigger-center" }),
         };
-    return (0, l.jsx)(o.x, {
-        ...E,
-        children: (0, l.jsxs)("div", {
-            ref: v,
+    return (0, n.jsx)(c.x0, {
+        ...V,
+        children: (0, n.jsxs)("div", {
+            ref: k,
             "data-mana-component": "popover",
             children: [
-                (0, l.jsx)(g.q, { onClick: q, variant: null != k ? "color-mix" : void 0 }),
-                null != p &&
-                    (0, l.jsx)("div", {
-                        className: s()(u.graphic, { [u[`graphic--${x}`]]: null != x }),
-                        children: (0, l.jsx)(r.v, {
-                            ...p,
-                            aspectRatio: p.aspectRatio ?? ("sm" === x ? "2/1" : "16/9"),
-                        }),
+                (0, n.jsx)(u.q, { onClick: R, variant: null != C ? "color-mix" : void 0 }),
+                null != x &&
+                    (0, n.jsx)("div", {
+                        className: s()(h.graphic, { [h[`graphic--${p}`]]: null != p }),
+                        children: (0, n.jsx)(r.v, { ...(0, c.ss)(x, p) }),
                     }),
-                (0, l.jsx)(h.D, { title: t, body: a, badge: i, textLink: j }),
-                null != m && m.length > 0 ? (0, l.jsx)(c.Z, { actions: m }) : null,
-                (0, l.jsx)(d.F, {}),
+                (0, n.jsx)(g.D, { title: t, body: l, badge: i, textLink: j }),
+                null != m && m.length > 0 ? (0, n.jsx)(o.Z, { actions: m }) : null,
+                (0, n.jsx)(d.F, {}),
             ],
         }),
     });
 }
-let x = 221552 == a.j ? p : null;
-a.d(t, {}, { A: p, h: x });
+let p = 221552 == l.j ? x : null;
+l.d(t, {}, { A: x, h: p });

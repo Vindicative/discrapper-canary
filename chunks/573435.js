@@ -6,8 +6,8 @@ var i,
     o = n(849442);
 (n(883392), n(190460));
 var d = n(778712),
-    c = n(867873),
-    u =
+    u = n(867873),
+    c =
         (((i = {}).SQUIRCLE = "svg-mask-squircle"),
         (i.NOTCHED_SQUIRCLE_16 = "svg-mask-notched-squircle-16"),
         (i.NOTCHED_SQUIRCLE_20 = "svg-mask-notched-squircle-20"),
@@ -326,7 +326,7 @@ let _ = Object.freeze({
         [d._3.SIZE_96]: "svg-mask-avatar-call-icon-96",
         [d._3.SIZE_120]: "svg-mask-avatar-call-icon-120",
     }),
-    A = Object.freeze({
+    f = Object.freeze({
         [d._3.SIZE_16]: "svg-mask-avatar-call-status-16",
         [d._3.SIZE_20]: "svg-mask-avatar-call-status-20",
         [d._3.SIZE_24]: "svg-mask-avatar-call-status-24",
@@ -340,7 +340,7 @@ let _ = Object.freeze({
         [d._3.SIZE_96]: "svg-mask-avatar-call-status-96",
         [d._3.SIZE_120]: "svg-mask-avatar-call-status-120",
     }),
-    f = Object.freeze({
+    A = Object.freeze({
         [d._3.SIZE_16]: "svg-mask-avatar-call-icon-status-16",
         [d._3.SIZE_20]: "svg-mask-avatar-call-icon-status-20",
         [d._3.SIZE_24]: "svg-mask-avatar-call-icon-status-24",
@@ -493,7 +493,7 @@ function R(e) {
         strokeMaskRadius: (3 + i / 2) / t,
     };
 }
-function L(e, t) {
+function y(e, t) {
     let n = R((0, d.Kj)(t));
     return (0, r.jsx)("mask", {
         id: e,
@@ -518,7 +518,7 @@ function L(e, t) {
         })(n),
     });
 }
-function y(e) {
+function L(e) {
     let {
         totalSize: t,
         backAvatarSize: n,
@@ -535,11 +535,11 @@ function y(e) {
         ],
     });
 }
-function D(e, t) {
-    let n = R((0, d.Kj)(t));
-    return (0, r.jsx)("mask", { id: e, maskContentUnits: "objectBoundingBox", viewBox: "0 0 1 1", children: y(n) });
-}
 function b(e, t) {
+    let n = R((0, d.Kj)(t));
+    return (0, r.jsx)("mask", { id: e, maskContentUnits: "objectBoundingBox", viewBox: "0 0 1 1", children: L(n) });
+}
+function D(e, t) {
     let n = (0, d.Kj)(t),
         i = R(n),
         a = i.totalSize,
@@ -549,7 +549,7 @@ function b(e, t) {
         maskContentUnits: "objectBoundingBox",
         viewBox: "0 0 1 1",
         children: [
-            y(i),
+            L(i),
             (0, r.jsx)("circle", {
                 fill: "black",
                 cx: (a - s - n.offset) / a,
@@ -571,7 +571,7 @@ function v(e, t) {
         maskContentUnits: "objectBoundingBox",
         viewBox: "0 0 1 1",
         children: [
-            y(i),
+            L(i),
             (0, r.jsx)("rect", {
                 fill: "black",
                 x: l / a,
@@ -687,14 +687,14 @@ function F(e, t) {
         s = g((n.size - n.status - i - n.offset) / n.size),
         l = (2.5 * n.status + 2 * n.stroke) / n.size / 1.2,
         o = (n.status + 2 * n.stroke) / n.size / 1.2,
-        c = g(o / 2 / n.size);
+        u = g(o / 2 / n.size);
     return (0, r.jsxs)("mask", {
         id: e,
         maskContentUnits: "objectBoundingBox",
         viewBox: "0 0 1 1",
         children: [
             (0, r.jsx)("rect", { fill: "white", x: 0, y: 0, width: "100%", height: "100%" }),
-            (0, r.jsx)("rect", { fill: "black", x: s, y: a, width: l, height: o, rx: c, ry: c }),
+            (0, r.jsx)("rect", { fill: "black", x: s, y: a, width: l, height: o, rx: u, ry: u }),
         ],
     });
 }
@@ -783,8 +783,8 @@ function j(e, t) {
         s = a + 2 * n.stroke,
         l = i + 2 * n.stroke,
         o = g((n.size - a - n.stroke - n.offset) / n.size),
-        c = g((n.size - i - n.stroke - n.offset) / n.size),
-        u = s / n.size / 1.2,
+        u = g((n.size - i - n.stroke - n.offset) / n.size),
+        c = s / n.size / 1.2,
         _ = l / n.size / 1.2;
     return (0, r.jsxs)("mask", {
         id: e,
@@ -795,8 +795,8 @@ function j(e, t) {
             (0, r.jsx)("rect", {
                 fill: "black",
                 x: o,
-                y: c,
-                width: u,
+                y: u,
+                width: c,
                 height: _,
                 rx: (0.5 * l) / n.size,
                 ry: (0.5 * l) / n.size,
@@ -828,21 +828,21 @@ function Y(e) {
         rightOverhang: a = 0,
         bottomOverhang: s = 0,
         children: d,
-        className: u,
+        className: c,
         style: _,
         "aria-label": E,
-        ...A
+        ...f
     } = e;
     return (
         (0, o.HZ)(t),
         (0, r.jsx)("svg", {
             width: n + a,
             height: i + s,
-            className: l()(c.J, u),
+            className: l()(u.J, c),
             viewBox: `0 0 ${n + a} ${i + s}`,
             style: _,
             "aria-label": E,
-            ...A,
+            ...f,
             children: (0, r.jsx)("foreignObject", {
                 x: 0,
                 y: 0,
@@ -855,7 +855,7 @@ function Y(e) {
         })
     );
 }
-((Y.Masks = u),
+((Y.Masks = c),
     (0, o.$d)([
         "svg-mask-avatar-default",
         "svg-mask-squircle",
@@ -1102,49 +1102,49 @@ let K = a.memo(function () {
             i.has("svg-mask-avatar-status-vr-120") && H("svg-mask-avatar-status-vr-120", d._3.SIZE_120),
             i.has("svg-mask-avatar-decoration-status-vr-120") &&
                 j("svg-mask-avatar-decoration-status-vr-120", d._3.SIZE_120),
-            i.has("svg-mask-diagonal-facepile-16") && D("svg-mask-diagonal-facepile-16", d._3.SIZE_16),
-            i.has("svg-mask-diagonal-facepile-back-16") && L("svg-mask-diagonal-facepile-back-16", d._3.SIZE_16),
-            i.has("svg-mask-diagonal-facepile-status-16") && b("svg-mask-diagonal-facepile-status-16", d._3.SIZE_16),
+            i.has("svg-mask-diagonal-facepile-16") && b("svg-mask-diagonal-facepile-16", d._3.SIZE_16),
+            i.has("svg-mask-diagonal-facepile-back-16") && y("svg-mask-diagonal-facepile-back-16", d._3.SIZE_16),
+            i.has("svg-mask-diagonal-facepile-status-16") && D("svg-mask-diagonal-facepile-status-16", d._3.SIZE_16),
             i.has("svg-mask-diagonal-facepile-typing-16") && v("svg-mask-diagonal-facepile-typing-16", d._3.SIZE_16),
-            i.has("svg-mask-diagonal-facepile-20") && D("svg-mask-diagonal-facepile-20", d._3.SIZE_20),
-            i.has("svg-mask-diagonal-facepile-back-20") && L("svg-mask-diagonal-facepile-back-20", d._3.SIZE_20),
-            i.has("svg-mask-diagonal-facepile-status-20") && b("svg-mask-diagonal-facepile-status-20", d._3.SIZE_20),
+            i.has("svg-mask-diagonal-facepile-20") && b("svg-mask-diagonal-facepile-20", d._3.SIZE_20),
+            i.has("svg-mask-diagonal-facepile-back-20") && y("svg-mask-diagonal-facepile-back-20", d._3.SIZE_20),
+            i.has("svg-mask-diagonal-facepile-status-20") && D("svg-mask-diagonal-facepile-status-20", d._3.SIZE_20),
             i.has("svg-mask-diagonal-facepile-typing-20") && v("svg-mask-diagonal-facepile-typing-20", d._3.SIZE_20),
-            i.has("svg-mask-diagonal-facepile-24") && D("svg-mask-diagonal-facepile-24", d._3.SIZE_24),
-            i.has("svg-mask-diagonal-facepile-back-24") && L("svg-mask-diagonal-facepile-back-24", d._3.SIZE_24),
-            i.has("svg-mask-diagonal-facepile-status-24") && b("svg-mask-diagonal-facepile-status-24", d._3.SIZE_24),
+            i.has("svg-mask-diagonal-facepile-24") && b("svg-mask-diagonal-facepile-24", d._3.SIZE_24),
+            i.has("svg-mask-diagonal-facepile-back-24") && y("svg-mask-diagonal-facepile-back-24", d._3.SIZE_24),
+            i.has("svg-mask-diagonal-facepile-status-24") && D("svg-mask-diagonal-facepile-status-24", d._3.SIZE_24),
             i.has("svg-mask-diagonal-facepile-typing-24") && v("svg-mask-diagonal-facepile-typing-24", d._3.SIZE_24),
-            i.has("svg-mask-diagonal-facepile-32") && D("svg-mask-diagonal-facepile-32", d._3.SIZE_32),
-            i.has("svg-mask-diagonal-facepile-back-32") && L("svg-mask-diagonal-facepile-back-32", d._3.SIZE_32),
-            i.has("svg-mask-diagonal-facepile-status-32") && b("svg-mask-diagonal-facepile-status-32", d._3.SIZE_32),
+            i.has("svg-mask-diagonal-facepile-32") && b("svg-mask-diagonal-facepile-32", d._3.SIZE_32),
+            i.has("svg-mask-diagonal-facepile-back-32") && y("svg-mask-diagonal-facepile-back-32", d._3.SIZE_32),
+            i.has("svg-mask-diagonal-facepile-status-32") && D("svg-mask-diagonal-facepile-status-32", d._3.SIZE_32),
             i.has("svg-mask-diagonal-facepile-typing-32") && v("svg-mask-diagonal-facepile-typing-32", d._3.SIZE_32),
-            i.has("svg-mask-diagonal-facepile-40") && D("svg-mask-diagonal-facepile-40", d._3.SIZE_40),
-            i.has("svg-mask-diagonal-facepile-back-40") && L("svg-mask-diagonal-facepile-back-40", d._3.SIZE_40),
-            i.has("svg-mask-diagonal-facepile-status-40") && b("svg-mask-diagonal-facepile-status-40", d._3.SIZE_40),
+            i.has("svg-mask-diagonal-facepile-40") && b("svg-mask-diagonal-facepile-40", d._3.SIZE_40),
+            i.has("svg-mask-diagonal-facepile-back-40") && y("svg-mask-diagonal-facepile-back-40", d._3.SIZE_40),
+            i.has("svg-mask-diagonal-facepile-status-40") && D("svg-mask-diagonal-facepile-status-40", d._3.SIZE_40),
             i.has("svg-mask-diagonal-facepile-typing-40") && v("svg-mask-diagonal-facepile-typing-40", d._3.SIZE_40),
-            i.has("svg-mask-diagonal-facepile-48") && D("svg-mask-diagonal-facepile-48", d._3.SIZE_48),
-            i.has("svg-mask-diagonal-facepile-back-48") && L("svg-mask-diagonal-facepile-back-48", d._3.SIZE_48),
-            i.has("svg-mask-diagonal-facepile-status-48") && b("svg-mask-diagonal-facepile-status-48", d._3.SIZE_48),
+            i.has("svg-mask-diagonal-facepile-48") && b("svg-mask-diagonal-facepile-48", d._3.SIZE_48),
+            i.has("svg-mask-diagonal-facepile-back-48") && y("svg-mask-diagonal-facepile-back-48", d._3.SIZE_48),
+            i.has("svg-mask-diagonal-facepile-status-48") && D("svg-mask-diagonal-facepile-status-48", d._3.SIZE_48),
             i.has("svg-mask-diagonal-facepile-typing-48") && v("svg-mask-diagonal-facepile-typing-48", d._3.SIZE_48),
-            i.has("svg-mask-diagonal-facepile-56") && D("svg-mask-diagonal-facepile-56", d._3.SIZE_56),
-            i.has("svg-mask-diagonal-facepile-back-56") && L("svg-mask-diagonal-facepile-back-56", d._3.SIZE_56),
-            i.has("svg-mask-diagonal-facepile-status-56") && b("svg-mask-diagonal-facepile-status-56", d._3.SIZE_56),
+            i.has("svg-mask-diagonal-facepile-56") && b("svg-mask-diagonal-facepile-56", d._3.SIZE_56),
+            i.has("svg-mask-diagonal-facepile-back-56") && y("svg-mask-diagonal-facepile-back-56", d._3.SIZE_56),
+            i.has("svg-mask-diagonal-facepile-status-56") && D("svg-mask-diagonal-facepile-status-56", d._3.SIZE_56),
             i.has("svg-mask-diagonal-facepile-typing-56") && v("svg-mask-diagonal-facepile-typing-56", d._3.SIZE_56),
-            i.has("svg-mask-diagonal-facepile-72") && D("svg-mask-diagonal-facepile-72", d._3.SIZE_72),
-            i.has("svg-mask-diagonal-facepile-back-72") && L("svg-mask-diagonal-facepile-back-72", d._3.SIZE_72),
-            i.has("svg-mask-diagonal-facepile-status-72") && b("svg-mask-diagonal-facepile-status-72", d._3.SIZE_72),
+            i.has("svg-mask-diagonal-facepile-72") && b("svg-mask-diagonal-facepile-72", d._3.SIZE_72),
+            i.has("svg-mask-diagonal-facepile-back-72") && y("svg-mask-diagonal-facepile-back-72", d._3.SIZE_72),
+            i.has("svg-mask-diagonal-facepile-status-72") && D("svg-mask-diagonal-facepile-status-72", d._3.SIZE_72),
             i.has("svg-mask-diagonal-facepile-typing-72") && v("svg-mask-diagonal-facepile-typing-72", d._3.SIZE_72),
-            i.has("svg-mask-diagonal-facepile-80") && D("svg-mask-diagonal-facepile-80", d._3.SIZE_80),
-            i.has("svg-mask-diagonal-facepile-back-80") && L("svg-mask-diagonal-facepile-back-80", d._3.SIZE_80),
-            i.has("svg-mask-diagonal-facepile-status-80") && b("svg-mask-diagonal-facepile-status-80", d._3.SIZE_80),
+            i.has("svg-mask-diagonal-facepile-80") && b("svg-mask-diagonal-facepile-80", d._3.SIZE_80),
+            i.has("svg-mask-diagonal-facepile-back-80") && y("svg-mask-diagonal-facepile-back-80", d._3.SIZE_80),
+            i.has("svg-mask-diagonal-facepile-status-80") && D("svg-mask-diagonal-facepile-status-80", d._3.SIZE_80),
             i.has("svg-mask-diagonal-facepile-typing-80") && v("svg-mask-diagonal-facepile-typing-80", d._3.SIZE_80),
-            i.has("svg-mask-diagonal-facepile-96") && D("svg-mask-diagonal-facepile-96", d._3.SIZE_96),
-            i.has("svg-mask-diagonal-facepile-back-96") && L("svg-mask-diagonal-facepile-back-96", d._3.SIZE_96),
-            i.has("svg-mask-diagonal-facepile-status-96") && b("svg-mask-diagonal-facepile-status-96", d._3.SIZE_96),
+            i.has("svg-mask-diagonal-facepile-96") && b("svg-mask-diagonal-facepile-96", d._3.SIZE_96),
+            i.has("svg-mask-diagonal-facepile-back-96") && y("svg-mask-diagonal-facepile-back-96", d._3.SIZE_96),
+            i.has("svg-mask-diagonal-facepile-status-96") && D("svg-mask-diagonal-facepile-status-96", d._3.SIZE_96),
             i.has("svg-mask-diagonal-facepile-typing-96") && v("svg-mask-diagonal-facepile-typing-96", d._3.SIZE_96),
-            i.has("svg-mask-diagonal-facepile-120") && D("svg-mask-diagonal-facepile-120", d._3.SIZE_120),
-            i.has("svg-mask-diagonal-facepile-back-120") && L("svg-mask-diagonal-facepile-back-120", d._3.SIZE_120),
-            i.has("svg-mask-diagonal-facepile-status-120") && b("svg-mask-diagonal-facepile-status-120", d._3.SIZE_120),
+            i.has("svg-mask-diagonal-facepile-120") && b("svg-mask-diagonal-facepile-120", d._3.SIZE_120),
+            i.has("svg-mask-diagonal-facepile-back-120") && y("svg-mask-diagonal-facepile-back-120", d._3.SIZE_120),
+            i.has("svg-mask-diagonal-facepile-status-120") && D("svg-mask-diagonal-facepile-status-120", d._3.SIZE_120),
             i.has("svg-mask-diagonal-facepile-typing-120") && v("svg-mask-diagonal-facepile-typing-120", d._3.SIZE_120),
             i.has("svg-mask-status-online-mobile") &&
                 (0, r.jsxs)("mask", {
@@ -1262,7 +1262,7 @@ let K = a.memo(function () {
                 let [t, n] = e;
                 return i.has(n) && S(n, t);
             }),
-            Object.entries(A).map((e) => {
+            Object.entries(f).map((e) => {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withBottomRightStatus: !0 });
             }),
@@ -1270,7 +1270,7 @@ let K = a.memo(function () {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withTopRightStatus: !0 });
             }),
-            Object.entries(f).map((e) => {
+            Object.entries(A).map((e) => {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withBottomRightStatus: !0, withTopRightStatus: !0 });
             }),
@@ -1437,18 +1437,18 @@ n.d(
         $O: _,
         Al: K,
         Ay: Y,
-        Kh: f,
+        Kh: A,
         OU: I,
         Vf: P,
         X7: p,
         aM: h,
-        hW: u,
+        hW: c,
         l8: {
             16: "svg-mask-notched-squircle-16",
             20: "svg-mask-notched-squircle-20",
             24: "svg-mask-notched-squircle-24",
         },
-        mC: A,
+        mC: f,
         nv: m,
         zf: E,
     },

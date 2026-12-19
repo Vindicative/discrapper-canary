@@ -1,71 +1,71 @@
-var l = n(477900),
-    i = n(582128);
-if (221552 == n.j) var r = n(265872);
-if (221552 == n.j) var s = n(165862);
-if (221552 == n.j) var a = n(477782);
-if (221552 == n.j) var o = n(534890);
-if (221552 == n.j) var u = n(625903);
-if (221552 == n.j) var d = n(939249);
-if (221552 == n.j) var c = n(365199);
-var _ = n(442433),
-    E = n(793574),
-    f = n(363487),
-    A = n(889558),
-    S = n(981381),
-    I = n(144977),
-    g = n(628049),
-    C = n(105518),
-    h = n(792996),
-    p = n(784420);
-let R = { steps: { [g.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
-n.d(
-    t,
+var i = t(477900),
+    r = t(582128),
+    s = t(265872),
+    l = t(165862),
+    a = t(477782),
+    o = t(534890),
+    c = t(625903),
+    d = t(939249),
+    u = t(365199),
+    p = t(442433),
+    g = t(793574),
+    v = t(363487),
+    h = t(421682),
+    m = t(981381),
+    x = t(144977),
+    f = t(628049),
+    j = t(629592),
+    b = t(146587),
+    y = t(784420);
+let A = { steps: { [f.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { guildId: t, instance: n } = e,
-                g = i.useRef(null),
-                m = (0, S.A)(n.providerType, n.gameServerPanelUrl);
-            return (0, f.A)(t)
-                ? (0, l.jsx)(r.Y, {
-                      targetElementRef: g,
+            let { guildId: n, instance: t } = e,
+                f = r.useRef(null),
+                I = (0, m.A)(t.providerType, t.gameServerPanelUrl);
+            return (0, v.A)(n)
+                ? (0, i.jsx)(s.Y, {
+                      targetElementRef: f,
                       align: "top",
                       position: "right",
                       animationPosition: "bottom",
                       disablePointerEvents: !1,
                       renderPopout: (e) => {
-                          let { closePopout: i } = e;
-                          return (0, l.jsx)(s.W, {
+                          let { closePopout: r } = e;
+                          return (0, i.jsx)(l.W, {
                               "data-menu-migrated": !0,
                               navId: "game_server-popout-context-menu",
                               onClose: () => {
-                                  ((0, _.Z_)(), i());
+                                  ((0, p.Z_)(), r());
                               },
-                              "aria-label": h.intl.string(C.default["yb+ork"]),
+                              "aria-label": b.intl.string(j.default["yb+ork"]),
                               onSelect: void 0,
-                              children: (0, l.jsxs)(a.rX, {
+                              children: (0, i.jsxs)(a.rX, {
                                   children: [
-                                      null != m &&
-                                          (0, l.jsx)(a.Dr, {
+                                      null != I &&
+                                          (0, i.jsx)(a.Dr, {
                                               id: "get-support",
                                               icon: o.ChatIcon,
                                               leadingAccessory: { type: "icon", icon: o.ChatIcon },
-                                              label: h.intl.string(C.default.bBkeMs),
+                                              label: b.intl.string(j.default.bBkeMs),
                                               action: () => {
-                                                  (0, A.h)({ href: m });
+                                                  (0, h.h)({ href: I });
                                               },
                                           }),
-                                      (0, l.jsx)(a.Dr, {
+                                      (0, i.jsx)(a.Dr, {
                                           id: "settings",
-                                          icon: u.SettingsIcon,
-                                          leadingAccessory: { type: "icon", icon: u.SettingsIcon },
-                                          label: h.intl.string(C.default["feUiM/"]),
+                                          icon: c.SettingsIcon,
+                                          leadingAccessory: { type: "icon", icon: c.SettingsIcon },
+                                          label: b.intl.string(j.default["feUiM/"]),
                                           action: () => {
-                                              (0, I.A)({
-                                                  guildId: t,
-                                                  stepConfig: R,
-                                                  initialGameServerInstance: n,
-                                                  analyticsLocation: E.A.GAME_SERVER_PAGE,
+                                              (0, x.A)({
+                                                  guildId: n,
+                                                  stepConfig: A,
+                                                  initialGameServerInstance: t,
+                                                  analyticsLocation: g.A.GAME_SERVER_PAGE,
                                               });
                                           },
                                       }),
@@ -74,12 +74,12 @@ n.d(
                           });
                       },
                       children: (e) =>
-                          (0, l.jsx)(d.D, {
-                              "aria-label": h.intl.string(h.t["UKOtz+"]),
-                              className: p.v,
+                          (0, i.jsx)(d.D, {
+                              "aria-label": b.intl.string(b.t["UKOtz+"]),
+                              className: y.v,
                               ...e,
-                              innerRef: g,
-                              children: (0, l.jsx)(c.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
+                              innerRef: f,
+                              children: (0, i.jsx)(u.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
                           }),
                   })
                 : null;

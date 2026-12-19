@@ -51,18 +51,18 @@ class n {
 class i extends n {
     filter(e, t, r) {
         let [n, i] = c(e, t, this.firstChildKey, r),
-            o = this.clone();
-        return ((o.firstChildKey = n), (o.lastChildKey = i), o);
+            a = this.clone();
+        return ((a.firstChildKey = n), (a.lastChildKey = i), a);
     }
 }
-class o extends n {
-    static #l = (this.type = "header");
-}
 class a extends n {
-    static #l = (this.type = "loader");
+    static #f = (this.type = "header");
+}
+class o extends n {
+    static #f = (this.type = "loader");
 }
 class s extends i {
-    static #l = (this.type = "item");
+    static #f = (this.type = "item");
     filter(e, t, r) {
         if (r(this.textValue, this)) {
             let r = this.clone();
@@ -72,7 +72,7 @@ class s extends i {
     }
 }
 class l extends i {
-    static #l = (this.type = "section");
+    static #f = (this.type = "section");
     filter(e, t, r) {
         let n = super.filter(e, t, r);
         if (n && null !== n.lastChildKey) {
@@ -181,22 +181,22 @@ class u {
 function c(e, t, r, n) {
     if (null == r) return [null, null];
     let i = null,
-        o = null,
-        a = e.getItem(r);
-    for (; null != a;) {
-        let r = a.filter(e, t, n);
+        a = null,
+        o = e.getItem(r);
+    for (; null != o;) {
+        let r = o.filter(e, t, n);
         (null != r &&
             ((r.nextKey = null),
-            o && ((r.prevKey = o.key), (o.nextKey = r.key)),
+            a && ((r.prevKey = a.key), (a.nextKey = r.key)),
             null == i && (i = r),
             t.addNode(r),
-            (o = r)),
-            (a = null != a.nextKey ? e.getItem(a.nextKey) : null));
+            (a = r)),
+            (o = null != o.nextKey ? e.getItem(o.nextKey) : null));
     }
-    if (o && "separator" === o.type) {
-        let e = o.prevKey;
-        (t.removeNode(o.key), null != e ? ((o = t.getItem(e)).nextKey = null) : (o = null));
+    if (a && "separator" === a.type) {
+        let e = a.prevKey;
+        (t.removeNode(a.key), null != e ? ((a = t.getItem(e)).nextKey = null) : (a = null));
     }
-    return [i?.key ?? null, o?.key ?? null];
+    return [i?.key ?? null, a?.key ?? null];
 }
-r.d(t, {}, { OJ: a, Pt: n, Wk: u, _B: s, ru: i });
+r.d(t, {}, { OJ: o, Pt: n, Wk: u, _B: s, ru: i });

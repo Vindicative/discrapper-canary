@@ -1,87 +1,97 @@
-n.d(t, { A: () => M });
+n.d(t, { A: () => k });
 var i = n(477900),
-    l = n(582128),
-    s = n(503698),
-    r = n.n(s),
+    s = n(582128),
+    l = n(503698),
+    r = n.n(l),
     a = n(916218),
-    o = n(855986),
-    u = n(314116),
-    c = n(858899),
-    d = n(825484),
-    m = n(821609),
-    g = n(403581),
-    A = n(834730),
-    E = n(73825),
-    h = n(803306),
-    f = n(688810),
-    p = n(669815),
-    S = n(626584),
-    T = n(287809),
-    x = n(97352),
-    I = n(166403),
-    _ = n(427262),
-    b = n(428152),
-    C = n(192308),
-    y = n(682901),
-    N = n(652215),
-    v = n(50302),
-    j = n(792996),
-    O = n(379912),
-    D = n(808532);
-let P = new S.A("GiftedSubscriptionsSection");
-function R(e) {
-    let { subscription: t, rowState: s, recipientTag: r } = e,
-        { analyticsLocations: a } = (0, f.Ay)(),
-        [o, g] = l.useState(!1),
-        { id: A, currentPeriodEnd: h } = t,
-        S = l.useCallback(() => {
-            (0, u.A)({
-                title: j.intl.string(j.t.LZunzZ),
-                subtitle:
-                    "pending" === s.kind || null == r
-                        ? j.intl.string(v.default["1T/Qjw"])
-                        : j.intl.formatToPlainString(v.default.VPktVS, { endDate: h, username: r }),
-                confirmText: j.intl.string(j.t["cY+Oob"]),
-                cancelText: j.intl.string(v.default["3T+pGu"]),
-                variant: "critical",
-                onConfirm: async () => {
-                    try {
-                        await p.M2(A, a);
-                    } catch (e) {
-                        throw (P.error("Failed to cancel gifted subscription", e), e);
-                    }
-                    try {
-                        await p.hP();
-                    } catch (e) {
-                        P.error("Failed to refresh subscriptions after canceling a gifted subscription", e);
-                    }
-                },
-            });
-        }, [s.kind, A, h, r, a]),
-        T = l.useCallback(async () => {
-            g(!0);
+    o = n(613412),
+    u = n(855986),
+    c = n(314116),
+    d = n(858899),
+    g = n(825484),
+    m = n(43990),
+    A = n(403581),
+    E = n(834730),
+    h = n(73825),
+    S = n(803306),
+    f = n(793574),
+    p = n(688810),
+    b = n(139286),
+    x = n(669815),
+    T = n(626584),
+    I = n(287809),
+    _ = n(97352),
+    y = n(166403),
+    N = n(129230),
+    C = n(427262),
+    v = n(428152),
+    j = n(192308),
+    O = n(682901),
+    D = n(652215),
+    P = n(813408),
+    R = n(146587),
+    L = n(998058),
+    U = n(808532);
+let G = new T.A("GiftedSubscriptionsSection");
+function M(e) {
+    let { subscription: t, rowState: l, recipientTag: r } = e,
+        { analyticsLocations: a } = (0, p.Ay)(),
+        [o, u] = s.useState(!1),
+        { id: A, currentPeriodEnd: E, planId: S } = t,
+        f = s.useCallback(() => {
+            (N.default.track(D.HAw.GIFTED_SUBSCRIPTION_CANCEL_CLICKED, {
+                subscription_id: A,
+                gift_subscription_plan_id: S,
+                row_state: l.kind,
+                location_stack: a,
+            }),
+                (0, c.A)({
+                    title: R.intl.string(R.t.LZunzZ),
+                    subtitle:
+                        "pending" === l.kind || null == r
+                            ? R.intl.string(P.default["1T/Qjw"])
+                            : R.intl.formatToPlainString(P.default.VPktVS, { endDate: E, username: r }),
+                    confirmText: R.intl.string(R.t["cY+Oob"]),
+                    cancelText: R.intl.string(P.default["3T+pGu"]),
+                    variant: "critical",
+                    onConfirm: async () => {
+                        try {
+                            await x.M2(A, a);
+                        } catch (e) {
+                            throw (G.error("Failed to cancel gifted subscription", e), e);
+                        }
+                        try {
+                            await x.hP();
+                        } catch (e) {
+                            G.error("Failed to refresh subscriptions after canceling a gifted subscription", e);
+                        }
+                    },
+                }));
+        }, [l.kind, A, S, E, r, a]),
+        b = s.useCallback(async () => {
+            u(!0);
             try {
                 (await (async function () {
-                    x.A.isLoadedForSKU(y.V4) || (await (0, E.ur)(y.V4));
+                    _.A.isLoadedForSKU(O.V4) || (await (0, h.ur)(O.V4));
                 })(),
-                    await p.QP(t, a));
+                    await x.QP(t, a));
             } catch (e) {
-                (P.error("Failed to re-subscribe to gifted subscription", e),
-                    (0, c.P0)({ text: j.intl.string(j.t["5mlOCW"]), variant: "critical" }));
+                (G.error("Failed to re-subscribe to gifted subscription", e),
+                    (0, d.P0)({ text: R.intl.string(R.t["5mlOCW"]), variant: "critical" }));
             } finally {
-                g(!1);
+                u(!1);
             }
         }, [t, a]),
-        I = l.useCallback(() => {
+        T = s.useCallback(() => {
             var e;
             ((e = { subscriptionId: A, analyticsLocations: a }),
-                (0, C.mM)(async () => {
+                (0, j.mM)(async () => {
                     let { default: t } = await n.e(857661).then(n.bind(n, 900492));
                     return (n) => (0, i.jsx)(t, { ...n, ...e });
                 }));
         }, [A, a]),
-        _ = (function (e, t) {
-            if (e.status !== N.Dmq.ACTIVE) return !1;
+        I = (function (e, t) {
+            if (e.status !== D.Dmq.ACTIVE) return !1;
             switch (t.kind) {
                 case "pending":
                     return !t.isCanceled;
@@ -91,96 +101,96 @@ function R(e) {
                 case "canceled":
                     return !1;
             }
-        })(t, s),
-        b = "pending" === s.kind ? s.isCanceled : "canceled" === s.kind && s.canResubscribe,
-        O = "payment_failed" === s.kind;
-    return _ || b || O
-        ? (0, i.jsxs)(d.e, {
+        })(t, l),
+        y = "pending" === l.kind ? l.isCanceled : "canceled" === l.kind && l.canResubscribe,
+        C = "payment_failed" === l.kind;
+    return I || y || C
+        ? (0, i.jsxs)(g.e, {
               size: "sm",
               children: [
-                  O && (0, i.jsx)(m.$, { variant: "primary", text: j.intl.string(j.t["7spYft"]), onClick: I }),
-                  b && (0, i.jsx)(m.$, { variant: "primary", text: j.intl.string(j.t.iIvF2z), loading: o, onClick: T }),
-                  _ && (0, i.jsx)(m.$, { variant: "secondary", text: j.intl.string(j.t["ETE/oC"]), onClick: S }),
+                  C && (0, i.jsx)(m.$, { variant: "primary", text: R.intl.string(R.t["7spYft"]), onClick: T }),
+                  y && (0, i.jsx)(m.$, { variant: "primary", text: R.intl.string(R.t.iIvF2z), loading: o, onClick: b }),
+                  I && (0, i.jsx)(m.$, { variant: "secondary", text: R.intl.string(R.t["ETE/oC"]), onClick: f }),
               ],
           })
         : null;
 }
-function L(e) {
+function w(e) {
     var t, n;
-    let s,
+    let l,
         r,
-        u,
+        o,
         { subscription: c } = e,
-        d = (0, b.MJ)(c),
-        m =
+        d = (0, v.MJ)(c),
+        g =
             ((t = "pending" === d.kind ? null : d.recipientUserId),
-            (s = (0, o.bG)([T.default], () => (null != t ? T.default.getUser(t) : null))),
-            (r = (0, _.xG)(s, { decoration: "auto" })),
-            l.useEffect(() => {
+            (l = (0, u.bG)([I.default], () => (null != t ? I.default.getUser(t) : null))),
+            (r = (0, C.xG)(l, { decoration: "auto" })),
+            s.useEffect(() => {
                 null != t &&
                     (async function (e) {
                         try {
-                            await (0, h.wz)(e);
+                            await (0, S.wz)(e);
                         } catch {}
                     })(t);
             }, [t]),
-            null != s ? r : null),
-        E = null != m ? j.intl.formatToPlainString(v.default.kVUGot, { username: m }) : null,
-        f = [],
-        p = null;
+            null != l ? r : null),
+        m = null != g ? R.intl.formatToPlainString(P.default.kVUGot, { username: g }) : null,
+        h = [],
+        f = null;
     switch (d.kind) {
         case "pending":
-            ((f = [j.intl.formatToPlainString(j.t.nZBvUR, { hours: Math.max(0, (0, a.A)(d.expiresAt, new Date())) })]),
-                d.isCanceled && (p = j.intl.string(v.default.bWW0Gp)));
+            ((h = [R.intl.formatToPlainString(R.t.nZBvUR, { hours: Math.max(0, (0, a.A)(d.expiresAt, new Date())) })]),
+                d.isCanceled && (f = R.intl.string(P.default.bWW0Gp)));
             break;
         case "active":
-            f = [E, j.intl.formatToPlainString(O.default.MR4VnX, { renewalDate: d.renewsAt })];
+            h = [m, R.intl.formatToPlainString(L.default.MR4VnX, { renewalDate: d.renewsAt })];
             break;
         case "canceled":
         case "payment_failed":
-            ((f = [E]), (p = j.intl.string("canceled" === d.kind ? v.default.bWW0Gp : v.default.nZIlOV)));
+            ((h = [m]), (f = R.intl.string("canceled" === d.kind ? P.default.bWW0Gp : P.default.nZIlOV)));
     }
-    let S = f.filter((e) => null != e);
+    let p = h.filter((e) => null != e);
     return (0, i.jsxs)("div", {
-        className: D.nM,
+        className: U.nM,
         children: [
             (0, i.jsxs)("div", {
-                className: D.M4,
+                className: U.M4,
                 children: [
                     (0, i.jsx)("div", {
-                        className: D.Kk,
+                        className: U.Kk,
                         "aria-hidden": !0,
-                        children: (0, i.jsx)(g.NitroWheelIcon, { size: "md", color: "currentColor" }),
+                        children: (0, i.jsx)(A.NitroWheelIcon, { size: "md", color: "currentColor" }),
                     }),
                     (0, i.jsxs)("div", {
-                        className: D.zH,
+                        className: U.zH,
                         children: [
-                            (0, i.jsx)(A.E, {
+                            (0, i.jsx)(E.E, {
                                 variant: "body-md/semibold",
                                 color: "text-default",
                                 tag: "span",
                                 lineClamp: 1,
                                 children:
                                     ((n = c.planId),
-                                    null == (u = (0, b.Tr)(n))
-                                        ? j.intl.string(j.t.lG6a5x)
-                                        : j.intl.formatToPlainString(
-                                              u.interval === y.WT.MONTH ? v.default.DLvbaf : v.default.eXhipA,
-                                              { intervalCount: u.intervalCount },
+                                    null == (o = (0, v.Tr)(n))
+                                        ? R.intl.string(R.t.lG6a5x)
+                                        : R.intl.formatToPlainString(
+                                              o.interval === O.WT.MONTH ? P.default.DLvbaf : P.default.eXhipA,
+                                              { intervalCount: o.intervalCount },
                                           )),
                             }),
-                            S.length > 0 &&
-                                (0, i.jsx)(A.E, {
+                            p.length > 0 &&
+                                (0, i.jsx)(E.E, {
                                     variant: "body-sm/medium",
                                     color: "text-muted",
                                     tag: "span",
                                     lineClamp: 1,
-                                    children: S.map((e, t) =>
+                                    children: p.map((e, t) =>
                                         (0, i.jsxs)(
-                                            l.Fragment,
+                                            s.Fragment,
                                             {
                                                 children: [
-                                                    t > 0 && (0, i.jsx)("span", { className: D.me, children: "\xb7" }),
+                                                    t > 0 && (0, i.jsx)("span", { className: U.me, children: "\xb7" }),
                                                     e,
                                                 ],
                                             },
@@ -193,37 +203,80 @@ function L(e) {
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: D.Rd,
+                className: U.Rd,
                 children: [
-                    null != p &&
-                        (0, i.jsx)(A.E, {
+                    null != f &&
+                        (0, i.jsx)(E.E, {
                             variant: "body-md/medium",
                             color: "text-feedback-warning",
                             tag: "span",
-                            children: p,
+                            children: f,
                         }),
-                    (0, i.jsx)(R, { subscription: c, rowState: d, recipientTag: m }),
+                    (0, i.jsx)(M, { subscription: c, rowState: d, recipientTag: g }),
                 ],
             }),
         ],
     });
 }
-let G = l.memo(function (e) {
+let V = s.memo(function (e) {
     let { subscriptionId: t } = e,
-        n = (0, o.bG)([I.A], () => I.A.getSubscriptionById(t));
-    return null != n && (0, b.VF)(n) ? (0, i.jsx)(L, { subscription: n }) : null;
+        n = (0, u.bG)([y.A], () => y.A.getSubscriptionById(t));
+    return null != n && (0, v.VF)(n) ? (0, i.jsx)(w, { subscription: n }) : null;
 });
-function M(e) {
-    let { subscriptionIds: t, className: n } = e;
-    return (0, i.jsxs)("div", {
-        className: r()(D.uW, n),
-        children: [
-            (0, i.jsx)(A.E, {
-                variant: "body-lg/medium",
-                color: "text-strong",
-                children: j.intl.string(v.default.HLHZSh),
+function k(e) {
+    let { subscriptionIds: t, className: n } = e,
+        { analyticsLocations: l } = (0, p.Ay)(f.A.GIFTED_SUBSCRIPTIONS_SECTION),
+        a = (0, u.cf)(
+            [y.A],
+            () => {
+                let e = { pending_count: 0, active_count: 0, canceled_count: 0, payment_failed_count: 0 };
+                for (let n of t) {
+                    let t = y.A.getSubscriptionById(n);
+                    if (null != t && (0, v.VF)(t))
+                        switch ((0, v.MJ)(t).kind) {
+                            case "pending":
+                                e.pending_count++;
+                                break;
+                            case "active":
+                                e.active_count++;
+                                break;
+                            case "canceled":
+                                e.canceled_count++;
+                                break;
+                            case "payment_failed":
+                                e.payment_failed_count++;
+                        }
+                }
+                return e;
+            },
+            [t],
+        ),
+        [c] = s.useState(a);
+    return (
+        (0, b.A)(
+            {
+                name: o.ImpressionNames.GIFTED_SUBSCRIPTIONS_SECTION,
+                type: o.ImpressionTypes.VIEW,
+                properties: { ...c, location_stack: l },
+            },
+            { trackOnInitialLoad: !0 },
+        ),
+        (0, i.jsx)(p.f5, {
+            value: l,
+            children: (0, i.jsxs)("div", {
+                className: r()(U.uW, n),
+                children: [
+                    (0, i.jsx)(E.E, {
+                        variant: "body-lg/medium",
+                        color: "text-strong",
+                        children: R.intl.string(P.default.HLHZSh),
+                    }),
+                    (0, i.jsx)("div", {
+                        className: U.p_,
+                        children: t.map((e) => (0, i.jsx)(V, { subscriptionId: e }, e)),
+                    }),
+                ],
             }),
-            (0, i.jsx)("div", { className: D.p_, children: t.map((e) => (0, i.jsx)(G, { subscriptionId: e }, e)) }),
-        ],
-    });
+        })
+    );
 }

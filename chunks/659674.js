@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(665260),
     o = n(257249),
     d = n(661191),
-    c = n(652215),
-    u = n(581619);
+    u = n(652215),
+    c = n(581619);
 let _ = /sketchfab/i,
     E = /^https:\/\/sketchfab\.com/i,
-    A = /youtube|steam|imgur|vimeo|sketchfab|soundcloud|streamable|twitch|vid\.me|twitter/i,
-    f = /^https?:\/\/(?:canary\.|ptb\.|www\.)?discord(?:app)?\.com\/channels\/([0-9]+)\/shop$/,
+    f = /youtube|steam|imgur|vimeo|sketchfab|soundcloud|streamable|twitch|vid\.me|twitter/i,
+    A = /^https?:\/\/(?:canary\.|ptb\.|www\.)?discord(?:app)?\.com\/channels\/([0-9]+)\/shop$/,
     h = /^https?:\/\/(?:canary\.|ptb\.|www\.)?discord(?:app)?\.com\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
     I = RegExp("^https://(?:(?:canary\\.|ptb\\.)?discord(?:app)?.com|staging\\.discord\\.co)/shop"),
     p = /^https?:\/\/(?:canary\.|ptb\.|www\.)?discord(?:app)?\.com\/channels\/([0-9]+)\/game-shop\/([0-9]+)\/([0-9]+)/,
@@ -35,7 +35,7 @@ function O(e) {
         placeholder_version: s,
         description: o,
         flags: d,
-        content_type: u,
+        content_type: c,
     } = e;
     return {
         url: t,
@@ -45,9 +45,9 @@ function O(e) {
         placeholder: a,
         placeholderVersion: s,
         description: o,
-        srcIsAnimated: (0, l.Lt)(d ?? 0, c.qNw.IS_ANIMATED),
+        srcIsAnimated: (0, l.Lt)(d ?? 0, u.qNw.IS_ANIMATED),
         flags: d ?? 0,
-        contentType: u ?? void 0,
+        contentType: c ?? void 0,
     };
 }
 function R(e, t) {
@@ -66,21 +66,21 @@ n.d(
     {
         G8: function (e) {
             return (
-                e.type === c.Auw.ARTICLE &&
+                e.type === u.Auw.ARTICLE &&
                 null != e.url &&
                 (m.test(e.url) || g.test(e.url) || p.test(e.url) || T.test(e.url))
             );
         },
         NV: function (e) {
             let { image: t, video: n, type: i, author: r, rawTitle: a } = e;
-            return (null != t || null != n) && (i === c.Auw.GIFV || (i !== c.Auw.RICH && null == r && null == a));
+            return (null != t || null != n) && (i === u.Auw.GIFV || (i !== u.Auw.RICH && null == r && null == a));
         },
         QY: R,
         V: function (e) {
-            return e.type === c.Auw.ARTICLE && null != e.url && I.test(e.url);
+            return e.type === u.Auw.ARTICLE && null != e.url && I.test(e.url);
         },
         Xk: function (e) {
-            return e.type === c.Auw.ARTICLE && null != e.url && S.test(e.url);
+            return e.type === u.Auw.ARTICLE && null != e.url && S.test(e.url);
         },
         ax: function (e) {
             return (
@@ -101,7 +101,7 @@ n.d(
         fK: function (e, t, n) {
             var i, a;
             let l,
-                f = {
+                A = {
                     id: r().uniqueId("embed_"),
                     url: n.url,
                     type: n.type,
@@ -113,14 +113,14 @@ n.d(
                 };
             if (
                 (null != n.footer &&
-                    (f.footer = {
+                    (A.footer = {
                         text: n.footer.text,
                         iconURL: n.footer.icon_url,
                         iconProxyURL: n.footer.proxy_icon_url,
                     }),
                 null != n.author &&
                     null != n.author.name &&
-                    (f.author = {
+                    (A.author = {
                         name: n.author.name,
                         url: n.author.url,
                         iconURL: n.author.icon_url,
@@ -128,26 +128,26 @@ n.d(
                     }),
                 null != n.provider &&
                     null != n.provider.name &&
-                    (f.provider = { name: n.provider.name, url: n.provider.url }),
-                null != n.timestamp && (f.timestamp = s()(new Date(n.timestamp))),
-                null != n.color && (f.color = n.color),
+                    (A.provider = { name: n.provider.name, url: n.provider.url }),
+                null != n.timestamp && (A.timestamp = s()(new Date(n.timestamp))),
+                null != n.color && (A.color = n.color),
                 null != n.thumbnail && C(n.thumbnail))
             )
-                switch (f.type) {
-                    case c.Auw.ARTICLE:
-                    case c.Auw.IMAGE:
-                        f.image = O(n.thumbnail);
+                switch (A.type) {
+                    case u.Auw.ARTICLE:
+                    case u.Auw.IMAGE:
+                        A.image = O(n.thumbnail);
                         break;
                     default:
-                        f.thumbnail = O(n.thumbnail);
+                        A.thumbnail = O(n.thumbnail);
                 }
             if (
-                (null != n.image && C(n.image) && (f.image = O(n.image)),
+                (null != n.image && C(n.image) && (A.image = O(n.image)),
                 null != n.video &&
-                    (null == f.thumbnail &&
+                    (null == A.thumbnail &&
                         null != n.video.proxy_url &&
                         C(n.video) &&
-                        (f.thumbnail = {
+                        (A.thumbnail = {
                             width: n.video.width,
                             height: n.video.height,
                             url:
@@ -159,7 +159,7 @@ n.d(
                                 }),
                                 l.toString()),
                         }),
-                    null != f.thumbnail &&
+                    null != A.thumbnail &&
                         C(n.video) &&
                         (function (e, t, n) {
                             if ((null != t && _.test(t.name)) || E.test(n.url)) return !1;
@@ -167,37 +167,37 @@ n.d(
                             return (
                                 null != e &&
                                     0x15b7e4a5bfb > d.default.extractTimestamp(e) &&
-                                    (i = i && null != t && A.test(t.name)),
+                                    (i = i && null != t && f.test(t.name)),
                                 i
                             );
                         })(t, n.provider, n.video) &&
-                        (f.video = O(n.video))),
+                        (A.video = O(n.video))),
                 null != n.audio &&
                     null != n.audio.proxy_url &&
-                    (f.audio = {
+                    (A.audio = {
                         url: n.audio.url,
                         proxyURL: n.audio.proxy_url,
                         contentType: n.audio.content_type ?? void 0,
                         description: n.audio.description,
                     }),
-                u.pd.has(f.type)
-                    ? (f.fields = (n.fields ?? []).map((e) => {
+                c.pd.has(A.type)
+                    ? (A.fields = (n.fields ?? []).map((e) => {
                           let { name: t, value: n, inline: i } = e;
                           return { rawName: t, rawValue: n, inline: i };
                       }))
-                    : (f.fields = []),
+                    : (A.fields = []),
                 null != n.components)
             ) {
                 let e = (0, o.ZV)(n.components);
-                f.components = e.length > 0 ? e : void 0;
+                A.components = e.length > 0 ? e : void 0;
             }
-            return f;
+            return A;
         },
         fS: function (e, t) {
-            return e.isPrivate() ? !e.isManaged() : t.can(c.xBc.EMBED_LINKS, e);
+            return e.isPrivate() ? !e.isManaged() : t.can(u.xBc.EMBED_LINKS, e);
         },
         nL: function (e) {
-            return e.type === c.Auw.ARTICLE && null != e.url && N.test(e.url);
+            return e.type === u.Auw.ARTICLE && null != e.url && N.test(e.url);
         },
         nh: function (e) {
             let t = new Map(),
@@ -218,7 +218,7 @@ n.d(
             );
         },
         p6: function (e) {
-            return e.type === c.Auw.ARTICLE && null != e.url && (h.test(e.url) || f.test(e.url));
+            return e.type === u.Auw.ARTICLE && null != e.url && (h.test(e.url) || A.test(e.url));
         },
     },
 );

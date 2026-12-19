@@ -5,13 +5,13 @@ n.d(t, {
     Ye: () => ei,
     Nz: () => Z,
     fv: () => en,
-    i_: () => X,
+    i_: () => z,
     uM: () => eo,
     _2: () => es,
-    w6: () => z,
+    w6: () => X,
     Ub: () => er,
     tV: () => ed,
-    kG: () => ec,
+    kG: () => eu,
     u$: () => ea,
     zN: () => el,
 });
@@ -22,12 +22,12 @@ var i = n(435558),
     l = n(406935),
     o = n(157559),
     d = n(541689),
-    c = n(517057),
-    u = n(976860),
+    u = n(771781),
+    c = n(976860),
     _ = n(594061),
     E = n(95701),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(71393),
     I = n(576705),
     p = n(309010),
@@ -39,11 +39,11 @@ var i = n(435558),
     C = n(796637),
     O = n(93055),
     R = n(5180),
-    L = n(635233),
-    y = n(928424),
-    D = n(858899),
-    b = n(27232),
-    v = n(792996),
+    y = n(635233),
+    L = n(928424),
+    b = n(858899),
+    D = n(27232),
+    v = n(146587),
     P = n(349828),
     M = n(652215),
     U = n(818348);
@@ -61,11 +61,11 @@ function G(e) {
     (0, R.ai)(t) &&
         null != n &&
         e.has(n) &&
-        (0, u.pX)(
+        (0, c.pX)(
             M.BVt.CHANNEL(
                 t,
                 (function (e, t) {
-                    let n = (0, C.g)(),
+                    let n = (0, C.computeFavoritesState)(),
                         i = n
                             .getSections()
                             .flatMap((e, t) =>
@@ -89,7 +89,7 @@ function x(e) {
             continue;
         }
         if (n.type === s.Ip.CATEGORY) continue;
-        let i = f.A.getChannel(t);
+        let i = A.A.getChannel(t);
         if (null == i) {
             let i = n.channelType?.value;
             if (null != i && E.Le.has(i)) continue;
@@ -122,7 +122,7 @@ function B(e, t) {
 function V(e) {
     let { limit: t, canUpsell: n } = e;
     n
-        ? (0, y.A)(t)
+        ? (0, L.A)(t)
         : o.A.show({ title: v.intl.string(v.t["+XYXtZ"]), body: v.intl.formatToPlainString(v.t.JaIyFi, { count: t }) });
 }
 function H(e) {
@@ -165,29 +165,29 @@ async function K(e, t, n) {
                     let n = B(e.favoriteChannels, s.Ip.REFERENCE_ORIGINAL);
                     if (null != n) return (i || V(n), !1);
                 }
-                let c = f.A.getChannel(a);
+                let u = A.A.getChannel(a);
                 ((e.favoriteChannels[a] = s.wL.create({
                     nickname: "",
                     type: s.Ip.REFERENCE_ORIGINAL,
-                    channelType: null != c ? l.ZQ.create({ value: c.type }) : void 0,
+                    channelType: null != u ? l.ZQ.create({ value: u.type }) : void 0,
                     position: w(e.favoriteChannels),
                     parentId: d,
                 })),
                     x(e.favoriteChannels),
                     k(e.favoriteChannels, a),
                     (o = !0),
-                    (0, L.LO)(n, c?.type ?? null, F(e.favoriteChannels)));
+                    (0, y.LO)(n, u?.type ?? null, F(e.favoriteChannels)));
             }
-            o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, L.uS)("auto", !0));
+            o && a && !i && ((e.guildVisible = l._t.create({ value: !0 })), (0, y.uS)("auto", !0));
         },
     }),
-        !i && r.some((e) => S.A.isFavorite(e)) && (0, D.P0)({ text: v.intl.string(v.t["4tSWQg"]), icon: b.StarIcon }));
+        !i && r.some((e) => S.A.isFavorite(e)) && (0, b.P0)({ text: v.intl.string(v.t["4tSWQg"]), icon: D.StarIcon }));
 }
 async function $(e) {
     let { channelIds: t, parentId: n, source: i } = e;
     await K(t, { parentId: n ?? null }, i);
 }
-function X(e) {
+function z(e) {
     let { trackAnalytics: t = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = S.A.getFavorite(e);
     null != n &&
@@ -199,14 +199,14 @@ function X(e) {
                         i.favoriteChannels[t].parentId === e && (i.favoriteChannels[t].parentId = "0");
                 (x(i.favoriteChannels),
                     t &&
-                        (0, L.TX)(
-                            n.type === s.Ip.CATEGORY ? null : (f.A.getChannel(e)?.type ?? null),
+                        (0, y.TX)(
+                            n.type === s.Ip.CATEGORY ? null : (A.A.getChannel(e)?.type ?? null),
                             F(i.favoriteChannels),
                         ));
             },
         }));
 }
-function z(e, t) {
+function X(e, t) {
     S.A.isFavorite(e) &&
         j({
             update: (n) => {
@@ -220,16 +220,19 @@ function q() {
 let Q = 0,
     J = null;
 async function Z() {
-    let e = A.default.getId();
-    if (!q() || (e === J && Date.now() - Q < g.A.Millis.DAY)) return;
-    let t = S.A.pruneInactiveThreadsScope,
-        n = t === P.l0 ? (0, N.PG)() : null;
-    if (n?.length === 0) return;
-    ((Q = Date.now()), (J = e));
-    let i = { days: S.A.pruneInactiveThreadsDays, categoryIds: n };
-    if ((await (0, N.FT)(n), !q() || S.A.pruneInactiveThreadsScope !== t)) return;
+    if (!q()) return;
+    let e = S.A.pruneInactiveThreadsScope,
+        t = e === P.l0 ? (0, N.PG)() : null;
+    if (t?.length === 0) return;
+    let n = { days: S.A.pruneInactiveThreadsDays, categoryIds: t },
+        i = f.default.getId();
+    if (
+        (i !== J || Date.now() - Q >= g.A.Millis.DAY) &&
+        ((Q = Date.now()), (J = i), await (0, N.FT)(t), !q() || S.A.pruneInactiveThreadsScope !== e)
+    )
+        return;
     let r = p.Ay.getChannelId(),
-        a = (0, N.wm)(i)
+        a = (0, N.wm)(n)
             .map((e) => e.id)
             .filter((e) => e !== r);
     0 !== a.length &&
@@ -240,10 +243,10 @@ async function Z() {
                     let i = (0, N.wm)(t).filter((t) => n.has(t.id) && null != e.favoriteChannels[t.id]);
                     if (0 === i.length) return !1;
                     for (let t of (G(new Set(i.map((e) => e.id))), i))
-                        (delete e.favoriteChannels[t.id], (0, L.TX)(t.type, F(e.favoriteChannels)));
+                        (delete e.favoriteChannels[t.id], (0, y.TX)(t.type, F(e.favoriteChannels)));
                 },
             });
-        })(a, i));
+        })(a, n));
 }
 async function ee(e) {
     if (!(0, R.QN)(e)) return null;
@@ -265,14 +268,14 @@ async function et(e) {
     await K(t, { categoryName: n }, i);
 }
 function en(e) {
-    X(e);
+    z(e);
 }
 async function ei(e) {
     var t;
     let n,
         i = S.A.autoAddThreadsMode;
     if ("never" === i || S.A.isFavorite(e)) return;
-    let r = f.A.getChannel(e);
+    let r = A.A.getChannel(e);
     if (null == r || !r.isThread() || !(r.isPrivate() || I.A.can(U.xB.VIEW_CHANNEL, r))) return;
     let a =
         (i === P.Gv && null != (n = null != (t = r.guild_id) ? h.A.getGuild(t)?.name : null) && (0, R.QN)(n)
@@ -333,7 +336,7 @@ function el(e) {
                         void 0 !== n.parent_id &&
                             ((t.favoriteChannels[e].parentId = n.parent_id ?? "0"), k(t.favoriteChannels, e)));
                 }
-                (0, L.P)();
+                (0, y.P)();
             },
         });
 }
@@ -351,7 +354,7 @@ function eo() {
         },
     }),
         (0, d.Ab)(),
-        (0, c._0)(),
+        (0, u._0)(),
         (0, _.xB)(a.M.FAVORITES_GUILD_SUGGESTIONS));
 }
 function ed(e) {
@@ -359,10 +362,10 @@ function ed(e) {
     j({
         update: (n) => {
             if (n.guildVisible?.value === e) return !1;
-            ((n.guildVisible = l._t.create({ value: e })), (0, L.uS)(t, e));
+            ((n.guildVisible = l._t.create({ value: e })), (0, y.uS)(t, e));
         },
     });
 }
-function ec(e) {
-    (ed(e, "settings_page"), !e && (0, R.ai)(m.A.getGuildId()) && (0, u.pX)(M.BVt.ME));
+function eu(e) {
+    (ed(e, "settings_page"), !e && (0, R.ai)(m.A.getGuildId()) && (0, c.pX)(M.BVt.ME));
 }

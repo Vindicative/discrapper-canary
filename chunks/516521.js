@@ -6,15 +6,15 @@ var i = n(477900),
     l = n(331322),
     o = n(330573),
     d = n(536804),
-    c = n(354730),
-    u = n(584648),
+    u = n(354730),
+    c = n(584648),
     _ = n(518898),
     E = n(751591),
-    A = n(6095);
-function f(e, t, n) {
+    f = n(6095);
+function A(e, t, n) {
     return function (a) {
         let {
-                children: f,
+                children: A,
                 className: h,
                 dir: I = "ltr",
                 orientation: p = "vertical",
@@ -26,38 +26,38 @@ function f(e, t, n) {
                 gap: C,
                 experimental_useStack: O,
                 disableFocusRingScope: R = !1,
-                ref: L,
-                ...y
+                ref: y,
+                ...L
             } = a,
-            { scrollerRef: D, getScrollerState: b } = (0, d.A)(),
-            v = (0, c.A)(D, p);
+            { scrollerRef: b, getScrollerState: D } = (0, d.A)(),
+            v = (0, u.A)(b, p);
         r.useImperativeHandle(
-            L,
-            () => ({ getScrollerNode: () => D.current, getScrollerState: b, ...(0, u.A)(D, b, v, p) }),
-            [D, b, p, v],
+            y,
+            () => ({ getScrollerNode: () => b.current, getScrollerState: D, ...(0, c.A)(b, D, v, p) }),
+            [b, D, p, v],
         );
-        let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: D }),
-            M = !1 === S || "vertical" !== p ? void 0 : "stable" === S ? A.x2 : A.GV;
+        let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: b }),
+            M = !1 === S || "vertical" !== p ? void 0 : "stable" === S ? f.x2 : f.GV;
         return O
             ? (0, i.jsx)(l.B, {
                   gap: C,
-                  ref: D,
+                  ref: b,
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
-                  ...y,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: D, children: [f, P] }),
+                  ...L,
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [A, P] }),
               })
             : (0, i.jsx)("div", {
-                  ref: D,
+                  ref: b,
                   className: s()(h, M, { [e]: !0, [t]: g, [n]: T }),
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
-                  ...y,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: D, children: [f, P] }),
+                  ...L,
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [A, P] }),
               });
     };
 }
-let h = f(A.dv, A.Rv, A.D8),
-    I = f(A.yL, A.Rv, A.D8),
-    p = f(A.qZ, A.Rv, A.D8);
+let h = A(f.dv, f.Rv, f.D8),
+    I = A(f.yL, f.Rv, f.D8),
+    p = A(f.qZ, f.Rv, f.D8);

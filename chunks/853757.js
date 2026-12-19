@@ -1,4 +1,4 @@
-n.d(t, { A: () => eS, q: () => eN });
+n.d(t, { A: () => eI, q: () => eN });
 var r = n(477900),
     i = n(582128),
     l = n(503698),
@@ -13,35 +13,35 @@ var r = n(477900),
     g = n(38021),
     m = n(192308),
     p = n(559106),
-    A = n(43990),
-    y = n(102726),
+    A = n(821609),
+    y = n(638495),
     v = n(557361),
-    E = n(353680),
+    x = n(353680),
     w = n(318009),
-    x = n(92960),
+    E = n(92960),
     b = n(14214),
     C = n(775602),
     N = n(697138),
     O = n(933958),
     _ = n(793574),
     D = n(688810),
-    S = n(590703),
-    I = n(681582),
+    I = n(590703),
+    S = n(681582),
     j = n(573435),
-    T = n(71855),
-    k = n(203480),
-    R = n(670735),
-    P = n(549205),
+    k = n(71855),
+    T = n(203480),
+    P = n(670735),
+    R = n(549205),
     L = n(750506),
     M = n(80556),
     G = n(267102),
     U = n(435558),
     K = n.n(U),
-    W = n(156150),
-    B = n(258873),
+    B = n(156150),
+    W = n(481254),
     F = n(622242),
-    V = n(731738),
-    H = n(834730),
+    H = n(731738),
+    V = n(834730),
     Y = n(273626),
     z = n(684013),
     J = n(964486),
@@ -58,12 +58,12 @@ var r = n(477900),
     el = n(376113),
     es = n(672396),
     eo = n(652215),
-    ea = n(792996),
+    ea = n(146587),
     eu = n(261289);
 let ed = K().throttle(
         () => {
             $.A.increment(
-                { name: V.K.APP_CRASHED, tags: [`reason:${B.J.UNHANDLED_JS_ERROR}`, `level:${F.k.FATAL}`] },
+                { name: H.K.APP_CRASHED, tags: [`reason:${W.J.UNHANDLED_JS_ERROR}`, `level:${F.k.FATAL}`] },
                 !0,
             );
         },
@@ -73,7 +73,7 @@ let ed = K().throttle(
     ec = 10 * Z.A.Millis.SECOND;
 function eh(e) {
     let { error: t, onLock: n, onReload: l, onDisable: s, onCrashDisabled: o } = e,
-        a = i.useMemo(() => new W.SpringValue(1), []),
+        a = i.useMemo(() => new B.SpringValue(1), []),
         u = i.useRef(null),
         [d, c] = i.useState(!1),
         [f, g] = i.useState(!1),
@@ -112,17 +112,17 @@ function eh(e) {
             },
             [c],
         ),
-        E = i.useCallback(
+        x = i.useCallback(
             (e) => {
                 (e.stopPropagation(), n?.(), s?.());
             },
             [s, n],
         ),
         w = (0, h.bG)([ei.A], () => ei.A.getFocusedRunningGame()),
-        x = d
+        E = d
             ? (0, r.jsxs)("div", {
                   children: [
-                      (0, r.jsx)(H.E, {
+                      (0, r.jsx)(V.E, {
                           variant: "body-md/semibold",
                           color: "text-strong",
                           children: ea.intl.string(ea.t.mn4eXC),
@@ -130,8 +130,8 @@ function eh(e) {
                       (0, r.jsxs)("div", {
                           className: eu.Xh,
                           children: [
-                              (0, r.jsx)(H.E, { variant: "body-sm/normal", color: "text-subtle", children: t.message }),
-                              (0, r.jsx)(H.E, {
+                              (0, r.jsx)(V.E, { variant: "body-sm/normal", color: "text-subtle", children: t.message }),
+                              (0, r.jsx)(V.E, {
                                   variant: "footnote/normal",
                                   color: "text-subtle",
                                   children: (0, r.jsx)("code", {
@@ -147,14 +147,14 @@ function eh(e) {
         b = d ? null : ea.intl.string(ea.t.oEJEFq);
     return (0, r.jsx)(el.$, {
         title: ea.intl.string(ea.t.U38qZj),
-        body: x,
+        body: E,
         hint: p ? b : void 0,
         confirmText: ea.intl.string(ea.t.a3HlgJ),
         cancelText: null != w ? ea.intl.string(ea.t.qIYnPo) : void 0,
         icon: (0, r.jsx)(q.A, { width: 40, height: 40, className: eu.Lo }),
         onNotificationClick: v,
         onConfirmClick: y,
-        onCancelClick: null != w ? E : void 0,
+        onCancelClick: null != w ? x : void 0,
         onDismissClick: n,
         expand: !0,
         locked: !0,
@@ -224,9 +224,9 @@ var eg = n(97469),
     eA = n(892019),
     ey = n(723702),
     ev = n(677134),
-    eE = n(253400),
+    ex = n(253400),
     ew = n(80833),
-    ex = n(869146),
+    eE = n(869146),
     eb = n(392164),
     eC = n(577063);
 function eN(e) {
@@ -239,7 +239,7 @@ function eO(e) {
         l = n ?? r;
     return (
         i.useLayoutEffect(() => {
-            eE.Ay.setTrafficLightAppearance((0, f.M)(l) ? "dark" : "light", t);
+            ex.Ay.setTrafficLightAppearance((0, f.M)(l) ? "dark" : "light", t);
         }, [l, t]),
         null
     );
@@ -266,7 +266,7 @@ class e_ extends i.Component {
     beforeUnload = (e) => {
         let { onBeforeUnload: t } = this.props,
             n = () => {
-                (ex.A.unmountWindow(this.props.windowKey), ey.isPlatformEmbedded && eE.Ay.close(this.props.windowKey));
+                (eE.A.unmountWindow(this.props.windowKey), ey.isPlatformEmbedded && ex.Ay.close(this.props.windowKey));
             };
         null != t ? t({ e, unmountWindow: n }) : n();
     };
@@ -295,13 +295,13 @@ class e_ extends i.Component {
             n = t.document,
             r = n.head;
         a()(null != r, "Window document head was null");
-        let i = r.querySelector(`style[${S.Vg}]`);
+        let i = r.querySelector(`style[${I.Vg}]`);
         if (null != i) {
             i.textContent = e;
             return;
         }
         let l = n.createElement("style");
-        (l.setAttribute(S.Vg, "true"), (l.textContent = e), r.appendChild(l));
+        (l.setAttribute(I.Vg, "true"), (l.textContent = e), r.appendChild(l));
     }
     handleBlur = () => {
         this.props.onBlur?.();
@@ -309,8 +309,8 @@ class e_ extends i.Component {
     registerPopoutGlobalKeybinds() {
         let { guestWindow: e, channelId: t } = this.props,
             n = e.document;
-        for (let e of ((this._combokeys = (0, P.I)(n.documentElement)),
-        [b.VT, b.rR, (0, x.LB)(t), ...(this.props.keybinds ?? [])]))
+        for (let e of ((this._combokeys = (0, R.I)(n.documentElement)),
+        [b.VT, b.rR, (0, E.LB)(t), ...(this.props.keybinds ?? [])]))
             if (e.comboKeysBindGlobal)
                 for (let t of e.binds)
                     this._combokeys.bindGlobal(t, (t, n) => ("function" == typeof e.action && e.action(t, n), !1));
@@ -333,9 +333,9 @@ class e_ extends i.Component {
                 hideModals: g = !1,
                 appContext: m,
             } = this.props,
-            E = eN({ withTitleBar: l, isFullScreen: i }),
-            x = n === eb.f,
-            b = x ? ef : R.A;
+            x = eN({ withTitleBar: l, isFullScreen: i }),
+            E = n === eb.f,
+            b = E ? ef : P.A;
         return (0, r.jsx)(u.Kd, {
             children: (0, r.jsxs)(
                 em.e,
@@ -343,7 +343,7 @@ class e_ extends i.Component {
                     windowKey: n,
                     themeOverride: h,
                     children: [
-                        E && (0, r.jsx)(eO, { windowKey: n, themeOverride: f }),
+                        x && (0, r.jsx)(eO, { windowKey: n, themeOverride: f }),
                         (0, r.jsx)(N.A, {
                             children: (0, r.jsxs)(p.xp, {
                                 containerRef: this.rootRef,
@@ -351,25 +351,25 @@ class e_ extends i.Component {
                                     (0, r.jsx)(eD, {
                                         ref: this.rootRef,
                                         guestWindow: o,
-                                        className: s()(a, { overlay: x }),
+                                        className: s()(a, { overlay: E }),
                                         children: (0, r.jsxs)(b, {
                                             children: [
                                                 (0, r.jsx)(j.Al, {}),
                                                 (0, r.jsx)(G.Wr, {
                                                     appContext: m ?? eo.BRT.POPOUT,
                                                     renderWindow: o,
-                                                    children: (0, r.jsx)(I.l, {
+                                                    children: (0, r.jsx)(S.l, {
                                                         children: (0, r.jsx)(M.ks, {
                                                             children: (0, r.jsxs)(L.Yf, {
                                                                 children: [
                                                                     (0, r.jsxs)("div", {
                                                                         className: eC.SW,
                                                                         children: [
-                                                                            E &&
+                                                                            x &&
                                                                                 (0, r.jsx)(A.N, {
                                                                                     theme: f,
                                                                                     children: (e) =>
-                                                                                        (0, r.jsx)(T.cq, {
+                                                                                        (0, r.jsx)(k.cq, {
                                                                                             windowKey: n,
                                                                                             className: s()(e, eC.uv),
                                                                                         }),
@@ -425,25 +425,25 @@ function eD(e) {
         (0, r.jsx)("div", { "data-popout-root": !0, ref: o, children: l })
     );
 }
-let eS = function (e) {
+let eI = function (e) {
     let { ref: t, ...n } = e,
-        { guestWindow: i, isFullScreen: l } = (0, h.cf)([ex.A], () => ({
-            guestWindow: ex.A.getWindow(n.windowKey),
-            isFullScreen: ex.A.isWindowFullScreen(n.windowKey),
+        { guestWindow: i, isFullScreen: l } = (0, h.cf)([eE.A], () => ({
+            guestWindow: eE.A.getWindow(n.windowKey),
+            isFullScreen: eE.A.isWindowFullScreen(n.windowKey),
         }));
     a()(null != i, "Missing guestWindow reference");
     let { forcedColors: s, connectedEmbeddedActivity: o } = (0, h.cf)([C.Ay, O.Ay], () => ({
         forcedColors: C.Ay.useForcedColors ? "yes" : "no",
         connectedEmbeddedActivity: O.Ay.getCurrentEmbeddedActivity(),
     }));
-    (0, k.A)(i, !1);
+    (0, T.A)(i, !1);
     let { analyticsLocations: u } = (0, D.Ay)(_.A.POPOUT_WINDOW),
-        { clientThemesClassName: d, clientThemesCSS: c } = (0, S.Ay)(),
+        { clientThemesClassName: d, clientThemesCSS: c } = (0, I.Ay)(),
         f = (0, eg.NC)(),
         g = n.themeOverride ?? f;
     return null == i
         ? null
-        : (0, r.jsx)(E.W, {
+        : (0, r.jsx)(x.W, {
               children: (0, r.jsx)(D.f5, {
                   value: u,
                   children: (0, r.jsx)(e_, {

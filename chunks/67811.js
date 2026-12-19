@@ -6,12 +6,12 @@ var i = n(477900),
     l = n(806163),
     o = n(939249),
     d = n(140735),
-    c = n(646514),
-    u = n(602853),
+    u = n(646514),
+    c = n(602853),
     _ = n(240248),
     E = n(570001);
-let A = [18, 18, 16, 16, 14, 12, 10];
-function f(e, t) {
+let f = [18, 18, 16, 16, 14, 12, 10];
+function A(e, t) {
     return s()({ [E.AN]: !0, [E.CW]: "always" === e, [E._W]: "on-hover" === e && t });
 }
 n.d(
@@ -35,8 +35,8 @@ n.d(
                     ...O
                 } = e,
                 R = (0, l.W6)();
-            null == I && null != p && (n = A[(t = (0, _.oN)(p)).length - 1] ?? A[A.length - 1]);
-            let L = r.useCallback(
+            null == I && null != p && (n = f[(t = (0, _.oN)(p)).length - 1] ?? f[f.length - 1]);
+            let y = r.useCallback(
                     (e) => {
                         if (null == S);
                         else if ("string" == typeof S) R.push(S);
@@ -48,29 +48,29 @@ n.d(
                     },
                     [R, S, N],
                 ),
-                y = (0, u.r)(c.A.modules.guildbar.AVATAR_SIZE);
+                L = (0, c.r)(u.A.modules.guildbar.AVATAR_SIZE);
             return (0, i.jsxs)(o.D, {
                 ...O,
-                onClick: L,
+                onClick: y,
                 className: s()(g, E.iE, { [E.wH]: C }),
                 style: { ...T, fontSize: n },
                 focusProps: { enabled: !1 },
                 children: [
                     (0, i.jsx)(d.A, { children: null != m && "" !== m ? m : (p ?? "") }),
                     null != t
-                        ? (0, i.jsx)("div", { className: s()(f(a, !1), E.q9), "aria-hidden": !0, children: t })
+                        ? (0, i.jsx)("div", { className: s()(A(a, !1), E.q9), "aria-hidden": !0, children: t })
                         : null,
                     null != I
                         ? (0, i.jsx)("img", {
                               className: E.Kk,
                               src: I,
                               alt: " ",
-                              width: y,
-                              height: y,
+                              width: L,
+                              height: L,
                               "aria-hidden": !0,
                           })
                         : null,
-                    null != h ? (0, i.jsx)("div", { className: f(a, !0), children: h }) : null,
+                    null != h ? (0, i.jsx)("div", { className: A(a, !0), children: h }) : null,
                 ],
             });
         },

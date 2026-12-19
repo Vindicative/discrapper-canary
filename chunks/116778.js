@@ -46,7 +46,7 @@ var S = s(786180),
     P = s(628284),
     k = s(285796),
     B = s(534890),
-    U = s(821609),
+    U = s(43990),
     q = s(339350),
     w = s(646514),
     O = s(95362),
@@ -62,7 +62,7 @@ var z = s(231483),
     J = s(601047),
     $ = s(273926),
     K = s(453016),
-    Y = s(792996);
+    Y = s(146587);
 let Q = function (e) {
     let { guildId: l, formFields: s, user: t, showRequirements: i = !0 } = e;
     return null == (0, d.bG)([X.default], () => t ?? X.default.getCurrentUser())
@@ -513,7 +513,7 @@ var eS = s(536637),
     e_ = s(800311),
     eD = s(999192),
     eG = s(307877),
-    eL = s(917089);
+    eL = s(139470);
 function eP(e) {
     let l,
         s,
@@ -863,7 +863,7 @@ function e7(e) {
         },
     });
 }
-function e5(e) {
+function e4(e) {
     var l;
     let { guildId: s, currentTab: t, onTabSelect: r } = e,
         [a, c] = i.useState(0),
@@ -946,15 +946,15 @@ function e5(e) {
         })
     );
 }
-var e6 = s(956972),
-    e4 = s(138298);
+var e5 = s(956972),
+    e6 = s(138298);
 function e1(e) {
     let { guildId: l } = e,
         s = (0, d.bG)([R.A], () => R.A.getGuild(l)),
         { analyticsLocations: t } = (0, m.Ay)(u.A.MEMBER_SAFETY_PAGE),
         r = (0, d.bG)([T.Ay], () => T.Ay.getGuildSidebarState(l), [l]),
         a = i.useCallback(() => {
-            e4.A.closeGuildSidebar(l);
+            e6.A.closeGuildSidebar(l);
         }, [l]),
         c = null != r;
     return null != s && c && null != r
@@ -963,7 +963,7 @@ function e1(e) {
               children: (0, n.jsx)("div", {
                   className: eZ.__invalid_sidebarContainer,
                   style: { width: 480 },
-                  children: (0, n.jsx)(e6.default, {
+                  children: (0, n.jsx)(e5.default, {
                       userId: r.details.userId,
                       guildId: r.details.guildId,
                       onClose: a,
@@ -972,9 +972,9 @@ function e1(e) {
           })
         : null;
 }
-var e9 = s(176803),
-    e3 = s(156150),
-    e8 = s(164636),
+var e3 = s(176803),
+    e8 = s(156150),
+    e9 = s(164636),
     e2 = s(717421),
     le = s(811977),
     ll = s(406318),
@@ -985,16 +985,16 @@ var e9 = s(176803),
 function lr(e) {
     let { guild: l } = e,
         s = (0, le.Ms)(l.id),
-        t = (0, e2.z)({ height: 3 * !!s, config: e3.config.stiff });
+        t = (0, e2.z)({ height: 3 * !!s, config: e8.config.stiff });
     return (0, n.jsx)("div", {
         className: eD.NQ,
-        children: (0, n.jsx)(e3.animated.div, { className: eD.b0, style: t }),
+        children: (0, n.jsx)(e8.animated.div, { className: eD.b0, style: t }),
     });
 }
 function la(e) {
     let { guild: l, className: s, onPageChange: t, onMemberSelect: r } = e,
         d = l.id,
-        c = (0, e8.bG)([ll.A], () => ll.A.getEstimatedMemberSearchCountByGuildId(d), [d]),
+        c = (0, e9.bG)([ll.A], () => ll.A.getEstimatedMemberSearchCountByGuildId(d), [d]),
         u = (0, le.Ms)(d),
         m = (0, le.Wl)(d),
         x = i.useCallback(
@@ -1042,7 +1042,7 @@ function lo(e) {
             children: [
                 (0, n.jsx)(v.A.Icon, { icon: c.GroupIcon, "aria-hidden": !0 }),
                 (0, n.jsx)(v.A.Title, { children: a }),
-                i && (0, n.jsx)(e5, { guildId: l.id, currentTab: s, onTabSelect: t }),
+                i && (0, n.jsx)(e4, { guildId: l.id, currentTab: s, onTabSelect: t }),
             ],
         })
     );
@@ -1111,7 +1111,7 @@ function lu(e) {
                                             : (0, n.jsx)(ew, { guildId: c.id, currentTab: t }),
                               }),
                           }),
-                          (0, n.jsx)(e9.A, { guildId: c.id }),
+                          (0, n.jsx)(e3.A, { guildId: c.id }),
                       ],
                   }),
                   y &&

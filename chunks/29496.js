@@ -1,55 +1,55 @@
-var l = t(435558),
-    s = t(855986),
-    a = t(73153),
-    i = t(385113);
-let r = new Map();
+var i = n(435558),
+    r = n(855986),
+    a = n(73153),
+    s = n(385113);
+let l = new Map();
 function o(e) {
-    let n = !1;
+    let t = !1;
     return (
-        Object.entries((0, l.groupBy)(e, (e) => e.application_id))
+        Object.entries((0, i.groupBy)(e, (e) => e.application_id))
             .map((e) => {
-                let [n, t] = e;
+                let [t, n] = e;
                 return [
-                    n,
-                    t
+                    t,
+                    n
                         .flatMap((e) => e.resolved_assets ?? [])
                         .filter((e) => {
-                            let t;
-                            return null == (t = r.get(n)?.[e.key]) || new Date(e.updated_at) > new Date(t.updated_at);
+                            let n;
+                            return null == (n = l.get(t)?.[e.key]) || new Date(e.updated_at) > new Date(n.updated_at);
                         }),
                 ];
             })
             .filter((e) => {
-                let [n, t] = e;
-                return t.length > 0;
+                let [t, n] = e;
+                return n.length > 0;
             })
             .forEach((e) => {
-                let [t, l] = e;
-                return ((n = !0), r.set(t, { ...r.get(t), ...Object.fromEntries(l.map((e) => [e.key, e])) }));
+                let [n, i] = e;
+                return ((t = !0), l.set(n, { ...l.get(n), ...Object.fromEntries(i.map((e) => [e.key, e])) }));
             }),
-        n
+        t
     );
 }
-function u(e) {
+function d(e) {
     return o(Object.values(e.configs).flat());
 }
-class c extends s.Ay.Store {
+class u extends r.Ay.Store {
     static displayName = "ApplicationAssetsV2Store";
     initialize() {
-        (this.waitFor(i.A), o(Object.values(i.A.getAllConfigsByApplication()).flat()));
+        (this.waitFor(s.A), o(Object.values(s.A.getAllConfigsByApplication()).flat()));
     }
     getAssets(e) {
-        return r.get(e);
+        return l.get(e);
     }
 }
-let d = new c(a.h, {
+let c = new u(a.h, {
     LOGOUT: function () {
-        r.clear();
+        l.clear();
     },
     APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (e) {
         return o(e.configs);
     },
-    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: u,
-    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: u,
+    APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: d,
+    APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: d,
 });
-t.d(n, {}, { A: d });
+n.d(t, {}, { A: c });

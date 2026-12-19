@@ -5,18 +5,18 @@ var i = n(439372),
     l = n(531685),
     o = n(365971),
     d = n(777334),
-    c = n(41984),
-    u = n(861862),
+    u = n(41984),
+    c = n(861862),
     _ = n(887287),
     E = n(392164);
-let A = new r.A("OverlayWindowRAFManager"),
-    f = window.requestAnimationFrame.bind(window),
+let f = new r.A("OverlayWindowRAFManager"),
+    A = window.requestAnimationFrame.bind(window),
     h = window.cancelAnimationFrame.bind(window),
-    I = new Set([c.Ue.OutOfProcess, c.Ue.OutOfProcessLimitedInteraction]),
-    p = new Set([c.AR.OVERLAY_CRASHED, c.AR.OVERLAY_CRASHED_DISABLED]);
+    I = new Set([u.Ue.OutOfProcess, u.Ue.OutOfProcessLimitedInteraction]),
+    p = new Set([u.AR.OVERLAY_CRASHED, u.AR.OVERLAY_CRASHED_DISABLED]);
 function m(e) {
-    for (let t of Object.values(u.default.getTrackedGames()))
-        if (!(!I.has(t.overlayMethod) || p.has(t.state)) && (!e || t.state === c.AR.OVERLAY_RENDERING)) return !0;
+    for (let t of Object.values(c.default.getTrackedGames()))
+        if (!(!I.has(t.overlayMethod) || p.has(t.state)) && (!e || t.state === u.AR.OVERLAY_RENDERING)) return !0;
     return !1;
 }
 let g = null,
@@ -29,36 +29,36 @@ function R(e, t) {
     let n = O.get(e);
     null != n && (O.delete(e), n.callback(t));
 }
-function L(e) {
+function y(e) {
     if (null == e.overlayFrameId) return;
     let t = e.overlayWindow?.deref();
     if (null != t)
         try {
             t.cancelAnimationFrame(e.overlayFrameId);
         } catch (e) {
-            A.warn("Unable to cancel overlay RAF callback", e);
+            f.warn("Unable to cancel overlay RAF callback", e);
         }
 }
-function y(e) {
+function L(e) {
     if (null == e) return;
     let t = O.get(e);
-    null == t ? h(e) : (O.delete(e), L(t), null != t.mainFrameId && h(t.mainFrameId));
+    null == t ? h(e) : (O.delete(e), y(t), null != t.mainFrameId && h(t.mainFrameId));
 }
-function D(e, t, n) {
+function b(e, t, n) {
     let i = n.performance.timeOrigin - performance.timeOrigin;
     ((t.overlayWindow = new WeakRef(n)),
         (t.overlayFrameId = n.requestAnimationFrame((t) => R(e, t + i))),
         (t.mainFrameId = null));
 }
-function b(e, t) {
+function D(e, t) {
     let n = C--,
         i = { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: null };
-    return (D(n, i, t), O.set(n, i), n);
+    return (b(n, i, t), O.set(n, i), n);
 }
 function v(e) {
-    if (!N) return f(e);
+    if (!N) return A(e);
     let t = C--;
-    return (O.set(t, { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: f((e) => R(t, e)) }), t);
+    return (O.set(t, { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: A((e) => R(t, e)) }), t);
 }
 function P() {
     let e = s.A.getWindow(E.f);
@@ -68,30 +68,30 @@ function M(e) {
     try {
         let t = P();
         if (null == t) return ((g = "OverlayNotAvailable"), v(e));
-        if (N && !l.A.isVisible()) return ((g = "MainWindowHidden"), b(e, t));
+        if (N && !l.A.isVisible()) return ((g = "MainWindowHidden"), D(e, t));
         if (!S) return ((g = "MainWindowFocused"), v(e));
         if (!m(!0)) return ((g = "NoOverlayRendering"), v(e));
         let n = null !== _.A.getFocusedRunningGame(),
             i = l.A.isFocused((0, o.Q2)(t));
-        if ((l.A.isFocused() && A.error("Main window is reported as focused when it should not be!"), n || i))
-            return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), b(e, t));
+        if ((l.A.isFocused() && f.error("Main window is reported as focused when it should not be!"), n || i))
+            return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), D(e, t));
     } catch (e) {
-        (A.error("RAF redirect failed, falling back to original. Cause:", e),
-            (0, d.pj)(e, u.default.getOverlayMethod(_.A.getTargetPID())));
+        (f.error("RAF redirect failed, falling back to original. Cause:", e),
+            (0, d.pj)(e, c.default.getOverlayMethod(_.A.getTargetPID())));
     }
     return ((g = "None"), v(e));
 }
 function U() {
     ((N = (0, a.ZT)("overlay_window_raf_manager")),
         (window.requestAnimationFrame = M),
-        (window.cancelAnimationFrame = y));
+        (window.cancelAnimationFrame = L));
 }
 function w() {
     return !l.A.isFocused() || !l.A.isVisible();
 }
 function G() {
     O.forEach((e, t) => {
-        null != e.overlayFrameId && (L(e), (e.overlayFrameId = null), (e.mainFrameId = f((e) => R(t, e))));
+        null != e.overlayFrameId && (y(e), (e.overlayFrameId = null), (e.mainFrameId = A((e) => R(t, e))));
     });
 }
 function x() {
@@ -99,7 +99,7 @@ function x() {
     let e = P();
     null != e &&
         O.forEach((t, n) => {
-            null != t.mainFrameId && (h(t.mainFrameId), D(n, t, e));
+            null != t.mainFrameId && (h(t.mainFrameId), b(n, t, e));
         });
 }
 function k(e) {
@@ -112,7 +112,7 @@ class F extends i.A {
         k(w());
     }
     _terminate() {
-        ((window.requestAnimationFrame = f), G());
+        ((window.requestAnimationFrame = A), G());
     }
     getLastRAFCallbackReason() {
         return g;
@@ -120,10 +120,10 @@ class F extends i.A {
     handleUpdateOverlayMethod() {
         if (!__OVERLAY__) {
             if (!T && !m(!1)) {
-                ((window.requestAnimationFrame = f), (g = "NoOverlayRendering"), G());
+                ((window.requestAnimationFrame = A), (g = "NoOverlayRendering"), G());
                 return;
             }
-            (A.info("Patching window RAF to use overlay window"), U(), x());
+            (f.info("Patching window RAF to use overlay window"), U(), x());
         }
     }
     handleWindowStateChage() {
@@ -131,7 +131,7 @@ class F extends i.A {
     }
     handleOverlayRenderDebugMode(e) {
         let { enabled: t, mode: n } = e;
-        n === c.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = f), G()));
+        n === u.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = A), G()));
     }
     actions = {
         OVERLAY_UPDATE_OVERLAY_METHOD: this.handleUpdateOverlayMethod,

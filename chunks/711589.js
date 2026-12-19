@@ -1,40 +1,40 @@
 var i = n(855986),
-    l = n(616356),
-    s = n(46653),
-    a = n(734057),
-    r = n(279250),
-    c = n(652215),
-    d = n(792996);
+    r = n(616356),
+    a = n(46653),
+    s = n(734057),
+    l = n(279250),
+    o = n(652215),
+    d = n(146587);
 n.d(
     t,
     {},
     {
         K: function (e) {
             let t = e?.channelId,
-                n = (0, i.bG)([a.A], () => a.A.getChannel(t), [t]),
-                [o, u] = (0, r.zP)(n),
-                { activeStream: m, isOwnStream: h } = (0, i.cf)(
-                    [l.A, s.default],
+                n = (0, i.bG)([s.A], () => s.A.getChannel(t), [t]),
+                [u, c] = (0, l.zP)(n),
+                { activeStream: _, isOwnStream: E } = (0, i.cf)(
+                    [r.A, a.default],
                     () => ({
-                        activeStream: l.A.getActiveStreamForApplicationStream(e),
-                        isOwnStream: null != e && e.ownerId === s.default.getId(),
+                        activeStream: r.A.getActiveStreamForApplicationStream(e),
+                        isOwnStream: null != e && e.ownerId === a.default.getId(),
                     }),
                     [e],
                 ),
-                A = null != m && m.state !== c.XYD.ENDED;
+                f = null != _ && _.state !== o.XYD.ENDED;
             return {
                 ...(function (e, t, n) {
                     let i =
                         null != n
                             ? (function (e) {
                                   switch (e) {
-                                      case r.OT.REMOTE_MODE:
+                                      case l.OT.REMOTE_MODE:
                                           return d.intl.string(d.t["1i3tSY"]);
-                                      case r.OT.CHANNEL_FULL:
+                                      case l.OT.CHANNEL_FULL:
                                           return d.intl.string(d.t.elyVbv);
-                                      case r.OT.NO_PERMISSION:
+                                      case l.OT.NO_PERMISSION:
                                           return d.intl.string(d.t.pgUTZC);
-                                      case r.OT.AGE_RESTRICTED:
+                                      case l.OT.AGE_RESTRICTED:
                                           return d.intl.string(d.t.b5FqhF);
                                   }
                               })(n)
@@ -43,11 +43,11 @@ n.d(
                         let t = e ? d.intl.string(d.t.XvBdeT) : d.intl.string(d.t["JH1SJ+"]);
                         return { actionString: t, actionAriaLabel: null != i ? `${t}: ${i}` : `${t}` };
                     }
-                    let l = d.intl.string(d.t["7Xq/nV"]);
-                    return { actionString: i ?? l, actionAriaLabel: `${l}: ${i ?? d.intl.string(d.t["9C444m"])}` };
-                })(h, A, u),
-                canWatch: o,
-                isWatching: A,
+                    let r = d.intl.string(d.t["7Xq/nV"]);
+                    return { actionString: i ?? r, actionAriaLabel: `${r}: ${i ?? d.intl.string(d.t["9C444m"])}` };
+                })(E, f, c),
+                canWatch: u,
+                isWatching: f,
                 channel: n,
             };
         },

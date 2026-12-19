@@ -6,13 +6,13 @@ var i = n(284009),
     l = n(803805),
     o = n(873298),
     d = n(506774),
-    c = n(73153),
-    u = n(626584),
+    u = n(73153),
+    c = n(626584),
     _ = n(256787),
     E = n(129230),
-    A = n(927813);
+    f = n(927813);
 n(536194);
-var f = n(460288),
+var A = n(460288),
     h = n(405892),
     I = n(617617),
     p = n(159201),
@@ -21,10 +21,10 @@ var f = n(460288),
     T = n(652215);
 let S = "UserSettingsProtoLastWriteTimes";
 (Date.now(),
-    c.h.subscribe("CONNECTION_OPEN", () => {
+    u.h.subscribe("CONNECTION_OPEN", () => {
         Date.now();
     }),
-    c.h.subscribe("CONNECTION_CLOSED", () => {
+    u.h.subscribe("CONNECTION_CLOSED", () => {
         Date.now();
     }),
     "u" > typeof document &&
@@ -36,7 +36,7 @@ class N {
     beforeSendCallbacks = [];
     lastSendTime = 0;
     constructor(e, t) {
-        ((this.ProtoClass = e), (this.type = t), (this.logger = new u.A(this.ProtoClass.typeName)));
+        ((this.ProtoClass = e), (this.type = t), (this.logger = new c.A(this.ProtoClass.typeName)));
     }
     getEditInfo() {
         return I.A.getFullState()[this.type];
@@ -51,7 +51,7 @@ class N {
             s = (0, p.a)(a, t, r, this.ProtoClass, e);
         null != s &&
             (__OVERLAY__
-                ? c.h.dispatch({
+                ? u.h.dispatch({
                       type: "USER_SETTINGS_PROTO_ENQUEUE_UPDATE",
                       settings: { type: this.type, proto: s },
                       delaySeconds: n,
@@ -76,7 +76,7 @@ class N {
                 "Cannot edit user settings proto because we have not yet loaded the stored version from the DB",
             );
         !1 !== t.dispatch &&
-            c.h.dispatch({
+            u.h.dispatch({
                 type: "USER_SETTINGS_PROTO_UPDATE",
                 settings: { type: this.type, proto: e },
                 partial: !0,
@@ -90,8 +90,8 @@ class N {
                 (clearTimeout(i.timeout), (i.timeout = void 0)),
             null == i.timeout)
         ) {
-            let e = a * A.A.Millis.SECOND;
-            (t.jitter && (e += Math.floor(Math.random() * Math.min(e, 30 * A.A.Millis.SECOND))),
+            let e = a * f.A.Millis.SECOND;
+            (t.jitter && (e += Math.floor(Math.random() * Math.min(e, 30 * f.A.Millis.SECOND))),
                 this.logger.log("Scheduling save from markDirty"),
                 (i.timeout = setTimeout(this.persistChanges, e)),
                 (i.timeoutDelay = a));
@@ -127,7 +127,7 @@ class N {
                 this.getEditInfo().editInfo.cleanupFuncs.forEach((e) => e()));
             let i = (0, m.ii)(this.ProtoClass, n.settings);
             if (null == i) return;
-            c.h.dispatch({
+            u.h.dispatch({
                 type: "USER_SETTINGS_PROTO_UPDATE",
                 settings: { proto: i, type: this.type },
                 resetEditInfo: !0,
@@ -139,7 +139,7 @@ class N {
                 this.logger.log("Rate limited, scheduling retry");
                 let t = parseInt(e.headers["retry-after"]);
                 isNaN(t) && (t = 60);
-                let n = setTimeout(this.persistChanges, Math.min(30 * A.A.Millis.SECOND, t * A.A.Millis.SECOND));
+                let n = setTimeout(this.persistChanges, Math.min(30 * f.A.Millis.SECOND, t * f.A.Millis.SECOND));
                 this.dispatchChanges({ rateLimited: !0, timeout: n });
             } else if (400 === e.status && e.body?.code === T.t02.INVALID_USER_SETTINGS_DATA)
                 throw (
@@ -157,7 +157,7 @@ class N {
         }
     };
     dispatchChanges(e) {
-        c.h.dispatch({ type: "USER_SETTINGS_PROTO_UPDATE_EDIT_INFO", settings: { changes: e, type: this.type } });
+        u.h.dispatch({ type: "USER_SETTINGS_PROTO_UPDATE_EDIT_INFO", settings: { changes: e, type: this.type } });
     }
     saveLastSendTime() {
         let e = d.w.get(S) ?? {};
@@ -168,7 +168,7 @@ class N {
     }
     async loadIfNecessary(e) {
         if (__OVERLAY__)
-            return void c.h.dispatch({ type: "USER_SETTINGS_PROTO_LOAD_IF_NECESSARY", settingsType: this.type });
+            return void u.h.dispatch({ type: "USER_SETTINGS_PROTO_LOAD_IF_NECESSARY", settingsType: this.type });
         let { editInfo: t } = this.getEditInfo();
         if (e || (!t.loaded && !t.loading)) {
             (this.logger.log("Loading proto"), this.dispatchChanges({ loading: !0 }));
@@ -181,7 +181,7 @@ class N {
                 let i = h.A[this.type],
                     { proto: r, isDirty: s, cleanupFuncs: l } = (0, m.vI)(n, i);
                 return (
-                    await c.h.dispatch({
+                    await u.h.dispatch({
                         type: "USER_SETTINGS_PROTO_UPDATE",
                         settings: { type: this.type, proto: n },
                         resetEditInfo: s || e,
@@ -224,11 +224,11 @@ class N {
 let C = new N(o.nT, g.oD.PRELOADED_USER_SETTINGS),
     O = new N(l.aw, g.oD.FRECENCY_AND_FAVORITES_SETTINGS),
     R = { [g.oD.PRELOADED_USER_SETTINGS]: C, [g.oD.FRECENCY_AND_FAVORITES_SETTINGS]: O };
-function L(e, t, n) {
+function y(e, t, n) {
     return C.updateAsync("guilds", (n) => (0, m.$o)(n, e, t), n);
 }
-function y(e, t) {
-    return L(
+function L(e, t) {
+    return y(
         e,
         (e) => {
             e.guildThemeSourcePreference = t;
@@ -236,7 +236,7 @@ function y(e, t) {
         g.Sb.INFREQUENT_USER_ACTION,
     );
 }
-async function D(e, t) {
+async function b(e, t) {
     return await C.updateAsync(
         "userContent",
         (n) => {
@@ -249,7 +249,7 @@ n.d(
     t,
     { Sb: () => g.Sb },
     {
-        $w: D,
+        $w: b,
         D1: async function () {
             let { getDismissedRecurringDismissibleContentState: e } = await Promise.resolve().then(n.bind(n, 543862));
             return C.updateAsync(
@@ -257,7 +257,7 @@ n.d(
                 (t) => {
                     let n = new Uint8Array();
                     for (let i of _.zd)
-                        (0, _.Zm)(i) ? (t.recurringDismissibleContentStates[i] = e(i)) : (n = (0, f.Vf)(n, i));
+                        (0, _.Zm)(i) ? (t.recurringDismissibleContentStates[i] = e(i)) : (n = (0, A.Vf)(n, i));
                     t.dismissedContents = n;
                 },
                 g.Sb.INFREQUENT_USER_ACTION,
@@ -275,12 +275,12 @@ n.d(
             );
         },
         Sh: function (e) {
-            return y(e, o.tI.UNSPECIFIED);
+            return L(e, o.tI.UNSPECIFIED);
         },
-        TG: L,
-        XW: y,
+        TG: y,
+        XW: L,
         _N: function (e) {
-            return D(e, {
+            return b(e, {
                 lastDismissedVersion: 0,
                 lastDismissedAtMs: "0",
                 lastDismissedObjectId: "0",
@@ -290,7 +290,7 @@ n.d(
         bW: O,
         cE: function () {},
         ji: function (e, t, n, i) {
-            return L(e, (e) => (0, m.VB)(e, t, n), i);
+            return y(e, (e) => (0, m.VB)(e, t, n), i);
         },
         nT: function () {
             return C.updateAsync(
@@ -308,15 +308,15 @@ n.d(
                 (t = e),
                 I.A.hasLoaded(g.oD.PRELOADED_USER_SETTINGS) ||
                     ((n = t),
-                    (null != (i = I.A.settings.userContent?.dismissedContents) && (0, f.c0)(i, n)) ||
+                    (null != (i = I.A.settings.userContent?.dismissedContents) && (0, A.c0)(i, n)) ||
                         E.default.track(T.HAw.DISMISSIBLE_CONTENT_DISMISSED_BEFORE_CONNECTION_OPEN, {
                             content_type: s.M[t],
                         })),
                 C.updateAsync(
                     "userContent",
                     (t) => {
-                        if ((0, f.c0)(t.dismissedContents, e)) return !1;
-                        t.dismissedContents = (0, f.Vf)(t.dismissedContents, e);
+                        if ((0, A.c0)(t.dismissedContents, e)) return !1;
+                        t.dismissedContents = (0, A.Vf)(t.dismissedContents, e);
                     },
                     g.Sb.INFREQUENT_USER_ACTION,
                 )
@@ -327,14 +327,14 @@ n.d(
             return C.updateAsync(
                 "userContent",
                 (t) => {
-                    if (!(0, f.c0)(t.dismissedContents, e)) return !1;
-                    t.dismissedContents = (0, f.We)(t.dismissedContents, e);
+                    if (!(0, A.c0)(t.dismissedContents, e)) return !1;
+                    t.dismissedContents = (0, A.We)(t.dismissedContents, e);
                 },
                 g.Sb.INFREQUENT_USER_ACTION,
             );
         },
         xs: async function (e, t, n) {
-            return await L(
+            return await y(
                 t,
                 (t) => {
                     t.guildDismissibleContentStates[e] = { ...t.guildDismissibleContentStates[e], ...n };

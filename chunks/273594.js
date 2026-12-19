@@ -15,8 +15,8 @@ var i = n(477900),
     j = n(643210),
     g = n(648127),
     b = n(372795),
-    v = n(191850),
-    C = n(792996),
+    v = n(817784),
+    C = n(146587),
     E = n(606128),
     N = n(135422);
 function k(e) {
@@ -136,7 +136,7 @@ n.d(
                     onClose: n,
                     "aria-label": C.intl.string(v.default.sGsShB),
                     children: (0, i.jsxs)("div", {
-                        className: t()(N.lJ, E.T),
+                        className: t()(N.lJ, E.TU),
                         children: [
                             (0, i.jsxs)("header", {
                                 className: N.wx,

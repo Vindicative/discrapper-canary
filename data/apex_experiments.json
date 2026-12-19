@@ -56,22 +56,6 @@
     }
   },
   {
-    "name": "2025-08-browser-hevc",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "user",
     "name": "2025-08-voice-user-affinity",
     "defaultConfig": {
@@ -263,22 +247,6 @@
   {
     "kind": "user",
     "name": "2025-10-mana-date-inputs",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "kind": "user",
-    "name": "2025-11-age-verification-expressive-everywhere",
     "defaultConfig": {
       "enabled": false
     },
@@ -633,22 +601,6 @@
     }
   },
   {
-    "name": "2026-02-expiring-powerup-coachmark",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-02-friends-list",
     "kind": "user",
     "defaultConfig": {
@@ -894,22 +846,6 @@
     }
   },
   {
-    "kind": "user",
-    "name": "2026-03-age-verification-google-wallet",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-03-app-guild-validation",
     "kind": "guild",
     "defaultConfig": {
@@ -1133,28 +1069,6 @@
       "2": {
         "enabled": true,
         "variant": 2
-      }
-    }
-  },
-  {
-    "name": "2026-03-new-server-boost-system-messages",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "showCta": true
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "showCta": true
-      },
-      "2": {
-        "enabled": true,
-        "showCta": false
       }
     }
   },
@@ -1756,46 +1670,6 @@
     }
   },
   {
-    "name": "2026-05-quest-home-tile-redesign",
-    "kind": "user",
-    "defaultConfig": {
-      "useNewLayoutWithSearch": false,
-      "useNewTile": false,
-      "useNewFeaturedTiles": false,
-      "ctaOnHover": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "useNewLayoutWithSearch": true,
-        "useNewTile": false,
-        "useNewFeaturedTiles": false,
-        "ctaOnHover": false
-      },
-      "2": {
-        "useNewLayoutWithSearch": true,
-        "useNewTile": true,
-        "useNewFeaturedTiles": true,
-        "ctaOnHover": true
-      },
-      "3": {
-        "useNewLayoutWithSearch": true,
-        "useNewTile": true,
-        "useNewFeaturedTiles": false,
-        "ctaOnHover": true
-      },
-      "4": {
-        "useNewLayoutWithSearch": true,
-        "useNewTile": true,
-        "useNewFeaturedTiles": true,
-        "ctaOnHover": false
-      }
-    }
-  },
-  {
     "name": "2026-05-screenshare-picker-wgc",
     "kind": "user",
     "defaultConfig": {
@@ -2096,46 +1970,6 @@
   },
   {
     "kind": "guild",
-    "name": "2026-06-server-theme-apex-shadow",
-    "defaultConfig": {
-      "enabled": false,
-      "inExperiment": false,
-      "gatesApex": false,
-      "rollbackEnabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "inExperiment": true,
-        "gatesApex": false,
-        "rollbackEnabled": false
-      },
-      "2": {
-        "enabled": false,
-        "inExperiment": true,
-        "gatesApex": true,
-        "rollbackEnabled": false
-      },
-      "3": {
-        "enabled": true,
-        "inExperiment": true,
-        "gatesApex": true,
-        "rollbackEnabled": false
-      },
-      "4": {
-        "enabled": true,
-        "inExperiment": true,
-        "gatesApex": true,
-        "rollbackEnabled": true
-      }
-    }
-  },
-  {
-    "kind": "guild",
     "name": "2026-06-topical-navigation-guild",
     "defaultConfig": {
       "enabled": false
@@ -2331,51 +2165,6 @@
     }
   },
   {
-    "name": "2026-07-desktop-channel-tabs",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "newTabExperience": "popout"
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "newTabExperience": "popout"
-      },
-      "2": {
-        "enabled": true,
-        "newTabExperience": "friends"
-      },
-      "3": {
-        "enabled": true,
-        "newTabExperience": "quickswitcher"
-      }
-    }
-  },
-  {
-    "kind": "user",
-    "name": "2026-07-expressive-modal-v2",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      },
-      "2": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-07-ios-attribution",
     "kind": "user",
     "defaultConfig": {
@@ -2469,18 +2258,6 @@
       "1": {
         "enabled": true
       }
-    }
-  },
-  {
-    "name": "2026-07-premium-group-expansion-announcement",
-    "kind": "user",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
     }
   },
   {
@@ -2758,86 +2535,6 @@
     }
   },
   {
-    "name": "2026-08-badge-management",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "tenureBadgeHideable": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "tenureBadgeHideable": true
-      },
-      "2": {
-        "enabled": true,
-        "tenureBadgeHideable": false
-      }
-    }
-  },
-  {
-    "name": "2026-08-bounties-mobile-quest-bar",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "illustration": null,
-      "ctrVariant": 0,
-      "hapticFeedbackOnRewardEarnedEnabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "illustration": "illustration1",
-        "ctrVariant": 0,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "2": {
-        "enabled": true,
-        "illustration": "illustration2",
-        "ctrVariant": 0,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "3": {
-        "enabled": true,
-        "illustration": "illustration3",
-        "ctrVariant": 0,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "4": {
-        "enabled": true,
-        "illustration": null,
-        "ctrVariant": 2,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "5": {
-        "enabled": true,
-        "illustration": null,
-        "ctrVariant": 3,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "6": {
-        "enabled": true,
-        "illustration": null,
-        "ctrVariant": 1,
-        "hapticFeedbackOnRewardEarnedEnabled": false
-      },
-      "7": {
-        "enabled": true,
-        "illustration": null,
-        "ctrVariant": 0,
-        "hapticFeedbackOnRewardEarnedEnabled": true
-      }
-    }
-  },
-  {
     "name": "2026-08-dcf-new-user-cooldown",
     "kind": "user",
     "defaultConfig": {
@@ -2956,57 +2653,6 @@
     }
   },
   {
-    "name": "2026-08-no-fill-logging",
-    "kind": "user",
-    "defaultConfig": {
-      "enableNoFill": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enableNoFill": false
-      },
-      "2": {
-        "enableNoFill": true
-      }
-    }
-  },
-  {
-    "name": "2026-08-profile-embed-rendering",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-08-profile-embed-share-button",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-08-rive-web-perf",
     "kind": "user",
     "defaultConfig": {
@@ -3040,22 +2686,6 @@
   },
   {
     "name": "2026-08-social-layer-storefront-mobile-embed",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-08-split-payments",
     "kind": "user",
     "defaultConfig": {
       "enabled": false
@@ -3169,28 +2799,6 @@
       },
       "1": {
         "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-09-a11y-chassis-target-size",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "rtcLargerTarget": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "rtcLargerTarget": false
-      },
-      "2": {
-        "enabled": true,
-        "rtcLargerTarget": true
       }
     }
   },
@@ -3419,38 +3027,6 @@
     }
   },
   {
-    "name": "2026-09-game-search-row",
-    "kind": "user",
-    "defaultConfig": {
-      "extraChromeEnabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "extraChromeEnabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-09-gifting-badge-coachmark-audience",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "guild",
     "name": "2026-09-guild-spaces",
     "defaultConfig": {
@@ -3462,6 +3038,9 @@
         "variant": 0
       },
       "1": {
+        "enabled": true
+      },
+      "2": {
         "enabled": true
       }
     }
@@ -3486,8 +3065,7 @@
     "kind": "user",
     "name": "2026-09-hexagon-campaign-client",
     "defaultConfig": {
-      "enabled": false,
-      "questHomeRedirect": false
+      "enabled": false
     },
     "variations": {
       "0": {
@@ -3495,12 +3073,10 @@
         "variant": 0
       },
       "1": {
-        "enabled": true,
-        "questHomeRedirect": true
+        "enabled": true
       },
       "2": {
-        "enabled": true,
-        "questHomeRedirect": false
+        "enabled": true
       }
     }
   },
@@ -3652,22 +3228,6 @@
     }
   },
   {
-    "kind": "guild",
-    "name": "2026-09-mobile-request-to-stream",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-09-multi-sku-embed-rendering",
     "kind": "user",
     "defaultConfig": {
@@ -3789,18 +3349,6 @@
     }
   },
   {
-    "name": "2026-09-referral-profile-contextual-menu-upsell",
-    "kind": "user",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
-    }
-  },
-  {
     "kind": "installation",
     "name": "2026-09-registration-email-opt-in-copy",
     "defaultConfig": {
@@ -3880,25 +3428,6 @@
       },
       "1": {
         "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-09-server-tooltip-notification-context",
-    "kind": "user",
-    "defaultConfig": {
-      "mode": "disabled"
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "mode": "latest"
-      },
-      "2": {
-        "mode": "mentions_first"
       }
     }
   },
@@ -4017,31 +3546,6 @@
     }
   },
   {
-    "kind": "user",
-    "name": "2026-09-soundboard-quick-action",
-    "defaultConfig": {
-      "enabled": false,
-      "showQuickAccess": false,
-      "showOnRTCHover": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "showQuickAccess": true,
-        "showOnRTCHover": true
-      },
-      "2": {
-        "enabled": true,
-        "showQuickAccess": false,
-        "showOnRTCHover": true
-      }
-    }
-  },
-  {
     "name": "2026-09-try-display-name-style",
     "kind": "user",
     "defaultConfig": {
@@ -4133,22 +3637,6 @@
   {
     "kind": "user",
     "name": "2026-09-youtube-3p",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "kind": "user",
-    "name": "2026-09-youtube-3p-nagbar",
     "defaultConfig": {
       "enabled": false
     },
@@ -4342,8 +3830,8 @@
     }
   },
   {
-    "name": "2026-10-cod-relink",
     "kind": "user",
+    "name": "2026-10-clips-drag-and-drop",
     "defaultConfig": {
       "enabled": false
     },
@@ -4422,22 +3910,6 @@
     }
   },
   {
-    "name": "2026-10-collectibles-interactive-jumble-bar",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "name": "2026-10-collectibles-marketing-client-cache",
     "kind": "user",
     "defaultConfig": {
@@ -4485,11 +3957,10 @@
     }
   },
   {
-    "name": "2026-10-collectibles-upgraded-search",
+    "name": "2026-10-composer-character-limit-overflow",
     "kind": "user",
     "defaultConfig": {
-      "enabled": false,
-      "searchBarWidthPx": null
+      "enabled": false
     },
     "variations": {
       "0": {
@@ -4497,8 +3968,23 @@
         "variant": 0
       },
       "1": {
-        "enabled": true,
-        "searchBarWidthPx": null
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-10-conjure-clips-library",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
       }
     }
   },
@@ -4518,22 +4004,6 @@
       },
       "2": {
         "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-10-contextual-referrals-gdm-member-list",
-    "kind": "user",
-    "defaultConfig": {
-      "showEmbed": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "showEmbed": true
       }
     }
   },
@@ -4650,6 +4120,22 @@
     }
   },
   {
+    "name": "2026-10-dm-gift-back-button",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-10-e2e-latency-measurement",
     "kind": "user",
     "defaultConfig": {
@@ -4732,28 +4218,19 @@
     }
   },
   {
+    "name": "2026-10-favorite-gif-categories",
     "kind": "user",
-    "name": "2026-10-fix-soundboard-muting-iconography",
-    "defaultConfig": false,
+    "defaultConfig": {
+      "enabled": false
+    },
     "variations": {
       "0": {
         "enabled": false,
         "variant": 0
       },
-      "1": true
-    }
-  },
-  {
-    "name": "2026-10-fractional-nitro-pricing",
-    "kind": "user",
-    "defaultConfig": null,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": 2800,
-      "2": 4200
+      "1": {
+        "enabled": true
+      }
     }
   },
   {
@@ -4897,44 +4374,6 @@
     }
   },
   {
-    "name": "2026-10-macaron",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false,
-      "phase": 0
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true,
-        "phase": 1
-      },
-      "2": {
-        "enabled": true,
-        "phase": 2
-      }
-    }
-  },
-  {
-    "name": "2026-10-macaron-non-sub-marketing",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "user",
     "name": "2026-10-mana-badge-refresh",
     "defaultConfig": {
@@ -4951,39 +4390,7 @@
     }
   },
   {
-    "name": "2026-10-meta-quest-app-upsell-coachmark",
-    "kind": "user",
-    "defaultConfig": {
-      "showCoachmark": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "showCoachmark": true
-      }
-    }
-  },
-  {
     "name": "2026-10-native-markdown-setting",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-10-nitro-home-badge-directory",
     "kind": "user",
     "defaultConfig": {
       "enabled": false
@@ -5027,6 +4434,22 @@
       },
       "1": {
         "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-10-open-in-favorites-guild",
+    "defaultConfig": {
+      "openInFavoritesGuild": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "openInFavoritesGuild": true
       }
     }
   },
@@ -5165,8 +4588,19 @@
     }
   },
   {
-    "name": "2026-10-profile-nitro-upsell-refresh",
+    "name": "2026-10-profile-read-state",
     "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
+    }
+  },
+  {
+    "name": "2026-10-request-to-stream-non-games",
+    "kind": "guild",
     "defaultConfig": {
       "enabled": false
     },
@@ -5181,19 +4615,8 @@
     }
   },
   {
-    "name": "2026-10-profile-read-state",
+    "name": "2026-10-restore-first-unread-recovery",
     "kind": "user",
-    "defaultConfig": null,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      }
-    }
-  },
-  {
-    "name": "2026-10-request-to-stream-non-games",
-    "kind": "guild",
     "defaultConfig": {
       "enabled": false
     },
@@ -5372,22 +4795,6 @@
     }
   },
   {
-    "kind": "user",
-    "name": "2026-10-soundboard-new-sounds-badge",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "guild",
     "name": "2026-10-stage-unified-call",
     "defaultConfig": {
@@ -5420,8 +4827,8 @@
     }
   },
   {
-    "name": "2026-10-user-profile-widget-suggestions",
     "kind": "user",
+    "name": "2026-10-timestamp-editor",
     "defaultConfig": {
       "enabled": false
     },
@@ -5431,12 +4838,7 @@
         "variant": 0
       },
       "1": {
-        "enabled": true,
-        "suggestionsLocation": "below"
-      },
-      "2": {
-        "enabled": true,
-        "suggestionsLocation": "above"
+        "enabled": true
       }
     }
   },
@@ -5618,7 +5020,7 @@
     "name": "2026-11-build-a-bear-images",
     "kind": "user",
     "defaultConfig": {
-      "canSaveCharacter": false
+      "canSaveImages": false
     },
     "variations": {
       "0": {
@@ -5626,13 +5028,45 @@
         "variant": 0
       },
       "1": {
-        "canSaveCharacter": true
+        "canSaveImages": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-certified-device-store-removal",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
       }
     }
   },
   {
     "name": "2026-11-checkpoint-intro",
     "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-11-clips-live-ranking",
     "defaultConfig": {
       "enabled": false
     },
@@ -5669,6 +5103,38 @@
     }
   },
   {
+    "name": "2026-11-copy-refresh-v2",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "highlightChanges": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "highlightChanges": false
+      },
+      "2": {
+        "enabled": true,
+        "highlightChanges": true
+      },
+      "3": {
+        "enabled": true,
+        "highlightChanges": false,
+        "useV3Copy": true
+      },
+      "4": {
+        "enabled": true,
+        "highlightChanges": true,
+        "useV3Copy": true
+      }
+    }
+  },
+  {
     "name": "2026-11-cross-platform-game-bar",
     "kind": "user",
     "defaultConfig": {
@@ -5686,19 +5152,87 @@
   },
   {
     "kind": "user",
-    "name": "2026-11-cti-desktop-viewer",
-    "defaultConfig": false,
+    "name": "2026-11-cti-new-presets",
+    "defaultConfig": {
+      "enabled": false
+    },
     "variations": {
       "0": {
         "enabled": false,
         "variant": 0
       },
-      "1": true
+      "1": {
+        "enabled": true
+      }
     }
   },
   {
     "kind": "user",
     "name": "2026-11-cuj-survey-card",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-discord-labs",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-eclair",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-embedded-app-platform-trace-detail",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-11-family-center-parent-age-assurance",
     "defaultConfig": {
       "enabled": false
     },
@@ -5730,6 +5264,38 @@
   },
   {
     "name": "2026-11-game-stats-widget-skip-connect-modal",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-11-generic-user-offers",
+    "defaultConfig": {
+      "enabled": true
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-gifting-post-purchase-modal",
     "kind": "user",
     "defaultConfig": {
       "enabled": false
@@ -5777,10 +5343,10 @@
     }
   },
   {
-    "name": "2026-11-linux-steam-sku-detection",
     "kind": "user",
+    "name": "2026-11-media-picture-in-picture",
     "defaultConfig": {
-      "enabled": false
+      "available": false
     },
     "variations": {
       "0": {
@@ -5788,15 +5354,15 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
+        "available": true
       }
     }
   },
   {
-    "name": "2026-11-mac-steam-sku-detection",
+    "name": "2026-11-nitro-default-sounds",
     "kind": "user",
     "defaultConfig": {
-      "enabled": false
+      "placement": null
     },
     "variations": {
       "0": {
@@ -5804,39 +5370,13 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-11-mana-global-banner",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
+        "placement": null
       },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
-    "name": "2026-11-multiquest-client",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
+      "2": {
+        "placement": null
       },
-      "1": {
-        "enabled": true
+      "3": {
+        "placement": null
       }
     }
   },
@@ -5917,6 +5457,22 @@
     }
   },
   {
+    "name": "2026-11-one-button-one-checkout",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-11-pass-the-controller",
     "kind": "guild",
     "defaultConfig": {
@@ -5957,6 +5513,55 @@
     }
   },
   {
+    "name": "2026-11-phoenix-install",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-phoenix-rollout",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
+    }
+  },
+  {
+    "name": "2026-11-phoenix-switch-entrypoint",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "requiresNitro": true
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "requiresNitro": false
+      },
+      "2": {
+        "enabled": true,
+        "requiresNitro": true
+      }
+    }
+  },
+  {
     "name": "2026-11-premium-group-continuation-40",
     "kind": "user",
     "defaultConfig": false,
@@ -5981,6 +5586,46 @@
       },
       "1": {
         "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-quest-home-bounties-shared-ad-refresh",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": false
+      },
+      "2": {
+        "enabled": false
+      },
+      "3": {
+        "enabled": false
+      },
+      "4": {
+        "enabled": false
+      },
+      "5": {
+        "enabled": false
+      },
+      "6": {
+        "enabled": false
+      },
+      "7": {
+        "enabled": false
+      },
+      "8": {
+        "enabled": false
+      },
+      "9": {
+        "enabled": false
       }
     }
   },
@@ -6130,6 +5775,28 @@
     "name": "2026-11-reaction-menu-redesign",
     "kind": "user",
     "defaultConfig": {
+      "enabled": false,
+      "unifiedSearch": true
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "unifiedSearch": true
+      },
+      "2": {
+        "enabled": true,
+        "unifiedSearch": false
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-11-redeemed-discount-from-api",
+    "defaultConfig": {
       "enabled": false
     },
     "variations": {
@@ -6139,6 +5806,28 @@
       },
       "1": {
         "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-11-remote-voice-controls",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "remoteControls": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "remoteControls": false
+      },
+      "2": {
+        "enabled": true,
+        "remoteControls": true
       }
     }
   },
@@ -6199,6 +5888,18 @@
     }
   },
   {
+    "name": "2026-11-server-cap-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "name": "2026-11-shop-pdp-similar-items",
     "kind": "user",
     "defaultConfig": {
@@ -6254,18 +5955,6 @@
     }
   },
   {
-    "name": "2026-11-soundboard-upsells-brand-refresh",
-    "kind": "user",
-    "defaultConfig": false,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": true
-    }
-  },
-  {
     "name": "2026-11-stream-drawing",
     "kind": "user",
     "defaultConfig": {
@@ -6314,7 +6003,31 @@
     }
   },
   {
+    "name": "2026-11-super-react-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
     "name": "2026-11-three-month-nitro-gifting-no-copy-change",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
+    "name": "2026-11-video-background-tile-brand-refresh",
     "kind": "user",
     "defaultConfig": false,
     "variations": {
@@ -6409,6 +6122,538 @@
         "labelsEnabled": true,
         "reorderEnabled": true
       }
+    }
+  },
+  {
+    "name": "2026-12-3p-reward-countdown",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-account-popout-cleanup",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "hideActivity": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "hideActivity": false
+      },
+      "2": {
+        "enabled": true,
+        "hideActivity": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-account-popout-hide-badges-menu-item",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-age-verification-rate-limit-ux",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-amp-up-your-profile-negative-test",
+    "kind": "user",
+    "defaultConfig": {
+      "dismissOnNavigation": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "dismissOnNavigation": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-bear-claw",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-call-live-reporting-v1",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-clear-fetching-offer-cache",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
+    }
+  },
+  {
+    "kind": "guild",
+    "name": "2026-12-community-account-link-onboarding",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-contextual-mention-badge-colors",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "colorUnreadBar": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "colorUnreadBar": true
+      },
+      "2": {
+        "enabled": true,
+        "colorUnreadBar": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-custom-typing-indicator-desktop",
+    "defaultConfig": {
+      "canSet": false,
+      "canView": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "canSet": true,
+        "canView": true
+      },
+      "2": {
+        "canSet": false,
+        "canView": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-desktop-channel-tabs",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "newTabExperience": "popout"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "newTabExperience": "popout"
+      },
+      "2": {
+        "enabled": true,
+        "newTabExperience": "friends"
+      }
+    }
+  },
+  {
+    "name": "2026-12-eea-uk-immediate-delivery-checkbox",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-family-center-subscription-parental-consent",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "kind": "user",
+    "name": "2026-12-game-invites-channels-list-view",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-game-shop-layout-system",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-gift-nitro-expiration-winback",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-holiday-gift-card-marketing",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-mana-global-banner-promotion",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "primaryActionVariant": "expressive"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "primaryActionVariant": "overlay-primary"
+      },
+      "2": {
+        "enabled": true,
+        "primaryActionVariant": "expressive"
+      }
+    }
+  },
+  {
+    "name": "2026-12-mega-lettuce",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null
+    }
+  },
+  {
+    "name": "2026-12-phoenix-nitro-marketing",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-phoenix-rollout-desktop",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
+    }
+  },
+  {
+    "name": "2026-12-profile-widget-read-state",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      }
+    }
+  },
+  {
+    "name": "2026-12-quest-join-server-banner",
+    "kind": "user",
+    "defaultConfig": {
+      "showBanner": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "showBanner": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-screen-share-dtx-av-sync",
+    "kind": "guild",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "dtxEnabled": true,
+        "avSyncDisabled": false
+      },
+      "2": {
+        "dtxEnabled": true,
+        "avSyncDisabled": true
+      },
+      "3": {
+        "dtxEnabled": false,
+        "avSyncDisabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-steam-friend-matching-desktop",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "entrypoint": "tile",
+      "rowStyle": "default"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "entrypoint": "tile",
+        "rowStyle": "default"
+      },
+      "2": {
+        "enabled": true,
+        "entrypoint": "tile",
+        "rowStyle": "stacked"
+      },
+      "3": {
+        "enabled": true,
+        "entrypoint": "inline_card",
+        "rowStyle": "default"
+      }
+    }
+  },
+  {
+    "name": "2026-12-steam-streaming-audio-device-warning",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-super-lettuce",
+    "kind": "user",
+    "defaultConfig": null,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": null
+    }
+  },
+  {
+    "name": "2026-12-syntax-highlighting-2",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-waterwheels-discover-content-types",
+    "kind": "user",
+    "defaultConfig": {
+      "contentTypes": []
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "contentTypes": [
+          null
+        ]
+      }
+    }
+  },
+  {
+    "name": "2026-12-word-count-upsell-brand-refresh",
+    "kind": "user",
+    "defaultConfig": false,
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": true
     }
   }
 ]

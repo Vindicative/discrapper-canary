@@ -3,21 +3,21 @@ var i = n(477900),
     a = n(789645),
     s = n(693409),
     l = n(457827),
-    o = n(792996);
+    o = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
             let { frameId: t, centerButton: n = !1, ...d } = e,
-                c = r.useCallback(() => {
+                u = r.useCallback(() => {
                     (0, l.r)(t);
                 }, [t]),
-                u = n ? s.l : s.A;
-            return (0, i.jsx)(u, {
+                c = n ? s.l : s.A;
+            return (0, i.jsx)(c, {
                 ...d,
                 isTrayButton: !1,
-                onClick: c,
+                onClick: u,
                 iconComponent: a.XSmallIcon,
                 label: o.intl.string(o.t.cpT0Cq),
             });

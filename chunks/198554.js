@@ -1,4 +1,4 @@
-n.d(t, { L: () => g, A: () => E });
+n.d(t, { L: () => g, A: () => S });
 var l,
     i = n(477900),
     r = n(582128),
@@ -6,11 +6,11 @@ var l,
     a = n.n(s),
     o = n(837381),
     u = n(559106),
-    c = n(608299),
+    c = n(732276),
     d = n(101555),
-    h = n(188567),
-    m = n(652215),
-    f = n(792996),
+    h = n(203982),
+    f = n(652215),
+    m = n(146587),
     p = n(33720),
     g =
         (((l = {})[(l.SMALL = 0)] = "SMALL"),
@@ -21,23 +21,23 @@ var l,
 function x(e) {
     e.stopPropagation();
 }
-let E = function (e) {
+let S = function (e) {
     let {
             id: t,
             channelId: n,
             className: l,
             children: s,
             actions: g,
-            handleEditModal: E,
-            keyboardModeEnabled: y,
-            onKeyDown: S,
+            handleEditModal: S,
+            keyboardModeEnabled: E,
+            onKeyDown: y,
             draftType: A,
             size: C = 1,
             ref: I,
         } = e,
         b = r.useRef(null),
-        { onFocus: v, ...N } = (0, o.rm)(t),
-        { handleFocus: j, handleBlur: T } = (function (e) {
+        { onFocus: N, ...v } = (0, o.rm)(t),
+        { handleFocus: T, handleBlur: k } = (function (e) {
             let [t, n] = (0, r.useState)(!1);
             return {
                 handleFocus: (0, r.useCallback)(
@@ -55,14 +55,14 @@ let E = function (e) {
                 ),
                 isFocused: t,
             };
-        })(v),
-        k = 0 === C,
-        _ = null != g;
+        })(N),
+        _ = 0 === C,
+        j = null != g;
     return (0, i.jsx)(u.vN, {
         children: (0, i.jsx)("li", {
-            ...N,
-            onFocus: j,
-            onBlur: T,
+            ...v,
+            onFocus: T,
+            onBlur: k,
             onClick: function (e) {
                 if (0 === e.detail && null != b.current) {
                     let e = b.current.querySelector('[role="button"], button');
@@ -70,24 +70,24 @@ let E = function (e) {
                 }
             },
             onKeyDown: function (e) {
-                if (y) {
+                if (E) {
                     switch (e.which) {
-                        case m.Ks6.D:
+                        case f.Ks6.D:
                             (e.preventDefault(), c.A.remove(n, t, A));
                             return;
-                        case m.Ks6.E:
-                            null != E && (e.preventDefault(), E(e));
+                        case f.Ks6.E:
+                            null != S && (e.preventDefault(), S(e));
                             return;
-                        case m.Ks6.BACKSPACE:
+                        case f.Ks6.BACKSPACE:
                             e.ctrlKey
                                 ? (e.preventDefault(), c.A.clearAll(n, A))
                                 : (e.preventDefault(), c.A.remove(n, t, A));
                             return;
-                        case m.Ks6.ARROW_UP:
+                        case f.Ks6.ARROW_UP:
                             if (e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
-                            (e.preventDefault(), h._.dispatchToLastSubscribed(m.jej.FOCUS_MESSAGES, { atEnd: !0 }));
+                            (e.preventDefault(), h._.dispatchToLastSubscribed(f.jej.FOCUS_MESSAGES, { atEnd: !0 }));
                     }
-                    S?.(e);
+                    y?.(e);
                 }
             },
             className: a()(p.Se, l),
@@ -97,14 +97,14 @@ let E = function (e) {
                 ref: b,
                 children: [
                     s,
-                    _
+                    j
                         ? (0, i.jsx)("div", {
                               className: p.TC,
                               children: (0, i.jsx)("div", {
-                                  className: a()(p.KY, { [p.BN]: k }),
+                                  className: a()(p.KY, { [p.BN]: _ }),
                                   onContextMenu: x,
-                                  "aria-label": f.intl.string(f.t["8Lu3Du"]),
-                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: k }), children: g }),
+                                  "aria-label": m.intl.string(m.t["8Lu3Du"]),
+                                  children: (0, i.jsx)(d.Ay, { className: a()({ [p.BX]: _ }), children: g }),
                               }),
                           })
                         : null,

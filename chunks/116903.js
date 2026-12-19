@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => c });
+n.d(t, { Ay: () => u });
 var i = n(582128),
     r = n(52724),
     a = n(461771),
@@ -28,16 +28,16 @@ var o = n(741918);
 function d(e, t) {
     return Array.from((t.current ?? document).querySelectorAll(`[${s.eM}^="${e}"]`));
 }
-function c(e) {
+function u(e) {
     let {
             id: t,
             defaultFocused: n,
-            isEnabled: c,
-            scrollToStart: u,
+            isEnabled: u,
+            scrollToStart: c,
             scrollToEnd: _,
             onNavigatePreviousAtStart: E,
-            onNavigateNextAtEnd: A,
-            setFocus: f,
+            onNavigateNextAtEnd: f,
+            setFocus: A,
             setFocusOnList: h,
             preserveFocusPosition: I = !0,
             useVirtualFocus: p = !1,
@@ -51,46 +51,46 @@ function c(e) {
     i.useEffect(() => {
         null == S.current && null != n && (S.current = (0, s.t$)(t, n));
     }, [n, t]);
-    let O = i.useRef(c);
+    let O = i.useRef(u);
     function R(e) {
         return (C.current ?? document).querySelector(e);
     }
-    function L(e) {
+    function y(e) {
         R(e)?.focus();
     }
     i.useLayoutEffect(() => {
-        O.current = c;
-    }, [c]);
-    let y = i.useCallback(
+        O.current = u;
+    }, [u]);
+    let L = i.useCallback(
             (e, t) => {
-                O.current && (f ?? L)(e, t);
+                O.current && (A ?? y)(e, t);
             },
-            [f],
+            [A],
         ),
-        D = i.useCallback(
+        b = i.useCallback(
             (e) => {
-                O.current && (h ?? L)(e);
+                O.current && (h ?? y)(e);
             },
             [h],
         ),
-        b = i.useCallback(
+        D = i.useCallback(
             (e) => {
                 if (((S.current = e), null == e)) return void (0, a.T)(t, null, I);
                 let n = (0, s.Mz)(e),
                     i = (0, s.HP)(e);
-                (y(n, i), (0, a.T)(t, i, I));
+                (L(n, i), (0, a.T)(t, i, I));
             },
-            [t, I, y],
+            [t, I, L],
         ),
         v = i.useMemo(
             () =>
                 (0, r.C)({
                     getFocusableElements: () => d(t, C),
                     getActiveElement: () => C.current?.ownerDocument.activeElement,
-                    scrollToStart: u,
+                    scrollToStart: c,
                     scrollToEnd: _,
                 }),
-            [t, u, _],
+            [t, c, _],
         ),
         [P, M] = i.useState(!1),
         U = i.useRef(P);
@@ -99,7 +99,7 @@ function c(e) {
     }, [P]),
         i.useLayoutEffect(() => {
             let e = C.current;
-            if (null != e && c)
+            if (null != e && u)
                 return (
                     e.addEventListener("focusin", n),
                     e.addEventListener("focusout", i),
@@ -116,12 +116,13 @@ function c(e) {
                 M(!0);
             }
             function i(e) {
-                e.currentTarget.contains(e.relatedTarget) ||
-                    (M(!1),
-                    requestAnimationFrame(() => {
-                        let e = S.current;
-                        null !== e && null == R((0, s.Mz)(e)) && D((0, s.Mz)(t, s.KE));
-                    }));
+                if (e.currentTarget.contains(e.relatedTarget)) return;
+                M(!1);
+                let n = e.target;
+                requestAnimationFrame(() => {
+                    let e = S.current;
+                    null === e || n.isConnected || (null == R((0, s.Mz)(e)) && b((0, s.Mz)(t, s.KE)));
+                });
             }
             async function r() {
                 let e = C.current;
@@ -131,7 +132,7 @@ function c(e) {
                     let t = (0, s.Mz)(n),
                         i = R(t);
                     if (null != i) {
-                        if (!0 !== N.current) return y(t, (0, s.HP)(n));
+                        if (!0 !== N.current) return L(t, (0, s.HP)(n));
                         else if (
                             await (function (e, t) {
                                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 0.5;
@@ -147,16 +148,16 @@ function c(e) {
                                 });
                             })(e, i)
                         )
-                            return y(t, (0, s.HP)(n));
+                            return L(t, (0, s.HP)(n));
                     }
                 }
                 let i = await l(e, d(t, C));
-                null !== i && b(i);
+                null !== i && D(i);
             }
             function a() {
                 N.current = !0;
             }
-        }, [c, t, I, y, h, D, b]));
+        }, [u, t, I, L, h, b, D]));
     let w = i.useMemo(
             () => ({
                 wrap: m,
@@ -171,13 +172,13 @@ function c(e) {
         G = i.useCallback(async () => {
             let e = await v.getNextFocusableElement(w),
                 t = e?.getAttribute(s.eM);
-            null != t ? b(t) : null == e && null != A && A();
-        }, [v, w, A, b]),
+            null != t ? D(t) : null == e && null != f && f();
+        }, [v, w, f, D]),
         x = i.useCallback(async () => {
             let e = await v.getPreviousFocusableElement(w),
                 t = e?.getAttribute(s.eM);
-            null != t ? b(t) : null == e && null != E && E();
-        }, [v, w, E, b]),
+            null != t ? D(t) : null == e && null != E && E();
+        }, [v, w, E, D]),
         k = i.useCallback(
             (e) => {
                 if (!O.current || (!p && !U.current)) return;
@@ -193,10 +194,10 @@ function c(e) {
                     case o.D$.HOME:
                         (e.stopPropagation(),
                             e.preventDefault(),
-                            u().then(() => {
+                            c().then(() => {
                                 let e = d(t, C),
                                     n = e[0]?.getAttribute(s.eM);
-                                null != n && b(n);
+                                null != n && D(n);
                             }));
                         return;
                     case o.D$.END:
@@ -205,7 +206,7 @@ function c(e) {
                             _().then(() => {
                                 let e = d(t, C),
                                     n = e[e.length - 1]?.getAttribute(s.eM);
-                                null != n && b(n);
+                                null != n && D(n);
                             }));
                         return;
                     case o.D$.SPACE:
@@ -221,7 +222,7 @@ function c(e) {
                     }
                 }
             },
-            [G, x, t, g, _, u, b, p],
+            [G, x, t, g, _, c, D, p],
         ),
         F = i.useCallback(
             (e) => {
@@ -259,11 +260,11 @@ function c(e) {
                     );
                     for (let e of n) i.observe(e);
                 }));
-                null !== i && b(i);
+                null !== i && D(i);
             },
             async focusFirstVisibleItem() {
                 let e = await l(C.current ?? document.body, d(t, C));
-                null !== e && b(e);
+                null !== e && D(e);
             },
             focusPreviousItem: x,
             focusNextItem: G,
@@ -272,6 +273,6 @@ function c(e) {
                 return e ? (0, s.HP)(e) : null;
             },
         }),
-        [t, k, g, P, I, F, x, G, b],
+        [t, k, g, P, I, F, x, G, D],
     );
 }

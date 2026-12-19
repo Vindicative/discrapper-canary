@@ -1,3 +1,0 @@
-a.exports = JSON.parse(
-    '{"qtKobx":["Nappaa lahjakortti mukaan. Kirjaimellisesti! Nyt saatavana valituilta j\xe4lleenmyyjilt\xe4 verkossa ja myym\xe4l\xf6iss\xe4."],"6bWeWP":["Lis\xe4tietoja"],"w8gzZb":["T\xe4t\xe4 t\xe4ydellist\xe4 lahjaa @everyone osaa arvostaa"],"xYa9Y8":["Mist\xe4 sen voi ostaa"],"9xo1g9":["Saatavana valituilta j\xe4lleenmyyjilt\xe4 verkossa ja myym\xe4l\xf6iss\xe4"],"UwYHGm":["Lue lis\xe4\xe4 ",[8,"$link",["verkkosivuiltamme"],[[1,"websiteUrl"]]]],"ZuneBP":["Lunasta ",[8,"$link",["laskutusasetuksista"],[[1,"onBillingSettingsClick"]]]],"I5UWh9":["Hanki Nitro, kaupan tuotteita, palvelimen nostatuksia ja paljon muuta"],"Ja5Q8Z":["Hanki Discord-lahjakortti"]}',
-);

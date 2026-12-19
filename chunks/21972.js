@@ -1,1 +1,1 @@
-e.exports = "/assets/24337eb60272ecec.svg";
+e.exports = { oC: "slayerStorefrontProductPreview_ZTTz1A" };

@@ -6,17 +6,17 @@ var i = n(284009),
     l = n(478437),
     o = n(715943),
     d = n(308528),
-    c = n(778858),
-    u = n(138399),
+    u = n(778858),
+    c = n(966608),
     _ = n(155718),
     E = n(121197);
-let A = (0, n(945810).mj)({
+let f = (0, n(945810).mj)({
     kind: "user",
     name: "2026-05-dice-roll-slash-command",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var f = n(838111),
+var A = n(838111),
     h = n(451909),
     I = n(135621),
     p = n(268761),
@@ -28,28 +28,28 @@ var f = n(838111),
     C = n(287809),
     O = n(927813),
     R = n(427262),
-    L = n(392054),
-    y = n(73510),
-    D = n(652215),
-    b = n(46013),
+    y = n(392054),
+    L = n(73510),
+    b = n(652215),
+    D = n(46013),
     v = n(200700),
     P = n(381941),
-    M = n(792996);
+    M = n(146587);
 let U = n(743361).A;
 function w(e, t) {
     return e.find((e) => e.name === t)?.value;
 }
 let G = {
-        [y.Ik.BUILT_IN]: {
-            id: y.Ik.BUILT_IN,
-            type: L.Hf.BUILT_IN,
+        [L.Ik.BUILT_IN]: {
+            id: L.Ik.BUILT_IN,
+            type: y.Hf.BUILT_IN,
             get name() {
                 return M.intl.string(M.t.fI5MTa);
             },
         },
-        [y.Ik.FRECENCY]: {
-            id: y.Ik.FRECENCY,
-            type: L.Hf.BUILT_IN,
+        [L.Ik.FRECENCY]: {
+            id: L.Ik.FRECENCY,
+            type: y.Hf.BUILT_IN,
             get name() {
                 return M.intl.string(M.t["+cGVV6"]);
             },
@@ -62,8 +62,8 @@ let G = {
             untranslatedName: "shrug",
             displayName: "shrug",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.j5xUSW);
             },
@@ -93,8 +93,8 @@ let G = {
             untranslatedName: "tableflip",
             displayName: "tableflip",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.nrQRce);
             },
@@ -124,8 +124,8 @@ let G = {
             untranslatedName: "unflip",
             displayName: "unflip",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.pnnn8e);
             },
@@ -155,8 +155,8 @@ let G = {
             untranslatedName: "tts",
             displayName: "tts",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.jZcIid);
             },
@@ -179,7 +179,7 @@ let G = {
             ],
             predicate: (e) => {
                 let { channel: t } = e;
-                return null != t && !t.isPrivate() && T.on.getSetting() && N.A.can(D.xBc.SEND_TTS_MESSAGES, t);
+                return null != t && !t.isPrivate() && T.on.getSetting() && N.A.can(b.xBc.SEND_TTS_MESSAGES, t);
             },
             execute: (e) => ({ content: w(e, "message") ?? "", tts: !0 }),
         },
@@ -188,8 +188,8 @@ let G = {
             untranslatedName: "me",
             displayName: "me",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.UGO8fU);
             },
@@ -220,8 +220,8 @@ let G = {
             untranslatedName: "spoiler",
             displayName: "spoiler",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN_TEXT,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN_TEXT,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.v0eDdV);
             },
@@ -244,7 +244,7 @@ let G = {
             ],
             execute: (e) => {
                 let t = w(e, "message") ?? "";
-                return { content: (0, D.ZGg)(t).trim() };
+                return { content: (0, b.ZGg)(t).trim() };
             },
         },
         {
@@ -252,8 +252,8 @@ let G = {
             untranslatedName: "nick",
             displayName: "nick",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t["jiHfS/"]);
             },
@@ -279,14 +279,14 @@ let G = {
                 return (
                     null != t &&
                     !t.isPrivate() &&
-                    (N.A.can(D.xBc.CHANGE_NICKNAME, t) || N.A.can(D.xBc.MANAGE_NICKNAMES, t))
+                    (N.A.can(b.xBc.CHANGE_NICKNAME, t) || N.A.can(b.xBc.MANAGE_NICKNAMES, t))
                 );
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "new_nick") ?? "";
-                o.A.changeNickname(n.id, i.id, D.ME, r || "");
+                o.A.changeNickname(n.id, i.id, b.ME, r || "");
             },
         },
         {
@@ -294,8 +294,8 @@ let G = {
             untranslatedName: "thread",
             displayName: "thread",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.t6ZAS0);
             },
@@ -341,7 +341,7 @@ let G = {
                     i = w(e, "name") ?? "",
                     r = w(e, "message") ?? "",
                     a = await (0, m.Nw)(n, i, l.r.PUBLIC_THREAD, (0, p.Gl)(n, null), "Slash Command");
-                u.A.sendMessage(a.id, h.Ay.parse(a, r), !0, { location: P.Hx.THREAD_CREATION });
+                c.A.sendMessage(a.id, h.Ay.parse(a, r), !0, { location: P.Hx.THREAD_CREATION });
             },
         },
         {
@@ -349,8 +349,8 @@ let G = {
             untranslatedName: "kick",
             displayName: "kick",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t["03N0UL"]);
             },
@@ -385,26 +385,26 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(D.xBc.KICK_MEMBERS, t);
+                return N.A.can(b.xBc.KICK_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user") ?? "";
-                N.A.canManageUser(D.xBc.KICK_MEMBERS, r, n)
+                N.A.canManageUser(b.xBc.KICK_MEMBERS, r, n)
                     ? (async function () {
                           if (null == n || null == i) return;
                           let t = C.default.getUser(r);
                           if (null == t) throw Error();
-                          (await c.A.kickUser(n.id, r, w(e, "reason") ?? ""),
-                              u.A.sendBotMessage(
+                          (await u.A.kickUser(n.id, r, w(e, "reason") ?? ""),
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t["9wzHDV"], { user: R.Ay.getUserTag(t) }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t.l0gNlp));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t.l0gNlp));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t["6RIwPI"]));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t["6RIwPI"]));
             },
         },
         {
@@ -412,8 +412,8 @@ let G = {
             untranslatedName: "ban",
             displayName: "ban",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.HWuskv);
             },
@@ -495,28 +495,28 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(D.xBc.BAN_MEMBERS, t);
+                return N.A.can(b.xBc.BAN_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user") ?? "";
-                N.A.canManageUser(D.xBc.BAN_MEMBERS, r, n)
+                N.A.canManageUser(b.xBc.BAN_MEMBERS, r, n)
                     ? (async function () {
                           if (null == n || null == i) return;
                           if ("" === r) throw Error();
                           let t = w(e, "delete_messages") ?? 0,
                               a = w(e, "reason") ?? "",
                               s = C.default.getUser(r);
-                          (await c.A.banUser(n.id, r, t, a),
-                              u.A.sendBotMessage(
+                          (await u.A.banUser(n.id, r, t, a),
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t.YflWdM, { user: null != s ? R.Ay.getUserTag(s) : r }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t.w2J6Qs));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t.w2J6Qs));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t.R27LJl));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t.R27LJl));
             },
         },
         {
@@ -524,8 +524,8 @@ let G = {
             untranslatedName: "timeout",
             displayName: "timeout",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.KkPcep);
             },
@@ -575,34 +575,34 @@ let G = {
             ],
             predicate: (e) => {
                 let { guild: t } = e;
-                return N.A.can(D.xBc.MODERATE_MEMBERS, t);
+                return N.A.can(b.xBc.MODERATE_MEMBERS, t);
             },
             execute: (e, t) => {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user");
-                (0, f.b)(n.id, r)
+                (0, A.b)(n.id, r)
                     ? (async function () {
                           if (null == n || null == i) return;
                           let t = w(e, "duration") ?? "",
                               a = w(e, "reason") ?? "",
                               l = C.default.getUser(r);
                           if (null == l) throw Error();
-                          (await c.A.setCommunicationDisabledUntil({
+                          (await u.A.setCommunicationDisabledUntil({
                               guildId: n.id,
                               userId: r,
                               communicationDisabledUntilTimestamp: s()().add(t, "s").toISOString(),
                               duration: t,
                               reason: a,
                           }),
-                              u.A.sendBotMessage(
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t.BbRV6o, { user: R.Ay.getUserTag(l), duration: t }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t["+mWyVq"]));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t["+mWyVq"]));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t.F5pqSf));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t.F5pqSf));
             },
         },
         {
@@ -610,8 +610,8 @@ let G = {
             untranslatedName: "msg",
             displayName: "msg",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.Dg8XZw);
             },
@@ -653,12 +653,12 @@ let G = {
                 let i = w(e, "user"),
                     a = w(e, "message") ?? "";
                 (async function () {
-                    let e = await d.A.openPrivateChannel({ recipientIds: i }),
+                    let e = await d.default.openPrivateChannel({ recipientIds: i }),
                         t = S.A.getChannel(e);
                     (r()(null != t, "Newly created PrivateChannel is null"),
-                        u.A.sendMessage(t.id, h.Ay.parse(t, a), !0, { location: P.Hx.PRIVATE_MESSAGE_COMMAND }));
+                        c.A.sendMessage(t.id, h.Ay.parse(t, a), !0, { location: P.Hx.PRIVATE_MESSAGE_COMMAND }));
                 })().catch(() => {
-                    u.A.sendBotMessage(n.id, M.intl.string(M.t["3XaE95"]));
+                    c.A.sendBotMessage(n.id, M.intl.string(M.t["3XaE95"]));
                 });
             },
         },
@@ -667,8 +667,8 @@ let G = {
             untranslatedName: "roll-dice",
             displayName: "roll-dice",
             type: _.kc.CHAT,
-            inputType: L.y$.BUILT_IN,
-            applicationId: y.Ik.BUILT_IN,
+            inputType: y.y$.BUILT_IN,
+            applicationId: L.Ik.BUILT_IN,
             get untranslatedDescription() {
                 return M.intl.string(M.t.reVgOh);
             },
@@ -699,7 +699,7 @@ let G = {
                     get displayDescription() {
                         return M.intl.string(M.t.pV214H);
                     },
-                    choices: b.s.map((e) => ({ name: `D${e}`, displayName: `D${e}`, value: e })),
+                    choices: D.s.map((e) => ({ name: `D${e}`, displayName: `D${e}`, value: e })),
                 },
             ],
             execute: (e, t) => {
@@ -716,11 +716,11 @@ let G = {
     );
 function F(e, t, n) {
     let i = t ? x : k,
-        r = A.getConfig({ location: "getBuiltInCommands" }).enabled;
+        r = f.getConfig({ location: "getBuiltInCommands" }).enabled;
     return i.filter(
         (t) =>
             e.includes(t.type) &&
-            (!n || t.inputType === L.y$.BUILT_IN_TEXT || t.inputType === L.y$.BUILT_IN_INTEGRATION) &&
+            (!n || t.inputType === y.y$.BUILT_IN_TEXT || t.inputType === y.y$.BUILT_IN_INTEGRATION) &&
             (r || "roll-dice" !== t.untranslatedName),
     );
 }

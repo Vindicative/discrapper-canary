@@ -5,10 +5,13 @@ var i,
     l = n(991690),
     o = n(652215),
     d = (((i = {})[(i.FOCUSED = 0)] = "FOCUSED"), (i[(i.PIP = 1)] = "PIP"), i);
-let c = { type: l.U.MAIN },
-    u = { type: l.U.OVERLAY };
+let u = { type: l.U.MAIN },
+    c = { type: l.U.OVERLAY };
 var _ = (((r = {})[(r.MAIN = 0)] = "MAIN"), (r[(r.INLINE = 1)] = "INLINE"), r);
-function E(e) {
+function E(e, t) {
+    return null == t ? e : `${e}:${t}`;
+}
+function f(e) {
     return e?.state === "launched";
 }
 n.d(
@@ -28,11 +31,13 @@ n.d(
         VA: function (e, t) {
             switch (t.type) {
                 case l.U.MAIN:
-                    return `main:${e}`;
+                    return E(`main:${e}`, t.shareModalId);
+                case l.U.DEMO:
+                    return E(`demo:${e}`, t.instanceKey);
                 case l.U.APP_CHANNEL:
-                    return `app-channel:${e}:${t.channelId}`;
+                    return E(`app-channel:${e}:${t.channelId}`, t.shareModalId ?? t.instanceKey);
                 case l.U.VOICE_CHANNEL:
-                    return `voice-channel:${e}:${t.channelId}`;
+                    return E(`voice-channel:${e}:${t.channelId}`, t.instanceKey);
                 case l.U.OVERLAY:
                     return `overlay:${e}`;
                 case l.U.INTERACTION_MODAL:
@@ -45,7 +50,8 @@ n.d(
         Yf: function (e) {
             switch (e.type) {
                 case l.U.MAIN:
-                    return 0;
+                    return +(null != e.shareModalId);
+                case l.U.DEMO:
                 case l.U.APP_CHANNEL:
                 case l.U.VOICE_CHANNEL:
                 case l.U.OVERLAY:
@@ -54,16 +60,16 @@ n.d(
                     s()(!1, "A Frame cannot be launched at an INTERACTION_MODAL surface");
             }
         },
-        ZN: u,
+        ZN: c,
         ny: function (e) {
-            return E(e) ? e : null;
+            return f(e) ? e : null;
         },
         sV: _,
-        sd: c,
-        x1: E,
+        sd: u,
+        x1: f,
         y0: d,
         zB: function (e) {
-            return E(e) ? e.data.hostWindowKey : e.hostWindowKey;
+            return f(e) ? e.data.hostWindowKey : e.hostWindowKey;
         },
     },
 );

@@ -5,7 +5,7 @@ var n = i(477900),
     r = i(834730),
     s = i(858899),
     c = i(173936),
-    o = i(138399),
+    o = i(966608),
     d = i(662090),
     u = i(92961),
     m = i(451909),
@@ -22,9 +22,9 @@ function f(t, e) {
     return `${location.protocol}//${location.host}${E.BVt.COLLECTIBLES_SHOP}${i ? `?tab=${e}` : ""}#itemSkuId=${t}`;
 }
 var w = i(623373),
-    _ = i(14702),
+    _ = i(195684),
     O = i(381941),
-    P = i(792996),
+    P = i(146587),
     j = i(242232);
 let y = (t) => t.type === d.rD.USER || t.type === d.rD.GROUP_DM;
 function I(t) {

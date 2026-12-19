@@ -5,24 +5,25 @@ var i = n(477900),
     l = n.n(s),
     o = n(284009),
     d = n.n(o),
-    c = n(333007),
-    u = n(621466),
+    u = n(333007),
+    c = n(621466),
     _ = n(559106),
     E = n(38021),
-    A = n(43990),
-    f = n(508382),
+    f = n(821609),
+    A = n(508382),
     h = n(365912),
     I = n(38112);
-let p = new WeakMap();
-function m(e) {
-    let t = (0, u.p3)(e, I.qd);
-    return (null == t && (t = (0, u.wB)(e, f.IP)), t ?? null);
-}
+let p = new WeakMap(),
+    m = new WeakMap();
 function g(e) {
+    let t = (0, c.p3)(e, I.qd);
+    return (null == t && (t = (0, c.wB)(e, A.IP)), t ?? null);
+}
+function T(e) {
     let { positionKey: t, position: n, align: i } = e;
     return null != t ? t : `${n}:${i}`;
 }
-function T(e, t, n, i, r) {
+function S(e, t, n, i, r) {
     switch (e) {
         case "top":
             return (
@@ -41,7 +42,7 @@ function T(e, t, n, i, r) {
             throw Error(`Unexpected position: ${e}`);
     }
 }
-function S(e) {
+function N(e) {
     switch (e) {
         case "top":
             return "bottom";
@@ -59,13 +60,14 @@ function S(e) {
             throw Error();
     }
 }
-function N(e) {
+function C(e) {
     let { targetRef: t, overrideTargetRect: n } = e;
     return null != n ? n : (d()(null != t.current, "Invalid ref"), t.current.getBoundingClientRect());
 }
-class C extends r.Component {
+class O extends r.Component {
     static defaultProps = { nudgeAlignIntoViewport: !1, spacing: 0, autoInvert: !1, disablePointerEvents: !1 };
     elementRef = r.createRef();
+    clickTrapRef = r.createRef();
     resizeObserver;
     stopTrackingTargetPosition;
     state = {
@@ -154,7 +156,7 @@ class C extends r.Component {
     calculatePositionStyle(e, t, n, i) {
         var r, a;
         let { spacing: s = 0 } = this.props,
-            l = N(this.props),
+            l = C(this.props),
             o = n.getBoundingClientRect(),
             d =
                 ((r = o.left),
@@ -197,16 +199,16 @@ class C extends r.Component {
         let r = (0, h.J$)(i),
             { style: a, nudge: s } = this.calculatePositionStyle(e, i, r),
             l = { position: e, style: a, nudge: s },
-            o = T(e, a, i, r, n),
-            c = o,
-            u = null,
+            o = S(e, a, i, r, n),
+            u = o,
+            c = null,
             _ = 0;
         if (t && o < 0) {
-            let t = S(e),
+            let t = N(e),
                 a = this.calculatePositionStyle(t, i, r);
-            ((u = a.style), (_ = a.nudge));
-            let s = T(t, u, i, r, n);
-            if ((s > o && ((l = { position: t, style: u, nudge: _ }), (c = s)), o < 0 && s < 0)) {
+            ((c = a.style), (_ = a.nudge));
+            let s = S(t, c, i, r, n);
+            if ((s > o && ((l = { position: t, style: c, nudge: _ }), (u = s)), o < 0 && s < 0)) {
                 let a,
                     s = l.position;
                 if (
@@ -219,26 +221,26 @@ class C extends r.Component {
                     a !== t
                 ) {
                     let e = this.calculatePositionStyle(a, i, r, s),
-                        t = T(S(s), e.style, i, r, n);
-                    t > c && ((l = { position: s, ...e }), (c = t));
+                        t = S(N(s), e.style, i, r, n);
+                    t > u && ((l = { position: s, ...e }), (u = t));
                 }
             }
         }
-        var E = c,
-            A = l;
+        var E = u,
+            f = l;
         if (
             null != E &&
             E < 0 &&
-            ("top" === A.position || "bottom" === A.position) &&
+            ("top" === f.position || "bottom" === f.position) &&
             null != i &&
             Math.abs(E) < i?.offsetHeight &&
-            null != A.style
+            null != f.style
         ) {
-            let e = "top" === A.position ? "bottom" : "top",
-                t = A.style[e];
-            return { ...A, style: { ...A.style, [e]: (null == t ? 0 : t) + E } };
+            let e = "top" === f.position ? "bottom" : "top",
+                t = f.style[e];
+            return { ...f, style: { ...f.style, [e]: (null == t ? 0 : t) + E } };
         }
-        return A;
+        return f;
     }
     componentDidMount() {
         let { targetRef: e, onMount: t } = this.props;
@@ -246,6 +248,7 @@ class C extends r.Component {
         let n = this.elementRef.current;
         (d()(null != n, "Missing elementRef"),
             null != e.current && p.set(n, e.current),
+            null != this.clickTrapRef.current && m.set(this.clickTrapRef.current, n),
             n?.ownerDocument?.defaultView?.addEventListener("resize", this.updatePosition));
         let i = n?.ownerDocument?.defaultView?.ResizeObserver;
         (null != n &&
@@ -270,7 +273,7 @@ class C extends r.Component {
     componentDidUpdate(e, t) {
         var n;
         let i, r;
-        ((g(e) !== g(this.props) || ((n = this.props), (i = N(e)), (r = N(n)), i.top !== r.top || i.left !== r.left)) &&
+        ((T(e) !== T(this.props) || ((n = this.props), (i = C(e)), (r = C(n)), i.top !== r.top || i.left !== r.left)) &&
             this.updatePosition(),
             t.position !== this.state.position && this.props.onPositionChange?.(this.state.position));
     }
@@ -278,6 +281,7 @@ class C extends r.Component {
         let e = this.elementRef.current;
         (d()(null != e, "Missing elementRef"),
             p.delete(e),
+            null != this.clickTrapRef.current && m.delete(this.clickTrapRef.current),
             e?.ownerDocument?.defaultView?.removeEventListener("resize", this.updatePosition),
             this.resizeObserver?.disconnect(),
             this.stopTrackingTargetPosition?.(),
@@ -296,7 +300,7 @@ class C extends r.Component {
                 t.style.bottom !== e.style.bottom ||
                 t.style.left !== e.style.left ||
                 t.style.right !== e.style.right) &&
-                (0, c.flushSync)(() => this.setState(t)));
+                (0, u.flushSync)(() => this.setState(t)));
     };
     calculateMaxHeight() {
         let e = this.elementRef.current;
@@ -311,14 +315,15 @@ class C extends r.Component {
     }
     render() {
         let { id: e, className: t, children: n, fixed: r, disablePointerEvents: a, clickTrap: s = !1 } = this.props,
-            { position: o, isPositioned: d, nudge: c } = this.state,
-            u = this.calculateMaxHeight();
+            { position: o, isPositioned: d, nudge: u } = this.state,
+            c = this.calculateMaxHeight();
         return (0, i.jsx)("div", {
+            ref: this.clickTrapRef,
             className: l()({ [I.ld]: !0, [I.x7]: s }),
             children: (0, i.jsx)(E.aS, {
                 children: (s) => {
                     let { disableAdaptiveTheme: E } = s;
-                    return (0, i.jsx)(A.N, {
+                    return (0, i.jsx)(f.N, {
                         disableAdaptiveTheme: E,
                         children: (s) =>
                             (0, i.jsx)("div", {
@@ -327,12 +332,12 @@ class C extends r.Component {
                                 style: {
                                     position: r ? "fixed" : "absolute",
                                     ...this.state.style,
-                                    "--reference-position-layer-max-height": null != u ? `${u}px` : void 0,
+                                    "--reference-position-layer-max-height": null != c ? `${c}px` : void 0,
                                 },
                                 ref: this.elementRef,
                                 children: (0, i.jsx)(_.xp, {
                                     containerRef: this.elementRef,
-                                    children: n({ position: o, nudge: c, isPositioned: d }, this.updatePosition),
+                                    children: n({ position: o, nudge: u, isPositioned: d }, this.updatePosition),
                                 }),
                             }),
                     });
@@ -347,15 +352,30 @@ n.d(
     {
         H: function (e, t) {
             if (e.contains(t)) return !0;
-            let n = m(t);
+            let n = g(t);
+            if (null == n) {
+                let e = (function (e) {
+                    let t = e;
+                    for (; null != t;) {
+                        let e = m.get(t);
+                        if (null != e) return e;
+                        t = t.parentElement;
+                    }
+                    return null;
+                })(t);
+                if (null == e) return !1;
+                let i = p.get(e);
+                if (null == i) return !1;
+                n = g(i);
+            }
             for (; null != n;) {
                 let t = p.get(n);
                 if (null == t) break;
                 if (e.contains(t)) return !0;
-                n = m(t);
+                n = g(t);
             }
             return !1;
         },
-        Q: C,
+        Q: O,
     },
 );

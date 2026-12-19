@@ -1,73 +1,73 @@
-var e = l(582128),
-    a = l(314116),
-    i = l(858899),
-    r = l(381991),
-    u = l(716594),
-    d = l(949757),
-    f = l(191850),
-    c = l(792996);
-function s(t) {
+var l = e(582128),
+    r = e(314116),
+    i = e(858899),
+    a = e(381991),
+    u = e(716594),
+    f = e(949757),
+    o = e(817784),
+    d = e(146587);
+function c(t) {
     let n = t?.id,
-        l = t?.name,
-        a = e.useRef(!1);
-    return e.useCallback(() => {
+        e = t?.name,
+        r = l.useRef(!1);
+    return l.useCallback(() => {
         null == n ||
-            null == l ||
-            a.current ||
-            ((a.current = !0),
-            (0, i.P0)({ text: c.intl.formatToPlainString(f.default.aN2JdD, { name: l }) }),
-            (0, d.iG)(n, l)
+            null == e ||
+            r.current ||
+            ((r.current = !0),
+            (0, i.P0)({ text: d.intl.formatToPlainString(o.default.aN2JdD, { name: e }) }),
+            (0, f.iG)(n, e)
                 .catch((t) => {
-                    let l;
+                    let e;
                     (console.error("[conjure] project export failed", n, t),
                         (0, i.P0)({
                             text:
-                                409 === (l = t instanceof u.x ? t.status : null)
-                                    ? c.intl.string(f.default["9oqbEw"])
-                                    : 404 === l
-                                      ? c.intl.string(f.default["0W8uLq"])
-                                      : c.intl.string(f.default.N8753A),
+                                409 === (e = t instanceof u.xE ? t.status : null)
+                                    ? d.intl.string(o.default["9oqbEw"])
+                                    : 404 === e
+                                      ? d.intl.string(o.default["0W8uLq"])
+                                      : d.intl.string(o.default.N8753A),
                             variant: "critical",
                         }));
                 })
                 .finally(() => {
-                    a.current = !1;
+                    r.current = !1;
                 }));
-    }, [n, l]);
+    }, [n, e]);
 }
-l.d(
+e.d(
     n,
     {},
     {
         A: function (t) {
             let n = t.id,
-                l = t.name,
-                u = s(t),
-                o = e.useCallback(
+                e = t.name,
+                s = c(t),
+                m = l.useCallback(
                     (t) => {
-                        let e = (0, d.vt)(t);
-                        null != e
-                            ? (0, i.P0)({ text: e, variant: "critical" })
-                            : (0, a.A)({
-                                  title: c.intl.formatToPlainString(f.default["Gm+u1+"], { name: l }),
-                                  subtitle: c.intl.string(f.default.M7H3sJ),
-                                  confirmText: c.intl.string(f.default.gFHykw),
+                        let l = (0, f.vt)(t);
+                        null != l
+                            ? (0, i.P0)({ text: l, variant: "critical" })
+                            : (0, r.A)({
+                                  title: d.intl.formatToPlainString(o.default["Gm+u1+"], { name: e }),
+                                  subtitle: d.intl.string(o.default.M7H3sJ),
+                                  confirmText: d.intl.string(o.default.gFHykw),
                                   variant: "critical",
                                   onConfirm: async () => {
-                                      (0, r.A)(n);
+                                      (0, a.A)(n);
                                       try {
-                                          await (0, d.Hj)(n, t, c.intl.string(f.default.Owerd3));
-                                      } catch {
-                                          (0, i.P0)({ text: c.intl.string(f.default["Q+l4Hv"]), variant: "critical" });
+                                          await (0, u.hs)(n, t, t.name);
+                                      } catch (t) {
+                                          (0, i.P0)({ text: (0, u.TX)(t), variant: "critical" });
                                       }
                                   },
                               });
                     },
-                    [n, l],
+                    [n, e],
                 ),
-                g = (0, d.yN)(o);
-            return { onExport: u, onImport: g.open, importInput: g.input };
+                g = (0, f.yN)(m);
+            return { onExport: s, onImport: g.open, importInput: g.input };
         },
-        z: s,
+        z: c,
     },
 );

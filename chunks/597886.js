@@ -1,4 +1,4 @@
-(n.d(t, { ip: () => S, wY: () => N, Ay: () => y }), n(321073));
+(n.d(t, { ip: () => S, wY: () => N, Ay: () => L }), n(321073));
 var i,
     r,
     a = n(713402),
@@ -6,12 +6,12 @@ var i,
     l = n(652896),
     o = n(616356),
     d = n(734057),
-    c = n(949744),
-    u = n(696451),
+    u = n(949744),
+    c = n(696451),
     _ = n(994500),
     E = n(287809),
-    A = n(977997),
-    f = n(607567),
+    f = n(977997),
+    A = n(607567),
     h = n(562153),
     I = n(312006),
     p = n(446600),
@@ -35,9 +35,9 @@ var g = n(71393),
 function C(e) {
     let { speaker: t, role: n, user: i, userNick: r, connectedOn: a, voiceState: l, type: o } = e,
         d = l.selfMute ? "\x01" : "\0",
-        c = l.selfVideo ? "\0" : "\x01",
-        u = `${n?.position ?? 999}`.padStart(3, "0");
-    return `${t ? "\0" : "\x01"}${"STREAM" === o ? "\0" : "\x01"}${d}${c}${u}${a}${(0, s.A)(r, i)}`;
+        u = l.selfVideo ? "\0" : "\x01",
+        c = `${n?.position ?? 999}`.padStart(3, "0");
+    return `${t ? "\0" : "\x01"}${"STREAM" === o ? "\0" : "\x01"}${d}${u}${c}${a}${(0, s.A)(r, i)}`;
 }
 function O(e) {
     let { user: t, voiceState: n } = e,
@@ -47,7 +47,7 @@ function O(e) {
 function R(e) {
     return e === m.zF.REQUESTED_TO_SPEAK || e === m.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
 }
-function L(e) {
+function y(e) {
     let { speaker: t, role: n, rtsState: i, blocked: r, ignored: a, isFriend: s } = e,
         l = [];
     return (
@@ -59,11 +59,11 @@ function L(e) {
         l
     );
 }
-class y {
+class L {
     channelId;
     guildId;
     participants = {};
-    _participantsIndex = new a.J(L, C);
+    _participantsIndex = new a.J(y, C);
     _requestToSpeakIndex = new a.J(() => [], O);
     constructor(e) {
         ((this.channelId = e), (this.guildId = d.A.getChannel(e)?.getGuildId()));
@@ -71,22 +71,22 @@ class y {
     _getParticipantsForUser(e, t) {
         let n,
             i = [],
-            r = A.A.getVoiceStateForChannel(this.channelId, e);
+            r = f.A.getVoiceStateForChannel(this.channelId, e);
         if (null == r) return i;
         let a = E.default.getUser(e);
         if (null == a)
-            return (null != this.guildId && p.A.isPublic(this.channelId) && c.A.requestMember(this.guildId, e), i);
+            return (null != this.guildId && p.A.isPublic(this.channelId) && u.A.requestMember(this.guildId, e), i);
         let s = null != t ? t[0] : null,
-            d = null != this.guildId ? u.Ay.getMember(this.guildId, e) : null,
+            d = null != this.guildId ? c.Ay.getMember(this.guildId, e) : null,
             S = d?.nick ?? h.Ay.getName(this.guildId, this.channelId, a),
             N = {
                 user: a,
                 userNick: h.Ay.getName(this.guildId, this.channelId, a),
                 nick: S,
-                comparator: (0, f.hz)(r, S),
+                comparator: (0, A.hz)(r, S),
                 voiceState: r,
                 role: (function (e, t) {
-                    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [g.A, u.Ay];
+                    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [g.A, c.Ay];
                     if (null == e || null == t) return null;
                     let r = n.getGuild(e);
                     if (null == r) return null;
@@ -130,7 +130,7 @@ class y {
     rebuild() {
         let e = d.A.getChannel(this.channelId);
         if (null == e || !e.isGuildStageVoice()) return !1;
-        let t = new Set(Object.keys(A.A.getVoiceStatesForChannel(e.id))),
+        let t = new Set(Object.keys(f.A.getVoiceStatesForChannel(e.id))),
             n = this.participants;
         return (
             this._participantsIndex.clear(),

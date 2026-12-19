@@ -7,12 +7,12 @@ var r = n(665260),
     l = n(164956),
     o = n(46653),
     d = n(734057),
-    c = n(696451),
-    u = n(967198),
+    u = n(696451),
+    c = n(967198),
     _ = n(225142),
     E = n(701785),
-    A = n(374084),
-    f = n(65995),
+    f = n(374084),
+    A = n(65995),
     h = n(473529),
     I = n(978165),
     p = n(340837);
@@ -27,7 +27,7 @@ class m extends s.A {
         THREAD_CREATE: (e) => this.handleThreadCreate(e),
     };
     handlePostConnectionOpen = () => {
-        let e = u.A.getGuildId();
+        let e = c.A.getGuildId();
         null != e && this._getOrLoadOnboardingMemberActions(e);
     };
     handleGuildMemberUpdate = (e) => {
@@ -41,13 +41,7 @@ class m extends s.A {
             let e = E.h.getNewMemberActions(l)?.length ?? 0;
             if (0 === e) return;
             (0, a.mM)(async () => {
-                let { default: t } = await Promise.all([
-                    n.e(243852),
-                    n.e(645499),
-                    n.e(858514),
-                    n.e(741678),
-                    n.e(663893),
-                ]).then(n.bind(n, 455796));
+                let { default: t } = await Promise.all([n.e(686398), n.e(741678), n.e(663893)]).then(n.bind(n, 455796));
                 return (n) => (0, i.jsx)(t, { ...n, initialPercent: (e - 1) / e, numActions: e });
             });
         }
@@ -61,7 +55,7 @@ class m extends s.A {
         if (null == t || null == n) return;
         let { memberActions: i, completedActions: r } = await this._getOrLoadOnboardingMemberActions(t),
             a = i?.find((e) => e.channelId === n);
-        r?.[n] !== !0 && null != a && a.actionType === A.NewMemberActionTypes.VIEW && (0, _.eC)(t, n);
+        r?.[n] !== !0 && null != a && a.actionType === f.NewMemberActionTypes.VIEW && (0, _.eC)(t, n);
     };
     handleMessageSend = (e) => {
         let { guildId: t, channelId: n, message: i } = e;
@@ -81,13 +75,13 @@ class m extends s.A {
     _completeChatAction = async (e, t) => {
         let { memberActions: n, completedActions: i } = await this._getOrLoadOnboardingMemberActions(e),
             r = n?.find((e) => e.channelId === t);
-        i?.[t] !== !0 && null != r && r.actionType === A.NewMemberActionTypes.CHAT && (0, _.eC)(e, t);
+        i?.[t] !== !0 && null != r && r.actionType === f.NewMemberActionTypes.CHAT && (0, _.eC)(e, t);
     };
     _getOrLoadOnboardingMemberActions = async (e) => {
         let t = (0, h.K)(e),
             n = l.A.isFullServerPreview(e);
         if (!t && !n) return {};
-        let i = c.Ay.getSelfMember(e);
+        let i = u.Ay.getSelfMember(e);
         if (null == i || !(0, I.j)(e)) return {};
         let [r, a] = await Promise.all([this._getOrLoadOnboardingHomeSettings(e), this._getOrLoadMemberActions(e, i)]);
         return { memberActions: r, completedActions: a };
@@ -102,7 +96,7 @@ class m extends s.A {
         }
     };
     _getOrLoadMemberActions = async (e, t) => {
-        let { completedActions: n, loading: i } = f.A.getState(e);
+        let { completedActions: n, loading: i } = A.A.getState(e);
         return null == n && !i && (0, r.Lt)(t.flags ?? 0, p.D.STARTED_HOME_ACTIONS) ? await (0, _.aW)(e) : n;
     };
 }

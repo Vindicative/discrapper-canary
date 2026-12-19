@@ -6,7 +6,7 @@ var i = t(477900),
     o = t(980923),
     c = t(384059),
     u = t(693409),
-    d = t(792996);
+    d = t(146587);
 t.d(
     n,
     {},
@@ -19,34 +19,34 @@ t.d(
                     centerButton: h = !1,
                     awaitingRemote: m,
                     onMouseEnter: g,
-                    onMouseLeave: x,
-                    onClick: C,
-                    ...f
+                    onMouseLeave: C,
+                    onClick: x,
+                    ...p
                 } = e,
-                { parentAnalyticsLocation: p } = (0, r.Ay)(),
+                { parentAnalyticsLocation: f } = (0, r.Ay)(),
                 E = n || t || A,
                 I = h ? u.l : u.A,
-                j = (0, o.A)(n, t, A, m),
-                { events: v, play: N, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
-                T = t || A ? a.MicrophoneDenyIcon : _;
+                N = (0, o.A)(n, t, A, m),
+                { events: j, play: v, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
+                S = t || A ? a.MicrophoneDenyIcon : _;
             return (
-                l.useEffect(() => () => N(), [N, E]),
+                l.useEffect(() => () => v(), [v, E]),
                 (0, i.jsx)(I, {
-                    ...f,
-                    iconComponent: T,
+                    ...p,
+                    iconComponent: S,
                     isTrayButton: !0,
                     caretColor: E ? "red" : "primaryDark",
                     caretAriaLabel: d.intl.string(d.t["+ybWO4"]),
                     color: E ? "red" : void 0,
-                    label: j,
+                    label: N,
                     onMouseEnter: (e) => {
-                        (g?.(e), v.onMouseEnter());
+                        (g?.(e), j.onMouseEnter());
                     },
                     onMouseLeave: (e) => {
-                        (x?.(e), v.onMouseLeave());
+                        (C?.(e), j.onMouseLeave());
                     },
                     onClick: (e) => {
-                        (C?.(e), (0, c.XJ)(p, c.OP.MIC, n));
+                        (x?.(e), (0, c.XJ)(f, c.OP.MIC, n));
                     },
                 })
             );

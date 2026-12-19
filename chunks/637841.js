@@ -6,12 +6,12 @@ var i = n(115560),
     l = n(439372),
     o = n(77729),
     d = n(626584),
-    c = n(973522),
-    u = n(644727),
+    u = n(973522),
+    c = n(787763),
     _ = n(41984),
     E = n(861862),
-    A = n(592598),
-    f = n(157257),
+    f = n(592598),
+    A = n(157257),
     h = n(228342),
     I = n(373954),
     p = n(129230),
@@ -89,9 +89,9 @@ class C {
 setTimeout(() => C.clearOldGameSettings(), 6e4);
 var O = n(652215),
     R = n(672396);
-let L = new d.A("OverlayUsageStatsManager");
-L.verbose = () => {};
-class y {
+let y = new d.A("OverlayUsageStatsManager");
+y.verbose = () => {};
+class L {
     actions = { [R.uj.Viewed]: 0, [R.uj.Clicked]: 0 };
     increment(e) {
         ++this.actions[e];
@@ -102,10 +102,10 @@ class y {
         return 0 === n && 0 === i ? null : { event_uuid: t, notification_type: e, viewed_count: n, clicked_count: i };
     }
 }
-class D {
+class b {
     actionCounters = { [R.uj.Viewed]: 0, [R.uj.Clicked]: 0 };
-    groupCounters = { [R.uj.Viewed]: D.makeEmptyGroupAnalytics(), [R.uj.Clicked]: D.makeEmptyGroupAnalytics() };
-    counters = D.makeCounters();
+    groupCounters = { [R.uj.Viewed]: b.makeEmptyGroupAnalytics(), [R.uj.Clicked]: b.makeEmptyGroupAnalytics() };
+    counters = b.makeCounters();
     static makeEmptyGroupAnalytics() {
         return {
             [R.BR.Nudge]: 0,
@@ -119,18 +119,18 @@ class D {
     static makeCounters() {
         let e = {},
             t = Object.values(R.KS);
-        for (let n of t) e[n] = new y();
+        for (let n of t) e[n] = new L();
         if (Object.keys(e).length !== t.length) throw Error("NotificationAnalytics: Failed to make counters");
         return e;
     }
     increment(e, t) {
         let n = this.groupCounters[t];
-        if (null == n) return void L.error(`NotificationCounter: Unknown notification action: ${t}`);
+        if (null == n) return void y.error(`NotificationCounter: Unknown notification action: ${t}`);
         let i = (0, R.Vo)(e);
-        if (!(i in n)) return void L.error(`NotificationCounter: Unknown notification action: ${e}`);
+        if (!(i in n)) return void y.error(`NotificationCounter: Unknown notification action: ${e}`);
         (++n[i], ++this.actionCounters[t]);
         let r = this.counters[e];
-        null == r ? L.error(`NotificationCounter: Unknown notification type: ${e}`) : r.increment(t);
+        null == r ? y.error(`NotificationCounter: Unknown notification type: ${e}`) : r.increment(t);
     }
     getAnalytics() {
         let e = this.groupCounters[R.uj.Viewed],
@@ -161,8 +161,8 @@ class D {
             .filter((e) => null != e);
     }
 }
-class b {
-    types = { 0: b.makeEmptyAnalytics(), 1: b.makeEmptyAnalytics() };
+class D {
+    types = { 0: D.makeEmptyAnalytics(), 1: D.makeEmptyAnalytics() };
     static makeEmptyAnalytics() {
         return { initialized: !1, pinnedToggledCount: 0, visibleDuration: new r.W0(), pinned: !1 };
     }
@@ -213,7 +213,7 @@ class v {
         if (t !== this.lastscreenType) {
             if (!(t in this.counters)) {
                 let n = E.default.getTrackedGameByPid(e.pid);
-                L.error(`ScreenTypeAnalytics: Unknown screen type for ${this.game.name}: ${t}`, {
+                y.error(`ScreenTypeAnalytics: Unknown screen type for ${this.game.name}: ${t}`, {
                     rawGame: this.game,
                     overlayTrackedGame: n,
                 });
@@ -241,7 +241,7 @@ class v {
             })[0],
             i = parseInt(n[0], 10),
             r = isNaN(i) ? s.aI.UNKNOWN : i;
-        isNaN(i) && L.error(`ScreenTypeAnalytics: Unknown most used screen type: ${n}`, t);
+        isNaN(i) && y.error(`ScreenTypeAnalytics: Unknown most used screen type: ${n}`, t);
         let a = C.getGameDisplayMode(this.game.name ?? this.game.id);
         C.setGameDisplayMode(this.game.name ?? this.game.id, r);
         let l = {
@@ -282,7 +282,7 @@ class P {
         try {
             return crypto.randomUUID();
         } catch (e) {
-            return (L.error("OverlayUsageStatsManager: Failed to generate UUID", e), (0, i.A)());
+            return (y.error("OverlayUsageStatsManager: Failed to generate UUID", e), (0, i.A)());
         }
     })();
     overlayStatus;
@@ -292,8 +292,8 @@ class P {
     overlayStateRaw = null;
     overlayStateReason = null;
     overlayStateRawReason = null;
-    notificationAnalytics = new D();
-    widgetAnalytics = new b();
+    notificationAnalytics = new b();
+    widgetAnalytics = new D();
     screenAnalytics;
     uiUnlockedCount = 0;
     uiLockedCount = 0;
@@ -320,11 +320,11 @@ class P {
     constructor(e) {
         ((this.game = e),
             (this.screenAnalytics = new v(e)),
-            (this.overlayStatus = (0, u.hw)(e)),
+            (this.overlayStatus = (0, c.hw)(e)),
             (this.overlayMethod = this.overlayStatus?.overlayMethod ?? null),
             (this.overlayMethodStats = this.buildOverlayMethodStats(this.overlayMethod, e)),
             P.desktopMainWindowHasFocus && this.desktopFocusedTimer.start(),
-            X.hasConnection() && this.rtcConnectionTimer.start());
+            z.hasConnection() && this.rtcConnectionTimer.start());
     }
     getQunsName(e) {
         let t = e ?? s.YL.QUNS_UNKNOWN;
@@ -368,8 +368,8 @@ class P {
     }
     static getByName(e) {
         if (null == e) return null;
-        let t = u.Ay.getRunningGames().find((t) => {
-            let n = (0, u.Zh)(t);
+        let t = c.Ay.getRunningGames().find((t) => {
+            let n = (0, c.Zh)(t);
             return n.name?.toLowerCase() === e.toLowerCase();
         })?.pid;
         return null != t ? P.gamesByPid[t] : null;
@@ -386,14 +386,14 @@ class P {
             let t = await n.getAnalytics();
             for (let e of (p.default.track(O.HAw.OVERLAY_USAGE_STATS, t.usage), t.notifications))
                 p.default.track(O.HAw.OVERLAY_USAGE_NOTIFICATION_STATS, e);
-            (L.verbose(`OVERLAY_USAGE_STATS: ${e.name}`, t), delete P.gamesByPid[e.pid]);
+            (y.verbose(`OVERLAY_USAGE_STATS: ${e.name}`, t), delete P.gamesByPid[e.pid]);
         }
         delete P.gamesByName[t];
     }
     setOverlayMethod(e) {
         ((this.overlayMethod = e),
             (this.overlayMethodStats = this.buildOverlayMethodStats(e, this.game)),
-            L.verbose("setOverlayMethod", {
+            y.verbose("setOverlayMethod", {
                 method: e,
                 game: this.game,
                 overlayStatus: this.overlayStatus,
@@ -417,10 +417,10 @@ class P {
                 setting_display_name: I.default.getDisplayNameMode(),
                 setting_avatar_size: I.default.getAvatarSizeMode(),
                 setting_notification_position: I.default.getNotificationPositionMode(),
-                setting_chat_notification: A.A.isNotificationDisabled(R.KS.TextChat) ? "DISABLED" : "ENABLED",
+                setting_chat_notification: f.A.isNotificationDisabled(R.KS.TextChat) ? "DISABLED" : "ENABLED",
             },
-            n = (0, u.hw)(this.game),
-            i = (0, c.wH)(this.game),
+            n = (0, c.hw)(this.game),
+            i = (0, u.wH)(this.game),
             r = this.overlayMethodStats ?? this.buildOverlayMethodStats(e, this.game),
             a = null != r.any_other_method ? _.Ue[r.any_other_method] : null,
             s = null != r.current_method ? _.Ue[r.current_method] : null,
@@ -519,35 +519,35 @@ function M() {
         : { gameName: t.gameName, gameId: t.gameId };
 }
 function U(e) {
-    for (let t of (L.verbose("handleRunningGamesChange", e), e.added)) {
+    for (let t of (y.verbose("handleRunningGamesChange", e), e.added)) {
         if (null != P.getByPid(t.pid)) {
-            L.verbose("handleRunningGamesChange added", t, "already tracked");
+            y.verbose("handleRunningGamesChange added", t, "already tracked");
             continue;
         }
         P.incrementConcurrentGameCount();
         let e = P.create(t);
-        L.verbose("handleRunningGamesChange added", t, e);
+        y.verbose("handleRunningGamesChange added", t, e);
     }
-    for (let t of e.removed) (P.destroy(t), L.verbose("handleRunningGamesChange removed", t));
+    for (let t of e.removed) (P.destroy(t), y.verbose("handleRunningGamesChange removed", t));
 }
 function w(e) {
     if (e.pid === g.DEV_PID) return;
     let t = P.getByPid(e.pid);
-    (L.verbose("OVERLAY_SET_INPUT_LOCKED", t), null == t)
-        ? L.error("OVERLAY_SET_INPUT_LOCKED: Unable to find game", e, P.debug)
+    (y.verbose("OVERLAY_SET_INPUT_LOCKED", t), null == t)
+        ? y.error("OVERLAY_SET_INPUT_LOCKED: Unable to find game", e, P.debug)
         : t.setLocked(e.locked);
 }
 function G(e) {
-    if ((L.verbose("OVERLAY_NOTIFICATION_EVENT", e), null == e.gameName && null == e.gameId)) return;
+    if ((y.verbose("OVERLAY_NOTIFICATION_EVENT", e), null == e.gameName && null == e.gameId)) return;
     let t = P.getByName(e.gameName ?? e.gameId);
     null == t
-        ? L.error("OVERLAY_NOTIFICATION_EVENT: Game not found.", e, P.debug)
+        ? y.error("OVERLAY_NOTIFICATION_EVENT: Game not found.", e, P.debug)
         : t.notificationAnalytics.increment(e.notificationType, e.action);
 }
 function x(e) {
-    if ((L.verbose("OVERLAY_WIDGET_CHANGED", e), null == e.gameName && null == e.gameId)) return;
+    if ((y.verbose("OVERLAY_WIDGET_CHANGED", e), null == e.gameName && null == e.gameId)) return;
     let t = P.getByName(e.gameName ?? e.gameId);
-    if (null == t) return void L.error("OVERLAY_WIDGET_CHANGED: Game not found", e, P.debug);
+    if (null == t) return void y.error("OVERLAY_WIDGET_CHANGED: Game not found", e, P.debug);
     let n = t.widgetAnalytics.getByWidget(e.widgetType);
     null != n &&
         (n.initialized || ((n.initialized = !0), (n.pinned = e.pinned)),
@@ -557,23 +557,23 @@ function x(e) {
 }
 function k(e) {
     if (
-        (L.verbose("OVERLAY_FOCUSED", e), P.gameSetAllUnfocused(), null == e.pid || e.pid === g.DEV_PID || -1 === e.pid)
+        (y.verbose("OVERLAY_FOCUSED", e), P.gameSetAllUnfocused(), null == e.pid || e.pid === g.DEV_PID || -1 === e.pid)
     )
         return;
     let t = P.getByPid(e.pid);
-    null == t ? L.error("OVERLAY_FOCUSED: Game not found", e, P.debug) : t.gameSetFocused(!0);
+    null == t ? y.error("OVERLAY_FOCUSED: Game not found", e, P.debug) : t.gameSetFocused(!0);
 }
 function F(e) {
-    if ((L.verbose("SOUNDBOARD_SET_OVERLAY_ENABLED", e), e.pid === g.DEV_PID)) return;
+    if ((y.verbose("SOUNDBOARD_SET_OVERLAY_ENABLED", e), e.pid === g.DEV_PID)) return;
     let t = P.getByPid(e.pid);
     null == t
-        ? L.error("SOUNDBOARD_SET_OVERLAY_ENABLED: Game not found", e, P.debug)
+        ? y.error("SOUNDBOARD_SET_OVERLAY_ENABLED: Game not found", e, P.debug)
         : t.setSoundboardShown(e.enabled, !!e.enabled && (e.keepOpen ?? !1));
 }
 function B(e) {
-    if ((L.verbose("OVERLAY_MESSAGE_EVENT_ACTION", e), null == e.gameName && null == e.gameId)) return;
+    if ((y.verbose("OVERLAY_MESSAGE_EVENT_ACTION", e), null == e.gameName && null == e.gameId)) return;
     let t = P.getByName(e.gameName ?? e.gameId);
-    if (null == t) return void L.error("OVERLAY_MESSAGE_EVENT_ACTION: Game not found", e, P.debug);
+    if (null == t) return void y.error("OVERLAY_MESSAGE_EVENT_ACTION: Game not found", e, P.debug);
     switch (e.eventType) {
         case "ack":
             ++t.overlayMessageAckCount;
@@ -583,7 +583,7 @@ function B(e) {
     }
 }
 function V(e) {
-    L.verbose("MESSAGE_ACKED", e);
+    y.verbose("MESSAGE_ACKED", e);
     let t = M();
     null == t
         ? P.desktopMessageEvent("ack")
@@ -596,7 +596,7 @@ function V(e) {
 }
 function H(e) {
     if (e.message.state !== O.cmJ.SENDING) return;
-    L.verbose("MESSAGE_CREATE", e, Error().stack);
+    y.verbose("MESSAGE_CREATE", e, Error().stack);
     let t = M();
     null == t
         ? P.desktopMessageEvent("created")
@@ -609,68 +609,68 @@ function H(e) {
 }
 function j(e) {
     let t = (0, S.A)();
-    null != t && t !== g.DEV_PID && -1 !== t && (L.verbose("AUDIO_TOGGLE_SELF_MUTE", e), P.handleMuteToggled());
+    null != t && t !== g.DEV_PID && -1 !== t && (y.verbose("AUDIO_TOGGLE_SELF_MUTE", e), P.handleMuteToggled());
 }
 function W(e) {
-    L.verbose("WINDOW_FOCUS", e);
+    y.verbose("WINDOW_FOCUS", e);
     let t = (0, T.Xg)();
     e.windowId !== t
-        ? L.verbose("WINDOW_FOCUS: Not main window", { action: e, mainWindowId: t })
+        ? y.verbose("WINDOW_FOCUS: Not main window", { action: e, mainWindowId: t })
         : P.desktopSetFocused(e.focused);
 }
 function Y(e) {
     if (e.pid === g.DEV_PID || -1 === e.pid) return;
     let t = P.getByPid(e.pid);
-    null == t ? L.error("OVERLAY_SUCCESSFULLY_SHOWN: Game not found", e, P.debug) : (t.successfullyShown = !0);
+    null == t ? y.error("OVERLAY_SUCCESSFULLY_SHOWN: Game not found", e, P.debug) : (t.successfullyShown = !0);
 }
 function K(e) {
     let t = P.getByPid(e.pid);
     null == t
-        ? L.error("OVERLAY_UPDATE_OVERLAY_METHOD: Game not found", e, P.debug)
+        ? y.error("OVERLAY_UPDATE_OVERLAY_METHOD: Game not found", e, P.debug)
         : e.overlayMethod !== _.Ue.Disabled &&
-          (L.verbose("OVERLAY_UPDATE_OVERLAY_METHOD", e), t.setOverlayMethod(e.overlayMethod));
+          (y.verbose("OVERLAY_UPDATE_OVERLAY_METHOD", e), t.setOverlayMethod(e.overlayMethod));
 }
 function $(e) {
     let t = P.getByPid(e.pid);
-    if (null == t) return void L.error("OVERLAY_TRACK_STATE_CHANGED: Game not found", e, P.debug);
+    if (null == t) return void y.error("OVERLAY_TRACK_STATE_CHANGED: Game not found", e, P.debug);
     if (e.newState !== _.AR.OVERLAY_TEARING_DOWN) {
         if (e.reason.includes("Unknown fullscreen type")) return void t.setOverlayState(e.newState, e.reason, !0);
         t.setOverlayState(e.newState, e.reason, !1);
     }
 }
-class X {
+class z {
     static connections = new Set();
     static previousHasConnection = !1;
     static hasConnection() {
-        return X.connections.size > 0;
+        return z.connections.size > 0;
     }
     static handleRTCConnectionState(e) {
         let t = (e.channelId ?? "unknown") + e.context;
         switch (e.state) {
             case O.S7L.RTC_CONNECTED:
-                X.connections.add(t);
+                z.connections.add(t);
                 break;
             case O.S7L.DISCONNECTED:
-                X.connections.delete(t);
+                z.connections.delete(t);
         }
-        let n = X.hasConnection();
-        X.previousHasConnection !== n && (P.toggleRtcConnection(n), (X.previousHasConnection = n));
+        let n = z.hasConnection();
+        z.previousHasConnection !== n && (P.toggleRtcConnection(n), (z.previousHasConnection = n));
     }
 }
-class z {
+class X {
     static handleMessageAcked(e) {
-        L.verbose("MESSAGE_ACKED", e);
-        let t = f.A.getGame();
+        y.verbose("MESSAGE_ACKED", e);
+        let t = A.A.getGame();
         null == t
-            ? L.error("Game not found.")
+            ? y.error("Game not found.")
             : a.h.dispatch({ type: "OVERLAY_MESSAGE_EVENT_ACTION", eventType: "ack", gameName: t.name, gameId: t.id });
     }
     static handleMessageCreate(e) {
         if (e.message.state !== O.cmJ.SENDING) return;
-        L.verbose("MESSAGE_CREATE", e, Error().stack);
-        let t = f.A.getGame();
+        y.verbose("MESSAGE_CREATE", e, Error().stack);
+        let t = A.A.getGame();
         null == t
-            ? L.error("Game not found.")
+            ? y.error("Game not found.")
             : a.h.dispatch({
                   type: "OVERLAY_MESSAGE_EVENT_ACTION",
                   eventType: "create",
@@ -681,7 +681,7 @@ class z {
 }
 class q extends l.A {
     actions = __OVERLAY__
-        ? { MESSAGE_ACKED: z.handleMessageAcked, MESSAGE_CREATE: z.handleMessageCreate }
+        ? { MESSAGE_ACKED: X.handleMessageAcked, MESSAGE_CREATE: X.handleMessageCreate }
         : {
               OVERLAY_FOCUSED: k,
               OVERLAY_NOTIFICATION_EVENT: G,
@@ -693,7 +693,7 @@ class q extends l.A {
               MESSAGE_ACKED: V,
               MESSAGE_CREATE: H,
               WINDOW_FOCUS: W,
-              RTC_CONNECTION_STATE: X.handleRTCConnectionState,
+              RTC_CONNECTION_STATE: z.handleRTCConnectionState,
               AUDIO_TOGGLE_SELF_MUTE: j,
               OVERLAY_SUCCESSFULLY_SHOWN: Y,
               OVERLAY_UPDATE_OVERLAY_METHOD: K,

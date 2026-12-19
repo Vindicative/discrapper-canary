@@ -30,20 +30,20 @@ var I = n(806163),
     T = n(766075),
     y = n(46653),
     R = n(166403),
-    k = n(889558),
-    M = n(448645),
+    k = n(421682),
+    M = n(927578),
     P = n(814201),
     G = n(581453),
-    D = n(43990),
+    D = n(821609),
     B = n(403581),
     F = n(834730),
-    H = n(821609),
+    H = n(43990),
     w = n(793574),
     U = n(778705),
     z = n(682901),
     V = n(818348),
-    K = n(105518),
-    Y = n(792996),
+    K = n(629592),
+    Y = n(146587),
     W = n(876564);
 function $() {
     let e = i.useCallback(() => {
@@ -86,26 +86,26 @@ function $() {
 }
 var q = n(462887),
     Z = n(534514),
-    X = n(736653),
-    Q = n(457865);
+    Q = n(736653),
+    X = n(457865);
 function J(e) {
     let { onRetry: t, errorMessage: n } = e,
-        l = (0, X.Ay)(),
+        l = (0, Q.Ay)(),
         s = (0, _.bG)([E.default], () => {
             let e = E.default.getCurrentUser();
             return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
         });
     return (0, a.jsxs)("div", {
-        className: Q.kL,
+        className: X.kL,
         children: [
             (0, a.jsx)("img", {
-                className: Q.Sl,
+                className: X.Sl,
                 src: (0, q.M)(l) ? "/assets/fe8bf3ee09628502.svg" : "/assets/9afc0a2d5f56c719.svg",
                 alt: "",
             }),
             (0, a.jsx)(Z.D, { variant: "heading-xl/semibold", children: Y.intl.string(Y.t.i5SQ74) }),
             (0, a.jsx)(F.E, {
-                className: Q.h_,
+                className: X.h_,
                 variant: "body-md/normal",
                 color: "text-muted",
                 children: Y.intl.string(Y.t.F8FvUy),
@@ -358,7 +358,7 @@ var eS = n(408278),
     ev = n(939249),
     ej = n(509434),
     eN = n(866665),
-    eO = n(103271);
+    eO = n(397242);
 let eT = { TERTIARY: eO.Xe, SECONDARY: eO.Rm, PRIMARY: eO.zB },
     ey = { SIZE_24: eO.q1, SIZE_32: eO.Hb, SIZE_36: eO.VM };
 function eR(e) {
@@ -435,8 +435,8 @@ var eW = n(652215),
     e$ = n(628049),
     eq = n(49999),
     eZ = n(684644);
-let eX = [eb.M.STARTUP_FAILED, eb.M.MISSING_STOCK, eb.M.PROVIDER_ERRORED, eb.M.DELETED];
-function eQ(e) {
+let eQ = [eb.M.STARTUP_FAILED, eb.M.MISSING_STOCK, eb.M.PROVIDER_ERRORED, eb.M.DELETED];
+function eX(e) {
     return `game-server-owned-card-${e}`;
 }
 function eJ(e) {
@@ -521,11 +521,11 @@ let e1 = i.memo(function (e) {
                     async () => {
                         let { default: e } = await Promise.all([
                             n.e(796662),
-                            n.e(801781),
-                            n.e(592e3),
+                            n.e(25343),
+                            n.e(461815),
                             n.e(524434),
                             n.e(933947),
-                            n.e(769281),
+                            n.e(866475),
                             n.e(279926),
                             n.e(481647),
                             n.e(749248),
@@ -540,6 +540,7 @@ let e1 = i.memo(function (e) {
                             n.e(440963),
                             n.e(766031),
                             n.e(394317),
+                            n.e(116339),
                             n.e(12762),
                             n.e(835868),
                         ]).then(n.bind(n, 729751));
@@ -551,7 +552,7 @@ let e1 = i.memo(function (e) {
         }, [t]),
         L = (0, eH.A)(t.instance.providerType, t.instance.gameServerPanelUrl) ?? e$.qb[f],
         v = null != t.instance.gameServerPanelUrl,
-        j = null != t.instance.status && eX.includes(t.instance.status),
+        j = null != t.instance.status && eQ.includes(t.instance.status),
         N = i.useCallback(() => {
             (0, k.h)({ href: L });
         }, [L]),
@@ -563,6 +564,8 @@ let e1 = i.memo(function (e) {
                     return Y.intl.string(K.default["Ys/RrB"]);
                 case eb.M.SLEEPING:
                     return Y.intl.string(K.default.y0z8ZO);
+                case eb.M.SUSPENDED:
+                    return Y.intl.string(K.default.G2SwcG);
                 case eb.M.STARTUP_FAILED:
                     return Y.intl.string(K.default["7C9Z3s"]);
                 case eb.M.MISSING_STOCK:
@@ -648,6 +651,7 @@ let e1 = i.memo(function (e) {
                             (0, a.jsx)(e0, {}),
                         ],
                     });
+                case eb.M.SUSPENDED:
                 case eb.M.DELETED:
                     return P;
                 default:
@@ -655,7 +659,7 @@ let e1 = i.memo(function (e) {
             }
         }, [t.instance.status, t.id, v, M, P, I, N]);
     return (0, a.jsxs)("div", {
-        id: eQ(t.id),
+        id: eX(t.id),
         className: o()(eZ.Nr, { [eZ.mr]: c }),
         children: [
             c && (0, a.jsx)("div", { className: eZ._8, "aria-hidden": !0 }),
@@ -857,7 +861,7 @@ let e1 = i.memo(function (e) {
     });
 });
 var e2 = n(367016);
-function e6(e) {
+function e5(e) {
     let {
             servers: t,
             onViewAll: n,
@@ -901,7 +905,7 @@ function e6(e) {
     return (
         i.useEffect(() => {
             if (u <= 0) return;
-            let e = null != c ? document.getElementById(eQ(c)) : m.current;
+            let e = null != c ? document.getElementById(eX(c)) : m.current;
             e?.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
             let t = 0,
                 n = requestAnimationFrame(() => {
@@ -991,11 +995,11 @@ function e6(e) {
         })
     );
 }
-var e5 = n(705285),
+var e6 = n(705285),
     e8 = n(199781),
     e3 = n(923477),
     e7 = n(269249),
-    e4 = n(55766),
+    e4 = n(833385),
     e9 = n(758836),
     te = n(111108);
 function tt(e) {
@@ -1020,7 +1024,7 @@ function tn(e) {
     let C = i.useCallback(() => {
             (h(), r());
         }, [h, r]),
-        x = (0, e5.VJ)(),
+        x = (0, e6.VJ)(),
         [p, S] = i.useState({ serverId: null, nonce: 0 }),
         A = i.useCallback((e) => {
             let t = e.serverId ?? null;
@@ -1048,8 +1052,8 @@ function tn(e) {
     }, [j, b]);
     let B = i.useCallback(
             function (e) {
-                let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e5.cl.SHOP_CARD;
-                (x(e5.L5.OPEN_PLAN_MODAL, t),
+                let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e6.cl.SHOP_CARD;
+                (x(e6.L5.OPEN_PLAN_MODAL, t),
                     (0, e8.S)({
                         gameName: e.name,
                         gameId: e.gameId,
@@ -1068,12 +1072,12 @@ function tn(e) {
         if (!t || null == F || g || 0 === u.length) return;
         let e = u.find((e) => e.gameId === F);
         if (null == e) return;
-        B(e, e5.cl.ACTIVITY_PANEL_DEEP_LINK);
+        B(e, e6.cl.ACTIVITY_PANEL_DEEP_LINK);
         let s = new URLSearchParams(n.search);
         (s.delete(e9.tD), l.replace(`${n.pathname}?${s.toString()}`));
     }, [t, F, u, g, B, l, n.pathname, n.search]);
     let H = i.useCallback(() => {
-            (N.A.setState({ scrollToGameServers: !0 }), (0, T.openUserSettings)(O.X.SUBSCRIPTIONS_PANEL));
+            (N.A.setState({ scrollToGameServers: !0 }), (0, T.openUserSettings)(O.WebUserSettings.SUBSCRIPTIONS_PANEL));
         }, []),
         w = i.useCallback((e) => {
             let t = y.default.getId() ?? "0";
@@ -1126,7 +1130,7 @@ function tn(e) {
                     children: [
                         (0, a.jsx)(eC, {}),
                         o &&
-                            (0, a.jsx)(e6, {
+                            (0, a.jsx)(e5, {
                                 servers: s,
                                 onViewAll: H,
                                 onJoin: w,
@@ -1223,7 +1227,7 @@ let tO = function () {
     });
 };
 var tT = n(316108),
-    ty = n(987421),
+    ty = n(505774),
     tR = n(350172),
     tk = n(730202),
     tM = n(510801),
@@ -1260,15 +1264,13 @@ function tH(e) {
         d = (0, h.uM)(),
         m = (0, tI.A)(n.skuId),
         g = (0, tS.A)(n.skuId),
-        E = null != m && null != g,
-        f = (0, tC.t)("shop_browse_calendar", { autoTrackExposure: E }).enabled,
-        C = (0, tx.A)(),
-        x = (0, c.bG)([tu.A], () => {
+        E = (0, tC.t)("shop_browse_calendar", { autoTrackExposure: null != m }).enabled,
+        f = (0, tx.A)(),
+        C = (0, c.bG)([tu.A], () => {
             let e = tu.A.getFetchState(eW.FYj);
             return null == e || ("loading" === e && null == tu.A.getPromotionsForApplication(eW.FYj));
         }),
-        p = f && (x || (null != g && !C)),
-        S = i.useCallback(() => {
+        x = i.useCallback(() => {
             var e;
             (tc.default.track(eW.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                 collectibles_shop_session_id: d?.sessionId,
@@ -1286,18 +1288,19 @@ function tH(e) {
                 u.push(eW.BVt.COLLECTIBLES_SHOP_COLLECTION_DETAIL(n.skuId)));
         }, [d?.pageIndex, d?.pageSection, d?.pageSize, d?.sessionId, n.name, n.skuId, l, u]);
     return (
-        (t = p
-            ? (0, a.jsx)(tT.Vp, {})
-            : E && f
-              ? (0, a.jsx)(tT.r8, {
-                    sequencedOffers: m,
-                    products: n.products,
-                    openPosition: g,
-                    surface: tB.L.CATALOG,
-                    isSmallSquaresOnly: !0,
-                })
-              : (0, a.jsx)(tF, { category: n })),
-        (0, a.jsxs)("div", { className: tj.EF, ref: o, children: [(0, a.jsx)(tb.A, { category: n, onSelect: S }), t] })
+        (t =
+            E && (C || !f)
+                ? (0, a.jsx)(tT.Vp, {})
+                : null != m && E
+                  ? (0, a.jsx)(tT.r8, {
+                        sequencedOffers: m,
+                        products: n.products,
+                        openPosition: g,
+                        surface: tB.L.CATALOG,
+                        isSmallSquaresOnly: !0,
+                    })
+                  : (0, a.jsx)(tF, { category: n })),
+        (0, a.jsxs)("div", { className: tj.EF, ref: o, children: [(0, a.jsx)(tb.A, { category: n, onSelect: x }), t] })
     );
 }
 function tw(e) {
@@ -1519,14 +1522,14 @@ var tq =
         (s.NATURE = "COLLECTIBLES_THEME_NATURE"),
         (s.SCI_FI = "COLLECTIBLES_THEME_SCI_FI"),
         s),
-    tX = n(150934),
-    tQ = n(805251),
+    tQ = n(150934),
+    tX = n(805251),
     tJ = n(278416),
     t0 = n(602853),
     t1 = n(646514),
     t2 = n(947641),
-    t6 = n(604338),
-    t5 = n(785866),
+    t5 = n(604338),
+    t6 = n(785866),
     t8 = n(373846),
     t3 = n(308323),
     t7 = n(608599),
@@ -1611,26 +1614,26 @@ function nr() {
                         "aria-labelledby": E,
                         className: ni.mM,
                         children: [
-                            (0, a.jsx)(tX.S, {
+                            (0, a.jsx)(tQ.S, {
                                 checked: t,
                                 onChange: () => {
                                     (C(`filter orb eligible ${!1 === t ? "on" : "off"}`), e());
                                 },
                                 label: Y.intl.string(Y.t.AHHHgG),
                             }),
-                            (0, a.jsx)(tX.S, { checked: l, onChange: x, label: Y.intl.string(Y.t["+W8gb+"]) }),
+                            (0, a.jsx)(tQ.S, { checked: l, onChange: x, label: Y.intl.string(Y.t["+W8gb+"]) }),
                             null != f &&
                                 (0, a.jsxs)("div", {
                                     className: ni.Ym,
                                     children: [
-                                        (0, a.jsx)(tX.S, {
+                                        (0, a.jsx)(tQ.S, {
                                             checked: r,
                                             onChange: () => {
                                                 (C(`filter offer eligible ${!1 === r ? "on" : "off"}`), s());
                                             },
                                             label: Y.intl.string(Y.t.hY8Ft1),
                                         }),
-                                        (0, a.jsx)(tQ.E, {
+                                        (0, a.jsx)(tX.E, {
                                             type: { text: Y.intl.string(Y.t["nb5PC/"]) },
                                             icon: tJ.TagIcon,
                                         }),
@@ -1664,7 +1667,7 @@ function no(e) {
             [tm.q.BUNDLE]: Y.intl.string(Y.t.FYFpps),
         },
         { itemTypeFilters: s, onToggleItemType: i } = (0, A.vs)();
-    return (0, a.jsx)(tX.S, {
+    return (0, a.jsx)(tQ.S, {
         checked: s.has(t),
         onChange: () => {
             let e = l[t]?.toLowerCase() != null ? l[t].toLowerCase() : t;
@@ -1763,7 +1766,7 @@ function nm(e) {
 function ng(e) {
     let { trackFilterAction: t } = e,
         { themeFilters: n, onToggleTheme: l } = (0, A.vs)(),
-        s = (0, X.Ay)() === V.NJ.DARK,
+        s = (0, Q.Ay)() === V.NJ.DARK,
         r = i.useCallback(
             (e) => {
                 if (n.has(e) || s) return "control-primary-text-default";
@@ -1775,12 +1778,12 @@ function ng(e) {
             () => [
                 {
                     name: Y.intl.string(Y.t.aVBOKh),
-                    icon: (0, a.jsx)(t6.VeinIcon, { size: "xs", color: c(tZ.ANIME) }),
+                    icon: (0, a.jsx)(t5.VeinIcon, { size: "xs", color: c(tZ.ANIME) }),
                     enum: tZ.ANIME,
                 },
                 {
                     name: Y.intl.string(Y.t["3WoZBc"]),
-                    icon: (0, a.jsx)(t5.JoystickIcon, { size: "xs", color: c(tZ.GAMING) }),
+                    icon: (0, a.jsx)(t6.JoystickIcon, { size: "xs", color: c(tZ.GAMING) }),
                     enum: tZ.GAMING,
                 },
                 {
@@ -1858,8 +1861,8 @@ function nE(e) {
         { themeFilters: n, onToggleTheme: l } = (0, A.vs)(),
         s = i.useMemo(
             () => [
-                { name: Y.intl.string(Y.t.aVBOKh), icon: t6.VeinIcon, enum: tZ.ANIME },
-                { name: Y.intl.string(Y.t["3WoZBc"]), icon: t5.JoystickIcon, enum: tZ.GAMING },
+                { name: Y.intl.string(Y.t.aVBOKh), icon: t5.VeinIcon, enum: tZ.ANIME },
+                { name: Y.intl.string(Y.t["3WoZBc"]), icon: t6.JoystickIcon, enum: tZ.GAMING },
                 { name: Y.intl.string(Y.t.yuEmLj), icon: t8.TeacupIcon, enum: tZ.CUTE_COZY },
                 { name: Y.intl.string(Y.t.mMvCHo), icon: t3.ThemeMidnightIcon, enum: tZ.SCI_FI },
                 { name: Y.intl.string(Y.t.TlhOQC), icon: t7.BurgerIcon, enum: tZ.FOOD_DRINKS },
@@ -2213,7 +2216,7 @@ function nb(e) {
     );
 }
 var nL = n(599062),
-    nv = n(269551),
+    nv = n(710340),
     nj = n(417388);
 let nN = function () {
         return (0, a.jsxs)("div", {
@@ -2308,7 +2311,7 @@ function ny(e) {
                     },
                 });
 }
-var nR = n(685491),
+var nR = n(513513),
     nk = n(235939),
     nM = n(976860),
     nP = n(352373),

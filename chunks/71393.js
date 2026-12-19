@@ -1,14 +1,13 @@
 var i = n(357758),
     r = n(867051),
-    a = n(5180),
-    s = n(826406),
-    l = n(600866),
+    a = n(826406),
+    s = n(600866),
+    l = n(648787),
     o = n(260509),
     d = n(537975),
-    c = n(661191),
-    u = n(46653),
-    _ = n(349828);
-function E(e) {
+    u = n(661191),
+    c = n(46653);
+function _(e) {
     return (0, r.yE)("Guild", {
         ...e,
         features: (0, i.y)(e.features),
@@ -19,27 +18,30 @@ function E(e) {
                 : null,
     });
 }
-function A(e, t, n) {
+function E(e, t, n) {
     let i = e.get(t);
     null != i && e.set(t, (0, r.hZ)(i, "guildTheme", n));
 }
-class f extends l.yW {
+class f extends s.yW {
     static displayName = "GuildStore";
-    database = this.addKVDatabase("guilds", E);
+    database = this.addKVDatabase("guilds", _);
+    initialize() {
+        this.syncWith((0, l.Xl)(), () => !0);
+    }
     stateWrapper() {
         return this.database;
     }
     getGuild = (e) => {
-        if (null != e) return (0, a.ai)(e) ? _._z : this.database.get(e);
+        if (null != e) return (0, l.s8)(e) ? (0, l.Qp)(e)?.identity.getGuildRecord() : this.database.get(e);
     };
     getGuilds = this.database.memoized((e) => ({ ...e }));
     getGuildsArray = this.database.memoized((e) => Object.values(e));
-    getGuildIds = this.database.memoized((e) => c.default.keys(e));
+    getGuildIds = this.database.memoized((e) => u.default.keys(e));
     getGuildCount() {
         return this.database.length();
     }
 }
-let h = new f(
+let A = new f(
     {
         BACKGROUND_SYNC: (e, t) => {
             let { guilds: n } = e;
@@ -100,11 +102,11 @@ let h = new f(
         },
         GUILD_THEME_PREVIEW_SAVE_SUCCESS: (e, t) => {
             let { guildId: n, guildTheme: i } = e;
-            A(t, n, i);
+            E(t, n, i);
         },
         GUILD_SETTINGS_GUILD_THEME_SAVE_SUCCESS: (e, t) => {
             let { guildId: n, guildTheme: i } = e;
-            A(t, n, i);
+            E(t, n, i);
         },
         GUILD_DELETE: (e, t) => {
             let { guild: n } = e;
@@ -112,7 +114,7 @@ let h = new f(
         },
         GUILD_MEMBER_ADD: (e, t) => {
             let { guildId: n, joinedAt: i, user: r } = e,
-                a = u.default.getId(),
+                a = c.default.getId(),
                 s = t.get(n);
             if (a !== r.id || null == s) return;
             let l = "string" == typeof i ? new Date(i) : i;
@@ -124,6 +126,6 @@ let h = new f(
             null != r && t.set(n, (0, o.Fy)(r, i));
         },
     },
-    s.P4.getCachedBridgedStoreMode(),
+    a.P4.getCachedBridgedStoreMode(),
 );
-n.d(t, {}, { A: h });
+n.d(t, {}, { A: A });

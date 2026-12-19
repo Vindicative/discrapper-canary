@@ -1,22 +1,22 @@
-var l = n(350835),
-    i = n(121681),
-    r = n(95701),
-    a = n(690521),
-    s = n(488926),
+var i = n(350835),
+    r = n(121681),
+    a = n(95701),
+    s = n(690521),
+    l = n(488926),
     o = n(652215);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { activity: t, user: n, channel: u } = e;
-            if (null == n || t?.type !== l.$.CUSTOM_STATUS || null == t.emoji) return !1;
-            let d = t.emoji;
-            if (null == d.id || null == u || !(0, r.ke)(u.type)) return !0;
-            let c = i.Ay.getUsableCustomEmojiById(d.id),
-                m = a.Ay.isInternalEmojiForGuildId(c, u.getGuildId()),
-                h = s.$3({ permission: o.xBc.USE_EXTERNAL_EMOJIS, user: n, context: u });
-            return !m || h;
+            let { activity: t, user: n, channel: d } = e;
+            if (null == n || t?.type !== i.$.CUSTOM_STATUS || null == t.emoji) return !1;
+            let u = t.emoji;
+            if (null == u.id || null == d || !(0, a.ke)(d.type)) return !0;
+            let c = r.Ay.getUsableCustomEmojiById(u.id),
+                _ = s.Ay.isInternalEmojiForGuildId(c, d.getGuildId()),
+                E = l.$3({ permission: o.xBc.USE_EXTERNAL_EMOJIS, user: n, context: d });
+            return !_ || E;
         },
     },
 );

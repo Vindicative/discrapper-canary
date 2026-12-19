@@ -6,8 +6,8 @@ var i,
     l = n(155718),
     o = n(273185),
     d = n(998218),
-    c = n(652215),
-    u =
+    u = n(652215),
+    c =
         (((i = {})[(i.EXPLICIT = 1)] = "EXPLICIT"),
         (i[(i.GORE = 2)] = "GORE"),
         (i[(i.SELF_HARM = 4)] = "SELF_HARM"),
@@ -23,12 +23,12 @@ var i,
         (r.SYSIMG_UNKNOWN = "sysimg_unknown"),
         r),
     E = (((a = {})[(a.IS_ANIMATED = 1)] = "IS_ANIMATED"), a);
-function A(e) {
+function f(e) {
     let t = 0;
-    (0, s.Lt)(e.flags ?? 0, c.sbO.CONTAINS_EXPLICIT_MEDIA) && (t |= 1);
+    (0, s.Lt)(e.flags ?? 0, u.sbO.CONTAINS_EXPLICIT_MEDIA) && (t |= 1);
     let n = 0;
     return (
-        (0, s.Lt)(e.flags ?? 0, c.sbO.IS_ANIMATED) && (n |= 1),
+        (0, s.Lt)(e.flags ?? 0, u.sbO.IS_ANIMATED) && (n |= 1),
         {
             url: e.url,
             proxyUrl: e.proxy_url,
@@ -56,10 +56,10 @@ n.d(
                   ? "VIDEO"
                   : "INVALID";
         },
-        IS: u,
+        IS: c,
         Rr: function (e, t) {
             return {
-                ...A(e),
+                ...f(e),
                 type: (0, o.u)(e.filename) ? "IMAGE" : (0, o.AE)(e.filename) ? "VIDEO" : "INVALID",
                 alt: e.description,
                 sourceMetadata: {
@@ -91,9 +91,10 @@ n.d(
                         ? { version: (t = e.content_scan_metadata).version, flags: t.flags }
                         : void 0,
                 flags: e.flags ?? 0,
+                attachmentId: e.attachment_id,
             };
         },
-        aG: A,
+        aG: f,
         ad: _,
         e5: E,
         fj: function (e) {

@@ -1,16 +1,17 @@
-var i = n(855986),
-    r = n(73153),
-    a = n(799704),
-    s = n(309010),
-    l = n(168186);
-let o = {};
-function d() {
-    return ((o = {}), !0);
+var i = n(435558),
+    r = n(855986),
+    a = n(73153),
+    s = n(799704),
+    l = n(309010),
+    o = n(168186);
+let d = {};
+function u() {
+    return ((d = {}), !0);
 }
 function c(e) {
     return (
-        e in o ||
-            (o[e] = {
+        e in d ||
+            (d[e] = {
                 activeCommand: null,
                 activeCommandSection: null,
                 activeOptionName: null,
@@ -19,10 +20,10 @@ function c(e) {
                 initialValues: {},
                 commandOrigin: null,
             }),
-        o[e]
+        d[e]
     );
 }
-function u(e) {
+function _(e) {
     let {
             channelId: t,
             command: n,
@@ -30,35 +31,35 @@ function u(e) {
             initialValues: r,
             location: a,
             triggerSection: s,
-            queryLength: o,
+            queryLength: l,
             sectionName: d,
             query: u,
             searchResultsPosition: _,
             source: E,
-            commandOrigin: A,
+            commandOrigin: f,
         } = e,
-        f = c(t);
-    if (n?.id === f.activeCommand?.id) return !1;
-    ((f.activeCommand = n),
-        (f.activeCommandSection = i),
-        (f.activeOptionName = null),
-        (f.preferredCommandId = null),
-        (f.initialValues = r ?? {}),
-        (f.commandOrigin = A ?? null),
-        (f.source = E));
+        A = c(t);
+    if (n?.id === A.activeCommand?.id) return !1;
+    ((A.activeCommand = n),
+        (A.activeCommandSection = i),
+        (A.activeOptionName = null),
+        (A.preferredCommandId = null),
+        (A.initialValues = r ?? {}),
+        (A.commandOrigin = f ?? null),
+        (A.source = E));
     let h = {};
     return (
         n?.options != null &&
             n.options.forEach((e) => {
                 h[e.name] = { isActive: !1, hasValue: !1, lastValidationResult: null, optionValue: null };
             }),
-        (f.optionStates = h),
+        (A.optionStates = h),
         null != n &&
-            (0, l.my)({
+            (0, o.my)({
                 command: n,
                 location: a,
                 triggerSection: s,
-                queryLength: o,
+                queryLength: l,
                 sectionName: d,
                 query: u,
                 searchResultsPosition: _,
@@ -67,7 +68,7 @@ function u(e) {
         !0
     );
 }
-function _(e) {
+function E(e) {
     let { channelId: t, commandId: n } = e,
         i = c(t);
     return (
@@ -76,7 +77,7 @@ function _(e) {
         ((i.activeCommand = null), (i.activeOptionName = null), (i.preferredCommandId = n), (i.optionStates = {}), !0)
     );
 }
-function E(e) {
+function f(e) {
     let { channelId: t, changedOptionStates: n } = e,
         i = c(t),
         r = { ...i.optionStates };
@@ -114,16 +115,17 @@ function E(e) {
     }
     return ((i.optionStates = r), !0);
 }
-class A extends i.Ay.Store {
+let A = [];
+class h extends r.Ay.Store {
     static displayName = "ApplicationCommandStore";
     initialize() {
-        (this.waitFor(a.Ay, s.Ay),
-            a.Ay.addChangeListener(() => {
-                let e = s.Ay.getChannelId();
-                if (null == e) return ((o = {}), !0);
-                let t = a.Ay.getCurrentSidebarChannelId(e);
-                if (null != t && t in o) return !1;
-                o = e in o ? { [e]: o[e] } : {};
+        (this.waitFor(s.Ay, l.Ay),
+            s.Ay.addChangeListener(() => {
+                let e = l.Ay.getChannelId();
+                if (null == e) return ((d = {}), !0);
+                let t = s.Ay.getCurrentSidebarChannelId(e);
+                if (null != t && t in d) return !1;
+                d = e in d ? { [e]: d[e] } : {};
             }));
     }
     getActiveCommand(e) {
@@ -158,29 +160,37 @@ class A extends i.Ay.Store {
         let n = c(e);
         return n.activeCommand?.options?.find((e) => e.name === t);
     }
+    getMentionInputErrorLocations(e) {
+        return c(e).mentionInputErrorLocations ?? A;
+    }
     getState(e) {
         return { ...c(e) };
     }
 }
-let f = new A(r.h, {
-    CONNECTION_OPEN: d,
-    CHANNEL_SELECT: d,
-    LOGOUT: d,
-    APPLICATION_COMMAND_SET_ACTIVE_COMMAND: u,
-    APPLICATION_COMMAND_SET_PREFERRED_COMMAND: _,
-    APPLICATION_COMMAND_UPDATE_OPTIONS: E,
+let I = new h(a.h, {
+    CONNECTION_OPEN: u,
+    CHANNEL_SELECT: u,
+    LOGOUT: u,
+    APPLICATION_COMMAND_SET_ACTIVE_COMMAND: _,
+    APPLICATION_COMMAND_SET_PREFERRED_COMMAND: E,
+    APPLICATION_COMMAND_UPDATE_OPTIONS: f,
     APPLICATION_COMMAND_UPDATE_CHANNEL_STATE: function (e) {
         let { channelId: t, preferredCommandId: n, command: i, section: r, location: a, changedOptionStates: s } = e,
-            l = u({
+            l = _({
                 type: "APPLICATION_COMMAND_SET_ACTIVE_COMMAND",
                 channelId: t,
                 command: i,
                 section: r,
                 location: a,
             }),
-            o = _({ type: "APPLICATION_COMMAND_SET_PREFERRED_COMMAND", channelId: t, commandId: n }),
-            d = E({ type: "APPLICATION_COMMAND_UPDATE_OPTIONS", channelId: t, changedOptionStates: s });
+            o = E({ type: "APPLICATION_COMMAND_SET_PREFERRED_COMMAND", channelId: t, commandId: n }),
+            d = f({ type: "APPLICATION_COMMAND_UPDATE_OPTIONS", channelId: t, changedOptionStates: s });
         return l || o || d;
     },
+    APPLICATION_COMMAND_SET_MENTION_INPUT_ERROR: function (e) {
+        let { channelId: t, locations: n } = e,
+            r = c(t);
+        return !(0, i.isEqual)(r.mentionInputErrorLocations ?? A, n) && ((r.mentionInputErrorLocations = n), !0);
+    },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: I });

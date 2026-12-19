@@ -6,13 +6,13 @@ var i = n(477900),
     l = n(664343),
     o = n(306471),
     d = n(101277),
-    c = n(478016),
-    u = n(565787),
+    u = n(478016),
+    c = n(565787),
     _ = n(152578),
     E = n(816166),
-    A = n(403362),
-    f = n(652215),
-    h = n(792996),
+    f = n(403362),
+    A = n(652215),
+    h = n(146587),
     I = n(559141);
 class p extends r.PureComponent {
     renderBadge(e, t, n) {
@@ -21,10 +21,10 @@ class p extends r.PureComponent {
                 badgeStrokeColor: a,
                 tooltipColor: o = l.ST.Colors.BRAND,
                 tooltipPosition: d,
-                tooltipDelay: c,
-                size: u = 16,
+                tooltipDelay: u,
+                size: c = 16,
                 badgeColor: E,
-                iconClassName: f,
+                iconClassName: A,
                 flowerStarClassName: p,
             } = this.props,
             m = (function (e) {
@@ -44,21 +44,21 @@ class p extends r.PureComponent {
                     case 6:
                         return null;
                     default:
-                        (0, A.xb)(e);
+                        (0, f.xb)(e);
                 }
             })(e);
         return (0, i.jsx)(l.ST, {
             color: o,
             position: d,
-            delay: c,
+            delay: u,
             text: m,
             children: (l) =>
                 5 === e || 4 === e
                     ? (0, i.jsx)("div", {
                           ...l,
                           className: s()(n, r),
-                          style: { width: u, height: u },
-                          children: (0, i.jsx)(t, { className: s()(I.Kk, f), color: "currentColor" }),
+                          style: { width: c, height: c },
+                          children: (0, i.jsx)(t, { className: s()(I.Kk, A), color: "currentColor" }),
                       })
                     : (0, i.jsx)(_.A, {
                           ...l,
@@ -66,26 +66,26 @@ class p extends r.PureComponent {
                           flowerStarClassName: p,
                           color: E,
                           stroke: a,
-                          size: u,
-                          children: (0, i.jsx)(t, { size: "xxs", className: s()(I.Kk, f), color: "currentColor" }),
+                          size: c,
+                          children: (0, i.jsx)(t, { size: "xxs", className: s()(I.Kk, A), color: "currentColor" }),
                       }),
         });
     }
     render() {
         let { guild: e } = this.props,
             t = new Set(e.features);
-        return t.has(f.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)
+        return t.has(A.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)
             ? this.renderBadge(1, o.StaffBadgeIcon, I.PF)
-            : t.has(f.GuildFeatures.VERIFIED) && t.has(f.GuildFeatures.HUB)
+            : t.has(A.GuildFeatures.VERIFIED) && t.has(A.GuildFeatures.HUB)
               ? this.renderBadge(4, d.HubIcon, I.Il)
-              : t.has(f.GuildFeatures.HUB)
+              : t.has(A.GuildFeatures.HUB)
                 ? this.renderBadge(5, d.HubIcon, I.e4)
-                : t.has(f.GuildFeatures.VERIFIED) && t.has(f.GuildFeatures.PARTNERED)
-                  ? this.renderBadge(3, c.CheckmarkSmallIcon, I.zr)
-                  : t.has(f.GuildFeatures.VERIFIED)
-                    ? this.renderBadge(2, c.CheckmarkSmallIcon, I.zr)
-                    : t.has(f.GuildFeatures.PARTNERED)
-                      ? this.renderBadge(0, (0, u.k)(E.A), I._I)
+                : t.has(A.GuildFeatures.VERIFIED) && t.has(A.GuildFeatures.PARTNERED)
+                  ? this.renderBadge(3, u.CheckmarkSmallIcon, I.zr)
+                  : t.has(A.GuildFeatures.VERIFIED)
+                    ? this.renderBadge(2, u.CheckmarkSmallIcon, I.zr)
+                    : t.has(A.GuildFeatures.PARTNERED)
+                      ? this.renderBadge(0, (0, c.k)(E.A), I._I)
                       : null;
     }
 }

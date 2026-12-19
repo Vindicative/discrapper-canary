@@ -5,12 +5,12 @@ var i = n(435558),
     l = n(547683),
     o = n(229527),
     d = n(316031),
-    c = n(164956),
-    u = n(857071),
+    u = n(164956),
+    c = n(857071),
     _ = n(152007),
     E = n(95701),
-    A = n(260509),
-    f = n(34457),
+    f = n(260509),
+    A = n(34457),
     h = n(46653),
     I = n(734057),
     p = n(696451),
@@ -22,8 +22,8 @@ var i = n(435558),
     C = n(652215),
     O = n(340837);
 let R = a.iu(0),
-    L = a.kg(...r().values(C.xBc)),
-    y = a.kg(
+    y = a.kg(...r().values(C.xBc)),
+    L = a.kg(
         C.xBc.CREATE_INSTANT_INVITE,
         C.xBc.CHANGE_NICKNAME,
         C.xBc.VIEW_CHANNEL,
@@ -51,8 +51,8 @@ let R = a.iu(0),
         C.xBc.CREATE_EVENTS,
         C.xBc.USE_EXTERNAL_APPS,
     ),
-    D = a.kg(C.xBc.VIEW_CHANNEL, C.xBc.READ_MESSAGE_HISTORY),
-    b = a.kg(
+    b = a.kg(C.xBc.VIEW_CHANNEL, C.xBc.READ_MESSAGE_HISTORY),
+    D = a.kg(
         C.xBc.VIEW_CHANNEL,
         C.xBc.SEND_MESSAGES,
         C.xBc.CONNECT,
@@ -122,22 +122,22 @@ function x(e) {
         roles: s,
         checkElevated: l = !0,
         excludeGuildPermissions: o = !1,
-        lurkerPermissionsMask: d = D,
+        lurkerPermissionsMask: d = b,
     } = e;
     if (o) return G(i.id, n, R, r);
-    let c = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
-            (0, A.af)(i)
+    let u = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
+            (0, f.af)(i)
         ],
-        _ = null != c ? c.permissions : y;
+        _ = null != u ? u.permissions : L;
     if (null != n)
         for (let e = 0; e < n.roles.length; e++) {
             let t = s[n.roles[e]];
             void 0 !== t && (_ = a.WQ(_, t.permissions));
         }
     return (
-        (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? L : G(i.id, n, _, r)),
-        (u.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
-        p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, b)),
+        (_ = a.zy(_, C.xBc.ADMINISTRATOR) ? y : G(i.id, n, _, r)),
+        (c.A.isLurking(i.id) || n?.isPending) && (_ = a.pb(_, d)),
+        p.Ay.isCurrentUserGuest(i.id) && (_ = a.pb(_, D)),
         w(_, i, t, l)
     );
 }
@@ -146,7 +146,7 @@ function k(e) {
         { user: n, context: i, overwrites: r, roles: a, checkElevated: s = !0, excludeGuildPermissions: l = !1 } = e;
     if (null == n) return R;
     let o = "string" == typeof n ? n : n.id,
-        d = D;
+        d = b;
     if (i instanceof E.YB) {
         if (i.isScheduledForDeletion()) return R;
         if (E.Le.has(i.type)) {
@@ -166,11 +166,11 @@ function k(e) {
         t = null != e ? g.A.getGuild(e) : null;
     } else ((r = r ?? {}), (t = i));
     if (null == t) return R;
-    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, A.bM)(t, o)) return w(L, t, o, s);
-    let u = p.Ay.getMember(t.id, o);
+    if (!(o === T.default.getCurrentUser()?.id && u.A.isViewingRoles(t.id)) && (0, f.bM)(t, o)) return w(y, t, o, s);
+    let c = p.Ay.getMember(t.id, o);
     return x({
         userId: o,
-        member: u,
+        member: c,
         guild: t,
         overwrites: r,
         roles: a,
@@ -229,7 +229,7 @@ n.d(
             } else n = t;
             if (null == n) return !1;
             let s = m.A.getEveryoneRole(n);
-            return !(!(0, f._m)(s, e) || r().some(i, (t) => a.zy(t.deny, e)));
+            return !(!(0, A._m)(s, e) || r().some(i, (t) => a.zy(t.deny, e)));
         },
         MJ: function (e, t) {
             let n,
@@ -258,7 +258,7 @@ n.d(
                     checkElevated: l = !0,
                     excludeGuildPermissions: o,
                 } = t,
-                d = D;
+                d = b;
             if (r instanceof E.YB) {
                 if (r.isScheduledForDeletion()) return R;
                 if (E.Le.has(r.type)) {
@@ -314,7 +314,7 @@ n.d(
         li: function (e, t) {
             return null == t.hoistRoleId ? null : m.A.getRole(e.id, t.hoistRoleId);
         },
-        qN: y,
+        qN: L,
         r: function (e, t, n) {
             if (E.Le.has(e.type)) return !0;
             let { guild_id: i } = e;
@@ -333,10 +333,10 @@ n.d(
         },
         s9: B,
         wO: function (e, t, n, i) {
-            return !!(null != t && (0, A.bM)(e, t)) || (null != n && (null == i || (0, S.zA)(n, i)));
+            return !!(null != t && (0, f.bM)(e, t)) || (null != n && (null == i || (0, S.zA)(n, i)));
         },
         wT: function (e) {
-            return r().some(m.A.getUnsafeMutableRoles(e.id), (e) => e.hoist && (0, f._m)(e, C.xBc.ADMINISTRATOR))
+            return r().some(m.A.getUnsafeMutableRoles(e.id), (e) => e.hoist && (0, A._m)(e, C.xBc.ADMINISTRATOR))
                 ? void 0
                 : (e.ownerId ?? void 0);
         },

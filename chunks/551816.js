@@ -1,21 +1,21 @@
 n(321073);
 var i,
-    r = n(811315),
+    r = n(151754),
     a = n.n(r),
     s = n(713402),
     l = n(694318),
     o = n(287809),
     d = n(157347),
-    c = n(70738),
-    u = n(166233),
+    u = n(70738),
+    c = n(166233),
     _ = n(230959);
 let E = Date.now();
-var A =
+var f =
     (((i = {}).NEW_GUILD_MEMBER = "NEW_GUILD_MEMBER"),
     (i.CURRENT_GUILD_MEMBER = "CURRENT_GUILD_MEMBER"),
     (i.INCLUDED_IN_SEARCH_RESULTS = "INCLUDED_IN_SEARCH_RESULTS"),
     i);
-function f(e) {
+function A(e) {
     let t = [e.isCurrentGuildMemberByTimestamp ? "CURRENT_GUILD_MEMBER" : "NEW_GUILD_MEMBER"];
     return (e.isIncludedInSearchResults && t.push("INCLUDED_IN_SEARCH_RESULTS"), t);
 }
@@ -23,13 +23,13 @@ function h(e) {
     return e.sort;
 }
 function I() {
-    return new s.J(f, h);
+    return new s.J(A, h);
 }
 n.d(
     t,
     {},
     {
-        Tu: A,
+        Tu: f,
         z8: class {
             guildId;
             _membersMap;
@@ -51,10 +51,10 @@ n.d(
                         hasUnusualAccountActivity: a,
                         sourceInviteCode: s,
                         joinSourceType: l,
-                        inviterId: u,
+                        inviterId: c,
                         integrationType: E,
-                        joinSourceApplicationId: A,
-                        joinSourceChannelId: f,
+                        joinSourceApplicationId: f,
+                        joinSourceChannelId: A,
                     } = this._computeMemberSupplementals(e.userId, e.unusualDMActivityUntil),
                     h = o.default.getUser(e.userId);
                 return {
@@ -62,15 +62,15 @@ n.d(
                     hasUnusualAccountActivity: a,
                     sourceInviteCode: s,
                     joinSourceType: l,
-                    inviterId: u,
+                    inviterId: c,
                     integrationType: E,
-                    joinSourceApplicationId: A,
-                    joinSourceChannelId: f,
+                    joinSourceApplicationId: f,
+                    joinSourceChannelId: A,
                     ...e,
                     isCurrentGuildMemberByTimestamp: i <= this.newMemberTimestamp,
                     isIncludedInSearchResults: !1,
                     user: h,
-                    sort: (0, _.R)(e, t.selectedSort ?? c.mF.ORDER_BY_UNSPECIFIED),
+                    sort: (0, _.R)(e, t.selectedSort ?? u.mF.ORDER_BY_UNSPECIFIED),
                     joinedAtTimestamp: i,
                     ...n,
                 };
@@ -83,7 +83,7 @@ n.d(
                     integrationType: a,
                     joinSourceApplicationId: s,
                     joinSourceChannelId: o,
-                } = (0, u.Oe)(this.guildId)[e] ?? {};
+                } = (0, c.Oe)(this.guildId)[e] ?? {};
                 return {
                     sourceInviteCode: n ?? null,
                     joinSourceType: i ?? null,
@@ -91,7 +91,7 @@ n.d(
                     integrationType: a ?? null,
                     joinSourceApplicationId: s ?? null,
                     joinSourceChannelId: o ?? null,
-                    hasUnusualDmActivity: null != t && new Date(t).getTime() >= E - c.tX,
+                    hasUnusualDmActivity: null != t && new Date(t).getTime() >= E - u.tX,
                     hasUnusualAccountActivity: (0, l.cx)(e),
                 };
             }
@@ -108,8 +108,8 @@ n.d(
                         hasUnusualDmActivity: l,
                         hasUnusualAccountActivity: o,
                         joinSourceType: d,
-                        inviterId: c,
-                        integrationType: u,
+                        inviterId: u,
+                        integrationType: c,
                         joinSourceApplicationId: _,
                         joinSourceChannelId: E,
                     } = this._computeMemberSupplementals(
@@ -122,8 +122,8 @@ n.d(
                 n.joinSourceType !== d && (i.joinSourceType = d),
                 n.joinSourceApplicationId !== _ && (i.joinSourceApplicationId = _),
                 n.joinSourceChannelId !== E && (i.joinSourceChannelId = E),
-                n.inviterId !== c && (i.inviterId = c),
-                n.integrationType !== u && (i.integrationType = u),
+                n.inviterId !== u && (i.inviterId = u),
+                n.integrationType !== c && (i.integrationType = c),
                 i)) {
                     let t = i[e],
                         s = n[e];

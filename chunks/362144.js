@@ -1,3 +1,0 @@
-i.exports = JSON.parse(
-    '{"qtKobx":["Metti le mani su un buono regalo. Per davvero! Disponibile da ora presso rivenditori online e negozi selezionati."],"6bWeWP":["Scopri di pi\xf9"],"w8gzZb":["Il regalo perfetto per @everyone"],"xYa9Y8":["Dove acquistarlo"],"9xo1g9":["Disponibile presso rivenditori online e negozi selezionati"],"UwYHGm":["Scopri di pi\xf9 nel ",[8,"$link",["nostro sito web"],[[1,"websiteUrl"]]]],"ZuneBP":["Riscuoti in ",[8,"$link",["Impostazioni di fatturazione"],[[1,"onBillingSettingsClick"]]]],"I5UWh9":["Aggiudicati Nitro, prodotti del negozio, potenziamenti server e altro ancora"],"Ja5Q8Z":["Acquista un buono regalo Discord"]}',
-);

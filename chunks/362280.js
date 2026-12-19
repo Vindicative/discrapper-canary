@@ -1,17 +1,17 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => w, Q: () => G });
 var i = n(121197),
     r = n(374710),
     a = n(976860),
     s = n(345942),
-    l = n(162199),
+    l = n(431725),
     o = n(734057),
     d = n(376943),
-    c = n(308528),
-    u = n(246338),
+    u = n(308528),
+    c = n(246338),
     _ = n(41200),
     E = n(831617),
-    A = n(496767),
-    f = n(134413),
+    f = n(496767),
+    A = n(134413),
     h = n(713125),
     I = n(473529),
     p = n(960253),
@@ -21,21 +21,27 @@ var i = n(121197),
     S = n(287809),
     N = n(313627),
     C = n(521427),
-    O = n(56595),
+    O = n(278976),
     R = n(871123),
-    L = n(353202),
-    y = n(317525),
-    D = n(71393),
-    b = n(403362),
+    y = n(353202),
+    L = n(317525),
+    b = n(71393),
+    D = n(403362),
     v = n(891897),
     P = n(652215),
     M = n(746080),
     U = n(9588);
-async function w(e, t) {
-    let n = (0, d.FM)(e);
-    if (null != n) {
-        let { guildId: e, channelId: r, diceCount: s, diceSides: l } = n;
-        ((0, i.t)(r, s, l), (0, a.pX)(P.BVt.CHANNEL(e, r), t));
+function w(e, t) {
+    return x(e, t, l.j0);
+}
+function G(e, t) {
+    return x(e, t, (e) => (0, l.Ne)(e, "safeTransitionToForDirectNavigation"));
+}
+async function x(e, t, n) {
+    let l = (0, d.FM)(e);
+    if (null != l) {
+        let { guildId: e, channelId: n, diceCount: r, diceSides: s } = l;
+        ((0, i.t)(n, r, s), (0, a.pX)(P.BVt.CHANNEL(e, n), t));
         return;
     }
     let w = (0, d.vu)(e);
@@ -43,15 +49,15 @@ async function w(e, t) {
         null != w &&
         !(await (async function (e) {
             let { guildId: t, channelId: n } = e,
-                i = D.A.getGuild(t),
-                r = y.A.getUnsafeMutableRoles(t);
+                i = b.A.getGuild(t),
+                r = L.A.getUnsafeMutableRoles(t);
             if (null == i && t !== P.ME && n !== M.VV.GAME_SHOP) return !1;
             if (null == n) return !0;
             if ((0, M.jq)(n))
                 switch (n) {
                     case M.VV.CONJURE:
                     case M.VV.CONJURE_PROJECT:
-                        return null != i && (0, u.N)(i, "isAccessibleChannelOrThreadPath");
+                        return null != i && (0, c.N)(i, "isAccessibleChannelOrThreadPath");
                     case M.VV.ROLE_SUBSCRIPTIONS:
                         return (0, p.l8)(t, r);
                     case M.VV.SERVER_MONETIZATION_ONBOARDING:
@@ -72,7 +78,7 @@ async function w(e, t) {
                     case M.VV.GUILD_SHOP:
                         return (0, _.K)(i, r);
                     case M.VV.MEMBER_APPLICATIONS:
-                        return (0, A.h)(t);
+                        return (0, f.h)(t);
                     case M.VV.GUILD_HOME:
                         return (0, I.K)(t);
                     case M.VV.CHANNEL_BROWSER:
@@ -82,7 +88,7 @@ async function w(e, t) {
                     case M.VV.CUSTOMIZE_COMMUNITY:
                         return null != i && i.features.has(P.GuildFeatures.COMMUNITY);
                     case M.VV.MEMBER_SAFETY:
-                        return (0, f.Ml)(t);
+                        return (0, A.Ml)(t);
                     case M.VV.GUILD_BOOSTS:
                         return !0;
                     case M.VV.REPORT_TO_MOD:
@@ -98,13 +104,13 @@ async function w(e, t) {
                     case M.VV.GUILD_SPACE:
                         return (0, N.tT)(i, "isAccessibleChannelOrThreadPath");
                     default:
-                        (0, b.xb)(n);
+                        (0, D.xb)(n);
                 }
             let s = o.A.getChannel(n);
             return (
                 (null != s ||
-                    (await L.A.loadThread(n),
-                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await c.A.openChannel(n)),
+                    (await y.A.loadThread(n),
+                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await u.default.openChannel(n)),
                     null != s)) &&
                 (0, v.A)(s)
             );
@@ -112,13 +118,13 @@ async function w(e, t) {
     )
         return void (0, U.showInaccessibleLinkModal)({ kind: "channel" });
     if (null == w) return void (0, a.pX)(e, t);
-    let G = (function (e) {
+    let G = (function (e, t) {
         if (null == e.channelId) return e;
-        let t = o.A.getChannel(e.channelId);
-        if (null == t) return e;
-        let n = (0, l.j)(t);
-        return { ...e, guildId: n ?? P.ME };
-    })(w);
+        let n = o.A.getChannel(e.channelId);
+        if (null == n) return e;
+        let i = t(n);
+        return { ...e, guildId: i ?? P.ME };
+    })(w, n);
     null == G.channelId
         ? (0, s.u)(G.guildId)
         : (0, r.C$)(G.channelId) && (0, r.C$)(G.threadId)

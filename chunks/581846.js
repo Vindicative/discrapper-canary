@@ -16,7 +16,7 @@ var o = i(503698),
     u = i(873200),
     j = i(95362),
     _ = i(289873),
-    m = i(821609),
+    m = i(43990),
     L = i(534514),
     g = i(834730),
     y = i(251843),
@@ -27,7 +27,7 @@ var o = i(503698),
     E = i(427262),
     N = i(851746),
     F = i(972007),
-    M = i(792996);
+    M = i(146587);
 let U = function (e) {
     let { numNewSelected: s, anySelected: i } = e,
         t = (0, f.bG)([N.A], () => N.A.getReferralsRemaining());
@@ -893,7 +893,7 @@ function ea(e) {
                                       return (
                                           (e = s.id),
                                           void (Y.A.hasLayers() && (0, $.jH)(),
-                                          V.A.openPrivateChannel({ recipientIds: e }),
+                                          V.default.openPrivateChannel({ recipientIds: e }),
                                           l())
                                       );
                                   },

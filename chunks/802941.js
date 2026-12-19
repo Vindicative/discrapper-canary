@@ -2,7 +2,7 @@
 var i = l(477900),
     n = l(582128),
     r = l(855986),
-    o = l(189213),
+    o = l(404938),
     a = l(687966),
     s = l(834730),
     c = l(321471),
@@ -52,7 +52,7 @@ let O = new T(N.h, {
 var m = l(652215),
     v = l(923121),
     G = l(539916),
-    y = l(792996),
+    y = l(146587),
     x = l(925891);
 function D(t) {
     let { transitionState: e, onClose: l, connection: f, index: C } = t,
@@ -202,6 +202,7 @@ function D(t) {
                             W.length > 0 &&
                                 (0, i.jsx)("div", {
                                     className: x.sO,
+                                    role: "alert",
                                     children: W.map((t, e) =>
                                         (0, i.jsxs)(
                                             "div",

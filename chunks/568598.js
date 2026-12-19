@@ -6,27 +6,27 @@ var i,
     l = n(717558),
     o = n(240583),
     d = n(933958),
-    c = n(259464),
-    u = n(333807),
+    u = n(259464),
+    c = n(333807),
     _ = n(159993),
     E = n(91242),
-    A = n(652896),
-    f = n(209932),
+    f = n(652896),
+    A = n(209932),
     h = n(312006),
     I = n(616356),
     p = n(46653),
     m = n(470710),
     g = n(734057),
-    T = n(988468),
+    T = n(24898),
     S = n(485296),
     N = n(287809),
     C = n(803301),
     O = n(977997),
     R = n(562153),
-    L = n(90575),
-    y = n(806931),
-    D = n(652215),
-    b = n(165610),
+    y = n(90575),
+    L = n(806931),
+    b = n(652215),
+    D = n(165610),
     v = n(731854);
 let P = "__EMBEDDED_ACTIVITIES__";
 function M(e) {
@@ -38,16 +38,16 @@ function U(e) {
 }
 function w(e) {
     switch (e.type) {
-        case y.lp.ACTIVITY:
+        case L.lp.ACTIVITY:
             return `\x01${e.sortKey}`;
-        case y.lp.HIDDEN_STREAM:
-        case y.lp.STREAM:
-            return `${e.userVideo ? "\x02" : "\x03"}${(0, L.A)(e.userNick, e.user)}\x03`;
-        case y.lp.USER:
+        case L.lp.HIDDEN_STREAM:
+        case L.lp.STREAM:
+            return `${e.userVideo ? "\x02" : "\x03"}${(0, y.A)(e.userNick, e.user)}\x03`;
+        case L.lp.USER:
             let t = "\x05";
             return (
                 e.voiceState?.selfVideo ? (t = "\x03") : e.voiceState?.selfStream && (t = "\x04"),
-                `${t}${(0, L.A)(e.userNick, e.user)}`
+                `${t}${(0, y.A)(e.userNick, e.user)}`
             );
     }
 }
@@ -73,17 +73,17 @@ n.d(
             stageSpeakerIds = new Set();
             participantByIndex = new s.J((e) => {
                 let t = [];
-                (e.type === y.lp.USER && e.speaking && t.push("SPEAKING"),
-                    e.type === y.lp.USER && e.voiceState?.selfVideo
+                (e.type === L.lp.USER && e.speaking && t.push("SPEAKING"),
+                    e.type === L.lp.USER && e.voiceState?.selfVideo
                         ? (t.push("VIDEO"), e.localVideoDisabled || e.isPoppedOut || t.push("FILTERED"))
-                        : (0, y.Ay)(e) &&
+                        : (0, L.Ay)(e) &&
                           (t.push("STREAM"),
-                          e.type === y.lp.HIDDEN_STREAM || null == e.streamId || e.isPoppedOut || t.push("FILTERED")),
-                    e.type === y.lp.ACTIVITY && t.push("ACTIVITY"));
+                          e.type === L.lp.HIDDEN_STREAM || null == e.streamId || e.isPoppedOut || t.push("FILTERED")),
+                    e.type === L.lp.ACTIVITY && t.push("ACTIVITY"));
                 let n = "isPoppedOut" in e && e.isPoppedOut;
                 return (
                     n || t.push("NOT_POPPED_OUT"),
-                    !n && e.type !== y.lp.ACTIVITY && this.stageSpeakerIds.has(e.user.id) && t.push("STAGE_SPEAKER"),
+                    !n && e.type !== L.lp.ACTIVITY && this.stageSpeakerIds.has(e.user.id) && t.push("STAGE_SPEAKER"),
                     t
                 );
             }, w);
@@ -103,7 +103,7 @@ n.d(
                 let e = g.A.getChannel(this.channelId);
                 if (
                     null == e ||
-                    e.type === D.rbe.GUILD_TEXT ||
+                    e.type === b.rbe.GUILD_TEXT ||
                     ((this.call = m.A.getCall(this.channelId)),
                     e.isPrivate() && (null == this.call || this.call.unavailable))
                 )
@@ -158,12 +158,12 @@ n.d(
             updateParticipantSpeaking(e) {
                 return (
                     this.participants[e]?.reduce((t, n) => {
-                        if (n.type === y.lp.USER) {
+                        if (n.type === L.lp.USER) {
                             let i = (0, l.R)({ userId: e, checkIsMuted: !0 }),
                                 r = S.A.isSoundSharing(e),
-                                a = f.A.isUserPlayingSounds(e),
+                                a = A.A.isUserPlayingSounds(e),
                                 s = this.participantByIndex.get(n.id);
-                            return s?.type === y.lp.USER &&
+                            return s?.type === L.lp.USER &&
                                 s.speaking === i &&
                                 s.soundsharing === r &&
                                 s.playingSoundboard === a
@@ -186,7 +186,7 @@ n.d(
                 return (
                     this.participants[e]?.reduce(
                         (e, i) =>
-                            i.type === y.lp.STREAM
+                            i.type === L.lp.STREAM
                                 ? (this.participantByIndex.set(i.id, { ...i, maxResolution: t, maxFrameRate: n }), !0)
                                 : e,
                         !1,
@@ -209,7 +209,7 @@ n.d(
             _getParticipantsForEmbeddedActivities() {
                 let e = this._getEmbeddedActivities(),
                     t = e.map((e, t) => ({
-                        type: y.lp.ACTIVITY,
+                        type: L.lp.ACTIVITY,
                         id: M({ applicationId: e.applicationId, instanceId: e.compositeInstanceId }),
                         applicationId: e.applicationId,
                         activityType: a.$.PLAYING,
@@ -218,14 +218,14 @@ n.d(
                         guildId: g.A.getChannel(this.channelId)?.getGuildId() ?? null,
                         sortKey: t.toString(),
                     })),
-                    n = (0, b.ny)(E.A.getMainFrame());
+                    n = (0, D.ny)(E.A.getMainFrame());
                 return (
                     null != n &&
-                        (0, u.A)(n.applicationId) &&
-                        (0, b.VZ)(n) === this.channelId &&
+                        (0, c.A)(n.applicationId) &&
+                        (0, D.VZ)(n) === this.channelId &&
                         !e.some((e) => e.applicationId === n.applicationId) &&
                         t.push({
-                            type: y.lp.ACTIVITY,
+                            type: L.lp.ACTIVITY,
                             id: U(n),
                             applicationId: n.applicationId,
                             activityType: a.$.PLAYING,
@@ -248,10 +248,10 @@ n.d(
                     s = O.A.getVoicePlatformForChannel(this.channelId, e),
                     o = g.A.getChannel(this.channelId),
                     d = o?.getGuildId(),
-                    u = this.call?.ringing?.includes(e) ?? !1;
-                (null != a || u) &&
+                    c = this.call?.ringing?.includes(e) ?? !1;
+                (null != a || c) &&
                     ((t = {
-                        type: y.lp.USER,
+                        type: L.lp.USER,
                         ...C.A.getUserStreamData(e, d),
                         user: r,
                         id: r.id,
@@ -259,22 +259,22 @@ n.d(
                         voicePlatform: s,
                         speaking: (0, l.R)({ userId: e, checkIsMuted: !0 }),
                         lastSpoke: this.lastSpoke[e] ?? 0,
-                        playingSoundboard: f.A.isUserPlayingSounds(e),
+                        playingSoundboard: A.A.isUserPlayingSounds(e),
                         soundsharing: S.A.isSoundSharing(e),
-                        ringing: u,
+                        ringing: c,
                         userNick: R.Ay.getName(d, this.channelId, r),
-                        userAvatarDecoration: (0, c.U)(r, d),
+                        userAvatarDecoration: (0, u.U)(r, d),
                         localVideoDisabled: T.Ay.isLocalVideoDisabled(r.id),
                         isPoppedOut: this.poppedOutParticipants.has(r.id),
                     }),
                     i.push(t));
                 let _ = I.A.getStreamForUser(e, d) ?? I.A.getActiveStreamForUser(e, d);
                 if (T.Ay.supports(v.O5.VIDEO) && null != _ && _.channelId === this.channelId) {
-                    let t = (0, A._z)(_),
+                    let t = (0, f._z)(_),
                         s = this.getParticipant(t),
                         l = _.ownerId === p.default.getId() && I.A.isSelfStreamHidden(this.channelId),
                         o =
-                            s?.type === y.lp.STREAM
+                            s?.type === L.lp.STREAM
                                 ? {
                                       maxResolution: null != s.maxResolution ? { ...s.maxResolution } : void 0,
                                       maxFrameRate: s.maxFrameRate,
@@ -283,7 +283,7 @@ n.d(
                     ((n = {
                         ...C.A.getUserStreamData(e, d, v.x.STREAM),
                         ...o,
-                        type: l ? y.lp.HIDDEN_STREAM : y.lp.STREAM,
+                        type: l ? L.lp.HIDDEN_STREAM : L.lp.STREAM,
                         id: t,
                         userVideo: a?.selfVideo ?? !1,
                         user: r,

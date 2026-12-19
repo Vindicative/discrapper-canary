@@ -28,18 +28,18 @@ function s(e) {
         {
             BA: function (e, t, n, i) {
                 let { width: r, height: l } = i,
-                    { fps: o, blendMs: d, audioTrackLabel: c } = n,
-                    u = { x: 0, y: 0, width: r, height: l },
+                    { fps: o, blendMs: d, audioTrackLabel: u } = n,
+                    c = { x: 0, y: 0, width: r, height: l },
                     _ = a(e, d),
                     E = [],
-                    A = new Map(),
-                    f = [],
+                    f = new Map(),
+                    A = [],
                     h = [];
                 return (
                     _.forEach((e, n) => {
                         let i = t(e.section.clip),
-                            r = A.get(i);
-                        null == r && ((r = `src_${e.index}`), A.set(i, r), E.push({ id: r, kind: "file", path: i }));
+                            r = f.get(i);
+                        null == r && ((r = `src_${e.index}`), f.set(i, r), E.push({ id: r, kind: "file", path: i }));
                         let a = _[n + 1]?.blendIn ?? 0,
                             s = {
                                 input: r,
@@ -47,9 +47,9 @@ function s(e) {
                                 src_end_ms: e.srcEnd,
                                 dst_start_ms: e.dstStart,
                                 dst_end_ms: e.dstEnd,
-                                transform: u,
+                                transform: c,
                             };
-                        (e.blendIn > 0 && (s.transition_in = { kind: "blend", duration_ms: e.blendIn }), f.push(s));
+                        (e.blendIn > 0 && (s.transition_in = { kind: "blend", duration_ms: e.blendIn }), A.push(s));
                         let l = {
                             input: r,
                             src_start_ms: e.srcStart,
@@ -64,8 +64,8 @@ function s(e) {
                         version: 1,
                         output: { width: r, height: l, fps: o, duration_ms: s(_) },
                         inputs: E,
-                        video_tracks: [{ clips: f }],
-                        audio_tracks: [{ label: c, clips: h }],
+                        video_tracks: [{ clips: A }],
+                        audio_tracks: [{ label: u, clips: h }],
                     }
                 );
             },
@@ -116,13 +116,13 @@ function s(e) {
                             l = null,
                             o = -1 / 0,
                             d = 1 / 0;
-                        for (let c of t) {
-                            let t = i(c),
-                                u = r(c);
-                            if (t > n || u < a) continue;
-                            let _ = Math.min(u, e.srcEndMs) - Math.max(t, e.srcStartMs),
-                                E = Math.abs((t + u) / 2 - s);
-                            (_ > o || (_ === o && E < d)) && ((o = _), (d = E), (l = c));
+                        for (let u of t) {
+                            let t = i(u),
+                                c = r(u);
+                            if (t > n || c < a) continue;
+                            let _ = Math.min(c, e.srcEndMs) - Math.max(t, e.srcStartMs),
+                                E = Math.abs((t + c) / 2 - s);
+                            (_ > o || (_ === o && E < d)) && ((o = _), (d = E), (l = u));
                         }
                         return l;
                     })(s, t);
@@ -133,12 +133,12 @@ function s(e) {
                     let l = i(e),
                         o = r(e),
                         d = Math.max(s.srcStartMs, l),
-                        c = Math.min(s.srcEndMs, o);
-                    if (c - d < 1e3) {
+                        u = Math.min(s.srcEndMs, o);
+                    if (u - d < 1e3) {
                         a.push(s);
                         continue;
                     }
-                    n.push({ clip: e, videoStartMs: d - l, videoEndMs: c - l, label: s.label });
+                    n.push({ clip: e, videoStartMs: d - l, videoEndMs: u - l, label: s.label });
                 }
                 return { resolved: n, skipped: a };
             },

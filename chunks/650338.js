@@ -5,13 +5,13 @@ var i = n(582128),
     l = n(46653),
     o = n(71393),
     d = n(495867),
-    c = n(287809),
-    u = n(129230),
+    u = n(287809),
+    c = n(129230),
     _ = n(652215),
     E = n(753070),
-    A = n(682901),
-    f = n(731854),
-    h = n(792996);
+    f = n(682901),
+    A = n(731854),
+    h = n(146587);
 function I(e) {
     return null != e.quality || null != e.guildPremiumTier;
 }
@@ -38,13 +38,13 @@ n.d(
                         ? arguments[4]
                         : s.A.getState().streamDrawingEnabled,
                 a = E.ZV.find((i) => (null == i.preset || i.preset === e) && i.resolution === t && i.fps === n),
-                l = c.default.getCurrentUser(),
-                f = d.A.getGuildId(),
-                h = null != f ? o.A.getGuild(f) : null;
-            u.default.track(_.HAw.STREAM_SETTINGS_UPDATE, {
+                l = u.default.getCurrentUser(),
+                A = d.A.getGuildId(),
+                h = null != A ? o.A.getGuild(A) : null;
+            c.default.track(_.HAw.STREAM_SETTINGS_UPDATE, {
                 user_premium_tier: l?.premiumType,
                 guild_premium_tier: h?.premiumTier,
-                stream_quality_user_premium_tier: a?.quality != null ? A.Kq[a.quality] : null,
+                stream_quality_user_premium_tier: a?.quality != null ? f.Kq[a.quality] : null,
                 stream_quality_guild_premium_tier: a?.guildPremiumTier,
                 stream_quality_preset: e,
                 stream_quality_resolution: t,
@@ -54,7 +54,7 @@ n.d(
             });
         },
         ME: function (e) {
-            return e.type === f.ei.SOURCE
+            return e.type === A.ei.SOURCE
                 ? h.intl.string(h.t.XjXqzh)
                 : h.intl.formatToPlainString(h.t.TEOC0I, { resolution: e.height });
         },
@@ -73,7 +73,7 @@ n.d(
                                   {
                                       height: t.resolution,
                                       width: 0,
-                                      type: 0 === t.resolution ? f.ei.SOURCE : f.ei.FIXED,
+                                      type: 0 === t.resolution ? A.ei.SOURCE : A.ei.FIXED,
                                   },
                                   t.fps,
                               ),
@@ -84,7 +84,7 @@ n.d(
         },
         OI: function (e) {
             if (null == e) return;
-            let t = e.maxResolution.type === f.ei.SOURCE ? E.on.RESOLUTION_SOURCE : e.maxResolution.height,
+            let t = e.maxResolution.type === A.ei.SOURCE ? E.on.RESOLUTION_SOURCE : e.maxResolution.height,
                 n = (0, E.F0)(t);
             return (
                 (0, E.AC)(e.maxFrameRate) !== E.kn.FPS_5 &&

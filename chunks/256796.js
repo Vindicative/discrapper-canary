@@ -1,11 +1,11 @@
 var r = s(435558),
-    n = s.n(r),
-    a = s(73153),
-    i = s(736130),
-    c = s(594061),
-    l = s(822382),
+    a = s.n(r),
+    i = s(73153),
+    n = s(736130),
+    l = s(594061),
+    c = s(822382),
     u = s(23667),
-    _ = s(956467);
+    h = s(956467);
 s.d(
     t,
     {},
@@ -16,71 +16,75 @@ s.d(
                         searchContext: t,
                         searchTabs: s,
                         searchQueryString: r,
-                        pagination: c,
-                        trackExactTotalHits: u,
-                        getId: h,
-                        getLimit: d,
-                        onFetchStart: o,
-                        onFetchSuccess: S,
-                        searchMode: A,
-                        searchAnalyticsIds: E,
+                        searchQueryOverrides: l,
+                        fetcherId: u,
+                        pagination: d,
+                        trackExactTotalHits: o,
+                        getId: _,
+                        getLimit: S,
+                        onFetchStart: A,
+                        onFetchSuccess: E,
+                        searchMode: g,
+                        searchAnalyticsIds: p,
+                        contextualProperties: y = null,
                     } = e,
-                    g = (0, l._o)(r),
-                    p = (0, l.Zf)(g);
+                    R = (0, c._o)(r),
+                    f = (0, c.Zf)(R);
                 !(function (e) {
                     if (!Array.isArray(e.pinned)) return;
                     let t = e.pinned.some((e) => !0 === e);
                     e.pinned = t;
-                })(p);
-                let y = (0, l.nm)(A),
-                    R = { ...p, ...y, ...E },
-                    T = (0, l.mt)(t);
-                null != T && (0, l.L5)(R, T);
-                let f = _.A.create({
-                    id: (0, l.bS)(t),
+                })(f);
+                let T = (0, c.nm)(g),
+                    w = { ...f, ...T, ...p, ...l },
+                    m = (0, c.mt)(t);
+                null != m && (0, c.L5)(w, m);
+                let C = h.A.create({
+                    id: u ?? (0, c.bS)(t),
                     searchContext: t,
-                    searchQuery: R,
+                    searchQuery: w,
                     searchTabs: s,
-                    getLimit: d,
-                    pagination: c,
-                    trackExactTotalHits: u,
+                    getLimit: S,
+                    pagination: d,
+                    trackExactTotalHits: o,
                 });
-                o?.({ searchContext: t, searchQueryString: r, searchQuery: R });
-                let I = s.map((e) => h(e));
+                A?.({ searchContext: t, searchQueryString: r, searchQuery: w });
+                let I = s.map((e) => _(e));
                 return (
-                    a.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: I }),
-                    f.fetch(
+                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: I }),
+                    C.fetch(
                         (e) => {
                             let { body: s } = e,
                                 r = Object.entries(s.tabs);
-                            (a.h.dispatch({
+                            (i.h.dispatch({
                                 type: "SEARCH_MESSAGES_SUCCESS",
-                                guildId: T,
+                                guildId: m,
                                 data: r.map((e) => {
                                     let [t, r] = e,
-                                        a = h(t),
-                                        c = r.cursor;
+                                        i = _(t),
+                                        l = r.cursor;
                                     return {
-                                        id: a,
+                                        id: i,
                                         analyticsId: s.analytics_id,
+                                        contextualProperties: y,
                                         totalResults: r.total_results,
-                                        cursor: null != c && n().isEmpty(c) ? null : c,
+                                        cursor: null != l && a().isEmpty(l) ? null : l,
                                         messages: r.messages,
                                         channels: r.channels ?? [],
                                         threads: r.threads ?? [],
-                                        members: (r.members ?? []).map((e) => (0, i.A)(e)),
+                                        members: (r.members ?? []).map((e) => (0, n.A)(e)),
                                         doingHistoricalIndex: s.doing_deep_historical_index,
                                         documentsIndexed: s.documents_indexed,
                                     };
                                 }),
                             }),
-                                S?.({ searchContext: t, tabEntries: r }));
+                                E?.({ searchContext: t, tabEntries: r, contextualProperties: y }));
                         },
                         () => {
-                            a.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: I });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: I });
                         },
                         (e) => {
-                            a.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: I, error: e });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: I, error: e });
                         },
                     ),
                     !0
@@ -91,24 +95,24 @@ s.d(
                         searchContext: t,
                         searchQueryString: s,
                         pagination: r,
-                        searchMode: n,
-                        searchEverywhere: c,
-                        onFetchStart: _,
-                        searchAnalyticsIds: h,
+                        searchMode: a,
+                        searchEverywhere: l,
+                        onFetchStart: h,
+                        searchAnalyticsIds: d,
                     } = e,
-                    d = (0, l._o)(s),
-                    o = (0, l.Zf)(d),
-                    S = (0, l.nm)(n),
-                    A = { ...o, ...S, ...h, offset: r.offset },
-                    E = (0, l.mt)(t);
-                (null != E && (0, l.L5)(A, E), c && (A.search_everywhere = !0));
-                let g = (0, l.bS)(t),
+                    o = (0, c._o)(s),
+                    _ = (0, c.Zf)(o),
+                    S = (0, c.nm)(a),
+                    A = { ..._, ...S, ...d, offset: r.offset },
+                    E = (0, c.mt)(t);
+                (null != E && (0, c.L5)(A, E), l && (A.search_everywhere = !0));
+                let g = (0, c.bS)(t),
                     p = u.A.create({ id: g, searchType: t.type, searchQuery: A });
-                (_?.({ searchContext: t, searchQueryString: s, searchQuery: A }),
-                    a.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: [g] }),
+                (h?.({ searchContext: t, searchQueryString: s, searchQuery: A }),
+                    i.h.dispatch({ type: "SEARCH_MESSAGES_START", ids: [g] }),
                     p.fetch(
                         (e) => {
-                            a.h.dispatch({
+                            i.h.dispatch({
                                 type: "SEARCH_MESSAGES_SUCCESS",
                                 guildId: E,
                                 data: [
@@ -118,7 +122,7 @@ s.d(
                                         totalResults: e.body.total_results,
                                         messages: e.body.messages,
                                         threads: e.body.threads ?? [],
-                                        members: (e.body.members ?? []).map((e) => (0, i.A)(e)),
+                                        members: (e.body.members ?? []).map((e) => (0, n.A)(e)),
                                         doingHistoricalIndex: e.body.doing_deep_historical_index,
                                         documentsIndexed: e.body.documents_indexed,
                                         channels: e.body.channels ?? [],
@@ -128,33 +132,33 @@ s.d(
                             });
                         },
                         () => {
-                            a.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: [g] });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_INDEXING", ids: [g] });
                         },
                         (e) => {
-                            a.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: [g], error: e });
+                            i.h.dispatch({ type: "SEARCH_MESSAGES_FAILURE", ids: [g], error: e });
                         },
                     ));
             },
             clearSearchRecentMessages: function () {
-                a.h.dispatch({ type: "SEARCH_RECENT_MESSAGES_CLEAR" });
+                i.h.dispatch({ type: "SEARCH_RECENT_MESSAGES_CLEAR" });
             },
             clearAllSearchMesssages: function () {
-                a.h.dispatch({ type: "SEARCH_MESSAGES_CLEAR_ALL" });
+                i.h.dispatch({ type: "SEARCH_MESSAGES_CLEAR_ALL" });
             },
             clearSearchMessages: function (e) {
-                a.h.dispatch({ type: "SEARCH_MESSAGES_CLEAR", id: e });
+                i.h.dispatch({ type: "SEARCH_MESSAGES_CLEAR", id: e });
             },
             initializeAutocomplete: function (e) {
-                a.h.dispatch({ type: "SEARCH_AUTOCOMPLETE_INITIALIZE", searchContext: e });
+                i.h.dispatch({ type: "SEARCH_AUTOCOMPLETE_INITIALIZE", searchContext: e });
             },
             updateAutocompleteQuery: function (e) {
-                let { searchContext: t, tokens: s, queryString: r, cursorScope: n } = e;
-                (r.trim().length > 0 && c.bW.loadIfNecessary(),
-                    a.h.dispatch({
+                let { searchContext: t, tokens: s, queryString: r, cursorScope: a } = e;
+                (r.trim().length > 0 && l.bW.loadIfNecessary(),
+                    i.h.dispatch({
                         type: "SEARCH_AUTOCOMPLETE_QUERY_UPDATE",
                         searchContext: t,
                         tokens: s,
-                        cursorScope: n,
+                        cursorScope: a,
                     }));
             },
         },

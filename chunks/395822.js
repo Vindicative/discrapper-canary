@@ -1,4 +1,4 @@
-n.exports = {
+e.exports = {
     qf: "sticky_ikb72w",
     cI: "bannerContainer_ikb72w",
     p3: "nitroPinkGradient_ikb72w",

@@ -2,20 +2,20 @@ n.d(t, { w: () => R });
 var i,
     r = n(477900),
     a = n(582128),
-    s = n(32677),
-    l = n(971940),
+    s = n(194626),
+    l = n(735420),
     o = n(941861),
     d = n(844222),
-    c = n(116711),
-    u = n(282802),
-    _ = n.n(u);
+    u = n(116711),
+    c = n(439047),
+    _ = n.n(c);
 function E(e) {
     let t = {};
     for (let n of Object.keys(e)) t[_()(n)] = e[n];
     return t;
 }
-let A = E(l.Fit),
-    f = E(l.Alignment);
+let f = E(l.Fit),
+    A = E(l.Alignment);
 var h = n(611361),
     I = n(781013),
     p = n(51906),
@@ -47,7 +47,7 @@ function O(e) {
 }
 function R(e) {
     let t = (function () {
-            let e = (0, c.G9)().experiments?.enabledExperiments,
+            let e = (0, u.G9)().experiments?.enabledExperiments,
                 [t] = a.useState(() => e?.includes("rive-web-perf") ?? !1);
             return t;
         })(),
@@ -101,11 +101,11 @@ function R(e) {
         })(t && null == e.assetLoader ? e.buffer : null);
     return n.status === m.Loading
         ? (0, r.jsx)(O, { className: e.className, style: e.style })
-        : (0, r.jsx)(L, { ...e, isRiveWebPerfEnabled: t, sharedRiveFile: n.riveFile ?? void 0 });
+        : (0, r.jsx)(y, { ...e, isRiveWebPerfEnabled: t, sharedRiveFile: n.riveFile ?? void 0 });
 }
-function L(e) {
+function y(e) {
     var t, n, i, s;
-    let u,
+    let c,
         _,
         E,
         p,
@@ -118,10 +118,10 @@ function L(e) {
             fit: C,
             alignment: O,
             style: R,
-            eventTargetRef: L,
-            artboard: y,
-            withReducedMotion: D = "halt",
-            ref: b,
+            eventTargetRef: y,
+            artboard: L,
+            withReducedMotion: b = "halt",
+            ref: D,
             artboardProperties: v,
             artboardViewModelInstances: P,
             defaultViewModelInstance: M,
@@ -136,31 +136,31 @@ function L(e) {
         } = e,
         H = a.useContext(d.C),
         j = (0, o.Rs)(),
-        W = (0, c.G9)().isWindowFocused?.() ?? j,
+        W = (0, u.G9)().isWindowFocused?.() ?? j,
         [Y, K] = (0, o.Xb)(3e4),
-        [$, X] = a.useState(void 0),
-        z = a.useMemo(() => {
-            if (m && null != V) return V[y ?? ""];
-        }, [m, V, y]),
-        q = null != z,
+        [$, z] = a.useState(void 0),
+        X = a.useMemo(() => {
+            if (m && null != V) return V[L ?? ""];
+        }, [m, V, L]),
+        q = null != X,
         [Q] = a.useState(M),
-        J = (P?.[y ?? ""] ?? []).length > 0,
+        J = (P?.[L ?? ""] ?? []).length > 0,
         Z = null != U || null != Q || J,
         ee = a.useRef(null),
         et = a.useRef(!1),
         { rive: en, RiveComponent: ei } = (0, l.useRive)(
             {
-                eventTarget: L?.current,
+                eventTarget: y?.current,
                 ...(null != g ? { riveFile: g } : { buffer: T }),
                 autoplay: S,
-                stateMachines: null != B ? [B] : q ? z : $,
-                artboard: y,
+                stateMachines: null != B ? [B] : q ? X : $,
+                artboard: L,
                 autoBind: !!q || !!Z || void 0,
                 enableAutoSleep: m,
                 useOffscreenRenderer: !0,
                 layout: new l.Layout({
-                    fit: null != C ? A[C] : l.Fit.Cover,
-                    alignment: null != O ? f[O] : l.Alignment.Center,
+                    fit: null != C ? f[C] : l.Fit.Cover,
+                    alignment: null != O ? A[O] : l.Alignment.Center,
                 }),
                 isTouchScrollEnabled: w,
                 listenOnDocumentBody: G,
@@ -171,7 +171,7 @@ function L(e) {
             { ...(m ? { shouldUseIntersectionObserver: !1 } : {}) },
         );
     a.useImperativeHandle(
-        b,
+        D,
         () => ({
             play: () => {
                 ((et.current = !1), en?.play());
@@ -234,12 +234,12 @@ function L(e) {
         el =
             ((t = en),
             (n = K),
-            (u = a.useRef(null)),
+            (c = a.useRef(null)),
             a.useEffect(
                 () => (
-                    (u.current = t),
+                    (c.current = t),
                     () => {
-                        u.current = null;
+                        c.current = null;
                     }
                 ),
                 [t],
@@ -251,12 +251,12 @@ function L(e) {
                     ((_.current = !0),
                     queueMicrotask(() => {
                         ((_.current = !1),
-                            u.current === t &&
+                            c.current === t &&
                                 (n(), t.wakeFromAutoSleep?.(), t.isPlaying || (t.artboard?.advance(0), t.drawFrame())));
                     }));
             }, [t, n]));
     (a.useEffect(() => {
-        if (null != en && "short-loop" === D && H.reducedMotion.enabled) {
+        if (null != en && "short-loop" === b && H.reducedMotion.enabled) {
             function e() {
                 null != en &&
                     en.isPlaying &&
@@ -276,37 +276,16 @@ function L(e) {
                 }
             );
         }
-    }, [en, D, H.reducedMotion.enabled]),
-        a.useLayoutEffect(() => {
-            if (null != en) {
-                "layout" === C && en.resizeDrawingSurfaceToCanvas();
-                let e = setTimeout(() => {
-                    null != en.canvas &&
-                        (en.resizeDrawingSurfaceToCanvas(),
-                        en.isPlaying || (en.startRendering(), requestAnimationFrame(() => en.stopRendering())));
-                }, 100);
-                return () => clearTimeout(e);
-            }
-        }, [en, C]),
-        a.useEffect(() => {
-            if (null == en || !H.reducedMotion.enabled) return;
-            let e = (0, I.b)(en);
-            if (null == e) return;
-            let t = new (e.ownerDocument.defaultView ?? window).ResizeObserver(() => {
-                (en.resizeDrawingSurfaceToCanvas(),
-                    en.isPlaying || (en.startRendering(), requestAnimationFrame(() => en.stopRendering())));
-            });
-            return (t.observe(e), () => t.disconnect());
-        }, [en, H.reducedMotion.enabled]),
+    }, [en, b, H.reducedMotion.enabled]),
         a.useEffect(() => {
             q ||
                 (null != en &&
                     null == $ &&
                     null == B &&
-                    (X(en.stateMachineNames),
-                    en.reset({ stateMachines: en.stateMachineNames, autoplay: S, artboard: y, autoBind: !0 }),
+                    (z(en.stateMachineNames),
+                    en.reset({ stateMachines: en.stateMachineNames, autoplay: S, artboard: L, autoBind: !0 }),
                     en.setupRiveListeners()));
-        }, [en, S, $, y, B, q]));
+        }, [en, S, $, L, B, q]));
     let eo = a.useRef(S);
     a.useEffect(() => {
         (S && !eo.current && (et.current = !1), (eo.current = S));
@@ -319,7 +298,7 @@ function L(e) {
                 "number" == typeof t.data &&
                 ((ed.current = t.data),
                 t.data > 0 &&
-                    ("halt" === D && H.reducedMotion.enabled && en.isPlaying && en.pause(),
+                    ("halt" === b && H.reducedMotion.enabled && en.isPlaying && en.pause(),
                     en.off(l.EventType.Advance, e)));
         };
         return (
@@ -329,11 +308,11 @@ function L(e) {
                 en.off(l.EventType.Advance, e);
             }
         );
-    }, [en, H.reducedMotion.enabled, D, S]),
+    }, [en, H.reducedMotion.enabled, b, S]),
         a.useEffect(() => {
             K();
-        }, [K, y, C, O, v]));
-    let { playBriefly: ec } = (function (e) {
+        }, [K, L, C, O, v]));
+    let { playBriefly: eu } = (function (e) {
             let {
                     rive: t,
                     autoplay: n,
@@ -341,40 +320,40 @@ function L(e) {
                     isFocused: r,
                     isUserIdle: s,
                     lastFrameRef: d,
-                    isPausedByCallerRef: c,
-                    canPlayBriefly: u,
+                    isPausedByCallerRef: u,
+                    canPlayBriefly: c,
                 } = e,
                 _ = i && null != t ? (0, I.b)(t) : null,
                 E = (0, o.Cz)(_),
-                A = r && !s && (!i || E),
-                f = a.useRef(!1),
+                f = r && !s && (!i || E),
+                A = a.useRef(!1),
                 h = a.useRef(null);
             a.useEffect(() => {
                 if (null == t) return;
-                t !== h.current && ((h.current = t), i && (f.current = n));
+                t !== h.current && ((h.current = t), i && (A.current = n));
                 let e = null,
-                    r = c.current;
+                    r = u.current;
                 return (
-                    ((!A && f.current && !0 !== t.isPlayingUntilSettled) || r) && t.isPlaying
+                    ((!f && A.current && !0 !== t.isPlayingUntilSettled) || r) && t.isPlaying
                         ? d.current > 0
                             ? t.pause()
                             : ((e = (n) => {
                                   "number" != typeof n.data ||
                                       n.data <= 0 ||
                                       (null != e && t.off(l.EventType.Advance, e),
-                                      (!A || c.current) && t.isPlaying && t.pause());
+                                      (!f || u.current) && t.isPlaying && t.pause());
                               }),
                               t.on(l.EventType.Advance, e))
-                        : A && !r && !t.isPlaying && f.current
+                        : f && !r && !t.isPlaying && A.current
                           ? t.play()
-                          : A && !r && !0 === t.isPlayingUntilSettled && t.play(),
+                          : f && !r && !0 === t.isPlayingUntilSettled && t.play(),
                     () => {
                         (null != e && t.off(l.EventType.Advance, e),
-                            null != t && A && (f.current = null != t.frameRequestId || !0 === t.isAutoSleeping));
+                            null != t && f && (A.current = null != t.frameRequestId || !0 === t.isAutoSleeping));
                     }
                 );
-            }, [t, A, d, n, i, c]);
-            let p = !A && (!r || s) && (!i || E) && u,
+            }, [t, f, d, n, i, u]);
+            let p = !f && (!r || s) && (!i || E) && c,
                 m = a.useRef(p);
             return (
                 a.useEffect(() => {
@@ -384,8 +363,8 @@ function L(e) {
                     playBriefly: a.useCallback(() => {
                         null == t ||
                             (t.isPlaying && !0 !== t.isPlayingUntilSettled) ||
-                            (m.current && f.current && !c.current && t.playUntilSettled?.());
-                    }, [t, c]),
+                            (m.current && A.current && !u.current && t.playUntilSettled?.());
+                    }, [t, u]),
                 }
             );
         })({
@@ -396,11 +375,11 @@ function L(e) {
             isUserIdle: Y,
             lastFrameRef: ed,
             isPausedByCallerRef: et,
-            canPlayBriefly: !H.reducedMotion.enabled || "play" === D,
+            canPlayBriefly: !H.reducedMotion.enabled || "play" === b,
         }),
-        eu =
+        ec =
             ((i = en),
-            (s = ec),
+            (s = eu),
             (E = a.useRef(null)),
             a.useEffect(
                 () => (
@@ -434,9 +413,9 @@ function L(e) {
                 rive: en,
                 reducedMotionEnabled: H.reducedMotion.enabled,
                 playIfNeeded: el,
-                showColorChange: eu,
+                showColorChange: ec,
             }),
-            [es, en, H.reducedMotion.enabled, el, eu],
+            [es, en, H.reducedMotion.enabled, el, ec],
         );
     return (0, r.jsxs)(r.Fragment, {
         children: [

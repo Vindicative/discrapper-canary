@@ -14,12 +14,12 @@ n.d(
             let {
                     size: t,
                     title: n,
-                    subtitle: c,
-                    input: u,
+                    subtitle: u,
+                    input: c,
                     preview: _,
                     actions: E,
-                    actionBarInput: A,
-                    actionBarInputLayout: f = "default",
+                    actionBarInput: f,
+                    actionBarInputLayout: A = "default",
                     listProps: h,
                     notice: I,
                     onScroll: p,
@@ -28,17 +28,17 @@ n.d(
                     "aria-label": T,
                     ...S
                 } = e,
-                N = null != t ? t : null != u || null != A || (0, s.y)(g) || null != h ? "md" : "sm";
+                N = null != t ? t : null != c || null != f || (0, s.y)(g) || null != h ? "md" : "sm";
             return (0, i.jsxs)(r.d, {
                 ...S,
                 "aria-label": T ?? n,
                 size: N,
                 children: [
-                    (0, i.jsx)(o.rQ, { title: n, subtitle: c }),
+                    (0, i.jsx)(o.rQ, { title: n, subtitle: u }),
                     (0, i.jsx)(d.i, { message: I?.message, type: I?.type, role: I?.role }),
-                    (0, i.jsx)(s.c, { controls: u, listProps: h, onScroll: p, scrollerRef: m, children: g }),
+                    (0, i.jsx)(s.c, { controls: c, listProps: h, onScroll: p, scrollerRef: m, children: g }),
                     (0, i.jsx)(l.j, { children: _ }),
-                    (0, i.jsx)(a.H, { leading: A, leadingLayout: f, actions: E, actionsFullWidth: null == A }),
+                    (0, i.jsx)(a.H, { leading: f, leadingLayout: A, actions: E, actionsFullWidth: null == f }),
                 ],
             });
         },

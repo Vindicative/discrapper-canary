@@ -1,4 +1,4 @@
-n.d(t, { A: () => Y });
+n.d(t, { A: () => z });
 var l = n(477900),
     r = n(582128),
     s = n(503698),
@@ -9,33 +9,33 @@ var l = n(477900),
     c = n(534514),
     d = n(834730),
     m = n(793574),
-    h = n(688810),
-    g = n(604913),
-    E = n(287809),
-    f = n(129230),
+    g = n(688810),
+    h = n(604913),
+    f = n(287809),
+    E = n(129230),
     p = n(857512),
     x = n(993408),
     v = n(212407),
-    C = n(775602),
-    A = n(620632),
-    L = n(403362);
+    A = n(775602),
+    C = n(620632),
+    y = n(403362);
 let b = "https://cdn.discordapp.com/";
-function y(e) {
-    return null != e && e.startsWith(b) && ((0, L.iT)() || null != (0, L.fb)())
-        ? `${(0, A.TP)()}/_cdn_storage/${e.slice(b.length)}`
+function L(e) {
+    return null != e && e.startsWith(b) && ((0, y.iT)() || null != (0, y.fb)())
+        ? `${(0, C.TP)()}/_cdn_storage/${e.slice(b.length)}`
         : e;
 }
 var _ = n(815280),
     I = n(665414),
-    S = n(821609),
-    N = n(313217),
-    j = n(172218),
-    k = n(140735),
+    S = n(43990),
+    k = n(313217),
+    N = n(172218),
+    j = n(140735),
     O = n(598047),
     T = n(396583),
     R = n(568631),
-    D = n(792996),
-    P = n(868102);
+    D = n(146587),
+    w = n(868102);
 let M = r.memo((e) => {
         let { endsAt: t, onCountdownEnd: n } = e,
             s = (0, O.A)(),
@@ -45,27 +45,27 @@ let M = r.memo((e) => {
             c = r.useCallback((e) => {
                 i(e);
             }, []),
-            m = (0, j.K)(c, 0),
-            h = (0, R.Ty)(t),
-            g = (0, R.lF)(h);
+            m = (0, N.K)(c, 0),
+            g = (0, R.Ty)(t),
+            h = (0, R.lF)(g);
         return (
-            (0, T.A)(o, g || !(s && a) ? null : 1e3),
+            (0, T.A)(o, h || !(s && a) ? null : 1e3),
             r.useEffect(() => {
-                g && !u.current && ((u.current = !0), n());
-            }, [g, n]),
+                h && !u.current && ((u.current = !0), n());
+            }, [h, n]),
             (0, l.jsxs)("div", {
                 ref: m,
-                className: P.qW,
+                className: w.qW,
                 role: "timer",
                 children: [
-                    (0, R.z0)(h).map((e, t) =>
+                    (0, R.z0)(g).map((e, t) =>
                         (0, l.jsxs)(
                             r.Fragment,
                             {
                                 children: [
-                                    t > 0 && (0, l.jsx)("div", { className: P.kx, "aria-hidden": !0 }),
+                                    t > 0 && (0, l.jsx)("div", { className: w.kx, "aria-hidden": !0 }),
                                     (0, l.jsx)("div", {
-                                        className: P.t8,
+                                        className: w.t8,
                                         "aria-hidden": !0,
                                         children: e
                                             .split("")
@@ -76,7 +76,7 @@ let M = r.memo((e) => {
                                                         tag: "span",
                                                         variant: "heading-xl/semibold",
                                                         color: "currentColor",
-                                                        className: P.m3,
+                                                        className: w.m3,
                                                         children: e,
                                                     },
                                                     t,
@@ -88,12 +88,12 @@ let M = r.memo((e) => {
                             t,
                         ),
                     ),
-                    (0, l.jsx)(k.A, { children: D.intl.format(D.t.j6IyVe, h) }),
+                    (0, l.jsx)(j.A, { children: D.intl.format(D.t.j6IyVe, g) }),
                 ],
             })
         );
     }),
-    B = r.memo((e) => {
+    P = r.memo((e) => {
         let {
                 collectionName: t,
                 collectionPromotion: n,
@@ -103,7 +103,7 @@ let M = r.memo((e) => {
             } = e,
             { text: u, ctaText: c } = (function (e, t, n) {
                 switch (e.type) {
-                    case g.hE.COLLECTION_SALE:
+                    case h.hE.COLLECTION_SALE:
                         return {
                             text: D.intl.format(n ? D.t["97Qza2"] : D.t.ibsiKg, {
                                 percent: e.percentOff,
@@ -111,44 +111,44 @@ let M = r.memo((e) => {
                             }),
                             ctaText: D.intl.string(D.t["5GoOlx"]),
                         };
-                    case g.hE.COLLECTION_SEQUENCED_OFFER:
+                    case h.hE.COLLECTION_SEQUENCED_OFFER:
                         return { text: D.intl.string(D.t["4AE45b"]), ctaText: D.intl.string(D.t.vEZeL1) };
                     default:
                         return { text: null, ctaText: D.intl.string(D.t["5GoOlx"]) };
                 }
-            })(n, t, (0, N.s)("collection_promotion_countdown_banner"));
+            })(n, t, (0, k.s)("collection_promotion_countdown_banner"));
         return (0, l.jsxs)("div", {
             className: a()(
-                P.kL,
+                w.kL,
                 (function (e) {
                     switch (e) {
                         case I.i.LIGHT:
-                            return P.BB;
+                            return w.BB;
                         case I.i.DARK:
-                            return P.XT;
+                            return w.XT;
                         case I.i.GRADIENT_V1:
-                            return P.eg;
+                            return w.eg;
                         case I.i.TRANSPARENT:
-                            return P.JO;
+                            return w.JO;
                         default:
-                            return P.XT;
+                            return w.XT;
                     }
                 })(n.countdownStyle),
-                { [P.CT]: n.countdownPosition === i.l.LEFT },
+                { [w.CT]: n.countdownPosition === i.l.LEFT },
             ),
             children: [
                 (0, l.jsx)(M, { endsAt: n.endsAt, onCountdownEnd: o }, n.endsAt.getTime()),
-                (0, l.jsx)(d.E, { variant: "body-md/semibold", color: "currentColor", className: P.fn, children: u }),
+                (0, l.jsx)(d.E, { variant: "body-md/semibold", color: "currentColor", className: w.fn, children: u }),
                 n.showCountdownCta &&
                     !r &&
                     (0, l.jsx)("div", {
-                        className: P.lO,
+                        className: w.lO,
                         children: (0, l.jsx)(S.$, { variant: "overlay-primary", fullWidth: !0, onClick: s, text: c }),
                     }),
             ],
         });
     });
-var w = n(60140),
+var B = n(60140),
     H = n(653887),
     U = n(921201);
 let G = { x: 0, y: 0 };
@@ -161,7 +161,7 @@ let $ = (e) => {
         [u, c] = r.useState(null),
         d = u === t,
         m = r.useCallback(() => c(t), [t]);
-    r.useLayoutEffect(() => {
+    r.useEffect(() => {
         if (!d) return;
         let e = document.createElement("canvas");
         ((e.width = 32), (e.height = 16));
@@ -172,7 +172,7 @@ let $ = (e) => {
                 performance.now() >= t ||
                 (null != r &&
                     (function (e, t) {
-                        if (0 === e.width || 0 === e.height) return !1;
+                        if (0 === e.width || 0 === e.height || 0 === e.clientWidth || 0 === e.clientHeight) return !1;
                         let n = t.getContext("2d", { willReadFrequently: !0 });
                         if (null == n) return !1;
                         (n.clearRect(0, 0, t.width, t.height), n.drawImage(e, 0, 0, t.width, t.height));
@@ -182,15 +182,15 @@ let $ = (e) => {
                     })(r, e))
                     ? i()
                     : (n = requestAnimationFrame(l));
-            },
-            r = setTimeout(() => {
-                n = requestAnimationFrame(l);
-            }, 100);
-        return () => {
-            (clearTimeout(r), null != n && cancelAnimationFrame(n));
-        };
+            };
+        return (
+            (n = requestAnimationFrame(l)),
+            () => {
+                null != n && cancelAnimationFrame(n);
+            }
+        );
     }, [d, i]);
-    let [h, g] = r.useState(G);
+    let [g, h] = r.useState(G);
     r.useEffect(() => {
         let e = s.current;
         if (null == e || !n) return;
@@ -198,7 +198,7 @@ let $ = (e) => {
         function l(e) {
             (null != t && cancelAnimationFrame(t),
                 (t = requestAnimationFrame(() => {
-                    ((t = null), g((t) => (t.x === e.x && t.y === e.y ? t : e)));
+                    ((t = null), h((t) => (t.x === e.x && t.y === e.y ? t : e)));
                 })));
         }
         function r(t) {
@@ -219,8 +219,8 @@ let $ = (e) => {
             }
         );
     }, [s, n]);
-    let E = n ? h : G,
-        f = r.useMemo(() => ({ px: { type: "number", value: E.x }, py: { type: "number", value: E.y } }), [E]);
+    let f = n ? g : G,
+        E = r.useMemo(() => ({ px: { type: "number", value: f.x }, py: { type: "number", value: f.y } }), [f]);
     return (0, l.jsx)("div", {
         ref: o,
         className: a()(U.x, { [U.L]: !n }),
@@ -229,7 +229,7 @@ let $ = (e) => {
             fit: "cover",
             alignment: "top-center",
             eventTargetRef: s,
-            dynamicDataBinding: f,
+            dynamicDataBinding: E,
             onLoad: m,
         }),
     });
@@ -237,34 +237,34 @@ let $ = (e) => {
 var V = n(758836),
     K = n(652215),
     W = n(105499);
-let Y = (e) => {
+let z = (e) => {
     let {
             heroBlock: t,
             collectionPromotion: n,
             handleTransition: s,
-            tab: A,
-            onPromotionEnd: L,
+            tab: C,
+            onPromotionEnd: y,
             hideCards: b = !1,
             forceHideCountdownCta: I = !1,
         } = e,
         S = r.useRef(null),
-        N = (0, o.bG)([E.default], () => E.default.getCurrentUser()),
-        j = (0, p.uM)(),
-        { analyticsLocations: k } = (0, h.Ay)(m.A.COLLECTIBLES_SHOP_HERO),
+        k = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
+        N = (0, p.uM)(),
+        { analyticsLocations: j } = (0, g.Ay)(m.A.COLLECTIBLES_SHOP_HERO),
         O = (0, v.Kk)(t),
         { bannerDisplayConfig: T, logoDisplayConfig: R } = O,
-        P = y(O.heroLogo),
-        M = y(O.heroBannerStatic),
-        H = y(O.heroBannerAnimated),
-        U = y(O.heroBannerRive),
+        w = L(O.heroLogo),
+        M = L(O.heroBannerStatic),
+        H = L(O.heroBannerAnimated),
+        U = L(O.heroBannerRive),
         {
             shouldRenderRive: G,
             isRiveLoaded: F,
-            handleRiveLoad: Y,
+            handleRiveLoad: z,
         } = (function (e) {
             let { heroBannerRive: t, promotionType: n } = e,
-                l = (0, o.bG)([C.Ay], () => C.Ay.useReducedMotion),
-                s = null != t && n === g.hE.COLLECTION_SEQUENCED_OFFER && !l,
+                l = (0, o.bG)([A.Ay], () => A.Ay.useReducedMotion),
+                s = null != t && n === h.hE.COLLECTION_SEQUENCED_OFFER && !l,
                 [a, i] = r.useState(null);
             s || null == a || i(null);
             let u = r.useCallback(() => {
@@ -272,13 +272,13 @@ let Y = (e) => {
             }, [t]);
             return { shouldRenderRive: s, isRiveLoaded: s && a === t, handleRiveLoad: u };
         })({ heroBannerRive: U, promotionType: n.type }),
-        z = T?.responsive ?? !1,
+        Y = T?.responsive ?? !1,
         q = T?.backgroundStyle,
         { sourceButton: X, ctaName: Q } = (function (e) {
             switch (e.type) {
-                case g.hE.COLLECTION_SALE:
+                case h.hE.COLLECTION_SALE:
                     return { sourceButton: "shop collection sale hero", ctaName: "shop collection sale hero button" };
-                case g.hE.COLLECTION_SEQUENCED_OFFER:
+                case h.hE.COLLECTION_SEQUENCED_OFFER:
                     return {
                         sourceButton: "shop collection sequenced offer hero",
                         ctaName: "shop collection sequenced offer hero button",
@@ -289,36 +289,36 @@ let Y = (e) => {
         })(n),
         Z = r.useCallback(() => {
             (s({ sourceButton: X, categorySkuId: t.categorySkuId, isInternalShopDeeplink: !0 }),
-                f.default.track(K.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
-                    collectibles_shop_session_id: j?.sessionId,
+                E.default.track(K.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
+                    collectibles_shop_session_id: N?.sessionId,
                     sku_id: t.categorySkuId,
-                    page_type: A,
-                    page_section: j?.pageSection,
-                    page_category: j?.pageCategory,
+                    page_type: C,
+                    page_section: N?.pageSection,
+                    page_category: N?.pageCategory,
                     cta_name: Q,
                 }));
-        }, [s, X, t.categorySkuId, j, A, Q]);
-    if (null == N) return null;
+        }, [s, X, t.categorySkuId, N, C, Q]);
+    if (null == k) return null;
     let J = n.countdownPosition === i.l.LEFT,
-        ee = (0, l.jsx)(B, {
+        ee = (0, l.jsx)(P, {
             collectionName: t.name,
             collectionPromotion: n,
             forceHideCountdownCta: I,
             onShopSale: Z,
-            onCountdownEnd: L,
+            onCountdownEnd: y,
         });
-    return (0, l.jsx)(h.f5, {
-        value: k,
+    return (0, l.jsx)(g.f5, {
+        value: j,
         children: (0, l.jsxs)("div", {
             ref: S,
             className: W.os,
             children: [
                 (0, l.jsxs)("div", {
-                    className: a()(W.vK, { [W.cN]: F, [W.no]: z }),
+                    className: a()(W.vK, { [W.cN]: F, [W.no]: Y }),
                     style: null != q ? { background: q } : void 0,
                     children: [
-                        !F && null != M && (0, l.jsx)(_.A, { bannerStatic: M, bannerAnimated: H, isResponsive: z }),
-                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: S, onFirstFrame: Y }),
+                        !F && null != M && (0, l.jsx)(_.A, { bannerStatic: M, bannerAnimated: H, isResponsive: Y }),
+                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: S, onFirstFrame: z }),
                     ],
                 }),
                 (0, l.jsxs)("div", {
@@ -326,8 +326,8 @@ let Y = (e) => {
                     children: [
                         (0, l.jsxs)("div", {
                             className: a()(W.uZ, W.bC, {
-                                [W.no]: z,
-                                [W.BI]: A === V.G2.COLLECTION_INDEX && n.type === g.hE.COLLECTION_SEQUENCED_OFFER,
+                                [W.no]: Y,
+                                [W.BI]: C === V.G2.COLLECTION_INDEX && n.type === h.hE.COLLECTION_SEQUENCED_OFFER,
                             }),
                             children: [
                                 (0, l.jsxs)("div", {
@@ -344,11 +344,11 @@ let Y = (e) => {
                                         (0, l.jsxs)("div", {
                                             className: W.Wq,
                                             children: [
-                                                null != P &&
+                                                null != w &&
                                                     (0, l.jsx)("img", {
                                                         className: W.rm,
                                                         draggable: !1,
-                                                        src: P,
+                                                        src: w,
                                                         alt: t.name,
                                                         style: R?.toDesktopStyles(),
                                                     }),
@@ -375,11 +375,11 @@ let Y = (e) => {
                             ],
                         }),
                         !b &&
-                            (0, l.jsx)(w.A, {
+                            (0, l.jsx)(B.A, {
                                 heroBlockRecord: t,
-                                tab: A,
+                                tab: C,
                                 isBlockLoading: !1,
-                                layout: A === V.G2.HOME ? "hscroll" : "feed",
+                                layout: C === V.G2.HOME ? "hscroll" : "feed",
                                 onViewAll: Z,
                             }),
                     ],

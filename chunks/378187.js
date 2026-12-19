@@ -4,16 +4,16 @@ var i = n(412703),
     s = n(933958),
     l = n(91242),
     o = n(973522),
-    d = n(644727),
-    c = n(652896),
-    u = n(227309),
+    d = n(787763),
+    u = n(652896),
+    c = n(227309),
     _ = n(977556),
     E = n(616356),
-    A = n(760751),
-    f = n(607567),
+    f = n(760751),
+    A = n(607567),
     h = n(927813),
     I = n(403362),
-    p = n(797553),
+    p = n(449010),
     m = n(122760),
     g = n(506988),
     T = n(759366),
@@ -22,12 +22,12 @@ var i = n(412703),
     C = n(977416),
     O = n(639214),
     R = n(792620),
-    L = n(814793),
-    y = n(221596),
-    D = n(165610);
-let b = +h.A.Millis.MINUTE,
+    y = n(814793),
+    L = n(577090),
+    b = n(165610);
+let D = +h.A.Millis.MINUTE,
     v = +h.A.Millis.SECOND,
-    P = (0, N.L)({ location: y.rE.QUESTS_MANAGER });
+    P = (0, N.L)({ location: L.rE.QUESTS_MANAGER });
 function M(e) {
     return !(0, C.Ic)(e) && null != e.userStatus && null != e.userStatus.enrolledAt && null == e.userStatus.completedAt;
 }
@@ -53,10 +53,10 @@ class G extends a.A {
     };
     calculateHeartbeatDurationMs = (e) => {
         let t = m.A.quests.get(e);
-        if (null == t || null == t.config || null == t.userStatus) return b;
+        if (null == t || null == t.config || null == t.userStatus) return D;
         let { progressSeconds: n, targetSeconds: r } = (0, R.Yh)(t, i.o.DESKTOP),
             a = Math.max(0, (r - n) * h.A.Millis.SECOND);
-        return a <= b ? a + v : b;
+        return a <= D ? a + v : D;
     };
     initiateHeartbeat = (e, t, n) => {
         let r = this.heartbeats[t];
@@ -67,7 +67,7 @@ class G extends a.A {
                 let l = s.get(e),
                     o = l?.applicationId ?? n?.applicationId,
                     d = l?.executableFingerprint,
-                    u = l?.executablePath ?? n?.executablePath;
+                    c = l?.executablePath ?? n?.executablePath;
                 if (t === i.n.STREAM_ON_DESKTOP) {
                     let n = E.A.getCurrentUserActiveStream();
                     if (null == n) {
@@ -77,21 +77,21 @@ class G extends a.A {
                             this.terminateHeartbeat(e, t));
                         return;
                     }
-                    let i = (0, c._z)(n);
+                    let i = (0, u._z)(n);
                     (P.log(`~ initiateHeartbeat -> Sending heartbeat for questId: ${e}`),
                         (0, p.R2)({
                             questId: e,
                             streamKey: i,
                             applicationId: o,
-                            executablePath: u,
+                            executablePath: c,
                             executableFingerprint: d,
                         }));
                 } else
                     (P.log(`~ initiateHeartbeat -> Sending heartbeat for questId: ${e}`),
-                        (0, p.R2)({ questId: e, applicationId: o, executablePath: u, executableFingerprint: d }));
+                        (0, p.R2)({ questId: e, applicationId: o, executablePath: c, executableFingerprint: d }));
                 let _ = this.calculateHeartbeatDurationMs(e),
-                    A = window.setTimeout(a, _);
-                r.set(e, A);
+                    f = window.setTimeout(a, _);
+                r.set(e, f);
             } else
                 (P.log(`~ initiateHeartbeat -> Quest ${e} is no longer actively progressing, terminating heartbeat`),
                     this.terminateHeartbeat(e, t));
@@ -163,7 +163,7 @@ class G extends a.A {
             if (null == t) {
                 let n = d.Ay.getOverrideForGame(e);
                 if (null == e.distributor && null != n) continue;
-                t = A.A.findGame(e)?.id;
+                t = f.A.findGame(e)?.id;
             }
             if (null != t) for (let n of (0, O.XM)(e, t)) r[n] = e;
         }
@@ -183,10 +183,10 @@ class G extends a.A {
                     });
                 else
                     null != n &&
-                        i.some((e) => e === u.a7) &&
+                        i.some((e) => e === c.a7) &&
                         (0, _.n1)(n) &&
                         e.set(r.id, {
-                            applicationId: u.a7,
+                            applicationId: c.a7,
                             executablePath: a,
                             executableFingerprint: n.executableFingerprint,
                         });
@@ -203,7 +203,7 @@ class G extends a.A {
     getActivelyProgressingStreamOnDesktopQuests() {
         let e = new Map(),
             t = E.A.getCurrentUserActiveStream();
-        if (null == t || 2 > f.Ay.countVoiceStatesForChannel(t.channelId)) return e;
+        if (null == t || 2 > A.Ay.countVoiceStatesForChannel(t.channelId)) return e;
         let n = E.A.getStreamerActiveStreamMetadata();
         if (null == n) return e;
         P.log("~ getActivelyProgressingStreamOnDesktopQuestIds -> Active stream metadata: ", n);
@@ -227,7 +227,7 @@ class G extends a.A {
             n = l.A.getMainFrame(),
             i = new Set(t.keys());
         if (
-            ((0, D.x1)(n) && i.add(n.applicationId),
+            ((0, b.x1)(n) && i.add(n.applicationId),
             P.log("~ getActivelyProgressingActivityQuestIds -> Running activity applicationIds: ", Array.from(i)),
             0 === i.size)
         )
@@ -238,7 +238,7 @@ class G extends a.A {
                 let i = (0, R.vS)(n);
                 M(n) && null != i && i === t && e.set(n.id, { applicationId: t });
             }
-        for (let t of r.values()) M(t) && (0, L._e)(t) && e.set(t.id, { applicationId: y.ej });
+        for (let t of r.values()) M(t) && (0, y._e)(t) && e.set(t.id, { applicationId: L.ej });
         return (
             P.log("~ getActivelyProgressingActivityQuestIds -> Actively progressing questIds: ", Array.from(e.keys())),
             e

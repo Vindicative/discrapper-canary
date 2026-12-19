@@ -1,13 +1,13 @@
-var l = t(477900);
-t(582128);
-var s = t(320448),
-    a = t(774992);
-t.d(
-    n,
+var i = n(477900);
+n(582128);
+var r = n(320448),
+    a = n(774992);
+n.d(
+    t,
     {},
     {
         A: function () {
-            return (0, l.jsx)(s.ChevronSmallRightIcon, { size: "md", color: "currentColor", className: a.K });
+            return (0, i.jsx)(r.ChevronSmallRightIcon, { size: "md", color: "currentColor", className: a.K });
         },
     },
 );

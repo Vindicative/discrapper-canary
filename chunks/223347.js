@@ -1,11 +1,11 @@
 var r = n(73153),
-    s = n(975189);
+    l = n(975189);
 n.d(
     t,
     {},
     {
         X: function (e, t) {
-            let n = (0, s.KY)(e);
+            let n = (0, l.KY)(e);
             try {
                 if (null == n) throw Error("Not connected");
                 n.sendModelSettings(t);
@@ -19,9 +19,8 @@ n.d(
                 r.h.dispatch({
                     type: "CONJURE_MODEL_SETTINGS_SET",
                     projectId: n,
-                    settings: e.settings,
-                    tierSettings: e.tier_settings ?? null,
-                    tiers: e.tiers ?? null,
+                    tierSettings: e.tier_settings,
+                    tiers: e.tiers,
                     choices: e.choices,
                 });
             },

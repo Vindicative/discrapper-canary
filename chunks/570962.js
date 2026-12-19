@@ -6,9 +6,9 @@ var r = n(503698),
     l = n(408278),
     o = n(789645),
     d = n(87221),
-    c = n(834730),
-    u = n(191096),
-    _ = n(792996),
+    u = n(834730),
+    c = n(191096),
+    _ = n(146587),
     E = n(123502);
 n.d(
     t,
@@ -19,19 +19,19 @@ n.d(
                 obscured: t,
                 children: n,
                 className: r,
-                contentClassName: A,
-                heading: f,
+                contentClassName: f,
+                heading: A,
                 description: h,
                 onClose: I,
             } = e;
             return t
-                ? (0, i.jsx)(u.OB.Provider, {
-                      value: u.Wl,
+                ? (0, i.jsx)(c.OB.Provider, {
+                      value: c.Wl,
                       children: (0, i.jsxs)("div", {
                           className: a()(E.kL, r),
                           children: [
                               (0, i.jsx)("div", {
-                                  className: a()(E.Qs, A),
+                                  className: a()(E.Qs, f),
                                   inert: !0,
                                   "aria-hidden": "true",
                                   children: n,
@@ -52,13 +52,13 @@ n.d(
                                   role: "status",
                                   children: [
                                       (0, i.jsx)(d.ImageWarningIcon, { size: "lg", color: s.A.colors.TEXT_DEFAULT }),
-                                      (0, i.jsx)(c.E, {
+                                      (0, i.jsx)(u.E, {
                                           tag: "div",
                                           variant: "heading-sm/semibold",
                                           color: "text-strong",
-                                          children: f ?? _.intl.string(_.t.xC8Saf),
+                                          children: A ?? _.intl.string(_.t.xC8Saf),
                                       }),
-                                      (0, i.jsx)(c.E, {
+                                      (0, i.jsx)(u.E, {
                                           variant: "body-sm/normal",
                                           color: "text-muted",
                                           children: h ?? _.intl.string(_.t["0fc/DG"]),

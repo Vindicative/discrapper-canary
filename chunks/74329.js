@@ -7,15 +7,15 @@ var r = n(855986),
     o = n(652896),
     u = n(834757),
     c = n(46653),
-    d = n(753181),
-    h = n(792996);
+    d = n(86596),
+    h = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e, t, m) {
-            let p = (0, u.AO)(e),
-                f = (0, r.bG)([c.default], () => c.default.getId());
+            let f = (0, u.AO)(e),
+                p = (0, r.bG)([c.default], () => c.default.getId());
             if (null == e) return null;
             let g = (0, o._z)(e),
                 A = d.A.getVideoStats(g) ?? {},
@@ -34,19 +34,14 @@ n.d(
                     (m?.(),
                         null != e &&
                             (0, l.mM)(async () => {
-                                let { default: t } = await Promise.all([
-                                    n.e(545666),
-                                    n.e(508702),
-                                    n.e(990189),
-                                    n.e(44561),
-                                    n.e(617171),
-                                    n.e(336828),
-                                ]).then(n.bind(n, 956215));
+                                let { default: t } = await Promise.all([n.e(617171), n.e(336828)]).then(
+                                    n.bind(n, 956215),
+                                );
                                 return (n) =>
                                     (0, i.jsx)(t, {
                                         stream: e,
-                                        streamApplication: p,
-                                        isStreamer: f === e?.ownerId,
+                                        streamApplication: f,
+                                        isStreamer: p === e?.ownerId,
                                         analyticsData: v,
                                         ...n,
                                     });

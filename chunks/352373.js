@@ -6,12 +6,12 @@ var i = n(582128),
     l = n(855986),
     o = n(554146),
     d = n(192308),
-    c = n(543862),
-    u = n(263775),
+    u = n(543862),
+    c = n(263775),
     _ = n(641436),
     E = n(412260),
-    A = n(457421),
-    f = n(327019),
+    f = n(457421),
+    A = n(327019),
     h = n(174929),
     I = n(807098),
     p = n(894585);
@@ -27,10 +27,10 @@ function g(e) {
 }
 let T = {
     [h.s.UNSPECIFIED]: void 0,
-    [h.s.SM_TILE]: f.l.SM_TILE,
-    [h.s.MD_TILE]: f.l.MD_TILE,
-    [h.s.LG_TILE]: f.l.LG_TILE,
-    [h.s.VIDEO_TILE]: f.l.VIDEO_TILE,
+    [h.s.SM_TILE]: A.l.SM_TILE,
+    [h.s.MD_TILE]: A.l.MD_TILE,
+    [h.s.LG_TILE]: A.l.LG_TILE,
+    [h.s.VIDEO_TILE]: A.l.VIDEO_TILE,
 };
 var S = n(212407),
     N = n(49999);
@@ -65,7 +65,7 @@ let C = function () {
                         [n, e],
                     )),
                 d = (0, _.uF)(s.oW.SHOP_TAB_TOOLTIP),
-                c =
+                u =
                     ((t = d?.surface ?? null),
                     (r = (0, I.T)(t?.asset)),
                     (0, i.useMemo)(
@@ -85,24 +85,24 @@ let C = function () {
                                   },
                         [r, t],
                     )),
-                E = l ?? c,
-                A = (null != l ? a?.promotionId : d?.promotionId) ?? "",
-                f = null != E && "" !== A,
-                [h, S] = (0, u.Cc)(f ? o.M.SHOP_TAB_TOOLTIP : null, A, void 0, !0);
-            return { campaignOptions: f && null != h ? E : null, dismissCampaignMarketing: S };
+                E = l ?? u,
+                f = (null != l ? a?.promotionId : d?.promotionId) ?? "",
+                A = null != E && "" !== f,
+                [h, S] = (0, c.Cc)(A ? o.M.SHOP_TAB_TOOLTIP : null, f, void 0, !0);
+            return { campaignOptions: A && null != h ? E : null, dismissCampaignMarketing: S };
         })(),
         n = null != e,
-        f = (0, l.bG)(
+        A = (0, l.bG)(
             [E.A],
             () =>
                 null != E.A.lastFetchedActivePromotions ||
                 (!E.A.isFetchingActivePromotions && null != E.A.lastFetchedActivePromotionsLocale),
         ),
-        h = (0, l.bG)([A.A], () => A.A.getMarketingBySurface(r.R.DESKTOP_SHOP_BUTTON)),
-        [C] = (0, u.RF)(!f || n ? null : o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h?.version ?? 0, void 0, !0),
+        h = (0, l.bG)([f.A], () => f.A.getMarketingBySurface(r.R.DESKTOP_SHOP_BUTTON)),
+        [C] = (0, c.RF)(!A || n ? null : o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h?.version ?? 0, void 0, !0),
         O = (0, d.Rv)(),
         R = (0, S.bv)(h),
-        L = i.useMemo(
+        y = i.useMemo(
             () =>
                 null == C || O
                     ? null
@@ -168,27 +168,27 @@ let C = function () {
                       })(R, h),
             [C, O, R, h],
         ),
-        y = O ? null : e;
+        L = O ? null : e;
     return {
-        shopButtonDisplayOptions: y ?? L,
+        shopButtonDisplayOptions: L ?? y,
         dismissShopButtonDC: i.useCallback(
             (e) => {
-                if (null != y) {
+                if (null != L) {
                     (t(e),
                         null != h &&
-                            (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
+                            (0, u.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
                                 dismissAction: N.i.AUTO_DISMISS,
                             }));
                     return;
                 }
-                null != L &&
+                null != y &&
                     null != h &&
-                    (0, c.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
+                    (0, u.$l)(o.M.COLLECTIBLES_SHOP_ENTRY_MARKETING, h.version, {
                         dismissAction: e,
                         version: h.version,
                     });
             },
-            [y, L, t, h],
+            [L, y, t, h],
         ),
     };
 };

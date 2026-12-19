@@ -5,12 +5,12 @@ var i = n(115560),
     l = n(41984),
     o = n(83880),
     d = n(157257),
-    c = n(531685),
-    u = n(5463),
+    u = n(531685),
+    c = n(5463),
     _ = n(9302),
     E = n(391973),
-    A = n(652215);
-let f = new a.A("OverlayActionCreators"),
+    f = n(652215);
+let A = new a.A("OverlayActionCreators"),
     h = {
         overlayReady(e) {
             r.h.dispatch({ type: "OVERLAY_READY", pid: e });
@@ -42,7 +42,7 @@ let f = new a.A("OverlayActionCreators"),
         setInstanceLocked(e) {
             __OVERLAY__
                 ? h.setInputLocked(e, (0, _.getPID)())
-                : f.error("Attempting to start an overlay session outside of the overlay context");
+                : A.error("Attempting to start an overlay session outside of the overlay context");
         },
         setEnabled(e, t) {
             r.h.dispatch({ type: "OVERLAY_SET_ENABLED", legacyEnabled: e, oopEnabled: t });
@@ -80,7 +80,7 @@ let f = new a.A("OverlayActionCreators"),
         startSession() {
             __OVERLAY__
                 ? r.h.dispatch({ type: "OVERLAY_START_SESSION" })
-                : f.error("Attempting to start an overlay session outside of the overlay context");
+                : A.error("Attempting to start an overlay session outside of the overlay context");
         },
         activateRegion(e) {
             r.h.dispatch({ type: "OVERLAY_ACTIVATE_REGION", region: e });
@@ -92,7 +92,7 @@ let f = new a.A("OverlayActionCreators"),
             r.h.dispatch({ type: "OVERLAY_SET_PREVIEW_IN_GAME_MODE", isPreviewingInGame: e });
         },
         updateNotificationStatus(e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : A.yFH.DISMISSED;
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : f.yFH.DISMISSED;
             r.h.dispatch({ type: "OVERLAY_UPDATE_NOTIFICATION_STATUS", notificationId: e, status: t });
         },
         setModuleLogging(e) {
@@ -114,18 +114,18 @@ let f = new a.A("OverlayActionCreators"),
         setPinChat(e) {
             let t = _.YU,
                 n = o.A.getWidgetsForLayout(t),
-                r = o.A.getWidgetConfig(A.uss.GUILDS),
-                a = o.A.getWidgetConfig(A.uss.TEXT),
-                l = o.A.getWidgetConfig(A.uss.GUILDS_TEXT),
-                d = o.A.getWidgetDefaultSettings(A.uss.GUILDS_TEXT),
-                f = o.A.getWidgetDefaultSettings(A.uss.GUILDS),
-                h = o.A.getWidgetDefaultSettings(A.uss.TEXT);
+                r = o.A.getWidgetConfig(f.uss.GUILDS),
+                a = o.A.getWidgetConfig(f.uss.TEXT),
+                l = o.A.getWidgetConfig(f.uss.GUILDS_TEXT),
+                d = o.A.getWidgetDefaultSettings(f.uss.GUILDS_TEXT),
+                A = o.A.getWidgetDefaultSettings(f.uss.GUILDS),
+                h = o.A.getWidgetDefaultSettings(f.uss.TEXT);
             if (
-                ((0, s.xp)(A.uss.TEXT, { pinned: e }),
-                0 === n.length || null == r || null == a || null == l || null == d || null == f || null == h)
+                ((0, s.xp)(f.uss.TEXT, { pinned: e }),
+                0 === n.length || null == r || null == a || null == l || null == d || null == A || null == h)
             )
                 return;
-            let I = c.A.windowSize(),
+            let I = u.A.windowSize(),
                 p = { width: 0, height: 0 },
                 m = { top: 0, left: 0, right: 0, bottom: 0 },
                 g = { width: 312, height: 0 },
@@ -135,35 +135,35 @@ let f = new a.A("OverlayActionCreators"),
                 (n.forEach((e) => {
                     let { type: t, id: n, anchor: i, size: r } = e;
                     switch (t) {
-                        case A.uss.TEXT:
-                            ((p = (0, u.fd)(r, I)), (0, E.uv)(n));
+                        case f.uss.TEXT:
+                            ((p = (0, c.fd)(r, I)), (0, E.uv)(n));
                             break;
-                        case A.uss.GUILDS:
-                            ((m = (0, u.NR)(i, r, I)), (g = (0, u.fd)(r, I)), (0, E.uv)(n));
+                        case f.uss.GUILDS:
+                            ((m = (0, c.NR)(i, r, I)), (g = (0, c.fd)(r, I)), (0, E.uv)(n));
                             break;
-                        case A.uss.GUILDS_TEXT:
-                            ((T = (0, u.NR)(i, r, I)), (S = (0, u.fd)(r, I)), (0, E.uv)(n));
+                        case f.uss.GUILDS_TEXT:
+                            ((T = (0, c.NR)(i, r, I)), (S = (0, c.fd)(r, I)), (0, E.uv)(n));
                     }
                 }),
                 e)
             ) {
                 let e = "auto" === S.width ? d.minSize.width : S.width;
-                e -= f.minSize.width;
-                let [n, r] = (0, u.M4)(T, { ...S, width: f.minSize.width }, I),
-                    [a, s] = (0, u.n7)(T, { ...S, width: e }, I, { x: 10, y: 10 }),
-                    l = o.A.getWidgetDefaultSettings(A.uss.TEXT);
+                e -= A.minSize.width;
+                let [n, r] = (0, c.M4)(T, { ...S, width: A.minSize.width }, I),
+                    [a, s] = (0, c.n7)(T, { ...S, width: e }, I, { x: 10, y: 10 }),
+                    l = o.A.getWidgetDefaultSettings(f.uss.TEXT);
                 if (null == l) throw Error("OverlayActionCreators.setPinChat: No config for TEXT exists");
-                (0, E.jn)({ ...l, type: A.uss.TEXT, id: (0, i.A)(), size: s, anchor: a, layoutId: t });
-                let c = o.A.getWidgetDefaultSettings(A.uss.GUILDS);
-                if (null == c) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS exists");
-                (0, E.jn)({ ...c, type: A.uss.GUILDS, id: (0, i.A)(), size: r, anchor: n, layoutId: t });
+                (0, E.jn)({ ...l, type: f.uss.TEXT, id: (0, i.A)(), size: s, anchor: a, layoutId: t });
+                let u = o.A.getWidgetDefaultSettings(f.uss.GUILDS);
+                if (null == u) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS exists");
+                (0, E.jn)({ ...u, type: f.uss.GUILDS, id: (0, i.A)(), size: r, anchor: n, layoutId: t });
             } else {
                 let e = "auto" === p.width ? h.minSize.width : p.width;
-                e += f.minSize.width;
-                let [n, r] = (0, u.M4)(m, { height: g.height, width: e }, I),
-                    a = o.A.getWidgetDefaultSettings(A.uss.GUILDS_TEXT);
+                e += A.minSize.width;
+                let [n, r] = (0, c.M4)(m, { height: g.height, width: e }, I),
+                    a = o.A.getWidgetDefaultSettings(f.uss.GUILDS_TEXT);
                 if (null == a) throw Error("OverlayActionCreators.setPinChat: No config for GUILDS_TEXT exists");
-                (0, E.jn)({ ...a, type: A.uss.GUILDS_TEXT, id: (0, i.A)(), layoutId: t, anchor: n, size: r });
+                (0, E.jn)({ ...a, type: f.uss.GUILDS_TEXT, id: (0, i.A)(), layoutId: t, anchor: n, size: r });
             }
         },
         resetDefaultLayout(e, t) {

@@ -3,9 +3,9 @@ n(582128);
 var r = n(503698),
     i = n.n(r),
     a = n(28863),
-    s = n(792996),
+    s = n(146587),
     u = n(549677);
-function c(e) {
+function o(e) {
     let { className: t, onClick: n, children: r } = e;
     return (0, l.jsx)(a.Anchor, { onClick: n, className: i()(u.n, t), children: r });
 }
@@ -15,8 +15,8 @@ n.d(
     {
         A: function (e) {
             let { className: t, onClick: n } = e;
-            return (0, l.jsx)(c, { className: t, onClick: n, children: s.intl.string(s.t["13/7kX"]) });
+            return (0, l.jsx)(o, { className: t, onClick: n, children: s.intl.string(s.t["13/7kX"]) });
         },
-        F: c,
+        F: o,
     },
 );

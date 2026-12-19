@@ -20,7 +20,7 @@ var s = n(477900),
     j = n(438437),
     b = n(290794),
     v = n(789646),
-    S = n(792996),
+    S = n(146587),
     C = n(146899);
 function N(e) {
     let { className: t, children: n } = e;
@@ -89,7 +89,7 @@ function k(e) {
     let { attachment: t, className: n } = e,
         i = (0, A.j)(),
         a = w.kt.useSetting();
-    return (0, s.jsx)(x.Ay, {
+    return (0, s.jsx)(x.A, {
         className: n,
         imageClassName: C.Bw,
         src: null != t.proxy_url && "" !== t.proxy_url ? t.proxy_url : t.url,

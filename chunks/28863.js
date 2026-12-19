@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(470562),
     o = n(59652),
     d = n(531142),
-    c = n(939249),
-    u = n(559106),
+    u = n(939249),
+    c = n(559106),
     _ = n(975533);
 n.d(
     t,
@@ -18,8 +18,8 @@ n.d(
                 onClick: n,
                 className: a,
                 children: E,
-                rel: A,
-                target: f,
+                rel: f,
+                target: A,
                 useDefaultUnderlineStyles: h = !0,
                 title: I,
                 style: p,
@@ -34,15 +34,15 @@ n.d(
                     className: s()(_.Y, { [_.D]: h }, a),
                     href: t,
                     onClick: n,
-                    rel: null != A ? A : void 0,
-                    target: null != f ? f : void 0,
+                    rel: null != f ? f : void 0,
+                    target: null != A ? A : void 0,
                     title: null != I ? I : void 0,
                     style: null != p ? p : void 0,
                 };
             return (null == t || (0, l.e)(t) || ((C.rel = "noreferrer noopener"), (C.target = "_blank")),
             N && delete C.href,
             null != n)
-                ? (0, i.jsx)(c.D, {
+                ? (0, i.jsx)(u.D, {
                       tag: "a",
                       ...S,
                       ...C,
@@ -52,7 +52,7 @@ n.d(
                       role: "link",
                       children: E,
                   })
-                : (0, i.jsx)(u.vN, { ...m, children: (0, i.jsx)("a", { ...S, ...C, ref: g, children: E }) });
+                : (0, i.jsx)(c.vN, { ...m, children: (0, i.jsx)("a", { ...S, ...C, ref: g, children: E }) });
         },
     },
 );

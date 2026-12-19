@@ -2,7 +2,7 @@ var s = e(477900),
     n = e(582128),
     l = e(192308),
     a = e(885377),
-    r = e(792996);
+    r = e(146587);
 class c extends n.Component {
     cancel = () => {
         let { onClose: t } = this.props;
@@ -12,13 +12,7 @@ class c extends n.Component {
         let { onClose: t } = this.props;
         (t?.(),
             (0, l.mM)(async () => {
-                let { default: t } = await Promise.all([
-                    e.e(589302),
-                    e.e(213042),
-                    e.e(188941),
-                    e.e(319623),
-                    e.e(121007),
-                ]).then(e.bind(e, 110744));
+                let { default: t } = await Promise.all([e.e(213042), e.e(319623), e.e(121007)]).then(e.bind(e, 110744));
                 return (i) => (0, s.jsx)(t, { ...i });
             }));
     };

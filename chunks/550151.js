@@ -5,12 +5,12 @@ var i,
     l = n(71393),
     o = n(576705),
     d = n(287809),
-    c = n(977997),
-    u = n(147036),
+    u = n(977997),
+    c = n(147036),
     _ = n(170148),
     E = n(166352),
-    A = n(652215),
-    f =
+    f = n(652215),
+    A =
         (((i = {})[(i.CAN_JOIN = 0)] = "CAN_JOIN"),
         (i[(i.NO_USE_EMBEDDED_ACTIVITIES_PERMISSION = 1)] = "NO_USE_EMBEDDED_ACTIVITIES_PERMISSION"),
         (i[(i.NO_CHANNEL_CONNECT_PERMISSION = 2)] = "NO_CHANNEL_CONNECT_PERMISSION"),
@@ -35,15 +35,15 @@ function h(e) {
         isActivitiesEnabledForCurrentPlatform: l,
         ChannelStore: o,
         VoiceStateStore: d,
-        PermissionStore: c,
+        PermissionStore: u,
         GuildStore: _,
     } = e;
     if (null == t) return 8;
     if (a?.nsfwAllowed === !1 && i?.embeddedActivityConfig?.requires_age_gate === !0) return 7;
     if (!l) return 5;
     if (!(0, E.A)(i?.embeddedActivityConfig?.supported_platforms)) return 6;
-    let f = null != r ? r : d.getVoiceStateForSession(t, n?.session_id)?.channelId;
-    if (null == f) return 4;
+    let A = null != r ? r : d.getVoiceStateForSession(t, n?.session_id)?.channelId;
+    if (null == A) return 4;
     let h = o.getChannel(r);
     if (null == h) return 4;
     if (!h.isPrivate()) {
@@ -51,10 +51,10 @@ function h(e) {
         if (null == e) return 10;
         let t = _.getGuild(e);
         if (t?.afkChannelId === h.id) return 9;
-        let n = d.getCurrentClientVoiceChannelId(h.getGuildId()) === f,
-            i = (0, u.Pd)(h, d, _),
-            r = c.can(A.xBc.CONNECT, h);
-        if (!c.can(A.xBc.USE_EMBEDDED_ACTIVITIES, h)) return 1;
+        let n = d.getCurrentClientVoiceChannelId(h.getGuildId()) === A,
+            i = (0, c.Pd)(h, d, _),
+            r = u.can(f.xBc.CONNECT, h);
+        if (!u.can(f.xBc.USE_EMBEDDED_ACTIVITIES, h)) return 1;
         if (s) return 11;
         if (h.isVocal() && !n) {
             if (i) return 3;
@@ -68,30 +68,30 @@ n.d(
     {},
     {
         Ay: h,
-        Gy: f,
+        Gy: A,
         vG: function (e) {
-            let { userId: t, activity: n, channelId: i, application: u } = e,
+            let { userId: t, activity: n, channelId: i, application: c } = e,
                 E = (0, _.z)(),
-                A = (0, r.bG)([d.default], () => d.default.getCurrentUser()),
-                f = (0, r.bG)([s.A], () => s.A.getChannel(i), [i]),
-                I = (0, a.vL)(f);
+                f = (0, r.bG)([d.default], () => d.default.getCurrentUser()),
+                A = (0, r.bG)([s.A], () => s.A.getChannel(i), [i]),
+                I = (0, a.vL)(A);
             return (0, r.bG)(
-                [s.A, c.A, o.A, l.A],
+                [s.A, u.A, o.A, l.A],
                 () =>
                     h({
                         userId: t,
                         activity: n,
-                        application: u,
+                        application: c,
                         channelId: i,
-                        currentUser: A,
+                        currentUser: f,
                         isContentGated: I,
                         isActivitiesEnabledForCurrentPlatform: E,
                         ChannelStore: s.A,
-                        VoiceStateStore: c.A,
+                        VoiceStateStore: u.A,
                         PermissionStore: o.A,
                         GuildStore: l.A,
                     }),
-                [n, u, i, A, I, E, t],
+                [n, c, i, f, I, E, t],
             );
         },
     },

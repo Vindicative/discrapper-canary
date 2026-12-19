@@ -6,24 +6,24 @@ var r = n(503698),
     l = n(646514),
     o = n(462887),
     d = n(749401),
-    c = n(573435),
-    u = n(652215),
+    u = n(573435),
+    c = n(652215),
     _ = n(778712),
     E = n(791966);
-function A(e, t) {
+function f(e, t) {
     let n = (function (e) {
         switch (e) {
-            case u.clD.ONLINE:
+            case c.clD.ONLINE:
                 return l.A.unsafe_rawColors.GREEN_NEW_38;
-            case u.clD.IDLE:
+            case c.clD.IDLE:
                 return l.A.unsafe_rawColors.YELLOW_NEW_30;
-            case u.clD.DND:
+            case c.clD.DND:
                 return l.A.unsafe_rawColors.RED_NEW_46;
-            case u.clD.STREAMING:
+            case c.clD.STREAMING:
                 return l.A.unsafe_rawColors.PLATFORM_TWITCH;
-            case u.clD.INVISIBLE:
-            case u.clD.UNKNOWN:
-            case u.clD.OFFLINE:
+            case c.clD.INVISIBLE:
+            case c.clD.UNKNOWN:
+            case c.clD.OFFLINE:
             default:
                 return l.A.unsafe_rawColors.NEUTRAL_34;
         }
@@ -32,7 +32,7 @@ function A(e, t) {
         .hex();
     return (0, d.a)(t ?? n) ?? void 0;
 }
-function f(e, t, n, i) {
+function A(e, t, n, i) {
     return `scale(${t}) translate(${0.5625 * e + i} ${0.75 * e + n})`;
 }
 function h(e, t, n) {
@@ -40,33 +40,33 @@ function h(e, t, n) {
 }
 function I(e, t) {
     let { isMobile: n, isTyping: i, isVR: r } = t;
-    if (i) return c.Ay.Masks.STATUS_TYPING;
+    if (i) return u.Ay.Masks.STATUS_TYPING;
     switch (e) {
-        case u.clD.IDLE:
-            return c.Ay.Masks.STATUS_IDLE;
-        case u.clD.DND:
-            return c.Ay.Masks.STATUS_DND;
-        case u.clD.STREAMING:
-            return c.Ay.Masks.STATUS_STREAMING;
-        case u.clD.INVISIBLE:
-        case u.clD.UNKNOWN:
-        case u.clD.OFFLINE:
-            return c.Ay.Masks.STATUS_OFFLINE;
-        case u.clD.ONLINE:
+        case c.clD.IDLE:
+            return u.Ay.Masks.STATUS_IDLE;
+        case c.clD.DND:
+            return u.Ay.Masks.STATUS_DND;
+        case c.clD.STREAMING:
+            return u.Ay.Masks.STATUS_STREAMING;
+        case c.clD.INVISIBLE:
+        case c.clD.UNKNOWN:
+        case c.clD.OFFLINE:
+            return u.Ay.Masks.STATUS_OFFLINE;
+        case c.clD.ONLINE:
         default:
-            if (r) return c.Ay.Masks.STATUS_ONLINE_VR;
-            if (n) return c.Ay.Masks.STATUS_ONLINE_MOBILE;
-            return c.Ay.Masks.STATUS_ONLINE;
+            if (r) return u.Ay.Masks.STATUS_ONLINE_VR;
+            if (n) return u.Ay.Masks.STATUS_ONLINE_MOBILE;
+            return u.Ay.Masks.STATUS_ONLINE;
     }
 }
 function p(e, t, n) {
     let { isMobile: i, isTyping: r, isVR: a } = n;
     if (r) return { width: 2.5 * e, height: e };
-    if (t === u.clD.ONLINE && a) {
+    if (t === c.clD.ONLINE && a) {
         let t = +e;
         return { width: 1.5 * t, height: t };
     }
-    return t === u.clD.ONLINE && i && !a ? { width: e, height: 1.5 * e } : { width: e, height: e };
+    return t === c.clD.ONLINE && i && !a ? { width: e, height: 1.5 * e } : { width: e, height: e };
 }
 n.d(
     t,
@@ -75,18 +75,18 @@ n.d(
         C$: function (e) {
             return (0, o.M)(e) ? _.F_.BLACK : _.F_.WHITE;
         },
-        S3: A,
+        S3: f,
         i0: p,
         nW: function (e) {
             let { status: t, isMobile: n = !1, isVR: r = !1, size: s = 8, className: l, style: o, color: d } = e,
-                _ = t === u.clD.ONLINE && n,
-                f = t === u.clD.ONLINE && r,
-                h = A(t, d);
-            return (0, i.jsx)(c.Ay, {
-                mask: I(t, { isMobile: _, isTyping: !1, isVR: f }),
+                _ = t === c.clD.ONLINE && n,
+                A = t === c.clD.ONLINE && r,
+                h = f(t, d);
+            return (0, i.jsx)(u.Ay, {
+                mask: I(t, { isMobile: _, isTyping: !1, isVR: A }),
                 className: a()(E.d, l),
                 style: o,
-                ...p(s, t, { isMobile: _, isTyping: !1, isVR: f }),
+                ...p(s, t, { isMobile: _, isTyping: !1, isVR: A }),
                 children: (0, i.jsx)("div", { style: { backgroundColor: h }, className: E.h }),
             });
         },
@@ -98,12 +98,12 @@ n.d(
                 bgX: l,
                 bgHeight: o,
                 bgWidth: d,
-                cutoutX: c,
-                cutoutY: u,
+                cutoutX: u,
+                cutoutY: c,
                 cutoutWidth: _,
                 cutoutHeight: E,
-                cutoutRadius: A,
-                polygonScale: f,
+                cutoutRadius: f,
+                polygonScale: A,
                 polygonOrigin: h,
                 dotY: I,
                 dotX: p,
@@ -113,11 +113,11 @@ n.d(
                 id: n,
                 children: [
                     (0, i.jsx)(s.animated.rect, { x: l, y: a, width: d, height: o, rx: r, ry: r, fill: "white" }),
-                    (0, i.jsx)(s.animated.rect, { x: c, y: u, width: _, height: E, rx: A, ry: A, fill: "black" }),
+                    (0, i.jsx)(s.animated.rect, { x: u, y: c, width: _, height: E, rx: f, ry: f, fill: "black" }),
                     (0, i.jsx)(s.animated.polygon, {
                         points: `-${0.216506 * t},-${0.25 * t} ${0.216506 * t},0 -${0.216506 * t},${0.25 * t}`,
                         fill: "black",
-                        transform: f,
+                        transform: A,
                         style: { transformOrigin: h },
                     }),
                     (0, i.jsx)(s.animated.circle, { fill: "black", cx: p, cy: I, r: m }),
@@ -140,14 +140,14 @@ n.d(
                     cutoutWidth: 0,
                     cutoutHeight: 0,
                     cutoutRadius: 0,
-                    polygonScale: f(t, 0, l, o),
+                    polygonScale: A(t, 0, l, o),
                     polygonOrigin: h(t, l, o),
                     dotY: 0.75 * t + l,
                     dotX: 0.5 * t + o,
                     dotRadius: 0,
                 };
             switch (n) {
-                case u.clD.ONLINE:
+                case c.clD.ONLINE:
                     if (i)
                         return {
                             bgRadius: 1.5 * t * 0.125,
@@ -160,7 +160,7 @@ n.d(
                             cutoutWidth: 0.75 * t,
                             cutoutHeight: 0.75 * t,
                             cutoutRadius: 0,
-                            polygonScale: f(t, 0, l, o),
+                            polygonScale: A(t, 0, l, o),
                             polygonOrigin: h(t, l, o),
                             dotY: 1.25 * t,
                             dotX: 0.5 * t + o,
@@ -177,13 +177,13 @@ n.d(
                         cutoutWidth: 0,
                         cutoutHeight: 0,
                         cutoutRadius: 0,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case u.clD.IDLE:
+                case c.clD.IDLE:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -195,13 +195,13 @@ n.d(
                         cutoutWidth: 0.75 * t,
                         cutoutHeight: 0.75 * t,
                         cutoutRadius: 0.375 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case u.clD.DND:
+                case c.clD.DND:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -213,13 +213,13 @@ n.d(
                         cutoutWidth: 0.75 * t,
                         cutoutHeight: 0.25 * t,
                         cutoutRadius: 0.125 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case u.clD.STREAMING:
+                case c.clD.STREAMING:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -231,15 +231,15 @@ n.d(
                         cutoutWidth: 0,
                         cutoutHeight: 0,
                         cutoutRadius: 0.25 * t,
-                        polygonScale: f(t, 1, l, o),
+                        polygonScale: A(t, 1, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case u.clD.INVISIBLE:
-                case u.clD.UNKNOWN:
-                case u.clD.OFFLINE:
+                case c.clD.INVISIBLE:
+                case c.clD.UNKNOWN:
+                case c.clD.OFFLINE:
                 default:
                     return {
                         bgRadius: 0.5 * t,
@@ -252,7 +252,7 @@ n.d(
                         cutoutWidth: 0.5 * t,
                         cutoutHeight: 0.5 * t,
                         cutoutRadius: 0.25 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
@@ -261,7 +261,7 @@ n.d(
             }
         },
         yi: function (e, t) {
-            return t === _.F_.WHITE && e === u.clD.IDLE ? _.Iq.HIGH : _.Iq.LOW;
+            return t === _.F_.WHITE && e === c.clD.IDLE ? _.Iq.HIGH : _.Iq.LOW;
         },
     },
 );

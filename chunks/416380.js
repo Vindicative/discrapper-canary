@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(26909),
     o = n(630248),
     d = n(121681),
-    c = n(209932),
-    u = n(931959),
+    u = n(209932),
+    c = n(931959),
     _ = n(205761),
     E = n(927813),
-    A = n(594061),
-    f = n(617617),
+    f = n(594061),
+    A = n(617617),
     h = n(761821),
     I = n(355097);
 n(705751);
@@ -22,29 +22,29 @@ let p = 10 + Math.random() * (10 * E.A.Millis.SECOND),
 class S extends s.A {
     actions = { POST_CONNECTION_OPEN: N, CONNECTION_RESUMED: N, CONNECTION_CLOSED: R, APP_STATE_UPDATE: O, LOGOUT: C };
     _initialize() {
-        (A.bW.beforeSendCallbacks.push({
+        (f.bW.beforeSendCallbacks.push({
             hasChanges: () => !1,
             processProto: () => {
-                y(m, !1);
+                L(m, !1);
             },
         }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => u.A.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => c.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
-                    !u.A.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                    !c.A.hasPendingUsage() ||
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.stickerFrecency = a.Do.create()),
                             (e.stickerFrecency.stickers = (0, h.Mr)(
-                                u.A.stickerFrecencyWithoutFetchingLatest.usageHistory,
+                                c.A.stickerFrecencyWithoutFetchingLatest.usageHistory,
                                 100,
                             ))));
                 },
             }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => d.Ay.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => d.Ay.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
                     !d.Ay.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.emojiFrecency = a.Q8.create()),
                             (e.emojiReactionFrecency = a.Q8.create()),
                             (e.emojiFrecency.emojis = (0, h.Mr)(
@@ -57,23 +57,23 @@ class S extends s.A {
                             ))));
                 },
             }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => c.A.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => u.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
-                    !c.A.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                    !u.A.hasPendingUsage() ||
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.playedSoundFrecency = a.kc.create()),
                             (e.playedSoundFrecency.playedSounds = (0, h.Mr)(
-                                c.A.playedSoundFrecencyWithoutFetchingLatest.usageHistory,
+                                u.A.playedSoundFrecencyWithoutFetchingLatest.usageHistory,
                                 100,
                             ))));
                 },
             }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => l.Ay.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => l.Ay.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
                     !l.Ay.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.applicationCommandFrecency = a.Zc.create()),
                             (e.applicationCommandFrecency.applicationCommands = (0, h.Mr)(
                                 l.Ay.getCommandFrecencyWithoutLoadingLatest().usageHistory,
@@ -81,11 +81,11 @@ class S extends s.A {
                             ))));
                 },
             }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => o.A.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => o.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
                     !o.A.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.applicationFrecency = a.cC.create()),
                             (e.applicationFrecency.applications = (0, h.Mr)(
                                 o.A.getApplicationFrecencyWithoutLoadingLatest().usageHistory,
@@ -93,11 +93,11 @@ class S extends s.A {
                             ))));
                 },
             }),
-            A.bW.beforeSendCallbacks.push({
-                hasChanges: () => _.A.hasPendingUsage() && f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+            f.bW.beforeSendCallbacks.push({
+                hasChanges: () => _.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
                     !_.A.hasPendingUsage() ||
-                        (f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                        (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.guildAndChannelFrecency = a.F1.create()),
                             (e.guildAndChannelFrecency.guildAndChannels = (0, h.Mr)(
                                 _.A.frecencyWithoutFetchingLatest.usageHistory,
@@ -108,43 +108,43 @@ class S extends s.A {
     }
 }
 function N() {
-    ((T = !0), y(p, !0));
+    ((T = !0), L(p, !0));
 }
 function C() {
     ((T = !1), clearTimeout(g), (g = null));
 }
 function O(e) {
-    T && "active" !== e.state && (clearTimeout(g), (g = null), L(!1));
+    T && "active" !== e.state && (clearTimeout(g), (g = null), y(!1));
 }
 function R() {
-    T && (clearTimeout(g), (g = null), L(!1));
+    T && (clearTimeout(g), (g = null), y(!1));
 }
-async function L(e) {
+async function y(e) {
     if (T) {
         if (
-            (y(m, !1),
-            !f.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
-                (u.A.hasPendingUsage() ||
+            (L(m, !1),
+            !A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
+                (c.A.hasPendingUsage() ||
                     d.Ay.hasPendingUsage() ||
                     l.Ay.hasPendingUsage() ||
                     o.A.hasPendingUsage() ||
-                    c.A.hasPendingUsage() ||
+                    u.A.hasPendingUsage() ||
                     (_.A.hasPendingUsage() && !e)))
         ) {
-            (0, A.cE)();
+            (0, f.cE)();
             try {
-                await A.bW.loadIfNecessary();
+                await f.bW.loadIfNecessary();
             } catch {
                 return;
             }
         }
-        r().forEach(A.Df, (e) => {
+        r().forEach(f.Df, (e) => {
             e.markDirtyIfHasPendingChange();
         });
     }
 }
-function y(e, t) {
-    (null != g && clearTimeout(g), (g = setTimeout(() => L(t), e)));
+function L(e, t) {
+    (null != g && clearTimeout(g), (g = setTimeout(() => y(t), e)));
 }
-let D = new S();
-n.d(t, {}, { A: D });
+let b = new S();
+n.d(t, {}, { A: b });

@@ -11,6 +11,7 @@ let r = [
         i.M.SLAYER_STOREFRONT_VC_GIFTING_PANEL_APP_WIDGET_CTA,
         i.M.COLLECTIBLES_SHOP_GAME_SERVER_HOSTING_BANNER,
         i.M.CONTEXTUAL_REFERRAL_USER_DM_SIDEBAR_EMBED,
+        i.M.NITRO_HIGH_INTENT_NUDGE_TAB_CUE,
     ],
     a = [
         i.M.GIFTING_INTENT_FRIENDS_TAB_BADGE,
@@ -33,7 +34,6 @@ let r = [
         i.M.NOTIFICATION_NUDGE_POST_CALL_DISCONNECT,
         i.M.APP_WIDGET_V2_PROFILE_UPSELL_COACHMARK,
         i.M.APP_WIDGET_V2_PROFILE_UPSELL_SUGGESTED,
-        i.M.COD_RELINK_NOTICE,
         i.M.PARENTAL_CONSENT_GRACE_WARNING,
         i.M.AUTOCLIPPING_ACCOUNT_PANEL_COACHMARK,
         i.M.BOUNTIES_RECURRING_SWIPE_UP_NUX,
@@ -42,6 +42,7 @@ let r = [
         i.M.LAUNCH_ACCOUNT_LINKING_CAMPAIGN_ACTION_SHEET,
     ],
     s = [
+        i.M.GAME_EXIT_PROMO_CAMPAIGN,
         i.M.GIFTING_PROMOTION_ICON,
         i.M.THIRD_PARTY_OUTBOUND_PROMO_NAGBAR,
         i.M.GOOGLE_PLAY_PRICE_CHANGE_ACTION_SHEET,
@@ -53,7 +54,6 @@ let r = [
         i.M.MOBILE_PREMIUM_TRIAL_OFFER_ACTION_SHEET,
         i.M.REFERRAL_PROGRAM_POPOVER_V2,
         i.M.REFERRAL_PROGRAM_POPOVER_RECURRING_REMINDER,
-        i.M.MOBILE_REFERRAL_PROGRAM_BOTTOM_SHEET_ENTRYPOINT,
         i.M.MOBILE_REFERRAL_PROGRAM_BOTTOM_SHEET_RECURRING_REMINDER,
         i.M.ML_REVERSE_TRIAL_UPSELL_MODAL,
         i.M.ML_REVERSE_TRIAL_FOLLOWUP_UPSELL_MODAL,
@@ -79,23 +79,23 @@ let r = [
         i.M.MOBILE_ACCOUNT_LINKING_BANNER,
         i.M.GUILD_THEME_POWERUP_ROLLBACK_NOTIFICATION,
     ],
-    d = [i.M.BOOST_TO_UNLOCK_COACHMARK, i.M.EXPIRING_POWERUP_COACHMARK, i.M.NOTIFICATION_NUDGE_GUILD_OPEN_PER_GUILD];
-function c(e) {
+    d = [i.M.BOOST_TO_UNLOCK_COACHMARK, i.M.NOTIFICATION_NUDGE_GUILD_OPEN_PER_GUILD];
+function u(e) {
     return a.includes(e);
 }
-function u(e) {
+function c(e) {
     return r.includes(e);
 }
 function _(e) {
     return s.includes(e);
 }
 function E(e) {
-    return c(e) || u(e) || _(e);
-}
-function A(e) {
-    return !E(e) && !p(e);
+    return u(e) || c(e) || _(e);
 }
 function f(e) {
+    return !E(e) && !p(e);
+}
+function A(e) {
     return o.includes(e);
 }
 function h(e) {
@@ -105,9 +105,9 @@ function I(e) {
     return l.includes(e);
 }
 function p(e) {
-    return f(e) || h(e) || I(e);
+    return A(e) || h(e) || I(e);
 }
 let m = Object.keys(i.M)
     .map((e) => parseInt(e))
     .filter((e) => !isNaN(e));
-(m.filter(A), n.d(t, {}, { IL: _, Jq: A, L0: u, PN: I, XQ: h, Zm: E, ef: f, ki: c, vf: p, zd: m }));
+(m.filter(f), n.d(t, {}, { IL: _, Jq: f, L0: c, PN: I, XQ: h, Zm: E, ef: A, ki: u, vf: p, zd: m }));

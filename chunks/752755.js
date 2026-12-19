@@ -1,44 +1,44 @@
 var i,
     s = n(855986),
-    a = n(73153),
-    r =
+    o = n(73153),
+    l =
         (((i = {})[(i.NOT_FETCHED = 0)] = "NOT_FETCHED"),
         (i[(i.FETCHING = 1)] = "FETCHING"),
         (i[(i.FETCHED = 2)] = "FETCHED"),
         (i[(i.FAILED = 3)] = "FAILED"),
         i);
-let l = {},
-    o = {};
-class u extends s.Ay.Store {
+let u = {},
+    r = {};
+class a extends s.Ay.Store {
     static displayName = "MediaPostEmbedStore";
     getMediaPostEmbed(e) {
-        if (null != e) return l[e];
+        if (null != e) return u[e];
     }
     getEmbedFetchState(e) {
-        return o[e] ?? 0;
+        return r[e] ?? 0;
     }
     getMediaPostEmbeds() {
-        return l;
+        return u;
     }
 }
-let c = new u(a.h, {
+let c = new a(o.h, {
     CONNECTION_OPEN: function () {
-        ((l = {}), (o = {}));
+        ((u = {}), (r = {}));
     },
     MEDIA_POST_EMBED_FETCH: function (e) {
         let { threadId: t } = e;
-        o[t] = 1;
+        r[t] = 1;
     },
     MEDIA_POST_EMBED_FETCH_SUCCESS: function (e) {
         let { threadId: t, mediaPostEmbed: n } = e;
-        ((l = { ...l, [t]: n }), (o[t] = 2));
+        ((u = { ...u, [t]: n }), (r[t] = 2));
     },
     MEDIA_POST_EMBED_FETCH_FAILURE: function (e) {
         let { threadId: t } = e;
-        o[t] = 3;
+        r[t] = 3;
     },
     LOGOUT: function (e) {
-        e.isSwitchingAccount || ((l = {}), (o = {}));
+        e.isSwitchingAccount || ((u = {}), (r = {}));
     },
 });
-n.d(t, {}, { A: c, e: r });
+n.d(t, {}, { A: c, e: l });

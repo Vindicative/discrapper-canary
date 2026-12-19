@@ -4,11 +4,11 @@ var n = a(477900),
     s = a(594247),
     i = a(70254),
     r = a(314116),
-    d = a(189213),
+    d = a(404938),
     o = a(331322),
     u = a(534514),
     c = a(834730),
-    m = a(821609),
+    m = a(43990),
     f = a(289873),
     h = a(866665),
     x = a(237528),
@@ -34,7 +34,7 @@ function M(t) {
 }
 var D = a(128761),
     I = a(395592),
-    B = a(503922),
+    B = a(517222),
     z = a(967008);
 function L(t) {
     let [e, a] = l.useState(0),
@@ -62,13 +62,13 @@ function L(t) {
     return { state: null != n && n.load === t ? n.state : { status: "loading" }, retry: i, refresh: r };
 }
 let $ = [];
-var H = a(908492);
+var H = a(505932);
 (a(134528), a(947204));
 var A = a(536637),
     O = a.n(A),
     R = a(688954),
-    V = a(191850),
-    q = a(792996),
+    V = a(817784),
+    q = a(146587),
     G = a(131270),
     K = a(165648);
 function Q(t) {
@@ -330,7 +330,7 @@ function Z(t) {
                                 children: e,
                             }),
                         }),
-                        (0, n.jsx)(o.B, { direction: "horizontal", gap: 8, align: "center", children: s }),
+                        (0, n.jsx)(o.B, { direction: "horizontal", gap: 8, align: "center", wrap: !0, children: s }),
                     ],
                 }),
             }),
@@ -723,16 +723,23 @@ function tr(t) {
         b,
         v,
         p,
-        { projectId: y, restoreDisabled: C, onRestoreVersion: w, transitionState: k, onClose: S } = t,
-        [P, T] = l.useState("versions"),
         {
-            sharedDatabase: N,
-            versions: z,
-            databases: H,
-            previewBackups: A,
-            previewBackupsLoading: O,
-            refreshAllBackups: R,
-            versionTitles: G,
+            projectId: y,
+            restoreDisabled: C,
+            onRestoreVersion: w,
+            initialTab: k = "versions",
+            transitionState: S,
+            onClose: P,
+        } = t,
+        [T, N] = l.useState(k),
+        {
+            sharedDatabase: z,
+            versions: H,
+            databases: A,
+            previewBackups: O,
+            previewBackupsLoading: R,
+            refreshAllBackups: G,
+            versionTitles: K,
         } = ((e = M(y)),
         (s = (a = l.useMemo(() => (e ? ["stable", "preview"] : ["stable"]), [e])).includes("preview")),
         (i = L(l.useCallback(() => (0, B.Du)(y), [y]))),
@@ -805,37 +812,37 @@ function tr(t) {
             refreshAllBackups: g,
             versionTitles: v,
         }),
-        K = (0, I.u)(y),
-        Q = M(y),
-        W = l.useCallback(
-            (t, e) => {
-                (S(), w(t, e));
-            },
-            [S, w],
-        ),
+        Q = (0, I.u)(y),
+        W = M(y),
         Y = l.useCallback(
+            (t, e) => {
+                (P(), w(t, e));
+            },
+            [P, w],
+        ),
+        _ = l.useCallback(
             (t, e) => {
                 te({
                     projectId: y,
                     environment: t.environment,
                     targetMs: e,
                     execute: () => (0, B.$D)(y, t.id),
-                    onSettled: R,
+                    onSettled: G,
                 });
             },
-            [y, R],
+            [y, G],
         );
     return (0, n.jsxs)(d.a, {
-        transitionState: k,
-        onClose: S,
+        transitionState: S,
+        onClose: P,
         size: "md",
         title: q.intl.string(V.default["3hIVou"]),
         actions: [],
         children: [
             (0, n.jsxs)(E.V, {
                 type: "top",
-                selectedItem: P,
-                onItemSelect: T,
+                selectedItem: T,
+                onItemSelect: N,
                 "aria-label": q.intl.string(V.default["/2GnYy"]),
                 children: [
                     (0, n.jsx)(E.V.Item, { id: "versions", children: q.intl.string(V.default.aEg2bh) }),
@@ -844,19 +851,19 @@ function tr(t) {
                 ],
             }),
             (0, n.jsx)(E.V.Panel, {
-                id: P,
+                id: T,
                 className: F.nd,
                 children:
-                    "versions" === P
+                    "versions" === T
                         ? (0, n.jsx)(tt, {
-                              versions: z.state,
-                              previewBackups: A,
-                              restoreDisabled: C || O || K,
-                              showsPublishState: Q,
-                              onRetry: z.retry,
-                              onRestore: W,
+                              versions: H.state,
+                              previewBackups: O,
+                              restoreDisabled: C || R || Q,
+                              showsPublishState: W,
+                              onRetry: H.retry,
+                              onRestore: Y,
                           })
-                        : "publishes" === P
+                        : "publishes" === T
                           ? (0, n.jsx)(X, { projectId: y }, y)
                           : (0, n.jsxs)(o.B, {
                                 gap: 24,
@@ -866,17 +873,17 @@ function tr(t) {
                                         color: "text-muted",
                                         children: q.intl.formatToPlainString(V.default.ptsHZu, { days: 30 }),
                                     }),
-                                    H.map((t) =>
+                                    A.map((t) =>
                                         (0, n.jsx)(
                                             ts,
                                             {
                                                 projectId: y,
                                                 database: t,
-                                                sharedDatabase: N,
-                                                versionTitles: G,
-                                                busy: K,
-                                                onRestoreBackup: Y,
-                                                onSettled: R,
+                                                sharedDatabase: z,
+                                                versionTitles: K,
+                                                busy: Q,
+                                                onRestoreBackup: _,
+                                                onSettled: G,
                                             },
                                             t.environment,
                                         ),

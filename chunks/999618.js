@@ -1,8 +1,8 @@
-l.d(n, { A: () => M });
+l.d(n, { A: () => T });
 var t = l(477900),
-    a = l(582128),
+    i = l(582128),
     r = l(503698),
-    i = l.n(r),
+    a = l.n(r),
     s = l(855986),
     u = l(778712),
     o = l(97808),
@@ -11,27 +11,28 @@ var t = l(477900),
     g = l(562819),
     v = l(674658),
     f = l(898461),
-    h = l(536572),
-    p = l(919395),
+    p = l(536572),
+    h = l(919395),
     b = l(71393),
     m = l(253400),
-    A = l(84540),
-    I = l(854627),
-    y = l(930349),
-    C = l(993408),
-    k = l(841702),
-    x = l(486020),
+    A = l(841183),
+    I = l(84540),
+    y = l(854627),
+    C = l(930349),
+    k = l(993408),
+    x = l(841702),
+    j = l(486020),
     N = l(515718),
-    j = l(94039);
-function P(e) {
+    P = l(94039);
+function E(e) {
     return null != e.asset && "" !== e.asset;
 }
-var E = l(792996),
+var S = l(146587),
     w = l(214097),
-    R = l(249360);
-let S = u._3.SIZE_72,
-    D = m.Ay.getEnableHardwareAcceleration() ? o.Js : o.eu;
-function L(e) {
+    D = l(249360);
+let R = u._3.SIZE_72,
+    L = m.Ay.getEnableHardwareAcceleration() ? o.Js : o.eu;
+function G(e) {
     let {
             user: n,
             guildId: l,
@@ -45,103 +46,102 @@ function L(e) {
         } = e,
         f = (function (e) {
             let { size: n, enabled: l, isInteracting: t } = e,
-                { categories: r, purchases: i } = (0, k.Ay)({ stalePurchasesOK: !0, skipFetch: !l }),
-                s = a.useMemo(() => (0, C.ps)(i, r).filter(P), [i, r]),
-                u = a.useCallback(
+                { categories: r, purchases: a } = (0, x.Ay)({ stalePurchasesOK: !0, skipFetch: !l }),
+                s = i.useMemo(() => (0, k.ps)(a, r).filter(E), [a, r]),
+                u = i.useCallback(
                     (e) => {
-                        let l = (0, x.F_)({
+                        let l = (0, j.F_)({
                             avatarDecoration: { asset: e.asset, skuId: e.skuId },
                             canAnimate: !0,
-                            size: (0, g.Te)(n),
+                            size: (0, g.T)(n),
                         });
                         null != l && (0, N.NN)(l).catch(() => {});
                     },
                     [n],
                 ),
-                o = (0, j.A)({ enabled: l, isInteracting: t, items: s, preload: u });
+                o = (0, P.A)({ enabled: l, isInteracting: t, items: s, preload: u });
             return null != o ? { asset: o.asset, skuId: o.skuId } : null;
-        })({ size: S, enabled: r && !s && !c, isInteracting: d }),
-        h = null != f,
-        p = h ? "placeholder" : s ? "fallback" : "default",
+        })({ size: R, enabled: r && !s && !c, isInteracting: d }),
+        p = null != f,
+        h = p ? "placeholder" : s ? "fallback" : "default",
         {
             avatarDecorationSrc: b,
             avatarSrc: m,
             avatarPlaceholderSrc: A,
-        } = (0, I.A)({
+        } = (0, y.A)({
             userId: n.id,
             guildId: l,
-            size: S,
+            size: R,
             showPending: !0,
-            avatarDecorationOverride: h ? f : u ? o : void 0,
+            avatarDecorationOverride: p ? f : u ? o : void 0,
             animateOnHover: !d,
         }),
-        y = "default" === p && null != b && d;
-    return (0, t.jsx)(D, {
-        className: i()({ [w.yT]: null == b, [R.O]: "placeholder" === p }),
-        src: y ? m : A,
-        imageClassName: y ? w.WG : void 0,
+        I = "default" === h && null != b && d;
+    return (0, t.jsx)(L, {
+        className: a()({ [w.yT]: null == b, [D.O]: "placeholder" === h }),
+        src: I ? m : A,
+        imageClassName: I ? w.WG : void 0,
         avatarDecoration: b,
-        size: S,
+        size: R,
         "aria-label": v ?? void 0,
         "aria-hidden": null == v,
     });
 }
-function M(e) {
-    let { user: n, guildId: l, disabled: r, errorMessageId: i } = e,
-        u = (0, a.useRef)(null),
+function T(e) {
+    let { user: n, guildId: l, disabled: r, errorMessageId: a } = e,
+        u = (0, i.useRef)(null),
         { analyticsLocations: o } = (0, d.Ay)(),
         m = (0, s.bG)([b.A], () => (null != l ? b.A.getGuild(l) : null)),
-        I = null != l,
-        C = (0, p.a4)({ user: n }),
-        k = (0, p.a4)({ user: n, guildId: l ?? void 0 }),
-        { pendingAvatarDecoration: x } = (0, p.CP)(l ?? void 0),
-        N = void 0 !== x,
-        j = null === x || (!N && null == k),
-        P = I && null != C,
-        w = j && P,
-        R = (0, c.A)((0, p.lw)({ userValue: C, guildValue: k, pendingValue: x, guildId: l })),
-        { product: S } = (0, v.q)(R?.skuId),
-        D = j ? null : S?.items.find(f.T)?.label,
-        M = N ? null != x : null != k,
-        T =
-            null != R && M
+        y = null != l,
+        k = (0, h.a4)({ user: n }),
+        x = (0, h.a4)({ user: n, guildId: l ?? void 0 }),
+        { pendingAvatarDecoration: j } = (0, h.CP)(l ?? void 0),
+        N = void 0 !== j,
+        P = null === j || (!N && null == x),
+        E = y && null != k,
+        w = P && E,
+        D = (0, c.A)((0, h.lw)({ userValue: k, guildValue: x, pendingValue: j, guildId: l })),
+        { product: R } = (0, v.q)(D?.skuId),
+        L = P && !w ? null : (R?.items.find(f.T)?.label ?? null),
+        T = N ? null != j : null != x,
+        M =
+            null != D && T
                 ? {
-                      onClick: () => (0, A.p)({ guildId: l ?? void 0, avatarDecoration: null }),
-                      type: P ? "reset" : "remove",
-                      accessibleLabel: E.intl.string(P ? E.t.pJsnPf : E.t["2U4Bga"]),
+                      onClick: () => (0, I.p)({ guildId: l ?? void 0, avatarDecoration: null }),
+                      type: E ? "reset" : "remove",
+                      accessibleLabel: S.intl.string(E ? S.t.pJsnPf : S.t["2U4Bga"]),
                   }
                 : void 0;
-    return (0, t.jsx)(y.A, {
+    return (0, t.jsx)(C.A, {
         buttonRef: u,
-        affordance: j && !P ? "add" : T,
+        affordance: P && !E ? "add" : M,
         variant: "square",
         onClick: function () {
             return (0, g.L)({ analyticsLocations: o, guild: m ?? void 0, stackingBehavior: "stack", returnRef: u });
         },
-        fieldA11yLabel: E.intl.string(E.t["7v0T9P"]),
-        editButtonA11yLabel: E.intl.string(E.t.HykynS),
-        currentValueA11yLabel: (function (e) {
-            let { avatarDecorationPreview: n, productName: l, hasPendingSelection: t } = e;
-            return null == n
-                ? E.intl.string(E.t["3Xph0/"])
-                : null != l && "" !== l
-                  ? l
-                  : E.intl.string(t ? E.t.SZPJG4 : E.t.K77yQe);
-        })({ avatarDecorationPreview: R, productName: (0, h.VG)(S), hasPendingSelection: null != x }),
+        fieldA11yLabel: S.intl.string(S.t["7v0T9P"]),
+        editButtonA11yLabel: S.intl.string(S.t.HykynS),
+        currentValueA11yLabel: (0, A.hH)({
+            avatarDecorationPreview: D,
+            productName: (0, p.VG)(R),
+            hasPendingSelection: null != j,
+            isPreviewingMainProfileFallback: w,
+        }),
+        a11yHint: w ? (0, A.aD)((0, p.VG)(R) ?? S.intl.string(S.t.K77yQe)) : void 0,
         "aria-haspopup": "dialog",
         disabled: r,
-        errorMessageId: i,
+        errorMessageId: a,
         renderPreview: (e) =>
-            (0, t.jsx)(L, {
+            (0, t.jsx)(G, {
                 user: n,
                 guildId: l,
-                isEmpty: j,
+                isEmpty: P,
                 isPreviewingMainProfileFallback: w,
                 hasPendingChange: N,
-                avatarDecorationPreview: R,
+                avatarDecorationPreview: D,
                 isInteracting: e,
                 disabled: r,
-                imageDescription: D,
+                imageDescription: L,
             }),
     });
 }

@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     uM: "share_xvJRtY",
     wx: "header_xvJRtY",
     R_: "heading_xvJRtY",
@@ -9,6 +9,5 @@ t.exports = {
     Gt: "frame_xvJRtY",
     Nr: "card_xvJRtY",
     KD: "checked_xvJRtY",
-    sY: "forward_xvJRtY",
-    RC: "forwardText_xvJRtY",
+    o1: "actions_xvJRtY",
 };

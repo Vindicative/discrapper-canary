@@ -3,7 +3,7 @@ var i = e(477900),
     r = e(855986),
     l = e(862482),
     s = e(935462),
-    d = e(821609),
+    d = e(43990),
     c = e(834730),
     p = e(534514),
     m = e(95477),
@@ -14,7 +14,7 @@ var i = e(477900),
     b = e(682163),
     C = e(808728),
     T = e(71393),
-    G = e(792996),
+    G = e(146587),
     I = e(645781);
 function D(t) {
     let { createdGuildId: n, hasFooter: e = !0, onClose: D, onChannelPromptCompleted: u, isSlideReady: L } = t,
@@ -34,7 +34,7 @@ function D(t) {
                 let n = C.A.getDefaultChannel(N.id);
                 try {
                     let t = G.intl.formatToPlainString(G.t.V4lepJ, { topic: U });
-                    (await _.A.createTextChannel(N.id, U, n?.parent_id, t), u());
+                    (await _.default.createTextChannel(N.id, U, n?.parent_id, t), u());
                 } catch (t) {
                     x(new g.Wl(t));
                 }

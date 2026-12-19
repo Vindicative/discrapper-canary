@@ -3,7 +3,7 @@ var i,
     a,
     s = n(652215),
     l = n(682901),
-    o = n(792996),
+    o = n(146587),
     d =
         (((i = {})[(i.RESOLUTION_480 = 480)] = "RESOLUTION_480"),
         (i[(i.RESOLUTION_720 = 720)] = "RESOLUTION_720"),
@@ -11,13 +11,13 @@ var i,
         (i[(i.RESOLUTION_1440 = 1440)] = "RESOLUTION_1440"),
         (i[(i.RESOLUTION_SOURCE = 0)] = "RESOLUTION_SOURCE"),
         i),
-    c =
+    u =
         (((r = {})[(r.FPS_5 = 5)] = "FPS_5"),
         (r[(r.FPS_15 = 15)] = "FPS_15"),
         (r[(r.FPS_30 = 30)] = "FPS_30"),
         (r[(r.FPS_60 = 60)] = "FPS_60"),
         r),
-    u =
+    c =
         (((a = {})[(a.PRESET_VIDEO = 1)] = "PRESET_VIDEO"),
         (a[(a.PRESET_DOCUMENTS = 2)] = "PRESET_DOCUMENTS"),
         (a[(a.PRESET_CUSTOM = 3)] = "PRESET_CUSTOM"),
@@ -57,11 +57,11 @@ function E(e, t, n) {
         },
     };
 }
-function A(e) {
+function f(e) {
     return 0 === e ? o.intl.string(o.t.XjXqzh) : o.intl.formatToPlainString(o.t.TEOC0I, { resolution: e });
 }
 (E(720), E(1080), E(1440), E(0, () => o.intl.string(o.t.XjXqzh)), E(720), E(1080), E(1440));
-let f = [E(480, () => A(480)), E(720, () => A(720)), E(1080, () => A(1080)), E(1440, () => A(1440)), E(0, () => A(0))];
+let A = [E(480, () => f(480)), E(720, () => f(720)), E(1080, () => f(1080)), E(1440, () => f(1440)), E(0, () => f(0))];
 (E(15), E(30), E(60));
 let h = [
     E(15, () => o.intl.formatToPlainString(o.t["bW+JCW"], { value: 15 })),
@@ -102,12 +102,12 @@ n.d(
                     throw Error(`Unknown resolution: ${e}`);
             }
         },
-        Jk: f,
+        Jk: A,
         ZV: _,
         ce: h,
-        jQ: u,
-        kn: c,
+        jQ: c,
+        kn: u,
         on: d,
-        zr: A,
+        zr: f,
     },
 );

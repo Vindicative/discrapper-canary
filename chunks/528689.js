@@ -1,4 +1,4 @@
-t.d(n, { A: () => e2 });
+t.d(n, { A: () => e9 });
 var r = t(477900),
     l = t(582128),
     i = t(963935),
@@ -39,11 +39,11 @@ function m(e) {
     return (0, r.jsx)(x.B, { className: j.n, gap: 0, padding: { top: "xs", bottom: "xs" }, children: n });
 }
 var f = t(834730),
-    g = t(821609),
-    h = t(374193),
+    g = t(43990),
+    h = t(274065),
     p = t(176524);
 t(321073);
-var v = t(517057);
+var v = t(771781);
 function y(e) {
     let { persistentBadge: n, dismissibleBadges: t } = e;
     return (function (e) {
@@ -211,28 +211,29 @@ function F(e) {
 var G = t(321557);
 function q(e) {
     let { node: n } = e,
-        { destinationKey: t, useTrailingDecoration: l, useTitle: i, useSubtitle: s } = n,
-        a = l?.(),
-        o = s?.(),
-        { parentPanelNode: c, parentSidebarItemNode: u } = _(t),
-        d = i?.(),
-        x = c?.useTitle?.(),
-        j = d ?? x,
-        m = (0, b.q)(n);
-    if (null == c || null == j) return null;
-    let f = null != u ? u.icon : void 0;
+        { destinationKey: t, useTrailingDecoration: l, useTitle: i, useDisplayTitle: s, useSubtitle: a } = n,
+        o = l?.(),
+        c = a?.(),
+        { parentPanelNode: u, parentSidebarItemNode: d } = _(t),
+        x = s?.(),
+        j = i?.(),
+        m = u?.useTitle?.(),
+        f = x ?? j ?? m,
+        g = (0, b.q)(n);
+    if (null == u || null == f) return null;
+    let h = null != d ? d.icon : void 0;
     return (0, r.jsx)(C, {
         role: "link",
-        "aria-label": x,
-        title: j,
-        description: o,
-        leadingElement: null != f && (0, r.jsx)(p.A, { icon: f }),
+        "aria-label": m,
+        title: f,
+        description: c,
+        leadingElement: null != h && (0, r.jsx)(p.A, { icon: h }),
         trailingElement: (0, r.jsxs)("div", {
             className: G.M,
-            children: [null != a && (0, r.jsx)(F, { decoration: a }), (0, r.jsx)(B.ChevronLargeRightIcon, {})],
+            children: [null != o && (0, r.jsx)(F, { decoration: o }), (0, r.jsx)(B.ChevronLargeRightIcon, {})],
         }),
         onClick: function () {
-            (L.A.navigate(t, { animateSidebarScroll: !1 }), m());
+            (L.A.navigate(t, { animateSidebarScroll: !1 }), g());
         },
     });
 }
@@ -465,7 +466,7 @@ function Q(e) {
 }
 var ee = t(435558),
     en = t(770178),
-    et = t(101396),
+    et = t(647364),
     er = t(51340),
     el = t(138017),
     ei = t(646514),
@@ -884,7 +885,7 @@ let e_ = l.memo(function (e) {
     });
 });
 var ew = t(404778),
-    eZ = t(792996),
+    eZ = t(146587),
     eF = t(777919);
 function eG(e) {
     var n;
@@ -948,31 +949,32 @@ function eU(e) {
 }
 function eK(e) {
     let { node: n } = e,
-        { useTitle: t, useSubtitle: l, useLeadingDecoration: i, useTrailingDecoration: s } = n,
-        a = t?.(),
+        { useTitle: t, useDisplayTitle: l, useSubtitle: i, useLeadingDecoration: s, useTrailingDecoration: a } = n,
         o = l?.(),
-        c = i?.(),
-        u = s?.(),
-        d = n.layout[0].key,
-        { parentPanelNode: j } = _(d),
-        m = j?.useTitle?.(),
-        f = a ?? m;
-    return null == j || null == f
+        c = t?.(),
+        u = i?.(),
+        d = s?.(),
+        j = a?.(),
+        m = n.layout[0].key,
+        { parentPanelNode: f } = _(m),
+        g = f?.useTitle?.(),
+        h = o ?? c ?? g;
+    return null == f || null == h
         ? null
         : (0, r.jsx)(C, {
               role: "link",
-              "aria-label": m,
-              title: f,
-              leadingElement: null != c ? (0, r.jsx)(eq, { decoration: c }) : null,
-              description: o,
+              "aria-label": g,
+              title: h,
+              leadingElement: null != d ? (0, r.jsx)(eq, { decoration: d }) : null,
+              description: u,
               trailingElement: (0, r.jsxs)(x.B, {
                   direction: "horizontal",
                   align: "center",
                   justify: "end",
                   gap: "sm",
-                  children: [null != u && (0, r.jsx)(eU, { decoration: u }), (0, r.jsx)(B.ChevronLargeRightIcon, {})],
+                  children: [null != j && (0, r.jsx)(eU, { decoration: j }), (0, r.jsx)(B.ChevronLargeRightIcon, {})],
               }),
-              onClick: () => L.A.navigate(d),
+              onClick: () => L.A.navigate(m),
           });
 }
 var eX = t(855986),
@@ -1076,8 +1078,8 @@ function e5(e) {
         );
     throw Error("Panels must have a list of categories");
 }
-var e8 = t(749364);
-function e7(e) {
+var e7 = t(749364);
+function e8(e) {
     let { node: n, renderSetting: t } = e;
     return (0, r.jsxs)(x.B, {
         gap: 8,
@@ -1086,19 +1088,19 @@ function e7(e) {
             (0, r.jsx)(E.D, {
                 variant: "heading-sm/semibold",
                 color: "text-muted",
-                className: e8.D,
+                className: e7.D,
                 children: eZ.intl.string(eZ.t.rPREPG),
             }),
             n.layout.map(t),
         ],
     });
 }
-var e9 = t(187707);
-let e3 = l.memo(function (e) {
+var e4 = t(187707);
+let e2 = l.memo(function (e) {
     let { node: n, renderSetting: t } = e;
-    return (0, r.jsx)("div", { className: e9.l, children: n.layout.map(t) });
+    return (0, r.jsx)("div", { className: e4.l, children: n.layout.map(t) });
 });
-function e4(e) {
+function e3(e) {
     var n;
     let { node: t } = e;
     switch (
@@ -1122,7 +1124,7 @@ function e4(e) {
         case i.Z6.FIELD_SET:
             return (0, r.jsx)(e_, { node: t, renderSetting: ne });
         case i.Z6.RELATED:
-            return (0, r.jsx)(e7, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e8, { node: t, renderSetting: ne });
         case i.Z6.CARD:
             return (0, r.jsx)(ex, { node: t, renderSetting: ne });
         case i.Z6.CATEGORY:
@@ -1130,7 +1132,7 @@ function e4(e) {
         case i.Z6.ACCORDION:
             return (0, r.jsx)(eu, { node: t, renderSetting: ne });
         case i.Z6.SPLIT:
-            return (0, r.jsx)(e3, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e2, { node: t, renderSetting: ne });
         case i.Z6.TOGGLE:
             return (0, r.jsx)(Q, { node: t });
         case i.Z6.STATIC:
@@ -1151,12 +1153,12 @@ function e4(e) {
             return (0, r.jsx)(m, { children: (0, r.jsx)(t.Component, {}) });
     }
 }
-function e2(e) {
+function e9(e) {
     let { node: n } = e;
     return n.type === i.Z6.PANEL
-        ? (0, r.jsx)(e4, { node: n })
-        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e4, { node: n }) });
+        ? (0, r.jsx)(e3, { node: n })
+        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e3, { node: n }) });
 }
 function ne(e) {
-    return (0, r.jsx)(e2, { node: e }, e.key);
+    return (0, r.jsx)(e9, { node: e }, e.key);
 }

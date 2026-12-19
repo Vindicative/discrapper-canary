@@ -1,17 +1,17 @@
-n.d(t, { A: () => L });
+n.d(t, { A: () => y });
 var i = n(385244),
     r = n(718564),
     a = n(826059),
     s = n(47167),
     l = n(652215),
-    o = n(792996),
+    o = n(146587),
     d = n(942075),
-    c = n(747407),
-    u = n(432005),
+    u = n(747407),
+    c = n(432005),
     _ = n(763754),
     E = n(808829),
-    A = n(552691),
-    f = n(383233),
+    f = n(552691),
+    A = n(383233),
     h = n(46653),
     I = n(734057),
     p = n(71393),
@@ -58,7 +58,7 @@ function R(e, t) {
               }),
           );
 }
-let L = {
+let y = {
     stringify: function (e, t) {
         let n = (function (e) {
                 let [t] = e.mentions ?? [];
@@ -85,8 +85,8 @@ let L = {
                 );
             case l.lAJ.RECIPIENT_REMOVE:
                 if (null == n) return;
-                let L = e.author;
-                if (null == L || L.id === n.id)
+                let y = e.author;
+                if (null == y || y.id === n.id)
                     return (0, a.$)(o.intl.formatToParts(o.t["Qn5+Lf"], { username: N, usernameOnClick: l.tEg }));
                 return (0, a.$)(
                     o.intl.formatToParts(o.t.QtZ0RD, {
@@ -97,13 +97,13 @@ let L = {
                     }),
                 );
             case l.lAJ.CALL:
-                let { call: y } = e;
-                if (null != y && -1 === y.participants.indexOf(h.default.getId()))
+                let { call: L } = e;
+                if (null != L && -1 === L.participants.indexOf(h.default.getId()))
                     return (0, a.$)(o.intl.formatToParts(o.t.DbgSA0, { username: N, usernameOnClick: l.tEg }));
                 return;
             case l.lAJ.CHANNEL_NAME_CHANGE:
                 return (0, a.$)(
-                    o.intl.formatToParts(t.isForumPost() ? o.t["qa0e/n"] : o.t.XCPMEG, {
+                    o.intl.formatToParts(t.isForumPost() ? o.t["qa0e/n"] : t.isThread() ? o.t.yREUp4 : o.t.XCPMEG, {
                         username: N,
                         usernameOnClick: l.tEg,
                         channelName: e.content,
@@ -121,8 +121,8 @@ let L = {
             case l.lAJ.GUILD_BOOST_TIER_1:
             case l.lAJ.GUILD_BOOST_TIER_2:
             case l.lAJ.GUILD_BOOST_TIER_3:
-                let D;
-                return null == (D = I.A.getChannel(S)) || null == p.A.getGuild(D.getGuildId())
+                let b;
+                return null == (b = I.A.getChannel(S)) || null == p.A.getGuild(b.getGuildId())
                     ? O(N)
                     : (0, a.$)(o.intl.formatToParts(o.t.ihxM9x, { username: N, usernameOnClick: l.tEg }));
             case l.lAJ.GUILD_INVITE_REMINDER:
@@ -133,12 +133,12 @@ let L = {
                     threadName: (0, s.m1)(t, g.default, m.A),
                 });
             case l.lAJ.ROLE_SUBSCRIPTION_PURCHASE:
-                if (e instanceof f.Ay) return null;
+                if (e instanceof A.Ay) return null;
                 return (0, a.$)(
                     (0, d.eb)({ username: N, guildId: t.guild_id, roleSubscriptionData: e.role_subscription_data }),
                 );
             case l.lAJ.PURCHASE_NOTIFICATION:
-                if (e instanceof f.Ay || e.purchase_notification?.guild_product_purchase?.product_name == null)
+                if (e instanceof A.Ay || e.purchase_notification?.guild_product_purchase?.product_name == null)
                     return null;
                 return (0, a.$)(
                     (function (e) {
@@ -147,15 +147,15 @@ let L = {
                     })({ username: N, productName: e.purchase_notification.guild_product_purchase.product_name }),
                 );
             case l.lAJ.GUILD_APPLICATION_PREMIUM_SUBSCRIPTION:
-                if (e instanceof f.Ay) return null;
-                let b = (0, _.p_)((0, u.rh)(e));
-                return (0, a.$)((0, E.P)({ application: e.application, username: b.nick }));
+                if (e instanceof A.Ay) return null;
+                let D = (0, _.p_)((0, c.rh)(e));
+                return (0, a.$)((0, E.P)({ application: e.application, username: D.nick }));
             case l.lAJ.PRIVATE_CHANNEL_INTEGRATION_ADDED:
-                if (e instanceof f.Ay) return null;
-                return (0, a.$)((0, A.g6)({ application: e.application, username: (0, _.p_)((0, u.rh)(e)).nick }));
+                if (e instanceof A.Ay) return null;
+                return (0, a.$)((0, f.g6)({ application: e.application, username: (0, _.p_)((0, c.rh)(e)).nick }));
             case l.lAJ.PRIVATE_CHANNEL_INTEGRATION_REMOVED:
-                if (e instanceof f.Ay) return null;
-                return (0, a.$)((0, A.uk)({ application: e.application, username: (0, _.p_)((0, u.rh)(e)).nick }));
+                if (e instanceof A.Ay) return null;
+                return (0, a.$)((0, f.uk)({ application: e.application, username: (0, _.p_)((0, c.rh)(e)).nick }));
             case l.lAJ.AUTO_MODERATION_ACTION:
                 if (
                     e.embeds?.some((e) => {
@@ -171,15 +171,15 @@ let L = {
                         s = null != n && "value" in n ? n.value : void 0,
                         d = I.A.getChannel(S);
                     if (null == d) return null;
-                    let c = p.A.getGuild(d.getGuildId());
-                    if (null == c) return null;
+                    let u = p.A.getGuild(d.getGuildId());
+                    if (null == u) return null;
                     switch (s) {
                         case r.W.ACTIVITY_ALERTS_ENABLED:
-                            return (0, a.$)(o.intl.formatToParts(o.t.wt3ZUM, { guildName: c.name }));
+                            return (0, a.$)(o.intl.formatToParts(o.t.wt3ZUM, { guildName: u.name }));
                         case r.W.INTERACTION_BLOCKED:
-                            return (0, a.$)(o.intl.formatToParts(o.t.AkqI0g, { guildName: c.name }));
+                            return (0, a.$)(o.intl.formatToParts(o.t.AkqI0g, { guildName: u.name }));
                         default:
-                            return (0, a.$)(o.intl.formatToParts(o.t["a+lJKl"], { guildName: c.name }));
+                            return (0, a.$)(o.intl.formatToParts(o.t["a+lJKl"], { guildName: u.name }));
                     }
                 }
                 return e.content;
@@ -211,7 +211,7 @@ let L = {
                     ? null
                     : (0, a.$)(o.intl.formatToParts(o.t.axmbpm, { username: N, guildName: w.name }));
             case l.lAJ.GUILD_SPACE_MESSAGE:
-                return (0, c.X)(e, t);
+                return (0, u.X)(e, t);
             default:
                 return e.content;
         }

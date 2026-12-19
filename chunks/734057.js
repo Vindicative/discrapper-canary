@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(73153),
     o = n(723176),
     d = n(154049),
-    c = n(531743),
-    u = n(453001),
+    u = n(531743),
+    c = n(453001),
     _ = n(736400),
     E = n(311016),
-    A = n(626584),
-    f = n(181079),
+    f = n(626584),
+    A = n(648787),
     h = n(95701),
     I = n(403362),
     p = n(661191),
@@ -20,13 +20,13 @@ var i = n(435558),
     T = n(287809),
     S = n(652215),
     N = n(746080);
-let C = new A.A("ChannelStore"),
+let C = new f.A("ChannelStore"),
     O = {},
     R = {},
-    L = {},
     y = {},
-    D = null,
-    b = {},
+    L = {},
+    b = null,
+    D = {},
     v = {},
     P = {},
     M = 0,
@@ -57,7 +57,7 @@ class H {
                     .map((e) => {
                         if (G.has(e)) return null;
                         if (null != x[e]) return (C.fileOnly(`Skipping loading ${e} because a load is pending`), null);
-                        let t = c.A.getAsync(n, e).then(
+                        let t = u.A.getAsync(n, e).then(
                             (t) => (
                                 C.fileOnly(`Lazy loaded channels for ${e} #:${t.length}`),
                                 { guildId: e, channels: t }
@@ -85,67 +85,67 @@ class H {
     }
 }
 function j(e, t, n) {
-    if (null == e || "null" === e || G.has(e) || (0 === t && u.A.hasGuild(e))) return;
+    if (null == e || "null" === e || G.has(e) || (0 === t && c.A.hasGuild(e))) return;
     let i = o.A.database();
     if (null == i) return;
     C.verbose(`hydrating guild (guild: ${e}, trace: ${n})`);
-    let r = (0, d.Ek)(`ensureGuildLoaded(${e})`, () => c.A.getSync(i, e), "ensureGuildLoaded");
+    let r = (0, d.Ek)(`ensureGuildLoaded(${e})`, () => u.A.getSync(i, e), "ensureGuildLoaded");
     if (null == r) {
-        (G.add(e), u.A.restored(e), C.log(`load returned null; early returning (guild: ${e}, database: ${i})`));
+        (G.add(e), c.A.restored(e), C.log(`load returned null; early returning (guild: ${e}, database: ${i})`));
         return;
     }
     let [s, l] = r;
     for (let n of ((0, _.Ay)(s),
     0 !== t && (V += 1),
     G.add(e),
-    u.A.restored(e),
+    c.A.restored(e),
     a.A.mark("\u2757", `loaded guild channels (guild: ${e})`, l),
     s))
         Object.hasOwn(R, n.id) || Q((0, h.oh)(n));
     C.verbose(`hydration complete (guild: ${e}, channels: ${s.length}, guilds_loaded: ${V})`);
 }
 function W(e, t, n) {
-    if (!Object.hasOwn(R, e) && !Object.hasOwn(y, e) && !Object.hasOwn(b, e) && !Object.hasOwn(w, e) && 1 === t) {
-        let i = u.A.getBasicChannel(e);
+    if (!Object.hasOwn(R, e) && !Object.hasOwn(L, e) && !Object.hasOwn(D, e) && !Object.hasOwn(w, e) && 1 === t) {
+        let i = c.A.getBasicChannel(e);
         i?.guild_id != null && j(i.guild_id, t, n);
     }
 }
 function Y(e) {
-    if ((C.fileOnly(`Deleting guild channels for ${e}`), null != L[e])) {
-        for (let t of p.default.keys(L[e])) delete R[t];
-        delete L[e];
+    if ((C.fileOnly(`Deleting guild channels for ${e}`), null != y[e])) {
+        for (let t of p.default.keys(y[e])) delete R[t];
+        delete y[e];
     }
     null != v[e] && delete v[e];
 }
 function K(e) {
-    return (W(e, 0, "getBasicChannel"), R[e] ?? y[e] ?? b[e] ?? w[e] ?? u.A.getBasicChannel(e));
+    return (W(e, 0, "getBasicChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? c.A.getBasicChannel(e));
 }
 function $(e) {
-    return (W(e, 1, "getChannel"), R[e] ?? y[e] ?? b[e] ?? w[e] ?? F[e]);
+    return (W(e, 1, "getChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? F[e]);
 }
-function X(e) {
+function z(e) {
     if (e.isPrivate()) {
         if (e.hasFlag(N.lx.UNLISTED)) {
             F[e.id] = e;
             return;
         }
-        (delete F[e.id], z(e));
+        (delete F[e.id], X(e));
     } else e.isThread() ? q(e) : h.uL.has(e.type) && Q(e);
 }
-function z(e) {
+function X(e) {
     if (null != e.recipients.find((e) => (0, E.A)(e))) return !1;
-    ((y[e.id] = e), e.type === S.rbe.DM && (P[e.getRecipientId()] = e.id), (M += 1));
+    ((L[e.id] = e), e.type === S.rbe.DM && (P[e.getRecipientId()] = e.id), (M += 1));
 }
 function q(e) {
     let t = R[e.parent_id];
-    ((b[e.id] = e.merge({ nsfw: t?.nsfw === !0, parentChannelThreadType: t?.type })),
+    ((D[e.id] = e.merge({ nsfw: t?.isNSFW() === !0, parentChannelThreadType: t?.type })),
         e.isScheduledForDeletion() && l.h.dispatch({ type: "THREAD_DELETE", channel: e }));
 }
 function Q(e) {
     let { id: t, guild_id: n } = e;
     ((R[t] = e),
-        (L[n] = L[n] ?? {}),
-        (L[n][t] = e),
+        (y[n] = y[n] ?? {}),
+        (y[n][t] = e),
         (U[n] = (U[n] ?? 0) + 1),
         null != e.linkedLobby ? ((v[n] = v[n] ?? {}), (v[n][t] = e)) : delete v[n]?.[t]);
 }
@@ -156,12 +156,12 @@ function J(e) {
             for (let e of (C.fileOnly(`ConnectionOpen contained full channels for ${t} #:${n.items.length}`),
             Y(t),
             G.add(t),
-            u.A.restored(t),
+            c.A.restored(t),
             n.items))
                 Q(e);
             break;
         case "update":
-            for (let e of ((n.writes.length > 0 || n.deletes.length > 0) && u.A.invalidate(t), n.deletes)) et(R[e]);
+            for (let e of ((n.writes.length > 0 || n.deletes.length > 0) && c.A.invalidate(t), n.deletes)) et(R[e]);
             for (let e of n.writes) Q(e);
     }
     if (null != i) for (let e of i) q(e);
@@ -169,29 +169,29 @@ function J(e) {
 function Z(e) {
     if (!h.A_.has(e.channel.type)) return !1;
     let t = $(e.channel.id);
-    X((t = null == t ? e.channel : t.merge({ ...e.channel.toJS(), bitrate: e.channel.bitrate ?? t.bitrate })));
+    z((t = null == t ? e.channel : t.merge({ ...e.channel.toJS(), bitrate: e.channel.bitrate ?? t.bitrate })));
 }
 function ee(e) {
     let { threads: t } = e;
     t.forEach((e) => {
-        h.A_.has(e.type) && X((0, h.UE)(e));
+        h.A_.has(e.type) && z((0, h.UE)(e));
     });
 }
 function et(e) {
     if (null == e) return;
     let t = e.guild_id;
-    (e.id in y && delete y[e.id],
+    (e.id in L && delete L[e.id],
         e.id in R && delete R[e.id],
-        e.id in b && delete b[e.id],
+        e.id in D && delete D[e.id],
         null != t &&
-            (null != L[t] && e.id in L[t] && delete L[t][e.id], null != v[t] && e.id in v[t] && delete v[t][e.id]),
+            (null != y[t] && e.id in y[t] && delete y[t][e.id], null != v[t] && e.id in v[t] && delete v[t][e.id]),
         null == e.guild_id || h.Le.has(e.type)
             ? (0, h.Gw)(e.type) && (M += 1)
             : (U[e.guild_id] = (U[e.guild_id] ?? 0) + 1));
 }
 function en(e) {
     let { channel: t } = e,
-        n = R[t.id] ?? y[t.id] ?? b[t.id];
+        n = R[t.id] ?? L[t.id] ?? D[t.id];
     if (null == n) return !1;
     (et(n),
         (function (e) {
@@ -202,7 +202,7 @@ function en(e) {
 }
 function ei(e) {
     let { messages: t } = e;
-    for (let e of t) null != e.thread && !(e.thread.id in b) && h.A_.has(e.thread.type) && q((0, h.UE)(e.thread));
+    for (let e of t) null != e.thread && !(e.thread.id in D) && h.A_.has(e.thread.type) && q((0, h.UE)(e.thread));
 }
 function er(e) {
     let { data: t } = e;
@@ -218,23 +218,21 @@ function er(e) {
                 let t = (0, h.UE)(e),
                     n = null != $(e.id),
                     i = null != F[e.id];
-                t.isPrivate() && (!n || i) ? (F[t.id] = t) : n || X(t);
+                t.isPrivate() && (!n || i) ? (F[t.id] = t) : n || z(t);
             }));
     });
 }
 function ea(e) {
-    null != e && !(e.id in b) && h.A_.has(e.type) && q((0, h.UE)(e));
+    null != e && !(e.id in D) && h.A_.has(e.type) && q((0, h.UE)(e));
 }
 function es() {
-    for (let e in ((w = {}), f.A.getFavoriteChannels())) {
-        let t = f.A.getCategoryRecord(e);
-        null != t && (w[e] = t);
-    }
+    for (let e of ((w = {}), (0, A.VK)()))
+        if (e.availability.isAvailable()) for (let t of e.channels.getCategoryRecords()) w[t.id] = t;
 }
 class el extends s.Ay.Store {
     static displayName = "ChannelStore";
     initialize() {
-        (this.waitFor(m.default, u.A, f.A, g.A, T.default), this.syncWith([f.A], es));
+        (this.waitFor(m.default, c.A, g.A, T.default), this.syncWith((0, A.IY)(), es));
     }
     hasChannel(e) {
         return null != K(e);
@@ -247,21 +245,21 @@ class el extends s.Ay.Store {
     }
     loadAllGuildAndPrivateChannelsFromDisk() {
         for (let e of g.A.getGuildIds()) j(e, 1, "loadAllGuildAndPrivateChannelsFromDisk");
-        return { ...R, ...y };
+        return { ...R, ...L };
     }
     getChannelIds(e) {
         return (j(e, 0, "getChannelIds"), null == e)
-            ? p.default.keys(y)
-            : p.default.keys(u.A.getGuildBasicChannels(e) ?? L[e] ?? O);
+            ? p.default.keys(L)
+            : p.default.keys(c.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutablePrivateChannels() {
-        return y;
+        return L;
     }
     getMutableBasicGuildChannelsForGuild(e) {
-        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), u.A.getGuildBasicChannels(e) ?? L[e] ?? O);
+        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), c.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutableGuildChannelsForGuild(e) {
-        return (j(e, 1, "getMutableGuildChannelsForGuild"), L[e] ?? O);
+        return (j(e, 1, "getMutableGuildChannelsForGuild"), y[e] ?? O);
     }
     getSortedLinkedChannelsForGuild(e) {
         return r()
@@ -269,7 +267,7 @@ class el extends s.Ay.Store {
             .sort((e, t) => p.default.compare(e.id, t.id));
     }
     getSortedPrivateChannels() {
-        return r()(y)
+        return r()(L)
             .values()
             .sort((e, t) => p.default.compare(e.lastMessageId, t.lastMessageId))
             .reverse()
@@ -295,36 +293,36 @@ class el extends s.Ay.Store {
     }
     getAllThreadsForParent(e) {
         return r()
-            .values(b)
+            .values(D)
             .filter((t) => t.parent_id === e);
     }
     getAllThreadsForGuild(e) {
         return r()
-            .values(b)
+            .values(D)
             .filter((t) => t.guild_id === e);
     }
     getInitialOverlayState() {
-        return { ...R, ...y, ...b };
+        return { ...R, ...L, ...D };
     }
     getDebugInfo() {
         return {
             loadedGuildIds: Array.from(G).sort(p.default.compare),
             pendingGuildLoads: Object.keys(x).sort(p.default.compare),
-            guildSizes: Object.keys(L)
+            guildSizes: Object.keys(y)
                 .sort(p.default.compare)
                 .map((e) => `${e}: ${eo(e)}`),
         };
     }
 }
 function eo(e) {
-    return null == L[e] ? null : Object.keys(L[e]).length;
+    return null == y[e] ? null : Object.keys(y[e]).length;
 }
 let ed = new el(l.h, {
     BACKGROUND_SYNC: function (e) {
         let { guilds: t } = e,
-            n = L;
+            n = y;
         ((R = {}),
-            (L = {}),
+            (y = {}),
             (U = {}),
             (v = {}),
             t.forEach((e) => {
@@ -341,60 +339,60 @@ let ed = new el(l.h, {
                     (C.fileOnly(`BG sync contained full channels for ${e.id} #:${e.channels.length}`),
                         Y(e.id),
                         G.add(e.id),
-                        u.A.restored(e.id),
+                        c.A.restored(e.id),
                         e.channels.forEach((t) => Q((0, h.UE)(t, e.id))));
             }));
     },
     CACHE_LOADED_LAZY: function (e) {
         for (let [t, n] of ((B = Math.max(B, e.guilds.length)), e.guildChannels))
             for (let e of (C.fileOnly(`Lazy cache contained full guild channels for ${t} #:${n.length}`), G.add(t), n))
-                X((0, h.oh)(e));
+                z((0, h.oh)(e));
     },
     CACHE_LOADED: function (e) {
         B = Math.max(B, e.guilds.length);
         let { privateChannels: t, initialGuildChannels: n } = e;
-        for (let e of [t, n]) for (let t of e) X((0, _.n2)((0, h.oh)(t)));
+        for (let e of [t, n]) for (let t of e) z((0, _.n2)((0, h.oh)(t)));
         let i = n[0]?.guild_id;
         null != i && (C.fileOnly(`Early cache contained full guild channels for ${i}`), G.add(i));
     },
     CHANNEL_CREATE: function (e) {
-        X(e.channel);
+        z(e.channel);
     },
     CHANNEL_DELETE: en,
     CHANNEL_RECIPIENT_ADD: function (e) {
         let t = $(e.channelId),
             n = m.default.getId();
-        return !!t?.isPrivate() && (X(t.addRecipient(e.user.id, e.nick, n)), !0);
+        return !!t?.isPrivate() && (z(t.addRecipient(e.user.id, e.nick, n)), !0);
     },
     CHANNEL_RECIPIENT_REMOVE: function (e) {
         let t = $(e.channelId);
-        return !!t?.isPrivate() && (X(t.removeRecipient(e.user.id)), !0);
+        return !!t?.isPrivate() && (z(t.removeRecipient(e.user.id)), !0);
     },
     CHANNEL_UPDATES: function (e) {
         let t = e.channels.some((e) => {
             let t = $(e.id);
-            return e.nsfw !== t?.nsfw || e.type !== t?.type;
+            return e.isNSFW() !== t?.isNSFW() || e.type !== t?.type;
         });
-        for (let t of e.channels) X(t);
-        t && Object.values(b).forEach((e) => X(e));
+        for (let t of e.channels) z(t);
+        t && Object.values(D).forEach((e) => z(e));
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { lazyPrivateChannels: t } = e;
-        (null != D && ((y = {}), D.forEach(z)), t.forEach(z));
+        (null != b && ((L = {}), b.forEach(X)), t.forEach(X));
     },
     CONNECTION_OPEN: function (e) {
-        let t = L;
+        let t = y;
         for (let n of ((P = {}),
         (R = {}),
-        (L = {}),
+        (y = {}),
         (v = {}),
-        (b = {}),
+        (D = {}),
         (U = {}),
         (F = {}),
         (x = {}),
         (k = Date.now()),
-        (D = e.initialPrivateChannels),
-        e.initialPrivateChannels.forEach(z),
+        (b = e.initialPrivateChannels),
+        e.initialPrivateChannels.forEach(X),
         e.guilds))
             ("partial" === n.dataMode &&
                 (r().forEach(t[n.id], Q), C.fileOnly(`Restoring guild channels for ${n.id} #:${eo(n.id)}`)),
@@ -405,20 +403,20 @@ let ed = new el(l.h, {
         let { channelId: t, overwrite: n } = e,
             i = $(t);
         if (null == i) return !1;
-        X(i.set("permissionOverwrites", { ...i.permissionOverwrites, [n.id]: n }));
+        z(i.set("permissionOverwrites", { ...i.permissionOverwrites, [n.id]: n }));
     },
     CHANNEL_PERMISSIONS_DELETE_OVERWRITE_SUCCESS: function (e) {
         let { channelId: t, overwriteId: n } = e,
             i = $(t);
         if (null == i) return !1;
         let r = { ...i.permissionOverwrites };
-        (delete r[n], X(i.set("permissionOverwrites", r)));
+        (delete r[n], z(i.set("permissionOverwrites", r)));
     },
     GUILD_CREATE: function (e) {
         J(e.guild);
     },
     GUILD_DELETE: function (e) {
-        (C.fileOnly(`GuildDelete of ${e.guild.id}`), Y(e.guild.id), G.delete(e.guild.id), u.A.invalidate(e.guild.id));
+        (C.fileOnly(`GuildDelete of ${e.guild.id}`), Y(e.guild.id), G.delete(e.guild.id), c.A.invalidate(e.guild.id));
     },
     LOAD_ARCHIVED_THREADS_SUCCESS: ee,
     LOAD_CHANNELS: function (e) {
@@ -426,7 +424,7 @@ let ed = new el(l.h, {
             for (let e of (C.fileOnly(`Lazy loaded guild channels for ${t}`),
             (0, _.Ay)(n),
             G.add(t),
-            u.A.restored(t),
+            c.A.restored(t),
             n))
                 Object.hasOwn(R, e.id) || Q((0, h.oh)(e));
         return !1;
@@ -438,18 +436,18 @@ let ed = new el(l.h, {
         (C.fileOnly("initializeClear()"),
             (P = {}),
             (R = {}),
-            (L = {}),
+            (y = {}),
             (U = {}),
             (v = {}),
-            (y = {}),
+            (L = {}),
             (F = {}),
-            (b = {}),
+            (D = {}),
             (G = new Set()),
             (x = {}),
             (k = Date.now()));
     },
     OVERLAY_INITIALIZE: function (e) {
-        for (let t of e.channels) X((0, _.n2)((0, h.oh)(t)));
+        for (let t of e.channels) z((0, _.n2)((0, h.oh)(t)));
     },
     SEARCH_MESSAGES_SUCCESS: er,
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: er,
@@ -458,7 +456,7 @@ let ed = new el(l.h, {
     THREAD_LIST_SYNC: function (e) {
         let { threads: t } = e;
         t.forEach((e) => {
-            h.A_.has(e.type) && X(e);
+            h.A_.has(e.type) && z(e);
         });
     },
     THREAD_UPDATE: Z,

@@ -1,5 +1,6 @@
-var i = n(928439);
-let r = {
+var i = n(825116),
+    r = n(928439);
+let a = {
     AppAnalyticsManager: { inlineRequire: () => n(376151).A, hasStoreChangeListeners: !0 },
     AudioSettingsManager: {
         actions: [
@@ -13,7 +14,7 @@ let r = {
     },
     AutomodRemovedContentManager: { actions: ["AUTO_MODERATION_CONTENT_DELETED"], inlineRequire: () => n(8619).A },
     AutoUpdateManager: {
-        actions: ["POST_CONNECTION_OPEN", "AUTO_UPDATER_QUIT_AND_INSTALL"],
+        actions: ["POST_CONNECTION_OPEN", "AUTO_UPDATER_QUIT_AND_INSTALL", "MULTI_ACCOUNT_SWITCH_START", "LOGOUT"],
         inlineRequire: () => n(578152).A,
     },
     AgeVerificationManager: {
@@ -33,6 +34,7 @@ let r = {
         inlineRequire: () => n(556193).A,
         neverLoadBeforeConnectionOpen: !0,
     },
+    CapManager: { inlineRequire: () => n(914686).A, hasStoreChangeListeners: !0, loadAfterConnectionOpen: !0 },
     ChannelCallManager: { inlineRequire: () => n(413528).A, hasStoreChangeListeners: !0 },
     ChannelSafetyWarningsManager: {
         actions: ["CHANNEL_SELECT", "CHANNEL_UPDATES"],
@@ -54,7 +56,26 @@ let r = {
         inlineRequire: () => n(187548).A,
     },
     ConjureBackgroundFramesManager: { actions: ["FRAME_LAUNCH_START"], inlineRequire: () => n(124500).A },
+    ConjureLiveClipsManager: {
+        actions: [
+            "CLIPS_SESSION_START",
+            "CLIPS_SESSION_STOP",
+            "CLIPS_SIGNAL_CREATED",
+            "CLIPS_ML_DETECTION",
+            "SPEAKING",
+            "CLIPS_SAVE_CLIP",
+            "CLIPS_DELETE_CLIP",
+            "CLIPS_PROMOTE_CLIP_CANDIDATE",
+            "CLIPS_MONTAGE_RENDER_DONE",
+            "RTC_CONNECTION_FLAGS",
+            "CLIPS_SETTINGS_UPDATE",
+            "VOICE_CHANNEL_SELECT",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(813632).A,
+    },
     ConjureProjectReconnectManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(10341).A },
+    ConjureProjectRemovalManager: { actions: ["CONJURE_PROJECT_UPDATE"], inlineRequire: () => n(316628).A },
     ConjureServerOverlayWidgetsManager: {
         actions: ["CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS", "GUILD_DELETE"],
         inlineRequire: () => n(866808).A,
@@ -70,8 +91,15 @@ let r = {
     },
     CustomStatusManager: {
         actions: ["USER_SETTINGS_PROTO_UPDATE", "POST_CONNECTION_OPEN"],
-        inlineRequire: () => n(340137).A,
+        inlineRequire: () => n(562518).A,
         loadAfterConnectionOpen: !0,
+    },
+    FrameTraceGrantManager: { actions: ["POST_CONNECTION_OPEN", "LOGOUT"], inlineRequire: () => n(397557).A },
+    GiftExpirationManager: {
+        actions: ["POST_CONNECTION_OPEN", "LOGOUT"],
+        inlineRequire: () => n(379170).A,
+        neverLoadBeforeConnectionOpen: !0,
+        hasStoreChangeListeners: !0,
     },
     NotificationsManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(287542).A },
     DesktopPerfAnalyticsManager: { actions: ["POST_CONNECTION_OPEN"], inlineRequire: () => n(311849).A },
@@ -108,10 +136,33 @@ let r = {
         inlineRequire: () => n(486917).A,
         loadRightBeforeConnectionOpen: !0,
     },
+    NPSTriggerManager: {
+        actions: ["POST_CONNECTION_OPEN", "LOGOUT"],
+        inlineRequire: () => n(20337).A,
+        neverLoadBeforeConnectionOpen: !0,
+    },
     TopEmojisDataManager: { actions: ["EMOJI_INTERACTION_INITIATED"], inlineRequire: () => n(347209).A },
+    FrameLaunchReportManager: {
+        actions: [
+            "FRAME_LAUNCH_REPORT_REQUEST",
+            "EMBEDDED_APP_SHIM_CONNECT",
+            "EMBEDDED_APP_SHIM_DISCONNECT",
+            "FRAME_LAUNCH_TIMING_CLOSED",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(269319).A,
+    },
     FrameLaunchTimingManager: {
-        actions: ["FRAME_LAUNCH_START", "FRAME_LAUNCH", "FRAME_LAUNCH_FAIL", "FRAME_STOP", "LOGOUT", "CHANNEL_SELECT"],
-        inlineRequire: () => n(967657).Ay,
+        actions: [
+            "FRAME_LAUNCH_START",
+            "FRAME_LAUNCH",
+            "FRAME_LAUNCH_FAIL",
+            "FRAME_POOL_VISIBILITY_UPDATE",
+            "FRAME_STOP",
+            "LOGOUT",
+            "CHANNEL_SELECT",
+        ],
+        inlineRequire: () => n(731640).Ay,
         neverLoadBeforeConnectionOpen: !0,
     },
     EmbeddedAppShimManager: {
@@ -212,9 +263,16 @@ let r = {
         ],
         inlineRequire: () => n(896560).A,
     },
-    GuildRoomManager: {
-        actions: ["VOICE_STATE_UPDATES", "CONNECTION_RESUMED"],
-        inlineRequire: () => n(602350).A,
+    CallTransferManager: {
+        actions: [
+            "POST_CONNECTION_OPEN",
+            "VOICE_STATE_UPDATES",
+            "PASSIVE_UPDATE_V2",
+            "REMOTE_COMMAND_RECEIVED",
+            "CALL_TRANSFER_WATCHED_STREAM_REQUESTED",
+            "RTC_CONNECTION_STATE",
+        ],
+        inlineRequire: () => n(224251).A,
         neverLoadBeforeConnectionOpen: !0,
     },
     GuildScheduledEventManager: {
@@ -283,7 +341,7 @@ let r = {
             "SEARCH_MESSAGES_SUCCESS",
             "MOD_VIEW_SEARCH_MESSAGES_SUCCESS",
         ],
-        inlineRequire: () => n(958128).A,
+        inlineRequire: () => n(954954).A,
     },
     MessageManager: {
         actions: [
@@ -303,7 +361,7 @@ let r = {
             "THREAD_DELETE",
             "CHANNEL_RTC_JUMP_TO_VOICE_CHANNEL_MESSAGE",
         ],
-        inlineRequire: () => n(123363).A,
+        inlineRequire: () => n(565586).A,
         neverLoadBeforeConnectionOpen: !0,
         hasStoreChangeListeners: !0,
         loadRightBeforeConnectionOpen: !0,
@@ -333,6 +391,7 @@ let r = {
         ],
         inlineRequire: () => n(294278).A,
     },
+    PollsInteractionManager: { actions: ["LOGOUT"], inlineRequire: () => n(762606).A },
     OverlayBridgeManager: {
         actions: __OVERLAY__
             ? ["OVERLAY_RELAY_CLICK_ZONE_CLICKED"]
@@ -471,6 +530,8 @@ let r = {
             "BILLING_USER_TRIAL_OFFER_ACKNOWLEDGED_SUCCESS",
             "BILLING_REFERRAL_RESOLVE_SUCCESS",
             "VIRTUAL_CURRENCY_REDEEM_SUCCESS",
+            "BILLING_USER_OFFER_FETCH_SUCCESS",
+            "BILLING_USER_OFFER_TRIGGER_SUCCESS",
         ],
         inlineRequire: () => n(463398).A,
         hasStoreChangeListeners: !0,
@@ -561,6 +622,7 @@ let r = {
             "LOGOUT",
             "THREAD_MEMBERS_UPDATE",
             "THREAD_MEMBER_UPDATE",
+            "THREAD_UPDATE",
         ],
         inlineRequire: () => n(789105).A,
     },
@@ -655,9 +717,12 @@ let r = {
             "CLIPS_RESTART",
             "RTC_CONNECTION_VIDEO",
             "CLIPS_SAVE_CLIP",
+            "CLIPS_SAVE_CLIP_NO_OP",
             "CLIPS_PROMOTE_CLIP_CANDIDATE",
             "CLIPS_SESSION_START",
             "CLIPS_SESSION_STOP",
+            "CLIPS_LOAD_DIRECTORY_SUCCESS",
+            "CLIPS_POSTED",
         ],
         inlineRequire: () => n(506684).A,
         neverLoadBeforeConnectionOpen: !0,
@@ -668,9 +733,11 @@ let r = {
         neverLoadBeforeConnectionOpen: !0,
     },
     ClipDecisionEngineManager: {
+        hasStoreChangeListeners: !0,
         actions: [
             "CLIPS_SIGNAL_CREATED",
             "CLIPS_ML_DETECTION",
+            "CLIPS_SESSION_END_REQUESTED",
             "CLIPS_SETTINGS_UPDATE",
             "SPEAKING",
             "GUILD_SOUNDBOARD_SOUND_PLAY_START",
@@ -678,7 +745,7 @@ let r = {
             "VOICE_CHANNEL_SELECT",
             "RUNNING_GAMES_CHANGE",
         ],
-        inlineRequire: () => n(325392).A,
+        inlineRequire: () => n(776114).A,
     },
     ClipsSignalManager: {
         actions: [
@@ -948,7 +1015,7 @@ let r = {
     },
     RequestToStreamManager: {
         actions: ["VOICE_STATE_UPDATES"],
-        inlineRequire: () => n(175899).A,
+        inlineRequire: () => n(553366).A,
         neverLoadBeforeConnectionOpen: !0,
     },
     UserApplicationIdentityManager: {
@@ -1019,6 +1086,23 @@ let r = {
         ],
         inlineRequire: () => n(650408).A,
     },
+    ConversationCacheManager: {
+        actions: [
+            "CHANNEL_CONVERSATIONS_FETCH_SUCCESS",
+            "CONVERSATION_PREVIEW_OPEN",
+            "CONVERSATION_FETCH_SUCCESS",
+            "CONVERSATION_FETCH_FAILURE",
+            "CONVERSATION_MESSAGES_FETCH_SUCCESS",
+            "SET_SELECTED_CONVERSATION",
+            "CLEAR_CONVERSATION_SELECTION",
+            "CHANNEL_SELECT",
+            "CHANNEL_DELETE",
+            "GUILD_DELETE",
+            "LOGOUT",
+        ],
+        inlineRequire: () => n(728664).A,
+        neverLoadBeforeConnectionOpen: !1,
+    },
     ConversationsFetchManager: {
         actions: [
             "CHANNEL_SELECT",
@@ -1041,4 +1125,4 @@ let r = {
         inlineRequire: () => n(772680).Ay,
     },
 };
-(0, i.n)(r);
+((0, i._)(), (0, r.n)(a));

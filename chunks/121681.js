@@ -6,18 +6,18 @@ var i,
     l = n(435558),
     o = n.n(l),
     d = n(536637),
-    c = n.n(d),
-    u = n(61090),
+    u = n.n(d),
+    c = n(61090),
     _ = n(855986),
     E = n(73153),
-    A = n(283047),
-    f = n(723176),
+    f = n(283047),
+    A = n(723176),
     h = n(154049);
 let I = new (n(626584).A)("GuildEmojis"),
     p = new (class {
         async getAsync(e) {
             let t = performance.now(),
-                n = await f.A.emojis(e).getMapEntries(),
+                n = await A.A.emojis(e).getMapEntries(),
                 i = performance.now();
             return (I.log(`asynchronously loaded in ${i - t}ms (guilds: ${n.length})`), n);
         }
@@ -31,7 +31,7 @@ let I = new (n(626584).A)("GuildEmojis"),
         };
         handleConnectionOpen(e, t) {
             let n = [...e.guilds.map((e) => e.id), ...e.unavailableGuilds];
-            for (let i of (f.A.emojisTransaction(t).deleteAllExcept(n), e.guilds)) this.handleOneGuildCreate(i, t);
+            for (let i of (A.A.emojisTransaction(t).deleteAllExcept(n), e.guilds)) this.handleOneGuildCreate(i, t);
         }
         handleGuildCreate(e, t) {
             this.handleOneGuildCreate(e.guild, t);
@@ -77,13 +77,13 @@ let I = new (n(626584).A)("GuildEmojis"),
         }
         resetInMemoryState() {}
         replace(e, t, n) {
-            f.A.emojisTransaction(n).replaceAll(e, t);
+            A.A.emojisTransaction(n).replaceAll(e, t);
         }
         delete(e, t) {
-            f.A.emojisTransaction(t).delete(e);
+            A.A.emojisTransaction(t).delete(e);
         }
         update(e, t, n, i) {
-            let r = f.A.emojisTransaction(i);
+            let r = A.A.emojisTransaction(i);
             for (let i of (r.putAll(e, t), n)) r.delete(e, i);
         }
     })(),
@@ -129,11 +129,11 @@ var S = n(343446),
     O = n(384684);
 (n(582128), n(164636));
 var R = n(71393),
-    L = n(723702);
+    y = n(723702);
 n(652215).GuildFeatures.ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE;
-var y = n(773669),
-    D = n(617617),
-    b = n(696451),
+var L = n(773669),
+    b = n(617617),
+    D = n(696451),
     v = n(184989),
     P = n(317525),
     M = n(711014),
@@ -151,8 +151,8 @@ var y = n(773669),
     Y = n(635222),
     K = n(307731),
     $ = n(732139),
-    X = n(355097);
-let z = [
+    z = n(355097);
+let X = [
         $.R2.TOP_GUILD_EMOJI.toString(),
         $.R2.FAVORITES.toString(),
         $.R2.RECENT.toString(),
@@ -181,7 +181,7 @@ class J {
     }
     isUsable(e) {
         if (0 === e.roles.length) return !0;
-        let t = b.Ay.getMember(this.id, this._userId);
+        let t = D.Ay.getMember(this.id, this._userId);
         return null != t && !!(t.roles.some((t) => e.roles.includes(t)) || (0, C.kT)(e));
     }
     emojiIds() {
@@ -218,7 +218,7 @@ let Z = F.default.fromTimestamp(Date.now() - 60 * w.A.Millis.DAY),
     et = [],
     en = new Set(),
     ei = 2,
-    er = [...z],
+    er = [...X],
     ea = {},
     es = {},
     el = new Map();
@@ -227,20 +227,20 @@ function eo(e) {
     return null != t ? (ea[t]?.getUsableEmoji(e) ?? void 0) : void 0;
 }
 function ed() {
-    if ((ec(), null == es)) for (let e in ((es = {}), ea)) for (let t of ea[e].emojiIds()) es[t] = e;
+    if ((eu(), null == es)) for (let e in ((es = {}), ea)) for (let t of ea[e].emojiIds()) es[t] = e;
     return es;
 }
-async function ec() {
+async function eu() {
     if (0 !== ei) return;
-    let e = f.A.database();
+    let e = A.A.database();
     if (null == e) return;
     ei = 1;
     let t = await (0, h.ES)("EmojiStore.loadSavedEmojis", () =>
-        u.A.timeAsync("\uD83D\uDCBE", "loadSavedEmojis", () => p.getAsync(e)),
+        c.A.timeAsync("\uD83D\uDCBE", "loadSavedEmojis", () => p.getAsync(e)),
     );
     ((ei = 2), null != t && E.h.dispatch({ type: "CACHED_EMOJIS_LOADED", emojis: t }));
 }
-function eu(e) {
+function ec(e) {
     return {
         computeBonus: () => 100,
         lookupKey: (e) => {
@@ -250,7 +250,7 @@ function eu(e) {
             return null != n && j.A.isPackEmojiUsable(n) ? n : void 0;
         },
         afterCompute: () => {
-            (e(), (er = [...z]), o().some(ea, (e) => e.hasUsableEmoji()) || er.splice(z.indexOf($.R2.CUSTOM), 1));
+            (e(), (er = [...X]), o().some(ea, (e) => e.hasUsableEmoji()) || er.splice(X.indexOf($.R2.CUSTOM), 1));
         },
         numFrequentlyItems: 42,
     };
@@ -385,7 +385,7 @@ class e_ {
     }
     getFrequentlyUsedEmojisWithoutFetchingLatest() {
         if (null != this.frequentlyUsed) return this.frequentlyUsed;
-        let e = eA.frequently.map((e) => (null != e.id ? this.getById(e.id) : H.Ay.getByName(e.name))).filter(x.Vq),
+        let e = ef.frequently.map((e) => (null != e.id ? this.getById(e.id) : H.Ay.getByName(e.name))).filter(x.Vq),
             t = (0, Y.A)(e);
         return ((this.frequentlyUsed = [...t.values()]), this.frequentlyUsed);
     }
@@ -395,7 +395,7 @@ class e_ {
                 frequentlyUsedReactionEmojis: this.frequentlyUsedReactionEmojis,
                 frequentlyUsedReactionNamesAndIds: this.frequentlyUsedReactionNamesAndIds,
             };
-        let e = ef.frequently.map((e) => (null != e.id ? this.getById(e.id) : H.Ay.getByName(e.name))).filter(x.Vq),
+        let e = eA.frequently.map((e) => (null != e.id ? this.getById(e.id) : H.Ay.getByName(e.name))).filter(x.Vq),
             t = (0, Y.A)(e);
         return (
             (this.frequentlyUsedReactionEmojis = [...t.values()]),
@@ -418,7 +418,7 @@ class e_ {
     rebuildFavoriteEmojisWithoutFetchingLatest() {
         if (null != this.favorites && null != this.favoriteNamesAndIds)
             return { favorites: this.favorites, favoriteNamesAndIds: this.favoriteNamesAndIds };
-        let e = (D.A.frecencyWithoutFetchingLatest.favoriteEmojis?.emojis ?? [])
+        let e = (b.A.frecencyWithoutFetchingLatest.favoriteEmojis?.emojis ?? [])
                 .map((e) => this.getById(e) ?? H.Ay.getByName(e))
                 .filter(x.Vq),
             t = (0, Y.A)(e);
@@ -480,13 +480,13 @@ class e_ {
 }
 function eE() {
     let e = j.A.getIndexablePackEmojis();
-    return e !== Q && ((Q = e), e_.reset(), eA.markDirty(), ef.markDirty(), !0);
+    return e !== Q && ((Q = e), e_.reset(), ef.markDirty(), eA.markDirty(), !0);
 }
-let eA = ((i = e_.resetFrequentlyUsed), new A.A({ ...eu(i) })),
-    ef =
+let ef = ((i = e_.resetFrequentlyUsed), new f.A({ ...ec(i) })),
+    eA =
         ((r = e_.resetFrequentlyUsedReactionEmojis),
-        new A.A({
-            ...eu(r),
+        new f.A({
+            ...ec(r),
             computeFrecency: (e, t, n) =>
                 null == n.maxTotalUse ? 0 : Math.trunc(1e3 * ((e / n.maxTotalUse) * 0.2 + (t / 1e3) * 0.8)),
             calculateMaxTotalUse: !0,
@@ -498,7 +498,7 @@ function eI(e) {
     null != ea[e] && delete ea[e];
 }
 function ep() {
-    ((es = null), e_.reset(), 2 === ei && (eA.compute(), ef.compute()));
+    ((es = null), e_.reset(), 2 === ei && (ef.compute(), eA.compute()));
 }
 function em(e) {
     (eI(e), e_.clear(e));
@@ -506,25 +506,25 @@ function em(e) {
     if (null == t) return;
     let n = U.default.getCurrentUser();
     if (null == n) return;
-    let i = !!(0, L.un)() && !1;
+    let i = !!(0, y.un)() && !1;
     ea[e] = new J(e, n.id, t, i);
 }
 function eg() {
-    let e = D.A.settings,
+    let e = b.A.settings,
         t = e.textAndImages?.diversitySurrogate?.value;
     (null != t && H.Ay.setDefaultDiversitySurrogate(t), e_.reset());
-    let n = D.A.frecencyWithoutFetchingLatest,
+    let n = b.A.frecencyWithoutFetchingLatest,
         i = n.emojiFrecency?.emojis ?? {},
         r = n.emojiReactionFrecency?.emojis ?? {};
-    (eA.overwriteHistory(
+    (ef.overwriteHistory(
         o().mapValues(i, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
         q.pendingUsages,
     ),
-        ef.overwriteHistory(
+        eA.overwriteHistory(
             o().mapValues(r, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
             q.emojiReactionPendingUsages,
         ));
-    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && D.A.hasLoaded(X.oD.FRECENCY_AND_FAVORITES_SETTINGS))
+    if (o().isEmpty(i) && o().isEmpty(q.pendingUsages) && b.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS))
         for (let e of [
             "thumbsup",
             "eyes",
@@ -537,11 +537,11 @@ function eg() {
             "poop",
             "100",
         ])
-            eA.track(e);
+            ef.track(e);
     if (
         o().isEmpty(r) &&
         o().isEmpty(q.emojiReactionPendingUsages) &&
-        D.A.hasLoaded(X.oD.FRECENCY_AND_FAVORITES_SETTINGS)
+        b.A.hasLoaded(z.oD.FRECENCY_AND_FAVORITES_SETTINGS)
     )
         for (let e of [
             "100",
@@ -558,16 +558,16 @@ function eg() {
             "white_check_mark",
             "x",
         ])
-            ef.track(e);
+            eA.track(e);
 }
 function eT(e) {
     if (null == e) return !1;
     for (let t of e) {
         let e = t.id ?? t.uniqueName ?? t.name;
-        null != e && (eA.track(e), q.pendingUsages.push({ key: e, timestamp: Date.now() }));
+        null != e && (ef.track(e), q.pendingUsages.push({ key: e, timestamp: Date.now() }));
     }
     let t = e.length > 0;
-    return (t && 2 === ei && eA.compute(), t);
+    return (t && 2 === ei && ef.compute(), t);
 }
 function eS(e) {
     let {
@@ -582,14 +582,14 @@ class eN extends _.Ay.PersistedStore {
     static displayName = "EmojiStore";
     static persistKey = "EmojiStoreV2";
     initialize(e) {
-        (this.waitFor(j.A, S.A, b.Ay, v.A, P.A, R.A, y.default, V.A, M.Ay, O.A, W.A, D.A, U.default),
+        (this.waitFor(j.A, S.A, D.Ay, v.A, P.A, R.A, L.default, V.A, M.Ay, O.A, W.A, b.A, U.default),
             null != e &&
                 (null != e.pendingUsages && (q.pendingUsages = e.pendingUsages),
                 null != e.emojiReactionPendingUsages && (q.emojiReactionPendingUsages = e.emojiReactionPendingUsages),
                 null != e.expandedSectionsByGuildIds &&
                     (q.expandedSectionsByGuildIds = new Set(e.expandedSectionsByGuildIds))),
             (Q = j.A.getIndexablePackEmojis()),
-            this.syncWith([D.A], eg),
+            this.syncWith([b.A], eg),
             this.syncWith([j.A], eE));
     }
     getState() {
@@ -612,23 +612,23 @@ class eN extends _.Ay.PersistedStore {
         return H.Ay.getDefaultDiversitySurrogate() ?? "";
     }
     get emojiFrecencyWithoutFetchingLatest() {
-        return eA;
-    }
-    get emojiReactionFrecencyWithoutFetchingLatest() {
         return ef;
     }
+    get emojiReactionFrecencyWithoutFetchingLatest() {
+        return eA;
+    }
     getGuildEmoji(e) {
-        ec();
+        eu();
         let t = null == e ? void 0 : ea[e];
         return t?.emojis ?? et;
     }
     getHiddenEmojiIds(e) {
-        ec();
+        eu();
         let t = null == e ? void 0 : ea[e];
         return t?.hiddenEmojiIds ?? en;
     }
     getUsableGuildEmoji(e) {
-        ec();
+        eu();
         let t = ea[e];
         return t?.usableEmojis ?? et;
     }
@@ -636,7 +636,7 @@ class eN extends _.Ay.PersistedStore {
         return ea;
     }
     getDisambiguatedEmojiContext(e) {
-        return (ec(), e_.get(e));
+        return (eu(), e_.get(e));
     }
     getSearchResultsOrder(e, t, n, i) {
         let r = t.toLowerCase(),
@@ -657,8 +657,8 @@ class eN extends _.Ay.PersistedStore {
                             if (null == n || null == a) return 0;
                             let o = n.toLowerCase(),
                                 d = 1 + 4 * (o === r) + (s(o) || s(n) ? 2 : 0) + +!!l(n),
-                                c = i === K.EmojiIntention.REACTION ? ef.getScore(a) : eA.getScore(a);
-                            return (null != c && (d *= Math.max(1, c / 100)), d);
+                                u = i === K.EmojiIntention.REACTION ? eA.getScore(a) : ef.getScore(a);
+                            return (null != u && (d *= Math.max(1, u / 100)), d);
                         })(e),
                     (e) => (null != e.names ? e.names[0] : e.name),
                 ],
@@ -679,11 +679,11 @@ class eN extends _.Ay.PersistedStore {
                 showOnlyUnicode: o,
                 bypassPremiumEmojiEntitlement: d,
             } = e;
-        ec();
-        let c = i.toLowerCase().replaceAll(/[ _]/g, ""),
-            u = k.A.escape(c);
+        eu();
+        let u = i.toLowerCase().replaceAll(/[ _]/g, ""),
+            c = k.A.escape(u);
         if (null == l) {
-            let e = RegExp(`${u}`, "i");
+            let e = RegExp(`${c}`, "i");
             t = (t) => e.test(t.replaceAll("_", ""));
         } else t = l;
         let _ = null != n ? n.getGuildId() : null,
@@ -714,23 +714,23 @@ class eN extends _.Ay.PersistedStore {
         };
     }
     getUsableCustomEmojiById(e) {
-        return (ec(), eo(e));
+        return (eu(), eo(e));
     }
     getCustomEmojiById(e) {
         let t;
-        return (ec(), null != (t = ed()[e]) ? (ea[t]?.getEmoji(e) ?? void 0) : void 0);
+        return (eu(), null != (t = ed()[e]) ? (ea[t]?.getEmoji(e) ?? void 0) : void 0);
     }
     getTopEmoji(e) {
-        return null == e ? ee : (ec(), e_.get(e).getTopEmojiWithoutFetchingLatest(e));
+        return null == e ? ee : (eu(), e_.get(e).getTopEmojiWithoutFetchingLatest(e));
     }
     getNewlyAddedEmoji(e) {
-        return null == e ? ee : (ec(), e_.get(e).getNewlyAddedEmojiForGuild(e));
+        return null == e ? ee : (eu(), e_.get(e).getNewlyAddedEmojiForGuild(e));
     }
     getTopEmojisMetadata(e) {
         return el.get(e);
     }
     hasUsableEmojiInAnyGuild() {
-        return (ec(), F.default.keys(ea).some((e) => ea[e].hasUsableEmoji()));
+        return (eu(), F.default.keys(ea).some((e) => ea[e].hasUsableEmoji()));
     }
     hasFavoriteEmojis(e) {
         let t = e_.get(e);
@@ -786,9 +786,9 @@ let eC = new eN(E.h, {
             if (null != e) {
                 for (let t of e) {
                     let e = t.id ?? t.uniqueName ?? t.name;
-                    null != e && (ef.track(e), q.emojiReactionPendingUsages.push({ key: e, timestamp: Date.now() }));
+                    null != e && (eA.track(e), q.emojiReactionPendingUsages.push({ key: e, timestamp: Date.now() }));
                 }
-                e.length > 0 && 2 === ei && ef.compute();
+                e.length > 0 && 2 === ei && eA.compute();
             }
         })([t]),
             eT([t]));
@@ -802,14 +802,14 @@ let eC = new eN(E.h, {
             settings: { type: t },
             wasSaved: n,
         } = e;
-        if ((g(y.default.locale), t !== X.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
+        if ((g(L.default.locale), t !== z.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n)) return !1;
         ((q.pendingUsages = []), (q.emojiReactionPendingUsages = []));
     },
     GUILD_ROLE_CREATE: eS,
     GUILD_ROLE_UPDATE: eS,
     TOP_EMOJIS_FETCH_SUCCESS: function (e) {
         let { guildId: t, topEmojisMetadata: n } = e;
-        el.set(t, { emojiIds: n.map((e) => e.emojiId), topEmojisTTL: c()(c()()).add(1, "days").valueOf() });
+        el.set(t, { emojiIds: n.map((e) => e.emojiId), topEmojisTTL: u()(u()()).add(1, "days").valueOf() });
     },
     TOGGLE_GUILD_EXPANDED_STATE: function (e) {
         let { guildId: t } = e,

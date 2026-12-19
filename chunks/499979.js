@@ -1,6 +1,6 @@
 n(140667);
 var i,
-    r = n(218948),
+    r = n(633547),
     a = n.n(r),
     s = n(162252);
 let l = () => Math.floor(s.u5 + s.FO.now()),
@@ -35,7 +35,7 @@ class d {
     static fromMinutes = (e) => new d(0, e);
     static fromHours = (e) => new d(e);
 }
-class c {
+class u {
     timestampProducer;
     startTime = void 0;
     timePassed = 0;
@@ -73,11 +73,11 @@ class c {
         return null != this.startTime;
     }
     static startNew() {
-        let e = new c();
+        let e = new u();
         return (e.start(), e);
     }
 }
-var u =
+var c =
     (((i = {}).NONE = "NONE"),
     (i.SECONDS = "SECONDS"),
     (i.MINUTES = "MINUTES"),
@@ -117,7 +117,7 @@ let E = [
     { unit: "MONTHS", max: 525600 },
     { unit: "YEARS", max: 1 / 0 },
 ];
-function A(e, t) {
+function f(e, t) {
     let n = E.findIndex((t) => {
             let { max: n, unit: i } = t;
             return ("NONE" === i && e === n) || e < n;
@@ -143,21 +143,21 @@ n.d(
     {
         $l: function (e, t) {
             if (null == e) return { unit: "NONE", time: 0 };
-            let n = A(e, (e) => t.includes(e)),
+            let n = f(e, (e) => t.includes(e)),
                 i = null != n ? _(e, n) : null;
             return { unit: n, time: null != i ? Math.floor(i) : null };
         },
         TF: o,
-        Ul: A,
-        W0: c,
+        Ul: f,
+        W0: u,
         eZ: _,
-        pJ: u,
+        pJ: c,
         tB: l,
         w6: class {
             stopwatch;
             state;
             constructor(e, t = o) {
-                ((this.stopwatch = new c(t)), (this.state = e), this.stopwatch.toggle(e));
+                ((this.stopwatch = new u(t)), (this.state = e), this.stopwatch.toggle(e));
             }
             set value(e) {
                 (this.stopwatch.toggle(e), (this.state = e));

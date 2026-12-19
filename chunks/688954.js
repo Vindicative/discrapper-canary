@@ -1,29 +1,29 @@
-(n(323874), n(14289), n(35956));
-var r = n(649121);
-n.d(
-    t,
+(e(323874), e(14289), e(35956));
+var n = e(649121);
+e.d(
+    a,
     {},
     {
-        h: async function (e, t) {
+        h: async function (t, a) {
             let {
-                query: n,
-                json: s,
-                headers: i,
-                ...l
+                query: e,
+                json: i,
+                headers: s,
+                ...c
             } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            function a(e) {
-                let { ticket: r, baseUrl: a } = e,
-                    u = `${a}${t}?${new URLSearchParams({ ticket: r, ...n })}`;
-                return void 0 === s
-                    ? fetch(u, { ...l, headers: i })
-                    : fetch(u, {
-                          ...l,
-                          headers: { ...i, "content-type": "application/json" },
-                          body: JSON.stringify(s),
+            function r(t) {
+                let { ticket: n, baseUrl: r } = t,
+                    h = `${r}${a}?${new URLSearchParams({ ticket: n, ...e })}`;
+                return void 0 === i
+                    ? fetch(h, { ...c, headers: s })
+                    : fetch(h, {
+                          ...c,
+                          headers: { ...s, "content-type": "application/json" },
+                          body: JSON.stringify(i),
                       });
             }
-            let u = await a(await (0, r.BK)(e));
-            return 401 !== u.status ? u : ((0, r.yn)(e), a(await (0, r.BK)(e)));
+            let h = await r(await (0, n.BK)(t));
+            return 401 !== h.status ? h : ((0, n.yn)(t), r(await (0, n.BK)(t)));
         },
     },
 );

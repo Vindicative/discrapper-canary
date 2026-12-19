@@ -13,8 +13,8 @@ var i = n(477900),
     g = n(172218),
     p = n(317097),
     A = n(565645),
-    x = n(114166),
-    f = n(891734),
+    f = n(114166),
+    x = n(891734),
     I = n(815807),
     E = n(30492),
     v = n(356974),
@@ -39,23 +39,23 @@ let _ = l.memo(function (e) {
             } = e,
             y = j === u.v6.BURST,
             b = (0, I.IN)(d, c, j),
-            T = (0, f.g)(y && null != h ? h : []),
+            T = (0, x.g)(y && null != h ? h : []),
             S = l ? C : v,
-            k = y ? m : o,
-            R = (0, x.x)(k, 12),
+            R = y ? m : o,
+            k = (0, f.x)(R, 12),
             L = {};
         if (y && null != T) {
             let { accentColor: e, backgroundColor: i, opacity: l } = T,
                 s = (0, p.xp)(i ?? "", l) ?? "";
             (b && (L.borderColor = i), (L.background = s), (t = e), (n = e));
         }
-        let M = { minWidth: R, color: t, borderColor: n };
+        let M = { minWidth: k, color: t, borderColor: n };
         return (0, i.jsxs)("div", {
             className: r()(S.reaction, S.reactionInner, a, { [S.reactionMe]: b, [S.reactionReadOnly]: g && !E && !_ }),
             style: L,
             children: [
                 (0, i.jsx)(A.A, { emojiId: s.id, emojiName: s.name, size: N, animated: y && s.animated }),
-                (0, i.jsx)("div", { className: S.reactionCount, style: M, children: k }),
+                (0, i.jsx)("div", { className: S.reactionCount, style: M, children: R }),
             ],
         });
     }),
@@ -89,7 +89,7 @@ let _ = l.memo(function (e) {
             ],
         });
     });
-var N = n(792996);
+var N = n(146587);
 function y(e, t) {
     return (null == e && null == t) || e === t;
 }
@@ -114,15 +114,15 @@ class b extends l.PureComponent {
                 channel: g,
                 className: p,
                 reactionClassName: A,
-                useChatFontScaling: x,
-                forceHideReactionCreates: f,
+                useChatFontScaling: f,
+                forceHideReactionCreates: x,
                 remainingReactions: I,
                 combinedReactions: E,
                 visibleReactionsCount: _,
                 showTooltipWhenReadOnly: y,
             } = this.props,
             { disableTransitionAppear: b } = this.state,
-            T = x ? C : v;
+            T = f ? C : v;
         return _ > 0
             ? (0, i.jsxs)(a.F, {
                   component: "div",
@@ -139,7 +139,7 @@ class b extends l.PureComponent {
                           isLurking: l,
                           isPendingMember: s,
                           isForumToolbar: u,
-                          useChatFontScaling: x,
+                          useChatFontScaling: f,
                           className: A,
                           showTooltipWhenReadOnly: y,
                       }),
@@ -157,8 +157,8 @@ class b extends l.PureComponent {
                               }),
                           }),
                       !t &&
-                          !f &&
-                          (0, i.jsx)(m.t, { message: e, channel: g, useChatFontScaling: x, className: T.forceShow }),
+                          !x &&
+                          (0, i.jsx)(m.t, { message: e, channel: g, useChatFontScaling: f, className: T.forceShow }),
                   ],
               })
             : null;

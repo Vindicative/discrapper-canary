@@ -8,9 +8,9 @@ var i = s(477900),
     d = s(975571),
     m = s(417404),
     u = s(52093),
-    x = s(221596),
+    x = s(577090),
     g = s(652215),
-    h = s(792996),
+    h = s(146587),
     f = s(475169);
 function j(e) {
     let { gameTitle: t, showConfirmationWindow: s } = e,

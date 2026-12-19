@@ -1,14 +1,15 @@
 var i = n(158390),
     r = n(439372),
     a = n(734057),
-    s = n(218461),
+    s = n(217366),
     l = n(309010),
     o = n(661191),
     d = n(181041),
-    c = n(828488),
-    u = n(856896),
-    _ = n(575279);
-class E extends r.A {
+    u = n(828488),
+    c = n(461207),
+    _ = n(856896),
+    E = n(575279);
+class f extends r.A {
     visibleTopMessageId = null;
     backoffStateByChannel = new Map();
     actions = {
@@ -20,7 +21,7 @@ class E extends r.A {
                 n = l.Ay.getChannelId();
             if (null == n) return;
             let i = a.A.getChannel(n)?.guild_id;
-            if (null == i || !(0, c.Lc)(i, "visible_messages")) return;
+            if (null == i || !(0, u.Lc)(i, "visible_messages")) return;
             let r = this.visibleTopMessageId !== t;
             ((this.visibleTopMessageId = t ?? null),
                 this.isBackoffPending(n) ||
@@ -41,11 +42,11 @@ class E extends r.A {
         LOGOUT: () => this.reset(),
     };
     fetchForViewport(e, t, n) {
-        let i = d.A.getChannelConversations(e),
+        let i = h(e),
             r = this.hasMoreConversations(e, "before"),
             a = this.hasMoreConversations(e, "after");
         if (null == i || (0 === i.length && a))
-            return void (0, u.WF)({
+            return void (0, _.WF)({
                 channelId: e,
                 guildId: t,
                 direction: null == this.visibleTopMessageId ? "before" : "around",
@@ -57,23 +58,23 @@ class E extends r.A {
         if (null == l || null == i || 0 === i.length) return;
         let o = null == this.visibleTopMessageId;
         if (this.isAnchorOutsideBuffer(i, l) && (!o || n))
-            return void (0, u.WF)({ channelId: e, guildId: t, direction: "around", anchor: l, limit: 25, isJump: !0 });
+            return void (0, _.WF)({ channelId: e, guildId: t, direction: "around", anchor: l, limit: 25, isJump: !0 });
         if (o) {
-            a && (0, u.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
+            a && (0, _.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
             return;
         }
-        let { above: c, below: _ } = this.countBuffer(e, l);
-        c < 10 && _ < 10 && r && a
-            ? (0, u.WF)({ channelId: e, guildId: t, direction: "around", anchor: l, limit: 25 })
-            : c < 10 && r
-              ? (0, u.WF)({ channelId: e, guildId: t, direction: "before", anchor: i[0].id, limit: 25 })
-              : _ < 10 &&
+        let { above: d, below: u } = this.countBuffer(e, l);
+        d < 10 && u < 10 && r && a
+            ? (0, _.WF)({ channelId: e, guildId: t, direction: "around", anchor: l, limit: 25 })
+            : d < 10 && r
+              ? (0, _.WF)({ channelId: e, guildId: t, direction: "before", anchor: i[0].id, limit: 25 })
+              : u < 10 &&
                 a &&
-                (0, u.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
+                (0, _.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
     }
     hasMoreConversations(e, t) {
         let n = d.A.getEdgeMarker(e, t);
-        return "before" === t ? null == n : null == n || Date.now() - n > _.sE;
+        return "before" === t ? null == n : null == n || Date.now() - n > E.sE;
     }
     isBackoffPending(e) {
         return this.backoffStateByChannel.get(e)?.backoff.pending ?? !1;
@@ -97,7 +98,7 @@ class E extends r.A {
     retryAfterBackoff(e) {
         if (l.Ay.getChannelId() !== e) return;
         let t = a.A.getChannel(e)?.guild_id;
-        null != t && (0, c.Lc)(t, "backoff_retry") && this.fetchForViewport(e, t, !0);
+        null != t && (0, u.Lc)(t, "backoff_retry") && this.fetchForViewport(e, t, !0);
     }
     reset() {
         for (let { backoff: e } of ((this.visibleTopMessageId = null), this.backoffStateByChannel.values())) e.cancel();
@@ -109,7 +110,7 @@ class E extends r.A {
         return 0 > o.default.compare(t, n.startMessageId) || o.default.compare(t, i.endMessageId) > 0;
     }
     countBuffer(e, t) {
-        let n = d.A.getChannelConversations(e);
+        let n = h(e);
         if (null == n) return { above: 0, below: 0 };
         let i = 0,
             r = 0;
@@ -120,5 +121,14 @@ class E extends r.A {
         return { above: i, below: r };
     }
 }
-let A = new E();
+let A = new f();
+function h(e) {
+    let t = d.A.getConversationIds(e);
+    return null == t
+        ? null
+        : t.flatMap((e) => {
+              let t = c.A.getConversation(e);
+              return null == t ? [] : [t];
+          });
+}
 n.d(t, {}, { A: A });

@@ -6,7 +6,7 @@ var l = n(477900),
     o = n(981036),
     u = n(202475),
     c = n(682689),
-    d = n(792996),
+    d = n(146587),
     m = n(338039);
 n.d(
     t,
@@ -18,34 +18,34 @@ n.d(
                     layout: n,
                     renderStepBody: p,
                     renderLeftColumn: h,
-                    renderRightColumn: C,
-                    renderBottomContent: f,
-                    primaryCTAButtonProps: E,
-                    onBackClick: S,
+                    renderRightColumn: f,
+                    renderBottomContent: C,
+                    primaryCTAButtonProps: g,
+                    onBackClick: E,
                 } = e,
-                { hasPaymentSources: g } = (0, u.j)(),
+                { hasPaymentSources: S } = (0, u.j)(),
                 { isExpressCheckoutEnabled: I } = (0, c.t4)((e) => ({
                     isExpressCheckoutEnabled: e.getIsExpressCheckoutEnabled(),
                 })),
-                y = g || I ? r.pn.REVIEW : r.pn.ADD_PAYMENT_STEPS,
+                y = S || I ? r.pn.REVIEW : r.pn.ADD_PAYMENT_STEPS,
                 A = i.useCallback(() => t(y), [t, y]),
-                P = i.useMemo(
+                v = i.useMemo(
                     () =>
                         n === s.X.CUSTOM_STEP_BODY
                             ? p()
                             : (0, l.jsxs)(l.Fragment, {
                                   children: [
-                                      (0, l.jsxs)("div", { className: m.D, children: [h(), C()] }),
-                                      null != f && f(),
+                                      (0, l.jsxs)("div", { className: m.D, children: [h(), f()] }),
+                                      null != C && C(),
                                   ],
                               }),
-                    [n, p, h, C, f],
+                    [n, p, h, f, C],
                 ),
-                v = i.useMemo(() => ({ ...E, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [E, A]);
+                P = i.useMemo(() => ({ ...g, onClick: A, text: d.intl.string(d.t.XiOHRX) }), [g, A]);
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(a.dZ, { children: P }),
-                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: S, primaryCTAButtonProps: v }) }),
+                    (0, l.jsx)(a.dZ, { children: v }),
+                    (0, l.jsx)(a.UX, { children: (0, l.jsx)(o.cy, { onBackClick: E, primaryCTAButtonProps: P }) }),
                 ],
             });
         },

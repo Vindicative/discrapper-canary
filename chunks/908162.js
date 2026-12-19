@@ -7,15 +7,15 @@ var r = n(192308),
     l = n(793574),
     o = n(778705),
     d = n(404885),
-    c = n(287809),
-    u = n(19191),
-    _ = n(448645),
+    u = n(287809),
+    c = n(875112),
+    _ = n(927578),
     E = n(620632),
-    A = n(669815),
-    f = n(295405),
+    f = n(669815),
+    A = n(295405),
     h = n(652215),
     I = n(869968),
-    p = n(739053);
+    p = n(694080);
 class m extends s.A {
     _premiumPaymentModalCloseResolve = null;
     _premiumPaymentModalCloseReject = null;
@@ -51,20 +51,20 @@ class m extends s.A {
         });
     }
     _maybeFetchPremiumOffer = async () => {
-        let e = c.default.getCurrentUser();
+        let e = u.default.getCurrentUser();
         if (null != e && e.verified) {
-            let t = (u.A.canFractionalPremiumUserUseOffer() || !(0, _.TW)(e)) && !u.A.isFetchingOffer();
+            let t = (c.A.canFractionalPremiumUserUseOffer() || !(0, _.TW)(e)) && !c.A.isFetchingOffer();
             await (0, p._D)("PremiumManager", t);
         }
         a.h.dispatch({ type: "PREMIUM_MARKETING_DATA_READY" });
     };
     _handlePaymentSourceChange = () => {
-        !(0, _.TW)(c.default.getCurrentUser()) &&
-            Object.keys(u.A.getState().userDiscountOffers).length > 0 &&
+        !(0, _.TW)(u.default.getCurrentUser()) &&
+            Object.keys(c.A.getState().userDiscountOffers).length > 0 &&
             (0, p._D)("UserOfferStore", !0);
     };
     _maybeFetchCheckoutRecovery = async () => {
-        let e = c.default.getCurrentUser();
+        let e = u.default.getCurrentUser();
         null != e &&
             e.verified &&
             !(0, _.TW)(e) &&
@@ -74,7 +74,7 @@ class m extends s.A {
                     a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH" });
                     let { body: e } = await E.Bo.get({ url: h.Rsh.CHECKOUT_RECOVERY, rejectWithError: !0 }),
                         t = e?.is_eligible === !0;
-                    (t && !f.A.hasFetchedPaymentSources && (await (0, A.$o)()),
+                    (t && !A.A.hasFetchedPaymentSources && (await (0, f.$o)()),
                         a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH_SUCCESS", isTargeted: t }));
                 } catch (e) {
                     a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH_FAILURE" });

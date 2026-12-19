@@ -1,4 +1,4 @@
-(i.d(t, { default: () => e5 }), i(938796));
+(i.d(t, { default: () => e9 }), i(938796));
 var n = i(477900),
     l = i(582128),
     a = i(284009),
@@ -10,7 +10,7 @@ var n = i(477900),
     c = i(665260),
     g = i(855986),
     h = i(646514),
-    p = i(189213),
+    p = i(404938),
     A = i(695366),
     m = i(834730),
     v = i(683438),
@@ -21,7 +21,7 @@ var n = i(477900),
     f = i(939249),
     E = i(625903),
     b = i(847374),
-    C = i(574332),
+    C = i(287912),
     _ = i(681579),
     T = i(475743),
     M = i(793574),
@@ -88,7 +88,7 @@ var el = i(21599),
     ed = i(545442),
     eu = i(890497),
     ec = i(143129),
-    eg = i(792996),
+    eg = i(146587),
     eh = i(372996);
 let ep = Z.Ay.getMaxUsesOptions;
 function eA(e) {
@@ -250,7 +250,7 @@ var ev = i(312556),
     eS = i(935154),
     ef = i(778712),
     eE = i(97808),
-    eb = i(821609),
+    eb = i(43990),
     eC = i(774300),
     e_ = i(566903),
     eT = i(714114),
@@ -555,8 +555,8 @@ let e$ = l.memo(
 var eZ = i(172799),
     eJ = i(746080),
     eX = i(440155);
-let { INVITE_OPTIONS_FOREVER: e0, INVITE_OPTIONS_7_DAYS: e1, INVITE_OPTIONS_UNLIMITED: e3 } = Z.Ay;
-class e2 extends l.PureComponent {
+let { INVITE_OPTIONS_FOREVER: e0, INVITE_OPTIONS_7_DAYS: e1, INVITE_OPTIONS_UNLIMITED: e4 } = Z.Ay;
+class e3 extends l.PureComponent {
     _scroller = null;
     _headerId = o().uniqueId();
     static defaultProps = { analyticsLocation: ee.ThZ.GUILD_CREATE_INVITE_SUGGESTION, defaultMaxAge: e1.value };
@@ -848,7 +848,7 @@ class e2 extends l.PureComponent {
         if (null == i) return null;
         let l = 0 === t ? eg.intl.string(eg.t.y29JXs) : eg.intl.string(eg.t.Sd8Ixw),
             a = this.getSectionVisibility(t);
-        return (0, n.jsx)(e4, {
+        return (0, n.jsx)(e2, {
             section: t,
             heading: l,
             isOpen: a,
@@ -966,7 +966,7 @@ class e2 extends l.PureComponent {
         }
     }
 }
-function e4(e) {
+function e2(e) {
     let { section: t, heading: i, isOpen: l, onToggleVisibility: a } = e;
     return (0, n.jsxs)(f.D, {
         style: {
@@ -983,7 +983,7 @@ function e4(e) {
         ],
     });
 }
-function e9(e) {
+function e8(e) {
     let t,
         i,
         {
@@ -1112,7 +1112,7 @@ function e9(e) {
             maxAgeOptions: O,
             maxAge: ev ?? G ?? et,
             savedMaxAge: ev === e0.value ? (G ?? e1.value) : e0.value,
-            maxUses: null != ex && 0 !== ex ? ex : e3.value,
+            maxUses: null != ex && 0 !== ex ? ex : e4.value,
             temporary: eI ?? !1,
             networkError: void 0,
             showVanityURL: ef,
@@ -1215,7 +1215,7 @@ function e9(e) {
         }, [eQ, eW, eY, ef]),
         (0, n.jsx)(N.f5, {
             value: y,
-            children: (0, n.jsx)(e2, {
+            children: (0, n.jsx)(e3, {
                 ref: I,
                 canCreateInvites: ea,
                 noInvitesAvailable: ed,
@@ -1254,6 +1254,6 @@ function e9(e) {
         })
     );
 }
-function e5(e) {
-    return (0, n.jsx)(e9, { ...e });
+function e9(e) {
+    return (0, n.jsx)(e8, { ...e });
 }

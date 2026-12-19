@@ -6,38 +6,38 @@ var i = n(477900),
     l = n(615300),
     o = n(855986),
     d = n(646514),
-    c = n(628274),
-    u = n(590251),
+    u = n(628274),
+    c = n(590251),
     _ = n(866665),
     E = n(32880),
-    A = n(587895),
-    f = n(764359),
+    f = n(587895),
+    A = n(764359),
     h = n(976860),
     I = n(659096),
     p = n(966846),
     m = n(674378),
     g = n(505806),
     T = n(652215),
-    S = n(792996),
+    S = n(146587),
     N = n(627745);
 let C = {
     [T.WTw.INSTALLING]: {
-        [f.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["p+2sE+"], { name: e }),
-        [f.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["/0NgPI"], { name: e, timeRemaining: t }),
-        [f.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.ZIwMzr, { name: e, timeRemaining: t }),
-        [f.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t["3IQDUi"], { name: e, timeRemaining: t }),
+        [A.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["p+2sE+"], { name: e }),
+        [A.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["/0NgPI"], { name: e, timeRemaining: t }),
+        [A.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.ZIwMzr, { name: e, timeRemaining: t }),
+        [A.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t["3IQDUi"], { name: e, timeRemaining: t }),
     },
     [T.WTw.UPDATING]: {
-        [f.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["6F9QzC"], { name: e }),
-        [f.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["2OVgVq"], { name: e, timeRemaining: t }),
-        [f.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.mgQg1L, { name: e, timeRemaining: t }),
-        [f.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t.aTdq44, { name: e, timeRemaining: t }),
+        [A.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["6F9QzC"], { name: e }),
+        [A.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["2OVgVq"], { name: e, timeRemaining: t }),
+        [A.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.mgQg1L, { name: e, timeRemaining: t }),
+        [A.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t.aTdq44, { name: e, timeRemaining: t }),
     },
     [T.WTw.REPAIRING]: {
-        [f.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["p+2sE+"], { name: e }),
-        [f.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["/0NgPI"], { name: e, timeRemaining: t }),
-        [f.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.ZIwMzr, { name: e, timeRemaining: t }),
-        [f.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t["3IQDUi"], { name: e, timeRemaining: t }),
+        [A.pJ.NONE]: (e, t) => S.intl.formatToPlainString(S.t["p+2sE+"], { name: e }),
+        [A.pJ.SECONDS]: (e, t) => S.intl.formatToPlainString(S.t["/0NgPI"], { name: e, timeRemaining: t }),
+        [A.pJ.MINUTES]: (e, t) => S.intl.formatToPlainString(S.t.ZIwMzr, { name: e, timeRemaining: t }),
+        [A.pJ.HOURS]: (e, t) => S.intl.formatToPlainString(S.t["3IQDUi"], { name: e, timeRemaining: t }),
     },
 };
 class O extends r.PureComponent {
@@ -47,11 +47,11 @@ class O extends r.PureComponent {
         if (null == a || null == s || null == r) return null;
         let o = (e[e.length - 1] / t) * 1e3,
             d = 0 !== o ? Math.max(1, (s - a) / o) : null,
-            c = C[l],
-            u = null != c ? Object.keys(c) : [],
-            { unit: _, time: E } = (0, f.$l)(null != d ? d / 60 : null, u);
-        if (null != c && null != _) {
-            let e = c[_];
+            u = C[l],
+            c = null != u ? Object.keys(u) : [],
+            { unit: _, time: E } = (0, A.$l)(null != d ? d / 60 : null, c);
+        if (null != u && null != _) {
+            let e = u[_];
             return null != e ? e(i.name, E) : null;
         }
         return null;
@@ -75,7 +75,7 @@ class O extends r.PureComponent {
     }
 }
 class R extends r.PureComponent {
-    static defaultProps = { strokeSize: u.a.StrokeSizes.MEDIUM };
+    static defaultProps = { strokeSize: c.a.StrokeSizes.MEDIUM };
     state = { animationScale: new l.A.Value(0) };
     componentWillAppear(e) {
         (this.state.animationScale.setValue(1), e());
@@ -107,7 +107,7 @@ class R extends r.PureComponent {
                 position: "right",
                 "aria-label": !1,
                 children: (0, i.jsx)("div", {
-                    children: (0, i.jsx)(u.a, {
+                    children: (0, i.jsx)(c.a, {
                         percent: e,
                         colorOverride: t ? d.A.unsafe_rawColors.PRIMARY_500.css : null,
                         children: (0, i.jsx)(E.DownloadIcon, { size: "md", color: "currentColor", className: N.k }),
@@ -117,30 +117,30 @@ class R extends r.PureComponent {
         });
     }
 }
-function L(e, t) {
+function y(e, t) {
     return e.reduce((e, n) => {
         let { applicationId: i, branchId: r } = n,
             a = t.getState(i, r);
         return (null != a && e.push(a), e);
     }, []);
 }
-let y = o.Ay.connectStores([p.A, I.A, A.A], () => {
+let L = o.Ay.connectStores([p.A, I.A, f.A], () => {
     let e = p.A.activeItems,
-        t = L(e, I.A),
+        t = y(e, I.A),
         { total: n, progress: i } = m.zY(t);
     return {
         percent: m.uA(i, n),
         isPaused: p.A.paused,
-        firstApplication: e.length > 0 ? A.A.getApplication(e[0].applicationId) : null,
+        firstApplication: e.length > 0 ? f.A.getApplication(e[0].applicationId) : null,
         firstState: t.length > 0 ? t[0] : null,
     };
 })(function (e) {
     let { determineOwnVisibility: t = !0, ...n } = e;
     return t
-        ? (0, i.jsx)(c.F, {
+        ? (0, i.jsx)(u.F, {
               component: r.Fragment,
               children: n.percent > 0 && n.percent < 100 ? (0, i.jsx)(R, { ...n }) : null,
           })
         : (0, i.jsx)(R, { ...n });
 });
-n.d(t, {}, { A: y, v: L });
+n.d(t, {}, { A: L, v: y });

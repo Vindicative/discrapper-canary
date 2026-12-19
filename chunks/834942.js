@@ -6,11 +6,11 @@ var i = n(665260),
     l = n(661191),
     o = n(696451),
     d = n(317525),
-    c = n(71393),
-    u = n(287809),
+    u = n(71393),
+    c = n(287809),
     _ = n(652215),
     E = n(340837);
-let A = {
+let f = {
         notClaimed: !1,
         notEmailVerified: !1,
         notPhoneVerified: !1,
@@ -19,16 +19,16 @@ let A = {
         missingVerificationRole: !1,
         canChat: !0,
     },
-    f = new Set(),
+    A = new Set(),
     h = {};
 function I(e) {
     let t, n;
-    (p(e), f.add(e));
-    let r = c.A.getGuild(e),
-        l = u.default.getCurrentUser(),
-        A = null != r && r.verificationLevel !== _.PvD.NONE,
+    (p(e), A.add(e));
+    let r = u.A.getGuild(e),
+        l = c.default.getCurrentUser(),
+        f = null != r && r.verificationLevel !== _.PvD.NONE,
         I = null != r && null != r.verificationRoleId;
-    if (null == r || null == l || (!A && !I) || (0, s.bM)(r, l)) return;
+    if (null == r || null == l || (!f && !I) || (0, s.bM)(r, l)) return;
     let m = o.Ay.getMember(r.id, l.id);
     if (null != m && (0, i.Lt)(m.flags ?? 0, E.D.BYPASSES_VERIFICATION)) return;
     let g = !1;
@@ -39,8 +39,8 @@ function I(e) {
         C = !1,
         O = !1,
         R = 0,
-        L = 0;
-    if (A && !l.isPhoneVerified()) {
+        y = 0;
+    if (f && !l.isPhoneVerified()) {
         let e = !1;
         if (null != m) {
             let t = new Set();
@@ -55,19 +55,19 @@ function I(e) {
         }
         !e &&
             ((R = +l.createdAt + 6e4 * _.$8o.ACCOUNT_AGE - Date.now()),
-            (L = +r.joinedAt + 6e4 * _.$8o.MEMBER_AGE - Date.now()),
+            (y = +r.joinedAt + 6e4 * _.$8o.MEMBER_AGE - Date.now()),
             (T = r.verificationLevel >= _.PvD.LOW && !l.isClaimed()),
             l.isStaff() ||
                 ((S = r.verificationLevel >= _.PvD.LOW && !l.verified),
                 (N = r.verificationLevel >= _.PvD.VERY_HIGH),
                 (C = r.verificationLevel >= _.PvD.MEDIUM && R > 0),
-                (O = r.verificationLevel >= _.PvD.HIGH && L > 0)));
+                (O = r.verificationLevel >= _.PvD.HIGH && y > 0)));
     }
-    let y = [];
-    (O && y.push(L),
-        C && y.push(R),
-        y.length > 0 &&
-            (n = setTimeout(() => a.h.dispatch({ type: "GUILD_VERIFICATION_CHECK", guildId: e }), Math.max(...y))),
+    let L = [];
+    (O && L.push(y),
+        C && L.push(R),
+        L.length > 0 &&
+            (n = setTimeout(() => a.h.dispatch({ type: "GUILD_VERIFICATION_CHECK", guildId: e }), Math.max(...L))),
         (h[e] = {
             notClaimed: T,
             notEmailVerified: S,
@@ -78,7 +78,7 @@ function I(e) {
             verificationRole: t,
             canChat: !(T || S || N || C || O || g),
             accountDeadline: new Date(Date.now() + R),
-            memberDeadline: new Date(Date.now() + L),
+            memberDeadline: new Date(Date.now() + y),
             timeoutRef: n,
         }));
 }
@@ -87,15 +87,15 @@ function p(e) {
     (null != t && clearTimeout(t.timeoutRef), delete h[e]);
 }
 function m(e) {
-    (f.delete(e.guild.id), I(e.guild.id));
+    (A.delete(e.guild.id), I(e.guild.id));
 }
 class g extends r.Ay.Store {
     static displayName = "GuildVerificationStore";
     initialize() {
-        this.waitFor(o.Ay, d.A, c.A, u.default);
+        this.waitFor(o.Ay, d.A, u.A, c.default);
     }
     getCheck(e) {
-        return null == e ? A : (f.has(e) || I(e), h[e] ?? A);
+        return null == e ? f : (A.has(e) || I(e), h[e] ?? f);
     }
     canChatInGuild(e) {
         return this.getCheck(e).canChat;
@@ -103,13 +103,13 @@ class g extends r.Ay.Store {
 }
 let T = new g(a.h, {
     CONNECTION_OPEN: function () {
-        for (let e in (f.clear(), h)) p(e);
+        for (let e in (A.clear(), h)) p(e);
     },
     CONNECTION_CLOSED: function () {
         l.default.keys(h).forEach(p);
     },
     CURRENT_USER_UPDATE: function () {
-        f.clear();
+        A.clear();
     },
     GUILD_CREATE: m,
     GUILD_UPDATE: m,
@@ -119,8 +119,8 @@ let T = new g(a.h, {
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
-        if (n.id !== u.default.getCurrentUser()?.id) return !1;
-        (f.delete(t), I(t));
+        if (n.id !== c.default.getCurrentUser()?.id) return !1;
+        (A.delete(t), I(t));
     },
     GUILD_VERIFICATION_CHECK: function (e) {
         let { guildId: t } = e;

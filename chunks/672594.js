@@ -1,47 +1,48 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(462180),
+    l = n(582128),
+    s = n(462180),
     r = n(602034),
-    a = n(683438),
-    o = n(850992),
+    o = n(683438),
+    a = n(850992),
     c = n(151271);
 n(732139);
 var u = n(650583),
-    d = n(792996);
-let m = s.memo(function (e) {
+    d = n(146587);
+let m = l.memo(function (e) {
     let {
             emojiListRef: t,
             gridNavigatorId: n,
             onKeyDown: m,
             onFocus: f,
-            autoFocus: E,
-            defaultSearchPlaceholder: I,
-            ref: h,
+            autoFocus: g,
+            defaultSearchPlaceholder: h,
+            activeDescendant: E,
+            ref: p,
         } = e,
-        g = s.useRef(null),
+        I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [p, _, N] = o.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], l.x),
-        C = s.useCallback(
+        [y, x, S] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        j = l.useCallback(
             (e) => {
-                (o.Om.setActiveCategoryIndex("" === e ? 0 : -1),
-                    o.Om.setInspectedExpressionPosition(0, 0),
-                    o.Om.setSearchPlaceholder(null),
+                (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
+                    a.Om.setInspectedExpressionPosition(0, 0),
+                    a.Om.setSearchPlaceholder(null),
                     (0, c.Ri)(e),
                     t.current?.scrollTo(0));
             },
             [t],
         ),
-        y = s.useCallback(() => {
-            C("");
-        }, [C]);
+        C = l.useCallback(() => {
+            j("");
+        }, [j]);
     return (
-        s.useImperativeHandle(h, () => ({ focus: () => g.current?.focus() })),
-        (0, i.jsx)(a.I, {
-            autoFocus: E,
+        l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
+        (0, i.jsx)(o.I, {
+            autoFocus: g,
             query: A,
-            ref: g,
-            placeholder: _ ?? I,
-            onClear: y,
+            ref: I,
+            placeholder: x ?? h,
+            onClear: C,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -53,15 +54,19 @@ let m = s.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: C,
+            onChange: j,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
-                "aria-haspopup": "grid",
+                "aria-haspopup": null != E ? "listbox" : "grid",
                 "aria-autocomplete": "list",
-                "aria-controls": n,
+                "aria-controls": null != E ? (E.controlsId ?? void 0) : n,
                 "aria-expanded": !0,
-                ...(N ? { "aria-activedescendant": (0, r.Aq)(n, p.columnIndex, p.rowIndex) } : void 0),
+                ...(null != E
+                    ? { "aria-activedescendant": E.id ?? void 0 }
+                    : S
+                      ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
+                      : void 0),
             },
         })
     );

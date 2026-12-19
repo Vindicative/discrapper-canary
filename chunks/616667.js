@@ -103,14 +103,14 @@ function A(e) {
 }
 var y = n(335144),
     v = n(8062),
-    E = n(652215);
+    x = n(652215);
 function w(e) {
     let { appContext: t } = e,
         n = v.a[t],
         l = (0, y.A)(n),
         s = i.useMemo(
             () =>
-                t === E.BRT.APP
+                t === x.BRT.APP
                     ? { top: l ?? "var(--custom-app-top-bar-height)", bottom: 132 }
                     : null != l
                       ? { top: l }

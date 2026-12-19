@@ -1,4 +1,4 @@
-(n.d(t, { kF: () => C, Oc: () => O, GY: () => L, M$: () => y, Fv: () => R }), n(667532));
+(n.d(t, { kF: () => C, Oc: () => O, GY: () => y, M$: () => L, Fv: () => R }), n(667532));
 var i = n(310953),
     r = n(473529),
     a = n(335934),
@@ -6,24 +6,24 @@ var i = n(310953),
     l = n(157550),
     o = n(366811),
     d = n(253932),
-    c = n(189081),
-    u = n(839067),
+    u = n(189081),
+    c = n(839067),
     _ = n(645959),
     E = n(403362),
-    A = n(265422),
-    f = n(652215),
+    f = n(265422),
+    A = n(652215),
     h = n(746080);
 let I = () => {
     let e = s.A.getMessageRequestsCount() > 0 || l.A.getSpamChannelsCount() > 0;
     return [
-        f.BVt.FRIENDS,
-        (0, a.HF)("navigateToChannel") ? f.BVt.ICYMI : null,
-        c.A.hasLibraryApplication() && !d.l_.getSetting() ? f.BVt.APPLICATION_LIBRARY : null,
-        e ? f.BVt.MESSAGE_REQUESTS : null,
-        f.BVt.APPLICATION_STORE,
-        f.BVt.COLLECTIBLES_SHOP,
-        d.dm.getSetting() ? f.BVt.FAMILY_CENTER : null,
-        f.BVt.QUEST_HOME,
+        A.BVt.FRIENDS,
+        (0, a.HF)("navigateToChannel") ? A.BVt.ICYMI : null,
+        u.A.hasLibraryApplication() && !d.l_.getSetting() ? A.BVt.APPLICATION_LIBRARY : null,
+        e ? A.BVt.MESSAGE_REQUESTS : null,
+        A.BVt.APPLICATION_STORE,
+        A.BVt.COLLECTIBLES_SHOP,
+        d.dm.getSetting() ? A.BVt.FAMILY_CENTER : null,
+        A.BVt.QUEST_HOME,
     ].filter(E.Vq);
 };
 function p() {
@@ -39,11 +39,11 @@ function p() {
                     (null == i ? ((t = r ?? a), I().findIndex((e) => t.startsWith(e))) : null != i ? l.indexOf(i) : 0) +
                     e;
             d >= l.length ? (d = 0) : d < 0 && (d = l.length - 1);
-            let c = l[d];
-            if (I().includes(c)) {
+            let u = l[d];
+            if (I().includes(u)) {
                 let e;
-                ((e = u.A.getCurrentRoute()), c === f.BVt.APPLICATION_STORE && null != e ? (0, A.a)(e) : (0, A.a)(c));
-            } else ((n = f.ME), (0, A.i)(n, c));
+                ((e = c.A.getCurrentRoute()), u === A.BVt.APPLICATION_STORE && null != e ? (0, f.a)(e) : (0, f.a)(u));
+            } else ((n = A.ME), (0, f.i)(n, u));
         })(e);
     else {
         var n, a, s;
@@ -54,7 +54,7 @@ function p() {
             (n = (null != l ? d.indexOf(l) : -1) + e),
             (a = d.length),
             (s = d[n < 0 ? a - 1 : n >= a ? 0 : n]),
-            (0, A.i)(t, s));
+            (0, f.i)(t, s));
     }
 }
 var m = n(963169),
@@ -69,20 +69,20 @@ let C = { binds: ["alt+down"], comboKeysBindGlobal: !0, action: () => (p(), !1) 
         comboKeysBindGlobal: !0,
         action() {
             let e;
-            if (null != S.A.getGuildId()) e = f.ME;
+            if (null != S.A.getGuildId()) e = A.ME;
             else {
                 let t = S.A.getLastSelectedGuildId();
-                null != t && ((e = t), (0, A.i)(t, T.Ay.getChannelId(t)));
+                null != t && ((e = t), (0, f.i)(t, T.Ay.getChannelId(t)));
             }
             return (null != e && (0, g.u)(e), !1);
         },
     },
-    L = {
+    y = {
         binds: (0, N.cX)() || (0, N.Sn)() ? ["mod+["] : ["alt+left"],
         comboKeysBindGlobal: !0,
         action: () => ((0, m.OE)("keybind"), !1),
     },
-    y = {
+    L = {
         binds: (0, N.cX)() || (0, N.Sn)() ? ["mod+]"] : ["alt+right"],
         comboKeysBindGlobal: !0,
         action: () => ((0, m.Qb)("keybind"), !1),

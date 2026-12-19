@@ -5,18 +5,18 @@ var i = n(477900),
     l = n(477782),
     o = n(858899),
     d = n(241326),
-    c = n(583650),
-    u = n(100392),
+    u = n(583650),
+    c = n(100392),
     _ = n(102609),
     E = n(386976),
-    A = n(32523),
-    f = n(769054),
+    f = n(32523),
+    A = n(769054),
     h = n(957565),
     I = n(96919),
-    p = n(792996);
+    p = n(146587);
 function m(e) {
     let { id: t, experiment: n, currentBucket: r, system: a } = e,
-        s = (0, f.h)(n);
+        s = (0, A.h)(n);
     return (0, i.jsxs)(
         l.Dr,
         {
@@ -43,7 +43,7 @@ function m(e) {
                                 id: "copy-link",
                                 label: "Copy Link",
                                 action: () => {
-                                    let e = (0, u.yA)(t);
+                                    let e = (0, c.yA)(t);
                                     (0, h.C)(e, () => {
                                         (0, o.P0)({ text: "Copied experiment link", variant: "success" });
                                     });
@@ -69,7 +69,7 @@ n.d(
     {},
     {
         A: function () {
-            let { experiments: e, overridesInfo: t } = (0, A.hI)(),
+            let { experiments: e, overridesInfo: t } = (0, f.hI)(),
                 { experiments: n, overridesInfo: a } = (0, E.op)(),
                 o = r.useMemo(() => {
                     let i = { ...e, ...n },
@@ -79,10 +79,10 @@ n.d(
                         return { id: t, experiment: n, currentBucket: r[t], system: n.system };
                     });
                 }, [e, t, n, a]),
-                [d, u] = r.useState(""),
-                [_, f] = r.useState([]);
+                [d, c] = r.useState(""),
+                [_, A] = r.useState([]);
             r.useEffect(() => {
-                0 === d.trim().length ? f(o) : f(o.filter((e) => s()(d, e.experiment.title.toLowerCase())));
+                0 === d.trim().length ? A(o) : A(o.filter((e) => s()(d, e.experiment.title.toLowerCase())));
             }, [o, d]);
             let h = r.useMemo(
                     () =>
@@ -107,10 +107,10 @@ n.d(
                     {
                         id: "experiments-search",
                         control: (e, t) =>
-                            (0, i.jsx)(c.V, {
+                            (0, i.jsx)(u.V, {
                                 ...e,
                                 query: d,
-                                onChange: u,
+                                onChange: c,
                                 ref: t,
                                 placeholder: p.intl.string(p.t["5h0QOP"]),
                             }),

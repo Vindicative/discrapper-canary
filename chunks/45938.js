@@ -4,23 +4,24 @@ var i,
     a = n(607399),
     s = n(855986),
     l = n(178253),
-    o = n(491509),
-    d = n(419212),
-    c = n(287809),
-    u = n(129230),
+    o = n(491509);
+n(153626);
+var d = n(419212),
+    u = n(287809),
+    c = n(129230),
     _ = n(403362),
-    E = n(448645),
-    A = n(257120),
-    f = n(371794),
+    E = n(927578),
+    f = n(257120),
+    A = n(371794),
     h = n(652215),
     I = n(682901),
-    p = n(792996);
+    p = n(146587);
 let m = [
-        A.A.escape(window.GLOBAL_ENV.GIFT_CODE_HOST),
-        ...["discordapp.com/gifts", "discord.com/gifts"].map((e) => A.A.escape(e)),
+        f.A.escape(window.GLOBAL_ENV.GIFT_CODE_HOST),
+        ...["discordapp.com/gifts", "discord.com/gifts"].map((e) => f.A.escape(e)),
     ].join("|"),
     g = RegExp(`(?: |^|https?://)(?:${m})/([a-z0-9-]+)`, "gi"),
-    T = [...["discord.com/billing/promotions", "promos.discord.gg"].map((e) => A.A.escape(e))].join("|"),
+    T = [...["discord.com/billing/promotions", "promos.discord.gg"].map((e) => f.A.escape(e))].join("|"),
     S = RegExp(`(?: |^|https?://)(?:${T})(/|(/)?\\?code=)([a-z0-9-]+)`, "gi");
 function N(e, t) {
     return Array(t)
@@ -35,17 +36,18 @@ var R =
     (i[(i.CUSTOM_STYLE = 1)] = "CUSTOM_STYLE"),
     (i[(i.CUSTOM_MESSAGE_EMOJI_SOUNDBOARD = 2)] = "CUSTOM_MESSAGE_EMOJI_SOUNDBOARD"),
     i);
-function L(e, t) {
+function y(e, t) {
     return a.Fr || a.v1 ? 0 : null != e || t ? 2 : 1;
 }
-function y(e) {
+function L(e) {
     return e.replace(/[^A-Za-z0-9]/g, "");
 }
-function D(e, t, n, i, r) {
+function b(e, t, n, i, r) {
     let a = p.intl.format(p.t["5zyz9y"], { onGoToLibrary: r });
-    return null != (n || i ? void 0 : e) ? a : null == t ? null : b(t, c.default.getCurrentUser());
+    return null != (n || i ? void 0 : e) ? a : null == t ? null : D(t, u.default.getCurrentUser());
 }
-function b(e, t) {
+function D(e, t) {
+    if (429 === e.status) return p.intl.string(p.t.GX91jv);
     switch (e.code) {
         case h.t02.INVALID_GIFT_SELF_REDEMPTION:
         case h.t02.INVALID_GIFT_SUBSCRIPTION_SELF_REDEMPTION:
@@ -77,7 +79,7 @@ n.d(
     {},
     {
         AK: function (e, t) {
-            u.default.track(h.HAw.GIFT_CODE_COPIED, { ...(0, o.A)(t, !1, !1), ...e.analyticsData });
+            c.default.track(h.HAw.GIFT_CODE_COPIED, { ...(0, o.A)(t, !1, !1), ...e.analyticsData });
         },
         GM: async function (e) {
             let {
@@ -87,7 +89,7 @@ n.d(
             } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             try {
                 let r = (
-                    await (0, f.aP)({
+                    await (0, A.aP)({
                         url: h.Rsh.GIFT_CODE_RESOLVE(e),
                         query: { with_application: t, with_subscription_plan: n, with_gift_subscription_agreement: i },
                         oldFormErrors: !0,
@@ -95,7 +97,7 @@ n.d(
                     })
                 ).body;
                 return (
-                    u.default.track(
+                    c.default.track(
                         h.HAw.GIFT_CODE_RESOLVED,
                         {
                             resolved: !0,
@@ -111,11 +113,11 @@ n.d(
                     r
                 );
             } catch (t) {
-                throw (u.default.track(h.HAw.GIFT_CODE_RESOLVED, { resolved: !1, gift_code: e }), new l.A(t));
+                throw (c.default.track(h.HAw.GIFT_CODE_RESOLVED, { resolved: !1, gift_code: e }), new l.A(t));
             }
         },
         Ik: function (e) {
-            return 0 !== L(e);
+            return 0 !== y(e);
         },
         Kx: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
@@ -181,11 +183,11 @@ n.d(
             let t;
             if (null == e) return [];
             let n = new Set();
-            for (; null != (t = g.exec(e)) && n.size < 3;) n.add(y(t[1]));
-            for (; null != (t = S.exec(e)) && n.size < 3;) n.add(y(t[t.length - 1]));
+            for (; null != (t = g.exec(e)) && n.size < 3;) n.add(L(t[1]));
+            for (; null != (t = S.exec(e)) && n.size < 3;) n.add(L(t[t.length - 1]));
             return Array.from(n);
         },
-        eN: b,
+        eN: D,
         e_: function (e) {
             let {
                 step: t,
@@ -199,7 +201,7 @@ n.d(
             } = e;
             switch (t) {
                 case h.frR.ERROR:
-                    return D(i, a, s, l, o);
+                    return b(i, a, s, l, o);
                 case h.frR.SUCCESS:
                     if (null != d)
                         return (0, r.YW)(d)
@@ -226,7 +228,7 @@ n.d(
                     return p.intl.formatToPlainString(p.t.l6Ea4Z, { skuName: n.name });
             }
         },
-        lo: L,
+        lo: y,
         n$: function (e, t, n) {
             switch (e) {
                 case h.frR.ERROR:
@@ -246,7 +248,7 @@ n.d(
             return e?.type === h.lAJ.CUSTOM_GIFT && e?.embeds?.length === 1 && e?.embeds[0].type === h.Auw.GIFT;
         },
         tB: R,
-        u1: D,
+        u1: b,
         v3: function (e, t, n) {
             let { error: i, accepted: r, accepting: a, opened: s, isCustomGift: l } = n;
             return null == i && (r || a || null == e)

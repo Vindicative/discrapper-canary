@@ -1,19 +1,21 @@
-n.d(t, { Ni: () => ec, y$: () => eE, t4: () => e_, Q9: () => eu });
+n.d(t, { Ni: () => ef, y$: () => eI, t4: () => eh, Q9: () => eA });
 var i = n(882035),
     r = n(136857),
-    a = n(428865),
-    s = n(315069),
-    l = n(570221),
-    o = n(737291),
-    d = n.n(o),
-    c = n(580630);
-function u(e) {
-    return new (d())(e.amount).dividedBy(10 ** e.exponent).toNumber();
+    a = n(708146),
+    s = n(428865),
+    l = n(315069),
+    o = n(570221),
+    d = n(740286),
+    u = n(737291),
+    c = n.n(u),
+    _ = n(580630);
+function E(e) {
+    return new (c())(e.amount).dividedBy(10 ** e.exponent).toNumber();
 }
-function _(e) {
-    return (0, c.$g)(u(e), e.currency, { convertToMajorUnits: !1 });
+function f(e) {
+    return (0, _.$g)(E(e), e.currency, { convertToMajorUnits: !1 });
 }
-class E extends s.A {
+class A extends l.A {
     id;
     quantity;
     price;
@@ -21,7 +23,7 @@ class E extends s.A {
     addOnPlans;
     discount;
     static createFromServer(e) {
-        return new E({
+        return new A({
             id: e.id,
             quantity: e.quantity,
             price: e.price,
@@ -56,19 +58,19 @@ class E extends s.A {
         return !0;
     }
     getPriceString() {
-        return _(this.total);
+        return f(this.total);
     }
     getRegularPriceString() {
-        return _(this.price);
+        return f(this.price);
     }
     getDiscountedPriceString() {
-        return null != this.discount ? _(this.discount.discounted_price) : null;
+        return null != this.discount ? f(this.discount.discounted_price) : null;
     }
     getAddOnPrice() {
         if (0 === this.addOnPlans.length) return null;
         let { currency: e, exponent: t } = this.addOnPlans[0].price;
         return {
-            majorUnits: u({
+            majorUnits: E({
                 currency: e,
                 exponent: t,
                 amount: this.addOnPlans.reduce((e, t) => e + t.price.amount * t.quantity, 0),
@@ -77,7 +79,7 @@ class E extends s.A {
         };
     }
 }
-class A extends s.A {
+class h extends l.A {
     paymentSources;
     storeCountry;
     allowedCurrencies;
@@ -86,11 +88,11 @@ class A extends s.A {
         let t = e?.checkout_context;
         return null == t
             ? null
-            : new A({
+            : new h({
                   paymentSources: t.payment_sources ?? [],
                   storeCountry: null != t.store_country ? t.store_country.country : null,
                   allowedCurrencies: t.allowed_currencies ?? [],
-                  availablePlans: (t.available_plans ?? []).map(E.createFromServer),
+                  availablePlans: (t.available_plans ?? []).map(A.createFromServer),
               });
     }
     constructor(e) {
@@ -104,7 +106,7 @@ class A extends s.A {
         return this.availablePlans.find((t) => t.matchesItems(e)) ?? null;
     }
 }
-class f extends s.A {
+class I extends l.A {
     subscriptionId;
     subscriptionPreview;
     updateType;
@@ -113,7 +115,7 @@ class f extends s.A {
         var t, n;
         return null == e
             ? null
-            : new f({
+            : new I({
                   subscriptionId: e.subscription_id ?? null,
                   subscriptionPreview:
                       null == (t = e.subscription_preview)
@@ -147,21 +149,25 @@ class f extends s.A {
             (this.resetBillingCycle = e.resetBillingCycle ?? !1));
     }
 }
-var h = n(818348);
-class I extends s.A {
+var p = n(65125),
+    m = n(818348);
+let g = new Set([p.j.PAYMENT_SOURCE_INVALID_BILLING_ADDRESS, p.j.PAYMENT_SOURCE_REQUIRED]);
+class T extends l.A {
     paymentGateway;
     paymentSourceId;
     currency;
+    pricingOption;
     invoicePreview;
     static createFromOrder(e) {
         let t = e.billing_facet;
         return null == t
             ? null
-            : new I({
+            : new T({
                   paymentGateway: t.payment_gateway,
                   paymentSourceId: t.payment_source_id ?? null,
                   currency: t.currency ?? null,
-                  invoicePreview: l.Y.createInvoiceFromOrder(e),
+                  pricingOption: t.pricing_option ?? null,
+                  invoicePreview: o.Y.createInvoiceFromOrder(e),
               });
     }
     constructor(e) {
@@ -169,13 +175,14 @@ class I extends s.A {
             (this.paymentGateway = e.paymentGateway),
             (this.paymentSourceId = e.paymentSourceId ?? null),
             (this.currency = e.currency ?? null),
+            (this.pricingOption = e.pricingOption ?? null),
             (this.invoicePreview = e.invoicePreview ?? null));
     }
     get fiatCurrency() {
-        return this.paymentGateway === h.kM.VIRTUAL_CURRENCY ? null : this.currency;
+        return this.paymentGateway === m.kM.VIRTUAL_CURRENCY ? null : this.currency;
     }
 }
-class p extends s.A {
+class S extends l.A {
     id;
     status;
     revision;
@@ -189,18 +196,18 @@ class p extends s.A {
     createdAt;
     unsatisfiedConstraints;
     static createFromServer(e) {
-        return new p({
+        return new S({
             id: e.id,
             status: e.status,
             revision: e.revision,
             orderLineItems: e.order_line_items,
-            billingFacetRecord: I.createFromOrder(e),
+            billingFacetRecord: T.createFromOrder(e),
             externalGatewayFacet: e.external_gateway_facet ?? null,
             giftingFacet: e.gifting_facet ?? null,
-            checkoutContextRecord: A.createFromOrder(e),
+            checkoutContextRecord: h.createFromOrder(e),
             createdAt: e.created_at,
             unsatisfiedConstraints: e.unsatisfied_constraints ?? [],
-            subscriptionFacet: f.createFromServer(e.subscription_facet),
+            subscriptionFacet: I.createFromServer(e.subscription_facet),
             promotionsFacet: e.promotions_facet ?? null,
         });
     }
@@ -226,121 +233,129 @@ class p extends s.A {
         let e = this.promotionsFacet?.applied_promotions ?? [];
         return e.find((e) => null != e.google_offer_id)?.google_offer_id ?? null;
     }
-    firstUnsatisfiedConstraintReasonCode() {
-        return this.unsatisfiedConstraints.length > 0 ? this.unsatisfiedConstraints[0].reason_code : null;
+    getBlockingConstraint() {
+        return (0, d.VX)(this.status, this.unsatisfiedConstraints);
+    }
+    getBlockingConstraintMessage(e) {
+        let t = this.getBlockingConstraint();
+        return null != t ? (0, d.f$)(t, e) : null;
+    }
+    getMissingPreviewReasonCode() {
+        for (let { reason_code: e } of this.unsatisfiedConstraints) if (g.has(e)) return e;
+        return null;
     }
 }
-var m = n(566980),
-    g = n(424776),
-    T = n(786300);
+var N = n(566980),
+    C = n(371710),
+    O = n(424776),
+    R = n(786300);
 n(205816);
-var S = n(462180);
-function N(e, t) {
-    if ((0, S.x)(e, t)) return !0;
-    if (C(e) && C(t)) {
+var y = n(462180);
+function L(e, t) {
+    if ((0, y.x)(e, t)) return !0;
+    if (b(e) && b(t)) {
         let n = Object.keys(e);
         if (n.length !== Object.keys(t).length) return !1;
-        for (let i of n) if (!Object.hasOwn(t, i) || !(0, S.x)(e[i], t[i])) return !1;
+        for (let i of n) if (!Object.hasOwn(t, i) || !(0, y.x)(e[i], t[i])) return !1;
         return !0;
     }
     return !1;
 }
-function C(e) {
+function b(e) {
     if ("object" != typeof e || null == e) return !1;
     let t = Object.getPrototypeOf(e);
     return t === Object.prototype || null === t;
 }
-var O = n(563020),
-    R = n(826469),
-    L = n(448645),
-    y = n(652215),
-    D = n(682901);
-function b(e, t) {
+var D = n(563020),
+    v = n(826469),
+    P = n(927578),
+    M = n(652215),
+    U = n(682901);
+function w(e, t) {
     return null != e && null != e.checkout_context
         ? e.checkout_context
         : null != t && null != t.checkoutContext
           ? t.checkoutContext
           : null;
 }
-function v(e) {
+function G(e) {
     return null == e
         ? { isPremiumPurchase: !0, isPremiumGroupPurchase: !1 }
-        : { isPremiumPurchase: (0, L.ys)(e), isPremiumGroupPurchase: e === D.gD.PREMIUM_GROUP_MONTH };
+        : { isPremiumPurchase: (0, P.ys)(e), isPremiumGroupPurchase: e === U.gD.PREMIUM_GROUP_MONTH };
 }
-function P(e) {
-    return e.type !== y.hes.TDS_WALLET;
+function x(e) {
+    return e.type !== M.hes.TDS_WALLET;
 }
-function M(e, t) {
+function k(e, t) {
     if (null == e) return null;
     if ("subscription_checkout_invoice_get_request" === e.type) return e;
     let n = t().contextMetadata.loadId;
     return e.params.loadId !== n ? { ...e, params: { loadId: n, ...e.params } } : e;
 }
-var U = n(260273),
-    w = n(219538),
-    G = n(371710),
-    x = n(158317),
-    k = n(740286),
-    F = n(26279);
-let B = { lastOrderUpdateRevision: 0 };
-var V = n(158032),
-    H = n(830382),
-    j = n(708146),
-    W = n(558740),
-    Y = n(792996);
-let K = [y.__0.COMPLETED, y.__0.FAILED, y.__0.CANCELED],
-    $ = {
+var F = n(260273),
+    B = n(219538),
+    V = n(151754),
+    H = n.n(V),
+    j = n(158317),
+    W = n(26279);
+let Y = { lastOrderUpdateRevision: 0 };
+var K = n(158032),
+    $ = n(830382),
+    z = n(558740),
+    X = n(146587);
+let q = [M.__0.COMPLETED, M.__0.FAILED, M.__0.CANCELED],
+    Q = {
         paymentAuthError: null,
         isAwaitingPaymentAuthentication: !1,
         awaitingPaymentId: null,
         paymentAuthWasCancelled: !1,
     };
-var X = n(155718),
-    z = n(202613);
-function q(e) {
+var J = n(128221),
+    Z = n(155718),
+    ee = n(202613);
+function et(e) {
     return null == e ? null : e.taxInclusive ? e.total : e.total - e.tax;
 }
-function Q(e) {
+function en(e) {
     let { checkoutInvoicePreview: t, renewalInvoicePreview: n } = e,
-        i = q(t),
-        r = q(n);
+        i = et(t),
+        r = et(n);
     return 0 === i && null != r ? { subtotal: r, total: n?.total ?? null } : { subtotal: i, total: t?.total ?? null };
 }
-var J = n(442467),
-    Z = n(120700),
-    ee = n(379912),
-    et = n(705822),
-    en = n(811315),
-    ei = n.n(en),
-    er = n(800471),
-    ea = n(600534),
-    es = n(113457),
-    el = n(742655),
-    eo = n(998312),
-    ed = n(860841);
-let [ec, eu] = (0, T.A)();
-function e_(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N;
-    return eu()(e, t);
+var ei = n(442467),
+    er = n(120700),
+    ea = n(998058),
+    es = n(705822),
+    el = n(800471),
+    eo = n(416226),
+    ed = n(600534),
+    eu = n(113457),
+    ec = n(742655),
+    e_ = n(998312),
+    eE = n(860841);
+let [ef, eA] = (0, R.A)();
+function eh(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L;
+    return eA()(e, t);
 }
-function eE(e) {
+function eI(e) {
     let {
         checkoutInitParameters: t,
         startingValues: n,
-        contextMetadata: s,
-        order: o,
-        initialPaymentSourceId: d,
-        initialCurrency: c,
+        contextMetadata: l,
+        order: u,
+        initialPaymentSourceId: c,
+        initialCurrency: _,
     } = e;
     return (0, i.h)((e, i) => {
-        let u,
-            _,
-            E =
-                ((u = { checkoutContext: null, checkoutPaymentSources: [] }),
+        let E,
+            f,
+            A =
+                ((E = { checkoutContext: null, checkoutPaymentSources: [] }),
                 {
-                    isPremiumPurchase: () => v(i().selectedPlanId).isPremiumPurchase,
-                    isPremiumGroupPurchase: () => v(i().selectedPlanId).isPremiumGroupPurchase,
-                    selectedPlanAttributes: () => v(i().selectedPlanId),
+                    isPremiumPurchase: () => G(i().selectedPlanId).isPremiumPurchase,
+                    isPremiumGroupPurchase: () => G(i().selectedPlanId).isPremiumGroupPurchase,
+                    selectedPlanAttributes: () => G(i().selectedPlanId),
                     premiumDiscountOffer: () => i().premiumDiscountInfo.discountOffer ?? null,
                     premiumDiscountPercent: () => {
                         let e = i().premiumDiscountInfo.discountOffer;
@@ -349,7 +364,7 @@ function eE(e) {
                     isPremiumDiscountAppliedToCheckoutInvoice: () => {
                         let { discountOffer: e } = i().premiumDiscountInfo,
                             t = i().checkoutInvoicePreview;
-                        return null != e && null != e.discount && null != t && (0, O.Ro)(t, e.discount.id);
+                        return null != e && null != e.discount && null != t && (0, D.Ro)(t, e.discount.id);
                     },
                     isCheckoutInvoicePreviewLoading: () => {
                         let e = i().fetchCheckoutInvoicePreviewRequest,
@@ -358,42 +373,49 @@ function eE(e) {
                     },
                     checkoutContext: () => {
                         let { order: e, checkoutInvoicePreview: t } = i();
-                        return b(e, t);
+                        return w(e, t);
                     },
                     hasCheckoutContextLoaded: () => null != i().get("checkoutContext"),
                     checkoutStoreCountry: () => {
                         let e = i().get("checkoutContext");
                         return null == e ? null : null != e.store_country ? e.store_country.country : null;
                     },
+                    checkoutPaymentOptions: () => i().order?.checkout_context?.payment_options ?? null,
+                    checkoutOrderSummary: () => i().order?.billing_facet?.invoice_preview?.order_summary ?? null,
+                    checkoutSelectedPricingOption: () => {
+                        let { pricingOption: e, orderRecord: t } = i();
+                        return e ?? t?.billingFacetRecord?.pricingOption ?? null;
+                    },
                     checkoutSelectedCurrency: () => i().checkoutPriceOptions.currency ?? null,
                     checkoutPaymentSources: () => {
                         let e = i().get("checkoutContext");
-                        e !== u.checkoutContext &&
-                            ((u.checkoutContext = e),
-                            (u.checkoutPaymentSources =
+                        e !== E.checkoutContext &&
+                            ((E.checkoutContext = e),
+                            (E.checkoutPaymentSources =
                                 null == e || null == e.payment_sources
                                     ? []
-                                    : e.payment_sources.map(R.A.createFromCheckoutContext)));
-                        return u.checkoutPaymentSources;
+                                    : e.payment_sources.map(v.A.createFromCheckoutContext)));
+                        return E.checkoutPaymentSources;
                     },
                     checkoutSelectedPaymentSource: () => {
                         let { get: e, paymentSourceId: t } = i();
                         return e("checkoutPaymentSources").find((e) => e.id === t) ?? null;
                     },
-                    hasFiatCheckoutPaymentSources: () => i().get("checkoutPaymentSources").some(P),
+                    hasFiatCheckoutPaymentSources: () => i().get("checkoutPaymentSources").some(x),
                     isCheckoutDataLoading: () => {
                         let {
                             order: e,
                             checkoutInvoicePreview: t,
                             checkoutInvoiceError: n,
                             purchasePreviewError: r,
+                            getMissingPreviewReasonCode: a,
                         } = i();
-                        return null == n && null == r && (null == t || null == b(e, t));
+                        return null == n && null == r && ((null == t && null == a()) || null == w(e, t));
                     },
                     primaryInvoicesError: () => i().checkoutInvoiceError ?? i().renewalInvoiceError,
                 });
         return {
-            ...(0, U.p5)(e, i, t),
+            ...(0, F.p5)(e, i, t),
             ...{
                 startedPaymentFlowWithPaymentSources: n.startedPaymentFlowWithPaymentSources,
                 startingPremiumSubscriptionPlanId: n.startingPremiumSubscriptionPlanId,
@@ -420,7 +442,7 @@ function eE(e) {
                         r = JSON.stringify(t),
                         { fetchSetupIntentRequestKey: a, fetchSetupIntentPromise: s, clearFetchSetupIntent: l } = i();
                     if (!n && null != s && a === r) return s;
-                    let o = (0, w.w)({ body: t });
+                    let o = (0, B.w)({ body: t });
                     return (
                         e({ fetchSetupIntentRequestKey: r, fetchSetupIntentPromise: o }),
                         o.catch(() => {
@@ -437,60 +459,115 @@ function eE(e) {
                     e({ linkWalletEnabled: t });
                 },
             },
+            ...(function (e, t) {
+                let n = !1,
+                    i = !1,
+                    r = 0,
+                    a = new Map();
+                async function s(e) {
+                    let n = (r += 1),
+                        i = await (0, j.r$)(e),
+                        { order: s, storeServerOrder: l } = t();
+                    if (null == i || null == s || i.id !== s.id || i.revision < s.revision) return;
+                    let o = a.get(i.id);
+                    (i.revision === s.revision && null != o && o.revision === i.revision && n < o.fetchNumber) ||
+                        (null != i.checkout_context && a.set(i.id, { revision: i.revision, fetchNumber: n }), l(i));
+                }
+                return {
+                    ...Y,
+                    handleOrderUpdate: (n) => {
+                        let { orderId: i, revision: r } = n,
+                            { order: a } = t();
+                        null != i &&
+                            null != r &&
+                            null != a &&
+                            a.id === i &&
+                            e((e) => (r > e.lastOrderUpdateRevision ? { lastOrderUpdateRevision: r } : e));
+                    },
+                    storeServerOrder: (e) => {
+                        let { order: n, setOrder: i, setOrderCheckoutContext: r } = t();
+                        null != n &&
+                            n.id === e.id &&
+                            (e.revision > n.revision
+                                ? i(e)
+                                : e.revision !== n.revision ||
+                                  null == e.checkout_context ||
+                                  H()(e.checkout_context, n.checkout_context) ||
+                                  r(e.checkout_context));
+                    },
+                    fetchAndStoreOrder: s,
+                    refreshCheckoutContext: async function e() {
+                        let { order: r } = t();
+                        if (null != r) {
+                            if (n) {
+                                i = !0;
+                                return;
+                            }
+                            n = !0;
+                            try {
+                                await s(r.id);
+                            } finally {
+                                n = !1;
+                            }
+                            i && ((i = !1), await e());
+                        }
+                    },
+                    getIsOrderLocked: () => {
+                        let { order: e, isOrderSyncing: n, isOrderSigning: i } = t();
+                        return null != e && (n || i);
+                    },
+                    getIsOrderSigningInProgress: () => {
+                        let { order: e } = t();
+                        return null != e && e.status === W.Re.SIGNING_IN_PROGRESS;
+                    },
+                    getIsOrderAwaitingSettlement: () => t().isOrderSigning && t().getIsOrderSigningInProgress(),
+                    getBlockingOrderConstraint: () => {
+                        let { orderRecord: e, purchaseError: n } = t();
+                        if (null == e) return null;
+                        if (n instanceof j.FY) {
+                            let t = n.order;
+                            if (t.id === e.id && t.revision >= e.revision)
+                                return (0, d.VX)(
+                                    t.status,
+                                    null != t.unsatisfied_constraints ? t.unsatisfied_constraints : [],
+                                );
+                        }
+                        return e.getBlockingConstraint();
+                    },
+                    getBlockingOrderConstraintReasonCode: () => {
+                        let e = t().getBlockingOrderConstraint();
+                        return null != e ? e.reason_code : null;
+                    },
+                    getBlockingOrderConstraintMessage: (e) => {
+                        let n = t().getBlockingOrderConstraint();
+                        return null != n ? (0, d.f$)(n, e) : null;
+                    },
+                    getMissingPreviewReasonCode: () => t().orderRecord?.getMissingPreviewReasonCode() ?? null,
+                };
+            })(e, i),
             ...{
-                ...B,
-                handleOrderUpdate: (t) => {
-                    let { orderId: n, revision: r } = t,
-                        { order: a } = i();
-                    null != n &&
-                        null != r &&
-                        null != a &&
-                        a.id === n &&
-                        e((e) => (r > e.lastOrderUpdateRevision ? { lastOrderUpdateRevision: r } : e));
-                },
-                getIsOrderLocked: () => {
-                    let { order: e, isOrderSyncing: t, isOrderSigning: n } = i();
-                    return null != e && (t || n);
-                },
-                getIsOrderSigningInProgress: () => {
-                    let { order: e } = i();
-                    return null != e && e.status === F.Re.SIGNING_IN_PROGRESS;
-                },
-                getIsOrderAwaitingSettlement: () => i().isOrderSigning && i().getIsOrderSigningInProgress(),
-                getBlockingOrderConstraintReasonCode: () => {
-                    let { orderRecord: e, purchaseError: t } = i();
-                    if (null == e) return null;
-                    if (t instanceof x.FY) {
-                        let n = t.order;
-                        if (n.id === e.id && n.revision >= e.revision)
-                            return (0, k.GD)(n.status, n.unsatisfied_constraints ?? []);
-                    }
-                    return (0, k.GD)(e.status, e.unsatisfiedConstraints);
-                },
-            },
-            ...{
-                ...$,
+                ...Q,
                 handlePaymentFailure: (t) => {
-                    let { error: n, loadId: a } = t;
-                    if (a !== i().contextMetadata.loadId) return;
-                    let { code: s, paymentId: l } = n;
-                    if (s !== r.tG.CONFIRMATION_REQUIRED && s !== r.tG.AUTHENTICATION_REQUIRED) {
+                    let { error: n, loadId: s } = t;
+                    if (s !== i().contextMetadata.loadId) return;
+                    let { code: l, paymentId: o } = n;
+                    if (l !== r.tG.CONFIRMATION_REQUIRED && l !== r.tG.AUTHENTICATION_REQUIRED) {
                         i().isAwaitingPaymentAuthentication && e({ isAwaitingPaymentAuthentication: !1 });
                         return;
                     }
                     i().isAwaitingPaymentAuthentication ||
                         (e({
                             isAwaitingPaymentAuthentication: !0,
-                            awaitingPaymentId: l ?? null,
+                            awaitingPaymentId: o ?? null,
                             paymentAuthWasCancelled: !1,
                         }),
-                        s === r.tG.AUTHENTICATION_REQUIRED &&
+                        l === r.tG.AUTHENTICATION_REQUIRED &&
                             (async function (e) {
                                 if (null == e) return;
-                                let t = (0, W.fN)(),
-                                    { error: n } = await (0, W.ap)(e);
+                                let t = z.w1.getPendingPaymentChallenge(),
+                                    { error: n } = await (0, z.ap)(e);
                                 null != n &&
-                                    j.r.report(
+                                    a.r.report(
                                         {
                                             site: "payment_authentication",
                                             extra: {
@@ -506,24 +583,24 @@ function eE(e) {
                                         },
                                         n,
                                     );
-                            })(l));
+                            })(o));
                 },
                 handlePaymentUpdate: (t) => {
                     let { payment: n } = t;
-                    if (i().isAwaitingPaymentAuthentication && n.id === i().awaitingPaymentId && K.includes(n.status)) {
-                        if (n.status === y.__0.FAILED) {
+                    if (i().isAwaitingPaymentAuthentication && n.id === i().awaitingPaymentId && q.includes(n.status)) {
+                        if (n.status === M.__0.FAILED) {
                             let t = n.metadata?.billing_error_code,
                                 i = t === r.tG.BILLING_INSUFFICIENT_FUNDS ? t : null;
                             e({
                                 isAwaitingPaymentAuthentication: !1,
                                 awaitingPaymentId: null,
-                                paymentAuthError: new r.Ay(Y.intl.string(Y.t.khEaRI), i),
+                                paymentAuthError: new r.Ay(X.intl.string(X.t.khEaRI), i),
                             });
                             return;
                         }
                         (e({ isAwaitingPaymentAuthentication: !1, awaitingPaymentId: null, paymentAuthError: null }),
-                            (0, V.ET)(),
-                            (0, H.T3)());
+                            (0, K.ET)(),
+                            (0, $.T3)());
                     }
                 },
                 handlePaymentAuthenticationError: (t) => {
@@ -538,26 +615,27 @@ function eE(e) {
                         paymentAuthWasCancelled: !0,
                     });
                 },
-                resetPaymentAuthentication: () => e({ ...$ }),
+                resetPaymentAuthentication: () => e({ ...Q }),
             },
-            ...(0, et.e)(e, i),
-            ...((_ = []),
+            ...(0, es.e)(e, i),
+            ...(0, J.F4)(i),
+            ...((f = []),
             {
                 getPaymentSourceNotices: () => {
                     let e = i().get("checkoutContext")?.payment_notices;
-                    return null == e ? _ : e.filter((e) => e.subject_type === X.SV.PAYMENT_SOURCE);
+                    return null == e ? f : e.filter((e) => e.subject_type === Z.SV.PAYMENT_SOURCE);
                 },
-                getDropdownPaymentSources: () => i().get("checkoutPaymentSources").filter(P),
+                getDropdownPaymentSources: () => i().get("checkoutPaymentSources").filter(x),
                 getGiftCardWallet: () =>
                     i()
                         .get("checkoutPaymentSources")
-                        .find((e) => e.source instanceof z.LQ) ?? null,
-                getWalletCoverageSubtotal: () => Q(i()).subtotal,
-                getWalletCoverageTotal: () => Q(i()).total,
+                        .find((e) => e.source instanceof ee.LQ) ?? null,
+                getWalletCoverageSubtotal: () => en(i()).subtotal,
+                getWalletCoverageTotal: () => en(i()).total,
                 getIsWalletCoverageLoading: () => {
                     let e = i();
                     return (
-                        0 === q(e.checkoutInvoicePreview) &&
+                        0 === et(e.checkoutInvoicePreview) &&
                         (function (e) {
                             let {
                                 fetchRenewalInvoicePreviewRequest: t,
@@ -571,14 +649,19 @@ function eE(e) {
                 getWalletLegBalance: () => {
                     let e = i().checkoutInvoicePreview?.paymentLegs;
                     if (null == e) return null;
-                    let t = e.find((e) => e.payment_gateway === y.kM_.TDS && null != e.available_balance);
+                    let t = e.find((e) => e.payment_gateway === M.kM_.TDS && null != e.available_balance);
                     return t?.available_balance ?? null;
                 },
                 getIsSplitPaymentMode: (e) => {
-                    let { splitPaymentsEnabled: t, giftCardsEnabled: n } = e,
-                        r = i();
+                    let { giftCardsEnabled: t } = e,
+                        n = i();
+                    return t && null != n.getGiftCardWallet() && n.getAppliesWalletBalanceSeparately();
+                },
+                getAppliesWalletBalanceSeparately: () => {
+                    let e = i();
                     return (
-                        t && n && null != r.getGiftCardWallet() && r.checkoutInvoicePreview?.applyWalletBalance != null
+                        null !=
+                        (e.checkoutInvoicePreview?.applyWalletBalance ?? e.order?.billing_facet?.apply_wallet_balance)
                     );
                 },
                 getEffectivePaymentSourceId: (e) => {
@@ -629,12 +712,12 @@ function eE(e) {
                 function i(t) {
                     let { defaultPlanId: n, isGift: i, get: r } = e();
                     try {
-                        return (0, L.Tm)({
+                        return (0, P.Tm)({
                             skuId: t,
                             isPremium: r("isPremiumPurchase"),
                             defaultPlanId: n,
                             isThreeMonthGiftingEnabled:
-                                i && t === D.pe.TIER_2 && (0, ea.J)({ location: "PremiumCheckoutStoreSlice" }),
+                                i && t === U.pe.TIER_2 && (0, ed.J)({ location: "PremiumCheckoutStoreSlice" }),
                         });
                     } catch (e) {
                         return null;
@@ -651,11 +734,11 @@ function eE(e) {
                         return null != t && null != i && null == t.findInvoiceItemByPlanId(i);
                     },
                     getShouldDisallowPlanSelection: () => {
-                        let t = e().getTenantParams(eo.C.PREMIUM_CHECKOUT);
+                        let t = e().getTenantParams(e_.C.PREMIUM_CHECKOUT);
                         return null != t && (t.shouldDisallowPlanSelection ?? !1);
                     },
                     getHasPreviousStepOutsideCheckout: () => {
-                        let t = e().getTenantParams(eo.C.PREMIUM_CHECKOUT);
+                        let t = e().getTenantParams(e_.C.PREMIUM_CHECKOUT);
                         return null != t && (t.hasPreviousStepOutsideCheckout ?? !1);
                     },
                     getIsInOneStepSubscriptionCheckout: (t) => {
@@ -677,7 +760,7 @@ function eE(e) {
                                     startedPaymentFlowWithPaymentSources: r,
                                     canPayWithoutSavedPaymentSource: a = !1,
                                 } = e;
-                                return !t && !n && null != i && D.oz.includes(i) && (!!r || a);
+                                return !t && !n && null != i && U.oz.includes(i) && (!!r || a);
                             })({
                                 isTrial: n,
                                 isGift: r,
@@ -694,11 +777,11 @@ function eE(e) {
                                 get: i,
                                 getTenantParams: r,
                             } = e(),
-                            a = r(eo.C.PREMIUM_CHECKOUT),
+                            a = r(e_.C.PREMIUM_CHECKOUT),
                             s = null != a ? a.referralTrialOfferId : void 0,
                             l = i("isPremiumPurchase"),
                             o = t ?? s ?? null,
-                            d = null != o && o in D.kb ? D.kb[o].skus : [];
+                            d = null != o ? (0, eo.m)(o) : [];
                         return null != o && (!l || d.includes(n)) ? o : null;
                     },
                     getEffectivePlanGroup: () => {
@@ -708,8 +791,8 @@ function eE(e) {
                         } = e();
                         if (null != n && (null == i || n.includes(i))) return n;
                         if (null != i) {
-                            if ((0, L.xq)(i)) return D.LE;
-                            if ((0, L.z4)(i)) return D.DA;
+                            if ((0, P.xq)(i)) return U.LE;
+                            if ((0, P.z4)(i)) return U.DA;
                         }
                         return t;
                     },
@@ -717,7 +800,7 @@ function eE(e) {
                         let t = i(e().selectedSkuId);
                         return null == t
                             ? null
-                            : ei()(t, n.premiumPlanOptions)
+                            : H()(t, n.premiumPlanOptions)
                               ? n.premiumPlanOptions
                               : ((n.premiumPlanOptions = t), t);
                     },
@@ -730,9 +813,9 @@ function eE(e) {
                                 getAvailableDefaultPlanId: s,
                             } = e(),
                             { initialPlanId: l, continueSessionToInitialStep: o } = a;
-                        if (null == n || null == o) return l === D.gD.PREMIUM_GROUP_MONTH ? void 0 : l;
+                        if (null == n || null == o) return l === U.gD.PREMIUM_GROUP_MONTH ? void 0 : l;
                         let d = t ?? i;
-                        return s({ skuId: d }) ?? (0, er.x)(d, r);
+                        return s({ skuId: d }) ?? (0, el.x)(d, r);
                     },
                     getAvailableDefaultPlanId: function () {
                         let { skuId: t } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
@@ -745,12 +828,12 @@ function eE(e) {
                         let { isTrial: n } = t,
                             { isGift: i, getGiftSubscriptionPlanId: r } = e();
                         return null != r()
-                            ? ed.u$.SUBSCRIPTION_NEW_PURCHASE
+                            ? eE.u$.SUBSCRIPTION_NEW_PURCHASE
                             : i
-                              ? ed.u$.PREMIUM_GIFT
+                              ? eE.u$.PREMIUM_GIFT
                               : n
-                                ? ed.u$.PREMIUM_WITH_TRIAL
-                                : ed.u$.SUBSCRIPTION_NEW_PURCHASE;
+                                ? eE.u$.PREMIUM_WITH_TRIAL
+                                : eE.u$.SUBSCRIPTION_NEW_PURCHASE;
                     },
                     getPremiumDiscriminatedInvoicePreview: (t) => {
                         let { invoiceError: n, isTrial: i } = t,
@@ -768,7 +851,7 @@ function eE(e) {
                             o = l("primaryInvoicesError");
                         return null == r
                             ? null
-                            : (0, ed.Qh)({
+                            : (0, eE.Qh)({
                                   invoiceTypeDiscriminator: n,
                                   checkoutInvoicePreview: r,
                                   renewalInvoicePreview: a,
@@ -784,17 +867,17 @@ function eE(e) {
                         let { checkoutInvoicePreview: t, getPremiumInvoicePlanId: n } = e(),
                             i = n();
                         if (null == t || null == i) return !1;
-                        let { subscriptionPlanInvoiceItem: r } = (0, O.Sb)(t, i);
-                        return r?.discounts.some((e) => e.type === X.iS.QUANTITY_DISCOUNT) ?? !1;
+                        let { subscriptionPlanInvoiceItem: r } = (0, D.Sb)(t, i);
+                        return r?.discounts.some((e) => e.type === Z.iS.QUANTITY_DISCOUNT) ?? !1;
                     },
                     getHasQuantityDiscount: () => {
                         let { isGift: t, quantity: n, getInvoiceHasQuantityDiscount: i } = e();
-                        return i() || (t && null != (0, el.t8)(n));
+                        return i() || (t && null != (0, ec.t8)(n));
                     },
                     getShouldShowSelectFreeSkuStep: () => {
                         let { isGift: t, selectedPlanId: n, claimableGiftingPromotionRewards: i } = e(),
                             r = null != i && i.length > 0;
-                        return t && (0, es.H)(n) && r;
+                        return t && (0, eu.H)(n) && r;
                     },
                 };
             })(i),
@@ -812,11 +895,11 @@ function eE(e) {
                 setClaimableGiftingPromotionRewards: (t) => e({ claimableGiftingPromotionRewards: t }),
                 getIsRecurringGiftCheckout: () => {
                     let { isRecurringGift: e, selectedPlanId: t } = i();
-                    return e && null != t && (0, G.dI)(t);
+                    return e && null != t && (0, C.dI)(t);
                 },
                 getGiftSubscriptionPlanId: () => {
                     let { selectedPlanId: e, getIsRecurringGiftCheckout: t } = i();
-                    return null != e && t() ? (0, G.o_)(e) : null;
+                    return null != e && t() ? (0, C.o_)(e) : null;
                 },
             },
             ...{
@@ -843,7 +926,7 @@ function eE(e) {
                         o = s(),
                         d = a("primaryInvoicesError");
                     return (
-                        r === F.uH.DEV_STORYBOOK_CHECKOUT ||
+                        r === W.uH.DEV_STORYBOOK_CHECKOUT ||
                         null == n ||
                         !!o ||
                         null != d ||
@@ -861,17 +944,17 @@ function eE(e) {
                             renewalInvoicePreview: l,
                             purchasePreviewError: o,
                             purchaseType: d,
-                            isGift: c,
-                            getIsPurchaseDisabled: u,
+                            isGift: u,
+                            getIsPurchaseDisabled: c,
                             getIsSelectedPaymentSourceDisabled: _,
                             getGiftSubscriptionPlanId: E,
-                            getIsRecurringGiftCheckout: A,
+                            getIsRecurringGiftCheckout: f,
                         } = i();
-                    if (u({ isWalletPurchaseDisabled: n })) return !0;
-                    if (d === y.VVm.ONE_TIME) {
+                    if (c({ isWalletPurchaseDisabled: n })) return !0;
+                    if (d === M.VVm.ONE_TIME) {
                         if (_() || null != o) return !0;
                     } else {
-                        if (A()) {
+                        if (f()) {
                             let e = E();
                             if (
                                 null == e ||
@@ -881,7 +964,7 @@ function eE(e) {
                                 return !0;
                         }
                         if (
-                            ((r && !c) || a === Z.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT) &&
+                            ((r && !u) || a === er.C.INBOUND_PREMIUM_PROMOTION_CHECKOUT) &&
                             (null == t || !t.canRedeemTrial())
                         )
                             return !0;
@@ -894,12 +977,12 @@ function eE(e) {
                         s = a("checkoutPaymentSources"),
                         l = null != r && s.some((e) => e.id === r && null != e.relocationCountry);
                     return null === r && t
-                        ? Y.intl.string(Y.t.CpOiEO)
+                        ? X.intl.string(X.t.CpOiEO)
                         : l
-                          ? Y.intl.string(ee.default["7r4HPu"])
+                          ? X.intl.string(ea.default["7r4HPu"])
                           : null != n
                             ? n
-                            : Y.intl.string(ee.default.BPzQj4);
+                            : X.intl.string(ea.default.BPzQj4);
                 },
                 getCheckoutReviewButtonProps: (e) => {
                     let {
@@ -912,14 +995,14 @@ function eE(e) {
                             onReviewButtonClick: o,
                             isApplicationDevShelfLoading: d,
                         } = e,
-                        { getCheckoutReviewButtonText: c, purchaseType: u, hasAcceptedTerms: _, get: E } = i(),
-                        A = !_ && !E("isCheckoutDataLoading"),
-                        f = i().getBlockingOrderConstraintReasonCode(),
+                        { getCheckoutReviewButtonText: u, purchaseType: c, hasAcceptedTerms: _, get: E } = i(),
+                        f = !_ && !E("isCheckoutDataLoading"),
+                        A = i().getBlockingOrderConstraintMessage(X.intl.string(X.t["P/VP9v"])),
                         h = l?.text;
                     null == h &&
-                        (h = u === y.VVm.SUBSCRIPTION ? Y.intl.string(Y.t.YScQSF) : Y.intl.string(ee.default.BPzQj4));
+                        (h = c === M.VVm.SUBSCRIPTION ? X.intl.string(X.t.YScQSF) : X.intl.string(ea.default.BPzQj4));
                     let I = l?.variant,
-                        p = c({ hasPaymentSources: a, tenantProvidedButtonText: h }),
+                        p = u({ hasPaymentSources: a, tenantProvidedButtonText: h }),
                         m = {
                             variant: I ?? "active",
                             dataTestId: "purchase",
@@ -929,18 +1012,12 @@ function eE(e) {
                             ...l,
                             text: p,
                         };
-                    return null != f
-                        ? {
-                              ...m,
-                              tooltipText: (0, k.f$)(f, Y.intl.string(Y.t["P/VP9v"])),
-                              disabled: !0,
-                              onClick: void 0,
-                              dataTestId: "submitButton",
-                          }
+                    return null != A
+                        ? { ...m, tooltipText: A, disabled: !0, onClick: void 0, dataTestId: "submitButton" }
                         : r
                           ? {
                                 text: p,
-                                tooltipText: Y.intl.string(Y.t.L7jbQV),
+                                tooltipText: X.intl.string(X.t.L7jbQV),
                                 type: "submit",
                                 dataTestId: "submitButton",
                                 loading: n,
@@ -950,7 +1027,7 @@ function eE(e) {
                           : d
                             ? {
                                   text: p,
-                                  tooltipText: Y.intl.string(Y.t.cjA5tj),
+                                  tooltipText: X.intl.string(X.t.cjA5tj),
                                   variant: "active",
                                   type: "submit",
                                   dataTestId: "submitButton",
@@ -959,7 +1036,7 @@ function eE(e) {
                             : t
                               ? {
                                     ...m,
-                                    ...(A ? { tooltipText: Y.intl.string(Y.t.XdvBLS) } : {}),
+                                    ...(f ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
                                     disabled: !0,
                                     onClick: void 0,
                                     dataTestId: "submitButton",
@@ -968,28 +1045,30 @@ function eE(e) {
                                 ? m
                                 : {
                                       ...m,
-                                      tooltipText: Y.intl.string(Y.t.XdvBLS),
+                                      tooltipText: X.intl.string(X.t.XdvBLS),
                                       disabled: !0,
                                       onClick: void 0,
                                       dataTestId: "submitButton",
                                   };
                 },
             },
-            ...(0, J.d)(e, i),
-            get: (e) => (null != E[e] ? E[e]() : null),
-            contextMetadata: s,
-            order: o,
-            orderRecord: null != o ? p.createFromServer(o) : null,
+            ...(0, ei.d)(e, i),
+            get: (e) => (null != A[e] ? A[e]() : null),
+            contextMetadata: l,
+            order: u,
+            orderRecord: null != u ? S.createFromServer(u) : null,
             setOrder: (t) =>
                 e((e) => {
                     let n, i;
                     return (
-                        (n = p.createFromServer(t)),
-                        (i = (0, a.L)(t) ? null : l.A.createFromOrder(t)),
+                        (n = S.createFromServer(t)),
+                        (i = (0, s.L)(t) ? null : o.A.createFromOrder(t)),
                         {
                             order: t,
                             orderRecord: n,
-                            ...(null != i ? { checkoutInvoicePreview: i } : {}),
+                            ...(null != i || null != n.getMissingPreviewReasonCode()
+                                ? { checkoutInvoicePreview: i }
+                                : {}),
                             pendingPaymentSourceId: null,
                             ...(function (e, t) {
                                 let n = e.orderRecord,
@@ -1001,17 +1080,21 @@ function eE(e) {
                                     l = t.billingFacetRecord,
                                     o = null != l ? l.paymentSourceId : null,
                                     d = null != l ? l.fiatCurrency : null,
+                                    u = null != l ? l.pricingOption : null,
                                     c = {};
                                 return (
                                     o !== a && (c.paymentSourceId = o),
                                     d !== s &&
                                         (c.checkoutPriceOptions = { ...e.checkoutPriceOptions, currency: d ?? void 0 }),
+                                    (i && u !== e.pricingOption) || (c.pricingOption = null),
                                     c
                                 );
                             })(e, n),
                         }
                     );
                 }),
+            setOrderCheckoutContext: (t) =>
+                e((e) => (null != e.order ? { order: { ...e.order, checkout_context: t } } : {})),
             selectedSkuId: void 0,
             selectedPlanId: void 0,
             setSelectedSkuId: (t) =>
@@ -1022,13 +1105,17 @@ function eE(e) {
             setSelectedPlanId: function (t) {
                 let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : { shouldUpdateQuantity: !0 },
                     i = t ?? void 0;
-                return n.shouldUpdateQuantity ? e({ selectedPlanId: i, quantity: 1 }) : e({ selectedPlanId: i });
+                e((e) => ({
+                    selectedPlanId: i,
+                    isRecurringGift: e.isRecurringGift && null != i && (0, C.dI)(i),
+                    ...(n.shouldUpdateQuantity ? { quantity: 1 } : {}),
+                }));
             },
             quantity: 1,
             setQuantity: (t) => e({ quantity: t }),
             fetchCheckoutInvoicePreviewRequest: null,
-            setFetchCheckoutInvoicePreviewRequest: (t) => e({ fetchCheckoutInvoicePreviewRequest: M(t, i) }),
-            checkoutInvoicePreview: null == o || (0, a.L)(o) ? null : l.A.createFromOrder(o),
+            setFetchCheckoutInvoicePreviewRequest: (t) => e({ fetchCheckoutInvoicePreviewRequest: k(t, i) }),
+            checkoutInvoicePreview: null == u || (0, s.L)(u) ? null : o.A.createFromOrder(u),
             checkoutInvoiceError: null,
             setCheckoutInvoicePreview: (t, n) =>
                 e((e) => ({
@@ -1044,11 +1131,11 @@ function eE(e) {
                     e((e) => ({ invoicePreviewRefetchKey: e.invoicePreviewRefetchKey + 1 }));
             },
             fetchRenewalInvoicePreviewRequest: null,
-            setFetchRenewalInvoicePreviewRequest: (t) => e({ fetchRenewalInvoicePreviewRequest: M(t, i) }),
+            setFetchRenewalInvoicePreviewRequest: (t) => e({ fetchRenewalInvoicePreviewRequest: k(t, i) }),
             renewalInvoicePreview: null,
             renewalInvoiceError: null,
             setRenewalInvoicePreview: (t, n) => e({ renewalInvoicePreview: t ?? null, renewalInvoiceError: n ?? null }),
-            premiumDiscountInfo: g.T,
+            premiumDiscountInfo: O.T,
             setPremiumDiscountInfo: (t) => e({ premiumDiscountInfo: t }),
             entitlementsGranted: [],
             setEntitlementsGranted: (t) => e({ entitlementsGranted: t }),
@@ -1056,10 +1143,12 @@ function eE(e) {
             setHasAcceptedTerms: (t) => e({ hasAcceptedTerms: t }),
             checkoutReviewButtonLabel: "",
             setCheckoutReviewButtonLabel: (t) => e({ checkoutReviewButtonLabel: t }),
-            paymentSourceId: d,
+            paymentSourceId: c,
             setPaymentSourceId: (t) => e({ paymentSourceId: t ?? null }),
             applyWalletBalance: null,
             setApplyWalletBalance: (t) => e({ applyWalletBalance: t }),
+            pricingOption: null,
+            setPricingOption: (t) => e({ pricingOption: t }),
             pendingPaymentSourceId: null,
             setPendingPaymentSourceId: (t) => e({ pendingPaymentSourceId: t ?? null }),
             hasAddedPaymentSourceThisSession: !1,
@@ -1072,16 +1161,21 @@ function eE(e) {
             setOrderSigningError: (t) => e({ orderSigningError: t ?? null }),
             orderSyncError: null,
             setOrderSyncError: (t) => e({ orderSyncError: t ?? null }),
-            checkoutPriceOptions: { paymentSourceId: d ?? void 0, currency: c, loaded: !1 },
+            checkoutPriceOptions: { paymentSourceId: c ?? void 0, currency: _, loaded: !1 },
             setCheckoutPriceOptions: (t) => e((e) => ({ checkoutPriceOptions: { ...e.checkoutPriceOptions, ...t } })),
             setCheckoutCurrency: (t) =>
                 e((e) => ({ checkoutPriceOptions: { ...e.checkoutPriceOptions, currency: t ?? void 0 } })),
-            purchaseState: m.h.WAITING,
+            purchaseState: N.h.WAITING,
             setPurchaseState: (t) => e({ purchaseState: t }),
             appliedUserDiscounts: [],
             setAppliedUserDiscounts: (t) => e({ appliedUserDiscounts: t }),
             purchaseError: null,
-            setPurchaseError: (t) => e({ purchaseError: t ?? null }),
+            setPurchaseError: (t) =>
+                e({
+                    purchaseError:
+                        (t instanceof a.r ? t.getUserFacingBillingError({ returnFallbackBillingError: !0 }) : t) ??
+                        null,
+                }),
             purchasePreviewError: null,
             setPurchasePreviewError: (t) => e({ purchasePreviewError: t ?? null }),
             updatedSubscription: null,
@@ -1089,5 +1183,5 @@ function eE(e) {
             readySlideId: null,
             setReadySlideId: (t) => e({ readySlideId: t ?? null }),
         };
-    }, N);
+    }, L);
 }

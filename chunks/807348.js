@@ -4,22 +4,24 @@ var i,
     s,
     l,
     o,
-    d =
+    d = n(942875),
+    u =
         (((i = {})[(i.NONE = 0)] = "NONE"),
         (i[(i.PLAY = 1)] = "PLAY"),
         (i[(i.ADD = 2)] = "ADD"),
         (i[(i.SOUNDMOJI = 3)] = "SOUNDMOJI"),
         i),
     c = (((r = {}).ENTRY = "entry_sound"), (r.EXIT = "exit_sound"), (r.DEFAULT = "default"), (r.ECHO = "echo"), r),
-    u = (((a = {}).ADDED = "added"), (a.UPDATED = "updated"), (a.REMOVED = "removed"), a),
-    _ = (((s = {}).DEFAULT = "default"), (s.CUSTOM = "custom"), s),
-    E =
+    _ = (((a = {}).ADDED = "added"), (a.UPDATED = "updated"), (a.REMOVED = "removed"), a),
+    E = (((s = {}).DEFAULT = "default"), (s.CUSTOM = "custom"), s),
+    f =
         (((l = {})[(l.FAVORITES = 0)] = "FAVORITES"),
         (l[(l.GUILD = 1)] = "GUILD"),
         (l[(l.DEFAULTS = 2)] = "DEFAULTS"),
         (l[(l.SEARCH = 3)] = "SEARCH"),
         (l[(l.FREQUENTLY_USED = 4)] = "FREQUENTLY_USED"),
         (l[(l.TOP_SOUNDS = 5)] = "TOP_SOUNDS"),
+        (l[(l.NITRO_PREMIUM = 6)] = "NITRO_PREMIUM"),
         l),
     A = (((o = {})[(o.SOUND = 0)] = "SOUND"), (o[(o.ADD_SOUND = 1)] = "ADD_SOUND"), o);
 n.d(
@@ -27,17 +29,27 @@ n.d(
     {},
     {
         A2: function (e) {
-            let { soundId: t, guildId: n, emojiId: i, emojiName: r, userId: a, ...s } = e;
-            return { ...s, sound_id: t, guild_id: n, emoji_id: i, emoji_name: r, user_id: a };
+            let { soundId: t, guildId: n, emojiId: i, emojiName: r, userId: a, soundPack: s, ...l } = e;
+            return { ...l, sound_id: t, guild_id: n, emoji_id: i, emoji_name: r, user_id: a, sound_pack: s };
         },
-        Cx: E,
-        FH: _,
-        If: d,
+        Cx: f,
+        FH: E,
+        If: u,
         N0: function (e, t) {
-            let { sound_id: n, emoji_id: i, emoji_name: r, user_id: a, available: s, ...l } = e;
-            return { ...l, soundId: n, guildId: t, emojiId: i, emojiName: r, userId: a, available: s ?? !0 };
+            let { sound_id: n, emoji_id: i, emoji_name: r, user_id: a, sound_pack: s, available: l, ...o } = e,
+                u = !(0, d.M8)(s);
+            return {
+                ...o,
+                soundId: n,
+                guildId: t,
+                emojiId: i,
+                emojiName: r,
+                userId: a,
+                soundPack: s,
+                available: l ?? u,
+            };
         },
-        Vr: u,
+        Vr: _,
         ib: c,
         uq: A,
     },

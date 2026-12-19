@@ -1,104 +1,104 @@
-var l,
-    s = t(477900),
-    a = t(582128),
-    i = t(503698),
-    r = t.n(i),
-    o = t(646514),
-    u = t(346055),
-    c = t(87221),
-    d = t(834730),
-    m = t(408278),
-    x = t(39623),
-    h = t(952270),
-    p = t(939249),
-    j = t(871309),
-    g = t(171576),
-    f = t(36149),
-    v = t(390248),
-    N = t(338717),
-    I = t(403362),
-    b = t(792996),
-    E = t(881013),
-    A = (((l = A || {}).TEXT = "text"), (l.ATTACHMENT = "attachment"), (l.EMBED = "embed"), l);
-function C(e) {
-    let { hidden: n, children: t } = e,
-        l = a.useRef(null);
-    return ((0, u.f)(l, n), (0, s.jsx)("span", { ref: l, "aria-hidden": n, className: E.AV, children: t }));
+var i,
+    r = n(477900),
+    a = n(582128),
+    s = n(503698),
+    l = n.n(s),
+    o = n(646514),
+    d = n(346055),
+    u = n(87221),
+    c = n(834730),
+    _ = n(408278),
+    E = n(39623),
+    f = n(952270),
+    A = n(939249),
+    h = n(478835),
+    I = n(171576),
+    p = n(36149),
+    m = n(390248),
+    g = n(338717),
+    T = n(403362),
+    S = n(146587),
+    N = n(881013),
+    C = (((i = C || {}).TEXT = "text"), (i.ATTACHMENT = "attachment"), (i.EMBED = "embed"), i);
+function O(e) {
+    let { hidden: t, children: n } = e,
+        i = a.useRef(null);
+    return ((0, d.f)(i, t), (0, r.jsx)("span", { ref: i, "aria-hidden": t, className: N.AV, children: n }));
 }
-function T(e) {
-    let { className: n } = e;
-    return (0, s.jsx)("div", { className: r()(E.pR, n), children: b.intl.string(b.t["F+x38C"]) });
+function R(e) {
+    let { className: t } = e;
+    return (0, r.jsx)("div", { className: l()(N.pR, t), children: S.intl.string(S.t["F+x38C"]) });
 }
 function y(e) {
-    let { className: n, isSingleMosaicItem: t, obscureOnly: l } = e;
-    return (0, s.jsx)("div", {
-        className: r()(E.W5, n),
-        children: l
+    let { className: t, isSingleMosaicItem: n, obscureOnly: i } = e;
+    return (0, r.jsx)("div", {
+        className: l()(N.W5, t),
+        children: i
             ? null
-            : (0, s.jsxs)(s.Fragment, {
+            : (0, r.jsxs)(r.Fragment, {
                   children: [
-                      (0, s.jsx)(c.ImageWarningIcon, { size: "lg", color: o.A.colors.WHITE }),
-                      t &&
-                          (0, s.jsx)(d.E, {
+                      (0, r.jsx)(u.ImageWarningIcon, { size: "lg", color: o.A.colors.WHITE }),
+                      n &&
+                          (0, r.jsx)(c.E, {
                               variant: "body-sm/normal",
                               color: "text-overlay-light",
-                              className: E.Vs,
-                              children: b.intl.string(b.t.SpxcUR),
+                              className: N.Vs,
+                              children: S.intl.string(S.t.SpxcUR),
                           }),
                   ],
               }),
     });
 }
-function _(e) {
-    let { reason: n = N.Oc.SPOILER, className: t, isSingleMosaicItem: l = !1 } = e;
-    switch (n) {
-        case N.Oc.SPOILER:
-            return (0, s.jsx)(T, { className: t });
-        case N.Oc.EXPLICIT_CONTENT:
-        case N.Oc.GORE_CONTENT:
-        case N.Oc.SELF_HARM_CONTENT:
-            return (0, s.jsx)(y, { isSingleMosaicItem: l, className: t });
-        case N.Oc.POTENTIAL_EXPLICIT_CONTENT:
-            return (0, s.jsx)(y, { isSingleMosaicItem: l, className: t, obscureOnly: !0 });
+function L(e) {
+    let { reason: t = g.Oc.SPOILER, className: n, isSingleMosaicItem: i = !1 } = e;
+    switch (t) {
+        case g.Oc.SPOILER:
+            return (0, r.jsx)(R, { className: n });
+        case g.Oc.EXPLICIT_CONTENT:
+        case g.Oc.GORE_CONTENT:
+        case g.Oc.SELF_HARM_CONTENT:
+            return (0, r.jsx)(y, { isSingleMosaicItem: i, className: n });
+        case g.Oc.POTENTIAL_EXPLICIT_CONTENT:
+            return (0, r.jsx)(y, { isSingleMosaicItem: i, className: n, obscureOnly: !0 });
         default:
-            return (0, I.xb)(n);
+            return (0, T.xb)(t);
     }
 }
-function S(e) {
-    let { obscureReason: n, isVisible: t, handleToggleObscurity: l, obscurityControlClassName: a } = e;
-    return n !== N.Oc.EXPLICIT_CONTENT && n !== N.Oc.GORE_CONTENT && n !== N.Oc.SELF_HARM_CONTENT
+function b(e) {
+    let { obscureReason: t, isVisible: n, handleToggleObscurity: i, obscurityControlClassName: a } = e;
+    return t !== g.Oc.EXPLICIT_CONTENT && t !== g.Oc.GORE_CONTENT && t !== g.Oc.SELF_HARM_CONTENT
         ? null
-        : (0, s.jsx)("div", {
-              className: r()(E.fA, a),
-              children: (0, s.jsx)(m.K, {
-                  icon: t ? x.EyeIcon : h.EyeSlashIcon,
+        : (0, r.jsx)("div", {
+              className: l()(N.fA, a),
+              children: (0, r.jsx)(_.K, {
+                  icon: n ? E.EyeIcon : f.EyeSlashIcon,
                   variant: "overlay-secondary",
                   size: "sm",
-                  onClick: l,
-                  "aria-label": b.intl.string(b.t.ex5G9m),
+                  onClick: i,
+                  "aria-label": S.intl.string(S.t.ex5G9m),
               }),
           });
 }
-let O = a.createContext(!1);
-class R extends a.PureComponent {
+let D = a.createContext(!1);
+class v extends a.PureComponent {
     state = { visible: !1 };
     removeObscurity = (e) => {
-        let { visible: n } = this.state;
-        if (n) return;
+        let { visible: t } = this.state;
+        if (t) return;
         (e.preventDefault(), e.stopPropagation(), this.setState({ visible: !0 }));
-        let { onReveal: t } = this.props;
-        null != t && t();
+        let { onReveal: n } = this.props;
+        null != n && n();
     };
     handleToggleObscurity = (e) => {
         if (
             (e.stopPropagation(),
             e.nativeEvent.stopPropagation(),
-            (0, v.Wi)({ obscure: this.state.visible }),
+            (0, m.Wi)({ obscure: this.state.visible }),
             this.props.shouldAgeVerify)
         )
-            return void j.A.showAgeVerificationGetStartedModal({ entryPoint: g.q1.OBSCURED_MEDIA });
-        let { onToggleObscurity: n } = this.props;
-        (null != n && n(e), this.setState((e) => ({ visible: !e.visible })));
+            return void h.A.showAgeVerificationGetStartedModal({ entryPoint: I.q1.OBSCURED_MEDIA });
+        let { onToggleObscurity: t } = this.props;
+        (null != t && t(e), this.setState((e) => ({ visible: !e.visible })));
     };
     obscure = () => {
         let { visible: e } = this.state;
@@ -107,51 +107,51 @@ class R extends a.PureComponent {
     renderObscuredAttachment() {
         let {
                 children: e,
-                inline: n,
-                className: t,
-                containerStyles: l,
+                inline: t,
+                className: n,
+                containerStyles: i,
                 obscured: a = !0,
-                reason: i = N.Oc.SPOILER,
+                reason: s = g.Oc.SPOILER,
                 isSingleMosaicItem: o = !1,
-                obscurityControlClassName: u,
-                isVerifiedTeen: c,
+                obscurityControlClassName: d,
+                isVerifiedTeen: u,
             } = this.props,
-            { visible: d } = this.state;
-        return (0, s.jsx)(O.Consumer, {
-            children: (m) => {
-                let x = m || d || !a;
-                return N._K.has(i) && !n
-                    ? (0, s.jsxs)("div", {
-                          "aria-label": x ? void 0 : this.ariaLabel,
-                          "aria-expanded": x,
-                          style: l,
-                          className: r()(t, E.ur, E.q2, E.Dq, E.OZ, { [E.R]: !x, [E.h5]: o }),
-                          role: x ? "presentation" : "button",
-                          tabIndex: x ? -1 : 0,
+            { visible: c } = this.state;
+        return (0, r.jsx)(D.Consumer, {
+            children: (_) => {
+                let E = _ || c || !a;
+                return g._K.has(s) && !t
+                    ? (0, r.jsxs)("div", {
+                          "aria-label": E ? void 0 : this.ariaLabel,
+                          "aria-expanded": E,
+                          style: i,
+                          className: l()(n, N.ur, N.q2, N.Dq, N.OZ, { [N.R]: !E, [N.h5]: o }),
+                          role: E ? "presentation" : "button",
+                          tabIndex: E ? -1 : 0,
                           children: [
-                              x ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: o }),
-                              (0, s.jsx)("div", { "aria-hidden": !x, inert: !x, className: E.Qu, children: e(!x) }),
-                              c
+                              E ? null : (0, r.jsx)(L, { reason: s, isSingleMosaicItem: o }),
+                              (0, r.jsx)("div", { "aria-hidden": !E, inert: !E, className: N.Qu, children: e(!E) }),
+                              u
                                   ? null
-                                  : (0, s.jsx)(S, {
-                                        obscureReason: i,
-                                        isVisible: d,
+                                  : (0, r.jsx)(b, {
+                                        obscureReason: s,
+                                        isVisible: c,
                                         handleToggleObscurity: this.handleToggleObscurity,
-                                        obscurityControlClassName: u,
+                                        obscurityControlClassName: d,
                                     }),
                           ],
                       })
-                    : (0, s.jsxs)(p.D, {
-                          onClick: x ? void 0 : this.removeObscurity,
-                          "aria-label": x ? void 0 : this.ariaLabel,
-                          "aria-expanded": x,
-                          style: l,
-                          className: r()(t, E.ur, E.q2, E.Dq, { [E.R]: !x, [E.rP]: !x }),
-                          role: x ? "presentation" : "button",
-                          tabIndex: x ? -1 : 0,
+                    : (0, r.jsxs)(A.D, {
+                          onClick: E ? void 0 : this.removeObscurity,
+                          "aria-label": E ? void 0 : this.ariaLabel,
+                          "aria-expanded": E,
+                          style: i,
+                          className: l()(n, N.ur, N.q2, N.Dq, { [N.R]: !E, [N.rP]: !E }),
+                          role: E ? "presentation" : "button",
+                          tabIndex: E ? -1 : 0,
                           children: [
-                              x || n ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: o }),
-                              (0, s.jsx)("div", { "aria-hidden": !x, inert: !x, className: E.Qu, children: e(!x) }),
+                              E || t ? null : (0, r.jsx)(L, { reason: s, isSingleMosaicItem: o }),
+                              (0, r.jsx)("div", { "aria-hidden": !E, inert: !E, className: N.Qu, children: e(!E) }),
                           ],
                       });
             },
@@ -160,49 +160,49 @@ class R extends a.PureComponent {
     renderObscuredEmbed() {
         let {
                 children: e,
-                className: n,
-                containerStyles: t,
-                isSingleMosaicItem: l,
+                className: t,
+                containerStyles: n,
+                isSingleMosaicItem: i,
                 obscurityControlClassName: a,
-                reason: i = N.Oc.SPOILER,
+                reason: s = g.Oc.SPOILER,
                 isVerifiedTeen: o,
             } = this.props,
-            { visible: u } = this.state;
-        return (0, s.jsx)(O.Consumer, {
-            children: (c) => {
-                let d = c || u;
-                return N._K.has(i)
-                    ? (0, s.jsxs)("div", {
-                          "aria-label": u ? void 0 : this.ariaLabel,
-                          "aria-expanded": d,
-                          style: t,
-                          className: r()(n, E.ur, E.q2, E.x, E.OZ, { [E.R]: !d }),
-                          role: d ? "presentation" : "button",
-                          tabIndex: d ? -1 : 0,
+            { visible: d } = this.state;
+        return (0, r.jsx)(D.Consumer, {
+            children: (u) => {
+                let c = u || d;
+                return g._K.has(s)
+                    ? (0, r.jsxs)("div", {
+                          "aria-label": d ? void 0 : this.ariaLabel,
+                          "aria-expanded": c,
+                          style: n,
+                          className: l()(t, N.ur, N.q2, N.x, N.OZ, { [N.R]: !c }),
+                          role: c ? "presentation" : "button",
+                          tabIndex: c ? -1 : 0,
                           children: [
-                              d ? null : (0, s.jsx)(_, { reason: i, isSingleMosaicItem: l }),
-                              (0, s.jsx)("div", { "aria-hidden": !d, inert: !d, className: E.Qu, children: e(!d) }),
+                              c ? null : (0, r.jsx)(L, { reason: s, isSingleMosaicItem: i }),
+                              (0, r.jsx)("div", { "aria-hidden": !c, inert: !c, className: N.Qu, children: e(!c) }),
                               o
                                   ? null
-                                  : (0, s.jsx)(S, {
-                                        obscureReason: i,
-                                        isVisible: u,
+                                  : (0, r.jsx)(b, {
+                                        obscureReason: s,
+                                        isVisible: d,
                                         handleToggleObscurity: this.handleToggleObscurity,
                                         obscurityControlClassName: a,
                                     }),
                           ],
                       })
-                    : (0, s.jsxs)(p.D, {
+                    : (0, r.jsxs)(A.D, {
                           "aria-label": this.ariaLabel,
-                          "aria-expanded": d,
-                          className: r()(n, E.ur, E.q2, E.x, { [E.R]: !d }),
-                          onClick: d ? void 0 : this.removeObscurity,
-                          style: t,
-                          role: d ? "presentation" : "button",
-                          tabIndex: d ? -1 : 0,
+                          "aria-expanded": c,
+                          className: l()(t, N.ur, N.q2, N.x, { [N.R]: !c }),
+                          onClick: c ? void 0 : this.removeObscurity,
+                          style: n,
+                          role: c ? "presentation" : "button",
+                          tabIndex: c ? -1 : 0,
                           children: [
-                              d ? null : (0, s.jsx)(_, { reason: i, className: E.E6 }),
-                              (0, s.jsx)("div", { "aria-hidden": !d, inert: !d, children: e(!d) }),
+                              c ? null : (0, r.jsx)(L, { reason: s, className: N.E6 }),
+                              (0, r.jsx)("div", { "aria-hidden": !c, inert: !c, children: e(!c) }),
                           ],
                       });
             },
@@ -211,32 +211,32 @@ class R extends a.PureComponent {
     renderObscuredText() {
         let {
                 children: e,
-                renderTextElement: n,
-                className: t,
-                obscured: l = !0,
-                hovered: i = !1,
+                renderTextElement: t,
+                className: n,
+                obscured: i = !0,
+                hovered: s = !1,
                 onMouseEnter: o,
-                onMouseLeave: u,
+                onMouseLeave: d,
             } = this.props,
-            { visible: c } = this.state;
-        return (0, s.jsx)(O.Consumer, {
-            children: (d) => {
-                let m = d || c || !l,
-                    x = a.Children.toArray(e(m)),
-                    h = a.Children.map(x, (e) => (a.isValidElement(e) && null != n ? n(e, m) : e));
-                return (0, s.jsx)(p.D, {
+            { visible: u } = this.state;
+        return (0, r.jsx)(D.Consumer, {
+            children: (c) => {
+                let _ = c || u || !i,
+                    E = a.Children.toArray(e(_)),
+                    f = a.Children.map(E, (e) => (a.isValidElement(e) && null != t ? t(e, _) : e));
+                return (0, r.jsx)(A.D, {
                     tag: "span",
-                    onClick: m ? void 0 : this.removeObscurity,
+                    onClick: _ ? void 0 : this.removeObscurity,
                     onMouseEnter: o,
-                    onMouseLeave: u,
-                    "aria-label": m ? void 0 : this.ariaLabel,
-                    "aria-expanded": m,
-                    tabIndex: m ? -1 : 0,
-                    role: m ? "presentation" : "button",
-                    className: r()("obscured", t, E.ur, E.F0, { [E.R]: !m, [E.yo]: i }),
-                    children: (0, s.jsx)("span", {
-                        className: E.kx,
-                        children: (0, s.jsx)(C, { hidden: !m, children: h }),
+                    onMouseLeave: d,
+                    "aria-label": _ ? void 0 : this.ariaLabel,
+                    "aria-expanded": _,
+                    tabIndex: _ ? -1 : 0,
+                    role: _ ? "presentation" : "button",
+                    className: l()("obscured", n, N.ur, N.F0, { [N.R]: !_, [N.yo]: s }),
+                    children: (0, r.jsx)("span", {
+                        className: N.kx,
+                        children: (0, r.jsx)(O, { hidden: !_, children: f }),
                     }),
                 });
             },
@@ -252,28 +252,28 @@ class R extends a.PureComponent {
             case "embed":
                 return this.renderObscuredEmbed();
             default:
-                return (0, I.xb)(e);
+                return (0, T.xb)(e);
         }
     }
     get ariaLabel() {
-        let { reason: e = N.Oc.SPOILER } = this.props;
+        let { reason: e = g.Oc.SPOILER } = this.props;
         switch (e) {
-            case N.Oc.SPOILER:
-                return b.intl.string(b.t["F+x38C"]);
-            case N.Oc.EXPLICIT_CONTENT:
-            case N.Oc.GORE_CONTENT:
-            case N.Oc.SELF_HARM_CONTENT:
-                return b.intl.string(b.t.mlJ8Vf);
-            case N.Oc.POTENTIAL_EXPLICIT_CONTENT:
-                return b.intl.string(b.t.MRdR7z);
+            case g.Oc.SPOILER:
+                return S.intl.string(S.t["F+x38C"]);
+            case g.Oc.EXPLICIT_CONTENT:
+            case g.Oc.GORE_CONTENT:
+            case g.Oc.SELF_HARM_CONTENT:
+                return S.intl.string(S.t.mlJ8Vf);
+            case g.Oc.POTENTIAL_EXPLICIT_CONTENT:
+                return S.intl.string(S.t.MRdR7z);
             default:
-                return (0, I.xb)(e);
+                return (0, T.xb)(e);
         }
     }
 }
-function M(e) {
-    let n = (0, v._R)() && null != e.reason && N.tY.has(e.reason),
-        t = (0, f.yM)();
-    return (0, s.jsx)(R, { ...e, shouldAgeVerify: n, isVerifiedTeen: t });
+function P(e) {
+    let t = (0, m._R)() && null != e.reason && g.tY.has(e.reason),
+        n = (0, p.yM)();
+    return (0, r.jsx)(v, { ...e, shouldAgeVerify: t, isVerifiedTeen: n });
 }
-((M.Types = A), (M.Reasons = N.Oc), t.d(n, {}, { Ay: M, Bs: O }));
+((P.Types = C), (P.Reasons = g.Oc), n.d(t, {}, { Ay: P, Bs: D }));

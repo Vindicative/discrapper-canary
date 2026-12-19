@@ -6,16 +6,16 @@ var i = n(435558),
     l = n(73153),
     o = n(170148),
     d = n(550151),
-    c = n(55730),
-    u = n(765379),
+    u = n(55730),
+    c = n(765379),
     _ = n(90644),
     E = n(61330),
-    A = n(960076),
-    f = n(323073),
+    f = n(960076),
+    A = n(323073),
     h = n(627363),
     I = n(587895),
     p = n(626584),
-    m = n(225123),
+    m = n(448388),
     g = n(294857),
     T = n(361686),
     S = n(812020),
@@ -23,10 +23,10 @@ var i = n(435558),
     C = n(907459),
     O = n(666176),
     R = n(823441),
-    L = n(47407),
-    y = n(616356),
-    D = n(734057),
-    b = n(153488),
+    y = n(47407),
+    L = n(616356),
+    b = n(734057),
+    D = n(153488),
     v = n(629016),
     P = n(71393),
     M = n(576705),
@@ -44,11 +44,11 @@ let V = !1,
     Y = new Map(),
     K = {},
     $ = new Set(),
-    X = new Set();
-function z() {
+    z = new Set();
+function X() {
     let e = w.A.getFriendIDs();
     return new Set(
-        b.A.hasConsented(F.YAq.PERSONALIZATION)
+        D.A.hasConsented(F.YAq.PERSONALIZATION)
             ? [
                   ...S.A.getUserAffinities()
                       .filter((e) => e.communicationRank <= 15)
@@ -63,13 +63,13 @@ function q(e) {
 }
 function Q(e) {
     let t = Y.get(e);
-    return (null == t && ((t = new L.A({ name: e })), Y.set(e, t)), t);
+    return (null == t && ((t = new y.A({ name: e })), Y.set(e, t)), t);
 }
 function J(e) {
     return (null == K[e] && (K = { ...K, [e]: new R.A({ url: e }) }), K[e]);
 }
 function Z(e) {
-    X.has(e) || $.add(e);
+    z.has(e) || $.add(e);
 }
 function ee(e) {
     if ((0, _.A)(e)) return O.HT;
@@ -78,7 +78,7 @@ function ee(e) {
         if (null != t) return t;
         Z(e.application_id);
     }
-    return (0, A.A)(e) && null != e.url ? J(e.url) : (0, E.A)(e) ? Q(e.name) : null;
+    return (0, f.A)(e) && null != e.url ? J(e.url) : (0, E.A)(e) ? Q(e.name) : null;
 }
 function et(e) {
     let t = x.A.getVoiceStateForUser(e);
@@ -96,21 +96,21 @@ function ei(e, t, n) {
         l = S.A.getUserAffinitiesMap(),
         _ = (0, C.L)(t, l, "NowPlayingViewStore - partiedMembers"),
         E = _.map((e) => e.id),
-        A = _.filter((t) => e.has(t.id)),
+        f = _.filter((t) => e.has(t.id)),
         h = !1,
         m = [],
-        L = new Set(),
-        b = !1,
+        y = new Set(),
+        D = !1,
         w = [];
     for (let e of _) {
-        let t = y.A.getAnyStreamForUser(e.id),
-            n = D.A.getChannel(t?.channelId);
-        if ((0, f.qR)(n)) continue;
+        let t = L.A.getAnyStreamForUser(e.id),
+            n = b.A.getChannel(t?.channelId);
+        if ((0, A.qR)(n)) continue;
         let i = q(e.id);
         if ((null != t && w.push({ stream: t, streamUser: e, activity: i }), null == i)) continue;
         let a = (0, g.A)(i);
         if (null == a) continue;
-        b = a === O.WY;
+        D = a === O.WY;
         let l = (function (e) {
             if ("string" != typeof e)
                 return (
@@ -125,20 +125,20 @@ function ei(e, t, n) {
             let t = I.A.getApplication(e);
             return null != t ? t : (Z(e), null);
         })(a);
-        if ((0, u.A)(i) && !(0, c.A)(i, F.jUm.CONTEXTLESS)) {
+        if ((0, c.A)(i) && !(0, u.A)(i, F.jUm.CONTEXTLESS)) {
             let t = (0, o.A)(),
                 n = x.A.getVoiceStateForUser(e.id)?.channelId,
-                r = D.A.getChannel(n);
+                r = b.A.getChannel(n);
             if (
                 (0, d.Ay)({
                     activity: i,
                     userId: e.id,
                     application: l,
                     channelId: n,
-                    isContentGated: (0, f.qR)(r),
+                    isContentGated: (0, A.qR)(r),
                     currentUser: s,
                     isActivitiesEnabledForCurrentPlatform: t,
-                    ChannelStore: D.A,
+                    ChannelStore: b.A,
                     VoiceStateStore: x.A,
                     PermissionStore: M.A,
                     GuildStore: P.A,
@@ -146,11 +146,11 @@ function ei(e, t, n) {
             )
                 continue;
         }
-        if (!T.IS(i) || null == l || L.has(l.id)) continue;
+        if (!T.IS(i) || null == l || y.has(l.id)) continue;
         let E = null != i ? ee(i) : null;
         (null == E || E.id !== l.id) && (i = null);
-        let A = [];
-        ((A =
+        let f = [];
+        ((f =
             null != i && null != i.party && null != i.party.id
                 ? Array.from(v.A.getParty(i.party.id) ?? []).reduce((e, t) => {
                       let n = G.default.getUser(t);
@@ -161,23 +161,23 @@ function ei(e, t, n) {
                           n = null != t ? ee(t) : null;
                       return null != n && n.id === l.id;
                   })),
-            (A = r().orderBy(A, [en], ["desc"])).length !== _.length && (h = !0),
-            L.add(l.id),
+            (f = r().orderBy(f, [en], ["desc"])).length !== _.length && (h = !0),
+            y.add(l.id),
             m.push({
                 application: l,
                 activity: i,
                 activityUser: e,
                 startedPlayingTime: i?.timestamps?.start ?? i?.created_at,
-                playingMembers: A,
+                playingMembers: f,
             }));
     }
-    let B = 1 === A.length,
+    let B = 1 === f.length,
         V = [],
         H = new Set(),
         j = new Set();
     for (let e of _) {
         let t = et(e.id),
-            n = D.A.getChannel(t),
+            n = b.A.getChannel(t),
             i = null != n ? n.getGuildId() : null,
             s = P.A.getGuild(i);
         if ((j.has(i) && H.has(t)) || null == n || null == s || n.id === s.afkChannelId)
@@ -209,8 +209,8 @@ function ei(e, t, n) {
     return {
         id: n,
         voiceChannels: V,
-        isSpotifyActivity: b,
-        priorityMembers: A.map((e) => ({ user: e, status: U.A.getStatus(e.id) })),
+        isSpotifyActivity: D,
+        priorityMembers: f.map((e) => ({ user: e, status: U.A.getStatus(e.id) })),
         partiedMembers: _,
         showPlayingMembers: h,
         guildContext: a,
@@ -247,7 +247,7 @@ let es = r().throttle(() => {
         if (ea()) {
             if (
                 ($.clear(),
-                (W = (j = ((e = Array.from(z()).reduce((e, t) => {
+                (W = (j = ((e = Array.from(X()).reduce((e, t) => {
                     let n = G.default.getUser(t);
                     return (null == n || n.bot || e.push(n), e);
                 }, [])),
@@ -256,7 +256,7 @@ let es = r().throttle(() => {
                         n = q(e.id);
                     return null != t ? `channel-${t}` : n?.party?.id != null ? `party-${n.party.id}` : `user-${e.id}`;
                 })),
-                (n = z()),
+                (n = X()),
                 (i = ei.bind(null, n)),
                 r()(t).mapValues(i))
                     .values()
@@ -305,7 +305,7 @@ let es = r().throttle(() => {
                 $.size > 0)
             ) {
                 let e = Array.from($);
-                (h.Ay.fetchApplications(e).catch(F.tEg), e.forEach((e) => X.add(e)), $.clear());
+                (h.Ay.fetchApplications(e).catch(F.tEg), e.forEach((e) => z.add(e)), $.clear());
             }
             H = !0;
         }
@@ -318,8 +318,8 @@ function el() {
 class eo extends s.Ay.Store {
     static displayName = "NowPlayingViewStore";
     initialize() {
-        (this.syncWith([G.default, I.A, U.A, v.A, x.A, y.A, w.A, b.A, S.A], el),
-            this.waitFor(I.A, y.A, D.A, b.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
+        (this.syncWith([G.default, I.A, U.A, v.A, x.A, L.A, w.A, D.A, S.A], el),
+            this.waitFor(I.A, L.A, b.A, D.A, v.A, m.A, P.A, M.A, U.A, w.A, S.A, G.default, x.A));
     }
     get currentActivityParties() {
         return j;
@@ -336,7 +336,7 @@ class eo extends s.Ay.Store {
 }
 let ed = new eo(l.h, {
     LOGOUT: function () {
-        ((V = !1), (j = []), (W = []), $.clear(), X.clear(), Y.clear());
+        ((V = !1), (j = []), (W = []), $.clear(), z.clear(), Y.clear());
     },
     NOW_PLAYING_MOUNTED: function () {
         ((V = !0), es());

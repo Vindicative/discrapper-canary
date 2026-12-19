@@ -8,10 +8,9 @@ e.d(
     n,
     {},
     {
-        A: function (t) {
-            let { skipPulseAnimation: n = !1 } = t;
+        A: function () {
             return (0, i.jsx)("div", {
-                className: r()(l.ty, s.SQ, { [s.aE]: !n }),
+                className: r()(l.ty, s.SQ, s.aE),
                 children: (0, i.jsxs)("div", {
                     className: r()(l.qt, s.yw),
                     children: [(0, i.jsx)("div", { className: s.Jr }), (0, i.jsx)("div", { className: s.N9 })],

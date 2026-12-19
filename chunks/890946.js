@@ -1,4 +1,4 @@
-n.d(t, { q: () => C });
+n.d(t, { q: () => N });
 var i = n(855986),
     r = n(73153),
     a = n(260498),
@@ -15,7 +15,7 @@ class d extends i.Ay.Store {
         return null == t ? null : (0, s.fL)(a.Ay.getProject(t)) === e ? t : null;
     }
 }
-let c = new d(r.h, {
+let u = new d(r.h, {
     CHANNEL_SELECT: function (e) {
         let { guildId: t, channelId: n, messageId: i } = e;
         return (
@@ -26,37 +26,38 @@ let c = new d(r.h, {
         o = new Map();
     },
 });
-var u = n(246338),
-    _ = n(181079),
-    E = n(5180),
-    A = n(713125),
-    f = n(473529),
-    h = n(313627),
-    I = n(871123),
-    p = n(734057),
-    m = n(808728),
-    g = n(71393),
-    T = n(309010);
+var c = n(246338),
+    _ = n(713125),
+    E = n(473529),
+    f = n(313627),
+    A = n(648787),
+    h = n(871123),
+    I = n(734057),
+    p = n(808728),
+    m = n(71393),
+    g = n(309010);
 n(645959);
-var S = n(652215);
-let N = l.VV.CONJURE;
-function C(e) {
-    if (e === S.GAA) return [null, null];
-    let t = T.Ay.getChannelId(e),
-        n = m.A.getDefaultChannel(e)?.id ?? void 0;
-    if ((t === l.VV.GUILD_ONBOARDING && !A.Ay.shouldShowOnboarding(e)) || (t === l.VV.GUILD_HOME && !(0, f.K)(e)))
-        return [n, null];
-    if (t === l.VV.GUILD_SPACE)
-        return (0, h.tT)(g.A.getGuild(e), "getChannelIdForGuildTransition") ? [t, null] : [n, null];
-    if (t === l.VV.GAME_SHOP && (0, I.Ye)(e)) return [t, null];
-    if (t === l.VV.CONJURE || t === l.VV.CONJURE_PROJECT) {
-        var i;
-        let r;
-        if (((i = e), !(null != (r = g.A.getGuild(i)) && (0, u.N)(r, "getChannelIdForGuildTransition"))))
-            return [n, null];
-        let a = t === l.VV.CONJURE_PROJECT ? c.getReturnProjectId(e) : null;
-        return null != a ? [l.VV.CONJURE_PROJECT, a] : [N, null];
+var T = n(652215);
+let S = l.VV.CONJURE;
+function N(e) {
+    let t = (0, A.Qp)(e)?.navigation.getEntryRoute();
+    if (null != t) return t;
+    if (e === T.GAA) return [null, null];
+    let n = g.Ay.getChannelId(e),
+        i = p.A.getDefaultChannel(e)?.id ?? void 0;
+    if ((n === l.VV.GUILD_ONBOARDING && !_.Ay.shouldShowOnboarding(e)) || (n === l.VV.GUILD_HOME && !(0, E.K)(e)))
+        return [i, null];
+    if (n === l.VV.GUILD_SPACE)
+        return (0, f.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [n, null] : [i, null];
+    if (n === l.VV.GAME_SHOP && (0, h.Ye)(e)) return [n, null];
+    if (n === l.VV.CONJURE || n === l.VV.CONJURE_PROJECT) {
+        var r;
+        let t;
+        if (((r = e), !(null != (t = m.A.getGuild(r)) && (0, c.N)(t, "getChannelIdForGuildTransition"))))
+            return [i, null];
+        let a = n === l.VV.CONJURE_PROJECT ? u.getReturnProjectId(e) : null;
+        return null != a ? [l.VV.CONJURE_PROJECT, a] : [S, null];
     }
-    let r = p.A.getChannel(t);
-    return null == r || ((0, E.ai)(e) && !_.A.isChannelOrParentFavorited(r)) ? [n, null] : [t, null];
+    let a = I.A.getChannel(n);
+    return null == a || ((0, A.s8)(e) && (0, A.Qp)(e)?.channels.containsChannel(a) !== !0) ? [i, null] : [n, null];
 }

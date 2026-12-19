@@ -4,43 +4,46 @@ var i = n(196765),
     s = n(301270),
     l = n(437614),
     o = n(652215);
-let d = { campaignId: null, status: l.yY.PENDING, wasShown: !1 },
-    c = (0, i.v)(() => d);
+let d = { campaign: null, status: l.yY.PENDING, wasShown: !1 },
+    u = (0, i.v)(() => d);
 n.d(
     t,
     {},
     {
         Cp: function () {
-            let { campaignId: e, status: t, wasShown: n } = c.getState();
+            let { campaign: e, status: t, wasShown: n } = u.getState();
             null == e ||
                 n ||
                 t === l.yY.PREVIEW ||
-                (c.setState({ wasShown: !0 }),
+                (u.setState({ wasShown: !0 }),
                 r.default.track(o.HAw.SLAYER_STOREFRONT_GAME_EXIT_PROMO_SHOWN, {
-                    campaign_id: e,
-                    application_id: (0, s.KJ)(e).applicationId,
+                    campaign_id: e.id,
+                    application_id: e.applicationId,
                 }));
         },
-        M6: c,
+        M6: u,
         Q9: function () {
-            c.setState({ status: l.yY.READY });
+            u.setState({ status: l.yY.READY });
+        },
+        SS: function (e) {
+            u.setState({ ...d, campaign: e });
         },
         ik: function (e) {
-            let { campaignId: t, status: n, wasShown: i } = c.getState();
+            let { campaign: t, status: n, wasShown: i } = u.getState();
             null == t ||
-                (c.setState(d),
+                (u.setState(d),
                 n !== l.yY.PREVIEW &&
                     (0, a.X)(
                         i
                             ? o.HAw.SLAYER_STOREFRONT_GAME_EXIT_PROMO_CLOSED
                             : o.HAw.SLAYER_STOREFRONT_GAME_EXIT_PROMO_SKIPPED,
-                        (0, s.KJ)(t),
+                        t,
                         e,
                     ));
         },
         sC: function (e) {
             let { isPreview: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            c.setState({ ...d, campaignId: e, status: t ? l.yY.PREVIEW : l.yY.PENDING });
+            u.setState({ ...d, campaign: (0, s.KJ)(e), status: t ? l.yY.PREVIEW : l.yY.PENDING });
         },
     },
 );

@@ -6,38 +6,39 @@ var i = n(665260),
     l = n(427930),
     o = n(734057),
     d = n(596344),
-    c = n(994500),
-    u = n(287809),
+    u = n(994500),
+    c = n(287809),
     _ = n(403362),
     E = n(930125),
-    A = n(705833),
-    f = n(811602),
+    f = n(705833),
+    A = n(811602),
     h = n(630986);
 function I() {
-    return Object.values(f.Jn).filter((e) => null == e.isEligible || e.isEligible?.());
+    return Object.values(A.Jn).filter((e) => null == e.isEligible || e.isEligible?.());
 }
 function p(e) {
-    let { channelId: t, authorId: n } = b(e);
+    let { channelId: t, authorId: n } = D(e);
     return null == t || null == e
-        ? f.LO.NONE
+        ? A.LO.NONE
         : (function (e, t) {
-              let n = u.default.getCurrentUser();
-              if (null == n || t === n.id) return f.LO.NONE;
-              let i = L(e, t, [o.A, c.A]);
-              return null == i ? f.LO.NONE : m(i);
+              let n = c.default.getCurrentUser();
+              if (null == n || t === n.id) return A.LO.NONE;
+              let i = y(e, t, [o.A, u.A]);
+              return null == i ? A.LO.NONE : m(i);
           })(t, n);
 }
 function m(e) {
     let t = I();
     return null == e
-        ? f.LO.NONE
-        : O(t.map((t) => (D(t.getUserSettingsWithDefaults()[e]) ? t.harmType : null)).filter(_.Vq));
+        ? A.LO.NONE
+        : O(t.map((t) => (b(t.getUserSettingsWithDefaults()[e]) ? t.harmType : null)).filter(_.Vq));
 }
 function g(e, t) {
-    if (t === f.LO.NONE || null == e) return !1;
+    if (t === A.LO.NONE || null == e) return !1;
     if (
         e.attachments?.some((e) => S({ type: E.D.Attachment, media: e }, t).length > 0) ||
-        e.embeds?.some((e) => S({ type: E.D.Embed, media: e }, t).length > 0)
+        e.embeds?.some((e) => S({ type: E.D.Embed, media: e }, t).length > 0) ||
+        T(e).some((e) => S({ type: E.D.GenericMedia, media: e }, t).length > 0)
     )
         return !0;
     let n = null;
@@ -56,21 +57,21 @@ function T(e) {
     return t;
 }
 function S(e, t) {
-    if (t === f.LO.NONE) return [];
+    if (t === A.LO.NONE) return [];
     let n = R(t);
-    return 0 === n.length ? [] : n.filter((t) => C(t, e)).map((e) => f.Jn[e].obscureReason);
+    return 0 === n.length ? [] : n.filter((t) => C(t, e)).map((e) => A.Jn[e].obscureReason);
 }
 function N(e, t) {
     var n, i, r, a, l, o, d;
-    if (t === f.LO.NONE || s.Ay.get("explicit_media_redaction_ignore_pending_scan")) return !1;
-    let c = R(t);
-    if (0 === c.length) return !1;
+    if (t === A.LO.NONE || s.Ay.get("explicit_media_redaction_ignore_pending_scan")) return !1;
+    let u = R(t);
+    if (0 === u.length) return !1;
     switch (e.type) {
         case E.D.Embed:
             return (
                 (n = e.media),
                 !(
-                    0 === (i = c).length ||
+                    0 === (i = u).length ||
                     null == n ||
                     0 === i.filter((e) => !C(e, { type: E.D.Embed, media: n })).length ||
                     ("video" in n && null != n.video && n.video?.width === 0 && n.video?.height === 0) ||
@@ -81,7 +82,7 @@ function N(e, t) {
                     ("image" in n && null != n.image && n.image?.width === 0 && n.image?.height === 0) ||
                     ("images" in n && n.images?.some((e) => null != e && 0 === e.width && 0 === e.height))
                 ) &&
-                    y(
+                    L(
                         null != (r = n).content_scan_version
                             ? r.content_scan_version
                             : null != r.contentScanVersion || null != r.contentScanVersion
@@ -93,16 +94,16 @@ function N(e, t) {
         case E.D.Attachment:
             return (
                 (a = e.media),
-                0 !== (l = c).length &&
+                0 !== (l = u).length &&
                     0 !== l.filter((e) => !C(e, { type: E.D.Attachment, media: a })).length &&
-                    y(a.content_scan_version ?? a.contentScanVersion, l)
+                    L(a.content_scan_version ?? a.contentScanVersion, l)
             );
         case E.D.GenericMedia:
             return (
                 (o = e.media),
-                0 !== (d = c).length &&
+                0 !== (d = u).length &&
                     0 !== d.filter((e) => !C(e, { type: E.D.GenericMedia, media: o })).length &&
-                    y(o.contentScanMetadata?.version, d)
+                    L(o.contentScanMetadata?.version, d)
             );
         default:
             return !1;
@@ -110,7 +111,7 @@ function N(e, t) {
 }
 function C(e, t) {
     if (null == e) return !1;
-    let n = f.Jn[e];
+    let n = A.Jn[e];
     if (null != n.devSettingKey && s.Ay.get(n.devSettingKey)) return !0;
     switch (t.type) {
         case E.D.Embed:
@@ -124,31 +125,31 @@ function C(e, t) {
     }
 }
 function O(e) {
-    let t = f.LO.NONE;
+    let t = A.LO.NONE;
     for (let n of e)
         switch (n) {
-            case f.kn.EXPLICIT:
-                t |= f.LO.EXPLICIT;
+            case A.kn.EXPLICIT:
+                t |= A.LO.EXPLICIT;
                 break;
-            case f.kn.GORE:
-                t |= f.LO.GORE;
+            case A.kn.GORE:
+                t |= A.LO.GORE;
                 break;
-            case f.kn.SELF_HARM:
-                t |= f.LO.SELF_HARM;
+            case A.kn.SELF_HARM:
+                t |= A.LO.SELF_HARM;
         }
     return t;
 }
 function R(e) {
-    if (e === f.LO.NONE) return [];
+    if (e === A.LO.NONE) return [];
     let t = [];
     for (let n of I()) (e & n.bitmask) > 0 && t.push(n.harmType);
     return t;
 }
-function L(e, t) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [o.A, c.A],
+function y(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [o.A, u.A],
         [i, r] = n,
         a = i.getChannel(e),
-        s = u.default.getCurrentUser();
+        s = c.default.getCurrentUser();
     return null == s || t === s.id || null == a
         ? null
         : a.isDM() || a.isGroupDM()
@@ -157,14 +158,14 @@ function L(e, t) {
               : E.v.NON_FRIEND_DM
           : E.v.GUILD;
 }
-function y(e, t) {
-    let n = A.A.validContentScanVersion;
-    return -1 !== e && (t.includes(f.kn.GORE) || t.includes(f.kn.SELF_HARM) ? null == e || e < n : null == e);
-}
-function D(e) {
-    return null != e && [r.TO.BLOCK, r.TO.BLUR].includes(e);
+function L(e, t) {
+    let n = f.A.validContentScanVersion;
+    return -1 !== e && (t.includes(A.kn.GORE) || t.includes(A.kn.SELF_HARM) ? null == e || e < n : null == e);
 }
 function b(e) {
+    return null != e && [r.TO.BLOCK, r.TO.BLUR].includes(e);
+}
+function D(e) {
     let t = null,
         n = null;
     if (null == e) return { channelId: t, authorId: n };
@@ -196,7 +197,7 @@ function b(e) {
             LE: O,
             M: function (e) {
                 let t = p(e);
-                if (t === f.LO.NONE) return { attachmentIds: [], embedIds: [] };
+                if (t === A.LO.NONE) return { attachmentIds: [], embedIds: [] };
                 let n = e.attachments?.filter((e) => N({ type: E.D.Attachment, media: e }, t)),
                     i = e.embeds?.filter((e) => N({ type: E.D.Embed, media: e }, t));
                 return {
@@ -206,13 +207,14 @@ function b(e) {
             },
             O8: m,
             b: S,
-            c2: L,
-            f: D,
+            c2: y,
+            f: b,
             gh: C,
+            iu: T,
             ku: I,
             mS: function e(t, n) {
                 let i = n ?? p(t);
-                if (i === f.LO.NONE) return !1;
+                if (i === A.LO.NONE) return !1;
                 if (
                     t.attachments?.some((e) => N({ type: E.D.Attachment, media: e }, i)) ||
                     t.embeds?.some((e) => N({ type: E.D.Embed, media: e }, i)) ||
@@ -230,9 +232,9 @@ function b(e) {
                 for (let t of r) if (e(t.message, i)) return !0;
                 return !1;
             },
-            nx: b,
+            nx: D,
             qo: function (e, t) {
-                if (t === f.LO.NONE) return !1;
+                if (t === A.LO.NONE) return !1;
                 let n = R(t);
                 return 0 !== n.length && n.filter((t) => C(t, e)).length > 0;
             },

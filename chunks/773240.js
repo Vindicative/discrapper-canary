@@ -1,17 +1,17 @@
 var i = n(535229),
     r = n(526162),
-    a = n(270746),
+    a = n(332132),
     s = n(973654),
     l = n(413599),
     o = n(859034),
     d = n(287809),
-    c = n(448645);
+    u = n(927578);
 n(471865);
-var u = n(739776),
-    _ = n(189916),
+var c = n(739776),
+    _ = n(967535),
     E = n(858412),
-    A = n(114862),
-    f = n(397504),
+    f = n(114862),
+    A = n(397504),
     h = n(211824);
 function I(e, t) {
     let { previousPerkValues: n, analyticsLocations: r } = t;
@@ -25,16 +25,16 @@ function I(e, t) {
                 }
                 return Promise.resolve(!0);
             }
-            return ((0, f.e)(n.clientTheme ?? h.I$, r), Promise.resolve(!0));
+            return ((0, A.e)(n.clientTheme ?? h.I$, r), Promise.resolve(!0));
         case h.vB.APP_ICON:
             return ((0, i.C)(n.appIconId ?? h.u), Promise.resolve(!0));
         case h.vB.DISPLAY_NAME_STYLE: {
             let e = d.default.getCurrentUser();
-            return (0, A.F)(
+            return (0, f.F)(
                 (0, _.Qv)({
                     currentDisplayNameStyles: e?.displayNameStyles,
                     previousDisplayNameStyles: n.displayNameStyles,
-                    canUsePremiumProfileCustomization: c.Ay.canUsePremiumProfileCustomization(e),
+                    canUsePremiumProfileCustomization: u.Ay.canUsePremiumProfileCustomization(e),
                 }),
             );
         }
@@ -46,7 +46,7 @@ n.d(
     {
         ZG: I,
         d_: async function (e) {
-            let t = { previousPerkValues: u.A.previousPerkValues, analyticsLocations: e },
+            let t = { previousPerkValues: c.A.previousPerkValues, analyticsLocations: e },
                 n = d.default.getCurrentUser()?.premiumType,
                 i = {
                     [h.vB.CLIENT_THEME]: (0, E.qi)(),

@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(855986),
     o = n(862482),
     d = n(930861),
-    c = n(403581),
-    u = n(866665),
+    u = n(403581),
+    c = n(866665),
     _ = n(531685),
     E = n(783420),
-    A = n(572079),
-    f = n(682901),
+    f = n(572079),
+    A = n(682901),
     h = n(347789);
 n.d(
     t,
@@ -31,19 +31,19 @@ n.d(
                     disableShine: C,
                     applicationId: O,
                     shinyButtonClassName: R,
-                    showGradient: L = !1,
-                    confirmationFooter: y,
-                    color: D,
-                    iconColor: b = "currentColor",
+                    showGradient: y = !1,
+                    confirmationFooter: L,
+                    color: b,
+                    iconColor: D = "currentColor",
                     ...v
                 } = e,
                 P = (0, l.bG)([_.A], () => _.A.isFocused()),
-                M = (0, A.A)({
+                M = (0, f.A)({
                     subscriptionTier: t,
                     buttonTextOverride: p?.textOverride,
                     defaultTextOverride: p?.subscribeText,
                 }),
-                U = D ?? (t === f.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
+                U = b ?? (t === A.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
                 w = (0, i.jsxs)(d.wL, {
                     "data-migration-pending": !0,
                     disabled: M.disabled,
@@ -51,7 +51,7 @@ n.d(
                     color: U,
                     size: a,
                     className: R,
-                    wrapperClassName: s()({ [h.PJ]: L && t === f.pe.TIER_2, [h.Up]: L && t === f.pe.TIER_1 }, I),
+                    wrapperClassName: s()({ [h.PJ]: y && t === A.pe.TIER_2, [h.Up]: y && t === A.pe.TIER_1 }, I),
                     buttonShineClassName:
                         "buttonShineClassName" in v
                             ? v.buttonShineClassName
@@ -61,7 +61,7 @@ n.d(
                     pauseAnimation: !P || C,
                     ...v,
                     children: [
-                        N && (0, i.jsx)(c.NitroWheelIcon, { size: "md", color: b, className: s()(h.PC, m) }),
+                        N && (0, i.jsx)(u.NitroWheelIcon, { size: "md", color: D, className: s()(h.PC, m) }),
                         (0, i.jsx)("span", { className: s()(h._d, p?.textClassName), children: M.buttonText }),
                     ],
                 });
@@ -72,12 +72,12 @@ n.d(
                 onSubscribeModalClose: T,
                 premiumModalAnalyticsLocation: S,
                 applicationId: O,
-                confirmationFooter: y,
+                confirmationFooter: L,
                 children: (e) => {
                     let { onClick: t } = e,
                         n = r.cloneElement(w, { onClick: t });
                     return null != M.buttonTooltipText
-                        ? (0, i.jsx)(u.m, { text: M.buttonTooltipText, children: n })
+                        ? (0, i.jsx)(c.m, { text: M.buttonTooltipText, children: n })
                         : n;
                 },
             });

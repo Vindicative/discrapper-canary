@@ -1,15 +1,15 @@
 let i, r, a, s, l, o;
 var d = n(158390),
-    c = n(323889),
-    u = n(252313),
+    u = n(323889),
+    c = n(252313),
     _ = n(855986),
     E = n(73153),
-    A = n(247512),
-    f = n(927813),
+    f = n(247512),
+    A = n(927813),
     h = n(107195);
 let I = [],
-    p = 30 * f.A.Millis.SECOND,
-    m = 10 * f.A.Millis.MINUTE,
+    p = 30 * A.A.Millis.SECOND,
+    m = 10 * A.A.Millis.MINUTE,
     g = null,
     T = !1,
     S = new Set();
@@ -27,14 +27,16 @@ function N() {
 function C(e, t) {
     (i = new Map(i)).set(e, t);
 }
-function O(e, t) {
+N();
+let O = [c.p.DESKTOP_ACCOUNT_PANEL_AREA, c.p.MOBILE_HOME_DOCK_AREA];
+function R(e, t) {
     ((S = new Set(S)), t ? S.add(e) : S.delete(e));
 }
-function R(e, t) {
-    let n = u.p.QUEST_HOME_BANNER_DESKTOP,
+function y(e, t) {
+    let n = c.p.QUEST_HOME_BANNER_DESKTOP,
         [i, ...r] = a.get(n) ?? [],
         s = i?.creative;
-    if (s?.type !== c.p.QUEST_HOME_HERO) return !1;
+    if (s?.type !== u.p.QUEST_HOME_HERO) return !1;
     let { questHomeHero: l } = s,
         { questSeries: o } = l;
     if (null == o || !e(o.rewardQuest, l)) return !1;
@@ -47,7 +49,6 @@ function R(e, t) {
         !0
     );
 }
-N();
 class L extends _.Ay.Store {
     static displayName = "AdDeliveryStore";
     get lastFetchedQuestToDeliver() {
@@ -77,14 +78,14 @@ class L extends _.Ay.Store {
         return g;
     }
     getQuestHomeHero() {
-        let e = this.getAdDecisionsForPlacement(u.p.QUEST_HOME_BANNER_DESKTOP)[0]?.creative;
-        return e?.type === c.p.QUEST_HOME_HERO ? e.questHomeHero : null;
+        let e = this.getAdDecisionsForPlacement(c.p.QUEST_HOME_BANNER_DESKTOP)[0]?.creative;
+        return e?.type === u.p.QUEST_HOME_HERO ? e.questHomeHero : null;
     }
     isClaimingQuestSeriesReward(e) {
         return S.has(e);
     }
 }
-let y = new L(E.h, {
+let b = new L(E.h, {
     LOGOUT: function () {
         N();
     },
@@ -95,44 +96,45 @@ let y = new L(E.h, {
     QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS: function (e) {
         let {
             quest: t,
-            creative: n,
-            isNoFill: i,
-            noFillAdContentId: d,
+            adDecisions: n,
+            creative: i,
+            isNoFill: d,
+            noFillAdContentId: u,
             placement: c,
-            adDecisionData: u,
-            adContext: _,
-            responseTtlSeconds: E,
+            adDecisionData: _,
+            adContext: E,
+            responseTtlSeconds: f,
             metadataSealed: A,
-            trafficMetadataSealed: f,
-            provenanceMetadataSealed: I,
-            fetchedAt: p,
+            trafficMetadataSealed: I,
+            provenanceMetadataSealed: p,
+            fetchedAt: m,
         } = e;
         ((r = Date.now()),
             C(c, !1),
             (s = new Map(s)),
-            !0 === i && null == t && u?.decision_id != null
+            !0 === d && null == t && _?.decision_id != null
                 ? s.set(c, {
-                      decisionId: u.decision_id,
-                      adContentId: d ?? void 0,
+                      decisionId: _.decision_id,
+                      adContentId: u ?? void 0,
                       metadataSealed: A,
-                      trafficMetadataSealed: f,
-                      fetchedAt: p,
-                      ttlMillis: (0, h.Ce)(E),
+                      trafficMetadataSealed: I,
+                      fetchedAt: m,
+                      ttlMillis: (0, h.Ce)(f),
                   })
                 : s.delete(c),
             l.get(c)?.succeed(),
             o.delete(c));
-        let m = {
-            creative: n ?? null,
-            fetchedAt: p,
-            ttlMillis: (0, h.Ce)(E),
-            adDecisionData: u,
-            adContext: _,
+        let g = {
+            creative: i ?? null,
+            fetchedAt: m,
+            ttlMillis: (0, h.Ce)(f),
+            adDecisionData: _,
+            adContext: E,
             metadataSealed: A,
-            trafficMetadataSealed: f,
-            provenanceMetadataSealed: I,
+            trafficMetadataSealed: I,
+            provenanceMetadataSealed: p,
         };
-        (a = new Map(a)).set(c, [m]);
+        (a = new Map(a)).set(c, n ?? [g]);
     },
     QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE: function (e) {
         let { placement: t } = e;
@@ -142,7 +144,14 @@ let y = new L(E.h, {
     },
     QUESTS_CLEAR_EXPIRED_QUEST_TO_DELIVER: function (e) {
         let { placement: t, responseTtlSeconds: n, fetchedAt: i, refetchOnFocus: r } = e;
-        (a = new Map(a)).set(t, r ? [] : [{ creative: null, fetchedAt: i, ttlMillis: (0, h.Ce)(n) }]);
+        (a = new Map(a)).set(t, r ? I : [{ creative: null, fetchedAt: i, ttlMillis: (0, h.Ce)(n) }]);
+    },
+    QUEST_PREVIEW_UPDATE: function (e) {
+        let t = !1,
+            n = new Map(a);
+        for (let e of O) n.delete(e) && (t = !0);
+        if (!t) return !1;
+        a = n;
     },
     QUESTS_FETCH_QUEST_HOME_HERO_BEGIN: function (e) {
         let { placement: t } = e;
@@ -151,9 +160,9 @@ let y = new L(E.h, {
     QUESTS_FETCH_QUEST_HOME_HERO_SUCCESS: function (e) {
         ((T = !1), (g = Date.now()), C(e.placement, !1), l.get(e.placement)?.succeed(), o.delete(e.placement));
         let t = {
-            creative: null != e.questHomeHero ? { type: c.p.QUEST_HOME_HERO, questHomeHero: e.questHomeHero } : null,
+            creative: null != e.questHomeHero ? { type: u.p.QUEST_HOME_HERO, questHomeHero: e.questHomeHero } : null,
             fetchedAt: e.fetchedAt,
-            ttlMillis: (0, h.Ce)(e.responseTtlSeconds),
+            ttlMillis: Math.min((0, h.Ce)(e.responseTtlSeconds), (0, h.Ce)(e.batchTtlSeconds)),
             adDecisionData: e.adDecisionData,
             adContext: e.adContext,
             metadataSealed: e.metadataSealed,
@@ -170,12 +179,12 @@ let y = new L(E.h, {
     },
     QUEST_SERIES_CLAIM_REWARD_BEGIN: function (e) {
         let { heroId: t } = e;
-        O(t, !0);
+        R(t, !0);
     },
     QUEST_SERIES_CLAIM_REWARD_SUCCESS: function (e) {
         let { heroId: t, entitlements: n } = e;
-        (O(t, !1),
-            R(
+        (R(t, !1),
+            y(
                 (e, n) => {
                     let { userStatus: i } = e;
                     return n.id === t && null != i;
@@ -188,14 +197,14 @@ let y = new L(E.h, {
     },
     QUEST_SERIES_CLAIM_REWARD_FAILURE: function (e) {
         let { heroId: t } = e;
-        O(t, !1);
+        R(t, !1);
     },
     QUESTS_USER_STATUS_UPDATE: function (e) {
         let { user_status: t } = e;
-        return R(
+        return y(
             (e) => e.id === t.quest_id,
-            () => (0, A.tp)(t),
+            () => (0, f.tp)(t),
         );
     },
 });
-n.d(t, {}, { A: y });
+n.d(t, {}, { A: b });

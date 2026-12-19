@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(46653),
     d = n(696451),
-    c = n(661191),
-    u = n(988794);
+    u = n(661191),
+    c = n(988794);
 let _ = {
         EVENT: "event",
         EVENT_ACTIVE: "active",
@@ -27,11 +27,11 @@ let _ = {
                 null != n && r.push(n),
                 r.push(_.GUILD_EVENT(t)),
                 null != i && r.push(_.CHANNEL_EVENT(i)),
-                L(e) &&
+                y(e) &&
                     (r.push(_.EVENT_ACTIVE),
                     r.push(_.GUILD_EVENT_ACTIVE(t)),
                     null != i && r.push(_.CHANNEL_EVENT_ACTIVE(i))),
-                y(e) &&
+                L(e) &&
                     (r.push(_.EVENT_UPCOMING),
                     r.push(_.GUILD_EVENT_UPCOMING(t)),
                     null != i && r.push(_.CHANNEL_EVENT_UPCOMING(i))),
@@ -40,21 +40,21 @@ let _ = {
         },
         function (e) {
             let { id: t, scheduled_start_time: n } = e,
-                i = L(e) ? "\0" : "\x01";
+                i = y(e) ? "\0" : "\x01";
             return `${i}-${new Date(n).getTime()}-${t}`;
         },
     ),
-    A = 0,
-    f = [],
+    f = 0,
+    A = [],
     h = "SERIES",
     I = {},
     p = {};
 function m(e) {
-    (E.set(e.id, e), (A += 1));
+    (E.set(e.id, e), (f += 1));
 }
 function g(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-    (E.delete(e), delete I[e], t && delete p[e], (A += 1));
+    (E.delete(e), delete I[e], t && delete p[e], (f += 1));
 }
 function T(e) {
     var t;
@@ -72,12 +72,12 @@ function T(e) {
             ((n = (t = e).guild_scheduled_event_exception_id ?? h),
             (i = p[t.guild_scheduled_event_id]?.[n] ?? 0),
             (r =
-                (null != t.guild_scheduled_event_exception_id && t.response === u.Qi.UNINTERESTED) ||
-                (null == t.guild_scheduled_event_exception_id && t.response === u.Qi.INTERESTED)
+                (null != t.guild_scheduled_event_exception_id && t.response === c.Qi.UNINTERESTED) ||
+                (null == t.guild_scheduled_event_exception_id && t.response === c.Qi.INTERESTED)
                     ? 1
                     : -1),
             N(t.guild_scheduled_event_id, t.guild_scheduled_event_exception_id, i + r)),
-        s && (A += 1));
+        s && (f += 1));
 }
 function S(e) {
     var t;
@@ -93,12 +93,12 @@ function S(e) {
         (n = (t = e).guild_scheduled_event_exception_id ?? h),
         (i = p[t.guild_scheduled_event_id]?.[n] ?? 0),
         (r =
-            (null != t.guild_scheduled_event_exception_id && t.response === u.Qi.UNINTERESTED) ||
-            (null == t.guild_scheduled_event_exception_id && t.response === u.Qi.INTERESTED)
+            (null != t.guild_scheduled_event_exception_id && t.response === c.Qi.UNINTERESTED) ||
+            (null == t.guild_scheduled_event_exception_id && t.response === c.Qi.INTERESTED)
                 ? -1
                 : 1),
         N(t.guild_scheduled_event_id, t.guild_scheduled_event_exception_id, i + r),
-        a && (A += 1));
+        a && (f += 1));
 }
 function N(e, t, n) {
     (null == p[e] && (p[e] = {}), (p[e][t ?? h] = n));
@@ -118,13 +118,13 @@ function R(e) {
         r = [...n.guild_scheduled_event_exceptions];
     return (i < 0 ? r.push(t) : (r[i] = t), m({ ...n, guild_scheduled_event_exceptions: r }), !0);
 }
-function L(e) {
-    return null != e && e?.status === u.XG.ACTIVE;
-}
 function y(e) {
-    return !u.lV.has(e.status);
+    return null != e && e?.status === c.XG.ACTIVE;
 }
-class D extends a.Ay.Store {
+function L(e) {
+    return !c.lV.has(e.status);
+}
+class b extends a.Ay.Store {
     initialize() {
         this.waitFor(o.default, d.Ay);
     }
@@ -142,7 +142,7 @@ class D extends a.Ay.Store {
         return E.values(e);
     }
     getRsvpVersion() {
-        return A;
+        return f;
     }
     getRsvp(e, t, n) {
         return null == e ? null : I[e]?.[t ?? h]?.[n];
@@ -151,9 +151,9 @@ class D extends a.Ay.Store {
         let n = o.default.getId(),
             i = this.getRsvp(e, null, n),
             r = this.getRsvp(e, t, n),
-            a = i?.response === u.Qi.INTERESTED,
-            s = r?.response === u.Qi.INTERESTED,
-            l = r?.response === u.Qi.UNINTERESTED;
+            a = i?.response === c.Qi.INTERESTED,
+            s = r?.response === c.Qi.INTERESTED,
+            l = r?.response === c.Qi.UNINTERESTED;
         return (a && !l) || s;
     }
     getUserCount(e, t) {
@@ -165,7 +165,7 @@ class D extends a.Ay.Store {
         return p[e]?.[t ?? h] != null;
     }
     isActive(e) {
-        return null != e && L(E.get(e));
+        return null != e && y(E.get(e));
     }
     getActiveEventByChannel(e) {
         if (null != e) return this.getGuildScheduledEventsByIndex(_.CHANNEL_EVENT_ACTIVE(e))[0];
@@ -174,15 +174,15 @@ class D extends a.Ay.Store {
         return null == e ? {} : (I[e]?.[t ?? h] ?? {});
     }
 }
-let b = new D(l.h, {
+let D = new b(l.h, {
     CONNECTION_OPEN: function (e) {
         let { guilds: t } = e;
         return (
             E.clear(),
-            (A = 0),
+            (f = 0),
             (I = {}),
             (p = {}),
-            f.forEach(m),
+            A.forEach(m),
             t.forEach((e) => e.guild_scheduled_events.forEach((e) => m(e))),
             !0
         );
@@ -241,16 +241,16 @@ let b = new D(l.h, {
     },
     GUILD_SCHEDULED_EVENT_RSVPS_FETCH_SUCESS: function (e) {
         let { guildScheduledEventUsers: t } = e;
-        return (t.forEach((e) => T(e, !1, !1)), (A += 1), !0);
+        return (t.forEach((e) => T(e, !1, !1)), (f += 1), !0);
     },
     GUILD_SCHEDULED_EVENT_USERS_FETCH_SUCCESS: function (e) {
         let { guildScheduledEventUsers: t } = e;
-        return (t.forEach((e) => T(e, !1, !1)), (A += 1), !0);
+        return (t.forEach((e) => T(e, !1, !1)), (f += 1), !0);
     },
     GUILD_SCHEDULED_EVENT_USER_COUNTS_FETCH_SUCCESS: function (e) {
         let { eventId: t, counts: n } = e;
         (N(t, null, n.eventCount),
-            c.default.forEachKey(n.recurrenceCounts, (e) => {
+            u.default.forEachKey(n.recurrenceCounts, (e) => {
                 N(t, e, n.eventCount - n.recurrenceCounts[e]);
             }));
     },
@@ -277,14 +277,14 @@ n.d(
     {},
     {
         AZ: function (e) {
-            return null != e && u.lV.has(e.status);
+            return null != e && c.lV.has(e.status);
         },
-        Ay: b,
-        Fd: L,
+        Ay: D,
+        Fd: y,
         W$: function (e, t) {
             return new Date(e.scheduled_start_time).getTime() < Date.now() + 1e3 * t;
         },
-        d6: y,
+        d6: L,
         ej: _,
     },
 );

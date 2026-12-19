@@ -1,53 +1,54 @@
-n.d(e, { A: () => f, L: () => g });
-var t = n(477900),
-    i = n(582128),
-    a = n(503698),
-    c = n.n(a),
-    r = n(855986),
-    l = n(62617);
+e.d(t, { A: () => g, L: () => x });
+var i = e(477900),
+    n = e(582128),
+    a = e(503698),
+    r = e.n(a),
+    c = e(855986),
+    l = e(62617);
 function d(s) {
-    let { alt: e, ariaLabel: n, ariaHidden: a, role: c, width: r, height: d, className: o, style: u } = s,
-        h = i.useMemo(
-            () => (0, l.H)({ width: r, height: d, intrinsicWidth: 288, intrinsicHeight: 162, style: u }),
-            [r, d, u],
+    let { alt: t, ariaLabel: e, ariaHidden: a, role: r, width: c, height: d, className: o, style: u } = s,
+        h = n.useMemo(
+            () => (0, l.H)({ width: c, height: d, intrinsicWidth: 288, intrinsicHeight: 162, style: u }),
+            [c, d, u],
         );
-    return (0, t.jsx)("img", {
+    return (0, i.jsx)("img", {
         style: h,
         src: "https://cdn.discordapp.com/assets/content/5324ca0a8264aa1122411939df44225b50d340cec24eb1bde824e850cb32e379.svg",
         className: (0, l.Z)(o),
-        alt: e,
-        "aria-label": n,
+        alt: t,
+        "aria-label": e,
         "aria-hidden": a,
-        role: c ?? "img",
+        role: r ?? "img",
     });
 }
-var o = n(821609),
-    u = n(780964),
-    h = n(766075),
-    p = n(351906),
-    m = n(792996),
-    b = n(659888);
-function f(s) {
-    let { className: e } = s;
-    return (0, t.jsxs)("div", {
-        className: c()(b.IG, e),
+d.asset = { kind: "illustration", width: 288, height: 162 };
+var o = e(43990),
+    u = e(780964),
+    h = e(766075),
+    p = e(351906),
+    b = e(146587),
+    m = e(659888);
+function g(s) {
+    let { className: t } = s;
+    return (0, i.jsxs)("div", {
+        className: r()(m.IG, t),
         children: [
-            (0, t.jsx)(d, { alt: "", ariaHidden: !0 }),
-            (0, t.jsx)("div", {
-                className: b.Ac,
-                children: (0, t.jsx)(o.$, {
-                    text: m.intl.string(m.t.Br1ls3),
+            (0, i.jsx)(d, { alt: "", ariaHidden: !0 }),
+            (0, i.jsx)("div", {
+                className: m.Ac,
+                children: (0, i.jsx)(o.$, {
+                    text: b.intl.string(b.t.Br1ls3),
                     onClick: function () {
-                        return (0, h.openUserSettings)(u.X.STREAMER_MODE_CATEGORY);
+                        return (0, h.openUserSettings)(u.WebUserSettings.STREAMER_MODE_CATEGORY);
                     },
                 }),
             }),
         ],
     });
 }
-function x() {
-    return (0, t.jsx)(f, { className: b.ch });
+function f() {
+    return (0, i.jsx)(g, { className: m.ch });
 }
-function g() {
-    return (0, r.bG)([p.A], () => (p.A.hidePersonalInformation ? x : null));
+function x() {
+    return (0, c.bG)([p.A], () => (p.A.hidePersonalInformation ? f : null));
 }

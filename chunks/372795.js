@@ -47,18 +47,18 @@ n.d(
                 ),
                 k = window.devicePixelRatio > 0 ? window.devicePixelRatio : 1,
                 A = null == f ? 0 : Math.round(f * Math.min(k, 2)),
-                S = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
-                C = (0, a.AV)(t, n),
-                I = r.useRef(C);
+                I = (0, a.KK)(t, n, { fps: o, onFrame: w, enabled: !d && y, width: A }),
+                S = (0, a.AV)(t, n),
+                C = r.useRef(S);
             (r.useEffect(() => {
-                if (I.current === C) return;
-                ((I.current = C), (x.current = null), j(!1));
+                if (C.current === S) return;
+                ((C.current = S), (x.current = null), j(!1));
                 let e = p.current;
                 e?.getContext("2d")?.clearRect(0, 0, e.width, e.height);
-            }, [C]),
+            }, [S]),
                 r.useEffect(() => {
-                    g?.(S, b);
-                }, [S, b, g]),
+                    g?.(I, b);
+                }, [I, b, g]),
                 r.useEffect(() => {
                     c && p.current?.focus();
                 }, [c]));
@@ -106,7 +106,7 @@ n.d(
                         }));
                 };
             }
-            function M(e) {
+            function P(e) {
                 return (l) => {
                     if (!c || "Escape" === l.key) return;
                     l.preventDefault();
@@ -146,8 +146,8 @@ n.d(
                             modifiers: u(e),
                         });
                 },
-                onKeyDown: M("keyDown"),
-                onKeyUp: M("keyUp"),
+                onKeyDown: P("keyDown"),
+                onKeyUp: P("keyUp"),
                 onBlur: function () {
                     for (let [e, l] of N.current)
                         (0, a.ZL)(t, n, { type: "input_keyboard", eventType: "keyUp", key: l, code: e, modifiers: 0 });

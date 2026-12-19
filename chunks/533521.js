@@ -1,23 +1,23 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(205693),
     r = n(827343),
     a = n(439372),
-    s = n(340344),
-    l = n(988468),
+    s = n(598476),
+    l = n(24898),
     o = n(723702),
     d = n(400845);
-let c = { enableStats: !1 },
-    u = (0, d.Ay)({
+let u = { enableStats: !1 },
+    c = (0, d.Ay)({
         kind: "user",
         name: "2026-03-krisp-stats-collection",
-        defaultConfig: c,
-        variations: { 1: { ...c, enableStats: !0 } },
+        defaultConfig: u,
+        variations: { 1: { ...u, enableStats: !0 } },
     });
 var _ = n(652215);
 class E extends a.A {
     handleExperimentChange = () => {
         if ((0, o.HZ)()) return;
-        let { enableStats: e } = u.getConfig({ location: "KrispExperimentManager handleExperimentChange" });
+        let { enableStats: e } = c.getConfig({ location: "KrispExperimentManager handleExperimentChange" });
         r.default.setNoiseCancellationEnableStats(e);
     };
     handleRtcConnectionState = (e) => {
@@ -33,4 +33,4 @@ class E extends a.A {
     stores = new Map().set(s.A, this.handleExperimentChange);
     actions = { RTC_CONNECTION_STATE: this.handleRtcConnectionState };
 }
-let A = new E();
+let f = new E();

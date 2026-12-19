@@ -6,8 +6,8 @@ var i = n(554146),
     l = n(927813),
     o = n(855986),
     d = n(73153);
-let c = u();
-function u() {
+let u = c();
+function c() {
     return { ignoreTimestamps: {} };
 }
 class _ extends o.Ay.PersistedStore {
@@ -15,23 +15,23 @@ class _ extends o.Ay.PersistedStore {
     static persistKey = "IgnoreNoticeStore";
     initialize(e) {
         let t = e?.ignoreTimestamps ?? {};
-        c = { ...u(), ignoreTimestamps: t };
+        u = { ...c(), ignoreTimestamps: t };
     }
     getState() {
-        return c;
+        return u;
     }
     getIgnoreTimestamps() {
-        return c.ignoreTimestamps;
+        return u.ignoreTimestamps;
     }
 }
 let E = new _(d.h, {
     RELATIONSHIP_IGNORE_USER_SUCCESS: function (e) {
         let { userId: t, timestamp: n } = e;
-        c.ignoreTimestamps[t] = n;
+        u.ignoreTimestamps[t] = n;
     },
 });
-var A = n(14594),
-    f = n(652215);
+var f = n(14594),
+    A = n(652215);
 let h = l.A.Millis.WEEK,
     I = l.A.Millis.DAYS_30;
 function p() {
@@ -42,10 +42,10 @@ function p() {
     });
 }
 function m(e, t, n, i) {
-    s.default.track(f.HAw.BLOCK_USER_FEEDBACK_SUBMITTED, { rating: e, feedback: t, reason: n, skipped: i });
+    s.default.track(A.HAw.BLOCK_USER_FEEDBACK_SUBMITTED, { rating: e, feedback: t, reason: n, skipped: i });
 }
 function g() {
-    let { isDismissed: e } = (0, r.FZ)(i.M.NAGBAR_NOTICE_IGNORE_USER_FEEDBACK, { cooldownDurationMs: A.aH });
+    let { isDismissed: e } = (0, r.FZ)(i.M.NAGBAR_NOTICE_IGNORE_USER_FEEDBACK, { cooldownDurationMs: f.aH });
     if (e) return !1;
     let t = E.getIgnoreTimestamps();
     return Object.keys(t).some((e) => {
@@ -54,5 +54,5 @@ function g() {
     });
 }
 function T(e, t, n, i) {
-    s.default.track(f.HAw.IGNORE_USER_FEEDBACK_SUBMITTED, { rating: e, feedback: t, reason: n, skipped: i });
+    s.default.track(A.HAw.IGNORE_USER_FEEDBACK_SUBMITTED, { rating: e, feedback: t, reason: n, skipped: i });
 }

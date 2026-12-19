@@ -4,7 +4,7 @@ var o = n(613412),
     l = n(517352),
     a = n(308588),
     s = n(670474),
-    r = n(821609),
+    r = n(43990),
     c = n(534514),
     d = n(834730),
     u = n(28863),
@@ -32,7 +32,7 @@ n.d(
                 name: o.ImpressionNames.PREMIUM_MARKETING_COMPONENT,
                 properties: { component_type: n, component_id: e, promotion_id: A },
             });
-            let y = (0, x.h)({
+            let y = (0, x.h3)({
                     buttonAction: N.button?.buttonAction ?? a.dz.OPEN_TIER_2_PAYMENT_MODAL,
                     deeplinkSection: N.button?.deeplinkSection,
                     applicationId: N.button?.navigableStorefrontApplicationId?.value,
@@ -43,7 +43,7 @@ n.d(
                 }),
                 I = (0, b.a)(N.body),
                 T = (0, b.C)(N.helpArticle, N.helpArticleId),
-                { icon: C, iconPosition: f } = (0, x.x)({ buttonAction: N.button?.buttonAction });
+                { icon: C, iconPosition: f, variant: M } = (0, x.xh)({ buttonAction: N.button?.buttonAction });
             return (0, i.jsxs)("div", {
                 className: g.kL,
                 children: [
@@ -84,7 +84,7 @@ n.d(
                         (0, i.jsx)("div", {
                             className: g.UD,
                             children: (0, i.jsx)(r.$, {
-                                variant: N.buttonVariant === s.F.PRIMARY ? "primary" : "expressive",
+                                variant: N.buttonVariant === s.F.PRIMARY ? "primary" : (M ?? "expressive"),
                                 size: "md",
                                 onClick: y,
                                 text: N.button.copy,

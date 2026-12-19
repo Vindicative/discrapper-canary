@@ -1,111 +1,111 @@
 var n = r(892730),
     i = r(518206),
-    o = r(652664),
-    a = r(994965),
+    a = r(652664),
+    o = r(994965),
     s = r(470194),
     l = r(631705),
     u = r(845062),
     c = r(958203),
-    f = r(582128),
-    d = r(997401);
+    d = r(582128),
+    f = r(997401);
 r.d(
     t,
     {},
     {
         e: function (e, t, r) {
             let {
-                    isDisabled: p = !1,
-                    isReadOnly: h = !1,
+                    isDisabled: h = !1,
+                    isReadOnly: p = !1,
                     value: m,
-                    name: v,
-                    form: g,
-                    children: y,
+                    name: g,
+                    form: y,
+                    children: v,
                     isRequired: b,
-                    validationBehavior: w = "aria",
-                    "aria-label": _,
-                    "aria-labelledby": S,
-                    "aria-describedby": E,
-                    onPressStart: x,
+                    validationBehavior: _ = "aria",
+                    "aria-label": w,
+                    "aria-labelledby": E,
+                    "aria-describedby": x,
+                    onPressStart: T,
                     onPressEnd: C,
-                    onPressChange: k,
-                    onPress: T,
-                    onPressUp: M,
-                    onClick: P,
+                    onPressChange: P,
+                    onPress: S,
+                    onPressUp: k,
+                    onClick: A,
                 } = e,
-                A = (0, d.KZ)({ ...e, value: t.isSelected }),
-                { isInvalid: I, validationErrors: O, validationDetails: R } = A.displayValidation;
-            (0, l.X)(e, A, r);
-            let { pressProps: L, isPressed: D } = (0, u.d)({
-                    onPressStart: x,
+                M = (0, f.KZ)({ ...e, value: t.isSelected }),
+                { isInvalid: R, validationErrors: O, validationDetails: I } = M.displayValidation;
+            (0, l.X)(e, M, r);
+            let { pressProps: D, isPressed: L } = (0, u.d)({
+                    onPressStart: T,
                     onPressEnd: C,
-                    onPressChange: k,
-                    onPress: T,
-                    onPressUp: M,
-                    onClick: P,
-                    isDisabled: p,
+                    onPressChange: P,
+                    onPress: S,
+                    onPressUp: k,
+                    onClick: A,
+                    isDisabled: h,
                 }),
-                [F, N] = (0, f.useState)(!1),
+                [N, F] = (0, d.useState)(!1),
                 { pressProps: j } = (0, u.d)({
                     onPressStart(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
                             ? e.continuePropagation()
-                            : (x?.(e), k?.(!0), N(!0));
+                            : (T?.(e), P?.(!0), F(!0));
                     },
                     onPressEnd(e) {
                         "keyboard" === e.pointerType || "virtual" === e.pointerType
                             ? e.continuePropagation()
-                            : (C?.(e), k?.(!1), N(!1));
+                            : (C?.(e), P?.(!1), F(!1));
                     },
                     onPressUp(e) {
-                        "keyboard" === e.pointerType || "virtual" === e.pointerType ? e.continuePropagation() : M?.(e);
+                        "keyboard" === e.pointerType || "virtual" === e.pointerType ? e.continuePropagation() : k?.(e);
                     },
-                    onClick: P,
+                    onClick: A,
                     onPress(n) {
                         if ("keyboard" === n.pointerType || "virtual" === n.pointerType)
                             return void n.continuePropagation();
-                        (T?.(n), t.toggle(), r.current?.focus());
-                        let { [d.Lf]: i } = e,
-                            { commitValidation: o } = i || A;
-                        o();
+                        (S?.(n), t.toggle(), r.current?.focus());
+                        let { [f.Lf]: i } = e,
+                            { commitValidation: a } = i || M;
+                        a();
                     },
-                    isDisabled: p || h,
+                    isDisabled: h || p,
                 }),
-                { focusableProps: B } = (0, a.Wc)(e, r),
-                U = (0, o.v)(L, B),
-                $ = (0, n.$)(e, { labelable: !0 });
+                { focusableProps: V } = (0, o.Wc)(e, r),
+                B = (0, a.v)(D, V),
+                U = (0, n.$)(e, { labelable: !0 });
             (0, s.F)(r, t.defaultSelected, t.setSelected);
-            let V = (0, c.L)(),
-                H = (0, c.L)();
+            let $ = (0, c.L)(),
+                W = (0, c.L)();
             return {
-                labelProps: (0, o.v)(j, { onClick: (e) => e.preventDefault() }),
-                inputProps: (0, o.v)($, {
+                labelProps: (0, a.v)(j, { onClick: (e) => e.preventDefault() }),
+                inputProps: (0, a.v)(U, {
                     checked: t.isSelected,
-                    "aria-required": (b && "aria" === w) || void 0,
-                    required: b && "native" === w,
-                    "aria-invalid": I || "invalid" === e.validationState || void 0,
+                    "aria-required": (b && "aria" === _) || void 0,
+                    required: b && "native" === _,
+                    "aria-invalid": R || "invalid" === e.validationState || void 0,
                     "aria-errormessage": e["aria-errormessage"],
                     "aria-controls": e["aria-controls"],
-                    "aria-readonly": h || void 0,
-                    "aria-describedby": [V.id, H.id, E].filter(Boolean).join(" ") || void 0,
+                    "aria-readonly": p || void 0,
+                    "aria-describedby": [$.id, W.id, x].filter(Boolean).join(" ") || void 0,
                     onChange: (e) => {
                         (e.stopPropagation(), t.setSelected((0, i.wt)(e).checked));
                     },
-                    disabled: p,
+                    disabled: h,
                     ...(null == m ? {} : { value: m }),
-                    name: v,
-                    form: g,
+                    name: g,
+                    form: y,
                     type: "checkbox",
-                    ...U,
+                    ...B,
                 }),
-                descriptionProps: V,
-                errorMessageProps: H,
+                descriptionProps: $,
+                errorMessageProps: W,
                 isSelected: t.isSelected,
-                isPressed: D || F,
-                isDisabled: p,
-                isReadOnly: h,
-                isInvalid: I || "invalid" === e.validationState,
+                isPressed: L || N,
+                isDisabled: h,
+                isReadOnly: p,
+                isInvalid: R || "invalid" === e.validationState,
                 validationErrors: O,
-                validationDetails: R,
+                validationDetails: I,
             };
         },
     },

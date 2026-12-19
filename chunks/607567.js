@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(713402),
     o = n(73153),
     d = n(181079),
-    c = n(5180),
-    u = n(619019),
+    u = n(5180),
+    c = n(619019),
     _ = n(46653),
     E = n(734057),
-    A = n(696451),
-    f = n(287809),
+    f = n(696451),
+    A = n(287809),
     h = n(977997),
     I = n(661191),
     p = n(427262),
@@ -21,10 +21,10 @@ let g = Object.freeze([]),
     S = null;
 function N(e) {
     let t = T[e];
-    return (null == t && ((t = new y(e)), (T[e] = t)), t);
+    return (null == t && ((t = new L(e)), (T[e] = t)), t);
 }
 function C(e, t) {
-    return A.Ay.getMember(e, t.id);
+    return f.Ay.getMember(e, t.id);
 }
 function O(e, t, n) {
     let i = t?.nick ?? p.Ay.getName(n);
@@ -33,11 +33,11 @@ function O(e, t, n) {
 function R(e, t) {
     return `${e.selfStream ? "\0" : "\x01"}${t.toLowerCase()}\0${e.userId}`;
 }
-function L(e, t, n, i) {
+function y(e, t, n, i) {
     var r;
-    let a = f.default.getUser(n),
+    let a = A.default.getUser(n),
         s = null == a;
-    null == a && (a = new u.A({ id: n, username: "...", discriminator: n.slice(-5, -1) }));
+    null == a && (a = new c.A({ id: n, username: "...", discriminator: n.slice(-5, -1) }));
     let { member: l, comparator: o } = O(e, C(t, (r = a)), r),
         d = {
             voiceState: e,
@@ -49,7 +49,7 @@ function L(e, t, n, i) {
         };
     return (s && (d._isPlaceholder = !0), d);
 }
-class y {
+class L {
     guildId;
     _pending = new Set();
     _voiceStates = new l.J(
@@ -71,9 +71,9 @@ class y {
         if (null != this._pending) return (this._pending.add(e), !1);
         let t = h.A.getVoiceState(this.guildId, e),
             n = this._voiceStates.get(e),
-            i = f.default.getUser(e);
+            i = A.default.getUser(e);
         if (null != t && null != i) {
-            if (null == n) return (this._voiceStates.set(e, L(t, this.guildId, e)), !0);
+            if (null == n) return (this._voiceStates.set(e, y(t, this.guildId, e)), !0);
             else if (n.voiceState !== t) {
                 let r = C(this.guildId, i),
                     a = r?.nick ?? p.Ay.getName(i);
@@ -85,7 +85,7 @@ class y {
     updateMember(e) {
         if (null != this._pending) return (this._pending.add(e), !1);
         let t = this._voiceStates.get(e),
-            n = f.default.getUser(e);
+            n = A.default.getUser(e);
         if (null != t && null != n) {
             let i = C(this.guildId, n);
             if (i?.nick !== t.member?.nick || i?.avatar !== t.member?.avatar) {
@@ -99,9 +99,9 @@ class y {
         return (
             null == this._pending &&
             this._voiceStates.values().reduce((e, t) => {
-                let n = f.default.getUser(t.user.id);
+                let n = A.default.getUser(t.user.id);
                 return null != n && t.user !== n
-                    ? (this._voiceStates.set(n.id, L(t.voiceState, this.guildId, n.id, t)), !0)
+                    ? (this._voiceStates.set(n.id, y(t.voiceState, this.guildId, n.id, t)), !0)
                     : e;
             }, !1)
         );
@@ -130,10 +130,10 @@ class y {
         }
     }
 }
-function D() {
+function b() {
     return r().reduce(T, (e, t) => t.updateUsers() || e, !1);
 }
-function b() {
+function D() {
     let e = null != S;
     return ((S = null), e);
 }
@@ -154,13 +154,13 @@ class M extends a.Ay.Store {
     static displayName = "SortedVoiceStateStore";
     initialize() {
         (P(),
-            this.waitFor(_.default, E.A, d.A, A.Ay, f.default, h.A),
-            this.syncWith([f.default], D),
-            this.syncWith([d.A], b),
+            this.waitFor(_.default, E.A, d.A, f.Ay, A.default, h.A),
+            this.syncWith([A.default], b),
+            this.syncWith([d.A], D),
             this.syncWith([E.A], v));
     }
     getVoiceStates(e) {
-        return (0, c.ai)(e)
+        return (0, u.ai)(e)
             ? (function () {
                   if (
                       null != S &&
@@ -259,4 +259,4 @@ let U = new M(o.h, {
         return t;
     },
 });
-n.d(t, {}, { Ay: U, RQ: L, hz: R });
+n.d(t, {}, { Ay: U, RQ: y, hz: R });

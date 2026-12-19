@@ -7,18 +7,18 @@ n(228785);
 var l = n(478676),
     o = n.n(l),
     d = n(780788),
-    c = n(403362),
-    u = n(998218),
+    u = n(403362),
+    c = n(998218),
     _ = n(182490),
     E = n(417964);
-let A = new (s())({ max: 50 });
-function f(e) {
-    let t = A.get(e);
+let f = new (s())({ max: 50 });
+function A(e) {
+    let t = f.get(e);
     if (null != t) return t;
     let n = (0, E.Fd)(e),
         i = (0, E.El)(n),
         r = { whitespaceSanitized: n, fullySanitized: i };
-    return (A.set(e, r), r);
+    return (f.set(e, r), r);
 }
 let h = ["http:", "https:", "discord:", "tel:", "sms:", "mailto:"],
     I = [
@@ -68,12 +68,12 @@ function N(e, t) {
     return i;
 }
 function C(e) {
-    if ((0, d.rL)(e) || f(e).whitespaceSanitized !== e) return !0;
-    let t = u.A.toURLSafe(e);
+    if ((0, d.rL)(e) || A(e).whitespaceSanitized !== e) return !0;
+    let t = c.A.toURLSafe(e);
     if (null == t) return !0;
     if ("http:" !== t.protocol && "https:" !== t.protocol) return !1;
     let n = e.split("/");
-    return n.length < 3 || "" !== n[1] || u.A.safeDecodeURIComponent(n[2]) !== n[2];
+    return n.length < 3 || "" !== n[1] || c.A.safeDecodeURIComponent(n[2]) !== n[2];
 }
 function O(e) {
     try {
@@ -117,34 +117,34 @@ let R = {
     },
     parse(e, t, n) {
         let [i, a, s, l] = e;
-        function u() {
+        function c() {
             return { type: _.D.TEXT, content: i };
         }
-        if (null != n.maskedLinkValidation) return ((n.maskedLinkValidation.foundNestedMaskedLink = !0), u());
-        if (C(s)) return u();
-        let E = f(s),
-            A = f(a),
-            h = f(null != l ? l : ""),
+        if (null != n.maskedLinkValidation) return ((n.maskedLinkValidation.foundNestedMaskedLink = !0), c());
+        if (C(s)) return c();
+        let E = A(s),
+            f = A(a),
+            h = A(null != l ? l : ""),
             R = E.whitespaceSanitized,
-            L = A.fullySanitized,
-            y = h.fullySanitized,
-            D = L.trim();
-        if (0 === R.trim().length || 0 === D.length) return u();
-        let b = O(o().unescapeUrl(s));
-        if (null == b || (0, d.F9)(l)) return u();
+            y = f.fullySanitized,
+            L = h.fullySanitized,
+            b = y.trim();
+        if (0 === R.trim().length || 0 === b.length) return c();
+        let D = O(o().unescapeUrl(s));
+        if (null == D || (0, d.F9)(l)) return c();
         let v = { ...n, allowEscape: !1, parseInlineCodeChildContent: !0 },
             P = { foundNestedMaskedLink: !1 },
             M = { ...v, maskedLinkValidation: P },
             U = n.allowEmojiLinks ? p : I,
             w = [...U, ...m],
             G = [...g, ...T],
-            x = t(L, M);
-        if (S(P)) return u();
+            x = t(y, M);
+        if (S(P)) return c();
         let k = N(x, w, [_.D.EMOJI]),
-            F = t(y, M);
-        if (S(P)) return u();
+            F = t(L, M);
+        if (S(P)) return c();
         let B = N(F, G);
-        if (null == k || null == B) return u();
+        if (null == k || null == B) return c();
         let V = (function e(t) {
             let n = "";
             for (let i of t)
@@ -179,20 +179,20 @@ let R = {
                         n += `<${i.type}Content>`;
                         break;
                     default:
-                        (0, c.xb)(i.type);
+                        (0, u.xb)(i.type);
                 }
             return n;
         })(k);
-        if (0 === V.trim().length || (0, d.Ay)(V).length > 0) return u();
-        if (V !== L) {
-            if ((0, d.Ay)(L).length > 0) return u();
+        if (0 === V.trim().length || (0, d.Ay)(V).length > 0) return c();
+        if (V !== y) {
+            if ((0, d.Ay)(y).length > 0) return c();
             let e = t(V, M);
-            if (S(P) || null == N(e, [...w, _.D.EMOJI])) return u();
+            if (S(P) || null == N(e, [...w, _.D.EMOJI])) return c();
         }
         let H = r().pick(t.rules, U),
-            j = o().parserFor(H)(A.whitespaceSanitized, v),
+            j = o().parserFor(H)(f.whitespaceSanitized, v),
             W = h.whitespaceSanitized,
-            { target: Y } = b;
+            { target: Y } = D;
         return { content: j, target: Y, title: W };
     },
 };

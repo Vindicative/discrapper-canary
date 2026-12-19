@@ -1,16 +1,16 @@
 n.d(t, {
     F2: () => p,
     P$: () => d,
-    WZ: () => c,
+    WZ: () => u,
     e: () => o,
     G1: () => I,
     pj: () => l,
     U4: () => h,
     fG: () => E,
-    yg: () => f,
-    PH: () => A,
+    yg: () => A,
+    PH: () => f,
     ws: () => _,
-    $x: () => u,
+    $x: () => c,
 });
 var i,
     r,
@@ -31,12 +31,12 @@ var i,
         r);
 let o = ">=22.0.0",
     d = ">=22.0.0",
-    c = ">=24.0.0",
-    u = ">=10.0.17763",
+    u = ">=24.0.0",
+    c = ">=10.0.17763",
     _ = "<10.0.22000",
     E = ">=10.0.26100",
-    A = ">=10.0.26100",
-    f = ">=10.0.22000";
+    f = ">=10.0.26100",
+    A = ">=10.0.22000";
 var h = (((a = {}).GUILD = "guild"), (a.CALL = "call"), a);
 let I = s.StreamNotificationsGuildMaxSize,
     p = new Set(["chrome.exe", "opera.exe", "firefox.exe", "brave.exe", "msedge.exe"]);

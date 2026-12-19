@@ -1,133 +1,133 @@
-var s = i(582128),
-    n = i(855986),
-    r = i(714114),
-    l = i(87664),
-    a = i(616356),
-    c = i(46653),
-    d = i(734057),
-    o = i(988468),
-    h = i(576705),
-    u = i(290863),
-    j = i(994500),
-    x = i(894768),
-    v = i(977997),
-    m = i(851767),
-    f = i(343129),
-    g = i(489379),
-    N = i(818348),
-    A = i(731854);
-let p = Object.freeze([]),
+var i = n(582128),
+    r = n(855986),
+    a = n(714114),
+    s = n(87664),
+    l = n(616356),
+    o = n(46653),
+    d = n(734057),
+    u = n(24898),
+    c = n(576705),
+    _ = n(290863),
+    E = n(994500),
+    f = n(894768),
+    A = n(977997),
+    h = n(851767),
+    I = n(343129),
+    p = n(489379),
+    m = n(818348),
+    g = n(731854);
+let T = Object.freeze([]),
     S = {
-        ApplicationStreamingStore: a.A,
-        MediaEngineStore: o.Ay,
-        PresenceStore: u.A,
-        RelationshipStore: j.A,
-        SelfPresenceStore: x.A,
-        UserProfileStore: m.A,
+        ApplicationStreamingStore: l.A,
+        MediaEngineStore: u.Ay,
+        PresenceStore: _.A,
+        RelationshipStore: E.A,
+        SelfPresenceStore: f.A,
+        UserProfileStore: h.A,
     },
-    w = { ChannelStore: d.A, PermissionStore: h.A, PresenceStore: u.A, VoiceStateStore: v.A },
-    y = { ...S, ...w },
-    b = Object.freeze({ voiceActivity: void 0, voiceChannel: void 0, voiceState: void 0 });
-function I(e) {
-    let { userId: t, currentUserId: i, guildId: s } = e,
-        n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : S,
-        r = null != t ? n.PresenceStore.getActivities(t) : p,
-        a = (function (e) {
-            let { userId: t, currentUserId: i, guildId: s } = e,
-                n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : S;
+    N = { ChannelStore: d.A, PermissionStore: c.A, PresenceStore: _.A, VoiceStateStore: A.A },
+    C = { ...S, ...N },
+    O = Object.freeze({ voiceActivity: void 0, voiceChannel: void 0, voiceState: void 0 });
+function R(e) {
+    let { userId: t, currentUserId: n, guildId: i } = e,
+        r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : S,
+        a = null != t ? r.PresenceStore.getActivities(t) : T,
+        l = (function (e) {
+            let { userId: t, currentUserId: n, guildId: i } = e,
+                r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : S;
             return null == t
-                ? N.cl.OFFLINE
-                : t === i
-                  ? n.SelfPresenceStore.getStatus()
-                  : n.PresenceStore.getStatus(t, s);
-        })({ userId: t, currentUserId: i, guildId: s }, n);
+                ? m.cl.OFFLINE
+                : t === n
+                  ? r.SelfPresenceStore.getStatus()
+                  : r.PresenceStore.getStatus(t, i);
+        })({ userId: t, currentUserId: n, guildId: i }, r);
     return {
-        activities: r,
-        isOffline: a === N.cl.OFFLINE || a === N.cl.INVISIBLE,
-        isPrivate: null != t && n.UserProfileStore.getUserProfile(t)?.private === !0,
-        stream: n.MediaEngineStore.supports(A.O5.VIDEO)
-            ? (0, l.M)(t, [n.ApplicationStreamingStore, n.RelationshipStore])
+        activities: a,
+        isOffline: l === m.cl.OFFLINE || l === m.cl.INVISIBLE,
+        isPrivate: null != t && r.UserProfileStore.getUserProfile(t)?.private === !0,
+        stream: r.MediaEngineStore.supports(g.O5.VIDEO)
+            ? (0, s.M)(t, [r.ApplicationStreamingStore, r.RelationshipStore])
             : null,
     };
 }
-function C(e) {
-    let { userId: t, guildId: i } = e,
-        s = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : w,
-        n = (0, r.t$)({ userId: t, guildId: i }, s);
-    return null == n.voiceChannel
-        ? b
+function y(e) {
+    let { userId: t, guildId: n } = e,
+        i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N,
+        r = (0, a.t$)({ userId: t, guildId: n }, i);
+    return null == r.voiceChannel
+        ? O
         : {
-              ...n,
+              ...r,
               voiceActivity: (function (e, t) {
-                  let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : w;
+                  let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : N;
                   if (null != e && null != t)
                       return (
-                          i.PresenceStore.findActivity(e, (s) =>
-                              (0, g.c)({
-                                  activity: s,
+                          n.PresenceStore.findActivity(e, (i) =>
+                              (0, p.c)({
+                                  activity: i,
                                   voiceChannelId: t,
-                                  voiceStateForSession: i.VoiceStateStore.getVoiceStateForSession(e, s.session_id),
+                                  voiceStateForSession: n.VoiceStateStore.getVoiceStateForSession(e, i.session_id),
                               }),
                           ) ?? void 0
                       );
-              })(t, n.voiceChannel.id, s),
+              })(t, r.voiceChannel.id, i),
           };
 }
-function P(e, t) {
-    let { activities: i, isOffline: s, isPrivate: n, stream: r } = e,
-        { voiceActivity: l, voiceChannel: a, voiceState: c } = t,
-        d = (0, f.U)(i);
+function L(e, t) {
+    let { activities: n, isOffline: i, isPrivate: r, stream: a } = e,
+        { voiceActivity: s, voiceChannel: l, voiceState: o } = t,
+        d = (0, I.U)(n);
     return {
-        cards: s ? [] : (0, f.I)({ stream: r, live: d, voiceChannel: a, voiceActivity: l, isPrivate: n }),
-        isOffline: s,
-        isPrivate: n,
+        cards: i ? [] : (0, I.I)({ stream: a, live: d, voiceChannel: l, voiceActivity: s, isPrivate: r }),
+        isOffline: i,
+        isPrivate: r,
         live: d,
-        stream: r,
-        voiceActivity: l,
-        voiceChannel: a,
-        voiceState: c,
+        stream: a,
+        voiceActivity: s,
+        voiceChannel: l,
+        voiceState: o,
     };
 }
-i.d(
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let { userId: t, currentUserId: i, guildId: r } = e,
-                l = (0, n.bG)([c.default], () => i ?? c.default.getId()),
-                f = (0, n.cf)(
-                    [a.A, o.Ay, u.A, j.A, x.A, m.A],
+            let { userId: t, currentUserId: n, guildId: a } = e,
+                s = (0, r.bG)([o.default], () => n ?? o.default.getId()),
+                I = (0, r.cf)(
+                    [l.A, u.Ay, _.A, E.A, f.A, h.A],
                     () =>
-                        I(
-                            { userId: t, currentUserId: l, guildId: r },
+                        R(
+                            { userId: t, currentUserId: s, guildId: a },
                             {
-                                ApplicationStreamingStore: a.A,
-                                MediaEngineStore: o.Ay,
-                                PresenceStore: u.A,
-                                RelationshipStore: j.A,
-                                SelfPresenceStore: x.A,
-                                UserProfileStore: m.A,
+                                ApplicationStreamingStore: l.A,
+                                MediaEngineStore: u.Ay,
+                                PresenceStore: _.A,
+                                RelationshipStore: E.A,
+                                SelfPresenceStore: f.A,
+                                UserProfileStore: h.A,
                             },
                         ),
-                    [l, r, t],
+                    [s, a, t],
                 ),
-                g = (0, n.cf)(
-                    [d.A, h.A, u.A, v.A],
+                p = (0, r.cf)(
+                    [d.A, c.A, _.A, A.A],
                     () =>
-                        C(
-                            { userId: t, guildId: r },
-                            { ChannelStore: d.A, PermissionStore: h.A, PresenceStore: u.A, VoiceStateStore: v.A },
+                        y(
+                            { userId: t, guildId: a },
+                            { ChannelStore: d.A, PermissionStore: c.A, PresenceStore: _.A, VoiceStateStore: A.A },
                         ),
-                    [r, t],
+                    [a, t],
                 );
-            return s.useMemo(() => P(f, g), [f, g]);
+            return i.useMemo(() => L(I, p), [I, p]);
         },
         G: function (e) {
-            let { userId: t, currentUserId: i, guildId: s } = e,
-                n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : y;
-            return P(
-                I({ userId: t, currentUserId: i ?? c.default.getId(), guildId: s }, n),
-                C({ userId: t, guildId: s }, n),
+            let { userId: t, currentUserId: n, guildId: i } = e,
+                r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : C;
+            return L(
+                R({ userId: t, currentUserId: n ?? o.default.getId(), guildId: i }, r),
+                y({ userId: t, guildId: i }, r),
             );
         },
     },

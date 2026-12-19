@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u;
+let i, r, a, s, l, o, d, u, c;
 (n.r(t),
     n.d(t, {
         AnalyticsActionHandlers: () => $,
@@ -14,17 +14,17 @@ let i, r, a, s, l, o, d, c, u;
         getBrowser: () => eh,
         getCampaignParams: () => em,
         getDevice: () => eI,
-        getOS: () => eA,
+        getOS: () => ef,
         getSuperProperties: () => eS,
         getSuperPropertiesBase64: () => eN,
         isThrottled: () => eR,
-        trackMaker: () => eL,
+        trackMaker: () => ey,
     }));
 var _,
     E = n(812729),
-    A = n.n(E),
-    f = n(284009),
-    h = n.n(f),
+    f = n.n(E),
+    A = n(284009),
+    h = n.n(A),
     I = n(264572).hp;
 function p(e) {
     try {
@@ -43,10 +43,10 @@ var g = n(80703),
     C = n(611599),
     O = n(818348);
 let R = "x-science-test",
-    L = new C.Vy("AnalyticsTrackingStore"),
-    y = [0, 100, 1e3],
-    D = 1500,
-    b = 0,
+    y = new C.Vy("AnalyticsTrackingStore"),
+    L = [0, 100, 1e3],
+    b = 1500,
+    D = 0,
     v = 0,
     P = 0,
     M = 0,
@@ -73,8 +73,8 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
         handleTrack: () => {},
         handleSetAnalyticsToken: () => {},
     },
-    X = [],
-    z = null,
+    z = [],
+    X = null,
     q = !1,
     Q = () => Promise.resolve({ sessionId: void 0 }),
     J = (e) => {
@@ -86,22 +86,22 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             TRACKING_URL: l,
             drainTimeoutOverride: o,
             waitFor: d,
-            scheduleWhenIdle: c = Y,
-            getLaunchSignature: u = () => null,
+            scheduleWhenIdle: u = Y,
+            getLaunchSignature: c = () => null,
             submitEvents: _,
             sendUnloadRequest: E,
         } = e;
-        function A() {
-            return 0 !== X.length && (null != r ? null != i : null != a());
+        function f() {
+            return 0 !== z.length && (null != r ? null != i : null != a());
         }
-        function f(e) {
+        function A(e) {
             let { shouldFlushOnNextTick: t = !1 } = e;
-            null == z && A() && (z = t ? setTimeout(h, 0) : c(h, { timeout: D }));
+            null == X && f() && (X = t ? setTimeout(h, 0) : u(h, { timeout: b }));
         }
         function h() {
-            if (((z = null), !A())) return Promise.resolve();
-            let e = X.slice();
-            ((X = []), (G = W(G)));
+            if (((X = null), !f())) return Promise.resolve();
+            let e = z.slice();
+            ((z = []), (G = W(G)));
             let t = e.length;
             ((x = Math.min(x, t)), (k = Math.max(k, t)), (F = W(F, t)));
             let n = I(e);
@@ -114,7 +114,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                             (P = W(P)));
                     },
                     (t) => {
-                        (X.unshift(...e), (M = W(M)));
+                        (z.unshift(...e), (M = W(M)));
                         let { message: n } = t.body || t;
                         console.warn("[AnalyticsTrackingStore] Track:", n);
                     },
@@ -139,13 +139,13 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             );
         }
         function p() {
-            if (null != _ || null == E || 0 === X.length || !A()) return !1;
-            let e = X.slice(),
+            if (null != _ || null == E || 0 === z.length || !f()) return !1;
+            let e = z.slice(),
                 t = Date.now(),
                 n = e.map((e) => ({ ...e, properties: { ...e.properties, client_send_timestamp: t } }));
             return (
                 !!E(l, JSON.stringify({ token: i, events: n })) &&
-                ((X = []), (z = null), e.forEach((e) => e.resolve?.()), !0)
+                ((z = []), (X = null), e.forEach((e) => e.resolve?.()), !0)
             );
         }
         function N() {
@@ -156,7 +156,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                     rpc_success_count: P,
                     rpc_failure_count: M,
                     first_seen_event_sequence_number: U,
-                    last_seen_event_sequence_number: b,
+                    last_seen_event_sequence_number: D,
                     telemetry_period_start_timestamp: w,
                     telemetry_period_end_timestamp: Date.now(),
                     event_queue_rejection_count: v,
@@ -166,7 +166,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                     event_queue_batch_avg_size: G > 0 ? F / G : 0,
                     science_request_id: j,
                     science_response: H,
-                    launch_signature: u(),
+                    launch_signature: c(),
                 },
             };
             return (
@@ -178,13 +178,13 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                 (k = 0),
                 (F = 0),
                 (w = Date.now()),
-                (U = b),
+                (U = D),
                 I([e], O.mX.CLIENT_TELEMETRY).catch((e) => {
-                    L.trace(`client telemetry flush failed (status ${e?.status ?? "unknown"})`);
+                    y.trace(`client telemetry flush failed (status ${e?.status ?? "unknown"})`);
                 })
             );
         }
-        ((D = o ?? 1500),
+        ((b = o ?? 1500),
             !q &&
                 "u" > typeof document &&
                 ((q = !0),
@@ -220,7 +220,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                             ),
                         };
                     })(),
-                    f({ shouldFlushOnNextTick: !1 }),
+                    A({ shouldFlushOnNextTick: !1 }),
                     !1
                 );
             }),
@@ -260,28 +260,28 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                                 properties: {
                                     client_track_timestamp: Date.now(),
                                     client_heartbeat_session_id: s,
-                                    event_sequence_number: ++b,
+                                    event_sequence_number: ++D,
                                     ...n,
                                 },
                                 resolve: o,
                             },
-                            c = (function (e) {
+                            u = (function (e) {
                                 if (null != r) return r;
                                 let t = e.fingerprint ?? a();
                                 return null != t ? (0, g.d)(t) : null;
                             })(d);
-                        if ((null != c && (d.properties.client_uuid = K.generate(c)), X.push(d), X.length > 1e4)) {
-                            let e = X.length - 1e4;
-                            ((v = W(v, e)), (X = X.slice(-1e4)));
+                        if ((null != u && (d.properties.client_uuid = K.generate(u)), z.push(d), z.length > 1e4)) {
+                            let e = z.length - 1e4;
+                            ((v = W(v, e)), (z = z.slice(-1e4)));
                         }
-                        i ? f({ shouldFlushOnNextTick: !0 }) : f({ shouldFlushOnNextTick: !1 });
+                        i ? A({ shouldFlushOnNextTick: !0 }) : A({ shouldFlushOnNextTick: !1 });
                     }),
                     !1
                 );
             }),
             ($.handleSetAnalyticsToken = function (e) {
                 let { analyticsToken: t, userId: n } = e;
-                return (null == i && null != t && ((i = t), (r = n), f({ shouldFlushOnNextTick: !1 })), !1);
+                return (null == i && null != t && ((i = t), (r = n), A({ shouldFlushOnNextTick: !1 })), !1);
             }));
         class C extends T.Ay.Store {
             static displayName = "AnalyticsTrackingStore";
@@ -290,7 +290,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             }
             submitEventsImmediately = I;
             requestDrain = () => {
-                for (let e of (h(), y))
+                for (let e of (h(), L))
                     setTimeout(() => {
                         h();
                     }, e);
@@ -310,8 +310,8 @@ var ei = n(70298),
     el = n(362474),
     eo = n(71931);
 let ed = "deviceProperties",
-    ec = "devicePropertiesVersion",
-    eu = "referralProperties";
+    eu = "devicePropertiesVersion",
+    ec = "referralProperties";
 function e_() {}
 let eE = window.DiscordNative;
 if (null != eE) {
@@ -368,7 +368,7 @@ if (null != eE) {
         null != e && (a.os_build_revision = e.toString());
     }
 }
-function eA() {
+function ef() {
     let { userAgent: e } = window.navigator;
     if (/Windows/i.test(e)) return /Phone/.test(e) ? "Windows Mobile" : "Windows";
     if (/(iPhone|iPad|iPod)/.test(e)) return "iOS";
@@ -379,7 +379,7 @@ function eA() {
     else if (/Linux/i.test(e)) return "Linux";
     else return "";
 }
-function ef(e, t) {
+function eA(e, t) {
     if (null == e) return "";
     t = t.replace(/[[]/, "\\[").replace(/[\]]/, "\\]");
     let n = RegExp(`[\\?&]${t}=([^&#]*)`).exec(e);
@@ -434,7 +434,7 @@ function em(e) {
     let t = {};
     return (
         ep.forEach((n) => {
-            let i = ef(e, n);
+            let i = eA(e, n);
             i.length > 0 && (t[n] = i);
         }),
         t
@@ -465,7 +465,7 @@ function eg() {
                                   : null;
                 if (null != i) {
                     t.search_engine = i;
-                    let e = ef(n, "yahoo" !== i ? "q" : "p");
+                    let e = eA(n, "yahoo" !== i ? "q" : "p");
                     e.length > 0 && (t.mp_keyword = e);
                 }
                 return t;
@@ -477,9 +477,9 @@ if (null == a)
     try {
         a = (function () {
             let e = es.w.get(ed);
-            if (null == e || 1 !== es.w.get(ec)) {
+            if (null == e || 1 !== es.w.get(eu)) {
                 let t;
-                (((t = {}).os = eA()),
+                (((t = {}).os = ef()),
                     (t.browser = eh()),
                     (t.device = eI()),
                     (t.device_model_name = ""),
@@ -487,15 +487,15 @@ if (null == a)
                     (t.has_client_mods = (0, ei.b)()),
                     (e = t),
                     es.w.set(ed, e),
-                    es.w.set(ec, 1));
+                    es.w.set(eu, 1));
             }
-            let t = es.w.get(eu);
-            null == t && ((t = eg()), es.w.set(eu, t));
-            let n = el.u.get(eu);
+            let t = es.w.get(ec);
+            null == t && ((t = eg()), es.w.set(ec, t));
+            let n = el.u.get(ec);
             if (null == n) {
                 var i;
                 let e;
-                ((i = eg()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (n = e), el.u.set(eu, n));
+                ((i = eg()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (n = e), el.u.set(ec, n));
             }
             return {
                 ...e,
@@ -539,8 +539,8 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("681605", 10))) || (l.client_build_number = d),
-    null == (c = eE?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
+    isNaN((d = parseInt("699524", 10))) || (l.client_build_number = d),
+    null == (u = eE?.app.getBuildNumber()) || isNaN(u) || (l.native_build_number = u),
     (l.client_event_source = (function () {
         try {
             if (__OVERLAY__) return "OVERLAY";
@@ -549,7 +549,7 @@ eT(
     })()),
     (l.has_client_mods = (0, ei.b)()),
     (l.client_launch_id = eo.C),
-    null != (u = e_()?.installSource) && (l.install_source = u),
+    null != (c = e_()?.installSource) && (l.install_source = c),
     l),
 );
 let eC = {},
@@ -557,7 +557,7 @@ let eC = {},
 function eR(e) {
     return null != eC[e] && eC[e] > Date.now();
 }
-let eL = (e) => {
+let ey = (e) => {
     let { addBreadcrumb: t, analyticEventConfigs: i, dispatcher: r, TRACK_ACTION_NAME: a } = e,
         s = function (e, t, n) {
             return new Promise((i) => {
@@ -583,7 +583,7 @@ let eL = (e) => {
                     return Promise.resolve();
                 if (o.deduplicate) {
                     let e = eO[t];
-                    if (A()(e, l)) return Promise.resolve();
+                    if (f()(e, l)) return Promise.resolve();
                     eO[t] = l;
                 }
                 eC[t] = Date.now() + o.throttlePeriod;

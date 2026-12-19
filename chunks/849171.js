@@ -6,15 +6,15 @@ var i = n(435558),
     l = n(499979),
     o = n(73153),
     d = n(323073),
-    c = n(432005),
-    u = n(451919),
+    u = n(432005),
+    c = n(451919),
     _ = n(143413),
     E = n(652215),
-    A = n(383233),
-    f = n(46653),
+    f = n(383233),
+    A = n(46653),
     h = n(734057),
     I = n(596344),
-    p = n(218461),
+    p = n(217366),
     m = n(994500),
     g = n(967198),
     T = n(543465),
@@ -23,10 +23,10 @@ let N = "recentMentionFilterSettings",
     C = [],
     O = {},
     R = {},
-    L = !1,
-    y = !0,
-    D = s.w.get(N, { guildFilter: E.KE7.ALL_SERVERS, everyoneFilter: !0, roleFilter: !0 }),
-    b = !1,
+    y = !1,
+    L = !0,
+    b = s.w.get(N, { guildFilter: E.KE7.ALL_SERVERS, everyoneFilter: !0, roleFilter: !0 }),
+    D = !1,
     v = 0,
     P = !1;
 function M(e) {
@@ -41,9 +41,9 @@ function M(e) {
             }));
 }
 function U(e) {
-    if (e instanceof A.Ay) return e;
+    if (e instanceof f.Ay) return e;
     let t = I.A.getMessage(e.channel_id, e.id);
-    return null != t ? t : (0, c.rh)(e);
+    return null != t ? t : (0, u.rh)(e);
 }
 function w(e) {
     let t = h.A.getBasicChannel(e.channel_id);
@@ -62,7 +62,7 @@ function w(e) {
                 i = T.Ay.isSuppressRolesEnabled(t.guild_id),
                 r = S.default.getCurrentUser();
             if (null == r) return !1;
-            return (0, u.Ay)({ message: e, userId: r.id, suppressEveryone: n, suppressRoles: i });
+            return (0, c.Ay)({ message: e, userId: r.id, suppressEveryone: n, suppressRoles: i });
         case E.orn.NO_MESSAGES:
         default:
             return !1;
@@ -77,22 +77,22 @@ function G(e) {
     if (
         null == i ||
         i.type === E.rbe.DM ||
-        (D.guildFilter === E.KE7.THIS_SERVER && i.getGuildId() !== g.A.getGuildId())
+        (b.guildFilter === E.KE7.THIS_SERVER && i.getGuildId() !== g.A.getGuildId())
     )
         return null;
-    let r = f.default.getId();
+    let r = A.default.getId();
     if (
         m.A.isBlockedOrIgnoredForMessage(e) ||
         ((t = e), !E.MRS.SELF_MENTIONABLE_SYSTEM.has(t.type) && t.author?.id === r)
     )
         return null;
     e = U(e);
-    let a = !D.everyoneFilter,
-        s = !D.roleFilter;
-    return (0, u.Ay)({ message: e, userId: r, suppressEveryone: a, suppressRoles: s })
+    let a = !b.everyoneFilter,
+        s = !b.roleFilter;
+    return (0, c.Ay)({ message: e, userId: r, suppressEveryone: a, suppressRoles: s })
         ? (P &&
               p.Ay.ackMessageId(i.id) !== e.id &&
-              (0, u.Ay)({
+              (0, c.Ay)({
                   message: e,
                   userId: r,
                   suppressEveryone: T.Ay.isSuppressEveryoneEnabled(i.getGuildId()),
@@ -121,11 +121,11 @@ function k(e) {
     return x(t);
 }
 function F(e) {
-    let t = { ...D };
+    let t = { ...b };
     function n(e, n) {
-        return t[e] !== D[e] && D[e] === n;
+        return t[e] !== b[e] && b[e] === n;
     }
-    ((D = r().defaults(r().pick(e, ["guildFilter", "roleFilter", "everyoneFilter"]), D)), s.w.set(N, D));
+    ((b = r().defaults(r().pick(e, ["guildFilter", "roleFilter", "everyoneFilter"]), b)), s.w.set(N, b));
     let i = n("guildFilter", E.KE7.THIS_SERVER) || n("everyoneFilter", !1) || n("roleFilter", !1);
     R = {};
     let a = [];
@@ -138,10 +138,10 @@ function F(e) {
         (C = a).forEach((e) => {
             (null == O[e.getChannelId()] && (O[e.getChannelId()] = 0), O[e.getChannelId()]++);
         }),
-        0 === C.length && (b = !1));
+        0 === C.length && (D = !1));
 }
 function B() {
-    ((C = []), (R = {}), (b = !1), (P = !1), (O = {}));
+    ((C = []), (R = {}), (D = !1), (P = !1), (O = {}));
 }
 function V() {
     (M({ deletedMessages: r().filter(C, (e) => m.A.isBlockedOrIgnoredForMessage(e)) }),
@@ -155,37 +155,37 @@ function H(e) {
 class j extends a.Ay.Store {
     static displayName = "RecentMentionsStore";
     initialize() {
-        this.waitFor(f.default, h.A, I.A, p.Ay, m.A, g.A, T.Ay, S.default);
+        this.waitFor(A.default, h.A, I.A, p.Ay, m.A, g.A, T.Ay, S.default);
     }
     get hasLoadedEver() {
-        return b;
+        return D;
     }
     get lastLoaded() {
         return v;
     }
     getMentions() {
-        return b || C.length > 0 ? C : null;
+        return D || C.length > 0 ? C : null;
     }
     getSettingsFilteredMentions() {
-        return b || C.length > 0 ? C.filter(w) : null;
+        return D || C.length > 0 ? C.filter(w) : null;
     }
     hasMention(e) {
         return R[e];
     }
     get loading() {
-        return L;
-    }
-    get hasMore() {
         return y;
     }
+    get hasMore() {
+        return L;
+    }
     get guildFilter() {
-        return D.guildFilter;
+        return b.guildFilter;
     }
     get everyoneFilter() {
-        return D.everyoneFilter;
+        return b.everyoneFilter;
     }
     get roleFilter() {
-        return D.roleFilter;
+        return b.roleFilter;
     }
     get mentionsAreStale() {
         return P;
@@ -200,7 +200,7 @@ class j extends a.Ay.Store {
 let W = new j(o.h, {
     LOAD_RECENT_MENTIONS: function (e) {
         let { guildId: t } = e;
-        ((L = !0), null == t && D.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
+        ((y = !0), null == t && b.guildFilter === E.KE7.THIS_SERVER && F({ guildFilter: E.KE7.ALL_SERVERS }));
     },
     LOAD_RECENT_MENTIONS_SUCCESS: function (e) {
         let { hasMoreAfter: t, messages: n, isAfter: i } = e,
@@ -210,13 +210,13 @@ let W = new j(o.h, {
             r().forEach(a, (e) => {
                 R[e.id] = !0;
             }),
-            (L = !1),
-            (y = t),
+            (y = !1),
+            (L = t),
             (v = (0, l.tB)()),
-            (b = !0));
+            (D = !0));
     },
     LOAD_RECENT_MENTIONS_FAILURE: function () {
-        L = !1;
+        y = !1;
     },
     SET_RECENT_MENTIONS_FILTER: F,
     CLEAR_MENTIONS: function (e) {
@@ -226,11 +226,11 @@ let W = new j(o.h, {
         let { size: t } = e;
         M({ deletedMessages: C.slice(t) });
         for (let e = t; e < C.length; ++e) delete R[C[e].id];
-        C.length > (C = C.slice(0, t)).length && (y = !0);
+        C.length > (C = C.slice(0, t)).length && (L = !0);
     },
     CHANNEL_SELECT: function () {
-        if (D.guildFilter !== E.KE7.THIS_SERVER) return !1;
-        b = !1;
+        if (b.guildFilter !== E.KE7.THIS_SERVER) return !1;
+        D = !1;
     },
     CONNECTION_OPEN: B,
     GUILD_DELETE: function (e) {
@@ -245,7 +245,7 @@ let W = new j(o.h, {
     MESSAGE_CREATE: function (e) {
         let { channelId: t, message: n } = e,
             i = S.default.getCurrentUser();
-        if (null == i || !(0, u.bG)({ rawMessage: n, userId: i.id, suppressRoles: !1, suppressEveryone: !1 }))
+        if (null == i || !(0, c.bG)({ rawMessage: n, userId: i.id, suppressRoles: !1, suppressEveryone: !1 }))
             return !1;
         let r = G(n, t);
         if (null == r) return !1;
@@ -259,7 +259,7 @@ let W = new j(o.h, {
                 return n === t;
             }),
             i = (C = C.slice())[n];
-        null != i && (C[n] = (0, c.IU)(i, e.message));
+        null != i && (C[n] = (0, u.IU)(i, e.message));
     },
     MESSAGE_DELETE: k,
     RECENT_MENTION_DELETE: k,

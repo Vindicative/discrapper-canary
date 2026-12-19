@@ -3,15 +3,15 @@ var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
-    l = n(64015),
+    l = n(500764),
     o = n.n(l),
     d = n(837381),
-    c = n(116903),
-    u = n(855986),
+    u = n(116903),
+    c = n(855986),
     _ = n(52133),
     E = n(499373),
-    A = n(312138),
-    f = n(475825),
+    f = n(312138),
+    A = n(475825),
     h = n(38021),
     I = n(951001),
     p = n(775602),
@@ -23,10 +23,10 @@ var i = n(477900),
     C = n(485947),
     O = n(915089),
     R = n(840251),
-    L = n(688151);
-let y = new R.E([], L.$G.DM_GDM_LIST_RENDER, { location: "dm/gdm list rendered" });
-var D = n(611924),
-    b = n(753190),
+    y = n(688151);
+let L = new R.E([], y.$G.DM_GDM_LIST_RENDER, { location: "dm/gdm list rendered" });
+var b = n(611924),
+    D = n(142920),
     v = n(380335),
     P = n(309199),
     M = n(157550),
@@ -36,8 +36,8 @@ var D = n(611924),
     x = n(165862),
     k = n(477782),
     F = n(192308),
-    B = n(987899),
-    V = n(792996);
+    B = n(974561),
+    V = n(146587);
 function H(e) {
     let { onClose: t } = e;
     return (0, i.jsx)(x.W, {
@@ -52,11 +52,11 @@ function H(e) {
                 action: () => {
                     (0, F.mM)(async () => {
                         let { default: e } = await Promise.all([
-                            n.e(769281),
+                            n.e(866475),
                             n.e(367675),
                             n.e(844780),
-                            n.e(583518),
                             n.e(766031),
+                            n.e(583518),
                             n.e(510630),
                             n.e(175449),
                         ]).then(n.bind(n, 877760));
@@ -101,8 +101,8 @@ var W = n(97469),
     Y = n(734057),
     K = n(290863),
     $ = n(645959),
-    X = n(564785),
-    z = n(652215),
+    z = n(564785),
+    X = n(652215),
     q = n(307636);
 let Q = r.memo(function () {
     return (0, i.jsxs)("svg", {
@@ -189,7 +189,7 @@ class J extends r.Component {
                 num_users_visible_with_mobile_indicator: l.filter((e) => null != e && K.A.isMobileOnline(e)).length,
             };
         ((this.hasReportedAnalytics = !0),
-            g.Ay.trackWithMetadata(z.HAw.DM_LIST_VIEWED, {
+            g.Ay.trackWithMetadata(X.HAw.DM_LIST_VIEWED, {
                 ...d,
                 ...(0, S.F)(),
                 visible_user_ids: l.filter((e) => null != e),
@@ -200,7 +200,7 @@ class J extends r.Component {
     handleScroll = o()(() => {
         if (null != this._list) {
             let e = this._list.getScrollerNode();
-            null != e && I.A.updateChannelListScroll(z.ME, e.scrollTop);
+            null != e && I.A.updateChannelListScroll(X.ME, e.scrollTop);
         }
         void 0 !== this.props.onHandleScroll && this.props.onHandleScroll();
     }, 100);
@@ -211,7 +211,7 @@ class J extends r.Component {
         return null == o
             ? null
             : (0, i.jsx)(
-                  X.Ay,
+                  z.Ay,
                   { channel: o, selected: o.id === a, "aria-posinset": l + t + 1, "aria-setsize": s },
                   o.id,
               );
@@ -244,7 +244,7 @@ class J extends r.Component {
                               className: q.$s,
                               children: [
                                   (0, i.jsx)(j, { className: s()(q.U2, q.Mj), iconClassName: q.Br }),
-                                  (0, i.jsx)(b.Ay, {
+                                  (0, i.jsx)(D.Ay, {
                                       tooltip: V.intl.string(V.t.bA875g),
                                       tooltipPosition: "top",
                                       className: q.U2,
@@ -276,9 +276,9 @@ class J extends r.Component {
         return (0, i.jsx)(d.PR, {
             children: (r) => {
                 let { ref: a, role: s, ...l } = r;
-                return (0, i.jsx)(A.sk, {
+                return (0, i.jsx)(f.sk, {
                     children: (r) =>
-                        (0, i.jsx)(f.OZ, {
+                        (0, i.jsx)(A.OZ, {
                             fade: !0,
                             innerRole: s,
                             innerAriaLabel: V.intl.string(V.t.YUU0RF),
@@ -311,14 +311,14 @@ let Z = function (e) {
         o = r.Children.count(s),
         _ = Y.A.getMutablePrivateChannels(),
         E = (0, P.uX)(_),
-        A = (0, u.yK)([$.A, v.A, M.A], () => {
+        f = (0, c.yK)([$.A, v.A, M.A], () => {
             let e = $.A.getPrivateChannelIds();
             return (0, P.eh)(e, [v.A, M.A]);
         });
-    (0, D.P)(y);
-    let { analyticsLocations: f } = (0, T.Ay)(m.A.CONTACTS_LIST),
+    (0, b.P)(L);
+    let { analyticsLocations: A } = (0, T.Ay)(m.A.CONTACTS_LIST),
         I = (0, W.NC)(),
-        { keyboardModeEnabled: g, version: S } = (0, u.cf)([p.Ay, Y.A], () => ({
+        { keyboardModeEnabled: g, version: S } = (0, c.cf)([p.Ay, Y.A], () => ({
             keyboardModeEnabled: p.Ay.keyboardModeEnabled,
             version: null != n ? `${n}:${Y.A.getPrivateChannelsVersion()}` : Y.A.getPrivateChannelsVersion(),
         })),
@@ -339,7 +339,7 @@ let Z = function (e) {
             },
             [C],
         ),
-        L = r.useCallback(
+        y = r.useCallback(
             () =>
                 new Promise((e) => {
                     let t = C.current;
@@ -348,7 +348,7 @@ let Z = function (e) {
                 }),
             [C],
         ),
-        b = r.useCallback(
+        D = r.useCallback(
             () =>
                 new Promise((e) => {
                     let t = C.current;
@@ -362,23 +362,23 @@ let Z = function (e) {
             [C],
         ),
         U = (0, O.GV)(),
-        w = (0, c.Ay)({
+        w = (0, u.Ay)({
             id: `private-channels-${U}`,
             isEnabled: g,
-            scrollToStart: L,
-            scrollToEnd: b,
+            scrollToStart: y,
+            scrollToEnd: D,
             defaultFocused: (o + 1).toString(),
             setFocus: R,
         });
     return (0, i.jsx)(T.f5, {
-        value: f,
+        value: A,
         children: (0, i.jsx)(d.hD, {
             navigator: w,
             children: (0, i.jsx)(J, {
                 ...e,
                 density: t,
                 channels: E,
-                privateChannelIds: A,
+                privateChannelIds: f,
                 listRef: C,
                 theme: I ?? a,
                 version: S,

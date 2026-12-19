@@ -6,19 +6,19 @@ var i = n(774603),
     l = n(795737),
     o = n(314519),
     d = n(793322);
-let c = { binds: ["mod+k", "mod+t"], comboKeysBindGlobal: !0, action: () => ((0, d.WU)("KEYBIND", ""), !1) };
-var u = n(806964),
+let u = { binds: ["mod+k", "mod+t"], comboKeysBindGlobal: !0, action: () => ((0, d.WU)("KEYBIND", ""), !1) };
+var c = n(806964),
     _ = n(552049),
     E = n(877991),
-    A = n(194482),
-    f = n(251494),
+    f = n(194482),
+    A = n(251494),
     h = n(82038),
     I = n(14214),
     p = n(151199),
     m = n(552992),
     g = n(513291),
     T = n(652215),
-    S = n(792996);
+    S = n(146587);
 function N() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
     return t.map((e) => {
@@ -28,8 +28,8 @@ function N() {
     });
 }
 let C = {
-        [T.IWg.SERVER_NEXT]: A.yx,
-        [T.IWg.SERVER_PREV]: A.yv,
+        [T.IWg.SERVER_NEXT]: f.yx,
+        [T.IWg.SERVER_PREV]: f.yv,
         [T.IWg.CHANNEL_NEXT]: r.kF,
         [T.IWg.CHANNEL_PREV]: r.Oc,
         [T.IWg.NAVIGATE_BACK]: r.GY,
@@ -40,7 +40,7 @@ let C = {
         [T.IWg.MENTION_CHANNEL_PREV]: g.X8,
         [T.IWg.TOGGLE_PREVIOUS_GUILD]: r.Fv,
         [T.IWg.JUMP_TO_GUILD]: a.J,
-        [T.IWg.SUBMIT]: f.X,
+        [T.IWg.SUBMIT]: A.X,
         [T.IWg.TEXTAREA_FOCUS]: h.c,
         [T.IWg.MARK_CHANNEL_READ]: s.Df,
         [T.IWg.MARK_SERVER_READ]: l.P,
@@ -52,12 +52,12 @@ let C = {
         [T.IWg.SEARCH_EMOJIS]: E.L,
         [T.IWg.TOGGLE_HOTKEYS]: m.z,
         [T.IWg.JUMP_TO_FIRST_UNREAD]: o.s,
-        [T.IWg.RETURN_TO_AUDIO_CHANNEL]: u.u,
+        [T.IWg.RETURN_TO_AUDIO_CHANNEL]: c.u,
         [T.IWg.CALL_ACCEPT]: i.Yo,
         [T.IWg.CALL_START]: i.OX,
-        [T.IWg.QUICKSWITCHER_SHOW]: c,
+        [T.IWg.QUICKSWITCHER_SHOW]: u,
     },
-    O = { [T.IWg.QUICKSWITCHER_SHOW]: c };
+    O = { [T.IWg.QUICKSWITCHER_SHOW]: u };
 function R() {
     return [
         { description: S.intl.string(S.t.bx4Uyz), binds: N(T.IWg.SERVER_PREV, T.IWg.SERVER_NEXT) },

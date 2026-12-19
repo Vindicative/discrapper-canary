@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     TE: "chat_ElNoP4",
     JX: "chatBody_ElNoP4",
     NJ: "statusSlot_ElNoP4",
@@ -9,6 +9,4 @@ e.exports = {
     Db: "incompleteNotice_ElNoP4",
     qB: "remixNotice_ElNoP4",
     jU: "incompleteNoticeClose_ElNoP4",
-    g0: "designFeedbackBanner_ElNoP4",
-    J9: "chatLogDimmed_ElNoP4",
 };

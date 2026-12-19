@@ -1,165 +1,142 @@
 n(321073);
 var t = n(582128),
-    i = n(435558),
-    u = n(855986),
+    u = n(435558),
+    i = n(855986),
     r = n(778858),
     a = n(587895),
-    o = n(47167),
-    d = n(851767),
-    p = n(808728),
-    c = n(696451),
-    f = n(71393),
-    s = n(576705),
-    g = n(994500),
-    m = n(287809),
-    A = n(722701),
-    _ = n(811587),
-    v = n(260498),
+    p = n(47167),
+    c = n(851767),
+    o = n(808728),
+    d = n(696451),
+    s = n(71393),
+    f = n(576705),
+    A = n(994500),
+    g = n(287809),
+    m = n(722701),
+    v = n(811587),
+    _ = n(260498),
     h = n(951178),
     y = n(426035),
     b = n(652215),
-    k = n(191850),
-    w = n(792996);
-let N = [v.Ay, f.A, p.A, c.Ay, d.A, a.A, s.A, m.default, g.A];
-function j(l) {
-    var e, n;
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.guild_id,
-        i = null == t ? null : f.A.getGuild(t);
-    if (
-        null == i ||
-        ((e = l),
-        (n = i.id) === e.guild_id
-            ? "in_server" !== (0, y.kF)(e)
-            : "guild" !== e.install_scope || e.guild_ids?.includes(n) !== !0)
-    )
-        return null;
-    let u = (0, y.xI)(i.id, l.application_id),
-        r = u.filter((l) => s.A.can(b.xBc.MANAGE_CHANNELS, l));
-    return {
-        projectName: l.name,
-        appName: a.A.getApplication(l.application_id)?.name ?? l.name,
-        previewAppName:
-            null == l.preview_application_id || i.id !== l.guild_id
-                ? null
-                : (a.A.getApplication(l.preview_application_id)?.name ?? `${l.name} (Preview)`),
-        guildId: i.id,
-        guildName: i.name,
-        channelNames: r.map(C),
-        keptChannelNames: u.filter((l) => !r.includes(l)).map(C),
-        canRemoveBot: (0, y.wv)(i, (0, y.Du)(l)),
-        canRemovePreviewBot: null == l.preview_application_id || (0, y.wv)(i, (0, y.ug)(l)),
-    };
+    k = n(817784),
+    w = n(146587);
+let N = [_.Ay, s.A, o.A, d.Ay, c.A, a.A, f.A, g.default, A.A];
+function P(e) {
+    return (0, p.m1)(e, g.default, A.A);
 }
-function C(l) {
-    return (0, o.m1)(l, m.default, g.A);
-}
-let P = [];
+let j = [];
 n.d(
-    e,
+    l,
     {},
     {
-        Bs: function (l) {
-            var e;
+        Bs: function (e) {
+            var l;
             let n;
             return (
-                (e = l),
-                (n = (0, u.bG)(
-                    [v.Ay, a.A, c.Ay, f.A],
+                (l = e),
+                (n = (0, i.bG)(
+                    [_.Ay, a.A, d.Ay, s.A],
                     () => {
-                        let l = null == e ? null : v.Ay.getProject(e);
-                        return null == l || null == l.guild_id
-                            ? P
-                            : [l.guild_id, ...(0, h.Jr)(l).filter((e) => e !== l.guild_id)]
-                                  .filter((l) => null != f.A.getGuild(l))
-                                  .map((e) => ({
-                                      guildId: e,
-                                      botUserIds: [(0, y.Du)(l), e === l.guild_id ? (0, y.ug)(l) : null].filter(
-                                          (l) => null != l && null == c.Ay.getMember(e, l),
-                                      ),
-                                  }))
-                                  .filter((l) => {
-                                      let { botUserIds: e } = l;
-                                      return e.length > 0;
-                                  });
-                    },
-                    [e],
-                    i.isEqual,
-                )),
-                t.useEffect(() => {
-                    for (let { guildId: l, botUserIds: e } of n) r.A.requestMembersById(l, e, !1);
-                }, [n]),
-                (0, u.bG)(
-                    N,
-                    () => {
-                        let e = null == l ? null : v.Ay.getProject(l);
-                        return null == e ? null : j(e);
+                        let e = null == l ? null : _.Ay.getProject(l),
+                            n = e?.guild_id;
+                        if (null == e || null == n || null == s.A.getGuild(n)) return j;
+                        let t = [(0, y.Du)(e), (0, y.ug)(e)].filter((e) => null != e && null == d.Ay.getMember(n, e));
+                        return t.length > 0 ? [{ guildId: n, botUserIds: t }] : j;
                     },
                     [l],
-                    i.isEqual,
+                    u.isEqual,
+                )),
+                t.useEffect(() => {
+                    for (let { guildId: e, botUserIds: l } of n) r.A.requestMembersById(e, l, !1);
+                }, [n]),
+                (0, i.bG)(
+                    N,
+                    () => {
+                        let l = null == e ? null : _.Ay.getProject(e);
+                        return null == l
+                            ? null
+                            : (function (e) {
+                                  var l;
+                                  let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e.guild_id,
+                                      t = null == n ? null : s.A.getGuild(n);
+                                  if (null == t || ((l = e), t.id !== l.guild_id || "in_server" !== (0, y.kF)(l)))
+                                      return null;
+                                  let u = (0, y.xI)(t.id, e.application_id),
+                                      i = u.filter((e) => f.A.can(b.xBc.MANAGE_CHANNELS, e));
+                                  return {
+                                      projectName: e.name,
+                                      appName: a.A.getApplication(e.application_id)?.name ?? e.name,
+                                      previewAppName:
+                                          null == e.preview_application_id || t.id !== e.guild_id
+                                              ? null
+                                              : (a.A.getApplication(e.preview_application_id)?.name ??
+                                                `${e.name} (Preview)`),
+                                      guildId: t.id,
+                                      guildName: t.name,
+                                      channelNames: i.map(P),
+                                      keptChannelNames: u.filter((e) => !i.includes(e)).map(P),
+                                      canRemoveBot: (0, y.wv)(t, (0, y.Du)(e)),
+                                      canRemovePreviewBot:
+                                          null == e.preview_application_id || (0, y.wv)(t, (0, y.ug)(e)),
+                                  };
+                              })(l);
+                    },
+                    [e],
+                    u.isEqual,
                 )
             );
         },
-        CU: function (l) {
-            return (0, u.bG)(
-                [v.Ay, A.A],
+        CU: function (e) {
+            return (0, i.bG)(
+                [_.Ay, m.A],
                 () => {
-                    var e;
-                    let n = null == l ? null : v.Ay.getProject(l);
+                    var l;
+                    let n = null == e ? null : _.Ay.getProject(e);
                     return (
                         null != n &&
-                        ((e = A.A.getPublishStatus(n.id)),
-                        "user" === n.install_scope && null != e && (0, _.l)(e.publishState))
+                        ((l = m.A.getPublishStatus(n.id)),
+                        "user" === n.install_scope && null != l && (0, v.lE)(l.publishState))
                     );
                 },
-                [l],
+                [e],
             );
         },
-        J: function (l) {
-            let { appName: e, guildName: n } = l,
-                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
-            return w.intl.formatToPlainString(k.default["9CvVB9"], {
-                app: e,
-                server: new Intl.ListFormat(w.intl.currentLocale, { type: "conjunction" }).format([
-                    n,
-                    ...t.map((l) => l.guildName),
-                ]),
-            });
+        G5: function (e) {
+            if ("guild" === e.install_scope) return w.intl.string(k.default["6upWvS"]);
+            let l = e.supported_surfaces?.includes(h.q7.PROFILE_WIDGET) === !0;
+            return w.intl.string(l ? k.default["2v0NoQ"] : k.default.wve4kB);
         },
-        Mi: function (l) {
-            let { keptChannelNames: e } = l;
-            if (0 === e.length) return null;
-            let n = new Intl.ListFormat(w.intl.currentLocale, { type: "conjunction" }).format(e.map((l) => `#${l}`));
+        J: function (e) {
+            let { appName: l, guildName: n } = e;
+            return w.intl.formatToPlainString(k.default["9CvVB9"], { app: l, server: n });
+        },
+        Mi: function (e) {
+            let { keptChannelNames: l } = e;
+            if (0 === l.length) return null;
+            let n = new Intl.ListFormat(w.intl.currentLocale, { type: "conjunction" }).format(l.map((e) => `#${e}`));
             return w.intl.formatToPlainString(k.default.pE4Cec, { channels: n });
         },
-        WX: function (l) {
-            return l;
+        WX: function (e) {
+            return e;
         },
-        fI: function (l) {
-            let e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
-                n = [{ key: "project", kind: "project", label: l.projectName }];
-            [l, ...e].forEach((l, t) => {
-                let { guildName: i, channelNames: u } = l;
-                for (let l of u)
-                    n.push({
-                        key: `channel:${t}:${l}`,
-                        kind: "channel",
-                        label:
-                            0 === e.length
-                                ? `#${l}`
-                                : w.intl.formatToPlainString(k.default.kCC2X2, { channel: l, server: i }),
-                    });
-            });
-            let t = (function (l) {
-                let { previewAppName: e } = l;
-                return null == e ? null : { key: "preview-app", kind: "app", label: e };
-            })(l);
-            return (null != t && n.push(t), n);
+        fI: function (e) {
+            let l = [{ key: "project", kind: "project", label: e.projectName }];
+            for (let n of e.channelNames) l.push({ key: `channel:${n}`, kind: "channel", label: `#${n}` });
+            let n = (function (e) {
+                let { previewAppName: l } = e;
+                return null == l ? null : { key: "preview-app", kind: "app", label: l };
+            })(e);
+            return (null != n && l.push(n), l);
         },
-        zu: function (l) {
-            return (0, h.Jr)(l)
-                .filter((e) => e !== l.guild_id)
-                .map((e) => j(l, e))
-                .filter((l) => null != l);
+        nO: function (e) {
+            return (0, i.bG)(
+                [_.Ay],
+                () => {
+                    let l = null == e ? null : _.Ay.getProject(e);
+                    return null != l && (0, _.PV)(l) && "guild" === l.install_scope;
+                },
+                [e],
+            );
         },
     },
 );

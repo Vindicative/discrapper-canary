@@ -20,17 +20,18 @@ function o(e) {
         role: l ?? "img",
     });
 }
-var c = s(821609),
+o.asset = { kind: "illustration", width: 288, height: 192 };
+var c = s(43990),
     d = s(534514),
     u = s(834730),
     m = s(438457),
     x = s(144779),
     h = s(18437),
     f = s(590202),
-    E = s(321538),
-    g = s(770178),
+    g = s(321538),
+    E = s(770178),
     j = s(765548),
-    C = s(792996),
+    C = s(146587),
     v = s(385872);
 function N(e) {
     let { questId: t, questContent: s, fullWidth: i } = e;
@@ -40,7 +41,7 @@ function N(e) {
             fullWidth: i,
             variant: "primary",
             onClick: function () {
-                ((0, E.mA)({ fromContent: s }),
+                ((0, g.mA)({ fromContent: s }),
                     (0, m.r)({
                         type: x.F.CLICK_INTERNAL,
                         questContentCTA: f.Cy.VIEW_QUESTS,
@@ -64,7 +65,7 @@ function y(e) {
                         i = e.contentRect.width;
                     return (n(s.scrollHeight), null == i || i > 460) ? t("lg") : i > 280 ? t("sm") : t("xs");
                 });
-            return { containerRef: (0, g.w)(a), size: e, height: s };
+            return { containerRef: (0, E.w)(a), size: e, height: s };
         })();
     return (
         (0, h.Ii)(s, t),
@@ -85,7 +86,6 @@ function y(e) {
                         (0, n.jsx)(u.E, {
                             variant: "lg" === m ? "body-sm/medium" : "body-xs/medium",
                             color: "text-default",
-                            className: v.__invalid_mobileWebCopy,
                             children: a,
                         }),
                         (0, n.jsx)(N, { questId: t, questContent: r, fullWidth: "lg" !== m }),

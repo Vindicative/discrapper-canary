@@ -1,269 +1,239 @@
-(n(323874),
-    n(14289),
-    n(35956),
-    n.d(
-        t,
-        {},
-        {
-            u: class {
-                socket = null;
-                supportsPublishOptions = !1;
-                open(e) {
-                    let { url: t, ticket: n, templateId: r, onEvent: s, onPong: o, onClose: i, onError: l } = e;
-                    this.close();
-                    let a = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
-                        c = new URLSearchParams({
-                            ticket: n,
-                            debug: "on_demand",
-                            preview_add_bot_prompt: "1",
-                            ...(null != r ? { template: r } : {}),
-                        }),
-                        d = new WebSocket(`${a}/agent/ws?${c}`);
-                    ((this.socket = d),
-                        d.addEventListener("message", (e) => {
-                            let t;
-                            if (this.socket === d) {
-                                if ("pong" === e.data) return void o?.();
-                                try {
-                                    t = JSON.parse(e.data);
-                                } catch (e) {
-                                    console.error("[conjure] ws frame parse failed", e);
-                                    return;
-                                }
-                                ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), s(t));
+(s(323874), s(14289), s(35956));
+var o = s(462887),
+    n = s(413599);
+s.d(
+    t,
+    {},
+    {
+        u: class {
+            socket = null;
+            supportsPublishOptions = !1;
+            open(e) {
+                let { url: t, ticket: s, builder: o = !1, onEvent: n, onPong: i, onClose: r, onError: c } = e;
+                this.close();
+                let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
+                    a = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
+                    d = new WebSocket(`${h}/agent/ws?${a}`);
+                ((this.socket = d),
+                    d.addEventListener("message", (e) => {
+                        let t;
+                        if (this.socket === d) {
+                            if ("pong" === e.data) return void i?.();
+                            try {
+                                t = JSON.parse(e.data);
+                            } catch (e) {
+                                console.error("[conjure] ws frame parse failed", e);
+                                return;
                             }
-                        }),
-                        d.addEventListener("error", (e) => {
-                            this.socket === d && l?.(e);
-                        }),
-                        d.addEventListener("close", () => {
-                            this.socket === d && i?.();
-                        }));
-                }
-                sendPublishScheduleMessage(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify(e));
-                }
-                sendPublishEval(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify(e));
-                }
-                sendUserMessage(e, t, n) {
-                    let {
-                        templateId: r,
-                        remix: s,
-                        copy: o,
-                        clarificationAnswers: i,
-                        linkEmbeds: l,
-                    } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({
-                            type: "user_message",
-                            content: e,
-                            nonce: t,
-                            attachment_ids: n,
-                            template_id: r,
-                            remix: s,
-                            copy: o,
-                            clarification_answers: i,
-                            link_embeds: l,
-                        }),
-                    );
-                }
-                sendUpstreamTicketAck(e, t, n) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "upstream_ticket_ack", id: e, ticket: t, error: n }));
-                }
-                sendRetryRemix() {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "retry_remix" }));
-                }
-                sendInterrupt() {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "interrupt" }));
-                }
-                sendQueuedMessageAction(e, t) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: `${e}_queued_message`, id: t }));
-                }
-                sendSafetyRecheck() {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
-                    this.socket.send(JSON.stringify({ type: "request_safety_recheck" }));
-                }
-                sendPublishOptions(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
-                    this.socket.send(JSON.stringify({ type: "publish_options", nonce: e }));
-                }
-                sendPublish(e) {
-                    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({
-                            type: "publish",
-                            destination_id: e,
-                            ...(!0 === t.appChannelsPrivate ? { app_channels_private: !0 } : {}),
-                            ...(null != t.viewMounts ? { view_mounts: t.viewMounts } : {}),
-                        }),
-                    );
-                }
-                sendPreparePublish() {
-                    null != this.socket &&
-                        this.socket.readyState === WebSocket.OPEN &&
-                        this.socket.send(JSON.stringify({ type: "prepare_publish" }));
-                }
-                sendDraftPatchNotes(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "draft_patch_notes", nonce: e }));
-                }
-                sendVoiceChannelPinOutcome(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({
-                            type: "voice_channel_pin_outcome",
-                            status: e.status,
-                            ...("pinned" === e.status ? { channel_id: e.channelId } : {}),
-                        }),
-                    );
-                }
-                sendPatchNotesSent(e, t) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({
-                            type: "patch_notes_sent",
-                            published_revision: e.publishedRevision,
-                            guild_id: e.guildId,
-                            channel_id: e.channelId,
-                            message_id: e.messageId,
-                            ...(null != t ? { source_sha: t } : {}),
-                        }),
-                    );
-                }
-                sendLiveReload(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_live_reload", enabled: e }));
-                }
-                sendOverlayBackgroundBlur(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_overlay_background_blur", enabled: e }));
-                }
-                sendPrepareTemplate(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "prepare_template", template_id: e }));
-                }
-                sendModelSettings(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_model_settings", settings: e }));
-                }
-                sendPing() {
-                    if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
-                        try {
-                            this.socket.send("ping");
-                        } catch {}
-                }
-                sendLoadHistory(e) {
-                    null != this.socket &&
-                        this.socket.readyState === WebSocket.OPEN &&
-                        this.socket.send(JSON.stringify({ type: "load_history", cursor: e }));
-                }
-                sendDebugSubscribe() {
-                    null != this.socket &&
-                        this.socket.readyState === WebSocket.OPEN &&
-                        this.socket.send(JSON.stringify({ type: "debug_subscribe" }));
-                }
-                sendRefreshBrowserSessions() {
-                    null != this.socket &&
-                        this.socket.readyState === WebSocket.OPEN &&
-                        this.socket.send(JSON.stringify({ type: "refresh_browser_sessions" }));
-                }
-                sendDebugStatusRequest() {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "debug_status_request" }));
-                }
-                sendForceCompaction() {
-                    let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(
-                        JSON.stringify({ type: "force_compaction", ...(e ? { settle_pending: !0 } : {}) }),
-                    );
-                }
-                sendUndoContextSwitch(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "undo_context_switch", id: e }));
-                }
-                sendSmartContext(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_smart_context", enabled: e }));
-                }
-                sendDownstreamUpdates(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "set_downstream_updates", enabled: e }));
-                }
-                sendHostAccess(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify(e));
-                }
-                sendPreviewBotAnswer(e, t) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "preview_bot_answer", id: e, answer: t }));
-                }
-                sendRestartSandbox() {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "restart_sandbox" }));
-                }
-                sendDebugGitInfoRequest() {
-                    let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "debug_git_info_request", ...(e ? { lite: !0 } : {}) }));
-                }
-                sendRestartAgent(e) {
-                    if (null == this.socket || this.socket.readyState !== WebSocket.OPEN)
-                        throw Error("WebSocket not open");
-                    this.socket.send(JSON.stringify({ type: "restart_agent", clear_alarm: e }));
-                }
-                sendCaptureAck(e, t, n, r) {
-                    if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
-                        try {
-                            this.socket.send(
-                                JSON.stringify({ type: "capture_ack", id: e, status: t, code: n, message: r }),
-                            );
-                        } catch {}
-                }
-                sendControlAck(e, t, n, r) {
-                    if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
-                        try {
-                            this.socket.send(
-                                JSON.stringify({ type: "control_ack", id: e, status: t, response: n, message: r }),
-                            );
-                        } catch {}
-                }
-                close() {
-                    ((this.supportsPublishOptions = !1), this.socket?.close(), (this.socket = null));
-                }
-            },
+                            ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
+                        }
+                    }),
+                    d.addEventListener("error", (e) => {
+                        this.socket === d && c?.(e);
+                    }),
+                    d.addEventListener("close", () => {
+                        this.socket === d && r?.();
+                    }));
+            }
+            sendPublishScheduleMessage(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify(e));
+            }
+            sendPublishEval(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify(e));
+            }
+            sendUserMessage(e, t, s) {
+                let {
+                    remix: i,
+                    copy: r,
+                    queueBehindTurn: c,
+                    clarificationAnswers: h,
+                    linkEmbeds: a,
+                } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(
+                    JSON.stringify({
+                        type: "user_message",
+                        content: e,
+                        nonce: t,
+                        attachment_ids: s,
+                        remix: i,
+                        copy: r,
+                        queue_behind_turn: c,
+                        clarification_answers: h,
+                        link_embeds: a,
+                        theme: (0, o.M)(n.A.theme) ? "dark" : "light",
+                    }),
+                );
+            }
+            sendUpstreamTicketAck(e, t, s) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "upstream_ticket_ack", id: e, ticket: t, error: s }));
+            }
+            sendRetryRemix() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "retry_remix" }));
+            }
+            sendInterrupt() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "interrupt" }));
+            }
+            sendQueuedMessageAction(e, t) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: `${e}_queued_message`, id: t }));
+            }
+            sendSafetyRecheck() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
+                this.socket.send(JSON.stringify({ type: "request_safety_recheck" }));
+            }
+            sendPublishOptions(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
+                this.socket.send(JSON.stringify({ type: "publish_options", nonce: e, app_name: !0 }));
+            }
+            sendCaptureCover(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("Not connected");
+                this.socket.send(JSON.stringify({ type: "capture_cover", nonce: e }));
+            }
+            sendPublish(e) {
+                let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(
+                    JSON.stringify({
+                        type: "publish",
+                        destination_id: e,
+                        ...(!0 === t.appChannelsPrivate ? { app_channels_private: !0 } : {}),
+                        ...(null != t.viewMounts ? { view_mounts: t.viewMounts } : {}),
+                        ...(null != t.removedAppChannelIds && t.removedAppChannelIds.length > 0
+                            ? { removed_app_channel_ids: t.removedAppChannelIds }
+                            : {}),
+                        app_channel_renames: t.appChannelRenames,
+                        ...(null != t.externalAppName ? { external_app: t.externalAppName } : {}),
+                    }),
+                );
+            }
+            sendPreparePublish() {
+                null != this.socket &&
+                    this.socket.readyState === WebSocket.OPEN &&
+                    this.socket.send(JSON.stringify({ type: "prepare_publish" }));
+            }
+            sendDraftPatchNotes(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "draft_patch_notes", nonce: e }));
+            }
+            sendVoiceChannelPinOutcome(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(
+                    JSON.stringify({
+                        type: "voice_channel_pin_outcome",
+                        status: e.status,
+                        ...("pinned" === e.status ? { channel_id: e.channelId } : {}),
+                    }),
+                );
+            }
+            sendPatchNotesSent(e, t) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(
+                    JSON.stringify({
+                        type: "patch_notes_sent",
+                        published_revision: e.publishedRevision,
+                        guild_id: e.guildId,
+                        channel_id: e.channelId,
+                        message_id: e.messageId,
+                        ...(null != t ? { source_sha: t } : {}),
+                    }),
+                );
+            }
+            sendLiveReload(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "set_live_reload", enabled: e }));
+            }
+            sendOverlayBackgroundBlur(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "set_overlay_background_blur", enabled: e }));
+            }
+            sendModelSettings(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "set_model_settings", settings: e }));
+            }
+            sendPing() {
+                if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
+                    try {
+                        this.socket.send("ping");
+                    } catch {}
+            }
+            sendLoadHistory(e) {
+                null != this.socket &&
+                    this.socket.readyState === WebSocket.OPEN &&
+                    this.socket.send(JSON.stringify({ type: "load_history", cursor: e }));
+            }
+            sendDebugSubscribe() {
+                null != this.socket &&
+                    this.socket.readyState === WebSocket.OPEN &&
+                    this.socket.send(JSON.stringify({ type: "debug_subscribe" }));
+            }
+            sendRefreshBrowserSessions() {
+                null != this.socket &&
+                    this.socket.readyState === WebSocket.OPEN &&
+                    this.socket.send(JSON.stringify({ type: "refresh_browser_sessions" }));
+            }
+            sendDebugStatusRequest() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "debug_status_request" }));
+            }
+            sendForceCompaction() {
+                let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "force_compaction", ...(e ? { settle_pending: !0 } : {}) }));
+            }
+            sendDownstreamUpdates(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "set_downstream_updates", enabled: e }));
+            }
+            sendHostAccess(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify(e));
+            }
+            sendBuilderOpened() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "builder_opened" }));
+            }
+            sendBuilderClosed() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "builder_closed" }));
+            }
+            sendRestartSandbox() {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "restart_sandbox" }));
+            }
+            sendDebugGitInfoRequest() {
+                let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "debug_git_info_request", ...(e ? { lite: !0 } : {}) }));
+            }
+            sendRestartAgent(e) {
+                if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
+                this.socket.send(JSON.stringify({ type: "restart_agent", clear_alarm: e }));
+            }
+            sendCaptureAck(e, t, s, o) {
+                if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
+                    try {
+                        this.socket.send(
+                            JSON.stringify({ type: "capture_ack", id: e, status: t, code: s, message: o }),
+                        );
+                    } catch {}
+            }
+            sendControlAck(e, t, s, o) {
+                if (null != this.socket && this.socket.readyState === WebSocket.OPEN)
+                    try {
+                        this.socket.send(
+                            JSON.stringify({ type: "control_ack", id: e, status: t, response: s, message: o }),
+                        );
+                    } catch {}
+            }
+            close() {
+                ((this.supportsPublishOptions = !1), this.socket?.close(), (this.socket = null));
+            }
         },
-    ));
+    },
+);

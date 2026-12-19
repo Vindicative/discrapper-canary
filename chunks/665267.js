@@ -1,146 +1,146 @@
 var i = n(477900),
-    l = n(582128),
-    s = n(855986),
-    r = n(821609),
-    a = n(331322),
-    o = n(793574),
-    u = n(688810),
-    c = n(47671),
-    d = n(46075),
-    m = n(270746),
-    g = n(793943),
-    A = n(562860),
-    E = n(248797),
-    h = n(739053),
-    f = n(82498),
-    p = n(620295),
-    S = n(423814),
-    T = n(77528),
-    x = n(792656),
-    I = n(511484),
-    _ = n(811611),
-    b = n(129230),
-    C = n(830543),
-    y = n(652215),
-    N = n(385803),
-    v = n(211824),
-    j = n(682901),
-    O = n(792996),
-    D = n(510081);
-function P() {
-    ((0, g.nf)(g.HP.CLIENT_THEMES), (0, C.default)());
+    s = n(582128),
+    l = n(855986),
+    r = n(43990),
+    a = n(38021),
+    o = n(366010),
+    u = n(315629),
+    c = n(331322),
+    d = n(793574),
+    g = n(688810),
+    m = n(47671),
+    A = n(292413),
+    E = n(332132),
+    h = n(793943),
+    S = n(340479),
+    f = n(248797),
+    p = n(694080),
+    b = n(82498),
+    x = n(620295),
+    T = n(423814),
+    I = n(77528),
+    _ = n(792656),
+    y = n(511484),
+    N = n(811611),
+    C = n(129230),
+    v = n(830543),
+    j = n(652215),
+    O = n(385803),
+    D = n(211824),
+    P = n(682901),
+    R = n(146587),
+    L = n(510081);
+function U() {
+    ((0, h.nf)(h.HP.CLIENT_THEMES), (0, v.default)());
 }
-function R() {
-    let e = p.R.useConfig({ location: "appearance_theme_trial_cta" }),
-        t = (0, T.V)(),
-        n = (0, S.O)(),
-        l = (0, I.U9)(n, j.pe.TIER_2)
-            ? O.intl.formatToPlainString(O.t.bkQ4bH, { percent: n?.discount.amount })
-            : O.intl.string(O.t.mr4K7D);
-    return e && t?.subscriptionTrial?.skuId === j.pe.TIER_2
-        ? (0, i.jsx)(d.r, {
-              trialOffer: t,
-              premiumModalAnalyticsLocation: { object: y.ZSU.BUTTON_CTA, objectType: y.btD.BUY },
-          })
-        : (0, i.jsx)(x.A, {
-              subscriptionTier: j.pe.TIER_2,
-              defaultTextOverride: l,
-              premiumModalAnalyticsLocation: { object: y.ZSU.BUTTON_CTA, objectType: y.btD.BUY },
+function G() {
+    let e = x.R.useConfig({ location: "appearance_theme_trial_cta" }),
+        t = (0, T.O)(),
+        n = (0, y.U9)(t, P.pe.TIER_2)
+            ? R.intl.formatToPlainString(R.t.bkQ4bH, { percent: t?.discount.amount })
+            : R.intl.string(R.t.mr4K7D);
+    return e
+        ? (0, i.jsx)(A.P, { premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY } })
+        : (0, i.jsx)(_.A, {
+              subscriptionTier: P.pe.TIER_2,
+              defaultTextOverride: n,
+              premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY },
               fullWidth: !0,
           });
 }
-function L() {
-    let e = p.R.useConfig({ location: "appearance_theme_trial_actions" }),
-        t = (0, s.bG)([c.A], () => c.A.isPreview),
-        n = (0, T.V)()?.subscriptionTrial?.skuId === j.pe.TIER_2;
+function M() {
+    let e = x.R.useConfig({ location: "appearance_theme_trial_actions" }),
+        t = (0, l.bG)([m.A], () => m.A.isPreview),
+        n = (0, I.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
     return t
-        ? e && n
-            ? (0, i.jsx)("div", { className: D.gY, children: (0, i.jsx)(R, {}) })
+        ? e
+            ? (0, i.jsx)("div", { className: L.gY, children: (0, i.jsx)(G, {}) })
             : n
               ? null
               : (0, i.jsxs)("div", {
-                    className: D.gY,
+                    className: L.gY,
                     children: [
-                        (0, i.jsx)(r.$, { variant: "secondary", text: O.intl.string(O.t["E+COuA"]), onClick: P }),
-                        (0, i.jsx)(R, {}),
+                        (0, i.jsx)(r.$, { variant: "secondary", text: R.intl.string(R.t["E+COuA"]), onClick: U }),
+                        (0, i.jsx)(G, {}),
                     ],
                 })
         : null;
 }
-function G(e) {
+function w(e) {
     let { children: t } = e,
-        n = p.R.useConfig({ location: "appearance_theme_trial_container" }),
-        r = (0, T.V)()?.subscriptionTrial?.skuId === j.pe.TIER_2,
-        a = (0, s.bG)([c.A], () => c.A.isPreview),
-        { analyticsLocations: d } = (0, u.Ay)(o.A.USER_SETTINGS);
-    return (l.useEffect(() => {
-        a &&
-            (b.default.track(y.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: j.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
-                location_stack: d,
+        { theme: n } = (0, a.wR)(),
+        r = x.R.useConfig({ location: "appearance_theme_trial_container" }),
+        c = (0, l.bG)([m.A], () => m.A.isPreview),
+        { analyticsLocations: A } = (0, g.Ay)(d.A.USER_SETTINGS);
+    return (s.useEffect(() => {
+        c &&
+            (C.default.track(j.HAw.PREMIUM_UPSELL_VIEWED, {
+                type: P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
+                location_stack: A,
             }),
-            (0, h.sq)(y.U7l.PREMIUM_UPSELL_VIEWED, d, () => (0, f.uq)(j.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
-    }, [a, d]),
-    a && n && r)
-        ? (0, i.jsx)("div", { className: D.OM, children: t })
-        : a
-          ? (0, i.jsx)("div", { className: D._$, children: t })
+            (0, p.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, b.uq)(P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
+    }, [c, A]),
+    c && r)
+        ? (0, o.q)(n)
+            ? (0, i.jsx)(u.h, { color: "nitro-pink", className: L.sU, children: t })
+            : (0, i.jsx)("div", { className: L.OM, children: t })
+        : c
+          ? (0, i.jsx)("div", { className: L._$, children: t })
           : t;
 }
-function M() {
-    let e = p.R.useConfig({ location: "appearance_theme_trial_upsell" }),
-        t = (0, s.bG)([c.A], () => c.A.isPreview),
-        n = (0, T.V)()?.subscriptionTrial?.skuId === j.pe.TIER_2;
+function V() {
+    let e = x.R.useConfig({ location: "appearance_theme_trial_upsell" }),
+        t = (0, l.bG)([m.A], () => m.A.isPreview),
+        n = (0, I.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
     return t && n && !e
         ? (0, i.jsxs)("div", {
               children: [
                   (0, i.jsx)("div", {
-                      className: D.c7,
+                      className: L.c7,
                       children: (0, i.jsx)(r.$, {
                           variant: "secondary",
                           fullWidth: !0,
-                          text: O.intl.string(O.t["E+COuA"]),
-                          onClick: () => P(),
+                          text: R.intl.string(R.t["E+COuA"]),
+                          onClick: () => U(),
                       }),
                   }),
-                  (0, i.jsx)("div", { className: D.BU }),
-                  (0, i.jsx)(_.Ay, { type: j.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: j.pe.TIER_2 }),
+                  (0, i.jsx)("div", { className: L.BU }),
+                  (0, i.jsx)(N.Ay, { type: P.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: P.pe.TIER_2 }),
               ],
           })
         : null;
 }
-function U() {
-    return (0, E.R)() !== v.S9.LOCKED
+function k() {
+    return (0, f.R)() !== D.S9.LOCKED
         ? null
-        : (0, i.jsx)(a.B, { padding: { top: 32 }, children: (0, i.jsx)(A.A, { type: m.v0.SETTINGS, isLocked: !0 }) });
+        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(S.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
 }
 n.d(
     t,
     {},
     {
-        J3: P,
+        J3: U,
         sB: function () {
-            return (0, i.jsx)(m.Ay, {
-                type: m.v0.SETTINGS,
-                children: (0, i.jsxs)(G, {
+            return (0, i.jsx)(E.Ay, {
+                type: E.v0.SETTINGS,
+                children: (0, i.jsxs)(w, {
                     children: [
-                        (0, i.jsx)(m.ew, {
-                            isCoachmark: !1,
-                            renderCTAButtons: () => (0, i.jsx)(L, {}),
-                            headingClassName: D.EK,
+                        (0, i.jsx)(E.ew, {
+                            renderCTAButtons: () => (0, i.jsx)(M, {}),
+                            headingClassName: L.EK,
                             titleTextVariant: "body-md/semibold",
-                            titleClassName: D.cI,
-                            titleIconClassName: D.Hq,
+                            titleClassName: L.cI,
+                            titleIconClassName: L.Hq,
                         }),
-                        (0, i.jsx)(a.B, {
+                        (0, i.jsx)(c.B, {
                             direction: "horizontal",
                             wrap: !0,
                             gap: 8,
                             padding: { top: 24 },
-                            children: (0, i.jsx)(m.Zg, { disabled: !1, size: N.ni.SIZE_48 }),
+                            children: (0, i.jsx)(E.Zg, { disabled: !1, size: O.ni.SIZE_48 }),
                         }),
-                        (0, i.jsx)(U, {}),
-                        (0, i.jsx)(M, {}),
+                        (0, i.jsx)(k, {}),
+                        (0, i.jsx)(V, {}),
                     ],
                 }),
             });

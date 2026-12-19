@@ -6,13 +6,13 @@ var i = n(812729),
     l = n(570138),
     o = n(350835),
     d = n(665260),
-    c = n(855986),
-    u = n(73153),
+    u = n(855986),
+    c = n(73153),
     _ = n(933958),
     E = n(182892),
-    A = n(587895),
-    f = n(685396),
-    h = n(644727),
+    f = n(587895),
+    A = n(685396),
+    h = n(787763),
     I = n(765741),
     p = n(863160),
     m = n(671389);
@@ -26,7 +26,7 @@ function S() {
     }
     return !r()(e, T) && ((T = e), !0);
 }
-class N extends c.Ay.Store {
+class N extends u.Ay.Store {
     static displayName = "FirstPartyRichPresenceStore";
     initialize() {
         this.syncWith(g, S);
@@ -35,13 +35,13 @@ class N extends c.Ay.Store {
         return T;
     }
 }
-let C = new N(u.h);
+let C = new N(c.h);
 var O = n(155718),
     R = n(977556),
-    L = n(655116),
-    y = n(253932),
-    D = n(617617),
-    b = n(616356),
+    y = n(655116),
+    L = n(253932),
+    b = n(617617),
+    D = n(616356),
     v = n(734057),
     P = n(760751),
     M = n(794383),
@@ -54,10 +54,10 @@ let x = [],
     B = null;
 function V() {
     let e = [],
-        t = y.G2.getSetting();
+        t = L.G2.getSetting();
     null != t &&
         ("0" === t.expiresAtMs || new Date(Number(t.expiresAtMs)).getTime() - new Date().getTime() > 0) &&
-        e.push((0, f.F)(t));
+        e.push((0, A.F)(t));
     let n = C.getActivities();
     e.push(...n);
     let i = M.A.getStream();
@@ -67,10 +67,10 @@ function V() {
         let [, n] = t;
         null != n.application_id && (a.add(n.name), e.push(n));
     });
-    let l = null != b.A.getCurrentUserActiveStream(),
+    let l = null != D.A.getCurrentUserActiveStream(),
         d = h.Ay.getVisibleGame();
     if (l) {
-        let e = b.A.getStreamerActiveStreamMetadata(),
+        let e = D.A.getStreamerActiveStreamMetadata(),
             t = h.Ay.getVisibleRunningGames(),
             n = null,
             i = e?.pid ?? e?.gamePid;
@@ -78,15 +78,15 @@ function V() {
             null == n && e?.id != null && (n = t.find((t) => t.id === e.id) ?? null),
             null != n ? (null == B && (B = n.start ?? Date.now()), (d = n)) : (B = null));
     } else B = null;
-    let c = null != d ? h.Ay.getSdkResolutionForPID(d.pid) : void 0,
-        u = null != c && c.type !== p.r.UNRESOLVED ? c.game.id : void 0,
+    let u = null != d ? h.Ay.getSdkResolutionForPID(d.pid) : void 0,
+        c = null != u && u.type !== p.r.UNRESOLVED ? u.game.id : void 0,
         _ = w.A.getRemoteActivities(),
         E =
-            null != u &&
+            null != c &&
             [...e, ..._].some(
                 (e) =>
-                    e.application_id === u ||
-                    A.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === u,
+                    e.application_id === c ||
+                    f.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === c,
             ),
         I =
             null != d &&
@@ -95,7 +95,7 @@ function V() {
                 a.has(d.name) ||
                 (function (e, t) {
                     if (null === e.id || void 0 === e.id) return !1;
-                    let n = A.A.getApplication(e.id);
+                    let n = f.A.getApplication(e.id);
                     return (
                         null != n &&
                         null != n.linkedGames &&
@@ -121,16 +121,16 @@ function V() {
             ...(0, R.CO)(d),
         });
     }
-    let g = L.A.getActivity();
+    let g = y.A.getActivity();
     return (null != g && e.push({ type: o.$.LISTENING, ...g }), !r()(x, e) && ((x = e), !0));
 }
 function H(e) {
     return e.platform === l.y.EMBEDDED && !(0, E.e)(e);
 }
-class j extends c.Ay.Store {
+class j extends u.Ay.Store {
     static displayName = "LocalActivityStore";
     initialize() {
-        (this.waitFor(A.A, b.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, L.A, D.A), this.syncWith([C], () => V()));
+        (this.waitFor(f.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, y.A, b.A), this.syncWith([C], () => V()));
     }
     getActivities() {
         return x;
@@ -155,7 +155,7 @@ class j extends c.Ay.Store {
         return null;
     }
 }
-let W = new j(u.h, {
+let W = new j(c.h, {
     ROBLOX_SUBGAME_UPDATE: V,
     ROBLOX_SUBGAME_APPLICATION_FETCH_SUCCESS: V,
     OVERLAY_INITIALIZE: function (e) {

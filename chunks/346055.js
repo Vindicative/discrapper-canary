@@ -1,57 +1,59 @@
-var l = r(477900),
-    n = r(582128);
-let u = 0;
-function d(e, t) {
-    let [r] = n.useState(() => u++),
-        l = `data-focus-blocked-${r}`,
-        d = n.useCallback(
+var i = n(477900),
+    r = n(582128);
+let a = 0;
+function s(e) {
+    return e.tabIndex >= 0 && !0 !== e.disabled;
+}
+function l(e, t) {
+    let [n] = r.useState(() => a++),
+        i = `data-focus-blocked-${n}`,
+        l = r.useCallback(
             (e) => {
                 let t = document.createTreeWalker(e, NodeFilter.SHOW_ELEMENT, {
-                        acceptNode: (e) =>
-                            e.tabIndex >= 0 && !e.disabled ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+                        acceptNode: (e) => (s(e) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP),
                     }),
-                    r = t.currentNode;
-                for (; null != r;) {
-                    let e = r;
-                    (e.setAttribute(l, String(e.tabIndex)), (e.tabIndex = -1), (r = t.nextNode()));
+                    n = t.currentNode;
+                for (; null != n;) {
+                    let e = n;
+                    (e.setAttribute(i, String(e.tabIndex)), (e.tabIndex = -1), (n = t.nextNode()));
                 }
             },
-            [l],
+            [i],
         ),
-        a = n.useCallback(
+        o = r.useCallback(
             (e) => {
-                e.querySelectorAll(`[${l}]`).forEach((e) => {
-                    let t = e.getAttribute(l);
-                    null != t && ((e.tabIndex = parseInt(t, 10)), e.removeAttribute(l));
+                e.querySelectorAll(`[${i}]`).forEach((e) => {
+                    let t = e.getAttribute(i);
+                    null != t && ((e.tabIndex = parseInt(t, 10)), e.removeAttribute(i));
                 });
             },
-            [l],
+            [i],
         );
-    (n.useLayoutEffect(() => {
-        if (t) {
-            let t = e.current;
-            if (null != t) return (d(t), () => a(t));
-        }
-    }, [t, e, d, a]),
-        n.useEffect(() => {
-            if (!t) return;
-            let r = e.current;
-            if (null == r) return;
-            let l = new MutationObserver((e) => {
-                e.some((e) => e.addedNodes.length > 0) && d(r);
-            });
-            return (l.observe(r, { childList: !0, subtree: !0 }), () => l.disconnect());
-        }, [t, e, d]));
+    r.useLayoutEffect(() => {
+        if (!t) return;
+        let n = e.current;
+        if (null == n) return;
+        l(n);
+        let i = new MutationObserver((e) => {
+            e.some((e) => ("childList" === e.type ? e.addedNodes.length > 0 : s(e.target))) && l(n);
+        });
+        return (
+            i.observe(n, { childList: !0, subtree: !0, attributes: !0, attributeFilter: ["disabled", "tabindex"] }),
+            () => {
+                (i.disconnect(), o(n));
+            }
+        );
+    }, [t, e, l, o]);
 }
-r.d(
+n.d(
     t,
     {},
     {
         M: function (e) {
-            let { children: t, className: r, enabled: u = !0, "aria-hidden": a } = e,
-                i = n.useRef(null);
-            return (d(i, u), (0, l.jsx)("div", { ref: i, className: r, "aria-hidden": a, children: t }));
+            let { children: t, className: n, enabled: a = !0, "aria-hidden": s } = e,
+                o = r.useRef(null);
+            return (l(o, a), (0, i.jsx)("div", { ref: o, className: n, "aria-hidden": s, children: t }));
         },
-        f: d,
+        f: l,
     },
 );

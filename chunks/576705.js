@@ -5,12 +5,12 @@ var i = n(435558),
     l = n(73153),
     o = n(164956),
     d = n(857071),
-    c = n(446600),
-    u = n(152007),
+    u = n(446600),
+    c = n(152007),
     _ = n(882733),
     E = n(95701),
-    A = n(260509),
-    f = n(619019),
+    f = n(260509),
+    A = n(619019),
     h = n(799422),
     I = n(537975),
     p = n(488926),
@@ -22,9 +22,9 @@ var i = n(435558),
     C = n(402655);
 let O = {},
     R = {},
-    L = {},
-    y = 0;
-function D(e) {
+    y = {},
+    L = 0;
+function b(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = O[e];
     if (null != n) return n;
@@ -33,7 +33,7 @@ function D(e) {
     let r = T.A.getGuild(e);
     return null == r ? p.x3 : (O[e] = p.cc({ user: i, context: r, checkElevated: t }));
 }
-function b(e) {
+function D(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = S.default.getCurrentUser();
     if (null == n) return p.x3;
@@ -42,20 +42,20 @@ function b(e) {
     let a = i.getGuildId(),
         s = null != a && (d.A.isLurking(a) || g.Ay.getMember(a, n.id)?.isPending);
     return !i.isScheduledForDeletion() && !s && r().isEmpty(i.permissionOverwrites) && null != a
-        ? D(a)
+        ? b(a)
         : p.cc({ user: n, context: i, checkElevated: t });
 }
 function v(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = R[e];
-    return null != n ? n : (R[e] = b(e, t));
+    return null != n ? n : (R[e] = D(e, t));
 }
 function P(e) {
-    null != e && (L[e] = (L[e] ?? 0) + 1);
+    null != e && (y[e] = (y[e] ?? 0) + 1);
 }
 function M() {
-    for (let e in ((O = {}), (R = {}), L)) L[e] += 1;
-    y += 1;
+    for (let e in ((O = {}), (R = {}), y)) y[e] += 1;
+    L += 1;
 }
 function U() {
     M();
@@ -85,7 +85,7 @@ function F(e) {
     (r().forEach(n, (e) => {
         delete R[e.id];
     }),
-        (y += 1),
+        (L += 1),
         P(t));
 }
 function B(e) {
@@ -95,7 +95,7 @@ function B(e) {
     let i = S.default.getCurrentUser(),
         r = p.cc({ user: i, context: n });
     if (r === R[n.id]) return !1;
-    ((R[n.id] = r), (y += 1));
+    ((R[n.id] = r), (L += 1));
 }
 function V(e) {
     let { guildId: t } = e;
@@ -104,7 +104,7 @@ function V(e) {
     (r().forEach(n, (e) => {
         delete R[e.id];
     }),
-        (y += 1),
+        (L += 1),
         P(t));
 }
 function H(e, t, n, i) {
@@ -112,10 +112,10 @@ function H(e, t, n, i) {
     if (e instanceof E.YB) {
         if (E.Le.has(e.type)) {
             let r = m.A.getChannel(e.parent_id);
-            return null == r ? p.x3 : p.TJ(e, H(r, t, n, i), u.A.hasJoined(e.id), g.Ay.isCurrentUserGuest(e.guild_id));
+            return null == r ? p.x3 : p.TJ(e, H(r, t, n, i), c.A.hasJoined(e.id), g.Ay.isCurrentUserGuest(e.guild_id));
         }
         r = v(e.id);
-    } else (0, I.fh)(e) && (r = D(e.id));
+    } else (0, I.fh)(e) && (r = b(e.id));
     return void 0 !== t || void 0 !== n || void 0 !== i
         ? p.cc({
               user: S.default.getCurrentUser(),
@@ -130,13 +130,13 @@ function H(e, t, n, i) {
 class j extends s.Ay.Store {
     static displayName = "PermissionStore";
     initialize() {
-        this.waitFor(m.A, g.Ay, T.A, o.A, u.A, d.A, c.A, S.default);
+        this.waitFor(m.A, g.Ay, T.A, o.A, c.A, d.A, u.A, S.default);
     }
     getChannelPermissions(e) {
-        return E.Le.has(e.type) ? b(e.id) : v(e.id);
+        return E.Le.has(e.type) ? D(e.id) : v(e.id);
     }
     getGuildPermissions(e) {
-        return D(e.id);
+        return b(e.id);
     }
     getGuildPermissionProps(e) {
         let t = S.default.getCurrentUser();
@@ -154,16 +154,16 @@ class j extends s.Ay.Store {
             canViewGuildAnalytics: this.can(N.xBc.VIEW_GUILD_ANALYTICS, e),
             canAccessMembersPage: this.canAccessMemberSafetyPage(e),
             isGuildAdmin: this.can(N.xBc.ADMINISTRATOR, e),
-            isOwner: null != t && (0, A.bM)(e, t),
-            isOwnerWithRequiredMfaLevel: null != t && (0, A.ok)(e, t),
+            isOwner: null != t && (0, f.bM)(e, t),
+            isOwnerWithRequiredMfaLevel: null != t && (0, f.ok)(e, t),
             guild: e,
         };
     }
     canAccessMemberSafetyPage(e) {
-        return a.X8(D(e.id), C.M);
+        return a.X8(b(e.id), C.M);
     }
     canAccessGuildSettings(e) {
-        return a.X8(D(e.id), p.yC);
+        return a.X8(b(e.id), p.yC);
     }
     canWithPartialContext(e, t) {
         return "channelId" in t && "string" == typeof t.channelId
@@ -184,8 +184,8 @@ class j extends s.Ay.Store {
         return "basicPermissions" in e ? e.basicPermissions : h.A.asBasicFlag(H(e));
     }
     canManageUser(e, t, n) {
-        let i = t instanceof f.A ? t.id : t;
-        if ((0, A.bM)(n, i)) return !1;
+        let i = t instanceof A.A ? t.id : t;
+        if ((0, f.bM)(n, i)) return !1;
         let r = S.default.getCurrentUser();
         if (!this.can(e, n)) return !1;
         let a = null != r ? p.HJ(n, r.id) : void 0,
@@ -208,14 +208,14 @@ class j extends s.Ay.Store {
         return i && (r || t.id === n?.id);
     }
     getGuildVersion(e) {
-        return L[e] ?? 0;
+        return y[e] ?? 0;
     }
     getChannelsVersion() {
-        return y;
+        return L;
     }
 }
 function W() {
-    ((R = {}), (O = {}), (L = {}), (y = 0));
+    ((R = {}), (O = {}), (y = {}), (L = 0));
 }
 let Y = new j(l.h, {
     BACKGROUND_SYNC: U,
@@ -241,7 +241,7 @@ let Y = new j(l.h, {
         let i = S.default.getCurrentUser(),
             r = p.cc({ user: i, context: n });
         if (R[n.id] === r) return !1;
-        ((R[n.id] = r), (y += 1), P(n.getGuildId()));
+        ((R[n.id] = r), (L += 1), P(n.getGuildId()));
     },
     THREAD_CREATE: x,
     THREAD_UPDATE: x,
@@ -258,7 +258,7 @@ let Y = new j(l.h, {
                 r = p.cc({ user: i, context: t });
             R[t.id] !== r && ((R[t.id] = r), P(t.getGuildId()), (n = !0));
         }
-        return !!n && ((y += 1), n);
+        return !!n && ((L += 1), n);
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { messages: t } = e;
@@ -274,7 +274,7 @@ let Y = new j(l.h, {
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        return (delete R[t.id], (y += 1), P(t.guild_id), !1);
+        return (delete R[t.id], (L += 1), P(t.guild_id), !1);
     },
     GUILD_ROLE_CREATE: F,
     GUILD_ROLE_UPDATE: F,

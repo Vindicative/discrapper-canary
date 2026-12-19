@@ -1,47 +1,51 @@
 var n = l(477900);
 l(582128);
-var a = l(855986),
-    u = l(189213),
-    e = l(345942),
-    r = l(71393),
-    d = l(674725),
-    o = l(673383),
-    s = l(752222),
-    c = l(792996);
+var a = l(613412),
+    e = l(855986),
+    u = l(404938),
+    r = l(112614),
+    s = l(345942),
+    d = l(71393),
+    o = l(674725),
+    p = l(575359),
+    c = l(673383),
+    f = l(953760),
+    A = l(146587);
 l.d(
     i,
     {},
     {
         default: function (t) {
-            let i,
-                l,
-                { code: f, reason: p, transitionState: C, onClose: g } = t,
-                k = (0, d.A)(f),
-                h = k?.guildId,
-                b = (0, a.bG)([r.A], () => null != h && null != r.A.getGuild(h));
-            if (null == k) return null;
-            let { title: m, subtitle: A } =
-                ((i = k.displayNoun ?? "other"),
-                (l = p === o.ru.NO_CHARACTERS ? s.default.lXyJMS : s.default["IIR/NZ"]),
+            var i;
+            let l,
+                { code: C, reason: g, impressionStep: k, transitionState: m, onClose: y } = t,
+                b = (0, o.A)(C),
+                h = (0, r.A)(b?.application.id),
+                v = b?.guildId,
+                S = (0, e.bG)([d.A], () => null != v && null != d.A.getGuild(v));
+            if (((0, p.A)({ invite: b, step: k, type: a.ImpressionTypes.MODAL }), null == b)) return null;
+            let { title: T, subtitle: I } =
+                ((i = h.displayNoun),
+                (l = g === c.ru.NO_CHARACTERS ? f.default.lXyJMS : f.default["IIR/NZ"]),
                 {
-                    title: c.intl.formatToPlainString(s.default.DinVUQ, { displayNoun: i }),
-                    subtitle: c.intl.formatToPlainString(l, { displayNoun: i, guildName: k.linkedGuild.name }),
+                    title: A.intl.formatToPlainString(f.default.DinVUQ, { displayNoun: i }),
+                    subtitle: A.intl.formatToPlainString(l, { displayNoun: i, guildName: b.linkedGuild.name }),
                 });
             return (0, n.jsx)(u.a, {
-                transitionState: C,
-                onClose: g,
-                title: m,
-                subtitle: A,
+                transitionState: m,
+                onClose: y,
+                title: T,
+                subtitle: I,
                 actions: [
-                    b
+                    S
                         ? {
-                              text: c.intl.string(s.default.H1wMHV),
+                              text: A.intl.string(f.default.H1wMHV),
                               variant: "primary",
                               onClick: function () {
-                                  null != h && (g(), (0, e.u)(h));
+                                  null != v && (y(), (0, s.u)(v));
                               },
                           }
-                        : { text: c.intl.string(c.t.cpT0Cq), variant: "secondary", onClick: g },
+                        : { text: A.intl.string(A.t.cpT0Cq), variant: "secondary", onClick: y },
                 ],
             });
         },

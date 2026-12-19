@@ -1,59 +1,74 @@
 var i = n(91871),
     r = n.n(i),
-    a = n(649852),
+    a = n(732787),
     s = n.n(a),
     l = n(121681),
     o = n(7584),
-    d = n(129230),
-    c = n(458976),
-    u = n(652215);
-let _ = s()(function (e, t) {
-        d.default.track(u.HAw.SEARCH_STARTED, { channel_id: t, search_type: u.I4_.SOUNDBOARD, location_stack: e });
+    d = n(607180),
+    u = n(129230),
+    c = n(942875),
+    _ = n(316747),
+    E = n(652215);
+let f = s()(function (e, t) {
+        u.default.track(E.HAw.SEARCH_STARTED, {
+            ...(0, d.v9)(),
+            channel_id: t,
+            search_type: E.I4_.SOUNDBOARD,
+            location_stack: e,
+        });
     }, 350),
-    E = s()(function (e, t, n, i) {
-        d.default.track(u.HAw.SEARCH_RESULT_VIEWED, {
-            search_type: u.I4_.SOUNDBOARD,
+    A = s()(function (e, t, n, i) {
+        u.default.track(E.HAw.SEARCH_RESULT_VIEWED, {
+            ...(0, d.v9)(),
+            search_type: E.I4_.SOUNDBOARD,
             channel_id: n,
             query: i,
             total_results: e.length,
             location_stack: t,
         });
     }, 350);
+function h(e, t, n, i) {
+    let a = t.reduce((t, a) => {
+        var s;
+        let d, u, E, f, A, h;
+        return (
+            (t[a.soundId] =
+                ((s = e.toLocaleLowerCase()),
+                (d = 0),
+                (u = (0, c._9)(a).toLocaleLowerCase()),
+                (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
+                (A =
+                    null != (f = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
+                        ? o.Ay.getByName(f)
+                        : null),
+                (h = null != E ? [E.name] : (A?.names ?? [])),
+                s === u && (d += 8),
+                h.includes(s) && (d += 7),
+                u.startsWith(s) && (d += 6),
+                h.some((e) => e.startsWith(s)) && (d += 5),
+                u.endsWith(s) && (d += 4),
+                h.some((e) => e.endsWith(s)) && (d += 3),
+                r()(s, u) && (d += 2),
+                h.some((e) => r()(s, e)) && (d += 1),
+                d > 0 && (0, _.Ir)(n, a, i) && (d += 100),
+                d)),
+            t
+        );
+    }, {});
+    return t.filter((e) => a[e.soundId] > 0).sort((e, t) => a[t.soundId] - a[e.soundId]);
+}
+function I(e, t, n, i, r) {
+    (t.length > 0 && f(r, i?.id), A(n, r, i?.id, e));
+}
 n.d(
     t,
     {},
     {
-        lG: function (e, t, n, i, a) {
-            let s = t.reduce((t, s) => {
-                    var d;
-                    let u, E, A, f, h, I;
-                    return (
-                        _(a, i?.id),
-                        (t[s.soundId] =
-                            ((d = e.toLocaleLowerCase()),
-                            (u = 0),
-                            (E = s.name.toLocaleLowerCase()),
-                            (A = null != s.emojiId ? l.Ay.getCustomEmojiById(s.emojiId) : null),
-                            (h =
-                                null != (f = null != s.emojiName ? o.Ay.convertSurrogateToName(s.emojiName, !1) : null)
-                                    ? o.Ay.getByName(f)
-                                    : null),
-                            (I = null != A ? [A.name] : (h?.names ?? [])),
-                            d === E && (u += 8),
-                            I.includes(d) && (u += 7),
-                            E.startsWith(d) && (u += 6),
-                            I.some((e) => e.startsWith(d)) && (u += 5),
-                            E.endsWith(d) && (u += 4),
-                            I.some((e) => e.endsWith(d)) && (u += 3),
-                            r()(d, s.name.toLocaleLowerCase()) && (u += 2),
-                            I.some((e) => r()(d, e)) && (u += 1),
-                            u > 0 && (0, c.Ir)(n, s, i) && (u += 100),
-                            u)),
-                        t
-                    );
-                }, {}),
-                d = t.filter((e) => s[e.soundId] > 0).sort((e, t) => s[t.soundId] - s[e.soundId]);
-            return (E(d, a, i?.id, e), d);
+        D8: h,
+        by: I,
+        lG: function (e, t, n, i, r) {
+            let a = h(e, t, n, i);
+            return (I(e, t, a, i, r), a);
         },
     },
 );

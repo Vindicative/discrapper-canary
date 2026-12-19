@@ -1,17 +1,17 @@
 var i = n(855986),
     r = n(873298),
     a = n(73153),
-    s = n(5180),
+    s = n(648787),
     l = n(617617),
     o = n(403362),
     d = n(734057),
-    c = n(919638),
-    u = n(808728),
+    u = n(919638),
+    c = n(808728),
     _ = n(652215);
 let E = {},
-    A = 0;
-function f() {
-    A += 1;
+    f = 0;
+function A() {
+    f += 1;
 }
 function h(e) {
     if (null == E[e]) return !1;
@@ -37,9 +37,9 @@ class g extends i.Ay.PersistedStore {
     static displayName = "CategoryCollapseStore";
     static persistKey = "collapsedCategories";
     initialize(e) {
-        (this.waitFor(d.A, c.A, u.A, l.A),
-            this.removeChangeListener(f),
-            this.addChangeListener(f),
+        (this.waitFor(d.A, u.A, c.A, l.A),
+            this.removeChangeListener(A),
+            this.addChangeListener(A),
             (E = e ?? {}),
             this.syncWith([l.A], m));
     }
@@ -53,7 +53,7 @@ class g extends i.Ay.PersistedStore {
         return E;
     }
     get version() {
-        return A;
+        return f;
     }
 }
 let T = new g(a.h, {
@@ -83,16 +83,16 @@ let T = new g(a.h, {
     },
     CATEGORY_COLLAPSE_ALL: function (e) {
         let { guildId: t } = e;
-        if ((0, s.ai)(t)) return !1;
-        u.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
+        if ((0, s.s8)(t)) return !1;
+        c.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
             let { channel: t } = e;
             "null" !== t.id && (E[t.id] = !0);
         });
     },
     CATEGORY_EXPAND_ALL: function (e) {
         let { guildId: t } = e;
-        if ((0, s.ai)(t)) return !1;
-        u.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
+        if ((0, s.s8)(t)) return !1;
+        c.A.getChannels(t)[_.rbe.GUILD_CATEGORY].forEach((e) => {
             let { channel: t } = e;
             delete E[t.id];
         });

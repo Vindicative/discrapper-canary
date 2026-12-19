@@ -1,0 +1,96 @@
+var i = n(406935),
+    r = n(451988),
+    a = n(439372),
+    s = n(827827),
+    l = n(970931),
+    o = n(253932),
+    d = n(594061),
+    u = n(894768),
+    c = n(652215);
+let _ = new r.Ep(),
+    E = new r.Ep(),
+    f = new r.Ep();
+class A extends a.A {
+    actions = {
+        POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen(),
+        USER_SETTINGS_PROTO_UPDATE: () => this.handleUserSettingsProtoUpdate(),
+    };
+    handlePostConnectionOpen = () => {
+        this.handleCommonUpdates();
+    };
+    handleUserSettingsProtoUpdate = () => {
+        this.handleCommonUpdates();
+    };
+    handleCommonUpdates = () => {
+        (this.manageExpiringCustomStatus(),
+            this.manageExpiringStatus(),
+            this.lazilyMigrateStatusCreatedAt(),
+            this.manageExpiringFocusMode());
+    };
+    manageExpiringCustomStatus = () => {
+        let e = o.G2.getSetting();
+        if (null == e) f.stop();
+        else if (null != e.expiresAtMs && "0" !== e.expiresAtMs) {
+            let t = new Date(Number(e.expiresAtMs)).getTime() - new Date().getTime();
+            t > 0
+                ? f.start(
+                      t,
+                      () => {
+                          o.G2.updateSetting(void 0);
+                      },
+                      !0,
+                  )
+                : (o.G2.updateSetting(void 0), f.stop());
+        } else null != f && f.stop();
+    };
+    manageExpiringStatus = () => {
+        let e = o.CY.getSetting();
+        if (null != e && "0" !== e && u.A.getStatus() !== c.clD.ONLINE) {
+            let t = new Date(Number(e)).getTime() - new Date().getTime();
+            t > 0
+                ? _.start(
+                      t,
+                      () => {
+                          (0, s.A)({
+                              nextStatus: c.clD.ONLINE,
+                              analyticsContext: { location: { object: c.ZSU.CUSTOM_STATUS_MANAGER } },
+                          });
+                      },
+                      !0,
+                  )
+                : ((0, s.A)({
+                      nextStatus: c.clD.ONLINE,
+                      analyticsContext: { location: { object: c.ZSU.CUSTOM_STATUS_MANAGER } },
+                  }),
+                  _.stop());
+        } else null != _ && _.stop();
+    };
+    lazilyMigrateStatusCreatedAt = () => {
+        u.A.getStatus() !== c.clD.ONLINE &&
+            null == o._6.getSetting() &&
+            d.wc.updateAsync(
+                "status",
+                (e) => {
+                    e.statusCreatedAtMs = i.ol.create({ value: `${Date.now()}` });
+                },
+                d.Sb.INFREQUENT_USER_ACTION,
+            );
+    };
+    manageExpiringFocusMode = () => {
+        let e = o.Jr.getSetting();
+        if (null != e && "0" !== e) {
+            let t = new Date(Number(e)).getTime() - new Date().getTime();
+            t > 0
+                ? E.start(
+                      t,
+                      () => {
+                          (0, l.ES)(!1);
+                      },
+                      !0,
+                  )
+                : ((0, l.ES)(!1), E.stop());
+        } else null != E && E.stop();
+    };
+}
+let h = new A();
+n.d(t, {}, { A: h });

@@ -6,12 +6,12 @@ var i = n(448761),
     l = n(326084),
     o = n(652215);
 let d = null,
-    c = new Set(),
-    u = new Map(),
+    u = new Set(),
+    c = new Map(),
     _ = !1,
     E = new Set(),
-    A = new Set(),
-    f = new Map(),
+    f = new Set(),
+    A = new Map(),
     h = 0,
     I = null,
     p = new Set(),
@@ -25,20 +25,20 @@ let d = null,
 function R() {
     return !0;
 }
-function L() {
+function y() {
     ((p = new Set()), (m = []), (g = []));
 }
-function y(e) {
+function L(e) {
     (p.delete(e), (m = m.filter((t) => t !== e)), (g = g.filter((t) => t !== e)));
 }
-function D(e) {
-    let { messages: t } = e;
-    t.forEach((e) => b(e));
-}
 function b(e) {
+    let { messages: t } = e;
+    t.forEach((e) => D(e));
+}
+function D(e) {
     let t = e.type === i.l.PREMIUM_REFERRAL ? e.content : null;
     if (null == t) return !1;
-    !A.has(t) && !E.has(t) && (E.add(t), (0, l.kZ)(t).catch(o.FXj));
+    !f.has(t) && !E.has(t) && (E.add(t), (0, l.kZ)(t).catch(o.FXj));
 }
 class v extends r.Ay.Store {
     static displayName = "ReferralTrialStore";
@@ -53,13 +53,13 @@ class v extends r.Ay.Store {
         return (e || this.checkAndFetchReferralsRemaining(), d);
     }
     getSentUserIds() {
-        return (this.checkAndFetchReferralsRemaining(), Array.from(c.values()));
+        return (this.checkAndFetchReferralsRemaining(), Array.from(u.values()));
     }
     isFetchingReferralsRemaining() {
         return _;
     }
     getRelevantUserTrialOffer(e) {
-        return f.get(e);
+        return A.get(e);
     }
     isResolving(e) {
         return E.has(e);
@@ -83,10 +83,10 @@ class v extends r.Ay.Store {
         return N;
     }
     getAllRelevantReferralTrialOffers() {
-        return Array.from(f.values());
+        return Array.from(A.values());
     }
     getRecipientStatus() {
-        return u;
+        return c;
     }
     getReminderStateId() {
         return O ?? C;
@@ -118,12 +118,12 @@ let P = new v(a.h, {
             (S = a),
             (_ = !1),
             (d = t),
-            (c = new Set(n)),
+            (u = new Set(n)),
             (N = i),
-            (u = r),
+            (c = r),
             (C = s),
             (O = l),
-            0 === d && L(),
+            0 === d && y(),
             (h = 0),
             (I = null));
     },
@@ -135,26 +135,26 @@ let P = new v(a.h, {
     },
     BILLING_CREATE_REFERRAL_SUCCESS: function (e) {
         let { userTrialOffer: t } = e,
-            n = c.has(t.userId);
+            n = u.has(t.userId);
         ((0, l.xM)(),
-            f.set(t.id, t),
-            c.add(t.userId),
-            y(t.userId),
-            n || null == d || (0 === (d = Math.max(0, d - 1)) && L()));
+            A.set(t.id, t),
+            u.add(t.userId),
+            L(t.userId),
+            n || null == d || (0 === (d = Math.max(0, d - 1)) && y()));
     },
     CREATE_REFERRALS_SUCCESS: function (e) {
         let { userTrialOffers: t } = e,
-            n = new Set(t.filter((e) => !c.has(e.userId)).map((e) => e.userId));
-        for (let e of ((0, l.xM)(), t)) (f.set(e.id, e), c.add(e.userId), y(e.userId));
-        null != d && 0 === (d = Math.max(0, d - n.size)) && L();
+            n = new Set(t.filter((e) => !u.has(e.userId)).map((e) => e.userId));
+        for (let e of ((0, l.xM)(), t)) (A.set(e.id, e), u.add(e.userId), L(e.userId));
+        null != d && 0 === (d = Math.max(0, d - n.size)) && y();
     },
     BILLING_REFERRAL_RESOLVE_SUCCESS: function (e) {
         let { userTrialOffer: t } = e;
-        null != t && (E.delete(t.id), A.add(t.id), f.set(t.id, t));
+        null != t && (E.delete(t.id), f.add(t.id), A.set(t.id, t));
     },
     BILLING_REFERRAL_RESOLVE_FAIL: function (e) {
         let { userTrialOfferId: t } = e;
-        (E.delete(t), A.add(t));
+        (E.delete(t), f.add(t));
     },
     REFERRAL_RECIPIENT_ELIGIBILITY_FETCH_START: function (e) {
         let { recipientIds: t } = e;
@@ -163,7 +163,7 @@ let P = new v(a.h, {
     REFERRAL_RECIPIENT_ELIGIBILITY_FETCH_SUCCESS: function (e) {
         let { recipientIds: t, eligibleRecipientIds: n } = e,
             i = new Set(n);
-        for (let e of t) (g.includes(e) || g.push(e), i.has(e) && !c.has(e) && 0 !== d && p.add(e));
+        for (let e of t) (g.includes(e) || g.push(e), i.has(e) && !u.has(e) && 0 !== d && p.add(e));
         m = m.filter((e) => !t.includes(e));
     },
     REFERRAL_RECIPIENT_ELIGIBILITY_FETCH_FAILURE: function (e) {
@@ -173,28 +173,28 @@ let P = new v(a.h, {
     RELATIONSHIP_REMOVE: function (e) {
         let { relationship: t } = e,
             n = t.id;
-        return (!!p.has(n) || !!m.includes(n) || !!g.includes(n)) && (y(n), !0);
+        return (!!p.has(n) || !!m.includes(n) || !!g.includes(n)) && (L(n), !0);
     },
-    LOAD_MESSAGES_SUCCESS: D,
+    LOAD_MESSAGES_SUCCESS: b,
     MESSAGE_CREATE: function (e) {
         let { message: t } = e;
-        b(t);
+        D(t);
     },
-    LOAD_MESSAGES_AROUND_SUCCESS: D,
+    LOAD_MESSAGES_AROUND_SUCCESS: b,
     LOGOUT: function () {
         ((d = null),
-            (c = new Set()),
+            (u = new Set()),
             (_ = !1),
             (E = new Set()),
-            (A = new Set()),
-            (f = new Map()),
+            (f = new Set()),
+            (A = new Map()),
             (h = 0),
             (I = null),
-            L(),
+            y(),
             (T = !1),
             (S = !1),
             (N = null),
-            (u = new Map()),
+            (c = new Map()),
             (C = null),
             (O = null));
     },

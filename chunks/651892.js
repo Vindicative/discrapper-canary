@@ -2,8 +2,8 @@ var i = n(323889),
     r = n(438457),
     a = n(144779),
     s = n(957565),
-    l = n(221596),
-    o = n(792996);
+    l = n(577090),
+    o = n(146587);
 n.d(
     t,
     {},
@@ -18,17 +18,17 @@ n.d(
                     gameTitle: l,
                     cosponsorName: d,
                 } = e,
-                c = o.intl.string(o.t.fEbrT8);
+                u = o.intl.string(o.t.fEbrT8);
             if (n) {
                 if (r) return o.intl.string(o.t.nPg6f1);
                 let e =
                     null == d
                         ? o.intl.formatToPlainString(o.t.Piihy1, { gamePublisher: s })
                         : o.intl.formatToPlainString(o.t.DV47Gy, { gamePublisher: s, cosponsorName: d });
-                return `${e} ${c}`;
+                return `${e} ${u}`;
             }
             return t !== i.p.QUEST
-                ? c
+                ? u
                 : a
                   ? o.intl.formatToPlainString(o.t.zDHY3s, { gamePublisher: s })
                   : o.intl.formatToPlainString(o.t.euizJY, { gamePublisher: s, gameTitle: l ?? "" });

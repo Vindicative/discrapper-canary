@@ -2,7 +2,7 @@ var i,
     r,
     a = n(76573),
     s = n(948325),
-    l = n(448645),
+    l = n(927578),
     o =
         (((i = {}).UPSELL = "UPSELL"),
         (i.NITRO = "NITRO"),
@@ -10,13 +10,13 @@ var i,
         (i.INELIGIBLE = "INELIGIBLE"),
         i),
     d = (((r = {}).NITRO = "nitro"), (r.XBOX_GAME_PASS = "xbox_game_pass"), r);
-let c = ["XBOX_GAME_PASS", "NITRO"];
+let u = ["XBOX_GAME_PASS", "NITRO"];
 n.d(
     t,
     {},
     {
         B9: function (e) {
-            return c.includes(e);
+            return u.includes(e);
         },
         Et: d,
         MA: o,

@@ -4,47 +4,60 @@ var i = n(855986),
     a = n(21599),
     s = n(652215);
 let l = new Map(),
-    o = new Map(),
-    d = {},
+    o = new Set(),
+    d = new Map(),
+    u = {},
     c = new Map();
-function u(e, t) {
-    e = e ?? "";
+function _(e, t) {
+    ((e = e ?? ""), o.delete(e));
     let n = (0, a.y$)(e),
         i = l.get(e),
         r = null != i ? { state: s.elq.RESOLVING, ...i } : { state: s.elq.RESOLVING, code: n.baseCode };
-    (t(r), (l = new Map(l)).set(e, r), r.guild?.id != null && (d = { ...d, [r.guild.id]: e }));
+    (t(r), (l = new Map(l)).set(e, r), r.guild?.id != null && (u = { ...u, [r.guild.id]: e }));
 }
-function _(e) {
-    return u(e.code, (t) => {
-        t.state = "banned" in e && e.banned ? s.elq.BANNED : s.elq.EXPIRED;
-    });
+function E(e) {
+    return "cancelled" in e && e.cancelled
+        ? void (l = new Map(l)).delete(e.code ?? "")
+        : _(e.code, (t) => {
+              "banned" in e && e.banned
+                  ? (t.state = s.elq.BANNED)
+                  : "transient" in e && e.transient
+                    ? (o.add(e.code ?? ""), (t.state = s.elq.ERROR))
+                    : (t.state = s.elq.EXPIRED);
+          });
 }
-class E extends i.Ay.Store {
+function f(e) {
+    d.get(e)?.transient && d.delete(e);
+}
+class A extends i.Ay.Store {
     static displayName = "InviteStore";
     getInvite(e) {
         return l.get(e);
     }
     getInviteError(e) {
-        return o.get(e);
+        return d.get(e);
+    }
+    isTransientResolveFailure(e) {
+        return o.has(e);
     }
     getInvites() {
         return l;
     }
     getInviteKeyForGuildId(e) {
-        return d[e];
+        return u[e];
     }
     getFriendMemberIds(e) {
         return c.get(e);
     }
 }
-let A = new E(r.h, {
+let h = new A(r.h, {
     INVITE_RESOLVE: function (e) {
         let { code: t } = e,
             n = (0, a.y$)(t);
-        (l = new Map(l)).set(t, { code: n.baseCode, state: s.elq.RESOLVING });
+        (d.delete(t), o.delete(t), (l = new Map(l)).set(t, { code: n.baseCode, state: s.elq.RESOLVING }));
     },
     INVITE_RESOLVE_SUCCESS: function (e) {
-        return u(e.code, (t) => {
+        return _(e.code, (t) => {
             ((t.state = s.elq.RESOLVED),
                 (t.guild = e.invite.guild),
                 (t.channel = e.invite.channel),
@@ -68,22 +81,22 @@ let A = new E(r.h, {
                 (t.guild_experiments = e.invite.guild_experiments));
         });
     },
-    INVITE_RESOLVE_FAILURE: _,
-    INSTANT_INVITE_REVOKE_SUCCESS: _,
+    INVITE_RESOLVE_FAILURE: E,
+    INSTANT_INVITE_REVOKE_SUCCESS: E,
     FRIEND_INVITE_CREATE_SUCCESS: function (e) {
-        return u(e.invite.code, (t) => {
+        return _(e.invite.code, (t) => {
             ((t.state = s.elq.RESOLVED), (t.inviter = e.invite.inviter));
         });
     },
     FRIEND_INVITE_REVOKE_SUCCESS: function (e) {
         e.invites.forEach((e) =>
-            u(e.code, (e) => {
+            _(e.code, (e) => {
                 e.state = s.elq.EXPIRED;
             }),
         );
     },
     INSTANT_INVITE_CREATE_SUCCESS: function (e) {
-        return u(e.invite.code, (t) => {
+        return _(e.invite.code, (t) => {
             ((t.state = s.elq.RESOLVED),
                 (t.guild = e.invite.guild),
                 (t.channel = e.invite.channel),
@@ -100,39 +113,52 @@ let A = new E(r.h, {
                 (t.roles = e.invite.roles));
         });
     },
+    DISPLAYED_INVITE_SHOW: function (e) {
+        let { code: t } = e;
+        if (!d.get(t)?.transient) return !1;
+        f(t);
+    },
     INVITE_ACCEPT: function (e) {
-        return u(e.code, (e) => {
-            e.state = s.elq.ACCEPTING;
-        });
-    },
-    INVITE_ACCEPT_SUCCESS: function (e) {
-        return u(e.code, (t) => {
-            ((t.state = s.elq.ACCEPTED),
-                (t.guild = e.invite.guild),
-                (t.new_member = e.invite.new_member),
-                (t.channel = { ...t.channel, ...e.invite.channel }));
-        });
-    },
-    INVITE_ACCEPT_FAILURE: function (e) {
         return (
-            o.set(e.code, e.error),
-            u(e.code, (e) => {
-                e.state = s.elq.ERROR;
+            f(e.code ?? ""),
+            _(e.code, (e) => {
+                e.state = s.elq.ACCEPTING;
             })
         );
     },
+    INVITE_ACCEPT_SUCCESS: function (e) {
+        return (
+            f(e.code),
+            _(e.code, (t) => {
+                ((t.state = s.elq.ACCEPTED),
+                    (t.guild = e.invite.guild),
+                    (t.new_member = e.invite.new_member),
+                    (t.channel = { ...t.channel, ...e.invite.channel }));
+            })
+        );
+    },
+    INVITE_ACCEPT_FAILURE: function (e) {
+        let t = !0 === e.cancelled || e.error?.transient === !0;
+        return (
+            (!t || l.get(e.code)?.state === s.elq.ACCEPTING) &&
+            (e.cancelled ? d.delete(e.code) : d.set(e.code, e.error),
+            _(e.code, (e) => {
+                e.state = t ? s.elq.RESOLVED : s.elq.ERROR;
+            }))
+        );
+    },
     INVITE_APP_OPENING: function (e) {
-        return u(e.code, (e) => {
+        return _(e.code, (e) => {
             e.state = s.elq.APP_OPENING;
         });
     },
     INVITE_APP_OPENED: function (e) {
-        return u(e.code, (e) => {
+        return _(e.code, (e) => {
             e.state = s.elq.APP_OPENED;
         });
     },
     INVITE_APP_NOT_OPENED: function (e) {
-        return u(e.code, (e) => {
+        return _(e.code, (e) => {
             e.state = s.elq.APP_NOT_OPENED;
         });
     },
@@ -144,4 +170,4 @@ let A = new E(r.h, {
         (c = new Map(c)).delete(e.code);
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: h });

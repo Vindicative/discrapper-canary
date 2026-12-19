@@ -2,11 +2,11 @@ var i = n(620632),
     r = n(627784),
     a = n(593673);
 n(754674);
-let l = "draft:",
-    s = 0;
-function d(e, t, n) {
+let s = "draft:",
+    l = 0;
+function o(e, t, n) {
     let i = {
-        id: `${l}${s++}`,
+        id: `${s}${l++}`,
         position: { column: 0, order: 0 },
         requires_hydration: !1,
         default_title: t,
@@ -22,19 +22,19 @@ function d(e, t, n) {
             return { ...i, type: e, config: { type: e } };
     }
 }
-let u = [[a.a.LEADERBOARD, a.a.WHITEBOARD], [a.a.POPULAR_GAMES]];
+let d = [[a.a.LEADERBOARD, a.a.WHITEBOARD], [a.a.POPULAR_GAMES]];
 n.d(
     t,
     {},
     {
         Ac: function (e) {
-            return u.flatMap((t, n) =>
+            return d.flatMap((t, n) =>
                 t
                     .flatMap((t) => {
                         let n = e.find((e) => e.type === t);
                         return null == n ? [] : [n];
                     })
-                    .map((e, t) => ({ ...d(e.type, e.name, e.locked), position: { column: n, order: t } })),
+                    .map((e, t) => ({ ...o(e.type, e.name, e.locked), position: { column: n, order: t } })),
             );
         },
         GE: function (e, t) {
@@ -43,20 +43,20 @@ n.d(
                     let [e, r] = n.split(".");
                     if ("widgets" !== e) continue;
                     let a = Number(r),
-                        l = Number.isInteger(a) ? t[a] : void 0,
-                        s = i[0]?.message;
-                    if (null != l && null != s) return { type: l.type, message: s };
+                        s = Number.isInteger(a) ? t[a] : void 0,
+                        l = i[0]?.message;
+                    if (null != s && null != l) return { type: s.type, message: l };
                 }
         },
         Ny: function (e) {
-            return e.startsWith(l);
+            return e.startsWith(s);
         },
         aU: function (e, t) {
             let n = new Map();
             for (let e of t) n.set(e.type, (n.get(e.type) ?? 0) + 1);
             return e.filter((e) => (n.get(e.type) ?? 0) < e.max_instances);
         },
-        ox: d,
+        ox: o,
         y0: function (e) {
             if (e.type === a.a.IMAGE_TEXT) {
                 let t = { type: e.type, text: e.text, title: e.title };

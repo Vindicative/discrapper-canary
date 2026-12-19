@@ -15,7 +15,7 @@ var n = E(936555),
     M = E(975571),
     I = E(652215),
     R = E(290261),
-    a = E(792996);
+    a = E(146587);
 function O(t) {
     let i = (0, o.Y)(t),
         S = g.A.getGuild(t),
@@ -28,7 +28,7 @@ function O(t) {
             onClick: () => {
                 {
                     let { openUserSettings: t } = E(766075);
-                    t(T.X.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
+                    t(T.WebUserSettings.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
                 }
             },
         }),

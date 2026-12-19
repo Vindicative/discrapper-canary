@@ -1,10 +1,10 @@
 var i = n(855986),
     r = n(945810),
-    a = n(340344),
+    a = n(598476),
     s = n(46653),
     l = n(287809);
 function o(e) {
-    return !1;
+    return (arguments.length > 1 && void 0 !== arguments[1] && arguments[1], !1);
 }
 ((0, r.mj)({
     name: "2026-11-waterwheels-discover",

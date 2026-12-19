@@ -7,8 +7,8 @@ var i = n(439372),
     o = n(477900);
 n(582128);
 var d = n(192308),
-    c = n(892491),
-    u = n(544231),
+    u = n(892491),
+    c = n(544231),
     _ = n(665909);
 function E(e) {
     let { channelId: t, warningId: i, senderId: r, warningType: a } = e;
@@ -16,19 +16,14 @@ function E(e) {
         (0, d.mM)(
             async () => {
                 let { default: e } = await Promise.all([
-                    n.e(237427),
-                    n.e(589302),
+                    n.e(144280),
                     n.e(456510),
-                    n.e(993103),
-                    n.e(188941),
                     n.e(264236),
-                    n.e(490028),
-                    n.e(990189),
-                    n.e(832823),
-                    n.e(132191),
                     n.e(121435),
-                    n.e(252229),
+                    n.e(132191),
                     n.e(143549),
+                    n.e(993103),
+                    n.e(468783),
                     n.e(838056),
                     n.e(420577),
                     n.e(960816),
@@ -41,9 +36,9 @@ function E(e) {
                 return (n) => (0, o.jsx)(e, { channelId: t, warningId: i, senderId: r, warningType: a, modalProps: n });
             },
             {
-                backdropStyle: c.F.BLUR,
+                backdropStyle: u.F.BLUR,
                 onCloseCallback: function () {
-                    ((0, u.xi)(t, [i]),
+                    ((0, c.xi)(t, [i]),
                         (0, _._$)({
                             channelId: t,
                             senderId: r,
@@ -56,7 +51,7 @@ function E(e) {
             },
         );
 }
-function A(e) {
+function f(e) {
     let { channelId: t } = e;
     if (null == t || !(0, l.wv)({ location: "channel_select" }) || !(0, s.gz)()) return !1;
     let n = r.A.getChannel(t);
@@ -64,7 +59,7 @@ function A(e) {
     let i = (0, s.Di)(t);
     return null != i && (E({ warningId: i.id, warningType: i.type, senderId: n.getRecipientId(), channelId: t }), !0);
 }
-function f(e) {
+function A(e) {
     let { channels: t } = e;
     if (!(0, l.wv)({ location: "channel_updates" }) || !(0, s.gz)()) return !1;
     let n = a.Ay.getCurrentlySelectedChannelId();
@@ -78,6 +73,6 @@ function f(e) {
     );
 }
 class h extends i.A {
-    actions = { CHANNEL_SELECT: A, CHANNEL_UPDATES: f };
+    actions = { CHANNEL_SELECT: f, CHANNEL_UPDATES: A };
 }
 let I = new h();

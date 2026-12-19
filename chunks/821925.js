@@ -2,151 +2,151 @@ r(321073);
 var l = r(855986),
     n = r(73153);
 let c = {},
-    o = {};
-function i(t, e, r) {
-    let l = c[t.id];
+    i = {};
+function o(e, t, r) {
+    let l = c[e.id];
     if (!r && l?.state === "success" && l.includePricing) {
-        c[t.id] = { ...l, fetchedAt: e };
+        c[e.id] = { ...l, fetchedAt: t };
         return;
     }
-    c[t.id] = { state: "success", product: t, fetchedAt: e, includePricing: r };
+    c[e.id] = { state: "success", product: e, fetchedAt: t, includePricing: r };
 }
-function u(t) {}
+function u(e) {}
 class s extends l.Ay.Store {
     static displayName = "StorefrontProductStore";
     initialize() {}
-    getFetchState(t) {
-        return null != t ? c[t]?.state : void 0;
+    getFetchState(e) {
+        return null != e ? c[e]?.state : void 0;
     }
-    getFetchStateForSku(t) {
-        return null != t ? o[t]?.state : void 0;
+    getFetchStateForSku(e) {
+        return null != e ? i[e]?.state : void 0;
     }
-    getFetchedAt(t) {
-        return null != t ? c[t]?.fetchedAt : void 0;
+    getFetchedAt(e) {
+        return null != e ? c[e]?.fetchedAt : void 0;
     }
-    getFetchedAtForSku(t) {
-        return null != t ? o[t]?.fetchedAt : void 0;
+    getFetchedAtForSku(e) {
+        return null != e ? i[e]?.fetchedAt : void 0;
     }
-    getFetchError(t) {
-        return null != t ? c[t]?.fetchError : void 0;
+    getFetchError(e) {
+        return null != e ? c[e]?.fetchError : void 0;
     }
-    getFetchErrorForSku(t) {
-        return null != t ? o[t]?.fetchError : void 0;
+    getFetchErrorForSku(e) {
+        return null != e ? i[e]?.fetchError : void 0;
     }
-    getProduct(t) {
-        let e = null != t ? c[t] : null;
-        return null == e || e?.state === "error" || null == e.product ? null : e.product;
+    getProduct(e) {
+        let t = null != e ? c[e] : null;
+        return null == t || t?.state === "error" || null == t.product ? null : t.product;
     }
-    getPricingKeyForSku(t) {
-        let e = null != t ? o[t] : null;
-        return e?.state === "success" ? e.pricingKey : void 0;
+    getPricingKeyForSku(e) {
+        let t = null != e ? i[e] : null;
+        return t?.state === "success" ? t.pricingKey : void 0;
     }
     getNativeStorefrontCountry() {
-        let t;
-        return null != t && "" !== t ? t : null;
+        let e;
+        return null != e && "" !== e ? e : null;
     }
-    getProductsForSku(t) {
-        return null != t ? o[t]?.products : void 0;
+    getProductsForSku(e) {
+        return null != e ? i[e]?.products : void 0;
     }
-    hasPricingCoverage(t) {
-        return !0 === (null != t && c[t]?.includePricing);
+    hasPricingCoverage(e) {
+        return !0 === (null != e && c[e]?.includePricing);
     }
 }
-let _ = new s(n.h, {
-    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH: function (t) {
-        let { productIds: e } = t;
-        e.forEach((t) => {
-            c[t] = { state: "loading", product: c[t]?.product, includePricing: !0 };
+let a = new s(n.h, {
+    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH: function (e) {
+        let { productIds: t } = e;
+        t.forEach((e) => {
+            c[e] = { state: "loading", product: c[e]?.product, includePricing: !0 };
         });
     },
-    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH_SUCCESS: function (t) {
-        let { productIds: e, products: r } = t,
+    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH_SUCCESS: function (e) {
+        let { productIds: t, products: r } = e,
             l = Date.now(),
             n = new Set();
-        (r.forEach((t) => {
-            (n.add(t.id), (c[t.id] = { state: "success", product: t, fetchedAt: l, includePricing: !0 }));
+        (r.forEach((e) => {
+            (n.add(e.id), (c[e.id] = { state: "success", product: e, fetchedAt: l, includePricing: !0 }));
         }),
-            e.forEach((t) => {
-                n.has(t) || delete c[t];
+            t.forEach((e) => {
+                n.has(e) || delete c[e];
             }));
     },
-    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH_FAILURE: function (t) {
-        let { productIds: e, apiError: r } = t,
+    STOREFRONT_PRODUCTS_WITH_SKUS_FETCH_FAILURE: function (e) {
+        let { productIds: t, apiError: r } = e,
             l = Date.now();
-        e.forEach((t) => {
-            c[t] = { state: "error", fetchedAt: l, fetchError: r };
+        t.forEach((e) => {
+            c[e] = { state: "error", fetchedAt: l, fetchError: r };
         });
     },
-    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH: function (t) {
-        let { skuIds: e } = t;
-        e.forEach((t) => {
-            o[t] = { state: "loading", products: o[t]?.products };
+    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH: function (e) {
+        let { skuIds: t } = e;
+        t.forEach((e) => {
+            i[e] = { state: "loading", products: i[e]?.products };
         });
     },
-    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH_SUCCESS: function (t) {
-        let { skuIds: e, products: r, pricingKey: l = "" } = t,
+    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH_SUCCESS: function (e) {
+        let { skuIds: t, products: r, pricingKey: l = "" } = e,
             n = Date.now(),
-            i = r.reduce(
-                (t, e) => (
-                    e.skuIds.forEach((r) => {
-                        null == t[r] ? (t[r] = [e]) : t[r].push(e);
+            o = r.reduce(
+                (e, t) => (
+                    t.skuIds.forEach((r) => {
+                        null == e[r] ? (e[r] = [t]) : e[r].push(t);
                     }),
-                    t
+                    e
                 ),
                 {},
             );
-        (e.forEach((t) => {
-            null == i[t] ? delete o[t] : (o[t] = { state: "success", products: i[t], fetchedAt: n, pricingKey: l });
+        (t.forEach((e) => {
+            null == o[e] ? delete i[e] : (i[e] = { state: "success", products: o[e], fetchedAt: n, pricingKey: l });
         }),
-            r.forEach((t) => {
-                c[t.id] = { state: "success", product: t, fetchedAt: n, includePricing: !0 };
+            r.forEach((e) => {
+                c[e.id] = { state: "success", product: e, fetchedAt: n, includePricing: !0 };
             }));
     },
-    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH_FAILURE: function (t) {
-        let { skuIds: e, apiError: r } = t,
+    STOREFRONT_PRODUCTS_BY_SKU_IDS_FETCH_FAILURE: function (e) {
+        let { skuIds: t, apiError: r } = e,
             l = Date.now();
-        e.forEach((t) => {
-            o[t] = { state: "error", fetchedAt: l, fetchError: r };
+        t.forEach((e) => {
+            i[e] = { state: "error", fetchedAt: l, fetchError: r };
         });
     },
-    STOREFRONT_COLLECTIONS_WITH_PRODUCTS_FETCH_SUCCESS: function (t) {
-        let { collections: e, includePricing: r, pricingKey: l = "" } = t,
+    STOREFRONT_COLLECTIONS_WITH_PRODUCTS_FETCH_SUCCESS: function (e) {
+        let { collections: t, includePricing: r, pricingKey: l = "" } = e,
             n = Date.now();
-        e.forEach((t) => {
-            t.products.forEach((t) => {
-                (i(t, n, r),
+        t.forEach((e) => {
+            e.products.forEach((e) => {
+                (o(e, n, r),
                     r &&
-                        t.skuIds.forEach((e) => {
-                            o[e] = { state: "success", products: [t], fetchedAt: n, pricingKey: l };
+                        e.skuIds.forEach((t) => {
+                            i[t] = { state: "success", products: [e], fetchedAt: n, pricingKey: l };
                         }));
             });
         });
     },
-    STOREFRONT_COLLECTIONS_FOR_APPLICATION_FETCH_SUCCESS: function (t) {
-        let { collections: e, includePricing: r } = t,
+    STOREFRONT_COLLECTIONS_FOR_APPLICATION_FETCH_SUCCESS: function (e) {
+        let { collections: t, includePricing: r } = e,
             l = Date.now();
-        e.forEach((t) => {
-            t.products.forEach((t) => {
-                i(t, l, r);
+        t.forEach((e) => {
+            e.products.forEach((e) => {
+                o(e, l, r);
             });
         });
     },
-    STOREFRONT_COLLECTIONS_FOR_APPLICATION_PAGE_FETCH_SUCCESS: function (t) {
-        let { collections: e, pricingKey: r = "" } = t,
+    STOREFRONT_COLLECTIONS_FOR_APPLICATION_PAGE_FETCH_SUCCESS: function (e) {
+        let { collections: t, pricingKey: r = "" } = e,
             l = Date.now();
-        e.forEach((t) => {
-            t.products.forEach((t) => {
-                ((c[t.id] = { state: "success", product: t, fetchedAt: l, includePricing: !0 }),
-                    t.skuIds.forEach((e) => {
-                        o[e] = { state: "success", products: [t], fetchedAt: l, pricingKey: r };
+        t.forEach((e) => {
+            e.products.forEach((e) => {
+                ((c[e.id] = { state: "success", product: e, fetchedAt: l, includePricing: !0 }),
+                    e.skuIds.forEach((t) => {
+                        i[t] = { state: "success", products: [e], fetchedAt: l, pricingKey: r };
                     }));
             });
         });
     },
-    LOGOUT: function (t) {
-        ((c = {}), (o = {}));
+    LOGOUT: function (e) {
+        ((c = {}), (i = {}));
     },
     GENERIC_IAP_SET_STORE_FRONT: u,
     IAP_LOAD_GENERIC_PRODUCTS: u,
 });
-r.d(e, {}, { A: _ });
+r.d(t, {}, { A: a });

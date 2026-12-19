@@ -1,91 +1,96 @@
 (n.d(t, {
-    e0: () => ed,
-    Oz: () => em,
-    Q_: () => ep,
-    l9: () => ei,
-    z6: () => en,
-    mA: () => H.m,
-    QA: () => er,
-    zg: () => el,
-    q$: () => eo,
-    Zc: () => et,
-    Fy: () => ec,
-    FS: () => ee,
-    _x: () => W,
-    hJ: () => Z,
-    cf: () => z,
-    m6: () => J,
-    gC: () => eu,
-    Df: () => X,
-    rx: () => K,
-    d5: () => es,
-    f7: () => F,
+    e0: () => eC,
+    Oz: () => ey,
+    Q_: () => eg,
+    l9: () => eu,
+    z6: () => eo,
+    mA: () => W.m,
+    QA: () => ed,
+    zg: () => ef,
+    q$: () => em,
+    Zc: () => ea,
+    Fy: () => eE,
+    FS: () => er,
+    _x: () => J,
+    Ne: () => Z,
+    hJ: () => en,
+    cf: () => ee,
+    m6: () => es,
+    gC: () => ep,
+    Df: () => et,
+    Ky: () => ei,
+    rx: () => X,
+    d5: () => ec,
+    f7: () => z,
 }),
     n(323874),
     n(14289),
     n(35956));
 var i = n(477900);
 n(582128);
-var a = n(115560),
-    s = n(323889),
-    r = n(869733),
+var s = n(115560),
+    r = n(323889),
+    a = n(869733),
     o = n(80703);
 n(876230);
-var l = n(192308),
-    u = n(892491),
-    c = n(414499),
-    d = n(687966),
-    m = n(646270),
+var u = n(192308),
+    l = n(892491),
+    c = n(664121),
+    d = n(414499),
+    m = n(687966),
+    f = n(646270),
     p = n(847374),
-    f = n(509434),
+    E = n(509434),
     C = n(157559),
-    E = n(574332),
-    y = n(438457),
-    g = n(144779),
-    h = n(494280),
-    A = n(167189),
+    y = n(287912),
+    g = n(438457),
+    h = n(144779),
+    A = n(494280),
+    S = n(167189),
     I = n(780788),
-    S = n(976860),
+    v = n(976860),
     _ = n(46653),
-    v = n(299091),
-    T = n(711014),
-    b = n(129230),
+    T = n(299091),
+    b = n(711014),
+    w = n(129230),
     x = n(998218),
-    w = n(877062),
-    N = n(797553),
-    q = n(122760),
-    P = n(405670),
-    Q = n(914313),
-    L = n(590202),
-    j = n(851936),
-    O = n(199510),
-    U = n.n(O),
-    M = n(792620),
-    D = n(792996),
-    k = n(977416),
-    R = n(574112),
-    Y = n(814793),
-    V = n(753386),
-    B = n(798899),
-    G = n(221596),
-    $ = n(652215),
-    H = n(216934);
-async function F(e) {
+    N = n(877062),
+    q = n(449010),
+    Q = n(122760),
+    P = n(506988),
+    L = n(405670),
+    O = n(914313),
+    j = n(590202),
+    U = n(851936),
+    M = n(695751),
+    k = n.n(M),
+    D = n(792620),
+    R = n(146587),
+    H = n(977416),
+    Y = n(574112),
+    V = n(417404),
+    B = n(814793),
+    G = n(753386),
+    $ = n(798899),
+    F = n(577090),
+    K = n(652215),
+    W = n(216934);
+async function z(e) {
     try {
         if (x.A.isDiscordUrl(e)) return !0;
         return await (async function (e) {
             try {
                 let t = (0, I.br)(e);
-                if (null == t || t.type !== A.I.INVITE) return !1;
-                let n = v.A.getInvite(t.code);
+                if (null == t || t.type !== S.I.INVITE) return !1;
+                let n = T.A.getInvite(t.code);
                 if (null == n) {
-                    let { invite: e } = await E.Ay.resolveInvite(t.code, "Markdown Link");
+                    let { invite: e } = await y.Ay.resolveInvite(t.code, "Markdown Link");
                     n = e;
                 }
                 if (null == n) return !1;
-                let i = T.Ay.getFlattenedGuildIds(),
-                    a = n?.guild?.id;
-                return null != a && i.includes(a);
+                let i = b.Ay.getFlattenedGuildIds(),
+                    s = n?.guild?.id;
+                return null != s && i.includes(s);
             } catch (e) {
                 return !1;
             }
@@ -94,73 +99,11 @@ async function F(e) {
         return !1;
     }
 }
-function K(e) {
-    let { quest: t, sourceQuestContent: a } = e;
-    (0, l.mM)(async () => {
+function X(e) {
+    let { quest: t, sourceQuestContent: s, questSeriesHero: r, location: a } = e;
+    (0, u.mM)(async () => {
         let { default: e } = await Promise.all([
             n.e(730931),
-            n.e(506933),
-            n.e(86729),
-            n.e(896691),
-            n.e(447505),
-            n.e(971156),
-            n.e(260009),
-            n.e(779367),
-            n.e(552653),
-            n.e(85427),
-            n.e(66149),
-            n.e(996969),
-            n.e(281342),
-            n.e(967850),
-            n.e(545666),
-            n.e(291329),
-            n.e(64769),
-            n.e(992956),
-            n.e(880150),
-            n.e(490743),
-            n.e(44141),
-            n.e(428643),
-            n.e(398384),
-            n.e(630290),
-            n.e(668756),
-            n.e(60002),
-            n.e(189423),
-            n.e(415695),
-            n.e(188259),
-            n.e(715867),
-            n.e(249938),
-            n.e(213922),
-            n.e(476662),
-            n.e(253044),
-            n.e(311913),
-            n.e(799075),
-            n.e(501095),
-            n.e(977306),
-            n.e(589302),
-            n.e(847980),
-            n.e(957251),
-            n.e(306637),
-            n.e(678749),
-            n.e(327545),
-            n.e(163466),
-            n.e(234017),
-            n.e(933373),
-            n.e(599618),
-            n.e(201074),
-            n.e(879641),
-            n.e(390430),
-            n.e(110425),
-            n.e(990185),
-            n.e(266201),
-            n.e(752704),
-            n.e(56606),
-            n.e(520218),
-            n.e(738015),
-            n.e(629972),
-            n.e(40791),
-            n.e(358404),
-            n.e(996907),
-            n.e(428197),
             n.e(546547),
             n.e(102075),
             n.e(828178),
@@ -169,167 +112,135 @@ function K(e) {
             n.e(747973),
             n.e(395919),
             n.e(885251),
-            n.e(206988),
-            n.e(232731),
-            n.e(759699),
-            n.e(474172),
-            n.e(363269),
-            n.e(645499),
-            n.e(438811),
-            n.e(454048),
-            n.e(508702),
-            n.e(188941),
-            n.e(300699),
-            n.e(543039),
-            n.e(976759),
-            n.e(398125),
-            n.e(221825),
-            n.e(143613),
-            n.e(901555),
-            n.e(44561),
-            n.e(110116),
-            n.e(930758),
-            n.e(776195),
-            n.e(253729),
-            n.e(593600),
-            n.e(879315),
-            n.e(234236),
-            n.e(827708),
-            n.e(266900),
-            n.e(707826),
-            n.e(948804),
-            n.e(37085),
-            n.e(890027),
+            n.e(507763),
             n.e(913823),
-            n.e(638221),
-            n.e(809915),
-            n.e(851130),
-            n.e(672727),
-            n.e(417286),
-            n.e(463095),
-            n.e(190889),
-            n.e(710911),
-            n.e(27773),
-            n.e(783988),
-            n.e(588940),
-            n.e(401827),
-            n.e(511527),
-            n.e(927211),
-            n.e(82367),
-            n.e(717907),
             n.e(811310),
-            n.e(757598),
-            n.e(361626),
-            n.e(646506),
-            n.e(61129),
-            n.e(445124),
-            n.e(76428),
-            n.e(445421),
-            n.e(599141),
-            n.e(133179),
-            n.e(832823),
-            n.e(776750),
-            n.e(302008),
-            n.e(761935),
-            n.e(763070),
-            n.e(292734),
-            n.e(87306),
-            n.e(502018),
-            n.e(128796),
-            n.e(530943),
-            n.e(441432),
-            n.e(728633),
-            n.e(344695),
-            n.e(173547),
-            n.e(35403),
-            n.e(628439),
-            n.e(964320),
-            n.e(108634),
-            n.e(570506),
-            n.e(539620),
-            n.e(225990),
-            n.e(466322),
-            n.e(951811),
-            n.e(151016),
-            n.e(591591),
-            n.e(555586),
-            n.e(55348),
-            n.e(401590),
-            n.e(213653),
-            n.e(466354),
-            n.e(349460),
-            n.e(49782),
-            n.e(991991),
-            n.e(123353),
-            n.e(967288),
-            n.e(593176),
-            n.e(76705),
             n.e(857467),
-            n.e(165595),
-            n.e(885434),
-            n.e(494768),
-            n.e(489218),
-            n.e(674783),
-            n.e(489949),
-            n.e(912875),
-            n.e(695881),
-            n.e(858514),
-            n.e(836863),
-            n.e(344265),
-            n.e(621624),
-            n.e(637721),
-            n.e(332470),
-            n.e(177104),
-            n.e(486309),
-            n.e(603341),
-            n.e(54953),
+            n.e(331549),
+            n.e(430689),
             n.e(170653),
-            n.e(456003),
-            n.e(466944),
-            n.e(288004),
-            n.e(231578),
-            n.e(288705),
-            n.e(661008),
+            n.e(885434),
+            n.e(836863),
             n.e(454625),
             n.e(294067),
             n.e(159127),
             n.e(837687),
-            n.e(159957),
-            n.e(165362),
+            n.e(26617),
             n.e(324761),
+            n.e(159957),
             n.e(932606),
+            n.e(927914),
             n.e(39038),
-            n.e(557940),
             n.e(271217),
-            n.e(88321),
+            n.e(851135),
             n.e(212466),
             n.e(496341),
             n.e(536037),
             n.e(482205),
         ]).then(n.bind(n, 639852));
-        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: a });
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s, questSeriesHero: r, location: a });
     });
 }
-function W(e) {
-    let { quest: t, sourceQuestContent: a } = e;
-    (0, l.mM)(async () => {
+function Z(e) {
+    let { quest: t, sourceQuestContent: s } = e;
+    (0, u.mM)(async () => {
         let { default: e } = await Promise.all([
             n.e(546547),
             n.e(102075),
             n.e(828178),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
-            n.e(545666),
-            n.e(121938),
-            n.e(454048),
-            n.e(508702),
-            n.e(44561),
+            n.e(507763),
+            n.e(196063),
+            n.e(392028),
+            n.e(124054),
+            n.e(685611),
+            n.e(918347),
+            n.e(102247),
+            n.e(689521),
+            n.e(179301),
+            n.e(237403),
+            n.e(942305),
+            n.e(305),
+            n.e(424199),
+            n.e(913823),
+            n.e(721690),
+            n.e(832817),
+            n.e(149522),
+            n.e(811310),
+            n.e(893928),
+            n.e(416143),
+            n.e(398740),
+            n.e(100611),
+            n.e(902055),
+            n.e(844695),
+            n.e(988077),
+            n.e(232551),
+            n.e(385078),
+            n.e(561216),
+            n.e(50015),
+            n.e(692835),
+            n.e(161275),
+            n.e(287383),
+            n.e(761253),
+            n.e(829177),
+            n.e(106943),
+            n.e(631644),
+            n.e(11237),
+            n.e(123216),
+            n.e(858164),
+            n.e(422891),
+            n.e(857467),
+            n.e(977547),
+            n.e(430689),
+            n.e(885434),
+            n.e(586127),
+            n.e(894747),
+            n.e(958428),
+            n.e(470068),
+            n.e(344502),
+            n.e(836863),
+            n.e(203589),
+            n.e(444376),
+            n.e(491793),
+            n.e(214285),
+            n.e(875842),
+            n.e(454625),
+            n.e(294067),
+            n.e(159127),
+            n.e(26617),
+            n.e(86169),
+            n.e(324761),
+            n.e(175938),
+            n.e(649520),
+            n.e(932606),
+            n.e(927914),
+            n.e(39038),
+            n.e(70008),
+            n.e(851135),
+            n.e(212466),
+            n.e(563108),
+            n.e(720282),
+        ]).then(n.bind(n, 850593));
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s });
+    });
+}
+function J(e) {
+    let { quest: t, sourceQuestContent: s } = e;
+    (0, u.mM)(async () => {
+        let { default: e } = await Promise.all([
+            n.e(546547),
+            n.e(102075),
+            n.e(828178),
+            n.e(505928),
+            n.e(885251),
+            n.e(507763),
+            n.e(540620),
+            n.e(782208),
             n.e(913823),
             n.e(811310),
-            n.e(530943),
-            n.e(466322),
             n.e(857467),
+            n.e(430689),
             n.e(885434),
             n.e(836863),
             n.e(689393),
@@ -337,49 +248,50 @@ function W(e) {
             n.e(294067),
             n.e(159127),
             n.e(363618),
-            n.e(165362),
+            n.e(26617),
             n.e(324761),
             n.e(932606),
+            n.e(927914),
             n.e(39038),
-            n.e(557940),
             n.e(672877),
-            n.e(88321),
+            n.e(851135),
             n.e(394704),
             n.e(212466),
-            n.e(631768),
-        ]).then(n.bind(n, 968779));
-        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: a });
+            n.e(563108),
+            n.e(391650),
+        ]).then(n.bind(n, 161401));
+        return (n) => (0, i.jsx)(e, { ...n, initialQuest: t, sourceQuestContent: s });
     });
 }
-function z(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
+function ee(e, t, s, r) {
+    (0, u.mM)(async () => {
+        let { default: a } = await Promise.all([
             n.e(505928),
             n.e(752657),
             n.e(747973),
             n.e(395919),
             n.e(885251),
-            n.e(206988),
-            n.e(454048),
+            n.e(507763),
+            n.e(441783),
             n.e(811310),
-            n.e(49782),
+            n.e(331549),
             n.e(836863),
-            n.e(165362),
+            n.e(26617),
             n.e(324761),
             n.e(932606),
             n.e(39038),
             n.e(271217),
-            n.e(88321),
+            n.e(851135),
             n.e(212466),
             n.e(496341),
             n.e(826747),
         ]).then(n.bind(n, 529398));
-        return (n) => (0, i.jsx)(s, { ...n, initialQuest: e, location: t, sourceQuestContent: a });
+        return (n) => (0, i.jsx)(a, { ...n, initialQuest: e, location: t, sourceQuestContent: s, questSeriesHero: r });
     });
 }
-function X(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
+function et(e, t, s, r) {
+    (0, u.mM)(async () => {
+        let { default: a } = await Promise.all([
             n.e(450998),
             n.e(853564),
             n.e(145010),
@@ -387,120 +299,125 @@ function X(e, t, a) {
             n.e(395919),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
-            n.e(454048),
+            n.e(507763),
             n.e(811310),
             n.e(942724),
             n.e(836863),
             n.e(539319),
-            n.e(165362),
-            n.e(439480),
+            n.e(26617),
             n.e(324761),
+            n.e(439480),
             n.e(932606),
             n.e(39038),
             n.e(271217),
             n.e(941394),
             n.e(294653),
-            n.e(88321),
+            n.e(851135),
             n.e(888205),
-            n.e(254103),
             n.e(954180),
             n.e(212466),
             n.e(496341),
             n.e(280401),
         ]).then(n.bind(n, 459624));
-        return (n) => (0, i.jsx)(s, { ...n, initialQuest: e, sourceQuestContent: a, location: t });
+        return (n) => (0, i.jsx)(a, { ...n, initialQuest: e, sourceQuestContent: s, questSeriesHero: r, location: t });
     });
 }
-function Z(e, t, a, s) {
-    (0, l.mM)(async () => {
-        let { default: r } = await Promise.all([
-            n.e(629972),
+function en(e, t, s, r, a) {
+    (0, u.mM)(async () => {
+        let { default: o } = await Promise.all([
             n.e(395919),
             n.e(505928),
             n.e(885251),
-            n.e(206988),
-            n.e(454048),
+            n.e(507763),
+            n.e(908790),
             n.e(332447),
-            n.e(300699),
-            n.e(976759),
-            n.e(398125),
-            n.e(221825),
-            n.e(143613),
-            n.e(930758),
-            n.e(776195),
-            n.e(593600),
-            n.e(707826),
-            n.e(717907),
+            n.e(646284),
             n.e(811310),
-            n.e(87306),
             n.e(836863),
             n.e(77473),
-            n.e(165362),
+            n.e(26617),
             n.e(324761),
             n.e(932606),
             n.e(39038),
-            n.e(646284),
             n.e(271217),
-            n.e(88321),
+            n.e(851135),
             n.e(212466),
             n.e(496341),
             n.e(190948),
         ]).then(n.bind(n, 651663));
-        return (n) => (0, i.jsx)(r, { ...n, initialQuest: e, sourceQuestContent: a, location: t, preview: s });
+        return (n) =>
+            (0, i.jsx)(o, {
+                ...n,
+                initialQuest: e,
+                sourceQuestContent: s,
+                location: t,
+                preview: r,
+                questSeriesHero: a,
+            });
     });
 }
-function J(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([n.e(165362), n.e(981169)]).then(n.bind(n, 124232));
-        return (n) => (0, i.jsx)(s, { ...n, quest: e, location: t, sourceQuestContent: a });
+function ei(e) {
+    let { hero: t } = e,
+        n = t.questSeries?.rewardQuest;
+    if (null == n) return;
+    let i = P.uF.QUEST_HOME_HERO;
+    (0, V.tU)(n.config)
+        ? en(n, i, i, !1, t)
+        : (0, V.HG)(n.config)
+          ? ee(n, i, i, t)
+          : (0, V.ks)(n.config)
+            ? et(n, i, i, t)
+            : X({ quest: n, sourceQuestContent: i, questSeriesHero: t });
+}
+function es(e, t, s) {
+    (0, u.mM)(async () => {
+        let { default: r } = await Promise.all([n.e(26617), n.e(981169)]).then(n.bind(n, 124232));
+        return (n) => (0, i.jsx)(r, { ...n, quest: e, location: t, sourceQuestContent: s });
     });
 }
-function ee() {
-    (0, l.mM)(async () => {
+function er() {
+    (0, u.mM)(async () => {
         let { default: e } = await n.e(856086).then(n.bind(n, 700085));
         return (t) => (0, i.jsx)(e, { ...t });
     });
 }
-function et(e, t, a) {
-    let { ctaContent: r } = t,
+function ea(e, t, s) {
+    let { ctaContent: a } = t,
         o = (function (e) {
             switch (e.type) {
-                case s.p.QUEST: {
+                case r.p.QUEST: {
                     let { gamePublisher: t, gameTitle: n } = e.quest.config.messages;
                     return {
-                        adCreativeType: s.p.QUEST,
+                        adCreativeType: r.p.QUEST,
                         gamePublisher: t,
                         gameTitle: n,
                         cosponsorName: e.quest.config.cosponsorMetadata?.name,
-                        isVideoQuest: (0, M.vv)(e.quest),
+                        isVideoQuest: (0, D.vv)(e.quest),
                     };
                 }
-                case s.p.BOUNTY:
-                    return { adCreativeType: s.p.BOUNTY, gamePublisher: e.bounty.advertiserName };
-                case s.p.PLAYABLE:
-                    return { adCreativeType: s.p.PLAYABLE, gamePublisher: e.playable.advertiserName };
+                case r.p.BOUNTY:
+                    return { adCreativeType: r.p.BOUNTY, gamePublisher: e.bounty.advertiserName };
+                case r.p.PLAYABLE:
+                    return { adCreativeType: r.p.PLAYABLE, gamePublisher: e.playable.advertiserName };
             }
         })(e);
-    ((0, y.r)({
-        type: g.F.CLICK_INTERNAL,
-        ...(0, h.Yh)(e),
-        questContentCTA: r,
+    ((0, g.r)({
+        type: h.F.CLICK_INTERNAL,
+        ...(0, A.Yh)(e),
+        questContentCTA: a,
         surfaceId: t.content,
         sourceQuestContent: t.sourceQuestContent,
         questContentPosition: t.position,
         impressionId: t.impressionId,
     }),
-        (0, l.mM)(
+        (0, u.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(422750), n.e(24922), n.e(678050), n.e(100132)]).then(
-                    n.bind(n, 348559),
-                );
-                return (n) => (0, i.jsx)(e, { ...n, ...o, questContent: t.content, returnRef: a });
+                let { default: e } = await Promise.all([n.e(422750), n.e(24922), n.e(100132)]).then(n.bind(n, 348559));
+                return (n) => (0, i.jsx)(e, { ...n, ...o, questContent: t.content, returnRef: s });
             },
             {
                 onCloseCallback: () => {
-                    let e = a?.current;
+                    let e = s?.current;
                     if (null == e) return;
                     let t = 0;
                     requestAnimationFrame(function n() {
@@ -523,40 +440,34 @@ function et(e, t, a) {
             },
         ));
 }
-function en(e) {
+function eo(e) {
     let t,
-        n = (0, j.L)({ quest: e });
+        n = (0, U.L)({ quest: e });
     if (Math.random() > 0.01) return;
     let i =
         ((t = [
             {
                 key: "NOT_INTERESTED",
-                text: (0, M.vv)(e)
-                    ? D.intl.string(D.t.wHRWkE)
-                    : D.intl.formatToPlainString(D.t.AZRWVY, { entityName: e.config.messages.gameTitle }),
+                text: (0, D.vv)(e)
+                    ? R.intl.string(R.t.wHRWkE)
+                    : R.intl.formatToPlainString(R.t.AZRWVY, { entityName: e.config.messages.gameTitle }),
             },
-            { key: "INVALUABLE", text: D.intl.string(D.t.ETU4Na) },
-            { key: "TOO_LONG", text: D.intl.string(D.t.uRIIpD) },
-            { key: "UNSURE_HOW", text: D.intl.string(D.t["5dxvxs"]) },
-            { key: "OTHER", text: D.intl.string(D.t.RFasgu) },
+            { key: "INVALUABLE", text: R.intl.string(R.t.ETU4Na) },
+            { key: "TOO_LONG", text: R.intl.string(R.t.uRIIpD) },
+            { key: "UNSURE_HOW", text: R.intl.string(R.t["5dxvxs"]) },
+            { key: "OTHER", text: R.intl.string(R.t.RFasgu) },
         ]),
         {
             id: "1290718710658629658",
-            title: D.intl.string(D.t.ugbhDS),
-            subtitle: D.intl.string(D.t.FIYcpC),
-            choices: U()(t.slice(0, 4)).concat(t[4]),
+            title: R.intl.string(R.t.ugbhDS),
+            subtitle: R.intl.string(R.t.FIYcpC),
+            choices: k()(t.slice(0, 4)).concat(t[4]),
         });
-    (n.log(`Showing survey ${i.id}`), (0, B.m)({ questId: e.id, survey: i }));
+    (n.log(`Showing survey ${i.id}`), (0, $.m)({ questId: e.id, survey: i }));
 }
-function ei() {
+function eu() {
     return Promise.all([
         n.e(985768),
-        n.e(476662),
-        n.e(447505),
-        n.e(188259),
-        n.e(253044),
-        n.e(311913),
-        n.e(799075),
         n.e(734818),
         n.e(936090),
         n.e(651585),
@@ -565,41 +476,30 @@ function ei() {
         n.e(752657),
         n.e(747973),
         n.e(36334),
-        n.e(920955),
-        n.e(206988),
-        n.e(974119),
-        n.e(474172),
-        n.e(363269),
+        n.e(65078),
+        n.e(507763),
+        n.e(480889),
+        n.e(171120),
         n.e(392868),
-        n.e(454048),
-        n.e(110116),
-        n.e(809915),
-        n.e(710911),
         n.e(811310),
-        n.e(133179),
-        n.e(55348),
-        n.e(49782),
-        n.e(967288),
-        n.e(489218),
-        n.e(674783),
-        n.e(912875),
-        n.e(344502),
-        n.e(491279),
-        n.e(398793),
+        n.e(331549),
         n.e(592731),
-        n.e(53374),
         n.e(170653),
+        n.e(398793),
+        n.e(344502),
+        n.e(53374),
         n.e(56021),
-        n.e(613867),
-        n.e(482815),
+        n.e(599173),
         n.e(791154),
+        n.e(613867),
         n.e(817852),
         n.e(614784),
         n.e(384498),
         n.e(271244),
         n.e(912773),
-        n.e(796867),
-        n.e(165362),
+        n.e(138048),
+        n.e(280371),
+        n.e(26617),
         n.e(434691),
         n.e(324761),
         n.e(932606),
@@ -616,134 +516,132 @@ function ei() {
         n.e(708952),
     ]).then(n.bind(n, 491147));
 }
-function ea(e, t, n, i) {
-    let a = P.Ay.getState().getVideoProgress(e);
-    null != a &&
-        a.timestampSec > 1 &&
-        ((0, N.QG)(e),
-        b.default.track($.HAw.QUEST_VIDEO_ENROLLMENT_RETRY_ATTEMPTED, {
+function el(e, t, n, i) {
+    let s = L.Ay.getState().getVideoProgress(e);
+    null != s &&
+        s.timestampSec > 1 &&
+        ((0, q.QG)(e),
+        w.default.track(K.HAw.QUEST_VIDEO_ENROLLMENT_RETRY_ATTEMPTED, {
             quest_id: e,
-            source_quest_content: (0, L.jO)(t),
+            source_quest_content: (0, j.jO)(t),
             source_quest_content_cta: n,
             video_session_id: i,
         }));
 }
-function es(e) {
+function ec(e) {
     let {
         quest: t,
         questContent: n,
-        sourceQuestContent: s,
-        sourceQuestContentCTA: r,
+        sourceQuestContent: r,
+        sourceQuestContentCTA: a,
         autoplay: o = !0,
         skipEnrollmentCheck: c = !1,
-        videoSessionId: d = (0, a.A)(),
+        videoSessionId: d = (0, s.A)(),
     } = e;
-    if ((0, M.K$)(t)) return void ec(t);
-    if (q.A.isQuestAccessSuspended && t.userStatus?.completedAt == null) return void ee();
+    if ((0, D.K$)(t)) return void eE(t);
+    if (Q.A.isQuestAccessSuspended && t.userStatus?.completedAt == null) return void er();
     c ||
         t.userStatus?.enrolledAt != null ||
-        (0, k.Ic)(t) ||
-        (q.A.isEnrolling(t.id) ||
-            (0, N.Oy)(t.id, { questContent: n, questContentCTA: L.Cy.ACCEPT_QUEST, sourceQuestContent: s }),
-        ea(t.id, s, r, d));
-    let { muted: m, volume: p } = P.Ay.getState(),
-        { enabled: f, variant: C } = Q.Ig.getConfig({ location: G.rE.VIDEO_MODAL });
-    m && f && C === Q.sy.AUTO_UNMUTE && (P.Ay.getState().setMuted(!1), 0 === p && P.Ay.getState().setVolume(0.3));
-    let E = performance.now();
-    (0, l.mM)(
+        (0, H.Ic)(t) ||
+        (Q.A.isEnrolling(t.id) ||
+            (0, q.Oy)(t.id, { questContent: n, questContentCTA: j.Cy.ACCEPT_QUEST, sourceQuestContent: r }),
+        el(t.id, r, a, d));
+    let { muted: m, volume: f } = L.Ay.getState(),
+        { enabled: p, variant: E } = O.Ig.getConfig({ location: F.rE.VIDEO_MODAL });
+    m && p && E === O.sy.AUTO_UNMUTE && (L.Ay.getState().setMuted(!1), 0 === f && L.Ay.getState().setVolume(0.3));
+    let C = performance.now();
+    (0, u.mM)(
         async () => {
-            let { default: e } = await ei();
+            let { default: e } = await eu();
             return (n) =>
                 (0, i.jsx)(e, {
                     ...n,
-                    openStartClockTime: E,
+                    openStartClockTime: C,
                     questId: t.id,
                     autoplay: o,
                     videoSessionId: d,
-                    sourceQuestContent: s,
+                    sourceQuestContent: r,
                 });
         },
         {
-            modalKey: (0, V.cZ)(t.id),
-            backdropStyle: u.F.IMMERSIVE,
-            onCloseCallback: () => (0, V.vm)({ questId: t.id, sourceQuestContent: s, videoSessionId: d }),
+            modalKey: (0, G.cZ)(t.id),
+            backdropStyle: l.F.IMMERSIVE,
+            onCloseCallback: () => (0, G.vm)({ questId: t.id, sourceQuestContent: r, videoSessionId: d }),
         },
     );
 }
-function er(e) {
+function ed(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" === t || "iOS" === t) {
                 let t = _.default.getFingerprint(),
-                    n = (0, r.I_)(),
+                    n = (0, a.I_)(),
                     i = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quests/${e}`;
-                return (0, r.Ay)(i, { utmSource: "quest", fingerprint: t, attemptId: n });
+                return (0, a.Ay)(i, { utmSource: "quest", fingerprint: t, attemptId: n });
             }
             return "discord://";
         })(e),
-        n = (0, r.X7)(t);
+        n = (0, a.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        w.default.track(K.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
-        w.A.launch(t, (t) => {
-            t || (0, S.bG)({ pathname: $.BVt.QUEST_HOME, hash: e });
+        N.A.launch(t, (t) => {
+            t || (0, v.bG)({ pathname: K.BVt.QUEST_HOME, hash: e });
         }));
 }
-function eo(e) {
+function em(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" === t || "iOS" === t) {
                 let t = _.default.getFingerprint(),
-                    n = (0, r.I_)(),
+                    n = (0, a.I_)(),
                     i = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-preview/${e}`;
-                return (0, r.Ay)(i, { utmSource: "quest-preview", fingerprint: t, attemptId: n });
+                return (0, a.Ay)(i, { utmSource: "quest-preview", fingerprint: t, attemptId: n });
             }
             return "discord://";
         })(e),
-        n = (0, r.X7)(t);
+        n = (0, a.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        w.default.track(K.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
-        w.A.launch(t, (t) => {
-            t || (0, S.bG)({ pathname: $.BVt.QUEST_HOME, hash: e });
+        N.A.launch(t, (t) => {
+            t || (0, v.bG)({ pathname: K.BVt.QUEST_HOME, hash: e });
         }));
 }
-function el(e) {
+function ef(e) {
     let t = (function (e) {
             let t = platform.os?.family;
             if ("Android" !== t && "iOS" !== t) return "discord://";
             let n = new URLSearchParams();
             e.forEach((e) => n.append("ad_creative_ids", e));
             let i = _.default.getFingerprint(),
-                a = (0, r.I_)(),
-                s = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-home?${n.toString()}`;
-            return (0, r.Ay)(s, { utmSource: "quest-home-preview", fingerprint: i, attemptId: a });
+                s = (0, a.I_)(),
+                r = `${location.protocol}//${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/quest-home?${n.toString()}`;
+            return (0, a.Ay)(r, { utmSource: "quest-home-preview", fingerprint: i, attemptId: s });
         })(e),
-        n = (0, r.X7)(t);
+        n = (0, a.X7)(t);
     (null != n &&
-        b.default.track($.HAw.DEEP_LINK_CLICKED, {
+        w.default.track(K.HAw.DEEP_LINK_CLICKED, {
             fingerprint: (0, o.v)(n.fingerprint),
             attempt_id: n.attemptId,
             source: n.utmSource,
         }),
-        w.A.launch(t, (e) => {
-            e || (0, S.bG)({ pathname: $.BVt.QUEST_HOME });
+        N.A.launch(t, (e) => {
+            e || (0, v.bG)({ pathname: K.BVt.QUEST_HOME });
         }));
 }
-function eu(e, t, a) {
-    (0, l.mM)(async () => {
-        let { default: s } = await Promise.all([
-            n.e(572149),
+function ep(e, t, s) {
+    (0, u.mM)(async () => {
+        let { default: r } = await Promise.all([
+            n.e(636527),
             n.e(974969),
-            n.e(454048),
-            n.e(649408),
-            n.e(165595),
+            n.e(418646),
             n.e(545587),
             n.e(831145),
             n.e(662355),
@@ -754,24 +652,24 @@ function eu(e, t, a) {
             n.e(210034),
             n.e(862101),
         ]).then(n.bind(n, 50292));
-        return (n) => (0, i.jsx)(s, { ...n, multiplier: e, orbMultiplierEligibility: t, ...a });
+        return (n) => (0, i.jsx)(r, { ...n, multiplier: e, orbMultiplierEligibility: t, ...s });
     });
 }
-function ec(e) {
-    (0, l.mM)(async () => {
+function eE(e) {
+    (0, u.mM)(async () => {
         let { default: t } = await Promise.all([
-            n.e(72338),
+            n.e(562255),
             n.e(241797),
             n.e(595429),
-            n.e(836233),
+            n.e(370432),
             n.e(525989),
             n.e(746485),
         ]).then(n.bind(n, 518420));
         return (n) => (0, i.jsx)(t, { ...n, questId: e.id });
     });
 }
-async function ed(e, t) {
-    let n = await (0, N.Oy)(e.id, {
+async function eC(e, t) {
+    let n = await (0, q.Oy)(e.id, {
         questContent: t.questContent,
         questContentCTA: t.questContentCTA,
         sourceQuestContent: t.sourceQuestContent,
@@ -779,10 +677,10 @@ async function ed(e, t) {
         questContentRowIndex: t.questContentRowIndex,
     });
     switch (n.type) {
-        case N.WM.SUCCESS: {
-            let i = (0, a.A)();
-            (ea(e.id, t.sourceQuestContent, t.sourceQuestContentCTA, i),
-                es({
+        case q.WM.SUCCESS: {
+            let i = (0, s.A)();
+            (el(e.id, t.sourceQuestContent, t.sourceQuestContentCTA, i),
+                ec({
                     quest: { ...e, userStatus: n.userStatus },
                     videoSessionId: i,
                     questContent: t.questContent,
@@ -791,22 +689,29 @@ async function ed(e, t) {
                 }));
             break;
         }
-        case N.WM.UNKNOWN_ERROR:
-            C.A.show({ title: D.intl.string(D.t.R0RpRX), body: D.intl.string(D.t.OXD41D) });
-        case N.WM.PREVIOUS_IN_FLIGHT_REQUEST:
+        case q.WM.UNKNOWN_ERROR:
+            C.A.show({ title: R.intl.string(R.t.R0RpRX), body: R.intl.string(R.t.OXD41D) });
+        case q.WM.PREVIOUS_IN_FLIGHT_REQUEST:
     }
 }
-function em(e) {
-    if ((0, Y.vA)(e))
-        return e.config.features.includes(G.Li.CLOUD_GAMING_ACTIVITY) ? c.CloudIcon : d.GameControllerIcon;
+function ey(e) {
+    return (0, D.Hi)(e)
+        ? c.ServerIcon
+        : (0, B.vA)(e)
+          ? e.config.features.includes(F.Li.CLOUD_GAMING_ACTIVITY)
+              ? d.CloudIcon
+              : m.GameControllerIcon
+          : void 0;
 }
-function ep(e) {
-    let t = (0, R.bg)(e);
-    return (0, M.K$)(e)
-        ? { icon: m.MobilePhoneIcon }
-        : t.length > 0 && !(0, M.I6)(e)
-          ? { icon: p.ChevronSmallDownIcon, iconPosition: "end" }
-          : (0, M.no)(e)
-            ? { icon: f.LinkExternalSmallIcon, iconPosition: "end" }
-            : { icon: void 0, iconPosition: void 0 };
+function eg(e) {
+    let t = (0, Y.bg)(e);
+    return (0, D.Hi)(e)
+        ? { icon: c.ServerIcon }
+        : (0, D.K$)(e)
+          ? { icon: f.MobilePhoneIcon }
+          : t.length > 0 && !(0, D.I6)(e)
+            ? { icon: p.ChevronSmallDownIcon, iconPosition: "end" }
+            : (0, D.no)(e)
+              ? { icon: E.LinkExternalSmallIcon, iconPosition: "end" }
+              : { icon: void 0, iconPosition: void 0 };
 }

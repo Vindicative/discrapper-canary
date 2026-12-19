@@ -2,12 +2,12 @@ n.d(t, { default: () => k, K: () => x });
 var i = n(477900),
     r = n(582128),
     a = n(855986),
-    s = n(189213),
+    s = n(404938),
     l = n(192308),
     o = n(834730),
     d = n(669700),
-    c = n(668131),
-    u = n(797632);
+    u = n(668131),
+    c = n(797632);
 function _(e, t) {
     let { Operator: n, QuestionID: i, ChoiceLocator: r, LeftOperand: a, RightOperand: s } = e;
     if (null == i) return !0;
@@ -45,7 +45,7 @@ function E(e) {
     for (let n of e.SurveyFlow.Flow) ("Block" === n.Type || "Standard" === n.Type) && null != n.ID && t.push(n.ID);
     return t;
 }
-function A(e) {
+function f(e) {
     let t = [],
         n = [];
     for (let i of e.BlockElements)
@@ -55,8 +55,8 @@ function A(e) {
     return (n.length > 0 && t.push(n), t);
 }
 n(321073);
-var f = n(503698),
-    h = n.n(f),
+var A = n(503698),
+    h = n.n(A),
     I = n(939249),
     p = n(771871),
     m = n(658675),
@@ -72,8 +72,8 @@ function S(e) {
             textInputValue: l,
             onTextInputChange: d,
         } = e,
-        c = "true" === n.TextEntry,
-        u = `choice-label-${t}`;
+        u = "true" === n.TextEntry,
+        c = `choice-label-${t}`;
     return (0, i.jsxs)("div", {
         className: T.NV,
         children: [
@@ -84,7 +84,7 @@ function S(e) {
                 },
                 role: s,
                 "aria-checked": r,
-                "aria-labelledby": u,
+                "aria-labelledby": c,
                 children: [
                     (0, i.jsx)("div", {
                         className: T.jl,
@@ -94,14 +94,14 @@ function S(e) {
                                 : (0, i.jsx)(m.P, { disabled: !1, checked: r }),
                     }),
                     (0, i.jsx)(o.E, {
-                        id: u,
+                        id: c,
                         variant: "body-md/normal",
                         color: "text-subtle",
                         children: (0, i.jsx)("div", { dangerouslySetInnerHTML: { __html: n.Display } }),
                     }),
                 ],
             }),
-            c &&
+            u &&
                 (0, i.jsx)("div", {
                     className: T.Vi,
                     children: (0, i.jsx)(g.k, {
@@ -134,7 +134,7 @@ function O(e) {
               ? a(n, `${e}:TEXT:${i}`)
               : a(n, e);
     }
-    function c(e, t) {
+    function u(e, t) {
         a(n, null != t && "" !== t ? `${e}:TEXT:${t}` : e);
     }
     return null == t.Choices
@@ -161,7 +161,7 @@ function O(e) {
                               onSelectionChange: d,
                               inputType: "radio",
                               textInputValue: l[t],
-                              onTextInputChange: c,
+                              onTextInputChange: u,
                           },
                           t,
                       );
@@ -193,12 +193,12 @@ function R(e) {
             })
             .join(",");
     }
-    function c(e) {
+    function u(e) {
         let t = s.includes(e) ? s.filter((t) => t !== e) : [...s, e],
             i = { ...l };
         (t.includes(e) || delete i[e], a(n, d(t, i)));
     }
-    function u(e, t) {
+    function c(e, t) {
         a(n, d(s, { ...l, [e]: t }));
     }
     return null == t.Choices || 0 === Object.keys(t.Choices).length
@@ -222,10 +222,10 @@ function R(e) {
                               choiceId: t,
                               choice: n,
                               isSelected: s.includes(t),
-                              onSelectionChange: c,
+                              onSelectionChange: u,
                               inputType: "checkbox",
                               textInputValue: l[t],
-                              onTextInputChange: u,
+                              onTextInputChange: c,
                           },
                           t,
                       );
@@ -233,21 +233,21 @@ function R(e) {
               }),
           });
 }
-function L(e) {
+function y(e) {
     let { question: t, questionId: n, value: r, onValueChange: a } = e;
     return t.Selector === N.BO.SINGLE_ANSWER
         ? (0, i.jsx)(O, { question: t, questionId: n, value: r, onValueChange: a })
         : (0, i.jsx)(R, { question: t, questionId: n, value: r, onValueChange: a });
 }
-var y = n(103557),
-    D = n(424349);
-function b(e) {
+var L = n(103557),
+    b = n(424349);
+function D(e) {
     let { question: t, questionId: n, value: r, onValueChange: a } = e,
         s = t.Selector !== N.BO.SINGLE_LINE;
     return (0, i.jsx)("div", {
-        className: D.k,
+        className: b.k,
         children: s
-            ? (0, i.jsx)(y.f, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response...", rows: 4 })
+            ? (0, i.jsx)(L.f, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response...", rows: 4 })
             : (0, i.jsx)(g.k, { value: r, onChange: (e) => a(n, e), placeholder: "Enter your response..." }),
     });
 }
@@ -258,9 +258,9 @@ function M(e) {
         s = (function () {
             switch (t.QuestionType) {
                 case N.SQ.TEXT_ENTRY:
-                    return (0, i.jsx)(b, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
+                    return (0, i.jsx)(D, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.MULTIPLE_CHOICE:
-                    return (0, i.jsx)(L, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
+                    return (0, i.jsx)(y, { question: t, questionId: n, value: r[n] ?? "", onValueChange: a });
                 case N.SQ.DESCRIPTIVE_BLOCK:
                     return (0, i.jsx)("div", {});
                 default:
@@ -281,15 +281,15 @@ function M(e) {
               ],
           });
 }
-var U = n(792996),
+var U = n(146587),
     w = n(424355);
 function G(e) {
-    let { surveyId: t, survey: n, onClose: a, transitionState: u } = e,
-        { getSurveyResponses: f, setResponse: h, trackDisplayedQuestions: I } = (0, c.i)(),
-        p = f(t),
+    let { surveyId: t, survey: n, onClose: a, transitionState: c } = e,
+        { getSurveyResponses: A, setResponse: h, trackDisplayedQuestions: I } = (0, u.i)(),
+        p = A(t),
         m = (function (e) {
             for (let t of E(e)) {
-                let n = A(e.Blocks[t]);
+                let n = f(e.Blocks[t]);
                 if (n.length > 0 && n[0].length > 0)
                     return { blockId: t, pageIndex: 0, questionIds: n[0], isComplete: !1 };
             }
@@ -301,7 +301,7 @@ function G(e) {
     function R(e, n) {
         h(t, e, n);
     }
-    let L = r.useCallback(
+    let y = r.useCallback(
             () => (
                 C
                     ? a()
@@ -329,7 +329,7 @@ function G(e) {
             ),
             [a, C],
         ),
-        y = r.useMemo(
+        L = r.useMemo(
             () =>
                 null == g
                     ? []
@@ -337,7 +337,7 @@ function G(e) {
                           let { blockId: n, pageIndex: i, responses: r } = t,
                               a = e.Blocks[n];
                           if (null == a) return [];
-                          let s = A(a);
+                          let s = f(a);
                           return i >= s.length
                               ? []
                               : s[i].filter((t) =>
@@ -385,14 +385,14 @@ function G(e) {
                       })(n, { blockId: g, pageIndex: S, responses: p }),
             [n, g, S, p],
         ),
-        D = r.useCallback(() => {
+        b = r.useCallback(() => {
             if (null == n || null == g) return;
             let e = (function (e, t) {
                 let { blockId: n, pageIndex: i, responses: r } = t,
                     a = E(e),
                     s = e.Blocks[n];
                 if (null == s) return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
-                let l = A(s),
+                let l = f(s),
                     o = l[i];
                 if (null != o && o.length > 0)
                     for (let t = o.length - 1; t >= 0; t--) {
@@ -414,39 +414,39 @@ function G(e) {
                                         if (null == l || "" === l) continue;
                                         let o = s?.match(/SelectableChoice\/(\d+)/),
                                             d = o?.[1],
-                                            c = !1;
+                                            u = !1;
                                         switch (i) {
                                             case "Selected":
-                                                c = null != d && l.split(",").includes(d);
+                                                u = null != d && l.split(",").includes(d);
                                                 break;
                                             case "NotSelected":
-                                                c = null != d && !l.split(",").includes(d);
+                                                u = null != d && !l.split(",").includes(d);
                                                 break;
                                             case "EqualTo":
-                                                c = l === r?.toString();
+                                                u = l === r?.toString();
                                                 break;
                                             case "NotEqualTo":
-                                                c = l !== r?.toString();
+                                                u = l !== r?.toString();
                                                 break;
                                             case "GreaterThan":
-                                                c = Number(l) > Number(r ?? 0);
+                                                u = Number(l) > Number(r ?? 0);
                                                 break;
                                             case "LessThan":
-                                                c = Number(l) < Number(r ?? 0);
+                                                u = Number(l) < Number(r ?? 0);
                                                 break;
                                             case "GreaterThanOrEqualTo":
-                                                c = Number(l) >= Number(r ?? 0);
+                                                u = Number(l) >= Number(r ?? 0);
                                                 break;
                                             case "LessThanOrEqualTo":
-                                                c = Number(l) <= Number(r ?? 0);
+                                                u = Number(l) <= Number(r ?? 0);
                                                 break;
                                             case "Contains":
-                                                c = l.includes(r?.toString() ?? "");
+                                                u = l.includes(r?.toString() ?? "");
                                                 break;
                                             case "DoesNotContain":
-                                                c = !l.includes(r?.toString() ?? "");
+                                                u = !l.includes(r?.toString() ?? "");
                                         }
-                                        if (c) {
+                                        if (u) {
                                             if ("ENDOFSURVEY" === a?.trim().toUpperCase()) return "ENDOFSURVEY";
                                             return a;
                                         }
@@ -457,7 +457,7 @@ function G(e) {
                                     return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
                                 if (null != n)
                                     for (let t of a) {
-                                        let i = A(e.Blocks[t]);
+                                        let i = f(e.Blocks[t]);
                                         for (let e = 0; e < i.length; e++)
                                             if (i[e].includes(n))
                                                 return { blockId: t, pageIndex: e, questionIds: i[e], isComplete: !1 };
@@ -469,20 +469,20 @@ function G(e) {
                 let d = a.indexOf(n);
                 for (let t = d + 1; t < a.length; t++) {
                     let n = a[t],
-                        i = A(e.Blocks[n]);
+                        i = f(e.Blocks[n]);
                     if (i.length > 0 && i[0].length > 0)
                         return { blockId: n, pageIndex: 0, questionIds: i[0], isComplete: !1 };
                 }
                 return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
             })(n, { blockId: g, pageIndex: S, responses: p });
-            (I(t, y), e.isComplete && d.Ay.submitSurveyResponse(t, p), T(e.blockId), N(e.pageIndex), O(e.isComplete));
-        }, [n, g, S, p, t, y, I]);
+            (I(t, L), e.isComplete && d.Ay.submitSurveyResponse(t, p), T(e.blockId), N(e.pageIndex), O(e.isComplete));
+        }, [n, g, S, p, t, L, I]);
     r.useEffect(() => {
-        0 === y.length && D();
-    }, [y, D]);
-    let b = r.useMemo(() => {
+        0 === L.length && b();
+    }, [L, b]);
+    let D = r.useMemo(() => {
         if (C) return !1;
-        for (let e of y) {
+        for (let e of L) {
             let t = n.Questions[e];
             if (t?.Validation?.Settings?.ForceResponse === "ON") {
                 let t = p[e];
@@ -490,10 +490,10 @@ function G(e) {
             }
         }
         return !0;
-    }, [C, y, n, p]);
+    }, [C, L, n, p]);
     return C
         ? (0, i.jsxs)(s.a, {
-              transitionState: u,
+              transitionState: c,
               onClose: a,
               size: "md",
               title: U.intl.string(U.t.OSqLUF),
@@ -504,19 +504,19 @@ function G(e) {
               ],
           })
         : (0, i.jsx)(s.a, {
-              transitionState: u,
-              onClose: L,
+              transitionState: c,
+              onClose: y,
               title: U.intl.string(U.t.OSqLUF),
               size: "md",
-              actions: [{ variant: "primary", text: U.intl.string(U.t.PDTjLN), onClick: D, disabled: !b }],
+              actions: [{ variant: "primary", text: U.intl.string(U.t.PDTjLN), onClick: b, disabled: !D }],
               children: (0, i.jsx)("div", {
                   style: { width: "100%" },
                   children:
-                      0 === y.length
+                      0 === L.length
                           ? null
                           : (0, i.jsx)("div", {
                                 className: w.Qs,
-                                children: y.map((e) => {
+                                children: L.map((e) => {
                                     let t = n.Questions[e];
                                     return null == t
                                         ? null
@@ -532,7 +532,7 @@ function G(e) {
 }
 async function x(e) {
     null != (await d.Ay.fetchSurveyDetails(e)) &&
-        (c.i.getState().clearSurveyResponses(e),
+        (u.i.getState().clearSurveyResponses(e),
         (0, l.mM)(
             async () => {
                 let { default: t } = await Promise.resolve().then(n.bind(n, 215978));
@@ -543,7 +543,7 @@ async function x(e) {
 }
 function k(e) {
     let { surveyId: t, onClose: n, transitionState: r } = e,
-        s = (0, a.bG)([u.A], () => u.A.getSurvey(t));
+        s = (0, a.bG)([c.A], () => c.A.getSurvey(t));
     return null == s
         ? (0, i.jsx)(o.E, { variant: "body-md/medium", className: w.Lq, children: U.intl.string(U.t.MKDeyL) })
         : (0, i.jsx)(G, { surveyId: t, survey: s, onClose: n, transitionState: r });

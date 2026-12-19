@@ -1,17 +1,17 @@
-var a = t(477900);
-t(582128);
-var c = t(503698),
-    l = t.n(c),
-    n = t(205508);
-t.d(
-    i,
+var s = l(477900);
+l(582128);
+var n = l(503698),
+    i = l.n(n),
+    r = l(205508);
+l.d(
+    t,
     {},
     {
         A: function (e) {
-            let { message: i, className: t, forceLightTheme: c, suggestions: s } = e;
-            return (0, a.jsx)("div", {
-                className: l()({ [n.V]: c }, t),
-                children: (0, a.jsxs)("div", { className: n.i, children: [(0, a.jsx)("div", { children: i }), s] }),
+            let { message: t, className: l, forceLightTheme: n, suggestions: o } = e;
+            return (0, s.jsx)("div", {
+                className: i()({ [r.V]: n }, l),
+                children: (0, s.jsxs)("div", { className: r.i, children: [(0, s.jsx)("div", { children: t }), o] }),
             });
         },
     },

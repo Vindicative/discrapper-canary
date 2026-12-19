@@ -5,12 +5,12 @@ var i = n(435558),
     l = n(506774),
     o = n(439372),
     d = n(433061),
-    c = n(643501),
-    u = n(209932),
+    u = n(643501),
+    c = n(209932),
     _ = n(46653),
-    E = n(988468),
-    A = n(661191),
-    f = n(594061),
+    E = n(24898),
+    f = n(661191),
+    A = n(594061),
     h = n(125325),
     I = n(386723),
     p = n(731854);
@@ -18,7 +18,7 @@ let m = (e) => `AudioContextSettingsMigrated:${e}`,
     g = (e) => (e === p.x.STREAM ? a.i.STREAM : a.i.USER);
 function T() {
     l.w.get(m(_.default.getId())) ||
-        f.wc.updateAsync(
+        A.wc.updateAsync(
             "audioContextSettings",
             (e) => {
                 let t = !1;
@@ -29,7 +29,13 @@ function T() {
                         s = String(Date.now()),
                         l = {};
                     for (let [e, t] of Object.entries(i.localMutes))
-                        l[e] = { muted: t, volume: g(n), modifiedAt: s, soundboardMuted: !1 };
+                        l[e] = {
+                            muted: t,
+                            volume: g(n),
+                            modifiedAt: s,
+                            soundboardMuted: !1,
+                            soundboardMutedUntilMs: "0",
+                        };
                     for (let [e, t] of Object.entries(i.localVolumes)) {
                         let i = l[e];
                         l[e] = { ...(i ?? { muted: !1, modifiedAt: s }), volume: (0, I.z)(t, n) };
@@ -42,7 +48,7 @@ function T() {
                 }
                 return (l.w.set(m(_.default.getId()), !0), t);
             },
-            f.Sb.AUTOMATED,
+            A.Sb.AUTOMATED,
         );
 }
 let S = r().debounce(() => {
@@ -50,7 +56,7 @@ let S = r().debounce(() => {
     }, 2e3),
     N = r().debounce(d.VR, 500, { maxWait: 500 });
 function C() {
-    f.wc.updateAsync(
+    A.wc.updateAsync(
         "audioContextSettings",
         (e) => {
             let t = !1;
@@ -67,7 +73,7 @@ function C() {
                             (l[t].modifiedAt = String(Date.now())),
                             r && (l[t].volume !== g(n) || l[t].muted || l[t].soundboardMuted || delete l[t]),
                             !(function (e) {
-                                let t = A.default.entries(e),
+                                let t = f.default.entries(e),
                                     n = t.length;
                                 if (n <= 300) return;
                                 let i = t.sort((e, t) => {
@@ -91,13 +97,13 @@ function C() {
                 t
             );
         },
-        f.Sb.INFREQUENT_USER_ACTION,
+        A.Sb.INFREQUENT_USER_ACTION,
     );
 }
 function O(e) {
     let { context: t, userId: n, volume: i } = e;
     if (n === _.default.getId()) return;
-    let r = c.default.getRemoteSessionId();
+    let r = u.default.getRemoteSessionId();
     (null != r && N(r, n, t, { muted: E.Ay.isLocalMute(n, t), volume: i }), (0, h.gq)(t, n, { volume: i }), S());
 }
 function R(e) {
@@ -107,31 +113,31 @@ function R(e) {
         ((i = E.Ay.isLocalMute(n, t)), (0, h.gq)(t, n, { muted: i }), S.cancel(), C());
     }
 }
-function L(e) {
+function y(e) {
     let { context: t, userId: n } = e;
     if (n !== _.default.getId()) {
         var i;
-        ((i = u.A.isLocalSoundboardMuted(n)), (0, h.gq)(t, n, { soundboardMuted: i }), S.cancel(), C());
+        ((i = c.A.isLocalSoundboardMuted(n)), (0, h.gq)(t, n, { soundboardMuted: i }), S.cancel(), C());
     }
 }
-function y(e) {
+function L(e) {
     let {} = e;
-    f.wc.updateAsync(
+    A.wc.updateAsync(
         "audioContextSettings",
         (e) => {
             ((e.user = {}), (e.stream = {}));
         },
-        f.Sb.INFREQUENT_USER_ACTION,
+        A.Sb.INFREQUENT_USER_ACTION,
     );
 }
-class D extends o.A {
+class b extends o.A {
     actions = {
         POST_CONNECTION_OPEN: T,
         AUDIO_SET_LOCAL_VOLUME: O,
         AUDIO_TOGGLE_LOCAL_MUTE: R,
-        AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: L,
-        MEDIA_ENGINE_RESET_SETTINGS: y,
+        AUDIO_TOGGLE_LOCAL_SOUNDBOARD_MUTE: y,
+        MEDIA_ENGINE_RESET_SETTINGS: L,
     };
 }
-let b = new D();
-n.d(t, {}, { A: b });
+let D = new b();
+n.d(t, {}, { A: D });

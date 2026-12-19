@@ -5,13 +5,13 @@ var i,
     l,
     o,
     d,
-    c =
+    u =
         (((i = {})[(i.DISCOUNT = 1)] = "DISCOUNT"),
         (i[(i.FIXED_PRICE = 2)] = "FIXED_PRICE"),
         (i[(i.ACTION = 3)] = "ACTION"),
         (i[(i.BENEFIT = 4)] = "BENEFIT"),
         i),
-    u =
+    c =
         (((r = {})[(r.EARNED = 1)] = "EARNED"),
         (r[(r.IN_PROGRESS = 2)] = "IN_PROGRESS"),
         (r[(r.NOT_ELIGIBLE = 3)] = "NOT_ELIGIBLE"),
@@ -29,7 +29,7 @@ var i,
         (s[(s.ORBS_BACK = 2)] = "ORBS_BACK"),
         (s[(s.DISCOUNT = 3)] = "DISCOUNT"),
         s),
-    A = (((l = {})[(l.FLAT = 1)] = "FLAT"), (l[(l.PERCENT = 2)] = "PERCENT"), l),
-    f = (((o = {})[(o.SELF_PURCHASE = 0)] = "SELF_PURCHASE"), (o[(o.GIFT = 1)] = "GIFT"), o),
+    f = (((l = {})[(l.FLAT = 1)] = "FLAT"), (l[(l.PERCENT = 2)] = "PERCENT"), l),
+    A = (((o = {})[(o.SELF_PURCHASE = 0)] = "SELF_PURCHASE"), (o[(o.GIFT = 1)] = "GIFT"), o),
     h = (((d = {})[(d.NORMAL = 0)] = "NORMAL"), (d[(d.DISCOUNTED = 1)] = "DISCOUNTED"), d);
-n.d(t, {}, { B8: E, GM: u, Ns: c, QK: f, RP: A, c$: _, v8: h });
+n.d(t, {}, { B8: E, GM: c, Ns: u, QK: A, RP: f, c$: _, v8: h });

@@ -1,76 +1,94 @@
-var l = n(435558),
-    i = n.n(l),
+var i = n(435558),
+    r = n.n(i),
     a = n(350835),
-    r = n(6161),
-    s = n(681154),
+    s = n(6161),
+    l = n(681154),
     o = n(855986),
-    u = n(73153),
+    d = n(73153),
+    u = n(734057),
     c = n(290863),
-    d = n(99753),
-    m = n(20805),
+    _ = n(977997),
+    E = n(99753),
+    f = n(20805),
     A = n(83971),
-    p = n(583846);
-let h = new Set([s.ContentInventoryEntryType.LISTENED_SESSION]),
-    f = new Map();
+    h = n(583846);
+let I = new Set([l.ContentInventoryEntryType.LISTENED_SESSION]),
+    p = new Map(),
+    m = new Set();
 function g(e) {
     return `${e.author_id}:${e.id}`;
 }
-function x(e) {
+function T() {
+    let e = new Set();
+    for (let t of E.A.getFeeds().values())
+        for (let { content: n } of t.entries)
+            (function (e) {
+                if (!(0, f.yl)(e) || !(0, h.JM)(e) || e.author_type !== s.ContentInventoryAuthorType.USER) return !1;
+                let t = u.A.getChannel(e.channel_id);
+                return null != t && !!t.isGuildVocal() && null == _.A.getVoiceStateForChannel(t.id, e.author_id);
+            })(n) && e.add(g(n));
+    return !r().isEqual(e, m) && ((m = e), !0);
+}
+function S(e) {
     let t = new Set(),
         n = new Set();
-    for (let l of e) {
+    for (let i of e) {
         let e = (function (e) {
-            return (0, p.I5)(e)
+            return (0, h.I5)(e)
                 ? null
-                : (0, p.JM)(e) && e.author_type === r.ContentInventoryAuthorType.USER
+                : (0, h.JM)(e) && e.author_type === s.ContentInventoryAuthorType.USER
                   ? c.A.getActivities(e.author_id).find((t) =>
-                        t.type === a.$.PLAYING && (0, m.P)(e)
+                        t.type === a.$.PLAYING && (0, f.P)(e)
                             ? (0, A.fp)(e, t)
-                            : !!(t.type === a.$.LISTENING && (0, m.Tq)(e)) && (0, A.qb)(e, t),
+                            : !!(t.type === a.$.LISTENING && (0, f.Tq)(e)) && (0, A.qb)(e, t),
                     )
                   : void 0;
-        })(l.content);
+        })(i.content);
         if (void 0 !== e) {
-            let i = g(l.content);
-            (n.add(i), e !== f.get(i) && (t.add(i), f.set(i, e)));
+            let r = g(i.content);
+            (n.add(r), e !== p.get(r) && (t.add(r), p.set(r, e)));
         }
     }
     return { updatedKeys: t, matchedKeys: n };
 }
-function I() {
+function N() {
     let e = !1,
-        t = Array.from(f.keys()),
+        t = Array.from(p.keys()),
         n = new Set(),
-        l = new Set();
-    for (let t of d.A.getFeeds().values()) {
-        let { updatedKeys: i, matchedKeys: a } = x(
+        i = new Set();
+    for (let t of E.A.getFeeds().values()) {
+        let { updatedKeys: r, matchedKeys: a } = S(
             n.size > 0 ? t.entries.filter((e) => !n.has(g(e.content))) : t.entries,
         );
-        for (let e of i) n.add(e);
-        for (let e of a) l.add(e);
-        e = e || i.size > 0;
+        for (let e of r) n.add(e);
+        for (let e of a) i.add(e);
+        e = e || r.size > 0;
     }
-    for (let n of i().difference(t, [...l])) (f.delete(n), (e = !0));
+    for (let n of r().difference(t, [...i])) (p.delete(n), (e = !0));
     return e;
 }
-class v extends o.Ay.Store {
+class C extends o.Ay.Store {
     static displayName = "ContentInventoryActivityStore";
     initialize() {
-        (this.waitFor(d.A, c.A), this.syncWith([c.A], I));
+        (this.waitFor(u.A, E.A, c.A, _.A), this.syncWith([c.A], N), this.syncWith([u.A, _.A], T));
     }
-    canRenderContent = (e) => !(0, p.I5)(e) && (!h.has(e.content_type) || null != this.getMatchingActivity(e));
+    canRenderContent = (e) => !(0, h.I5)(e) && (!I.has(e.content_type) || null != this.getMatchingActivity(e));
+    isAuthorLeftVoice(e) {
+        return m.has(g(e));
+    }
     getMatchingActivity(e) {
-        return (0, p.I5)(e) ? null : f.get(g(e));
+        return (0, h.I5)(e) ? null : p.get(g(e));
     }
 }
-let T = new v(u.h, {
+let O = new C(d.h, {
     CONNECTION_OPEN: function () {
-        f.clear();
+        (p.clear(), (m = new Set()));
     },
     CONTENT_INVENTORY_SET_FEED: function (e) {
         let { feed: t } = e,
-            { updatedKeys: n } = x(t.entries);
-        return n.size > 0;
+            { updatedKeys: n } = S(t.entries),
+            i = T();
+        return n.size > 0 || i;
     },
 });
-n.d(t, {}, { $: g, A: T });
+n.d(t, {}, { $: g, A: O });

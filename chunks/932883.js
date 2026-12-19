@@ -5,12 +5,12 @@ var i,
     l = n(819169),
     o = n(855986),
     d = n(964486),
-    c = n(129230),
-    u = n(398269),
+    u = n(129230),
+    c = n(398269),
     _ = n(394953),
     E = n(849077),
-    A = n(652215);
-let f = a.createContext("");
+    f = n(652215);
+let A = a.createContext("");
 var h =
     (((i = {}).CLICK = "click"),
     (i.CONTEXT_MENU = "context_menu"),
@@ -28,7 +28,7 @@ function I(e) {
         loadingTrigger: s,
         viewId: l,
     } = e;
-    c.default.track(A.HAw.NOTIFICATIONS_INBOX_DATA_LOADED, {
+    u.default.track(f.HAw.NOTIFICATIONS_INBOX_DATA_LOADED, {
         time_to_load: t,
         messages_count: n,
         unread_messages_count: i,
@@ -45,7 +45,7 @@ n.d(
         GM: function (e) {
             let { children: t } = e,
                 [n] = a.useState(() => (0, s.A)());
-            return (0, r.jsx)(f.Provider, { value: n, children: t });
+            return (0, r.jsx)(A.Provider, { value: n, children: t });
         },
         Hi: function (e) {
             let {
@@ -54,18 +54,18 @@ n.d(
                     messages: i,
                     unreadMessages: r,
                     viewId: s,
-                    messagesByCategory: f,
+                    messagesByCategory: A,
                 } = e,
                 h = a.useRef(null),
                 p = a.useRef(!1),
-                m = (0, o.bG)([u.A], () => u.A.isLoading),
+                m = (0, o.bG)([c.A], () => c.A.isLoading),
                 g = (0, l.A)(m),
-                T = (0, o.bG)([u.A], () => u.A.currentRequestAnalyticsPayload ?? null),
+                T = (0, o.bG)([c.A], () => c.A.currentRequestAnalyticsPayload ?? null),
                 { unreadRecentMentionsCount: S, unreadChannelIds: N } = (0, _.U4)();
             ((0, d.Ay)(() => {
                 (!(function (e) {
                     let { variant: t, viewId: n, entrypoint: i } = e;
-                    c.default.track(A.HAw.NOTIFICATIONS_INBOX_OPENED, {
+                    u.default.track(f.HAw.NOTIFICATIONS_INBOX_OPENED, {
                         inbox_variant: t,
                         inbox_entrypoint: i,
                         view_id: n,
@@ -88,7 +88,7 @@ n.d(
                                     unreadMessageItemsCount: l,
                                     unreadMentionsCount: o,
                                 } = e;
-                                c.default.track(A.HAw.NOTIFICATIONS_INBOX_READY, {
+                                u.default.track(f.HAw.NOTIFICATIONS_INBOX_READY, {
                                     time_to_load: t,
                                     unreads_count: n,
                                     total_messages_count: i,
@@ -104,13 +104,13 @@ n.d(
                                 totalMessagesCount: i.length,
                                 unreadsBadgeMentionCount: S,
                                 unreadsBadgeChannelCount: N.length,
-                                unreadMessageItemsCount: f.UNREAD.length,
-                                unreadMentionsCount: f.UNREAD.filter((e) => e.every((e) => e.kind === E.yL.MENTION))
+                                unreadMessageItemsCount: A.UNREAD.length,
+                                unreadMentionsCount: A.UNREAD.filter((e) => e.every((e) => e.kind === E.yL.MENTION))
                                     .length,
                                 viewId: s,
                             }));
                     }
-                }, [i, r, s, N, S, f]),
+                }, [i, r, s, N, S, A]),
                 a.useEffect(() => {
                     let e = T?.loadingTrigger === E.VA.AUTO_LOAD;
                     null == T ||
@@ -136,7 +136,7 @@ n.d(
                             totalItemsCount: r,
                             viewId: a,
                         } = e;
-                        c.default.track(A.HAw.NOTIFICATIONS_INBOX_UNMOUNTED, {
+                        u.default.track(f.HAw.NOTIFICATIONS_INBOX_UNMOUNTED, {
                             unreads_count: t,
                             total_messages_count: n,
                             unread_items_count: i,
@@ -146,15 +146,15 @@ n.d(
                     })({
                         unreadsCount: r?.length ?? 0,
                         totalMessagesCount: i?.length ?? 0,
-                        unreadItemsCount: f.UNREAD.length,
-                        totalItemsCount: f.TODAY.length + f.YESTERDAY.length + f.OLDER.length,
+                        unreadItemsCount: A.UNREAD.length,
+                        totalItemsCount: A.TODAY.length + A.YESTERDAY.length + A.OLDER.length,
                         viewId: s,
                     });
                 }));
         },
         Ml: function (e) {
             let { message: t, interactionType: n, viewId: i } = e;
-            c.default.track(A.HAw.NOTIFICATIONS_INBOX_ITEM_INTERACTED, {
+            u.default.track(f.HAw.NOTIFICATIONS_INBOX_ITEM_INTERACTED, {
                 interaction_type: n,
                 message_id: t.id,
                 channel_id: t.channel_id,
@@ -166,11 +166,11 @@ n.d(
         P3: I,
         Ut: function (e) {
             let { section: t, enabled: n, viewId: i } = e;
-            c.default.track(A.HAw.NOTIFICATIONS_INBOX_SECTION_INTERACTED, { section: t, enabled: n, view_id: i });
+            u.default.track(f.HAw.NOTIFICATIONS_INBOX_SECTION_INTERACTED, { section: t, enabled: n, view_id: i });
         },
         X8: h,
         op: function () {
-            return a.useContext(f);
+            return a.useContext(A);
         },
     },
 );

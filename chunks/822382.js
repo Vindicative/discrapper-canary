@@ -7,18 +7,18 @@ var a = n(73153),
     l = n(47167),
     o = n(734057),
     d = n(808728),
-    c = n(517019),
-    u = n(71393),
+    u = n(517019),
+    c = n(71393),
     _ = n(994500),
     E = n(309010),
-    A = n(287809),
-    f = n(661191),
+    f = n(287809),
+    A = n(661191),
     h = n(427262),
     I = n(902008),
     p = n(224467);
 n(768570);
 var m = n(652215),
-    g = n(792996);
+    g = n(146587);
 function T(e) {
     switch (e.type) {
         case m.I4_.GUILD:
@@ -46,14 +46,14 @@ n.d(
     {},
     {
         E3: function (e) {
-            if (e.isGroupDM()) return (0, l.m1)(e, A.default, _.A);
+            if (e.isGroupDM()) return (0, l.m1)(e, f.default, _.A);
             if (e.isDM()) {
                 let t = e.getRecipientId(),
-                    n = A.default.getUser(t);
+                    n = f.default.getUser(t);
                 return h.Ay.getUserTag(n);
             }
             let t = d.A.getTextChannelNameDisambiguations(e.getGuildId())[e.id];
-            return t?.name ?? (0, l.m1)(e, A.default, _.A);
+            return t?.name ?? (0, l.m1)(e, f.default, _.A);
         },
         EH: function (e) {
             let t = O.tokenize(e),
@@ -93,10 +93,17 @@ n.d(
             return e.type === m.I4_.DMS ? (t.getChannelId(m.ME) ?? null) : T(e);
         },
         L5: function (e, t) {
-            if (c.A.didAgree(t)) {
-                let t = A.default.getCurrentUser();
+            if (u.A.didAgree(t)) {
+                let t = f.default.getCurrentUser();
                 null != t && (e.include_nsfw = null == t.nsfwAllowed || t.nsfwAllowed);
             }
+        },
+        O6: function (e, t) {
+            return {
+                search_session_id: t.getSessionId(e),
+                search_query_id: t.getQueryId(e),
+                search_location: t.getLocation(e),
+            };
         },
         Pe: function () {
             (C.clearCache(), O.clearCache());
@@ -108,11 +115,11 @@ n.d(
                 .trim();
         },
         Rt: function (e) {
-            let t = (0, l.m1)(e, A.default, _.A),
+            let t = (0, l.m1)(e, f.default, _.A),
                 n = !1;
             if (e.isDM()) {
                 let n = e.getRecipientId(),
-                    i = A.default.getUser(n),
+                    i = f.default.getUser(n),
                     r = h.Ay.getUserTag(i);
                 if (null == r) return null;
                 t = r;
@@ -128,7 +135,7 @@ n.d(
         },
         TZ: N,
         VI: function (e, t) {
-            if (!(0, I._)(e) || !u.A.getGuild(e.guildId)?.features.has(m.GuildFeatures.DISCOVERABLE)) return null;
+            if (!(0, I._)(e) || !c.A.getGuild(e.guildId)?.features.has(m.GuildFeatures.DISCOVERABLE)) return null;
             let n = t.getSessionId(e),
                 i = t.getQueryId(e);
             return null == n || null == i ? null : { search_session_id: n, search_query_id: i };
@@ -167,7 +174,7 @@ n.d(
                     case m.LWr.ANSWER_AFTER:
                         let a = e.getData("start"),
                             s = e.getData("end");
-                        (a && (t.min_id = f.default.fromTimestamp(a)), s && (t.max_id = f.default.fromTimestamp(s)));
+                        (a && (t.min_id = A.default.fromTimestamp(a)), s && (t.max_id = A.default.fromTimestamp(s)));
                         return;
                 }
                 let l = (null == (i = null != (n = p.Ay[r]) ? n.queryKey : null) && (i = "content"), i);

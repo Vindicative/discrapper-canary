@@ -6,19 +6,19 @@ var i = n(115560),
     l = n(73153),
     o = n(924762),
     d = n(626584),
-    c = n(225123);
-function u() {
+    u = n(448388);
+function c() {
     return performance.now();
 }
 var _ = n(46653),
     E = n(885576),
-    A = n(495867),
-    f = n(129230),
+    f = n(495867),
+    A = n(129230),
     h = n(927813),
     I = n(856383),
     p = n(70298),
     m = n(973522),
-    g = n(644727),
+    g = n(787763),
     T = n(321034),
     S = n(789999),
     N = n(976860),
@@ -27,10 +27,10 @@ function O() {
     return !__OVERLAY__ && (0, C.Q)(window.location.pathname);
 }
 var R = n(604594),
-    L = n(4043),
-    y = n(287809),
-    D = n(652215);
-let b = 15 * h.A.Millis.MINUTE,
+    y = n(4043),
+    L = n(287809),
+    b = n(652215);
+let D = 15 * h.A.Millis.MINUTE,
     v = h.A.Millis.SECOND,
     P = "LAST_CLIENT_HEARTBEAT_SESSION",
     M = "user",
@@ -40,7 +40,7 @@ let b = 15 * h.A.Millis.MINUTE,
     x = 0,
     k = 0,
     F = { state: "uninitialized" },
-    B = A.A.getState(),
+    B = f.A.getState(),
     V = (0, S.R)(),
     H = O(),
     j = _.default.getToken();
@@ -70,13 +70,13 @@ async function Y() {
         s,
         l = Date.now(),
         d = await er(),
-        c = Date.now();
+        u = Date.now();
     if (null == d)
-        return void I.A.captureException(Error(`Null session when tracking session heartbeat. Waited ${c - l}ms`));
+        return void I.A.captureException(Error(`Null session when tracking session heartbeat. Waited ${u - l}ms`));
     I.A.addBreadcrumb({ category: M, message: "Tracking Heartbeat", data: { initialized: d.createdAtTimestamp } });
     let _ = {
         client_heartbeat_initialization_timestamp: d.createdAtTimestamp,
-        client_heartbeat_version: 31,
+        client_heartbeat_version: 32,
         ...{
             ...((e = {}),
             null != (t = T.A.getMemoryUsageElectronRenderer()) && (e.client_heartbeat_renderer_memory = t),
@@ -120,23 +120,23 @@ async function Y() {
             is_system_locked: E.A.getSystemLocked(),
         }),
     };
-    (f.default.track(D.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
+    (A.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = c()), (0, o.p)());
 }
 function K() {
     let e = [];
     return (
-        null != j && H && (V && e.push("foregrounded"), B === D.S7L.RTC_CONNECTED && e.push("rtc_connected")),
-        { active: e.length > 0, ver: 31, reasons: e }
+        null != j && H && (V && e.push("foregrounded"), B === b.S7L.RTC_CONNECTED && e.push("rtc_connected")),
+        { active: e.length > 0, ver: 32, reasons: e }
     );
 }
 function $() {
     return K().active;
 }
-function X() {
+function z() {
     ($()
         ? (function () {
               if (null != w) return;
-              let e = 0 === k ? 0 : b - (u() - k);
+              let e = 0 === k ? 0 : D - (c() - k);
               (I.A.addBreadcrumb({
                   message: `Received Last Heartbeat Event Timestamp. Time Until Next Heartbeat: ${e / 1e3} seconds. Scheduling Heartbeat`,
               }),
@@ -148,15 +148,15 @@ function X() {
                                   type: "interval",
                                   id: setInterval(() => {
                                       Y();
-                                  }, b),
+                                  }, D),
                               }));
                       }, e),
                   }));
           })()
         : W(),
-        c.A.getSocket()?.handleActiveStateChange(K()));
+        u.A.getSocket()?.handleActiveStateChange(K()));
 }
-function z(e) {
+function X(e) {
     return null == e
         ? null
         : 1 !== e.version
@@ -165,49 +165,49 @@ function z(e) {
 }
 async function q() {
     let e = await er(!1);
-    null != e && c.A.getSocket()?.handleUpdateTimeSpentSessionId(e.createdAtTimestamp, e.uuid, r.C);
+    null != e && u.A.getSocket()?.handleUpdateTimeSpentSessionId(e.createdAtTimestamp, e.uuid, r.C);
 }
 function Q() {
     let e = _.default.getToken();
-    (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), X());
+    (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), z());
 }
 function J() {
-    let e = A.A.getState();
-    B !== e && ((B = e), X());
+    let e = f.A.getState();
+    B !== e && ((B = e), z());
 }
 function Z(e) {
     let { focused: t } = e;
-    V !== t && ((V = t), X());
+    V !== t && ((V = t), z());
 }
 function ee() {
     let e = O();
-    H !== e && ((H = e), X());
+    H !== e && ((H = e), z());
 }
 function et(e) {
     let { state: t } = e,
-        n = t === D.g6G.ACTIVE;
-    V !== n && ((V = n), X());
+        n = t === b.g6G.ACTIVE;
+    V !== n && ((V = n), z());
 }
 function en() {
-    ((B = A.A.getState()), (V = (0, S.R)()), (H = O()), Q());
+    ((B = f.A.getState()), (V = (0, S.R)()), (H = O()), Q());
 }
 function ei() {
     (I.A.addBreadcrumb({ message: "Initializing SessionHeartbeatScheduler" }),
-        A.A.addChangeListener(J),
+        f.A.addChangeListener(J),
         _.default.addChangeListener(Q),
         l.h.subscribe("WINDOW_FOCUS", Z),
         l.h.subscribe("APP_STATE_UPDATE", et),
         l.h.subscribe("CONNECTION_OPEN", q),
         (0, N.JK)().listen(ee),
-        X(),
+        z(),
         null == G &&
             (G = {
                 id: setInterval(() => {
                     let e;
-                    !(null != j && null != (e = y.default.getCurrentUser()) && (e.isStaff() || (0, L.r)(e.id, 0.02))) ||
-                        u() - k <= b ||
-                        f.default.track(D.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 31 });
-                }, b),
+                    !(null != j && null != (e = L.default.getCurrentUser()) && (e.isStaff() || (0, y.r)(e.id, 0.02))) ||
+                        c() - k <= D ||
+                        A.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
+                }, D),
                 type: "interval",
             }),
         a.Ay.initialized.then(en));
@@ -217,7 +217,7 @@ async function er() {
         t = null,
         n = "loaded" === F.state ? F.session?.uuid : null;
     try {
-        t = "uninitialized" === F.state ? z(await s.w.getAfterRefresh(P)) : F.session;
+        t = "uninitialized" === F.state ? X(await s.w.getAfterRefresh(P)) : F.session;
     } catch (e) {
         I.A.captureException(e);
     }
@@ -227,7 +227,7 @@ async function er() {
             ((t = { uuid: (0, i.A)(), createdAtTimestamp: a, lastUsedTimestamp: a, version: 1 }), (x = 0)),
             (t.lastUsedTimestamp = a));
         var l = t;
-        let e = u();
+        let e = c();
         if (!(e - x < v))
             try {
                 (s.w.set(P, l), (x = e));
@@ -240,11 +240,11 @@ async function er() {
         null != t &&
             n !== t.uuid &&
             e &&
-            c.A.getSocket()?.handleUpdateTimeSpentSessionId(t.createdAtTimestamp, t.uuid, r.C),
+            u.A.getSocket()?.handleUpdateTimeSpentSessionId(t.createdAtTimestamp, t.uuid, r.C),
         t
     );
 }
 function ea() {
-    let e = "uninitialized" === F.state ? z(s.w.get(P)) : F.session;
+    let e = "uninitialized" === F.state ? X(s.w.get(P)) : F.session;
     return null == e || (0, R.aE)(e) ? null : e;
 }

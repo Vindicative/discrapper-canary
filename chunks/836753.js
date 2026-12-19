@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(960736),
     o = n(129230),
     d = n(972387),
-    c = n(539895),
-    u = n(652215);
+    u = n(539895),
+    c = n(652215);
 let _ = "INVITE_MODAL_KEY";
 class E extends s.A {
     _initialize() {
@@ -21,27 +21,26 @@ class E extends s.A {
     }
     handleOpenModal(e) {
         let { context: t } = e;
-        c.A.isOpen() &&
+        u.A.isOpen() &&
             !(0, r.kB)(_) &&
             (0, r.mM)(
                 async () => {
                     let { default: e } = await Promise.all([
                         n.e(689387),
                         n.e(752924),
-                        n.e(816027),
+                        n.e(102717),
                         n.e(458855),
                         n.e(305161),
                         n.e(807432),
-                        n.e(601495),
+                        n.e(966787),
                         n.e(88599),
-                        n.e(709640),
                         n.e(163235),
                         n.e(373004),
                         n.e(996868),
                         n.e(439089),
                         n.e(705871),
-                        n.e(807265),
                         n.e(840247),
+                        n.e(807265),
                         n.e(555603),
                         n.e(799753),
                     ]).then(n.bind(n, 654e3));
@@ -53,8 +52,8 @@ class E extends s.A {
                     onCloseRequest: () => {
                         let e = (0, l.p9)(),
                             t = (0, l.xD)();
-                        (o.default.track(u.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: e, guild_id: t }),
-                            d.A.close(c.A.getProps().invite?.code ?? e));
+                        (o.default.track(c.HAw.INVITE_ACCEPT_DISMISSED, { invite_code: e, guild_id: t }),
+                            d.A.close(u.A.getProps().invite?.code ?? e));
                     },
                 },
             );
@@ -63,5 +62,5 @@ class E extends s.A {
         (0, r.Oo)(_);
     }
 }
-let A = new E();
-n.d(t, {}, { A: A });
+let f = new E();
+n.d(t, {}, { A: f });

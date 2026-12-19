@@ -3,7 +3,7 @@ var i = n(855986),
     a = n(696451),
     s = n(994500),
     l = n(427262),
-    o = n(792996);
+    o = n(146587);
 function d(e, t, n) {
     if (null == n) return null;
     if (null != e) return a.Ay.getNick(e, n.id);
@@ -13,10 +13,10 @@ function d(e, t, n) {
     }
     return null;
 }
-function c(e, t, n) {
+function u(e, t, n) {
     return null == n ? o.intl.string(o.t.sKdZ6U) : (d(e, t, n) ?? l.Ay.getName(n));
 }
-function u(e, t, n) {
-    return (0, i.bG)([a.Ay, r.A, s.A], () => c(e, t, n));
+function c(e, t, n) {
+    return (0, i.bG)([a.Ay, r.A, s.A], () => u(e, t, n));
 }
-n.d(t, {}, { Ay: { getNickname: d, getName: c, useName: u }, mG: c, tJ: d, tx: u });
+n.d(t, {}, { Ay: { getNickname: d, getName: u, useName: c }, mG: u, tJ: d, tx: c });

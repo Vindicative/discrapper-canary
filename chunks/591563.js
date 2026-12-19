@@ -6,31 +6,31 @@ var i = n(73153),
     l = n(435558),
     o = n.n(l),
     d = n(129230),
-    c = n(31408),
-    u = n(652215);
+    u = n(31408),
+    c = n(652215);
 function _(e) {
     switch (e) {
-        case c.uD.CHAT_INPUT:
+        case u.uD.CHAT_INPUT:
             return "chat_input";
-        case c.uD.MENTION:
+        case u.uD.MENTION:
             return "mention";
-        case c.uD.VOICE_USER:
+        case u.uD.VOICE_USER:
             return "voice_user";
     }
 }
 function E(e) {
     switch (e) {
-        case c.k.CHAT_INPUT:
+        case u.k.CHAT_INPUT:
             return "chat_input";
-        case c.k.MEMBER_USER:
+        case u.k.MEMBER_USER:
             return "member_user";
-        case c.k.REACTION:
+        case u.k.REACTION:
             return "reaction";
-        case c.k.CALL_TILE:
+        case u.k.CALL_TILE:
             return "call_tile";
     }
 }
-function A(e, t) {
+function f(e, t) {
     return Object.entries(e)
         .filter((e) => {
             let [t, n] = e;
@@ -41,7 +41,7 @@ function A(e, t) {
             return t(Number.parseInt(n));
         });
 }
-let f = o().throttle((e) => {
+let A = o().throttle((e) => {
     let {
         enabled: t,
         combosEnabled: n,
@@ -51,24 +51,24 @@ let f = o().throttle((e) => {
         screenshakeEnabledLocations: s,
         confettiEnabled: l,
         confettiSize: o,
-        confettiCount: c,
-        confettiEnabledLocations: f,
+        confettiCount: u,
+        confettiEnabledLocations: A,
     } = e;
-    d.default.track(u.HAw.POGGERMODE_SETTINGS_UPDATED, {
+    d.default.track(c.HAw.POGGERMODE_SETTINGS_UPDATED, {
         enabled: t,
         combos_enabled: n,
         combos_required_count: i,
         screenshake_enabled: r,
         shake_intensity: a,
-        screenshake_enabled_locations: A(s, _),
+        screenshake_enabled_locations: f(s, _),
         confetti_enabled: l,
         confetti_size: o,
-        confetti_count: c,
-        confetti_enabled_locations: A(f, E),
+        confetti_count: u,
+        confetti_enabled_locations: f(A, E),
     });
 }, 5e3);
 function h(e) {
-    (i.h.dispatch({ type: "POGGERMODE_SETTINGS_UPDATE", settings: e }), f({ ...a.A.getState(), ...e }));
+    (i.h.dispatch({ type: "POGGERMODE_SETTINGS_UPDATE", settings: e }), A({ ...a.A.getState(), ...e }));
 }
 function I(e) {
     i.h.dispatch({ type: "POGGERMODE_UPDATE_COMBO", ...e });

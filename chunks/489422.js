@@ -38,15 +38,15 @@ var a,
         a);
 function F(e) {
     let { userHasPremium: t, orbBalance: l, liveCampaignCards: a = [] } = e;
-    return a.length > 0 ? a[0] : t ? (null != l && l >= 1400 ? "shop_orbs" : null) : "nitro_upsell";
+    return a.length > 0 ? a[0] : t ? (null != l && l >= 2800 ? "shop_orbs" : null) : "nitro_upsell";
 }
 var P = l(339204),
     M = l(730916),
     D = l(652215),
     W = l(682901),
-    k = l(312653),
-    H = l(792996),
-    w = l(631502),
+    k = l(700251),
+    H = l(146587),
+    w = l(362164),
     G = l(123576);
 let V = [
     {

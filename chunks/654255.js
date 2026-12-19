@@ -1,20 +1,20 @@
-t.d(n, { A: () => A });
-var l = t(477900),
-    s = t(582128),
-    a = t(192308),
-    i = t(866665),
-    r = t(442433),
-    o = t(374846),
-    u = t(442247),
-    c = t(60465),
-    d = t(409626),
-    m = t(106191),
-    x = t(332173),
-    h = t(936755),
-    p = t(827669);
-let j = 0,
-    g = "data-mention-game-id",
-    f = new Set([
+n.d(t, { A: () => C });
+var i = n(477900),
+    r = n(582128),
+    a = n(192308),
+    s = n(866665),
+    l = n(442433),
+    o = n(152465),
+    d = n(442247),
+    u = n(60465),
+    c = n(409626),
+    _ = n(106191),
+    E = n(332173),
+    f = n(936755),
+    A = n(827669);
+let h = 0,
+    I = "data-mention-game-id",
+    p = new Set([
         "DIV",
         "P",
         "LI",
@@ -33,158 +33,155 @@ let j = 0,
         "ARTICLE",
         "SECTION",
     ]);
-function v(e) {
-    let n = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
-    return n?.closest('[contenteditable="true"]') != null;
+function m(e) {
+    let t = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
+    return t?.closest('[contenteditable="true"]') != null;
 }
-function N(e) {
-    let n = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
-    return n?.closest(`[${g}]`) ?? null;
+function g(e) {
+    let t = e.nodeType === Node.ELEMENT_NODE ? e : e.parentElement;
+    return t?.closest(`[${I}]`) ?? null;
 }
-function I(e) {
-    let n;
+function T(e) {
+    let t;
     if (null == e.clipboardData) return;
-    let t = window.getSelection();
-    if (null == t || 0 === t.rangeCount) return;
+    let n = window.getSelection();
+    if (null == n || 0 === n.rangeCount) return;
     try {
-        n = t.getRangeAt(0);
+        t = n.getRangeAt(0);
     } catch {
         return;
     }
-    if (n.collapsed || v(n.startContainer) || v(n.endContainer)) return;
-    let l = n.cloneContents(),
-        s = null != l.querySelector(`[${g}]`),
-        a = N(n.startContainer),
-        i = N(n.endContainer),
-        r = !s && null != a && a === i;
-    if (s || r) {
-        let n, t;
-        if (r) {
-            let n = a.getAttribute(g);
-            if (null == n || "" === n) return;
-            (e.preventDefault(), e.clipboardData.setData("text/plain", (0, p.KW)(n)));
+    if (t.collapsed || m(t.startContainer) || m(t.endContainer)) return;
+    let i = t.cloneContents(),
+        r = null != i.querySelector(`[${I}]`),
+        a = g(t.startContainer),
+        s = g(t.endContainer),
+        l = !r && null != a && a === s;
+    if (r || l) {
+        let t, n;
+        if (l) {
+            let t = a.getAttribute(I);
+            if (null == t || "" === t) return;
+            (e.preventDefault(), e.clipboardData.setData("text/plain", (0, A.KW)(t)));
             return;
         }
         (e.preventDefault(),
             e.clipboardData.setData(
                 "text/plain",
                 (function (e) {
-                    let n = "";
-                    for (let t = 0; t < e.childNodes.length; t++)
-                        n += (function e(n) {
-                            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
-                            if (t > 200) return "";
-                            if (n.nodeType === Node.TEXT_NODE) return n.textContent ?? "";
-                            if (n.nodeType !== Node.ELEMENT_NODE) return "";
-                            let l = n.getAttribute(g);
-                            if (null != l) return (0, p.KW)(l);
-                            let s = n.tagName.toUpperCase();
-                            if ("IMG" === s) {
-                                let e = n.getAttribute("alt");
+                    let t = "";
+                    for (let n = 0; n < e.childNodes.length; n++)
+                        t += (function e(t) {
+                            let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
+                            if (n > 200) return "";
+                            if (t.nodeType === Node.TEXT_NODE) return t.textContent ?? "";
+                            if (t.nodeType !== Node.ELEMENT_NODE) return "";
+                            let i = t.getAttribute(I);
+                            if (null != i) return (0, A.KW)(i);
+                            let r = t.tagName.toUpperCase();
+                            if ("IMG" === r) {
+                                let e = t.getAttribute("alt");
                                 return null != e && "" !== e ? e : "";
                             }
-                            if (("string" == typeof n.className ? n.className : "").includes("hiddenVisually"))
+                            if (("string" == typeof t.className ? t.className : "").includes("hiddenVisually"))
                                 return "";
-                            if ("BR" === s) return "\n";
+                            if ("BR" === r) return "\n";
                             let a = "";
-                            for (let l = 0; l < n.childNodes.length; l++) a += e(n.childNodes[l], t + 1);
-                            return (f.has(s) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
-                        })(e.childNodes[t]);
-                    return n.endsWith("\n") ? n.slice(0, -1) : n;
-                })(l),
+                            for (let i = 0; i < t.childNodes.length; i++) a += e(t.childNodes[i], n + 1);
+                            return (p.has(r) && "" !== a && !a.endsWith("\n") && (a += "\n"), a);
+                        })(e.childNodes[n]);
+                    return t.endsWith("\n") ? t.slice(0, -1) : t;
+                })(i),
             ),
             e.clipboardData.setData(
                 "text/html",
-                ((n = l.cloneNode(!0)).querySelectorAll(`[${g}]`).forEach((e) => {
-                    let n = e.getAttribute(g);
-                    if (null == n || "" === n) return;
-                    let t = e.ownerDocument ?? document;
-                    e.parentNode?.replaceChild(t.createTextNode((0, p.KW)(n)), e);
+                ((t = i.cloneNode(!0)).querySelectorAll(`[${I}]`).forEach((e) => {
+                    let t = e.getAttribute(I);
+                    if (null == t || "" === t) return;
+                    let n = e.ownerDocument ?? document;
+                    e.parentNode?.replaceChild(n.createTextNode((0, A.KW)(t)), e);
                 }),
-                (t = document.createElement("div")).appendChild(n),
-                t.innerHTML),
+                (n = document.createElement("div")).appendChild(t),
+                n.innerHTML),
             ));
     }
 }
-var b = t(792996),
-    E = t(379961);
-let A = function (e) {
-    let { gameId: n, authorId: p, onKeyDown: g } = e,
-        f = (0, o.I)(),
-        v = (0, u.K)(n),
-        N = null != v,
-        A = v?.gameName ?? b.intl.string(b.t["11pdXZ"]),
-        C = v?.gameIcon;
-    s.useEffect(
+var S = n(146587),
+    N = n(379961);
+let C = function (e) {
+    let { gameId: t, authorId: A, onKeyDown: I } = e,
+        p = (0, o.I)(),
+        m = (0, d.K)(t),
+        g = null != m,
+        C = m?.gameName ?? S.intl.string(S.t["11pdXZ"]),
+        O = m?.gameIcon;
+    r.useEffect(
         () => (
-            1 === (j += 1) && document.addEventListener("copy", I),
+            1 === (h += 1) && document.addEventListener("copy", T),
             () => {
-                0 == (j -= 1) && document.removeEventListener("copy", I);
+                0 == (h -= 1) && document.removeEventListener("copy", T);
             }
         ),
         [],
     );
-    let T = s.useCallback(
+    let R = r.useCallback(
             (e) => {
-                let s = (0, u.v)(n);
-                null != s &&
-                    (0, r.L3)(e, async () => {
+                let r = (0, d.v)(t);
+                null != r &&
+                    (0, l.L3)(e, async () => {
                         let { default: e } = await Promise.all([
-                            t.e(926132),
-                            t.e(146652),
-                            t.e(638221),
-                            t.e(302008),
-                            t.e(951811),
-                            t.e(482861),
-                            t.e(851515),
-                            t.e(518103),
-                        ]).then(t.bind(t, 368970));
-                        return (t) =>
-                            (0, l.jsx)(e, { composerChannelId: f, ...t, gameId: n, gameName: s.gameName, authorId: p });
+                            n.e(926132),
+                            n.e(146652),
+                            n.e(482861),
+                            n.e(851515),
+                            n.e(518103),
+                        ]).then(n.bind(n, 368970));
+                        return (n) =>
+                            (0, i.jsx)(e, { composerChannelId: p, ...n, gameId: t, gameName: r.gameName, authorId: A });
                     });
             },
-            [n, p, f],
+            [t, A, p],
         ),
-        y = s.useCallback(() => {
+        y = r.useCallback(() => {
             (0, a.mM)(async () => {
-                let { default: e } = await t.e(256466).then(t.bind(t, 188841));
-                return (n) => (0, l.jsx)(e, { ...n });
+                let { default: e } = await n.e(256466).then(n.bind(n, 188841));
+                return (t) => (0, i.jsx)(e, { ...t });
             });
         }, []),
-        _ = s.useCallback(
+        L = r.useCallback(
             (e) => {
-                (e.stopPropagation(), e.preventDefault(), N)
-                    ? c.default.openGameProfileModal({
-                          gameId: n,
-                          gameProfileModalChecks: { shouldOpenGameProfile: !0, gameId: n },
-                          source: d.GameProfileSources.GameMention,
-                          sourceUserId: p,
+                (e.stopPropagation(), e.preventDefault(), g)
+                    ? u.default.openGameProfileModal({
+                          gameId: t,
+                          gameProfileModalChecks: { shouldOpenGameProfile: !0, gameId: t },
+                          source: c.GameProfileSources.GameMention,
+                          sourceUserId: A,
                       })
                     : y();
             },
-            [n, N, y, p],
+            [t, g, y, A],
         ),
-        S = N ? `@game ${A}` : void 0;
-    return (0, l.jsx)(i.m, {
+        b = g ? `@game ${C}` : void 0;
+    return (0, i.jsx)(s.m, {
         asContainer: !0,
         tag: "span",
-        text: S,
-        "aria-label": S,
+        text: b,
+        "aria-label": b,
         delay: 750,
-        children: (0, l.jsxs)(x.A, {
-            "data-mention-game-id": n,
-            onContextMenu: T,
-            onClick: _,
-            onKeyDown: g,
+        children: (0, i.jsxs)(E.A, {
+            "data-mention-game-id": t,
+            onContextMenu: R,
+            onClick: L,
+            onKeyDown: I,
             children: [
-                (0, l.jsx)(h.A, {
-                    children: (0, l.jsx)("span", {
+                (0, i.jsx)(f.A, {
+                    children: (0, i.jsx)("span", {
                         "aria-hidden": "true",
-                        className: E.P0,
-                        children: (0, l.jsx)(m.A, { game: { id: n, icon: C }, iconClassName: E.Kk, allowFetch: !1 }),
+                        className: N.P0,
+                        children: (0, i.jsx)(_.A, { game: { id: t, icon: O }, iconClassName: N.Kk, allowFetch: !1 }),
                     }),
                 }),
-                (0, l.jsx)("span", { className: E.UU, children: A }),
+                (0, i.jsx)("span", { className: N.UU, children: C }),
             ],
         }),
     });

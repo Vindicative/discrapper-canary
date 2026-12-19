@@ -1,40 +1,57 @@
 (n(323874), n(14289), n(35956));
 var r = n(73153),
-    s = n(382541),
-    o = n(975189);
+    l = n(273431),
+    s = n(209489),
+    i = n(382541),
+    a = n(975189);
 n.d(
     t,
     {},
     {
         CM: function (e) {
-            return (0, o.b4)(e, "retry remix", (e) => e.sendRetryRemix());
+            return (0, a.b4)(e, "retry remix", (e) => e.sendRetryRemix());
         },
         Io: async function (e, t) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                [r, o] = await Promise.all([e, (0, s.dv)(t)]),
-                i = new URLSearchParams({ ticket: r.ticket });
-            for (let e = 1; ; e++) {
-                let t = await fetch(`${r.baseUrl}/agent/fork?${i}`, {
-                    method: "POST",
-                    headers: { "content-type": "application/json" },
-                    body: JSON.stringify({ dest_ticket: o.ticket, ...(n ? { copy: !0 } : {}) }),
-                }).then(
-                    (e) => e.status,
-                    () => null,
+            let n,
+                r = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
+                [a, o] = await Promise.all([e, (0, i.dv)(t)]),
+                d = new URLSearchParams({ ticket: a.ticket }),
+                u = 0;
+            try {
+                n = await (0, l.A)(
+                    async () => {
+                        let e = await fetch(`${a.baseUrl}/agent/fork?${d}`, {
+                            method: "POST",
+                            headers: { "content-type": "application/json" },
+                            body: JSON.stringify({ dest_ticket: o.ticket, ...(r ? { copy: !0 } : {}) }),
+                        }).then(
+                            (e) => e.status,
+                            () => null,
+                        );
+                        if (null == e || e >= 500 || 429 === e) throw Error(`Remix accept failed with status ${e}`);
+                        return e;
+                    },
+                    {
+                        maxAttempts: 3,
+                        delayMs: () => 1e3 * !!s.A.isOnline(),
+                        onRetry: () => {
+                            u = Date.now() + 1e3;
+                        },
+                        onlineTimeoutMs: () => Math.max(0, u - Date.now()),
+                        onUserChange: "ignore",
+                    },
                 );
-                if (null != t && t < 300) return "accepted";
-                if (409 === t) return "unreachable";
-                if (null != t && t < 500 && 429 !== t) return "rejected";
-                if (3 === e) return "unreachable";
-                await new Promise((e) => setTimeout(e, 1e3));
+            } catch {
+                return "unreachable";
             }
+            return n < 300 ? "accepted" : 409 === n ? "unreachable" : "rejected";
         },
         ow: {
             request_upstream_ticket(e, t) {
                 let { ws: n } = t;
                 !(async function (e, t, n) {
                     try {
-                        let { ticket: r } = await (0, s.gA)(n);
+                        let { ticket: r } = await (0, i.gA)(n);
                         e.sendUpstreamTicketAck(t, r);
                     } catch (r) {
                         let n = r?.status;
@@ -44,7 +61,13 @@ n.d(
             },
             remix_state(e, t) {
                 let { projectId: n } = t;
-                r.h.dispatch({ type: "CONJURE_REMIX_STATE_SET", projectId: n, pending: e.pending, failed: e.failed });
+                r.h.dispatch({
+                    type: "CONJURE_REMIX_STATE_SET",
+                    projectId: n,
+                    pending: e.pending,
+                    failed: e.failed,
+                    stage: e.stage,
+                });
             },
         },
     },

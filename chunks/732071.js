@@ -6,18 +6,21 @@ var i,
     l = n(439372),
     o = n(793574),
     d = n(129230),
-    c = n(403362),
-    u = n(652215),
+    u = n(403362),
+    c = n(652215),
     _ =
         (((i = {}).ANNOUNCEMENT = "announcement"),
         (i.APP_EMBED = "app_embed"),
         (i.OFFICIAL_MESSAGE = "official_message"),
         (i.VOICE_INVITE_EMBED = "voice_invite_embed"),
+        (i.GAME_ORGANIZATION_INVITE_EMBED = "game_organization_invite_embed"),
         i);
 function E(e) {
-    return "voice_invite_embed" === e.type ? `${e.messageId}-${e.inviteCode}-${e.type}` : `${e.messageId}-${e.type}`;
+    return "voice_invite_embed" === e.type || "game_organization_invite_embed" === e.type
+        ? `${e.messageId}-${e.inviteCode}-${e.type}`
+        : `${e.messageId}-${e.type}`;
 }
-class A extends l.A {
+class f extends l.A {
     currentlyVisibleMessageTimers = {};
     viewsInCurrentChannel = new Set();
     recentViewTimes = new (a())({ max: 500, maxAge: 6e4 });
@@ -64,7 +67,7 @@ class A extends l.A {
                 switch (e.type) {
                     case "announcement":
                         return {
-                            event: u.HAw.ANNOUNCEMENT_MESSAGE_VIEWED,
+                            event: c.HAw.ANNOUNCEMENT_MESSAGE_VIEWED,
                             properties: {
                                 message_id: e.messageId,
                                 channel_id: e.channelId,
@@ -75,7 +78,7 @@ class A extends l.A {
                         };
                     case "app_embed":
                         return {
-                            event: u.HAw.APP_EMBED_VIEWED,
+                            event: c.HAw.APP_EMBED_VIEWED,
                             properties: {
                                 application_id: e.applicationId,
                                 link_type: e.linkType,
@@ -86,7 +89,7 @@ class A extends l.A {
                         };
                     case "official_message":
                         return {
-                            event: u.HAw.OFFICIAL_MESSAGE_VIEWED,
+                            event: c.HAw.OFFICIAL_MESSAGE_VIEWED,
                             properties: { message_id: e.messageId, channel_id: e.channelId, guild_id: e.guildId },
                         };
                     case "voice_invite_embed":
@@ -102,8 +105,25 @@ class A extends l.A {
                                 location_stack: [o.A.INVITE_EMBED],
                             },
                         };
+                    case "game_organization_invite_embed":
+                        return {
+                            event: s.ImpressionNames.GAME_ORGANIZATION_INVITE_EMBED,
+                            properties: {
+                                impression_type: s.ImpressionTypes.VIEW,
+                                guild_id: e.guildId,
+                                channel_id: e.channelId,
+                                invite_code: e.inviteCode,
+                                application_id: e.applicationId,
+                                game_organization_id: e.gameOrganizationId,
+                                linked_guild_id: e.linkedGuildId,
+                                is_inviter: e.isInviter,
+                                cta_state: e.ctaState,
+                                error_state: e.errorState,
+                                location_stack: [o.A.GAME_ORGANIZATION_INVITE_EMBED],
+                            },
+                        };
                     default:
-                        return (0, c.xb)(e);
+                        return (0, u.xb)(e);
                 }
             })(e);
             d.default.track(t.event, t.properties);
@@ -117,5 +137,5 @@ class A extends l.A {
             null == this.batchTimerId && (this.batchTimerId = setTimeout(() => this.drainBuffer(), 2e3)));
     }
 }
-let f = new A();
-n.d(t, {}, { A: f, K: _ });
+let A = new f();
+n.d(t, {}, { A: A, K: _ });

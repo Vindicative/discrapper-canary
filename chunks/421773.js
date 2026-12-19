@@ -6,23 +6,23 @@ n.d(
     {
         A: function (e, t) {
             let [n, a] = i.useState(!1),
-                l = i.useRef(new r.J_(t, () => a(!1))),
-                s = i.useRef(new r.J_(e, () => a(!0))),
-                d = i.useCallback(() => {
-                    (l.current.cancel(), s.current.cancel());
+                s = i.useRef(new r.J_(t, () => a(!1))),
+                l = i.useRef(new r.J_(e, () => a(!0))),
+                o = i.useCallback(() => {
+                    (s.current.cancel(), l.current.cancel());
                 }, []);
-            i.useEffect(() => d, [d]);
-            let u = i.useCallback(() => {
-                (d(), l.current.delay());
-            }, [d]);
+            i.useEffect(() => o, [o]);
+            let d = i.useCallback(() => {
+                (o(), s.current.delay());
+            }, [o]);
             return {
                 isHovered: n,
                 setIsHovered: a,
                 onMouseEnter: i.useCallback(() => {
-                    (d(), s.current.delay());
-                }, [d]),
-                onMouseLeave: u,
-                cancelTimers: d,
+                    (o(), l.current.delay());
+                }, [o]),
+                onMouseLeave: d,
+                cancelTimers: o,
             };
         },
     },

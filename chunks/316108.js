@@ -9,7 +9,7 @@ var l = n(477900),
     u = n(651162),
     d = n(855986),
     m = n(534514),
-    g = n(821609),
+    g = n(43990),
     E = n(40474),
     h = n(354328),
     f = n(151869),
@@ -96,7 +96,7 @@ function w(e) {
         ],
     });
 }
-var U = n(987421),
+var U = n(505774),
     z = n(484469),
     V = n(127329),
     K = n(198329),
@@ -105,17 +105,17 @@ var U = n(987421),
     $ = n(462887),
     q = n(736653),
     Z = n(775602),
-    X = n(793574),
-    Q = n(688810),
+    Q = n(793574),
+    X = n(688810),
     J = n(412260),
     ee = n(498470),
     et = n(807098),
     en = n(223311),
     el = n(65238),
-    es = n(792996);
+    es = n(146587);
 let ea = { page: O.liQ.COLLECTIBLES_SHOP, section: O.JJy.COLLECTIBLES_SHOP };
 var ei = n(196231),
-    er = n(64018),
+    er = n(251571),
     eo = n(643306),
     ec = n(686471);
 let eu = (e) => {
@@ -446,7 +446,7 @@ let ey = function (e) {
                     (0, d.yK)([J.A], () => J.A.getMarketingComponentsBySurfaceAcrossPromotions(t), [t])),
                 a = (0, $.M)((0, q.Ay)()),
                 i = (0, d.bG)([Z.Ay], () => Z.Ay.useReducedMotion),
-                { analyticsLocations: r } = (0, Q.Ay)(X.A.COLLECTIBLES_SHOP_COLLECTION_MARKETING_BLOCK),
+                { analyticsLocations: r } = (0, X.Ay)(Q.A.COLLECTIBLES_SHOP_COLLECTION_MARKETING_BLOCK),
                 o = s.useMemo(
                     () =>
                         l.map((e) => {
@@ -456,7 +456,7 @@ let ey = function (e) {
                                 title: t,
                                 assetUrl: (0, et.c)(n, a, i) ?? "",
                                 ctaText: l?.copy ?? "",
-                                onCtaClick: (0, ee.h)({
+                                onCtaClick: (0, ee.h3)({
                                     buttonAction: l?.buttonAction,
                                     deeplinkSection: l?.deeplinkSection,
                                     applicationId: l?.navigableStorefrontApplicationId?.value,

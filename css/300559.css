@@ -142,15 +142,16 @@
 }
 
 .platform-osx .bar_3zSH5d {
-    padding-inline-start: calc(100/var(--custom-zoom, 100)*(var(--custom-guild-list-width) + var(--space-md)))
+    --custom-title-bar-leading-inset: calc(100/var(--custom-zoom, 100)*(var(--custom-guild-list-width) + var(--space-md)));
+    padding-inline-start: var(--custom-title-bar-leading-inset)
 }
 
 .platform-osx.refresh-title-bar-large .bar_3zSH5d {
-    padding-inline-start: calc(100/var(--custom-zoom, 100)*(var(--custom-guild-list-width) + var(--space-md) + 5px))
+    --custom-title-bar-leading-inset: calc(100/var(--custom-zoom, 100)*(var(--custom-guild-list-width) + var(--space-md) + 5px))
 }
 
 .platform-osx .bar_3zSH5d.macRtl_3zSH5d {
-    padding-inline-end: calc(100/var(--custom-zoom, 100)*(var(--custom-guild-list-width) + var(--space-md)));
+    padding-inline-end: var(--custom-title-bar-leading-inset);
     padding-inline-start: var(--space-12)
 }
 
@@ -175,7 +176,12 @@
 .systemBar_3zSH5d {
     display: none;
     justify-content: flex-end;
+    pointer-events: none;
     z-index: 999999
+}
+
+.systemBar_3zSH5d .winButtons_3zSH5d {
+    pointer-events: auto
 }
 
 .show_3zSH5d {
@@ -186,14 +192,6 @@
     position: fixed;
     top: 0;
     inset-inline: 0 var(--devtools-sidebar-width)
-}
-
-.disablePointerEvents_3zSH5d {
-    pointer-events: none
-}
-
-.disablePointerEvents_3zSH5d .winButtons_3zSH5d {
-    pointer-events: auto
 }
 
 .title_3zSH5d {
@@ -211,6 +209,7 @@
 }
 
 .leading_3zSH5d {
+    align-self: stretch;
     box-sizing: border-box;
     gap: var(--space-12);
     justify-content: flex-start;
@@ -222,6 +221,10 @@
 .leadingGrow_3zSH5d {
     flex: 1 1 auto;
     min-width: 0
+}
+
+.desktop_3zSH5d .leadingGrow_3zSH5d {
+    gap: var(--space-8)
 }
 
 .leadingGrow_3zSH5d+.trailing_3zSH5d {
@@ -293,4 +296,4 @@
     width: 100%
 }
 
-/*# sourceMappingURL=300559.b230b0e67da21399.css.map*/
+/*# sourceMappingURL=300559.c6f184e5095ded13.css.map*/

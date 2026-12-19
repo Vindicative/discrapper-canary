@@ -1,64 +1,66 @@
 var i = n(477900),
     r = n(582128),
-    a = n(189213),
+    a = n(404938),
     s = n(150934),
     l = n(834730),
     o = n(817281),
     d = n(429913),
+    u = n(143133),
     c = n(129230),
-    u = n(253400),
-    _ = n(652215),
-    E = n(792996);
-let A = "Activity Encourages Hardware Acceleration";
+    _ = n(253400),
+    E = n(652215),
+    f = n(146587),
+    A = n(549462);
+let h = "Activity Encourages Hardware Acceleration";
 n.d(
     t,
     {},
     {
-        a: A,
+        a: h,
         default: function (e) {
-            let { applicationId: t, transitionState: n, onClose: f } = e,
-                [h, I] = r.useState(!1),
-                [p] = (0, d.A)([t]),
-                m = p?.name ?? "This Activity";
-            async function g() {
+            let { applicationId: t, transitionState: n, onClose: I } = e,
+                [p, m] = r.useState(!1),
+                [g] = (0, d.A)([t]),
+                T = g?.name ?? "This Activity";
+            async function S() {
                 let e = "temporary";
-                (h &&
+                (p &&
                     ((e = "permanent"),
                     o.Ay.updatedUnsyncedSettings({ disableActivityHardwareAccelerationPrompt: !0 })),
-                    c.default.track(_.HAw.MODAL_DISMISSED, { type: A, dismiss_type: e }),
-                    await f());
+                    c.default.track(E.HAw.MODAL_DISMISSED, { type: h, dismiss_type: e }),
+                    await I());
             }
             return (
                 r.useEffect(() => {
-                    c.default.track(_.HAw.OPEN_MODAL, { type: A });
+                    c.default.track(E.HAw.OPEN_MODAL, { type: h });
                 }, []),
                 (0, i.jsx)(a.a, {
                     size: "md",
                     transitionState: n,
-                    onClose: g,
-                    "aria-label": E.intl.string(E.t.NQkK4l),
-                    title: E.intl.string(E.t.NQkK4l),
+                    onClose: S,
+                    "aria-label": f.intl.string(f.t.NQkK4l),
+                    title: f.intl.string(f.t.NQkK4l),
                     actionBarInput: (0, i.jsx)(s.S, {
-                        checked: h,
-                        onChange: () => I(!h),
-                        label: E.intl.string(E.t["5E9SB9"]),
+                        checked: p,
+                        onChange: () => m(!p),
+                        label: f.intl.string((0, u.dU)(f.t["5E9SB9"], A.default["2gSvVx"])),
                         labelType: "secondary",
                     }),
                     actions: [
-                        { variant: "secondary", text: E.intl.string(E.t["Ibf5/h"]), onClick: g },
+                        { variant: "secondary", text: f.intl.string(f.t["Ibf5/h"]), onClick: S },
                         {
                             variant: "primary",
-                            text: E.intl.string(E.t["/wlDqi"]),
+                            text: f.intl.string(f.t["/wlDqi"]),
                             onClick: async function () {
-                                (c.default.track(_.HAw.ACTIVITY_ENABLE_HARDWARE_ACCELERATION, { application_id: t }),
-                                    u.Ay.setEnableHardwareAcceleration(!0),
-                                    await g());
+                                (c.default.track(E.HAw.ACTIVITY_ENABLE_HARDWARE_ACCELERATION, { application_id: t }),
+                                    _.Ay.setEnableHardwareAcceleration(!0),
+                                    await S());
                             },
                         },
                     ],
                     children: (0, i.jsx)(l.E, {
                         variant: "body-md/normal",
-                        children: E.intl.format(E.t.B9eiaK, { applicationName: m }),
+                        children: f.intl.format(f.t.B9eiaK, { applicationName: T }),
                     }),
                 })
             );

@@ -3,19 +3,19 @@ var i = n(721207),
     o = n(655972),
     a = n.n(o),
     s = n(830845),
-    c = n(258635),
-    l = n(542113),
+    l = n(258635),
+    c = n(542113),
     u = n(353719),
     h = n.n(u);
 (n(53635), n(725664), n(833871));
 var f = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : void 0 !== n.g ? n.g : {},
-    d =
+    p =
         r.createContext ||
         function (t, e) {
             var n,
                 o,
                 s = "__create-react-context-" + (f.__global_unique_id__ = (f.__global_unique_id__ || 0) + 1) + "__",
-                c = (function (t) {
+                l = (function (t) {
                     function n() {
                         for (var e, n, i, r = arguments.length, o = Array(r), a = 0; a < r; a++) o[a] = arguments[a];
                         return (
@@ -67,8 +67,8 @@ var f = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : vo
                         n
                     );
                 })(r.Component);
-            (((n = {})[s] = a().object.isRequired), (c.childContextTypes = n));
-            var l = (function (e) {
+            (((n = {})[s] = a().object.isRequired), (l.childContextTypes = n));
+            var c = (function (e) {
                 function n() {
                     for (var t, n = arguments.length, i = Array(n), r = 0; r < n; r++) i[r] = arguments[r];
                     return (
@@ -105,15 +105,15 @@ var f = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : vo
                     n
                 );
             })(r.Component);
-            return (((o = {})[s] = a().object), (l.contextTypes = o), { Provider: c, Consumer: l });
+            return (((o = {})[s] = a().object), (c.contextTypes = o), { Provider: l, Consumer: c });
         },
-    p = function (t) {
-        var e = d();
+    d = function (t) {
+        var e = p();
         return ((e.displayName = t), e);
     },
-    g = p("Router-History"),
-    m = p("Router"),
-    _ = (function (t) {
+    g = d("Router-History"),
+    m = d("Router"),
+    v = (function (t) {
         function e(e) {
             var n;
             return (
@@ -164,7 +164,7 @@ var f = "u" > typeof globalThis ? globalThis : "u" > typeof window ? window : vo
         );
     })(r.Component);
 r.Component;
-var v = (function (t) {
+var y = (function (t) {
         function e() {
             return t.apply(this, arguments) || this;
         }
@@ -186,24 +186,24 @@ var v = (function (t) {
             e
         );
     })(r.Component),
-    y = {},
-    w = 0;
-function b(t, e) {
+    b = {},
+    x = 0;
+function w(t, e) {
     return (
         void 0 === t && (t = "/"),
         void 0 === e && (e = {}),
         "/" === t
             ? t
             : (function (t) {
-                  if (y[t]) return y[t];
+                  if (b[t]) return b[t];
                   var e = h().compile(t);
-                  return (w < 1e4 && ((y[t] = e), w++), e);
+                  return (x < 1e4 && ((b[t] = e), x++), e);
               })(t)(e, { pretty: !0 })
     );
 }
-var x = {},
+var _ = {},
     E = 0;
-function T(t, e) {
+function S(t, e) {
     (void 0 === e && (e = {}), ("string" == typeof e || Array.isArray(e)) && (e = { path: e }));
     var n = e,
         i = n.path,
@@ -211,39 +211,39 @@ function T(t, e) {
         o = void 0 !== r && r,
         a = n.strict,
         s = void 0 !== a && a,
-        c = n.sensitive,
-        l = void 0 !== c && c;
+        l = n.sensitive,
+        c = void 0 !== l && l;
     return [].concat(i).reduce(function (e, n) {
         if (!n && "" !== n) return null;
         if (e) return e;
         var i = (function (t, e) {
                 var n = "" + e.end + e.strict + e.sensitive,
-                    i = x[n] || (x[n] = {});
+                    i = _[n] || (_[n] = {});
                 if (i[t]) return i[t];
                 var r = [],
                     o = { regexp: h()(t, r, e), keys: r };
                 return (E < 1e4 && ((i[t] = o), E++), o);
-            })(n, { end: o, strict: s, sensitive: l }),
+            })(n, { end: o, strict: s, sensitive: c }),
             r = i.regexp,
             a = i.keys,
-            c = r.exec(t);
-        if (!c) return null;
-        var u = c[0],
-            f = c.slice(1),
-            d = t === u;
-        return o && !d
+            l = r.exec(t);
+        if (!l) return null;
+        var u = l[0],
+            f = l.slice(1),
+            p = t === u;
+        return o && !p
             ? null
             : {
                   path: n,
                   url: "/" === n && "" === u ? "/" : u,
-                  isExact: d,
+                  isExact: p,
                   params: a.reduce(function (t, e, n) {
                       return ((t[e.name] = f[n]), t);
                   }, {}),
               };
     }, null);
 }
-var A = (function (t) {
+var C = (function (t) {
     function e() {
         return t.apply(this, arguments) || this;
     }
@@ -252,11 +252,11 @@ var A = (function (t) {
         (e.prototype.render = function () {
             var t = this;
             return r.createElement(m.Consumer, null, function (e) {
-                e || (0, c.A)(!1);
+                e || (0, l.A)(!1);
                 var n,
                     i = t.props.location || e.location,
-                    o = t.props.computedMatch ? t.props.computedMatch : t.props.path ? T(i.pathname, t.props) : e.match,
-                    a = (0, l.A)({}, e, { location: i, match: o }),
+                    o = t.props.computedMatch ? t.props.computedMatch : t.props.path ? S(i.pathname, t.props) : e.match,
+                    a = (0, c.A)({}, e, { location: i, match: o }),
                     s = t.props,
                     u = s.children,
                     h = s.component,
@@ -287,7 +287,7 @@ var A = (function (t) {
     );
 })(r.Component);
 r.Component;
-var S = (function (t) {
+var T = (function (t) {
         function e() {
             return t.apply(this, arguments) || this;
         }
@@ -296,7 +296,7 @@ var S = (function (t) {
             (e.prototype.render = function () {
                 var t = this;
                 return r.createElement(m.Consumer, null, function (e) {
-                    e || (0, c.A)(!1);
+                    e || (0, l.A)(!1);
                     var n,
                         i,
                         o = t.props.location || e.location;
@@ -305,7 +305,7 @@ var S = (function (t) {
                             if (null == i && r.isValidElement(t)) {
                                 n = t;
                                 var a = t.props.path || t.props.from;
-                                i = a ? T(o.pathname, (0, l.A)({}, t.props, { path: a })) : e.match;
+                                i = a ? S(o.pathname, (0, c.A)({}, t.props, { path: a })) : e.match;
                             }
                         }),
                         i ? r.cloneElement(n, { location: o, computedMatch: i }) : null
@@ -315,62 +315,62 @@ var S = (function (t) {
             e
         );
     })(r.Component),
-    P = r.useContext;
-function R() {
-    return P(m).location;
+    R = r.useContext;
+function A() {
+    return R(m).location;
 }
 n.d(
     e,
     {},
     {
-        B6: T,
-        Ix: _,
+        B6: S,
+        Ix: v,
         W5: function (t) {
-            var e = R(),
-                n = P(m).match;
-            return t ? T(e.pathname, t) : n;
+            var e = A(),
+                n = R(m).match;
+            return t ? S(e.pathname, t) : n;
         },
         W6: function () {
-            return P(g);
+            return R(g);
         },
         XZ: m,
-        dO: S,
+        dO: T,
         g: function () {
-            var t = P(m).match;
+            var t = R(m).match;
             return t ? t.params : {};
         },
-        qh: A,
+        qh: C,
         rd: function (t) {
             var e = t.computedMatch,
                 n = t.to,
                 i = t.push,
                 o = void 0 !== i && i;
             return r.createElement(m.Consumer, null, function (t) {
-                t || (0, c.A)(!1);
+                t || (0, l.A)(!1);
                 var i = t.history,
                     a = t.staticContext,
                     u = o ? i.push : i.replace,
                     h = (0, s.yJ)(
                         e
                             ? "string" == typeof n
-                                ? b(n, e.params)
-                                : (0, l.A)({}, n, { pathname: b(n.pathname, e.params) })
+                                ? w(n, e.params)
+                                : (0, c.A)({}, n, { pathname: w(n.pathname, e.params) })
                             : n,
                     );
                 return a
                     ? (u(h), null)
-                    : r.createElement(v, {
+                    : r.createElement(y, {
                           onMount: function () {
                               u(h);
                           },
                           onUpdate: function (t, e) {
                               var n = (0, s.yJ)(e.to);
-                              (0, s.Fu)(n, (0, l.A)({}, h, { key: n.key })) || u(h);
+                              (0, s.Fu)(n, (0, c.A)({}, h, { key: n.key })) || u(h);
                           },
                           to: n,
                       });
             });
         },
-        zy: R,
+        zy: A,
     },
 );

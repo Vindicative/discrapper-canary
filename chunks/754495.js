@@ -6,7 +6,7 @@ var i = e(855986),
     s = e(20805),
     o = e(287809),
     c = e(301736),
-    u = e(792996);
+    u = e(146587);
 function d(t) {
     return (0, s.zD)(t)
         ? u.intl.string(u.t["4f8iut"])
@@ -24,8 +24,8 @@ e.d(
         s: function (t) {
             let { user: n, entry: u, display: A, onAction: x } = t,
                 m = (0, c.A)(),
-                f = (0, i.bG)([o.default], () => o.default.getCurrentUser());
-            return n.id === f?.id && "recent" === A && (0, s.$R)(u)
+                g = (0, i.bG)([o.default], () => o.default.getCurrentUser());
+            return n.id === g?.id && "recent" === A && (0, s.$R)(u)
                 ? (0, l.jsx)(r.Dr, {
                       id: "delete-entry-history",
                       label: d(u),

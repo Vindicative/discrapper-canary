@@ -6,19 +6,19 @@ var r = n(824120),
     l = n(118751),
     o = n(821956),
     d = n(776231),
-    c = n(723702),
-    u = n(661191),
+    u = n(723702),
+    c = n(661191),
     _ = n(652215);
 n(190460);
 var E = n(532406);
-let A = /^data:/,
-    f = (i = n(9320).A).DEFAULT_AVATARS,
-    h = i.DEFAULT_AVATARS_SMALL ?? f,
+let f = /^data:/,
+    A = (i = n(9320).A).DEFAULT_AVATARS,
+    h = i.DEFAULT_AVATARS_SMALL ?? A,
     I = i.DEFAULT_AVATARS_SMALL_MAX_SIZE ?? 0,
     p = i.DEFAULT_PROVISIONAL_AVATARS;
 i.DEFAULT_GROUP_DM_AVATARS;
 let m = i.canUseWebp(),
-    g = (0, c.m0)();
+    g = (0, u.m0)();
 function T(e) {
     let t,
         {
@@ -28,28 +28,28 @@ function T(e) {
             hash: a,
             size: l,
             lossless: o = !1,
-            canAnimate: c = !1,
-            keepAspectRatio: u,
+            canAnimate: u = !1,
+            keepAspectRatio: c,
             format: _ = null,
             canWebP: E = m,
         } = e;
     if (null == r || null == a) return;
-    let A = _ ?? (c && V(a) ? Y(E) : "jpg");
-    c && H(a) && (A = "mp4");
-    let f = window.GLOBAL_ENV.CDN_HOST;
+    let f = _ ?? (u && V(a) ? Y(E) : "jpg");
+    u && H(a) && (f = "mp4");
+    let A = window.GLOBAL_ENV.CDN_HOST;
     if (
-        (null != f
-            ? ("jpg" === A && (A = E ? "webp" : "png"), (t = `https://${f}/${i}/${r}/${a}.${A}`))
-            : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + n(r, a, A)),
-        "mp4" === A)
+        (null != A
+            ? ("jpg" === f && (f = E ? "webp" : "png"), (t = `https://${A}/${i}/${r}/${a}.${f}`))
+            : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + n(r, a, f)),
+        "mp4" === f)
     )
         return t;
     let h = {};
     return (
         null != l && (h.size = (0, d.kr)(l * (0, d.mZ)())),
-        null != u && (h.keep_aspect_ratio = u),
+        null != c && (h.keep_aspect_ratio = c),
         o && (h.quality = "lossless"),
-        "webp" === A && c && V(a) && (h.animated = !0),
+        "webp" === f && u && V(a) && (h.animated = !0),
         t + `?${s.As(h)}`
     );
 }
@@ -58,16 +58,16 @@ function S(e) {
         s = m ? "webp" : "png",
         l = m ? "webp" : "gif",
         o = a ? "png" : i ? l : s,
-        c = m && i ? "&animated=true" : "",
-        u = `size=${(0, d.kr)(r * (0, d.mZ)(), g)}`,
+        u = m && i ? "&animated=true" : "",
+        c = `size=${(0, d.kr)(r * (0, d.mZ)(), g)}`,
         E = !1;
     try {
         let { getForceSdrEmojisStickersConfig: e } = n(796272);
         E = e({ location: "getEmojiURL" }).enabled;
     } catch {}
-    let A = E ? "&force_sdr=true" : "";
+    let f = E ? "&force_sdr=true" : "";
     if (null != window.GLOBAL_ENV.CDN_HOST)
-        return `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/emojis/${t}.${o}?${u}${c}${A}`;
+        return `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/emojis/${t}.${o}?${c}${u}${f}`;
     {
         let e = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.EMOJI(t, o);
         return E ? `${e}?force_sdr=true` : e;
@@ -76,7 +76,7 @@ function S(e) {
 function N(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = arguments.length > 3 ? arguments[3] : void 0,
-        r = n ? p : !n && null != i && i <= I ? h : f;
+        r = n ? p : !n && null != i && i <= I ? h : A;
     if (null == e && null == t) return r[0];
     let s = (0, l.cG)(t, 0);
     return s > 0 ? r[s % 5] : null != e ? r[a()(e).shiftRight(22).mod(r.length).toJSNumber()] : r[0];
@@ -90,7 +90,7 @@ function C(e) {
     if (a) {
         let e = null != n ? i.BOT_AVATARS[n] : void 0;
         if (e) return e;
-        if (null == n && "0000" === r) return f[0];
+        if (null == n && "0000" === r) return A[0];
     }
     return T({
         endpoint: _.Rsh.AVATAR,
@@ -113,20 +113,20 @@ function O(e) {
 function R(e) {
     let t,
         { guildId: n, userId: i, avatar: r, canAnimate: a = !1, size: l = 128, canWebP: o = m } = e,
-        c = a && V(r) ? Y(o) : "jpg",
-        { CDN_HOST: u } = window.GLOBAL_ENV;
-    null != u
-        ? ("jpg" === c && (c = o ? "webp" : "png"), (t = `https://${u}${_.Rsh.GUILD_MEMBER_AVATAR(n, i, r, c)}`))
-        : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.GUILD_MEMBER_AVATAR(n, i, r, c));
+        u = a && V(r) ? Y(o) : "jpg",
+        { CDN_HOST: c } = window.GLOBAL_ENV;
+    null != c
+        ? ("jpg" === u && (u = o ? "webp" : "png"), (t = `https://${c}${_.Rsh.GUILD_MEMBER_AVATAR(n, i, r, u)}`))
+        : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.GUILD_MEMBER_AVATAR(n, i, r, u));
     let E = { size: (0, d.kr)(l * (0, d.mZ)()) };
-    return ("webp" === c && a && V(r) && (E.animated = !0), (t += `?${s.As(E)}`));
+    return ("webp" === u && a && V(r) && (E.animated = !0), (t += `?${s.As(E)}`));
 }
-function L(e) {
+function y(e) {
     let { userId: t, avatar: n, guildId: i } = e,
         r = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return null == n ? null : R({ userId: t, avatar: n, guildId: i, canAnimate: r });
 }
-function y(e) {
+function L(e) {
     let t,
         { id: n, banner: i, canAnimate: r, size: a } = e;
     if (null == i) return;
@@ -136,10 +136,10 @@ function y(e) {
         null != l
             ? `https://${l}/banners/${n}/${i}.${o}`
             : location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.USER_BANNER(n, i, o);
-    let c = { size: (0, d.kr)(a * (0, d.mZ)()) };
-    return ("webp" === o && r && V(i) && (c.animated = !0), (t += `?${s.As(c)}`));
+    let u = { size: (0, d.kr)(a * (0, d.mZ)()) };
+    return ("webp" === o && r && V(i) && (u.animated = !0), (t += `?${s.As(u)}`));
 }
-function D(e) {
+function b(e) {
     let { avatarDecoration: t, size: i = 70, canAnimate: r = !1 } = e;
     if (null == t || (0, o.bS)(t)) return null;
     try {
@@ -153,24 +153,24 @@ function D(e) {
     let a = t.asset;
     if (null == a) return null;
     let { CDN_HOST: s, API_ENDPOINT: l } = window.GLOBAL_ENV,
-        c = _.Rsh.AVATAR_DECORATION_PRESETS(a),
-        u = new URL(null != s ? `https://${s}${c}` : `${location.protocol}${l}${c}`);
+        u = _.Rsh.AVATAR_DECORATION_PRESETS(a),
+        c = new URL(null != s ? `https://${s}${u}` : `${location.protocol}${l}${u}`);
     return (
-        u.searchParams.set("size", `${(0, d.kr)(i * (0, d.mZ)(), g)}`),
-        u.searchParams.set("passthrough", `${r}`),
-        u.toString()
+        c.searchParams.set("size", `${(0, d.kr)(i * (0, d.mZ)(), g)}`),
+        c.searchParams.set("passthrough", `${r}`),
+        c.toString()
     );
 }
-function b(e) {
+function D(e) {
     let t,
         { id: n, guildId: i, banner: r, canAnimate: a, size: l } = e;
     if (null == r || null == i) return;
     let o = window.GLOBAL_ENV.CDN_HOST,
-        c = a && V(r) ? Y(m) : "png",
-        u = _.Rsh.GUILD_MEMBER_BANNER(i, n, r, c);
-    t = null != o ? `https://${o}${u}` : location.protocol + window.GLOBAL_ENV.API_ENDPOINT + u;
+        u = a && V(r) ? Y(m) : "png",
+        c = _.Rsh.GUILD_MEMBER_BANNER(i, n, r, u);
+    t = null != o ? `https://${o}${c}` : location.protocol + window.GLOBAL_ENV.API_ENDPOINT + c;
     let E = { size: (0, d.kr)(l * (0, d.mZ)()) };
-    return ("webp" === c && a && V(r) && (E.animated = !0), (t += `?${s.As(E)}`));
+    return ("webp" === u && a && V(r) && (E.animated = !0), (t += `?${s.As(E)}`));
 }
 function v(e) {
     let { id: t, splash: n, size: i } = e;
@@ -191,14 +191,14 @@ function P(e) {
     let a = (0, d.kr)(360 * (0, d.mZ)()),
         l = m ? "webp" : "jpg",
         o = r && V(i) ? Y(m) : l,
-        c = window.GLOBAL_ENV.CDN_HOST;
+        u = window.GLOBAL_ENV.CDN_HOST;
     t =
-        null != c
-            ? `https://${c}/banners/${n}/${i}.${o}`
+        null != u
+            ? `https://${u}/banners/${n}/${i}.${o}`
             : location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.GUILD_BANNER(n, i, o);
-    let u = { size: a };
+    let c = { size: a };
     return (
-        "jpg" === o && (u.quality = "lossless"), "webp" === o && r && V(i) && (u.animated = !0), (t += `?${s.As(u)}`)
+        "jpg" === o && (c.quality = "lossless"), "webp" === o && r && V(i) && (c.animated = !0), (t += `?${s.As(c)}`)
     );
 }
 function M(e) {
@@ -324,7 +324,7 @@ function B(e) {
               canAnimate: !1,
               size: a,
               canWebP: !1,
-          }) ?? i.DEFAULT_GROUP_DM_AVATARS[u.default.extractTimestamp(t) % i.DEFAULT_GROUP_DM_AVATARS.length]);
+          }) ?? i.DEFAULT_GROUP_DM_AVATARS[c.default.extractTimestamp(t) % i.DEFAULT_GROUP_DM_AVATARS.length]);
 }
 function V(e) {
     return null != e && e.startsWith("a_");
@@ -336,7 +336,7 @@ function j(e) {
     return "number" == typeof e ? e : { uri: e ?? void 0 };
 }
 function W(e) {
-    return null != e && A.test(e);
+    return null != e && f.test(e);
 }
 function Y(e) {
     return e ? "webp" : "gif";
@@ -349,16 +349,16 @@ n.d(
         Ay: {
             getUserAvatarURL: O,
             getDefaultAvatarURL: N,
-            getGuildMemberAvatarURL: L,
+            getGuildMemberAvatarURL: y,
             getGuildMemberAvatarURLSimple: R,
             getGuildMemberAvatarSource: function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-                    i = L(e, n);
+                    i = y(e, n);
                 return null != i ? j(i) : t.getAvatarSource(e.guildId, n);
             },
-            getGuildMemberBannerURL: b,
-            getUserBannerURL: y,
-            getAvatarDecorationURL: D,
+            getGuildMemberBannerURL: D,
+            getUserBannerURL: L,
+            getAvatarDecorationURL: b,
             hasAnimatedGuildIcon: function (e) {
                 return V(e?.icon);
             },
@@ -422,7 +422,7 @@ n.d(
             makeSource: j,
             getAnimatableSourceWithFallback(e, t) {
                 let n = t(e);
-                if (!(0, c.m0)() || !e || "number" == typeof n) return n;
+                if (!(0, u.m0)() || !e || "number" == typeof n) return n;
                 {
                     let e = t(!1);
                     return "number" != typeof e && e.uri === n.uri ? e : [n, { ...e, isForceCached: !0 }];
@@ -430,14 +430,14 @@ n.d(
             },
         },
         Bo: F,
-        F_: D,
+        F_: b,
         QB: m,
         V0: W,
         VI: V,
         _O: S,
-        aq: A,
+        aq: f,
         ku: O,
-        ns: b,
+        ns: D,
         o4: function (e) {
             return (
                 null != e &&
@@ -454,8 +454,8 @@ n.d(
         },
         q6: H,
         s7: R,
-        vI: f,
-        xT: L,
-        z: y,
+        vI: A,
+        xT: y,
+        z: L,
     },
 );

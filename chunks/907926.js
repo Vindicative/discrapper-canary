@@ -5,12 +5,12 @@ var i = n(611599),
     l = n(624694),
     o = n(929921),
     d = n(616356),
-    c = n(71393),
-    u = n(988468),
-    _ = n(753181),
+    u = n(71393),
+    c = n(24898),
+    _ = n(86596),
     E = n(287809),
-    A = n(927813),
-    f = n(258585),
+    f = n(927813),
+    A = n(258585),
     h = n(652896),
     I = n(476697),
     p = n(753070);
@@ -23,51 +23,51 @@ class T extends s.A {
         let e = d.A.getCurrentUserActiveStream();
         if (null == e) return;
         let t = _.A.getRTCConnection((0, h._z)(e)),
-            n = u.Ay.getGoLiveSource();
+            n = c.Ay.getGoLiveSource();
         if (null == t || null == n || !t.hasActiveRemoteWants()) return;
         let i = o.A.getState();
         if (i.preset !== p.jQ.PRESET_AUTO) return;
         if (d.A.getStreamerActiveStreamMetadata()?.id != null)
             return void m.info("Skipping auto quality checker for game stream.");
         let s = l.A.getAccumulatedPerformanceStats(t.getMediaEngineConnectionId(), e.ownerId, "long"),
-            f = (t.analyticsContext.getDuration() ?? 30) >= 30 * A.A.Millis.SECOND ? 30 : 15;
-        if (null == s || s.numDatapoints < f) return;
+            A = (t.analyticsContext.getDuration() ?? 30) >= 30 * f.A.Millis.SECOND ? 30 : 15;
+        if (null == s || s.numDatapoints < A) return;
         let T = E.default.getCurrentUser(),
-            S = c.A.getGuild(e.guildId),
+            S = u.A.getGuild(e.guildId),
             [N, C] = (0, I.Ay)(p.jQ.PRESET_DOCUMENTS, T, S?.premiumTier) ?? [p.on.RESOLUTION_SOURCE, p.kn.FPS_5],
             [O, R] = (0, I.Ay)(p.jQ.PRESET_VIDEO, T, S?.premiumTier, e.guildId) ?? [p.on.RESOLUTION_720, p.kn.FPS_30],
-            L = null;
+            y = null;
         if (
             (s.entropy < 10 && (i.resolution !== N || i.fps !== C)
                 ? (m.info("Low entropy average, switching to screenshare preset."),
-                  (L = {
+                  (y = {
                       qualityOptions: { preset: p.jQ.PRESET_AUTO, resolution: N, frameRate: C },
                       context: r.x.STREAM,
                   }))
                 : s.entropy > 20 &&
                   (i.resolution !== O || i.fps !== R) &&
                   (m.info("High entropy average, switching to video preset."),
-                  (L = {
+                  (y = {
                       qualityOptions: { preset: p.jQ.PRESET_AUTO, resolution: O, frameRate: R },
                       context: r.x.STREAM,
                   })),
-            null != L)
+            null != y)
         ) {
             if (null != n.desktopSource)
-                L.desktopSettings = { sourceId: n.desktopSource.id, sound: i.soundshareEnabled };
+                y.desktopSettings = { sourceId: n.desktopSource.id, sound: i.soundshareEnabled };
             else {
                 if (null == n.cameraSource) return;
-                L.cameraSettings = {
+                y.cameraSettings = {
                     videoDeviceGuid: n.cameraSource.videoDeviceGuid,
                     audioDeviceGuid: n.cameraSource.audioDeviceGuid,
                     sound: i.soundshareEnabled,
                 };
             }
-            (t.autoQualityChange(), a.default.setGoLiveSource(L));
+            (t.autoQualityChange(), a.default.setGoLiveSource(y));
         }
     }
     handlePostConnectionOpen() {
-        (0, f.pn)();
+        (0, A.pn)();
     }
 }
 let S = new T();

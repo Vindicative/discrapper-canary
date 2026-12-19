@@ -1,64 +1,64 @@
-var l = t(477900),
-    s = t(582128),
-    a = t(503698),
-    i = t.n(a),
-    r = t(317097),
-    o = t(36075),
-    u = t(939249),
-    c = t(232042),
-    d = t(209599);
-t.d(
-    n,
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(317097),
+    o = n(36075),
+    d = n(939249),
+    u = n(232042),
+    c = n(209599);
+n.d(
+    t,
     {},
     {
         A: function (e) {
             let {
-                    ref: n,
-                    children: t,
+                    ref: t,
+                    children: n,
                     className: a,
-                    color: m,
-                    roleColors: x,
-                    iconType: h,
-                    onMouseEnter: p,
-                    onMouseLeave: j,
-                    ...g
+                    color: _,
+                    roleColors: E,
+                    iconType: f,
+                    onMouseEnter: A,
+                    onMouseLeave: h,
+                    ...I
                 } = e,
-                [f, v] = s.useState(!1),
-                { gradientStyle: N, gradientClassname: I } = (0, o.v5)({
-                    colorStrings: x ?? null,
+                [p, m] = r.useState(!1),
+                { gradientStyle: g, gradientClassname: T } = (0, o.v5)({
+                    colorStrings: E ?? null,
                     roleStyle: "username",
-                    animateGradient: f,
+                    animateGradient: p,
                 }),
-                b = s.useCallback(
+                S = r.useCallback(
                     (e) => {
-                        (v(!0), p?.(e));
+                        (m(!0), A?.(e));
                     },
-                    [v, p],
+                    [m, A],
                 ),
-                E = s.useCallback(
+                N = r.useCallback(
                     (e) => {
-                        (v(!1), j?.(e));
+                        (m(!1), h?.(e));
                     },
-                    [v, j],
+                    [m, h],
                 ),
-                A = {};
+                C = {};
             return (
-                null != m && (A = { color: (0, r.Hl)(m), backgroundColor: f ? (0, r.gq)(m, 0.3) : (0, r.gq)(m, 0.1) }),
-                (0, l.jsx)(u.D, {
-                    ...g,
-                    innerRef: n,
+                null != _ && (C = { color: (0, l.Hl)(_), backgroundColor: p ? (0, l.gq)(_, 0.3) : (0, l.gq)(_, 0.1) }),
+                (0, i.jsx)(d.D, {
+                    ...I,
+                    innerRef: t,
                     tag: "span",
-                    className: i()(a, { [d.i]: !0, interactive: g.onClick }),
-                    onMouseEnter: b,
-                    onMouseLeave: E,
-                    style: A,
-                    tabIndex: null != g.onClick ? 0 : -1,
+                    className: s()(a, { [c.i]: !0, interactive: I.onClick }),
+                    onMouseEnter: S,
+                    onMouseLeave: N,
+                    style: C,
+                    tabIndex: null != I.onClick ? 0 : -1,
                     children:
-                        null != h
-                            ? (0, l.jsx)(c.A, { iconType: h, children: t })
-                            : null != x
-                              ? (0, l.jsx)("span", { style: { ...N }, className: I, children: t })
-                              : t,
+                        null != f
+                            ? (0, i.jsx)(u.A, { iconType: f, children: n })
+                            : null != E
+                              ? (0, i.jsx)("span", { style: { ...g }, className: T, children: n })
+                              : n,
                 })
             );
         },

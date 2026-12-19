@@ -5,7 +5,7 @@ var i,
 e(582128);
 var c = e(834730),
     s = e(695366),
-    S = e(792996);
+    S = e(146587);
 function A(t, r) {
     return (0, n.jsxs)(
         c.E,
@@ -410,7 +410,7 @@ function T(t, r, i) {
                     onClick: () => {
                         {
                             let { openUserSettings: t } = e(766075);
-                            t(l.X.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
+                            t(l.WebUserSettings.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
                         }
                     },
                 };

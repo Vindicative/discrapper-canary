@@ -1,82 +1,141 @@
+t(321073);
 var l = t(477900),
-    i = t(582128),
-    a = t(503698),
-    r = t.n(a),
-    s = t(123292),
-    o = t(688810),
-    u = t(183555),
-    c = t(100663),
-    d = t(501925),
-    f = t(900179),
-    A = t(792996),
-    S = t(975316);
-let h = i.memo(function (e) {
+    a = t(582128),
+    r = t(503698),
+    i = t.n(r),
+    s = t(621466),
+    o = t(123292),
+    u = t(770178),
+    c = t(688810),
+    d = t(183555),
+    S = t(100663),
+    f = t(501925),
+    A = t(900179),
+    T = t(146587),
+    h = t(975316);
+let m = a.memo(function (e) {
     let {
             userId: n,
             userBio: t,
-            onClose: a,
-            animateOnHoverOrFocusOnly: h = !1,
-            isHoveringOrFocusing: T = !1,
-            hidePersonalInformation: m = !1,
-            hideRestrictedProfile: g = !1,
-            viewFullBioDisabled: x = !1,
+            onClose: r,
+            animateOnHoverOrFocusOnly: m = !1,
+            isHoveringOrFocusing: x = !1,
+            hidePersonalInformation: p = !1,
+            hideRestrictedProfile: R = !1,
+            viewFullBioDisabled: g = !1,
         } = e,
-        { context: E } = (0, u.NJ)(),
-        { analyticsLocations: p } = (0, o.Ay)(),
-        [R, C] = i.useState(!1),
-        [y, v] = i.useState(!1),
-        j = i.useRef(null);
-    if (m || null == t || "" === t) return null;
-    let P = R || y;
-    return (0, l.jsxs)(f.A, {
-        heading: A.intl.string(A.t.ZzAR2Y),
+        { context: E } = (0, d.NJ)(),
+        { analyticsLocations: C } = (0, c.Ay)(),
+        [j, y] = a.useState(!1),
+        [N, b] = a.useState(null),
+        v = a.useRef(null),
+        P = a.useRef(null),
+        I = a.useRef(null),
+        _ = a.useCallback((e) => {
+            let n = e.style.maxHeight,
+                { scrollTop: t } = e;
+            e.style.maxHeight = "";
+            let l =
+                    e.getBoundingClientRect().height > 57.75
+                        ? (function (e) {
+                              let n = [],
+                                  t = e.ownerDocument.createRange(),
+                                  l = e.ownerDocument.createTreeWalker(
+                                      e,
+                                      NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+                                  );
+                              for (let e = l.nextNode(); null != e; e = l.nextNode())
+                                  e.nodeType === Node.TEXT_NODE
+                                      ? (t.selectNodeContents(e), n.push(...Array.from(t.getClientRects())))
+                                      : (0, s.vq)(e, HTMLImageElement) && n.push(e.getBoundingClientRect());
+                              n.sort((e, n) => e.top - n.top);
+                              let a = 0,
+                                  r = -1 / 0;
+                              for (let t of n)
+                                  if (0 !== t.height) {
+                                      if (t.top < r - 1) {
+                                          r = Math.max(r, t.bottom);
+                                          continue;
+                                      }
+                                      if (3 === a) return t.top - e.getBoundingClientRect().top + e.scrollTop;
+                                      (a++, (r = t.bottom));
+                                  }
+                              return null;
+                          })(e)
+                        : null,
+                a = null == l && e.scrollHeight - e.clientHeight > 1;
+            ((e.style.maxHeight = n), (e.scrollTop = t), b(l), y(a));
+        }, []),
+        U = a.useCallback((e) => {
+            v.current = e;
+            let n = e?.firstElementChild;
+            ((P.current = (0, s.vq)(n, HTMLElement) ? n : null), null == e && (I.current = null));
+        }, []),
+        L = a.useCallback(
+            (e) => {
+                let { width: n, height: t } = e.contentRect,
+                    l = I.current;
+                (null == l || l.width !== n || l.height !== t) &&
+                    null != v.current &&
+                    ((I.current = { width: n, height: t }), _(v.current));
+            },
+            [_],
+        ),
+        V = !p && null != t && "" !== t;
+    if (
+        ((0, u.g)(P, L, [V]),
+        a.useLayoutEffect(() => {
+            null != v.current && _(v.current);
+        }, [_, t, V]),
+        p || null == t || "" === t)
+    )
+        return null;
+    let M = j || null != N;
+    return (0, l.jsxs)(A.A, {
+        heading: T.intl.string(T.t.ZzAR2Y),
         hideHeading: !0,
         children: [
             (0, l.jsx)("div", {
-                ref: (e) => {
-                    ((j.current = e),
-                        null == e ||
-                            (C(!y && e.scrollHeight - e.clientHeight > 1),
-                            e.getBoundingClientRect().height > 57.75 && v(!0)));
-                },
-                className: r()(S.mA, y && S.Em, P && S.ps),
+                ref: U,
+                className: i()(h.mA, M && h.ps),
+                style: null != N ? { maxHeight: N } : void 0,
                 onBlur: function (e) {
-                    null == j.current ||
-                        j.current.contains(e.relatedTarget) ||
-                        (null == j.current.querySelector('[aria-expanded="true"][aria-controls]') &&
-                            (j.current.scrollTop = 0));
+                    null == v.current ||
+                        v.current.contains(e.relatedTarget) ||
+                        (null == v.current.querySelector('[aria-expanded="true"][aria-controls]') &&
+                            (v.current.scrollTop = 0));
                 },
-                children: (0, l.jsx)(d.A, {
+                children: (0, l.jsx)(f.A, {
                     userId: n,
                     guildId: E?.guildId,
                     userBio: t,
                     setLineClamp: !1,
                     textColor: "text-strong",
-                    animateOnHoverOrFocusOnly: h,
-                    isHoveringOrFocusing: T,
+                    animateOnHoverOrFocusOnly: m,
+                    isHoveringOrFocusing: x,
                 }),
             }),
-            P &&
+            M &&
                 (0, l.jsx)("div", {
-                    className: S.HV,
-                    children: (0, l.jsx)(s.Q, {
+                    className: h.HV,
+                    children: (0, l.jsx)(o.Q, {
                         textVariant: "body-xs/normal",
                         size: "sm",
                         variant: "secondary",
-                        text: A.intl.string(A.t.YDiPq8),
+                        text: T.intl.string(T.t.YDiPq8),
                         onClick: function () {
-                            (a?.(),
-                                (0, c.openUserProfileModal)({
+                            (r?.(),
+                                (0, S.openUserProfileModal)({
                                     ...E,
                                     userId: n,
-                                    hideRestrictedProfile: g,
-                                    sourceAnalyticsLocations: p,
+                                    hideRestrictedProfile: R,
+                                    sourceAnalyticsLocations: C,
                                 }));
                         },
-                        disabled: x,
+                        disabled: g,
                     }),
                 }),
         ],
     });
 });
-t.d(n, {}, { A: h });
+t.d(n, {}, { A: m });

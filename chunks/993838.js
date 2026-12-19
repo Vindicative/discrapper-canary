@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(46653),
     o = n(312006),
     d = n(571909),
-    c = n(366098),
-    u = n(652215);
+    u = n(366098),
+    c = n(652215);
 n.d(
     t,
     {},
@@ -20,7 +20,7 @@ n.d(
                     );
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
         E9: function (e, t) {
@@ -35,10 +35,8 @@ n.d(
         W0: function (e, t) {
             (0, r.mM)(async () => {
                 let { default: r } = await Promise.all([
-                    n.e(401425),
+                    n.e(684119),
                     n.e(370017),
-                    n.e(593600),
-                    n.e(710911),
                     n.e(258398),
                     n.e(858337),
                     n.e(820683),
@@ -59,13 +57,13 @@ n.d(
                     );
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
         j6: function (e) {
             let t = l.default.getId(),
-                n = (0, c.G1)(e),
-                i = (0, c.Gc)(e);
+                n = (0, u.G1)(e),
+                i = (0, u.Gc)(e);
             return !o.Ay.isModerator(t, e) && (n > 0 || i > 0);
         },
         jA: function (e, t) {
@@ -75,32 +73,19 @@ n.d(
             (0, r.mM)(
                 async () => {
                     let { default: t } = await Promise.all([
-                        n.e(142753),
-                        n.e(415695),
-                        n.e(589302),
-                        n.e(545666),
+                        n.e(646103),
                         n.e(730931),
-                        n.e(401425),
+                        n.e(684119),
                         n.e(370017),
-                        n.e(398384),
-                        n.e(454048),
-                        n.e(508702),
-                        n.e(188941),
-                        n.e(490028),
-                        n.e(990189),
-                        n.e(543039),
-                        n.e(44561),
-                        n.e(593600),
+                        n.e(447765),
                         n.e(268582),
-                        n.e(463095),
-                        n.e(710911),
                         n.e(161379),
                         n.e(232551),
                         n.e(258398),
                         n.e(858337),
+                        n.e(820683),
                         n.e(60086),
                         n.e(856753),
-                        n.e(820683),
                         n.e(897073),
                         n.e(643104),
                         n.e(847158),
@@ -113,7 +98,7 @@ n.d(
                     ]).then(n.bind(n, 128347));
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
     },

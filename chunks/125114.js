@@ -1,6 +1,6 @@
-var r = n(752266),
-    i = n(901112),
-    a = n(26279);
+var n = r(752266),
+    i = r(901112),
+    a = r(26279);
 function l(e) {
     let t = null != e ? e.billing_facet : null;
     return t?.order_signing_deferral_context ?? null;
@@ -8,11 +8,11 @@ function l(e) {
 function o(e) {
     return l(e)?.stripe_next_action_context ?? null;
 }
-function u(e) {
+function s(e) {
     let t = o(e)?.expires_at;
     return null != t ? new Date(t).getTime() : null;
 }
-class s extends Error {
+class u extends Error {
     name = "PaymentRedirectUrlMissing";
     constructor() {
         super("Payment redirect context has no redirect url");
@@ -32,21 +32,24 @@ class d extends Error {
 }
 function f(e) {
     let { redirect_url: t } = e;
-    if (null == t) throw new s();
+    if (null == t) throw new u();
     window.open(t);
 }
-n.d(
+r.d(
     t,
     {},
     {
         A9: function (e) {
-            let t = u(e);
+            let t = s(e);
             return null != t && Date.now() >= t;
         },
         DL: f,
         FU: function (e) {
-            let t = u(e);
+            let t = s(e);
             return null != t ? t + 12e4 : null;
+        },
+        pk: function (e) {
+            return l(e)?.stripe_3ds_context ?? null;
         },
         qn: function (e) {
             let t = l(e);
@@ -58,9 +61,9 @@ n.d(
         yi: o,
         yu: async function (e) {
             if (null == e) throw new c();
-            let { payment_redirect_context: t, stripe_3ds_context: n, stripe_next_action_context: a } = e;
+            let { payment_redirect_context: t, stripe_3ds_context: r, stripe_next_action_context: a } = e;
             if (null != t) return void f(t);
-            if (null != n) return void (await (0, r.$)(n, e.payment_gateway_merchant_account_id));
+            if (null != r) return void (await (0, n.$)(r, e.payment_gateway_merchant_account_id));
             if (null != a) return void (await (0, i.Z)(a, e.payment_gateway_merchant_account_id));
             throw new d();
         },

@@ -1,4 +1,4 @@
-n.d(t, { A: () => X });
+n.d(t, { A: () => z });
 var i = n(477900),
     r = n(582128),
     a = n(192308),
@@ -7,12 +7,12 @@ var i = n(477900),
 n(321073);
 var o = n(503698),
     d = n.n(o),
-    c = n(284009),
-    u = n.n(c),
+    u = n(284009),
+    c = n.n(u),
     _ = n(435558),
     E = n.n(_),
-    A = n(615300),
-    f = n(855986),
+    f = n(615300),
+    A = n(855986),
     h = n(628274),
     I = n(935462),
     p = n(534514),
@@ -21,13 +21,13 @@ var o = n(503698),
     T = n(707554),
     S = n(516521),
     N = n(939249),
-    C = n(426819),
+    C = n(179026),
     O = n(161388),
     R = n(775121),
-    L = n(775602),
-    y = n(400492),
-    D = n(188567),
-    b = n(652215),
+    y = n(775602),
+    L = n(400492),
+    b = n(203982),
+    D = n(652215),
     v = n(946990);
 function P() {
     return (0, i.jsxs)(
@@ -94,7 +94,7 @@ class M extends r.PureComponent {
                     ),
                     (0, i.jsx)(
                         "img",
-                        { alt: "", className: v.QP, src: n(850166), width: 85, height: 85 },
+                        { alt: "", className: v.QP, src: n(627785), width: 85, height: 85 },
                         "circle-outer",
                     ),
                     (0, i.jsx)(
@@ -131,7 +131,7 @@ class U extends r.PureComponent {
     state = { explosions: 0, visible: !1 };
     componentDidMount() {
         (this.setTimeout(() => {
-            (this.setState({ visible: !0 }), D._.dispatch(b.jej.SHAKE_APP, { duration: 2400 }));
+            (this.setState({ visible: !0 }), b._.dispatch(D.jej.SHAKE_APP, { duration: 2400 }));
         }, 1800),
             this.setTimeout(this.createExplosion, 1800));
     }
@@ -184,13 +184,13 @@ class U extends r.PureComponent {
     }
 }
 var w = n(650583),
-    G = n(792996),
+    G = n(146587),
     x = n(587762);
 let k = {
-    UP: E().throttle(() => (0, y.Ak)("ddr-up"), 100),
-    DOWN: E().throttle(() => (0, y.Ak)("ddr-down"), 100),
-    LEFT: E().throttle(() => (0, y.Ak)("ddr-left"), 100),
-    RIGHT: E().throttle(() => (0, y.Ak)("ddr-right"), 100),
+    UP: E().throttle(() => (0, L.Ak)("ddr-up"), 100),
+    DOWN: E().throttle(() => (0, L.Ak)("ddr-down"), 100),
+    LEFT: E().throttle(() => (0, L.Ak)("ddr-left"), 100),
+    RIGHT: E().throttle(() => (0, L.Ak)("ddr-right"), 100),
 };
 function F(e) {
     switch (e.key) {
@@ -206,7 +206,7 @@ function F(e) {
             return null;
     }
 }
-let B = [C.Q_.MESSAGE, C.Q_.NAVIGATION, C.Q_.VOICE_AND_VIDEO, C.Q_.CHAT, C.Q_.MISCELLANEOUS];
+let B = [C.Q_.MESSAGE, C.Q_.NAVIGATION, C.Q_.TABS, C.Q_.VOICE_AND_VIDEO, C.Q_.CHAT, C.Q_.MISCELLANEOUS];
 function V(e) {
     let { showBackdrop: t } = e;
     return (0, i.jsx)("div", { className: d()(x.tB, { [x.WU]: t }) });
@@ -222,8 +222,9 @@ function H() {
     return (0, i.jsx)("div", {
         className: x.Io,
         children: B.map((t) => {
-            let n = e[t],
-                r = (0, C.Gm)(t),
+            let n = e[t];
+            if (null == n) return null;
+            let r = (0, C.Gm)(t),
                 a = (0, C.zF)(t);
             return (0, i.jsxs)(
                 "div",
@@ -280,34 +281,34 @@ class j extends r.PureComponent {
         DOWN: !1,
         LEFT: !1,
         RIGHT: !1,
-        opacity: new A.A.Value(1),
-        scaleX: new A.A.Value(1),
-        scaleY: new A.A.Value(0),
+        opacity: new f.A.Value(1),
+        scaleX: new f.A.Value(1),
+        scaleY: new f.A.Value(0),
         animating: !1,
     };
     scrollerRef = r.createRef();
     lastInputedKeys = [];
     componentDidMount() {
         ((this.lastInputedKeys = []),
-            D._.subscribe(b.jej.SCROLL_PAGE_UP, this.scrollPageUp),
-            D._.subscribe(b.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
+            b._.subscribe(D.jej.SCROLL_PAGE_UP, this.scrollPageUp),
+            b._.subscribe(D.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
             window.addEventListener("keydown", this.handleKeyDown, { capture: !0 }),
             window.addEventListener("keyup", this.handleKeyUp, { capture: !0 }));
     }
     componentWillUnmount() {
-        (D._.unsubscribe(b.jej.SCROLL_PAGE_UP, this.scrollPageUp),
-            D._.unsubscribe(b.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
+        (b._.unsubscribe(D.jej.SCROLL_PAGE_UP, this.scrollPageUp),
+            b._.unsubscribe(D.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
             window.removeEventListener("keydown", this.handleKeyDown, { capture: !0 }),
             window.removeEventListener("keyup", this.handleKeyUp, { capture: !0 }));
     }
     scrollPageUp = () => {
         let e = this.scrollerRef.current;
-        (u()(null != e, "Scroller is pagedUp when not mounted"), e.scrollPageUp({ animate: !L.Ay.useReducedMotion }));
+        (c()(null != e, "Scroller is pagedUp when not mounted"), e.scrollPageUp({ animate: !y.Ay.useReducedMotion }));
     };
     scrollPageDown = () => {
         let e = this.scrollerRef.current;
-        (u()(null != e, "Scroller is pagedDown when not mounted"),
-            e.scrollPageDown({ animate: !L.Ay.useReducedMotion }));
+        (c()(null != e, "Scroller is pagedDown when not mounted"),
+            e.scrollPageDown({ animate: !y.Ay.useReducedMotion }));
     };
     arrowUp = (e) => {
         let { direction: t } = e;
@@ -322,8 +323,8 @@ class j extends r.PureComponent {
             this.state.opacity.setValue(1),
             this.state.scaleX.setValue(0.5),
             this.state.scaleY.setValue(1),
-            A.A.sequence([
-                A.A.timing(this.state.opacity, { toValue: 0, duration: 800, easing: A.A.Easing.cubic }),
+            f.A.sequence([
+                f.A.timing(this.state.opacity, { toValue: 0, duration: 800, easing: f.A.Easing.cubic }),
             ]).start(e));
     };
     toggleOpacity = () => {
@@ -340,11 +341,11 @@ class j extends r.PureComponent {
         if (
             (this.lastInputedKeys.push(e.keyCode),
             (this.lastInputedKeys = this.lastInputedKeys.slice(-5)),
-            this.lastInputedKeys[0] === b.Ks6.H &&
-                this.lastInputedKeys[1] === b.Ks6.H &&
-                this.lastInputedKeys[2] === b.Ks6.ARROW_RIGHT &&
-                this.lastInputedKeys[3] === b.Ks6.N &&
-                this.lastInputedKeys[4] === b.Ks6.K &&
+            this.lastInputedKeys[0] === D.Ks6.H &&
+                this.lastInputedKeys[1] === D.Ks6.H &&
+                this.lastInputedKeys[2] === D.Ks6.ARROW_RIGHT &&
+                this.lastInputedKeys[3] === D.Ks6.N &&
+                this.lastInputedKeys[4] === D.Ks6.K &&
                 this.props.activateRagingDemon(),
             this.props.keyboardModeEnabled)
         )
@@ -362,7 +363,7 @@ class j extends r.PureComponent {
     };
     render() {
         let { UP: e, DOWN: t, LEFT: n, RIGHT: r } = this.state;
-        return (0, i.jsxs)(A.A.div, {
+        return (0, i.jsxs)(f.A.div, {
             className: x.UV,
             style: this.getStyles(),
             children: [
@@ -395,7 +396,7 @@ class j extends r.PureComponent {
 function W(e) {
     let { isActive: t, arrow: n, className: a, children: s } = e,
         [l, o] = r.useState(t),
-        c = r.useCallback(() => {
+        u = r.useCallback(() => {
             (k[n](), o(!0));
         }, [n]);
     return (
@@ -405,17 +406,17 @@ function W(e) {
                 return () => clearTimeout(e);
             }
         }, [l]),
-        (0, i.jsx)(N.D, { onClick: c, className: d()(x.UE, a, { [x.vu]: t || l }), children: s })
+        (0, i.jsx)(N.D, { onClick: u, className: d()(x.UE, a, { [x.vu]: t || l }), children: s })
     );
 }
 function Y(e) {
     let { transitionState: t, onClose: n } = e,
         [a, s] = r.useState(!1),
         [l, o] = r.useState(!1),
-        c = r.useMemo(() => (__OVERLAY__ ? (0, O.y8)() : (0, C.Bx)()), []),
-        { keyboardModeEnabled: u, useReducedMotion: _ } = (0, f.cf)([L.Ay], () => ({
-            keyboardModeEnabled: L.Ay.keyboardModeEnabled,
-            useReducedMotion: L.Ay.useReducedMotion,
+        u = r.useMemo(() => (__OVERLAY__ ? (0, O.y8)() : (0, C.Bx)()), []),
+        { keyboardModeEnabled: c, useReducedMotion: _ } = (0, A.cf)([y.Ay], () => ({
+            keyboardModeEnabled: y.Ay.keyboardModeEnabled,
+            useReducedMotion: y.Ay.useReducedMotion,
         }));
     return (0, i.jsxs)(i.Fragment, {
         children: [
@@ -441,8 +442,8 @@ function Y(e) {
                         : (0, i.jsx)(
                               j,
                               {
-                                  content: c,
-                                  keyboardModeEnabled: u,
+                                  content: u,
+                                  keyboardModeEnabled: c,
                                   activateRagingDemon: function () {
                                       _ || (R.A.disable(), s(!0), o(!0));
                                   },
@@ -454,7 +455,7 @@ function Y(e) {
         ],
     });
 }
-var K = n(946974);
+var K = n(724593);
 class $ extends l.A {
     _initialize() {
         (s.h.subscribe("SHOW_KEYBOARD_SHORTCUTS", this.showKeyboardShortcuts),
@@ -471,4 +472,4 @@ class $ extends l.A {
         (0, a.Oo)(K.P);
     }
 }
-let X = new $();
+let z = new $();

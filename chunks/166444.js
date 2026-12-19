@@ -1,310 +1,315 @@
-var s = l(477900),
-    i = l(582128),
-    t = l(503698),
-    a = l.n(t);
-if (221552 == l.j) var r = l(837381);
-var u = l(855986);
-if (221552 == l.j) var c = l(3026);
-var o = l(97808),
-    d = l(778712),
-    A = l(866665);
-if (221552 == l.j) var E = l(834730);
-if (221552 == l.j) var f = l(559106);
-var N = l(25639),
-    m = l(186369),
-    h = l(148719),
-    b = l(47167),
-    _ = l(970812),
-    D = l(713654),
-    p = l(501803),
-    T = l(922301),
-    g = l(16371),
-    x = l(598104),
-    C = l(95035),
-    M = l(162199),
-    U = l(897898),
-    v = l(71393),
-    I = l(290863),
-    j = l(741961),
-    y = l(287809),
-    R = l(977997),
-    L = l(253400),
-    G = l(66933),
-    S = l(652215),
-    O = l(790782),
-    V = l(964306),
-    k = l(672812),
-    P = l(736541);
-let w = "body-md/medium",
-    H = {
-        SELECTED: k.J1,
-        CONNECTED: k.d4,
-        UNREAD_IMPORTANT: k.V2,
-        UNREAD_LESS_IMPORTANT: k.modeUnreadLessImportant,
-        MUTED: k.F4,
-        LOCKED: k.yg,
+var i = n(477900),
+    a = n(582128),
+    l = n(503698),
+    s = n.n(l),
+    r = n(837381),
+    u = n(855986),
+    o = n(3026),
+    c = n(97808),
+    d = n(778712),
+    g = n(866665),
+    h = n(834730),
+    f = n(559106),
+    m = n(25639),
+    A = n(186369),
+    x = n(148719),
+    N = n(47167),
+    E = n(970812),
+    D = n(713654),
+    S = n(501803),
+    v = n(922301),
+    b = n(16371),
+    y = n(598104),
+    T = n(95035),
+    p = n(648787),
+    M = n(431725),
+    C = n(753502),
+    j = n(71393),
+    R = n(290863),
+    w = n(741961),
+    _ = n(287809),
+    I = n(977997),
+    G = n(253400),
+    L = n(66933),
+    k = n(652215),
+    U = n(790782),
+    H = n(964306),
+    O = n(672812),
+    P = n(736541);
+let V = "body-md/medium",
+    B = {
+        SELECTED: O.J1,
+        CONNECTED: O.d4,
+        UNREAD_IMPORTANT: O.V2,
+        UNREAD_LESS_IMPORTANT: O.modeUnreadLessImportant,
+        MUTED: O.F4,
+        LOCKED: O.yg,
     };
-function K(e) {
+function F(e) {
     (e.preventDefault(), e.stopPropagation());
 }
-let F = L.Ay.getEnableHardwareAcceleration() ? o.Js : o.eu;
-function z(e) {
-    let { channel: n, size: l = d._3.SIZE_20, className: i } = e;
-    return (0, s.jsx)(x.A, { className: i, channel: n, "aria-hidden": !0, size: l });
+let $ = G.Ay.getEnableHardwareAcceleration() ? c.Js : c.eu;
+function q(e) {
+    let { channel: t, size: n = d._3.SIZE_20, className: a } = e;
+    return (0, i.jsx)(y.A, { className: a, channel: t, "aria-hidden": !0, size: n });
 }
-function B(e) {
-    let { channel: n, size: l = d._3.SIZE_20, className: i } = e,
-        t = (0, u.bG)([y.default], () => y.default.getUser(n?.recipients[0])),
-        a = (0, u.bG)(
-            [j.A],
-            () => !(null == t || null == n || n.isMultiUserDM()) && null != j.A.getTypingUsers(n?.id)[t?.id],
+function z(e) {
+    let { channel: t, size: n = d._3.SIZE_20, className: a } = e,
+        l = (0, u.bG)([_.default], () => _.default.getUser(t?.recipients[0])),
+        s = (0, u.bG)(
+            [w.A],
+            () => !(null == l || null == t || t.isMultiUserDM()) && null != w.A.getTypingUsers(t?.id)[l?.id],
         ),
         {
             status: r,
-            isMobile: c,
-            isVR: o,
-        } = (0, u.cf)([I.A], () =>
-            null == t || null == n || n.isMultiUserDM()
+            isMobile: o,
+            isVR: c,
+        } = (0, u.cf)([R.A], () =>
+            null == l || null == t || t.isMultiUserDM()
                 ? { status: null, isMobile: !1, isVR: !1 }
-                : { status: I.A.getStatus(t.id), isMobile: I.A.isMobileOnline(t.id), isVR: I.A.isVROnline(t.id) },
+                : { status: R.A.getStatus(l.id), isMobile: R.A.isMobileOnline(l.id), isVR: R.A.isVROnline(l.id) },
         );
-    return (0, s.jsx)(F, {
-        className: i,
-        size: l,
-        src: t?.getAvatarURL(void 0, 40),
+    return (0, i.jsx)($, {
+        className: a,
+        size: n,
+        src: l?.getAvatarURL(void 0, 40),
         status: r,
-        isMobile: c,
-        isVR: o,
-        isTyping: a,
-        "aria-label": t?.username,
+        isMobile: o,
+        isVR: c,
+        isTyping: s,
+        "aria-label": l?.username,
         statusTooltip: !0,
     });
 }
-let Z = i.memo(function (e) {
+let K = a.memo(function (e) {
     let {
-            className: n,
-            containerClassName: l,
-            channel: i,
-            locked: t,
+            className: t,
+            containerClassName: n,
+            channel: a,
+            locked: l,
             hasActiveThreads: r,
-            hasUsersInVoiceChannel: c,
-            tooltipText: o,
+            hasUsersInVoiceChannel: o,
+            tooltipText: c,
         } = e,
-        d = (0, u.bG)([v.A], () => v.A.getGuild(i.guild_id), [i.guild_id]),
-        { enableWaveformIcon: E } = (0, m.b)(i.guild_id, "ChannelItemIcon"),
-        f = (0, u.bG)([N.A], () => N.A.getAnimationStyle(i.id), [i.id]),
-        b = i.type === S.rbe.GUILD_VOICE,
-        p = null;
-    if (E && b && !t && c)
-        p = (0, s.jsx)(_.A, { color: "currentColor", className: a()(k.Kk, n), animationStyle: f, locked: (0, h.A)(i) });
+        d = (0, u.bG)([j.A], () => j.A.getGuild(a.guild_id), [a.guild_id]),
+        { enableWaveformIcon: h } = (0, A.b)(a.guild_id, "ChannelItemIcon"),
+        f = (0, u.bG)([m.A], () => m.A.getAnimationStyle(a.id), [a.id]),
+        N = a.type === k.rbe.GUILD_VOICE,
+        S = null;
+    if (h && N && !l && o)
+        S = (0, i.jsx)(E.A, { color: "currentColor", className: s()(O.Kk, t), animationStyle: f, locked: (0, x.A)(a) });
     else {
-        let e = (function (e, n, l) {
+        let e = (function (e, t, n) {
             switch (e.type) {
-                case S.rbe.DM:
-                    return function (n) {
-                        let { className: l } = n;
-                        return (0, s.jsx)(B, { channel: e, className: l });
+                case k.rbe.DM:
+                    return function (t) {
+                        let { className: n } = t;
+                        return (0, i.jsx)(z, { channel: e, className: n });
                     };
-                case S.rbe.GROUP_DM:
-                    return function (n) {
-                        let { className: l } = n;
-                        return (0, s.jsx)(z, { channel: e, className: l });
+                case k.rbe.GROUP_DM:
+                    return function (t) {
+                        let { className: n } = t;
+                        return (0, i.jsx)(q, { channel: e, className: n });
                     };
                 default:
-                    return (0, D.gU)(e, n, l);
+                    return (0, D.gU)(e, t, n);
             }
-        })(i, d, { locked: t, hasActiveThreads: r });
+        })(a, d, { locked: l, hasActiveThreads: r });
         if (null == e) return null;
-        p = (0, s.jsx)(e, { color: "currentColor", className: a()(k.Kk, n) });
+        S = (0, i.jsx)(e, { color: "currentColor", className: s()(O.Kk, t) });
     }
-    let T = (0, D.Bq)(i, d, t, r),
-        g = `${T} icon`;
-    return (0, s.jsx)(A.m, {
-        text: o ?? T,
+    let v = (0, D.Bq)(a, d, l, r),
+        b = `${v} icon`;
+    return (0, i.jsx)(g.m, {
+        text: c ?? v,
         delay: 500,
-        children: (0, s.jsx)("div", { role: "img", "aria-label": g, className: a()(k.zc, l), children: p }),
+        children: (0, i.jsx)("div", { role: "img", "aria-label": b, className: s()(O.zc, n), children: S }),
     });
 });
-function q(e) {
-    let { channel: n, name: l, textVariant: t } = e,
-        a = n.isPrivate() && 1 === (n.rawRecipients ?? []).length,
-        r = n.rawRecipients?.[0]?.display_name_styles,
-        u = i.useMemo(() => (a ? (0, p.mT)(r) : null), [a, r]);
+function Z(e) {
+    let { channel: t, name: n, textVariant: l } = e,
+        s = t.isPrivate() && 1 === (t.rawRecipients ?? []).length,
+        r = t.rawRecipients?.[0]?.display_name_styles,
+        u = a.useMemo(() => (s ? (0, S.mT)(r) : null), [s, r]);
     return null != u
-        ? (0, s.jsx)(g.A, {
-              userName: l,
+        ? (0, i.jsx)(b.A, {
+              userName: n,
               displayNameStyles: u,
-              effectDisplayType: T.G.PLAIN,
+              effectDisplayType: v.G.PLAIN,
               boldFontOpacity: 0.9,
-              textVariant: t,
+              textVariant: l,
           })
-        : (0, s.jsx)(E.E, { variant: t, tag: "span", color: "none", children: l });
+        : (0, i.jsx)(h.E, { variant: l, tag: "span", color: "none", children: n });
 }
-l.d(
-    n,
+n.d(
+    t,
     {},
     {
         Ay: function (e) {
             let {
-                    channel: n,
-                    name: l,
-                    muted: t,
-                    selected: o,
+                    channel: t,
+                    name: n,
+                    muted: l,
+                    selected: c,
                     connected: d,
-                    unread: A,
-                    locked: N,
-                    hasActiveThreads: m,
-                    onClick: h,
-                    onMouseDown: _,
+                    unread: g,
+                    locked: m,
+                    hasActiveThreads: A,
+                    onClick: x,
+                    onMouseDown: E,
                     onMouseUp: D,
-                    onContextMenu: p,
-                    connectDragPreview: T,
-                    className: g,
-                    iconClassName: x,
-                    iconTooltipText: v,
-                    subtitle: I,
-                    subtitleColor: j,
-                    channel: { type: y },
-                    onMouseEnter: L,
-                    onMouseLeave: F,
+                    onContextMenu: S,
+                    connectDragPreview: v,
+                    className: b,
+                    iconClassName: y,
+                    iconTooltipText: j,
+                    iconOverride: R,
+                    subtitle: w,
+                    subtitleColor: _,
+                    channel: { type: G },
+                    onMouseEnter: $,
+                    onMouseLeave: q,
                     "aria-label": z,
-                    children: B,
-                    guild: J,
-                    channelTypeOverride: W,
-                    forceInteractable: Y,
+                    children: W,
+                    guild: Y,
+                    channelTypeOverride: J,
+                    forceInteractable: Q,
                     mentionCount: X,
-                    resolvedUnreadSetting: $,
-                    isFavoriteSuggestion: Q,
-                    hasActiveEvent: ee = !1,
-                    disableOverflowTooltip: en = !1,
+                    resolvedUnreadSetting: ee,
+                    isFavoriteSuggestion: et,
+                    hasActiveEvent: en = !1,
+                    disableOverflowTooltip: ei = !1,
+                    unreadClassName: ea,
                     transitionExtras: el,
                     ref: es,
                 } = e,
-                ei = $ === O.e.ALL_MESSAGES || (null != X && X > 0),
-                et = (0, u.bG)([R.A], () => Object.values(R.A.getVoiceStatesForChannel(n.id)).length > 0, [n.id]),
-                { role: ea, ...er } = (0, r.rm)(n.id),
-                eu = i.useRef(null),
-                ec = i.useRef(null),
-                eo = (0, M.A)(n);
-            null != eo && G.A.getConfig({ guildId: eo, location: "channel_item" });
-            let ed = S.BVt.CHANNEL(eo, n.id),
-                eA = (0, b.Ay)(n),
-                eE = n.isGuildVocal(),
-                ef = null != h || null != D || null != _ || Y,
-                eN = (0, s.jsx)("div", {
-                    className: a()({ [k.ow]: Q }),
-                    ref: ec,
-                    children: (0, s.jsxs)(C.A, {
-                        role: eE && !d ? "button" : "link",
-                        href: eE ? void 0 : ed,
+                er = ee === U.e.ALL_MESSAGES || (null != X && X > 0),
+                eu = (0, u.bG)([I.A], () => Object.values(I.A.getVoiceStatesForChannel(t.id)).length > 0, [t.id]),
+                { role: eo, ...ec } = (0, r.rm)(t.id),
+                ed = a.useRef(null),
+                eg = a.useRef(null),
+                eh = (0, M.Ay)(t);
+            null != eh && L.A.getConfig({ guildId: eh, location: "channel_item" });
+            let ef = (0, p.Qp)(eh)?.channels.getChannelRouteGuildId(t),
+                em = k.BVt.CHANNEL(void 0 === ef ? eh : ef, t.id),
+                eA = (0, N.Ay)(t),
+                ex = t.isGuildVocal(),
+                eN = null != x || null != D || null != E || Q,
+                eE = (0, i.jsx)("div", {
+                    className: s()({ [O.ow]: et }),
+                    ref: eg,
+                    children: (0, i.jsxs)(T.A, {
+                        role: ex && !d ? "button" : "link",
+                        href: ex ? void 0 : em,
                         target: "_blank",
-                        ref: eu,
-                        className: k.nf,
-                        onClick: () => h?.(n),
-                        onMouseDown: eE ? U.q : void 0,
-                        onClickCapture: (e) => (0, U.A)(e, n),
-                        onAuxClick: (e) => (0, U.A)(e, n),
+                        ref: ed,
+                        className: O.nf,
+                        onClick: () => x?.(t),
+                        onMouseDown: ex ? C.qQ : void 0,
+                        onClickCapture: (e) => (0, C.Ay)(e, t),
+                        onAuxClick: (e) => (0, C.Ay)(e, t),
                         transitionExtras: el,
-                        ...er,
+                        ...ec,
                         "aria-label": z,
-                        "aria-current": o ? "page" : void 0,
+                        "aria-current": c ? "page" : void 0,
                         focusProps: { enabled: !1 },
                         children: [
-                            (0, s.jsxs)("div", {
-                                className: k.Y5,
+                            (0, i.jsxs)("div", {
+                                className: O.Y5,
                                 children: [
-                                    (0, s.jsx)(Z, {
-                                        className: x,
-                                        tooltipText: v,
-                                        channel: n,
-                                        guild: J,
-                                        hasUsersInVoiceChannel: et,
-                                        hasActiveThreads: m,
-                                        locked: N,
-                                    }),
-                                    (0, s.jsx)(c.A, {
-                                        className: a()(k.UU, P[w], { [k.NW]: ee }),
-                                        shouldShow: !en,
+                                    R ??
+                                        (0, i.jsx)(K, {
+                                            className: y,
+                                            tooltipText: j,
+                                            channel: t,
+                                            guild: Y,
+                                            hasUsersInVoiceChannel: eu,
+                                            hasActiveThreads: A,
+                                            locked: m,
+                                        }),
+                                    (0, i.jsx)(o.A, {
+                                        className: s()(O.UU, P[V], { [O.NW]: en }),
+                                        shouldShow: !ei,
                                         "aria-hidden": !0,
-                                        children: (0, s.jsx)(q, {
-                                            textVariant: w,
-                                            channel: n,
-                                            name: null != l ? l : eA,
+                                        children: (0, i.jsx)(Z, {
+                                            textVariant: V,
+                                            channel: t,
+                                            name: null != n ? n : eA,
                                         }),
                                     }),
-                                    i.Children.count(B) > 0
-                                        ? (0, s.jsx)("div", { onClick: K, onKeyPress: K, className: k.Y_, children: B })
+                                    a.Children.count(W) > 0
+                                        ? (0, i.jsx)("div", { onClick: F, onKeyPress: F, className: O.Y_, children: W })
                                         : null,
                                 ],
                             }),
-                            null != I
-                                ? (0, s.jsx)("div", {
-                                      className: k.MA,
-                                      children: (0, s.jsx)(E.E, {
-                                          color: j ?? "text-muted",
+                            null != w
+                                ? (0, i.jsx)("div", {
+                                      className: O.MA,
+                                      children: (0, i.jsx)(h.E, {
+                                          color: _ ?? "text-muted",
                                           variant: "body-xs/medium",
-                                          className: k.VA,
-                                          children: I,
+                                          className: O.VA,
+                                          children: w,
                                       }),
                                   })
                                 : null,
                         ],
                     }),
                 });
-            return (0, s.jsx)(f.vN, {
-                focusTarget: eu,
-                ringTarget: ec,
+            return (0, i.jsx)(f.vN, {
+                focusTarget: ed,
+                ringTarget: eg,
                 offset: { top: 2, bottom: 2, right: 4 },
-                children: (0, s.jsxs)("div", {
+                children: (0, i.jsxs)("div", {
                     ref: es,
-                    className: a()(
-                        g,
-                        ef ? k.iE : k.IA,
+                    className: s()(
+                        b,
+                        eN ? O.iE : O.IA,
                         (function () {
-                            if (o) return a()(V.rM, H.SELECTED);
-                            if (d) return a()(V.rM, H.CONNECTED);
-                            if (N) return H.LOCKED;
-                            if (t) return H.MUTED;
-                            if (A)
-                                if (ei) return H.UNREAD_IMPORTANT;
-                                else return H.UNREAD_LESS_IMPORTANT;
+                            if (c) return s()(H.rM, B.SELECTED);
+                            if (d) return s()(H.rM, B.CONNECTED);
+                            if (m) return B.LOCKED;
+                            if (l) return B.MUTED;
+                            if (g)
+                                if (er) return B.UNREAD_IMPORTANT;
+                                else return B.UNREAD_LESS_IMPORTANT;
                             return null;
                         })(),
                         (function (e) {
                             switch (e) {
-                                case S.rbe.GUILD_STAGE_VOICE:
-                                case S.rbe.GUILD_VOICE:
-                                    return k.typeVoice;
-                                case S.rbe.ANNOUNCEMENT_THREAD:
-                                case S.rbe.PUBLIC_THREAD:
-                                case S.rbe.PRIVATE_THREAD:
-                                    return k.ZS;
-                                case S.rbe.GUILD_ANNOUNCEMENT:
-                                case S.rbe.GUILD_TEXT:
-                                case S.rbe.GUILD_STORE:
-                                case S.rbe.GUILD_FORUM:
-                                case S.rbe.GUILD_MEDIA:
-                                case S.rbe.GUILD_APP:
+                                case k.rbe.GUILD_STAGE_VOICE:
+                                case k.rbe.GUILD_VOICE:
+                                    return O.typeVoice;
+                                case k.rbe.ANNOUNCEMENT_THREAD:
+                                case k.rbe.PUBLIC_THREAD:
+                                case k.rbe.PRIVATE_THREAD:
+                                    return O.ZS;
+                                case k.rbe.GUILD_ANNOUNCEMENT:
+                                case k.rbe.GUILD_TEXT:
+                                case k.rbe.GUILD_STORE:
+                                case k.rbe.GUILD_FORUM:
+                                case k.rbe.GUILD_MEDIA:
+                                case k.rbe.GUILD_APP:
                                 default:
-                                    return k.typeDefault;
+                                    return O.typeDefault;
                             }
-                        })(W ?? y),
+                        })(J ?? G),
                     ),
-                    onMouseUp: (e) => D?.(e, n),
-                    onMouseDown: (e) => _?.(e, n),
-                    onContextMenu: (e) => p?.(e, n),
-                    onMouseEnter: L,
-                    onMouseLeave: F,
+                    onMouseUp: (e) => D?.(e, t),
+                    onMouseDown: (e) => E?.(e, t),
+                    onContextMenu: (e) => S?.(e, t),
+                    onMouseEnter: $,
+                    onMouseLeave: q,
                     children: [
-                        t || !A ? null : (0, s.jsx)("div", { className: a()(k.gy, ei ? k.WS : void 0) }),
-                        T?.(eN) ?? eN,
+                        l || !g ? null : (0, i.jsx)("div", { className: s()(O.gy, er ? O.WS : void 0, ea) }),
+                        v?.(eE) ?? eE,
                     ],
                 }),
             });
         },
-        IC: z,
-        Pk: B,
-        dG: K,
-        gm: Z,
+        IC: q,
+        Pk: z,
+        dG: F,
+        gm: K,
     },
 );

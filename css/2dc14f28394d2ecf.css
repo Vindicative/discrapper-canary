@@ -1,0 +1,327 @@
+.tag_E5LDT0 {
+    align-items: center;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4);
+    padding-block: calc(var(--space-4) - 1px);
+    padding-inline: var(--space-6) var(--space-8)
+}
+
+.button_E5LDT0 {
+    color: var(--text-subtle);
+    cursor: pointer;
+    transition: background 50ms ease-in, border-style 50ms ease-in, color 50ms ease-in
+}
+
+.button_E5LDT0:not(.disabled_E5LDT0):hover {
+    background: var(--background-mod-normal);
+    color: var(--text-strong);
+    transition: background .15s ease-out, border-style .15s ease-out, color .15s ease-out
+}
+
+.custom-user-profile-theme.theme-light .button_E5LDT0:not(.disabled_E5LDT0):hover {
+    background: var(--opacity-white-32)
+}
+
+.disabled_E5LDT0 {
+    cursor: default;
+    transition: none
+}
+
+.addButton_E5LDT0 {
+    background: transparent;
+    border: 1px dashed var(--border-subtle)
+}
+
+.addButton_E5LDT0:hover {
+    border-style: solid
+}
+
+.removeButton_E5LDT0 {
+    align-items: center;
+    color: var(--icon-subtle);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    margin-block: calc((var(--space-4) - 1px)*-1);
+    margin-inline: -1px calc((var(--space-4) - 1px)*-1);
+    padding: calc(var(--space-4) - 1px);
+    transition: color 50ms ease-in
+}
+
+.removeButton_E5LDT0:hover {
+    color: var(--icon-strong);
+    transition: color .15s ease-out
+}
+
+.tagsMenu_E5LDT0 {
+    max-height: 400px;
+    overflow-y: auto
+}
+
+.filledPill_E5LDT0 {
+    background: var(--background-mod-subtle);
+    border-color: var(--border-muted);
+    flex-shrink: 0;
+    padding-inline: var(--space-8);
+    white-space: nowrap
+}
+
+.filledTag_E5LDT0 {
+    color: var(--icon-overlay-light)
+}
+
+.filledButton_E5LDT0 {
+    color: var(--text-overlay-light);
+    cursor: pointer;
+    transition: background 50ms ease-in, border-style 50ms ease-in
+}
+
+.filledButton_E5LDT0:not(.disabled_E5LDT0):hover {
+    background: var(--control-overlay-secondary-background-hover);
+    transition: background .15s ease-out, border-style .15s ease-out
+}
+
+.filledAddButton_E5LDT0 {
+    background: transparent;
+    border: 1px dashed var(--border-normal);
+    gap: calc(var(--space-4)/2);
+    padding-inline: var(--space-4) var(--space-8)
+}
+
+.filledAddButton_E5LDT0:hover {
+    border-style: solid
+}
+
+.filledRemoveButton_E5LDT0 {
+    color: var(--icon-overlay-light)
+}
+
+.filledRemoveButton_E5LDT0:hover {
+    background: var(--control-overlay-secondary-background-hover);
+    border-radius: var(--radius-xs);
+    color: var(--icon-overlay-light)
+}
+
+.enable-forced-colors .filledRemoveButton_E5LDT0,
+.enable-forced-colors .removeButton_E5LDT0 {
+    color: ButtonText
+}
+
+.enable-forced-colors .button_E5LDT0,
+.enable-forced-colors .button_E5LDT0:hover,
+.enable-forced-colors .filledButton_E5LDT0,
+.enable-forced-colors .filledButton_E5LDT0:hover,
+.enable-forced-colors .filledPill_E5LDT0 {
+    border-color: ButtonText;
+    color: ButtonText
+}
+
+.enable-forced-colors .button_E5LDT0.disabled_E5LDT0,
+.enable-forced-colors .filledButton_E5LDT0.disabled_E5LDT0 {
+    border-color: GrayText;
+    color: GrayText
+}
+
+.tagListContainer_tqx5FD {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px
+}
+
+.tagList_tqx5FD {
+    display: contents
+}
+
+.disabled_tqx5FD {}
+
+.collapseButton_tqx5FD,
+.expandButton_tqx5FD {}
+
+.collapseButton_tqx5FD {
+    box-sizing: border-box;
+    padding: 3px 4px
+}
+
+.caret_tqx5FD {
+    color: var(--text-subtle)
+}
+
+.enable-forced-colors .caret_tqx5FD {
+    color: ButtonText
+}
+
+.card_2y0Mhw {
+    align-items: start;
+    position: relative;
+    z-index: 0
+}
+
+.card_2y0Mhw:has(.removeGameButton_2y0Mhw):before {
+    background-color: transparent;
+    border-radius: 12px;
+    content: "";
+    inset: -4px;
+    position: absolute;
+    transition: background-color 50ms ease-in;
+    z-index: -1
+}
+
+.card_2y0Mhw:has(.removeGameButton_2y0Mhw):hover:before,
+.keyboard-mode .card_2y0Mhw:has(.removeGameButton_2y0Mhw):has(.dragHandle_2y0Mhw:focus):before,
+.keyboard-mode .card_2y0Mhw:has(.removeGameButton_2y0Mhw):has(.removeGameButton_2y0Mhw:focus-within):before {
+    background-color: var(--background-mod-normal);
+    transition: background-color .15s ease-out
+}
+
+.custom-user-profile-theme.theme-light .card_2y0Mhw:has(.removeGameButton_2y0Mhw):hover:before,
+.keyboard-mode .custom-user-profile-theme.theme-light .card_2y0Mhw:has(.removeGameButton_2y0Mhw):has(.dragHandle_2y0Mhw:focus):before,
+.keyboard-mode .custom-user-profile-theme.theme-light .card_2y0Mhw:has(.removeGameButton_2y0Mhw):has(.removeGameButton_2y0Mhw:focus-within):before {
+    background-color: var(--opacity-white-16)
+}
+
+.isDragging_2y0Mhw .card_2y0Mhw:has(.removeGameButton_2y0Mhw):before,
+.isDragging_2y0Mhw .card_2y0Mhw:has(.removeGameButton_2y0Mhw):hover:before,
+.keyboard-mode .isDragging_2y0Mhw .card_2y0Mhw:has(.removeGameButton_2y0Mhw):has(.removeGameButton_2y0Mhw:focus-within):before {
+    background-color: transparent
+}
+
+.clickableText_2y0Mhw {
+    cursor: pointer;
+    display: inline-block
+}
+
+.clickableText_2y0Mhw:hover {
+    text-decoration: underline
+}
+
+.details_2y0Mhw {
+    --custom-comment-field-bleed: 7px;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    grid-column: 2/-1;
+    justify-content: center;
+    margin-inline-start: calc(var(--custom-comment-field-bleed)*-1);
+    overflow-wrap: break-word;
+    padding-inline-start: var(--custom-comment-field-bleed);
+    word-break: break-word
+}
+
+.commentIcon_2y0Mhw {
+    float: inline-start;
+    margin-block: 3px 0;
+    margin-inline: 0 4px
+}
+
+.tags_2y0Mhw {
+    margin-top: 4px
+}
+
+.removeGameButton_2y0Mhw {
+    inset-inline-end: 8px;
+    opacity: 0;
+    pointer-events: auto;
+    position: absolute;
+    top: 8px;
+    transition: opacity 50ms ease-in;
+    z-index: 10
+}
+
+.card_2y0Mhw:not(:has(.comment_2y0Mhw textarea:focus)):hover .removeGameButton_2y0Mhw,
+.keyboard-mode .card_2y0Mhw:not(:has(.comment_2y0Mhw textarea:focus)):focus-within .removeGameButton_2y0Mhw {
+    opacity: 1;
+    transition: opacity .15s ease-out
+}
+
+.card_2y0Mhw:has(.removeGameButton_2y0Mhw):not(:has(.comment_2y0Mhw textarea:focus)):hover .details_2y0Mhw,
+.keyboard-mode .card_2y0Mhw:has(.removeGameButton_2y0Mhw):not(:has(.comment_2y0Mhw textarea:focus)):focus-within .details_2y0Mhw {
+    -webkit-mask-image: radial-gradient(circle at top right, rgba(0, 0, 0, .05) 40px, rgba(0, 0, 0, .1) 45px, rgba(0, 0, 0, .25) 55px, rgba(0, 0, 0, .5) 65px, #000 75px);
+    mask-image: radial-gradient(circle at top right, rgba(0, 0, 0, .05) 40px, rgba(0, 0, 0, .1) 45px, rgba(0, 0, 0, .25) 55px, rgba(0, 0, 0, .5) 65px, #000 75px)
+}
+
+.isDragging_2y0Mhw .card_2y0Mhw:not(:has(.comment_2y0Mhw textarea:focus)) .removeGameButton_2y0Mhw,
+.isDragging_2y0Mhw .card_2y0Mhw:not(:has(.comment_2y0Mhw textarea:focus)):hover .removeGameButton_2y0Mhw,
+.keyboard-mode .isDragging_2y0Mhw .card_2y0Mhw:not(:has(.comment_2y0Mhw textarea:focus)):focus-within .removeGameButton_2y0Mhw {
+    opacity: 0
+}
+
+.editableCommentText_2y0Mhw {
+    display: inline
+}
+
+.editableCommentText_2y0Mhw.placeholder_2y0Mhw {
+    font-style: italic
+}
+
+.comment_2y0Mhw {}
+
+.details_2y0Mhw .comment_2y0Mhw {
+    margin-inline-end: 0
+}
+
+.dropTarget_2y0Mhw {
+    position: relative
+}
+
+.dropTarget_2y0Mhw.isDragging_2y0Mhw {
+    opacity: .15
+}
+
+.dropTarget_2y0Mhw.dropIndicatorAfter_2y0Mhw:after,
+.dropTarget_2y0Mhw.dropIndicatorBefore_2y0Mhw:before {
+    background-color: var(--icon-strong);
+    border-radius: 4px;
+    content: "";
+    display: block;
+    height: 2px;
+    inset-inline: 0;
+    position: absolute
+}
+
+.dropTarget_2y0Mhw.dropIndicatorBefore_2y0Mhw:before {
+    top: -7px
+}
+
+.dropTarget_2y0Mhw.dropIndicatorAfter_2y0Mhw:after {
+    bottom: -7px
+}
+
+.dragHandleContainer_2y0Mhw {
+    border-radius: 8px;
+    color: var(--white);
+    cursor: grab;
+    position: relative
+}
+
+.dragHandleContainer_2y0Mhw:has(.dragHandle_2y0Mhw:focus-visible):after {
+    background: var(--opacity-black-72);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    position: absolute
+}
+
+.dragHandle_2y0Mhw {
+    align-items: center;
+    display: flex;
+    inset: 0;
+    justify-content: flex-start;
+    opacity: 0;
+    padding-inline-start: 2px;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1
+}
+
+.dragHandle_2y0Mhw:focus-visible {
+    opacity: 1;
+    pointer-events: auto
+}
+
+/*# sourceMappingURL=2dc14f28394d2ecf.css.map*/

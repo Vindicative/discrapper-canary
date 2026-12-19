@@ -1,3 +1,132 @@
-e.exports = JSON.parse(
-    '{"6/dkHh":["St\xe4ng transkription"],"XiLvuG":["\xc4ndra volym"],"EyuFlE":["\xd6ppna i medievisaren"],"ZwPhbB":["Uppspelningshastighet"],"dRVF+Z":["Spola tillbaka 10 sekunder"],"yV2FLL":["Hoppa fram 10 sekunder"],"YWbiPw":["Kan inte hoppa \xf6ver avsnitt som du inte sett \xe4n"],"0DbPcL":["V\xe4xla bildtexter"],"z9Cnzv":["V\xe4xla helsk\xe4rm"],"6EjGUv":["V\xe4xla transkription"],"kX3+aM":["Laddar video ..."],"c7IRfm":["Video pausad eftersom f\xf6nstret tappade fokus"],"9St/zK":["Video pausad eftersom f\xf6nstret inte \xe4r synligt"],"VZkd/n":["Transkription"],"E527vj":["Miniatyrbild f\xf6r video"],"5L6uDs":[[1,"percent"]," procent"]}',
-);
+var n =
+        (this && this.__createBinding) ||
+        (Object.create
+            ? function (e, t, r, n) {
+                  void 0 === n && (n = r);
+                  var i = Object.getOwnPropertyDescriptor(t, r);
+                  ((!i || ("get" in i ? !t.__esModule : i.writable || i.configurable)) &&
+                      (i = {
+                          enumerable: !0,
+                          get: function () {
+                              return t[r];
+                          },
+                      }),
+                      Object.defineProperty(e, n, i));
+              }
+            : function (e, t, r, n) {
+                  (void 0 === n && (n = r), (e[n] = t[r]));
+              }),
+    i =
+        (this && this.__exportStar) ||
+        function (e, t) {
+            for (var r in e) "default" === r || Object.prototype.hasOwnProperty.call(t, r) || n(t, e, r);
+        };
+(Object.defineProperty(t, "__esModule", { value: !0 }),
+    (t.makeMessagesProxy =
+        t.chainMessagesObjects =
+        t.MessageLoader =
+        t.waitForAllDefaultIntlMessagesLoaded =
+        t.loadAllMessagesInLocale =
+        t.createLoader =
+        t.InternalIntlMessage =
+        t.DEFAULT_LOCALE =
+        t.IntlManager =
+        t.runtimeHashMessageKey =
+        t.bindFormatValues =
+        t.FormatBuilder =
+        t.dataFormatterCache =
+        t.makeDataFormatters =
+            void 0));
+var a = r(85687);
+Object.defineProperty(t, "makeDataFormatters", {
+    enumerable: !0,
+    get: function () {
+        return a.makeDataFormatters;
+    },
+});
+var o = r(791601);
+Object.defineProperty(t, "dataFormatterCache", {
+    enumerable: !0,
+    get: function () {
+        return o.dataFormatterCache;
+    },
+});
+var s = r(797297);
+(Object.defineProperty(t, "FormatBuilder", {
+    enumerable: !0,
+    get: function () {
+        return s.FormatBuilder;
+    },
+}),
+    Object.defineProperty(t, "bindFormatValues", {
+        enumerable: !0,
+        get: function () {
+            return s.bindFormatValues;
+        },
+    }),
+    i(r(796474), t));
+var l = r(848710);
+Object.defineProperty(t, "runtimeHashMessageKey", {
+    enumerable: !0,
+    get: function () {
+        return l.runtimeHashMessageKey;
+    },
+});
+var u = r(462619);
+(Object.defineProperty(t, "IntlManager", {
+    enumerable: !0,
+    get: function () {
+        return u.IntlManager;
+    },
+}),
+    Object.defineProperty(t, "DEFAULT_LOCALE", {
+        enumerable: !0,
+        get: function () {
+            return u.DEFAULT_LOCALE;
+        },
+    }));
+var c = r(493863);
+Object.defineProperty(t, "InternalIntlMessage", {
+    enumerable: !0,
+    get: function () {
+        return c.InternalIntlMessage;
+    },
+});
+var d = r(56595);
+(Object.defineProperty(t, "createLoader", {
+    enumerable: !0,
+    get: function () {
+        return d.createLoader;
+    },
+}),
+    Object.defineProperty(t, "loadAllMessagesInLocale", {
+        enumerable: !0,
+        get: function () {
+            return d.loadAllMessagesInLocale;
+        },
+    }),
+    Object.defineProperty(t, "waitForAllDefaultIntlMessagesLoaded", {
+        enumerable: !0,
+        get: function () {
+            return d.waitForAllDefaultIntlMessagesLoaded;
+        },
+    }),
+    Object.defineProperty(t, "MessageLoader", {
+        enumerable: !0,
+        get: function () {
+            return d.MessageLoader;
+        },
+    }));
+var f = r(297112);
+(Object.defineProperty(t, "chainMessagesObjects", {
+    enumerable: !0,
+    get: function () {
+        return f.chainMessagesObjects;
+    },
+}),
+    Object.defineProperty(t, "makeMessagesProxy", {
+        enumerable: !0,
+        get: function () {
+            return f.makeMessagesProxy;
+        },
+    }));

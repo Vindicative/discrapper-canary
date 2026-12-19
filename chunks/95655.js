@@ -13,9 +13,9 @@ var t = l(477900),
     A = l(598104),
     j = l(73028),
     g = l(665691),
-    b = l(129230),
-    p = l(652215),
-    E = l(792996),
+    p = l(129230),
+    b = l(652215),
+    E = l(146587),
     f = l(77709);
 function I(e) {
     let { channel: n } = e;
@@ -55,11 +55,12 @@ let N = i.memo(function (e) {
                                     l.e(146652),
                                     l.e(391763),
                                     l.e(491001),
-                                    l.e(382563),
+                                    l.e(489749),
                                     l.e(947502),
                                     l.e(965789),
-                                    l.e(150773),
                                     l.e(935483),
+                                    l.e(150773),
+                                    l.e(97009),
                                     l.e(275289),
                                     l.e(566378),
                                     l.e(17244),
@@ -76,7 +77,7 @@ let N = i.memo(function (e) {
                         ),
                     onDoubleClick: (e) => e.stopPropagation(),
                     onMouseEnter: () => {
-                        b.default.track(p.HAw.GDM_EDIT_INTERACTED, {
+                        p.default.track(b.HAw.GDM_EDIT_INTERACTED, {
                             channel_id: n.id,
                             action: "entry_point_hovered",
                             location: x.A.HEADER_BAR,

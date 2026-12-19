@@ -1,13 +1,13 @@
 n.d(t, { A: () => E });
 var i = n(439372),
-    r = n(340344),
+    r = n(598476),
     a = n(965957),
     s = n(312671),
     l = n(458640),
     o = n(46653),
     d = n(520535),
-    c = n(552122),
-    u = n(235079);
+    u = n(552122),
+    c = n(235079);
 class _ extends i.A {
     stores = new Map().set(r.A, () => this.handleExperimentUpdated());
     actions = { NOTIFICATIONS_SET_DISABLED_SOUNDS: this.updateRingtone };
@@ -18,13 +18,13 @@ class _ extends i.A {
         let e = s.A.getSoundpack(),
             t = s.A.getLastSoundpackExperimentId(),
             n = d.A.experiment?.definition.name,
-            i = c.A.isEligible();
-        i || e === u.i.CLASSIC
+            i = u.A.isEligible();
+        i || e === c.i.CLASSIC
             ? i && null != d.A.soundpack && n !== t && e !== d.A.soundpack && (0, a.p)(d.A.soundpack, n)
-            : (0, a.p)(u.i.CLASSIC, null);
+            : (0, a.p)(c.i.CLASSIC, null);
     }
     updateRingtone() {
-        if (c.A.isEligible()) {
+        if (u.A.isEligible()) {
             let e = (0, l.A)(s.A.getSoundpack());
             null != e.call_ringing && e.call_ringing;
         }

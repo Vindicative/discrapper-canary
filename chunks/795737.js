@@ -1,31 +1,31 @@
 n.d(t, { P: () => p });
-var i = n(138399),
+var i = n(966608),
     r = n(5180),
     a = n(873298),
     s = n(567035),
     l = n(863005),
     o = n(734057),
-    d = n(218461),
-    c = n(661191),
-    u = n(181079),
+    d = n(217366),
+    u = n(661191),
+    c = n(181079),
     _ = n(458294),
     E = n(596344),
-    A = n(309010),
-    f = n(967198),
-    h = n(188567),
+    f = n(309010),
+    A = n(967198),
+    h = n(203982),
     I = n(652215);
 let p = {
     binds: ["shift+esc"],
     comboKeysBindGlobal: !0,
     action() {
-        let e = f.A.getGuildId();
+        let e = A.A.getGuildId();
         if (null == e) return;
         if ((0, r.ai)(e)) {
             if (
                 !(function () {
-                    let e = u.A.getFavoriteChannels(),
+                    let e = c.A.getFavoriteChannels(),
                         t = new Set();
-                    for (let n of c.default.keys(e)) {
+                    for (let n of u.default.keys(e)) {
                         if (e[n].type === a.Ip.CATEGORY) continue;
                         let i = o.A.getChannel(n);
                         if (null == i) continue;
@@ -43,7 +43,7 @@ let p = {
             if (!_.default.getGuildHasUnreadIgnoreMuted(e)) return;
             (0, s.A)([e]);
         }
-        let t = A.Ay.getChannelId(e);
+        let t = f.Ay.getChannelId(e);
         null == t ||
             (E.A.getMessages(t).hasMoreAfter ? i.A.jumpToPresent(t, 30) : h._.dispatch(I.jej.SCROLLTO_PRESENT));
     },

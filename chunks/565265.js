@@ -9,7 +9,7 @@ var t = l(477900),
     u = l(442433),
     h = l(46054),
     x = l(742589),
-    m = l(792996),
+    m = l(146587),
     A = l(267283),
     j = l(165648);
 function g(e) {
@@ -21,7 +21,7 @@ function g(e) {
         e.className.includes("emojiContainer")
     );
 }
-class b extends i.Component {
+class p extends i.Component {
     handleOpenTopic = (e) => {
         let n = e.target;
         if ((0, a.vq)(n)) {
@@ -34,23 +34,27 @@ class b extends i.Component {
             return (n) => (0, t.jsx)(e, { ...n, ...this.props });
         });
     };
+    handleOpenTopicFromControl = (e) => {
+        (e.stopPropagation(), this.handleOpenTopic(e));
+    };
     handleContextMenu = (e) => {
         let { channel: n, guild: i } = this.props;
         (0, u.L3)(e, async () => {
             let { default: e } = await Promise.all([
                 l.e(926132),
                 l.e(391763),
-                l.e(382563),
+                l.e(489749),
                 l.e(947502),
-                l.e(550033),
                 l.e(343266),
-                l.e(309004),
+                l.e(550033),
                 l.e(412255),
                 l.e(63340),
+                l.e(309004),
                 l.e(430997),
+                l.e(97009),
                 l.e(379995),
-                l.e(544058),
                 l.e(275289),
+                l.e(544058),
                 l.e(591377),
                 l.e(35723),
                 l.e(256372),
@@ -76,7 +80,7 @@ class b extends i.Component {
                           onClick: this.handleOpenTopic,
                           children: [
                               (0, t.jsx)(o.D, {
-                                  onClick: this.handleOpenTopic,
+                                  onClick: this.handleOpenTopicFromControl,
                                   "aria-label": m.intl.string(m.t.mKwsSp),
                                   className: A.h8,
                               }),
@@ -95,4 +99,4 @@ class b extends i.Component {
             : null;
     }
 }
-l.d(n, {}, { A: b });
+l.d(n, {}, { A: p });

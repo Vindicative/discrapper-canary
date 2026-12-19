@@ -1,9 +1,9 @@
 (n.r(t),
     n.d(t, {
-        ATTACHMENT_CONTROL_BAR_CONFIG: () => L.Xq,
+        ATTACHMENT_CONTROL_BAR_CONFIG: () => T.Xq,
         COMPACT_CONTROL_BAR_MAX_WIDTH_PX: () => 400,
-        FULL_SCREEN_MEASURE_TIMEOUT_MS: () => Z,
-        default: () => J,
+        FULL_SCREEN_MEASURE_TIMEOUT_MS: () => q,
+        default: () => ee,
     }),
     n(321073));
 var r = n(477900),
@@ -26,161 +26,162 @@ var r = n(477900),
     b = n(770178),
     y = n(765548),
     S = n(775602),
-    C = n(475815),
-    w = n(614269),
-    P = n(53200),
-    N = n(23590),
-    A = n(683574),
-    R = n(40705),
-    L = n(530567);
-let { Layer: T, LayerContainer: k, LayerProvider: M, layerContext: j } = (0, n(365912).Ay)("DiscordVideoPlayer");
+    w = n(892414),
+    P = n(475815),
+    N = n(614269),
+    A = n(53200),
+    C = n(23590),
+    R = n(683574),
+    L = n(367325),
+    T = n(530567);
+let { Layer: k, LayerContainer: M, LayerProvider: I, layerContext: j } = (0, n(365912).Ay)("DiscordVideoPlayer");
 var D = n(565164),
-    I = n(636537),
-    B = n(894413),
-    F = n(408121),
-    U = n(984212),
-    _ = n(246047),
-    $ = n(739416),
-    K = n(931853);
-let O = "(hover: none)";
-var Q = n(90721),
-    G = n(920228),
-    X = n(953584),
-    H = n(338659),
-    V = n(838541),
-    Y = n(792996),
-    z = n(862649);
-let W = l.lazy(() =>
-        Promise.all([n.e(999272), n.e(783988), n.e(919307)])
+    B = n(636537),
+    F = n(894413),
+    U = n(408121),
+    _ = n(984212),
+    $ = n(246047),
+    K = n(739416),
+    O = n(931853);
+let Q = "(hover: none)";
+var G = n(90721),
+    H = n(920228),
+    V = n(953584),
+    Y = n(338659),
+    X = n(838541),
+    z = n(146587),
+    W = n(862649);
+let Z = l.lazy(() =>
+        Promise.all([n.e(999272), n.e(919307)])
             .then(n.bind(n, 410694))
             .then((e) => ({ default: e.VideoStatsOverlay })),
     ),
-    Z = 300,
-    q = { tension: 250, friction: 5, clamp: !0 };
-function J(e) {
+    q = 300,
+    J = { tension: 250, friction: 5, clamp: !0 };
+function ee(e) {
     let {
             parentTransitionState: t,
             autoplay: n = !1,
             orientation: a = "landscape",
-            videoUrlOverride: T,
-            alt: J,
-            src: ee,
-            poster: et,
-            initialActive: en = !0,
-            preloadOnHover: er = !1,
-            initialTimeSec: el = 0,
-            onProgressUpdate: ea,
-            onEnded: ei,
-            onError: eu,
-            maxSeekableTimeSec: eo,
-            captionTrackUrl: es,
-            transcriptText: ec,
-            renderEndScreen: ed,
-            renderVideo: em = _.v,
-            onPlayerStateChange: ef,
-            onFullscreenChange: ep,
-            onVolumeChange: eh,
-            onMutedChange: ev,
-            initialVolume: ex = 0.3,
-            initialMuted: eg = !1,
-            getInitialVolume: eE,
-            getInitialMuted: eb,
-            onLoadStart: ey,
-            onLoadEnd: eS,
-            onFirstFrame: eC,
-            onBufferingStart: ew,
-            onBufferingEnd: eP,
-            onFocusChange: eN,
-            onVisibilityChange: eA,
-            onSeek: eR,
-            onTimelineDragStateChange: eL,
-            renderOverlay: eT,
-            renderPersistentOverlay: ek,
-            transcriptClassName: eM,
+            videoUrlOverride: k,
+            alt: ee,
+            src: et,
+            poster: en,
+            initialActive: er = !0,
+            preloadOnHover: el = !1,
+            initialTimeSec: ea = 0,
+            onProgressUpdate: ei,
+            onEnded: eu,
+            onError: eo,
+            maxSeekableTimeSec: es,
+            captionTrackUrl: ec,
+            transcriptText: ed,
+            renderEndScreen: em,
+            renderVideo: ef = $.v,
+            onPlayerStateChange: ep,
+            onFullscreenChange: eh,
+            onVolumeChange: ev,
+            onMutedChange: ex,
+            initialVolume: eg = 0.3,
+            initialMuted: eE = !1,
+            getInitialVolume: eb,
+            getInitialMuted: ey,
+            onLoadStart: eS,
+            onLoadEnd: ew,
+            onFirstFrame: eP,
+            onBufferingStart: eN,
+            onBufferingEnd: eA,
+            onFocusChange: eC,
+            onVisibilityChange: eR,
+            onSeek: eL,
+            onTimelineDragStateChange: eT,
+            renderOverlay: ek,
+            renderPersistentOverlay: eM,
+            transcriptClassName: eI,
             onHlsInstance: ej,
             onClick: eD,
-            preload: eI,
-            downloadUrl: eB,
-            fileSizeBytes: eF,
-            downloadContentType: eU,
-            extraButtons: e_,
-            expandButton: e$,
-            renderTopStartOverlay: eK,
-            hideFullScreenBtn: eO = !1,
-            hideSkipButtons: eQ,
-            compactTimeDisplay: eG = !1,
-            autoCompactTimeDisplay: eX = !1,
-            hidePlaybackSpeedBtn: eH = !1,
-            autoSizeControlBar: eV = !1,
-            autoFitControls: eY = !1,
-            controlBarConfig: ez,
-            getPlaybackBlockedMessage: eW,
-            progressClassName: eZ,
-            pauseOnLostVisibility: eq = !1,
-            persistTimeline: eJ = !1,
-            persistPlayhead: e0 = !0,
-            autoFocus: e1 = !1,
-            autoHideVolumeSlider: e2 = !1,
-            floatingVolumeSlider: e6 = !1,
-            timelineIndicatorConfig: e4,
-            scrubPreviewVttUrl: e8,
-            scrubPreviewImageUrl: e9,
-            loadingSpinnerPosition: e3 = "top-left",
-            crossOrigin: e7 = "anonymous",
-            withVideoHalo: e5 = !1,
-            objectFit: te = "contain",
-            minWidth: tt = 240,
-            minHeight: tn = 180,
-            muxContentMetadata: tr,
-            awaitMuxReady: tl = !1,
-            playerRef: ta,
-            ref: ti,
+            preload: eB,
+            downloadUrl: eF,
+            fileSizeBytes: eU,
+            downloadContentType: e_,
+            onDownload: e$,
+            extraButtons: eK,
+            expandButton: eO,
+            renderTopStartOverlay: eQ,
+            hideFullScreenBtn: eG = !1,
+            hideSkipButtons: eH,
+            compactTimeDisplay: eV = !1,
+            autoCompactTimeDisplay: eY = !1,
+            hidePlaybackSpeedBtn: eX = !1,
+            autoFitControls: ez = !1,
+            controlBarConfig: eW,
+            getPlaybackBlockedMessage: eZ,
+            progressClassName: eq,
+            pauseOnLostVisibility: eJ = !1,
+            persistTimeline: e0 = !1,
+            persistPlayhead: e1 = !0,
+            autoFocus: e2 = !1,
+            autoHideVolumeSlider: e6 = !1,
+            floatingVolumeSlider: e3 = !1,
+            timelineIndicatorConfig: e7,
+            scrubPreviewVttUrl: e4,
+            scrubPreviewImageUrl: e8,
+            loadingSpinnerPosition: e5 = "top-left",
+            crossOrigin: e9 = "anonymous",
+            withVideoHalo: te = !1,
+            objectFit: tt = "contain",
+            minWidth: tn = 240,
+            minHeight: tr = 180,
+            muxContentMetadata: tl,
+            awaitMuxReady: ta = !1,
+            playerRef: ti,
+            ref: tu,
         } = e,
-        tu = T ?? ee,
-        to = eW ?? K.u,
-        { focused: ts, focusedChanged: tc } = (0, $.A7)(),
-        { visible: td, visibleChanged: tm, targetRef: tf } = (0, $.O7)(),
-        [tp, th] = l.useState(n ? d.Q6.PLAYING : d.Q6.PAUSED),
-        [tv, tx] = l.useState(!1),
-        [tg, tE] = l.useState(!1),
-        [tb, ty] = l.useState(!1),
-        [tS, tC] = l.useState(0),
-        [tw, tP] = l.useState(null),
-        tN = l.useCallback((e) => {
-            (tP(null), tC(e));
+        to = k ?? et,
+        ts = eZ ?? O.u,
+        { focused: tc, focusedChanged: td } = (0, K.A7)(),
+        { visible: tm, visibleChanged: tf, targetRef: tp } = (0, K.O7)(),
+        [th, tv] = l.useState(n ? d.Q6.PLAYING : d.Q6.PAUSED),
+        [tx, tg] = l.useState(!1),
+        [tE, tb] = l.useState(!1),
+        [ty, tS] = l.useState(!1),
+        [tw, tP] = l.useState(0),
+        [tN, tA] = l.useState(null),
+        tC = l.useCallback((e) => {
+            (tA(null), tP(e));
         }, []),
-        tA = l.useRef(null),
         tR = l.useRef(null),
         tL = l.useRef(null),
-        [tT, tk] = l.useState(!1),
-        tM = l.useRef(null),
+        tT = l.useRef(null),
+        [tk, tM] = l.useState(!1),
+        tI = l.useRef(null),
         [tj, tD] = l.useState(d.h$.LOADING),
-        tI = l.useRef(!1),
-        tB = l.useRef(null),
-        [tF, tU] = l.useState([]),
-        [t_, t$] = l.useState(!1),
-        tK = l.useRef(!1),
+        tB = l.useRef(!1),
+        tF = l.useRef(null),
+        [tU, t_] = l.useState([]),
+        [t$, tK] = l.useState(!1),
         tO = l.useRef(!1),
         tQ = l.useRef(!1),
         tG = l.useRef(!1),
-        [tX, tH] = l.useState(!0),
-        tV = l.useRef(!0),
-        tY = l.useRef(null),
+        tH = l.useRef(!1),
+        [tV, tY] = l.useState(!0),
+        tX = l.useRef(!0),
         tz = l.useRef(null),
-        [tW, tZ] = l.useState(n || en),
-        [tq, tJ] = l.useState(ex),
-        [t0, t1] = l.useState(eg),
-        [t2, t6] = l.useState(!1),
-        [t4, t8] = l.useState(!1),
-        [t9, t3] = l.useState(!1),
-        t7 = eY && t4 && !t2,
-        t5 = eY && t9 && !t2,
-        ne = e6 || t7,
-        nt = (function () {
-            let [e, t] = l.useState(() => window.matchMedia?.(O)?.matches ?? !1);
+        tW = l.useRef(null),
+        [tZ, tq] = l.useState(n || er),
+        [tJ, t0] = l.useState(eg),
+        [t1, t2] = l.useState(eE),
+        [t6, t3] = l.useState(!1),
+        [t7, t4] = l.useState(!1),
+        [t8, t5] = l.useState(!1),
+        t9 = ez && t7 && !t6,
+        ne = ez && t8 && !t6,
+        nt = e3 || t9,
+        nn = (function () {
+            let [e, t] = l.useState(() => window.matchMedia?.(Q)?.matches ?? !1);
             return (
                 l.useEffect(() => {
-                    let e = window.matchMedia?.(O);
+                    let e = window.matchMedia?.(Q);
                     if (null != e) return (n(), e.addListener(n), () => e.removeListener(n));
                     function n() {
                         t(e.matches);
@@ -189,48 +190,48 @@ function J(e) {
                 e
             );
         })(),
-        nn = e2 || ne,
-        [nr, nl] = l.useState(!nn),
-        [na, ni] = l.useState(!1),
-        [nu, no] = l.useState(!1),
-        ns = (0, c.bG)([S.Ay], () => S.Ay.useReducedMotion),
-        nc = (0, c.bG)([S.Ay], () => S.Ay.keyboardModeEnabled),
-        nd = (0, l.useRef)(null),
+        nr = e6 || nt,
+        [nl, na] = l.useState(!nr),
+        [ni, nu] = l.useState(!1),
+        [no, ns] = l.useState(!1),
+        nc = (0, c.bG)([S.Ay], () => S.Ay.useReducedMotion),
+        nd = (0, c.bG)([S.Ay], () => S.Ay.keyboardModeEnabled),
         nm = (0, l.useRef)(null),
         nf = (0, l.useRef)(null),
         np = (0, l.useRef)(null),
-        nh = l.useRef(!0),
-        [nv, nx] = l.useState(null),
-        ng = l.useRef(null),
-        nE = (0, D.z5)(tW, ng, e8, e9),
-        nb = l.useCallback(() => nd.current?.currentTime ?? null, []),
-        ny = l.useMemo(
+        nh = (0, l.useRef)(null),
+        nv = l.useRef(!0),
+        [nx, ng] = l.useState(null),
+        nE = l.useRef(null),
+        nb = (0, D.z5)(tZ, nE, e4, e8),
+        ny = l.useCallback(() => nm.current?.currentTime ?? null, []),
+        nS = l.useMemo(
             () => ({
                 get current() {
-                    return (0, _.c)(nd.current);
+                    return (0, $.c)(nm.current);
                 },
             }),
             [],
         );
-    (0, Q.A)({ videoRef: ny, canvasRef: nf, enabled: tW && e5 && !ns, canvasWidth: 32, canvasHeight: 18 });
+    (0, G.A)({ videoRef: nS, canvasRef: np, enabled: tZ && te && !nc, canvasWidth: 32, canvasHeight: 18 });
     let {
-            showStats: nS,
-            videoStats: nC,
-            onCloseStats: nw,
+            showStats: nw,
+            videoStats: nP,
+            onCloseStats: nN,
         } = (function (e) {
             let { videoRef: t, src: n, fileSizeBytes: r } = e,
                 a = null != n && "" !== n,
-                i = (0, c.bG)([X.Ay], () => !!a && X.Ay.isVideoStatsEnabled(n)),
+                i = (0, c.bG)([V.Ay], () => !!a && V.Ay.isVideoStatsEnabled(n)),
                 [u, o] = l.useState(null);
             return (
                 l.useEffect(() => {
                     if (!i) return;
                     let e = t.current;
                     if (null == e) {
-                        a && (0, X.Vh)(n, !1);
+                        a && (0, V.Vh)(n, !1);
                         return;
                     }
-                    let l = new H.s(e, r ?? void 0);
+                    let l = new Y.s(e, r ?? void 0);
                     return (
                         l.startTracking(o, { emitInitial: !0 }),
                         () => {
@@ -240,7 +241,7 @@ function J(e) {
                 }, [i, t, n, a, r]),
                 l.useEffect(
                     () => () => {
-                        a && (0, X.ke)(n);
+                        a && (0, V.ke)(n);
                     },
                     [n, a],
                 ),
@@ -248,18 +249,18 @@ function J(e) {
                     showStats: i,
                     videoStats: i ? u : null,
                     onCloseStats: l.useCallback(() => {
-                        a && (0, X.Vh)(n, !1);
+                        a && (0, V.Vh)(n, !1);
                     }, [n, a]),
                 }
             );
-        })({ videoRef: nd, src: tu, fileSizeBytes: eF }),
-        nP = l.useCallback(
+        })({ videoRef: nm, src: to, fileSizeBytes: eU }),
+        nA = l.useCallback(
             (e, t) => {
-                eu?.(e, t);
+                eo?.(e, t);
             },
-            [eu],
+            [eo],
         ),
-        { isHlsActive: nN, hls: nA } = (function (e, t) {
+        { isHlsActive: nC, hls: nR } = (function (e, t) {
             let { src: n, initialTimeSec: r = 0, onError: a, onHlsInstance: i, crossOrigin: u = "anonymous" } = t,
                 o = l.useRef(null),
                 [s, c] = l.useState(null),
@@ -276,7 +277,7 @@ function J(e) {
                     p.current = i;
                 }, [i]));
             let [v, x] = l.useState(!1),
-                g = !v && w.u.isHlsUrl(n) && (0, P.Ap)();
+                g = !v && N.u.isHlsUrl(n) && (0, A.Ap)();
             return (
                 l.useEffect(() => {
                     if (!g || null == n || null == e.current) return;
@@ -285,7 +286,7 @@ function J(e) {
                         l = null,
                         a = null;
                     return (
-                        (0, P.E)().then((e) => {
+                        (0, A.E)().then((e) => {
                             if (r) return;
                             if (!e.isSupported()) return void x(!0);
                             let i = (l = new e({
@@ -376,552 +377,565 @@ function J(e) {
                 }, [g, n, e]),
                 { isHlsActive: g, hlsRef: o, hls: s }
             );
-        })(ny, { src: tu, initialTimeSec: el, onError: nP, onHlsInstance: ej, crossOrigin: e7 }),
-        { isReady: nR } = (0, N.A)({ videoRef: ny, hls: nA, contentMetadata: tr, isHls: nN }),
-        nL = tl && !nR && !nN,
-        [nT, nk] = l.useState(null),
-        [nM, nj] = l.useState(0),
-        [nD, nI] = l.useState(0),
-        [nB, nF] = l.useState(!1),
-        nU = eo ?? nd.current?.duration ?? 0,
-        n_ = l.useRef(null),
-        [n$, nK] = l.useState(!1),
-        nO = (eV || eY) && t4 ? d.oA.SM : d.oA.MD,
-        { size: nQ, config: nG } = l.useMemo(() => (0, L.ZH)(nO, ez, t2), [nO, ez, t2]),
-        nX = (eQ ?? "portrait" === a) || t5,
-        nH = t5 ? void 0 : e$,
-        nV = !1 !== eH ? eH : !!t5 && "inline",
-        nY = (0, L.eD)({
-            hideTranscriptBtn: null == ec,
-            hideCaptionBtn: null == es,
-            hasDownloadBtn: null != eB,
-            extraButtonCount: e_?.length ?? 0,
+        })(nS, { src: to, initialTimeSec: ea, onError: nA, onHlsInstance: ej, crossOrigin: e9 }),
+        { isReady: nL } = (0, C.A)({ videoRef: nS, hls: nR, contentMetadata: tl, isHls: nC }),
+        nT = ta && !nL && !nC,
+        [nk, nM] = l.useState(null),
+        [nI, nj] = l.useState(0),
+        [nD, nB] = l.useState(0),
+        [nF, nU] = l.useState(!1),
+        n_ = es ?? nm.current?.duration ?? 0,
+        n$ = l.useRef(null),
+        [nK, nO] = l.useState(!1),
+        nQ = ez && t7 ? d.oA.SM : d.oA.MD,
+        { size: nG, config: nH } = l.useMemo(() => (0, T.ZH)(nQ, eW, t6), [nQ, eW, t6]),
+        nV = (eH ?? "portrait" === a) || ne,
+        nY = ne ? void 0 : eO,
+        nX = !1 !== eX ? eX : !!ne && "inline",
+        nz = (0, T.eD)({
+            hideTranscriptBtn: null == ed,
+            hideCaptionBtn: null == ec,
+            hasDownloadBtn: null != eF,
+            extraButtonCount: eK?.length ?? 0,
         }),
-        nz = l.useMemo(
+        nW = l.useMemo(
             () =>
-                eX
-                    ? (0, L.Dq)(
-                          (0, L.ZH)(nO, ez).config,
+                eY
+                    ? (0, T.Dq)(
+                          (0, T.ZH)(nQ, eW).config,
                           {
-                              showSkipButtons: !nX,
-                              showInlineVolumeSlider: !ne && !nt,
-                              trailingButtonCount: nY + +(null != nH),
-                              showPlaybackSpeedBtn: !1 === nV,
-                              showFullScreenBtn: !eO,
+                              showSkipButtons: !nV,
+                              showInlineVolumeSlider: !nt && !nn,
+                              trailingButtonCount: nz + +(null != nY),
+                              showPlaybackSpeedBtn: !1 === nX,
+                              showFullScreenBtn: !eG,
                           },
                           nD,
                       )
                     : null,
-            [eX, nO, ez, nX, ne, nt, nY, nH, nV, eO, nD],
+            [eY, nQ, eW, nV, nt, nn, nz, nY, nX, eG, nD],
         ),
-        nW = (0, y.A)(() => {
-            let e = n_.current;
-            nK(null != e && null != nz && e < nz);
+        nZ = (0, y.A)(() => {
+            let e = n$.current;
+            nO(null != e && null != nW && e < nW);
         });
-    l.useLayoutEffect(nW, [nz, nW]);
-    let nZ = l.useRef(null),
-        [nq, nJ] = l.useState(null),
-        n0 = t2 && null == nq;
+    l.useLayoutEffect(nZ, [nW, nZ]);
+    let nq = l.useRef(null),
+        [nJ, n0] = l.useState(null),
+        n1 = t6 && null == nJ;
     l.useEffect(() => {
-        if (!n0) return;
+        if (!n1) return;
         let e = window.setTimeout(() => {
-            let e = nm.current?.getBoundingClientRect().width ?? 0;
-            nJ(e > 0 ? e : 1 / 0);
-        }, Z);
+            let e = nf.current?.getBoundingClientRect().width ?? 0;
+            n0(e > 0 ? e : 1 / 0);
+        }, q);
         return () => window.clearTimeout(e);
-    }, [n0]);
-    let n1 = l.useMemo(() => {
-            if (!t2 || null == nq) return 0;
-            let e = (0, L.ZH)(nO, ez, !0).config,
+    }, [n1]);
+    let n2 = l.useMemo(() => {
+            if (!t6 || null == nJ) return 0;
+            let e = (0, T.ZH)(nQ, eW, !0).config,
                 t = {
-                    showSkipButtons: !nX,
-                    showInlineVolumeSlider: !nt,
-                    trailingButtonCount: nY,
-                    showPlaybackSpeedBtn: !0 !== nV,
-                    showFullScreenBtn: !eO,
+                    showSkipButtons: !nV,
+                    showInlineVolumeSlider: !nn,
+                    trailingButtonCount: nz,
+                    showPlaybackSpeedBtn: !0 !== nX,
+                    showFullScreenBtn: !eG,
                 },
                 n = [t, { ...t, showInlineVolumeSlider: !1 }, { ...t, showInlineVolumeSlider: !1, compactTime: !0 }],
-                r = n.findIndex((t) => nq >= (0, L.Dq)(e, t, nD));
+                r = n.findIndex((t) => nJ >= (0, T.Dq)(e, t, nD));
             return -1 === r ? n.length : r;
-        }, [t2, nq, nO, ez, nX, nt, nY, nV, eO, nD]),
-        [n2, n6] = l.useState(t2);
-    t2 !== n2 && (n6(t2), nJ(null));
-    let n4 = t2 ? n1 >= 1 : ne,
-        n8 = t2 ? n1 >= 2 : eG || n$,
-        n9 = nX || (t2 && n1 >= 3),
-        n3 = (0, y.A)((e) => {
+        }, [t6, nJ, nQ, eW, nV, nn, nz, nX, eG, nD]),
+        [n6, n3] = l.useState(t6);
+    t6 !== n6 && (n3(t6), n0(null));
+    let n7 = t6 ? n2 >= 1 : nt,
+        n4 = t6 ? n2 >= 2 : eV || nK,
+        n8 = nV || (t6 && n2 >= 3),
+        n5 = nr || n7,
+        [n9, re] = l.useState(n5);
+    n5 !== n9 && (re(n5), na(!n5));
+    let rt = (0, y.A)((e) => {
             let t = e.contentRect.width;
             if (!(t <= 0)) {
-                if (t2) {
-                    let e = nZ.current;
-                    null != e && (0, C._U)(e) && nJ(t);
+                if (t6) {
+                    let e = nq.current;
+                    null != e && (0, P._U)(e) && n0(t);
                     return;
                 }
-                ((n_.current = t), t8(t < 400), eY && t3(t < 240), nW());
+                ((n$.current = t), t4(t < 400), ez && t5(t < 240), nZ());
             }
         }),
-        n7 = eV || eX || eY || t2;
-    (0, b.g)(nm, n3, [], { enabled: n7, fireOnMount: n7 });
-    let n5 = nG.timelineVerticalPaddingPx;
+        rn = eY || ez || t6;
+    (0, b.g)(nf, rt, [], { enabled: rn, fireOnMount: rn });
+    let rr = nH.timelineVerticalPaddingPx;
     (0, E.u5)(() => {
-        nh.current && (nh.current = !1);
+        nv.current && (nv.current = !1);
     });
-    let re = (0, y.A)(() => {
-            if (null == nd.current) return;
-            let e = eE?.() ?? tq,
-                t = eb?.() ?? t0;
-            (e !== tq && tJ(e), t !== t0 && t1(t), (nd.current.muted = t), (nd.current.volume = t ? 0 : e));
+    let rl = (0, y.A)(() => {
+            if (null == nm.current) return;
+            let e = eb?.() ?? tJ,
+                t = ey?.() ?? t1;
+            (e !== tJ && t0(e), t !== t1 && t2(t), (nm.current.muted = t), (nm.current.volume = t ? 0 : e));
         }),
-        rt = (0, y.A)(() => {
-            (tW || re(), tZ(!0));
+        ra = (0, y.A)(() => {
+            (tZ || rl(), tq(!0));
         }),
-        rn = l.useCallback(
+        ri = l.useCallback(
             function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-                if (((tG.current = !0), th(e), ef?.(e, t), null != nd.current))
+                if (((tH.current = !0), tv(e), ep?.(e, t), null != nm.current))
                     switch (e) {
                         case d.Q6.PLAYING:
-                            (nx(null), rt(), nd.current.play());
+                            (ng(null), ra(), nm.current.play());
                             break;
                         case d.Q6.PAUSED:
-                            ((tK.current = !1), nd.current.pause(), (tV.current = !1));
+                            ((tO.current = !1), nm.current.pause(), (tX.current = !1));
                             break;
                         case d.Q6.ENDED:
-                            ni(!1);
+                            nu(!1);
                     }
             },
-            [ef, rt],
+            [ep, ra],
         );
     (l.useEffect(() => {
-        if (!eq) return;
+        if (!eJ) return;
         let e = null != t && (t === m.ip.HIDDEN || t === m.ip.EXITING || t === m.ip.EXITED),
-            n = null != t && tm && !td,
-            r = tc && !ts;
-        if ((e || n || r) && null != nd.current && tp === d.Q6.PLAYING) {
+            n = null != t && tf && !tm,
+            r = td && !tc;
+        if ((e || n || r) && null != nm.current && th === d.Q6.PLAYING) {
             let t = e || n ? d.KB.VISIBILITY : d.KB.FOCUS;
-            (nx(t), rn(d.Q6.PAUSED, t));
+            (ng(t), ri(d.Q6.PAUSED, t));
         }
-    }, [eq, t, ts, tc, td, tm, tp, rn]),
-        (0, G.A)({
-            videoRef: ny,
-            enabled: eq,
+    }, [eJ, t, tc, td, tm, tf, th, ri]),
+        (0, H.A)({
+            videoRef: nS,
+            enabled: eJ,
             onPipPause: () => {
-                (nx(d.KB.PICTURE_IN_PICTURE), rn(d.Q6.PAUSED, d.KB.PICTURE_IN_PICTURE));
+                (ng(d.KB.PICTURE_IN_PICTURE), ri(d.Q6.PAUSED, d.KB.PICTURE_IN_PICTURE));
             },
             onHiddenPause: () => {
-                (nx(d.KB.FOCUS), rn(d.Q6.PAUSED, d.KB.FOCUS));
+                (ng(d.KB.FOCUS), ri(d.Q6.PAUSED, d.KB.FOCUS));
             },
         }),
         l.useEffect(() => {
-            tc && eN?.(ts, tp);
-        }, [ts, tc, tp, eN]),
+            td && eC?.(tc, th);
+        }, [tc, td, th, eC]),
         l.useEffect(() => {
-            tm && eA?.(td, tp);
-        }, [td, tm, tp, eA]));
-    let [rr, rl] = l.useState(!1),
-        ra = l.useRef(null),
-        ri = l.useRef(0);
+            tf && eR?.(tm, th);
+        }, [tm, tf, th, eR]));
+    let [ru, ro] = l.useState(!1),
+        rs = l.useRef(null),
+        rc = l.useRef(0);
     l.useLayoutEffect(() => {
-        ri.current = performance.now();
+        rc.current = performance.now();
     }, []);
-    let ru = l.useCallback(() => {
-            switch ((null != ra.current && clearTimeout(ra.current), tp)) {
+    let rd = l.useCallback(() => {
+            switch ((null != rs.current && clearTimeout(rs.current), th)) {
                 case d.Q6.PLAYING:
-                    ra.current = setTimeout(
+                    rs.current = setTimeout(
                         () => {
-                            rl(!0);
+                            ro(!0);
                         },
-                        Math.max(0, 3e3 - (performance.now() - ri.current)),
+                        Math.max(0, 3e3 - (performance.now() - rc.current)),
                     );
                 case d.Q6.PAUSED:
                 case d.Q6.ENDED:
             }
-        }, [tp]),
-        ro = l.useCallback(() => {
-            (rl(!1), (ri.current = performance.now()), ru());
-        }, [ru]);
-    function rs() {
-        (tv || tx(!0), ro());
+        }, [th]),
+        rm = l.useCallback(() => {
+            (ro(!1), (rc.current = performance.now()), rd());
+        }, [rd]);
+    function rf() {
+        (tx || tg(!0), rm());
     }
     (l.useEffect(() => {
-        if (tp !== d.Q6.PLAYING) {
-            (rl(!1), null != ra.current && clearTimeout(ra.current));
+        if (th !== d.Q6.PLAYING) {
+            (ro(!1), null != rs.current && clearTimeout(rs.current));
             return;
         }
         return (
-            ru(),
+            rd(),
             () => {
-                null != ra.current && clearTimeout(ra.current);
+                null != rs.current && clearTimeout(rs.current);
             }
         );
-    }, [tp, ru]),
+    }, [th, rd]),
         l.useEffect(
             () => () => {
-                null != tM.current && clearTimeout(tM.current);
+                null != tI.current && clearTimeout(tI.current);
             },
             [],
         ));
-    let rc = tb && nc,
-        rd = tp === d.Q6.ENDED,
-        rm = rc || ((tb || tv || rd) && !rr);
-    function rf() {
-        ty(!0);
-    }
-    function rp(e) {
-        ((0, o.vq)(e.relatedTarget, Node) && e.currentTarget.contains(e.relatedTarget)) || ty(!1);
-    }
-    let rh = l.useRef(!1);
-    l.useEffect(() => {
-        (rh.current && !rc && ro(), (rh.current = rc));
-    }, [rc, ro]);
-    let rv = l.useRef(ep);
+    let rp = ty && nd,
+        rh = th === d.Q6.ENDED,
+        rv = rp || ((ty || tx || rh) && !ru);
     function rx() {
-        return (0, C.qf)(nm.current, ny.current);
+        tS(!0);
     }
-    rv.current = ep;
-    let rg = (0, y.A)(() => {
-        let e = nZ.current;
+    function rg(e) {
+        ((0, o.vq)(e.relatedTarget, Node) && e.currentTarget.contains(e.relatedTarget)) || tS(!1);
+    }
+    let rE = l.useRef(!1);
+    l.useEffect(() => {
+        (rE.current && !rp && rm(), (rE.current = rp));
+    }, [rp, rm]);
+    let rb = l.useRef(eh);
+    function ry() {
+        return (0, P.qf)(nf.current, nS.current);
+    }
+    rb.current = eh;
+    let rS = (0, y.A)(() => {
+        let e = nq.current;
         if (null == e) return;
-        if ((0, C._U)(e)) {
-            let e = nm.current?.getBoundingClientRect().width ?? 0;
-            e > 0 && nJ(e);
+        if ((0, P._U)(e)) {
+            let e = nf.current?.getBoundingClientRect().width ?? 0;
+            e > 0 && n0(e);
             return;
         }
-        (e.removeEventListener(C.Wb, rg), (nZ.current = null), t6(!1), rv.current?.(!1));
-        let t = ny.current;
+        (e.removeEventListener(P.Wb, rS), (nq.current = null), t3(!1), rb.current?.(!1));
+        let t = nS.current;
         if (e !== t) return;
-        t.muted !== t0 && rF(t.muted);
+        t.muted !== t1 && rK(t.muted);
         let n = t.ended ? d.Q6.ENDED : t.paused ? d.Q6.PAUSED : d.Q6.PLAYING;
-        n !== tp && rn(n, d.KB.USER);
+        n !== th && ri(n, d.KB.USER);
     });
-    function rE() {
-        null == nd.current ||
-            (ry(Math.max((tB.current ?? nd.current.currentTime) - 10, 0)),
-            tp === d.Q6.ENDED && rn(d.Q6.PAUSED, d.KB.SEEK));
+    function rw() {
+        null == nm.current ||
+            (rN(Math.max((tF.current ?? nm.current.currentTime) - 10, 0)),
+            th === d.Q6.ENDED && ri(d.Q6.PAUSED, d.KB.SEEK));
     }
-    function rb() {
-        if (null == nd.current) return;
-        let e = Math.min((tB.current ?? nd.current.currentTime) + 10, nU);
-        (ry(e), tp !== d.Q6.ENDED && e >= nd.current.duration && rn(d.Q6.ENDED, d.KB.SEEK));
+    function rP() {
+        if (null == nm.current) return;
+        let e = Math.min((tF.current ?? nm.current.currentTime) + 10, n_);
+        (rN(e), th !== d.Q6.ENDED && e >= nm.current.duration && ri(d.Q6.ENDED, d.KB.SEEK));
     }
     l.useEffect(
         () => () => {
-            nZ.current?.removeEventListener(C.Wb, rg);
+            nq.current?.removeEventListener(P.Wb, rS);
         },
-        [rg],
+        [rS],
     );
-    let ry = l.useCallback(
+    let rN = l.useCallback(
         function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-            if (null == nd.current) return;
-            let n = nd.current.currentTime;
-            ((tB.current = e),
-                tP((e / (nd.current.duration ?? 1)) * 100),
-                tk(!0),
-                null != tM.current && clearTimeout(tM.current),
-                (tM.current = setTimeout(() => {
-                    (tk(!1), (tM.current = null));
+            if (null == nm.current) return;
+            let n = nm.current.currentTime;
+            ((tF.current = e),
+                tA((e / (nm.current.duration ?? 1)) * 100),
+                tM(!0),
+                null != tI.current && clearTimeout(tI.current),
+                (tI.current = setTimeout(() => {
+                    (tM(!1), (tI.current = null));
                 }, 100)),
-                (tI.current = !0),
-                (nd.current.currentTime = e),
-                t && eR?.(n, e));
+                (tB.current = !0),
+                (nm.current.currentTime = e),
+                t && eL?.(n, e));
         },
-        [eR],
+        [eL],
     );
-    function rS() {
-        if (null != nd.current)
-            switch (tp) {
+    function rA() {
+        if (null != nm.current)
+            switch (th) {
                 case d.Q6.ENDED:
-                    (ry(0), rn(d.Q6.PLAYING, d.KB.USER));
+                    (rN(0), ri(d.Q6.PLAYING, d.KB.USER));
                     break;
                 case d.Q6.PLAYING:
-                    (nx(d.KB.USER), rn(d.Q6.PAUSED, d.KB.USER));
+                    (ng(d.KB.USER), ri(d.Q6.PAUSED, d.KB.USER));
                     break;
                 default:
-                    rn(d.Q6.PLAYING, d.KB.USER);
+                    ri(d.Q6.PLAYING, d.KB.USER);
             }
     }
     function rC() {
-        (tZ(!0), rS());
+        (tq(!0), rA());
     }
-    function rw(e, t) {
+    function rR(e, t) {
         return (
-            e === ny.current ||
-            (!tW && (e === t || e === nm.current || ((0, o.vq)(e, Node) && tL.current?.contains(e))))
+            e === nS.current ||
+            (!tZ && (e === t || e === nf.current || ((0, o.vq)(e, Node) && tT.current?.contains(e))))
         );
     }
-    function rP(e) {
+    function rL(e) {
         null != eD ? eD(e) : rC();
     }
-    let rN = (0, y.A)(() => {
-        let e = nd.current?.duration;
-        null != e && e > 0 && isFinite(e) && nI(e);
+    let rT = (0, y.A)(() => {
+        let e = nm.current?.duration;
+        null != e && e > 0 && isFinite(e) && nB(e);
     });
     l.useEffect(() => {
-        let e = nd.current;
-        if (null != e && eX)
-            return (e.addEventListener("durationchange", rN), () => e.removeEventListener("durationchange", rN));
-    }, [eX, rN]);
-    let rA = l.useCallback(() => {
-        if (null == nd.current || 0 === nd.current.textTracks.length) return;
-        let e = nd.current.textTracks[0];
+        let e = nm.current;
+        if (null != e && eY)
+            return (e.addEventListener("durationchange", rT), () => e.removeEventListener("durationchange", rT));
+    }, [eY, rT]);
+    let rk = l.useCallback(() => {
+        if (null == nm.current || 0 === nm.current.textTracks.length) return;
+        let e = nm.current.textTracks[0];
         if (((e.mode = "hidden"), null != e.cues))
             for (let t = 0; t < e.cues.length; t++) {
                 let n = e.cues[t];
-                (0, U.C)(n) &&
+                (0, _.C)(n) &&
                     ((n.id = `cue-${t}`),
                     (n.onenter = () => {
-                        nk(n);
+                        nM(n);
                     }),
                     (n.onexit = () =>
                         (function (e) {
-                            nk((t) => (t?.id === e.id ? null : t));
+                            nM((t) => (t?.id === e.id ? null : t));
                         })(n)));
             }
     }, []);
-    function rR(e) {
-        if (null != nd.current) {
+    function rM(e) {
+        if (null != nm.current) {
             if (tj === d.h$.BUFFERING) {
-                let e = null != tz.current ? performance.now() - tz.current : null;
-                eP?.(e);
+                let e = null != tW.current ? performance.now() - tW.current : null;
+                eA?.(e);
             } else if (tj === d.h$.LOADING) {
-                let e = null != tY.current ? performance.now() - tY.current : null;
-                eS?.(e);
+                let e = null != tz.current ? performance.now() - tz.current : null;
+                ew?.(e);
             }
-            (tD(d.h$.READY), tp === d.Q6.PLAYING && (tK.current || rn(d.Q6.PLAYING, d.KB.BUFFERING_RECOVERY)));
+            (tD(d.h$.READY), th === d.Q6.PLAYING && (tO.current || ri(d.Q6.PLAYING, d.KB.BUFFERING_RECOVERY)));
         }
     }
-    function rL(e) {
-        if ((ry(e), tp === d.Q6.ENDED && !tO.current)) {
-            let t = nd.current?.duration;
-            (null == t || Number.isNaN(t) || e < t) && rn(d.Q6.PLAYING, d.KB.USER);
+    function rI(e) {
+        if ((rN(e), th === d.Q6.ENDED && !tQ.current)) {
+            let t = nm.current?.duration;
+            (null == t || Number.isNaN(t) || e < t) && ri(d.Q6.PLAYING, d.KB.USER);
         }
     }
     l.useEffect(() => {
-        if (null == np.current) return;
-        let e = np.current;
+        if (null == nh.current) return;
+        let e = nh.current;
         return (
-            e.addEventListener("load", rA),
+            e.addEventListener("load", rk),
             () => {
-                null != e && e.removeEventListener("load", rA);
+                null != e && e.removeEventListener("load", rk);
             }
         );
-    }, [rA]);
-    let [{ controlBarAnimSpring: rT }, rk] = (0, f.z)(() => ({
+    }, [rk]);
+    let [{ controlBarAnimSpring: rj }, rD] = (0, f.z)(() => ({
             from: { controlBarAnimSpring: 0 },
-            config: q,
+            config: J,
             onStart: () => {
-                tH(!1);
+                tY(!1);
             },
             onRest: () => {
-                tH(!0);
+                tY(!0);
             },
             onChange: {
                 controlBarAnimSpring: (e) => {
-                    1 === e && tH(!0);
+                    1 === e && tY(!0);
                 },
             },
         })),
-        rM = (0, l.useRef)(null),
-        [{ captionHeightSpring: rj }, rD] = (0, f.z)(() => ({ from: { captionHeightSpring: 0 }, config: q }));
+        rB = (0, l.useRef)(null),
+        [{ captionHeightSpring: rF }, rU] = (0, f.z)(() => ({ from: { captionHeightSpring: 0 }, config: J }));
     (l.useEffect(
         () => (
-            rD({
-                captionHeightSpring: nu && null != nT ? (rM.current?.clientHeight ?? 0) : 0,
-                default: { immediate: ns },
+            rU({
+                captionHeightSpring: no && null != nk ? (rB.current?.clientHeight ?? 0) : 0,
+                default: { immediate: nc },
             }),
             () => {
-                rj.stop();
+                rF.stop();
             }
         ),
-        [nu, rD, ns, nT, rj],
+        [no, rU, nc, nk, rF],
     ),
         l.useEffect(
             () => (
-                rk({ controlBarAnimSpring: rm || t_ ? 1 : 0, default: { immediate: ns } }),
+                rD({ controlBarAnimSpring: rv || t$ ? 1 : 0, default: { immediate: nc } }),
                 () => {
-                    rT.stop();
+                    rj.stop();
                 }
             ),
-            [rm, rk, ns, t_, rT],
+            [rv, rD, nc, t$, rj],
         ));
-    let rI = tp === d.Q6.ENDED && null != ed,
-        rB = l.useCallback(
+    let r_ = th === d.Q6.ENDED && null != em,
+        r$ = l.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : d.KB.USER;
-                null != nd.current && (ry(0), rn(d.Q6.PLAYING, e));
+                null != nm.current && (rN(0), ri(d.Q6.PLAYING, e));
             },
-            [ry, rn],
+            [rN, ri],
         );
-    function rF(e) {
-        (t1(e), ev?.(e));
+    function rK(e) {
+        (t2(e), ex?.(e));
     }
-    let rU = l.useRef(null),
-        r_ = (0, y.A)(rS),
-        r$ = l.useCallback(
+    let rO = l.useRef(null),
+        rQ = (0, y.A)(rA),
+        rG = l.useCallback(
             (e) => {
-                (ro(), rU.current?.(e.nativeEvent));
+                (rm(), rO.current?.(e.nativeEvent));
             },
-            [ro],
-        );
-    l.useImperativeHandle(
-        ta,
-        () => ({
-            play: () => {
-                rn(d.Q6.PLAYING, d.KB.USER);
-            },
-            pause: () => {
-                rn(d.Q6.PAUSED, d.KB.USER);
-            },
-            togglePlayback: () => {
-                r_();
-            },
-            seek: (e) => {
-                ry(e);
-            },
-        }),
-        [rn, ry, r_],
-    );
-    let rK = {
+            [rm],
+        ),
+        rH = l.useContext(w.wH),
+        rV = l.useRef(null);
+    (0, w.vL)(rV);
+    let rY = l.useContext(w.oH),
+        rX = (0, w.b5)(() => ri(d.Q6.PAUSED, d.KB.USER), t$, !0, rS);
+    (l.useEffect(() => {
+        th !== d.Q6.PLAYING && null != nS.current && rX?.playback(nS.current, !1);
+    }, [rX, th, nS]),
+        l.useImperativeHandle(
+            ti,
+            () => ({
+                play: () => {
+                    ri(d.Q6.PLAYING, d.KB.USER);
+                },
+                pause: () => {
+                    ri(d.Q6.PAUSED, d.KB.USER);
+                },
+                togglePlayback: () => {
+                    rQ();
+                },
+                seek: (e) => {
+                    rN(e);
+                },
+            }),
+            [ri, rN, rQ],
+        ));
+    let rz = {
             ref: l.useCallback(
                 (e) => {
-                    nd.current = e;
-                    let t = (0, _.c)(e);
-                    ((tf.current = t), "function" == typeof ti ? ti(t) : null != ti && (ti.current = t));
+                    nm.current = e;
+                    let t = (0, $.c)(e);
+                    ((tp.current = t), "function" == typeof tu ? tu(t) : null != tu && (tu.current = t));
                 },
-                [ti, tf],
+                [tu, tp],
             ),
-            alt: J,
+            alt: ee,
             playsInline: !0,
-            mediaLayoutType: t2 ? V.d.STATIC : V.d.RESPONSIVE,
-            className: i()({ [z.R]: rI, [z.IR]: !0, [z.FP]: "cover" === te && !t2 }),
+            mediaLayoutType: t6 ? X.d.STATIC : X.d.RESPONSIVE,
+            className: i()({ [W.R]: r_, [W.IR]: !0, [W.FP]: "cover" === tt && !t6 && !rH }),
             controls: !1,
-            poster: et,
-            preload: tW ? eI : tg ? "metadata" : "none",
+            poster: en,
+            preload: tZ ? eB : tE ? "metadata" : "none",
             disablePictureInPicture: !0,
             "data-testid": "discord-web-video-player-video",
             onTimeUpdate: function (e) {
-                null != nd.current &&
-                    (ea?.(nd.current.currentTime, nd.current.duration),
-                    tI.current || tN((nd.current.currentTime / nd.current.duration) * 100));
+                null != nm.current &&
+                    (ei?.(nm.current.currentTime, nm.current.duration),
+                    tB.current || tC((nm.current.currentTime / nm.current.duration) * 100));
             },
             onEnded: function (e) {
-                (tD(d.h$.READY), ei?.(), tO.current || rn(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE));
+                (tD(d.h$.READY), eu?.(), tQ.current || ri(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE));
             },
             onLoadedData: function (e) {
                 if (tj === d.h$.LOADING) {
-                    let e = null != tY.current ? performance.now() - tY.current : null;
-                    (eS?.(e), tD(d.h$.READY));
+                    let e = null != tz.current ? performance.now() - tz.current : null;
+                    (ew?.(e), tD(d.h$.READY));
                 }
             },
             onLoadedMetadata: function (e) {
-                if (null == nd.current) return;
-                (el > 0 && !nN && ry(el, !1), re());
-                let t = nd.current.duration;
-                (t > 0 && isFinite(t) && nj(t), rN(), nF(!0));
+                if (null == nm.current) return;
+                (ea > 0 && !nC && rN(ea, !1), rl());
+                let t = nm.current.duration;
+                (t > 0 && isFinite(t) && nj(t), rT(), nU(!0));
             },
             onLoadStart: function () {
-                ((tY.current = performance.now()), ey?.());
+                ((tz.current = performance.now()), eS?.());
             },
             onPlaying: function () {
-                tV.current && (eC?.(performance.now()), (tV.current = !1));
+                (null != nS.current && rX?.playback(nS.current, !0),
+                    tX.current && (eP?.(performance.now()), (tX.current = !1)));
             },
             onWaiting: function (e) {
-                ((tz.current = performance.now()), ew?.(), tD(d.h$.BUFFERING));
+                ((tW.current = performance.now()), eN?.(), tD(d.h$.BUFFERING));
             },
             onProgress: function (e) {
-                if (null == nd.current) return;
+                if (null == nm.current) return;
                 let t = [];
-                for (let e = 0; e < nd.current.buffered.length; e++) {
-                    let n = nd.current.buffered.start(e),
-                        r = nd.current.buffered.end(e);
-                    r - n < 1 || t.push({ start: n / nd.current.duration, size: (r - n) / nd.current.duration });
+                for (let e = 0; e < nm.current.buffered.length; e++) {
+                    let n = nm.current.buffered.start(e),
+                        r = nm.current.buffered.end(e);
+                    r - n < 1 || t.push({ start: n / nm.current.duration, size: (r - n) / nm.current.duration });
                 }
-                tU(t);
+                t_(t);
             },
-            onCanPlay: rR,
-            onCanPlayThrough: rR,
+            onCanPlay: rM,
+            onCanPlayThrough: rM,
             onSeeked: function () {
-                ((tI.current = !1),
-                    (tB.current = null),
-                    null != nd.current && tN((nd.current.currentTime / nd.current.duration) * 100));
+                ((tB.current = !1),
+                    (tF.current = null),
+                    null != nm.current && tC((nm.current.currentTime / nm.current.duration) * 100));
             },
             onAbort: function () {
-                return nP(d.SB.ABORT);
+                return nA(d.SB.ABORT);
             },
             onError: function () {
-                return nP(d.SB.ERROR);
+                return nA(d.SB.ERROR);
             },
             onEmptied: function () {
-                return nP(d.SB.EMPTIED);
+                return nA(d.SB.EMPTIED);
             },
             onStalled: function () {
-                return nP(d.SB.STALLED);
+                return nA(d.SB.STALLED);
             },
-            onClick: rP,
-            crossOrigin: e7 ?? void 0,
-            src: nN || nL ? null : (tu ?? null),
+            onClick: rL,
+            crossOrigin: e9 ?? void 0,
+            src: nC || nT ? null : (to ?? null),
             onSourceError: function () {
-                return nP(d.SB.SOURCE_ERROR);
+                return nA(d.SB.SOURCE_ERROR);
             },
-            isScrubbing: t_,
+            isScrubbing: t$,
             children: (0, r.jsxs)(r.Fragment, {
                 children: [
-                    null != es &&
+                    null != ec &&
                         (0, r.jsx)("track", {
-                            ref: np,
-                            src: es,
+                            ref: nh,
+                            src: ec,
                             label: "English",
                             kind: "captions",
                             srcLang: "en",
                             default: !0,
                         }),
-                    null != e8 && (0, r.jsx)("track", { ref: ng, src: e8, kind: "metadata" }),
+                    null != e4 && (0, r.jsx)("track", { ref: nE, src: e4, kind: "metadata" }),
                 ],
             }),
         },
-        rO = (0, r.jsx)(M, {
-            children: (0, r.jsx)(A.pT, {
-                activeLayer: t2 ? j : void 0,
-                isFullscreen: t2,
-                videoRef: nd,
-                isActive: tW,
-                controlBarConfig: nG,
-                isControlBarExpanded: rm,
+        rW = (0, r.jsx)(I, {
+            children: (0, r.jsx)(R.pT, {
+                activeLayer: t6 ? j : void 0,
+                isFullscreen: t6,
+                videoRef: nm,
+                isActive: tZ,
+                controlBarConfig: nH,
+                isControlBarExpanded: rv,
                 children: (0, r.jsx)(p.D, {
-                    className: i()(z.W6, I.i.blurple, { [z.nZ]: !tW }),
-                    style: { minWidth: tt, minHeight: tn },
-                    "data-fullscreen": t2,
-                    "data-dvp-controls-visible": rm || t_,
+                    innerRef: rV,
+                    className: i()(W.W6, B.i.blurple, { [W.YN]: rY, [W.D$]: null != rX, [W.nZ]: !tZ }),
+                    style: rY ? void 0 : { minWidth: tn, minHeight: tr },
+                    "data-fullscreen": t6,
+                    "data-dvp-controls-visible": rv || t$,
                     "data-testid": "discord-web-video-player-container",
-                    tabIndex: tW ? -1 : 0,
-                    focusProps: tW ? void 0 : { ringTarget: tL },
+                    tabIndex: tZ ? -1 : 0,
+                    focusProps: tZ ? void 0 : { ringTarget: tT },
                     onMouseEnter: function () {
-                        (tx(!0),
-                            rl(!1),
-                            er && tE(!0),
-                            (ri.current = performance.now()),
-                            null != ra.current && clearTimeout(ra.current));
+                        (tg(!0),
+                            ro(!1),
+                            el && tb(!0),
+                            (rc.current = performance.now()),
+                            null != rs.current && clearTimeout(rs.current));
                     },
                     onMouseLeave: function () {
-                        (tx(!1), rl(!1));
+                        (tg(!1), ro(!1));
                     },
-                    "aria-label": tW ? void 0 : Y.intl.string(Y.t.RscU7I),
-                    onClick: tW ? void 0 : rP,
+                    "aria-label": tZ ? void 0 : z.intl.string(z.t.RscU7I),
+                    onClick: tZ ? void 0 : rL,
                     onKeyDown: function (e) {
                         e.key !== d.TJ.SPACE ||
-                            (e.target !== e.currentTarget && e.target !== nm.current) ||
-                            (e.preventDefault(), tW || e.repeat || (ro(), rC()));
+                            (e.target !== e.currentTarget && e.target !== nf.current) ||
+                            (e.preventDefault(), tZ || e.repeat || (rm(), rC()));
                     },
                     onPointerDown: function (e) {
-                        (rs(),
-                            (tA.current = null),
+                        (rf(),
                             (tR.current = null),
+                            (tL.current = null),
                             "touch" !== e.pointerType ||
                                 (e.isPrimary &&
                                     null == eD &&
-                                    rw(e.target, e.currentTarget) &&
-                                    (tA.current = {
+                                    rR(e.target, e.currentTarget) &&
+                                    (tR.current = {
                                         pointerId: e.pointerId,
                                         x: e.clientX,
                                         y: e.clientY,
@@ -930,369 +944,373 @@ function J(e) {
                                     })));
                     },
                     onPointerMove: function (e) {
-                        let t = tA.current;
+                        let t = tR.current;
                         null != t && Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 && (t.moved = !0);
                     },
                     onPointerUp: function (e) {
-                        let t = tA.current;
-                        ((tA.current = null),
+                        let t = tR.current;
+                        ((tR.current = null),
                             null == t ||
                                 "touch" !== e.pointerType ||
                                 e.pointerId !== t.pointerId ||
-                                !rw(e.target, e.currentTarget) ||
-                                ((tR.current = { target: e.target, expiresAt: performance.now() + 1e4 }),
+                                !rR(e.target, e.currentTarget) ||
+                                ((tL.current = { target: e.target, expiresAt: performance.now() + 1e4 }),
                                 t.moved ||
                                     performance.now() - t.startedAt > 500 ||
                                     Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 ||
                                     rC()));
                     },
                     onPointerCancel: () => {
-                        tA.current = null;
+                        tR.current = null;
                     },
                     onPointerLeave: () => {
-                        tA.current = null;
+                        tR.current = null;
                     },
                     onClickCapture: function (e) {
-                        let t = tR.current;
+                        let t = tL.current;
                         if (null == t || 0 === e.detail) return;
                         if (performance.now() > t.expiresAt) {
-                            tR.current = null;
+                            tL.current = null;
                             return;
                         }
                         let n = (0, o.vq)(t.target, Node) && !t.target.isConnected;
-                        (e.target === t.target || n) && ((tR.current = null), e.preventDefault(), e.stopPropagation());
+                        (e.target === t.target || n) && ((tL.current = null), e.preventDefault(), e.stopPropagation());
                     },
-                    onMouseMove: rs,
+                    onMouseMove: rf,
                     children: (0, r.jsxs)("div", {
-                        ref: nm,
-                        className: i()(z.NS, { [z.DO]: "portrait" === a, [z.r7]: "landscape" === a }),
+                        ref: nf,
+                        className: i()(W.NS, { [W.DO]: "portrait" === a, [W.r7]: "landscape" === a }),
                         tabIndex: -1,
-                        onKeyDown: r$,
+                        onKeyDown: rG,
                         "data-testid": "discord-web-video-player-frame",
                         style: {
-                            "--custom-footer-horizontal-padding": `${nG.footerHorizontalPaddingPx}px`,
-                            "--custom-footer-bottom": `${nG.footerBottomPx}px`,
-                            "--custom-footer-scrim-height": `${nG.scrimHeightPx}px`,
-                            "--custom-controls-gap": `${nG.controlsGapPx}px`,
-                            "--custom-controls-mid-gap": `${nG.midGroupGapPx}px`,
-                            "--custom-duration-margin": `${nG.durationMarginPx}px`,
-                            "--custom-playhead-size": `${nG.playheadSizePx}px`,
-                            "--custom-timeline-hitbox-offset": `${nG.timelineHitboxOffsetPx}px`,
-                            "--custom-dvp-timeline-row-gap": nQ === d.oA.LG ? "var(--space-6)" : "var(--space-4)",
-                            "--custom-volume-slider-margin-start": `${nG.volumeSliderMarginStartPx}px`,
-                            "--custom-volume-slider-padding-inline": `${nG.volumeSliderPaddingInlinePx}px`,
-                            "--custom-volume-group-margin-end": `${nG.volumeGroupMarginEndPx}px`,
-                            "--custom-volume-flex-shrink": nG.volumeFlexShrink,
+                            "--custom-footer-horizontal-padding": `${nH.footerHorizontalPaddingPx}px`,
+                            "--custom-footer-bottom": `${nH.footerBottomPx}px`,
+                            "--custom-footer-scrim-height": `${nH.scrimHeightPx}px`,
+                            "--custom-controls-gap": `${nH.controlsGapPx}px`,
+                            "--custom-controls-mid-gap": `${nH.midGroupGapPx}px`,
+                            "--custom-duration-margin": `${nH.durationMarginPx}px`,
+                            "--custom-playhead-size": `${nH.playheadSizePx}px`,
+                            "--custom-timeline-hitbox-offset": `${nH.timelineHitboxOffsetPx}px`,
+                            "--custom-dvp-timeline-row-gap": nG === d.oA.LG ? "var(--space-6)" : "var(--space-4)",
+                            "--custom-volume-slider-margin-start": `${nH.volumeSliderMarginStartPx}px`,
+                            "--custom-volume-slider-padding-inline": `${nH.volumeSliderPaddingInlinePx}px`,
+                            "--custom-volume-group-margin-end": `${nH.volumeGroupMarginEndPx}px`,
+                            "--custom-volume-flex-shrink": nH.volumeFlexShrink,
                             "--custom-controls-end-width":
-                                null != nG.trailingGroupWidthPx ? `${nG.trailingGroupWidthPx}px` : "auto",
+                                null != nH.trailingGroupWidthPx ? `${nH.trailingGroupWidthPx}px` : "auto",
                         },
                         children: [
-                            tW && e5 && !ns && (0, r.jsx)("canvas", { ref: nf, className: z.Xm }),
-                            rI && ed?.({ replay: rB }),
-                            em(rK),
+                            tZ && te && !nc && (0, r.jsx)("canvas", { ref: np, className: W.Xm }),
+                            r_ && em?.({ replay: r$ }),
+                            ef(rz),
                             tj !== d.h$.READY &&
-                                tp === d.Q6.PLAYING &&
-                                null != tu &&
+                                th === d.Q6.PLAYING &&
+                                null != to &&
                                 (0, r.jsx)("span", {
-                                    className: i()(z.S, { [z.F]: "center" === e3 }),
+                                    className: i()(W.S, { [W.F]: "center" === e5 }),
                                     "data-testid": "discord-web-video-player-loading-spinner",
                                     children: (0, r.jsx)(h.y, { type: h.y.Type.WANDERING_CUBES }),
                                 }),
-                            (0, r.jsx)(K.A, {
-                                message: to({ hasVideoAsset: null != tu, playerState: tp, pauseReason: nv }),
-                                showOverlay: null == tu,
+                            (0, r.jsx)(O.A, {
+                                message: ts({ hasVideoAsset: null != to, playerState: th, pauseReason: nx }),
+                                showOverlay: null == to,
                             }),
-                            nS &&
-                                null != nC &&
+                            !rH &&
+                                nw &&
+                                null != nP &&
                                 (0, r.jsx)(l.Suspense, {
                                     fallback: null,
-                                    children: (0, r.jsx)(W, { stats: nC, onClose: nw }),
+                                    children: (0, r.jsx)(Z, { stats: nP, onClose: nN }),
                                 }),
-                            null != eT &&
+                            !rH &&
+                                null != ek &&
                                 (0, r.jsx)(u.animated.div, {
-                                    className: z.MU,
+                                    className: W.MU,
                                     style: {
-                                        opacity: (0, u.to)([rT.to({ range: [0, 1], output: [0, 1] })], (e) => `${e}`),
-                                        visibility: (0, u.to)([rT.to({ range: [0, 1], output: [0, 1] })], (e) =>
+                                        opacity: (0, u.to)([rj.to({ range: [0, 1], output: [0, 1] })], (e) => `${e}`),
+                                        visibility: (0, u.to)([rj.to({ range: [0, 1], output: [0, 1] })], (e) =>
                                             e < 0.1 ? "hidden" : "visible",
                                         ),
-                                        pointerEvents: (0, u.to)([rT.to({ range: [0, 1], output: [0, 1] })], (e) =>
+                                        pointerEvents: (0, u.to)([rj.to({ range: [0, 1], output: [0, 1] })], (e) =>
                                             e < 0.3 ? "none" : "auto",
                                         ),
                                     },
-                                    children: eT(),
+                                    children: ek(),
                                 }),
-                            tW &&
-                                null != eK &&
+                            !rH &&
+                                tZ &&
+                                null != eQ &&
                                 (0, r.jsx)("div", {
-                                    className: z.Wq,
+                                    className: W.Wq,
                                     "data-testid": "discord-web-video-player-top-start-overlay",
-                                    onFocus: rf,
-                                    onBlur: rp,
-                                    children: eK({ visible: rm, animSpring: rT, size: nQ }),
+                                    onFocus: rx,
+                                    onBlur: rg,
+                                    children: eQ({ visible: rv, animSpring: rj, size: nG }),
                                 }),
-                            na &&
-                                tp !== d.Q6.ENDED &&
-                                null != ec &&
+                            ni &&
+                                th !== d.Q6.ENDED &&
+                                null != ed &&
                                 (0, r.jsxs)(r.Fragment, {
                                     children: [
                                         (0, r.jsx)(p.D, {
                                             onClick: () => {
-                                                (tp === d.Q6.PAUSED && rn(d.Q6.PLAYING, d.KB.USER), ni(!1));
+                                                (th === d.Q6.PAUSED && ri(d.Q6.PLAYING, d.KB.USER), nu(!1));
                                             },
                                             tabIndex: -1,
-                                            children: (0, r.jsx)("div", { className: z.BG }),
+                                            children: (0, r.jsx)("div", { className: W.BG }),
                                         }),
                                         (0, r.jsx)(u.animated.div, {
-                                            className: i()(z.xr, eM, { [z.MZ]: "portrait" === a }),
+                                            className: i()(W.xr, eI, { [W.MZ]: "portrait" === a }),
                                             "data-testid": "discord-web-video-player-transcript",
                                             style: {
                                                 marginBottom: (0, u.to)(
-                                                    [rT, rj],
-                                                    (e, t) => `${e * nG.barHeightPx + t}px`,
+                                                    [rj, rF],
+                                                    (e, t) => `${e * nH.barHeightPx + t}px`,
                                                 ),
                                             },
-                                            children: (0, r.jsx)(F.X, {
-                                                text: ec,
+                                            children: (0, r.jsx)(U.X, {
+                                                text: ed,
                                                 onClose: function () {
-                                                    ni(!1);
+                                                    nu(!1);
                                                 },
                                             }),
                                         }),
                                     ],
                                 }),
-                            tW &&
+                            tZ &&
                                 (0, r.jsx)(u.animated.div, {
-                                    className: z.Jp,
+                                    className: W.Jp,
                                     style: {
-                                        opacity: (0, u.to)([rT.to({ range: [0, 1], output: [0, 1] })], (e) => `${e}`),
+                                        opacity: (0, u.to)([rj.to({ range: [0, 1], output: [0, 1] })], (e) => `${e}`),
                                     },
                                 }),
                             (0, r.jsx)(
                                 "div",
                                 {
-                                    className: i()(z.yf, {
-                                        [z.ZH]: tG.current && tp === d.Q6.PLAYING,
-                                        [z.v7]: tG.current && tp === d.Q6.PAUSED,
+                                    className: i()(W.yf, {
+                                        [W.ZH]: tH.current && th === d.Q6.PLAYING,
+                                        [W.v7]: tH.current && th === d.Q6.PAUSED,
                                     }),
                                     style: { "--custom-play-pause-pop-ms": "1000ms" },
                                     children:
-                                        tp === d.Q6.PLAYING
-                                            ? (0, r.jsx)(v.PlayIcon, { className: z.PK })
-                                            : (0, r.jsx)(x.PauseIcon, { className: z.PK }),
+                                        th === d.Q6.PLAYING
+                                            ? (0, r.jsx)(v.PlayIcon, { className: W.PK })
+                                            : (0, r.jsx)(x.PauseIcon, { className: W.PK }),
                                 },
-                                tp,
+                                th,
                             ),
-                            nu &&
-                                null != nT &&
-                                !rI &&
+                            no &&
+                                null != nk &&
+                                !r_ &&
                                 (0, r.jsx)(u.animated.div, {
-                                    className: z.o$,
-                                    ref: rM,
+                                    className: W.o$,
+                                    ref: rB,
                                     "data-testid": "discord-web-video-player-captions",
                                     style: {
                                         translateY: (0, u.to)(
-                                            [rT.to({ range: [0, 1], output: [-n5, -nG.barHeightPx] })],
+                                            [rj.to({ range: [0, 1], output: [-rr, -nH.barHeightPx] })],
                                             (e) => `${e}px`,
                                         ),
                                     },
                                     children: (0, r.jsx)(g.E, {
                                         variant: "body-lg/semibold",
                                         color: "text-overlay-light",
-                                        className: z.qh,
-                                        children: nT.text,
+                                        className: W.qh,
+                                        children: nk.text,
                                     }),
                                 }),
-                            tW &&
+                            tZ &&
                                 (0, r.jsxs)(u.animated.div, {
-                                    className: z.r8,
+                                    className: W.r8,
                                     style: {
                                         height: (0, u.to)(
-                                            [rT.to({ range: [0, 1], output: [0, nG.barHeightPx] })],
+                                            [rj.to({ range: [0, 1], output: [0, nH.barHeightPx] })],
                                             (e) => `${e}px`,
                                         ),
                                     },
-                                    onFocus: rf,
-                                    onBlur: rp,
+                                    onFocus: rx,
+                                    onBlur: rg,
                                     children: [
                                         (0, r.jsx)(u.animated.div, {
-                                            className: z.oB,
+                                            className: W.oB,
                                             style: {
-                                                opacity: (0, u.to)([rT], (e) => `${eJ ? 1 : e}`),
+                                                opacity: (0, u.to)([rj], (e) => `${e0 ? 1 : e}`),
                                                 visibility:
-                                                    eJ || rm || t_
+                                                    e0 || rv || t$
                                                         ? void 0
-                                                        : rT.to((e) => (0 === e ? "hidden" : "visible")),
+                                                        : rj.to((e) => (0 === e ? "hidden" : "visible")),
                                                 transform: (0, u.to)(
-                                                    [rT.to({ range: [1, 0], output: [0, 1] })],
-                                                    (e) => `translateY(-${e * n5}px)`,
+                                                    [rj.to({ range: [1, 0], output: [0, 1] })],
+                                                    (e) => `translateY(-${e * rr}px)`,
                                                 ),
                                             },
-                                            children: (0, r.jsx)(B.Ay, {
-                                                percent: null != tw ? tw : tS,
+                                            children: (0, r.jsx)(F.Ay, {
+                                                percent: null != tN ? tN : tw,
                                                 animate:
-                                                    !0 !== nh.current &&
-                                                    !tT &&
-                                                    tp === d.Q6.PLAYING &&
-                                                    nB &&
+                                                    !0 !== nv.current &&
+                                                    !tk &&
+                                                    th === d.Q6.PLAYING &&
+                                                    nF &&
                                                     tj === d.h$.READY,
-                                                interactionEnabled: tX && nU > 0,
-                                                backgroundColor: rm || eJ ? void 0 : "rgba(0, 0, 0, 0.0)",
-                                                playerState: tp,
-                                                preloadedBuffers: rm ? tF : void 0,
-                                                durationSec: nM > 0 ? nM : +!nB,
-                                                isFullyVisible: rm && tX,
-                                                maxSeekableTime: null != eo && nU > 0 ? nU : void 0,
-                                                progressClassName: eZ,
-                                                persistPlayhead: e0,
-                                                onClick: rL,
-                                                onScrubBack: rE,
-                                                onScrubForward: rb,
+                                                interactionEnabled: tV && n_ > 0,
+                                                backgroundColor: rv || e0 ? void 0 : "rgba(0, 0, 0, 0.0)",
+                                                playerState: th,
+                                                preloadedBuffers: rv ? tU : void 0,
+                                                durationSec: nI > 0 ? nI : +!nF,
+                                                isFullyVisible: rv && tV,
+                                                maxSeekableTime: null != es && n_ > 0 ? n_ : void 0,
+                                                progressClassName: eq,
+                                                persistPlayhead: e1,
+                                                onClick: rI,
+                                                onScrubBack: rw,
+                                                onScrubForward: rP,
                                                 onDragStateChange: function (e) {
-                                                    if (((tO.current = e), eL?.(e), t$(e), e))
-                                                        ((tK.current = tp === d.Q6.PLAYING),
-                                                            (tQ.current = tp === d.Q6.ENDED),
-                                                            tK.current
-                                                                ? nd.current?.pause()
-                                                                : tQ.current && rn(d.Q6.PAUSED, d.KB.SEEK));
+                                                    if (((tQ.current = e), eT?.(e), tK(e), e))
+                                                        ((tO.current = th === d.Q6.PLAYING),
+                                                            (tG.current = th === d.Q6.ENDED),
+                                                            tO.current
+                                                                ? nm.current?.pause()
+                                                                : tG.current && ri(d.Q6.PAUSED, d.KB.SEEK));
                                                     else {
-                                                        let e = nd.current,
+                                                        let e = nm.current,
                                                             t =
                                                                 null != e &&
                                                                 !Number.isNaN(e.duration) &&
                                                                 e.currentTime >= e.duration;
-                                                        tK.current
-                                                            ? ((tK.current = !1),
-                                                              t ? rn(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE) : e?.play())
-                                                            : tQ.current
-                                                              ? ((tQ.current = !1),
+                                                        tO.current
+                                                            ? ((tO.current = !1),
+                                                              t ? ri(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE) : e?.play())
+                                                            : tG.current
+                                                              ? ((tG.current = !1),
                                                                 t
-                                                                    ? rn(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE)
-                                                                    : rn(d.Q6.PLAYING, d.KB.USER))
-                                                              : t && rn(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE);
+                                                                    ? ri(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE)
+                                                                    : ri(d.Q6.PLAYING, d.KB.USER))
+                                                              : t && ri(d.Q6.ENDED, d.KB.PLAYBACK_COMPLETE);
                                                     }
                                                 },
-                                                indicatorConfig: e4,
-                                                scrubPreviewCues: nE,
-                                                onIndicatorSeek: rL,
-                                                getCurrentTimeSec: nb,
+                                                indicatorConfig: e7,
+                                                scrubPreviewCues: nb,
+                                                onIndicatorSeek: rI,
+                                                getCurrentTimeSec: ny,
                                                 "data-testid": "discord-web-video-player-timeline",
                                             }),
                                         }),
                                         (0, r.jsx)(u.animated.div, {
-                                            className: z.EG,
+                                            className: W.EG,
                                             "data-testid": "discord-web-video-player-controls",
                                             style: {
-                                                visibility: n0 ? "hidden" : void 0,
+                                                visibility: n1 ? "hidden" : void 0,
                                                 paddingTop: (0, u.to)(
-                                                    [rT.to({ range: [0, 1], output: [0, 1] })],
-                                                    (e) => `${e * e * n5}px`,
+                                                    [rj.to({ range: [0, 1], output: [0, 1] })],
+                                                    (e) => `${e * e * rr}px`,
                                                 ),
                                                 paddingBottom: (0, u.to)(
-                                                    [rT.to({ range: [0, 1], output: [0, 1] })],
-                                                    (e) => `${e * e * n5}px`,
+                                                    [rj.to({ range: [0, 1], output: [0, 1] })],
+                                                    (e) => `${e * e * rr}px`,
                                                 ),
                                                 pointerEvents: (0, u.to)(
-                                                    [rT.to({ range: [0, 1], output: [0, 1] })],
+                                                    [rj.to({ range: [0, 1], output: [0, 1] })],
                                                     (e) => (e < 0.3 ? "none" : "auto"),
                                                 ),
                                             },
-                                            children: (0, r.jsx)(R.A, {
-                                                playerState: tp,
-                                                animSpring: rT,
-                                                visible: rm,
+                                            children: (0, r.jsx)(L.A, {
+                                                playerState: th,
+                                                animSpring: rj,
+                                                visible: rv,
                                                 seekForwardEnabled:
-                                                    null == eo || (nd.current?.currentTime ?? 0) + 1 < nU,
-                                                hideCaptionBtn: null == es,
-                                                hideTranscriptBtn: null == ec,
-                                                hideFullScreenBtn: eO,
-                                                hidePlaybackSpeedBtn: nV,
-                                                hideSkipButtons: n9,
-                                                compactTimeDisplay: n8,
-                                                size: nQ,
-                                                downloadUrl: eB,
-                                                downloadContentType: eU,
-                                                extraButtons: e_,
-                                                expandButton: nH,
-                                                autoFocus: e1,
-                                                keyDownHandlerRef: rU,
-                                                volume: tq,
-                                                muted: t0,
-                                                transcriptEnabled: na,
-                                                captionEnabled: nu,
-                                                handlePlaybackBtnClick: rS,
+                                                    null == es || (nm.current?.currentTime ?? 0) + 1 < n_,
+                                                hideCaptionBtn: null == ec,
+                                                hideTranscriptBtn: null == ed,
+                                                hideFullScreenBtn: eG,
+                                                hidePlaybackSpeedBtn: nX,
+                                                hideSkipButtons: n8,
+                                                compactTimeDisplay: n4,
+                                                size: nG,
+                                                downloadUrl: eF,
+                                                downloadContentType: e_,
+                                                onDownload: e$,
+                                                extraButtons: eK,
+                                                expandButton: nY,
+                                                autoFocus: e2,
+                                                keyDownHandlerRef: rO,
+                                                volume: tJ,
+                                                muted: t1,
+                                                transcriptEnabled: ni,
+                                                captionEnabled: no,
+                                                handlePlaybackBtnClick: rA,
                                                 handleTranscriptBtnClick: function () {
-                                                    ni(!na);
+                                                    nu(!ni);
                                                 },
                                                 handleCaptionBtnClick: function () {
-                                                    no(!nu);
+                                                    ns(!no);
                                                 },
                                                 handleFullScreenBtnClick: function () {
-                                                    let e = !t2;
+                                                    let e = !t6;
                                                     if (e) {
-                                                        let e = rx();
+                                                        let e = ry();
                                                         if (null == e) return;
                                                         try {
-                                                            (0, C.tl)(e);
+                                                            (0, P.tl)(e);
                                                         } catch {
                                                             return;
                                                         }
-                                                        ((nZ.current = e), e.addEventListener(C.Wb, rg), ep?.(!0));
+                                                        ((nq.current = e), e.addEventListener(P.Wb, rS), eh?.(!0));
                                                     } else {
-                                                        let e = nZ.current ?? rx();
-                                                        ((nZ.current = null),
+                                                        let e = nq.current ?? ry();
+                                                        ((nq.current = null),
                                                             null != e &&
-                                                                (e.removeEventListener(C.Wb, rg),
-                                                                ep?.(!1),
-                                                                (0, C.sP)(e)));
+                                                                (e.removeEventListener(P.Wb, rS),
+                                                                eh?.(!1),
+                                                                (0, P.sP)(e)));
                                                     }
-                                                    t6(e);
+                                                    t3(e);
                                                 },
-                                                handleSeekBackBtnClick: rE,
-                                                handleSeekForwardBtnClick: rb,
-                                                autoHideVolumeSlider: nn,
-                                                floatingVolumeSlider: n4,
-                                                hideVolumeSlider: nt,
-                                                handleControlBarPendingInteraction: t$,
+                                                handleSeekBackBtnClick: rw,
+                                                handleSeekForwardBtnClick: rP,
+                                                autoHideVolumeSlider: nr,
+                                                floatingVolumeSlider: n7,
+                                                hideVolumeSlider: nn,
+                                                handleControlBarPendingInteraction: tK,
                                                 onVolumeChange: function (e) {
-                                                    (tJ(e), eh?.(e));
+                                                    (t0(e), ev?.(e));
                                                 },
-                                                onMutedChange: rF,
+                                                onMutedChange: rK,
                                                 onVolumeExpandedChange: function (e) {
-                                                    nl(e);
+                                                    na(e || !n5);
                                                 },
                                             }),
                                         }),
                                     ],
                                 }),
-                            null != ek &&
+                            null != eM &&
                                 (0, r.jsx)("div", {
-                                    className: z.MU,
-                                    children: ek({
-                                        playerState: tp,
-                                        isControlBarExpanded: rm,
-                                        controlBarAnimationSpring: rT,
-                                        videoRef: nd,
-                                        isActive: tW,
-                                        isVolumeExpanded: nr,
+                                    className: W.MU,
+                                    children: eM({
+                                        playerState: th,
+                                        isControlBarExpanded: rv,
+                                        controlBarAnimationSpring: rj,
+                                        videoRef: nm,
+                                        isActive: tZ,
+                                        isVolumeExpanded: nl,
                                     }),
                                 }),
-                            !tW &&
+                            !tZ &&
                                 (0, r.jsx)("div", {
-                                    className: z.mF,
-                                    ref: tL,
+                                    className: W.mF,
+                                    ref: tT,
                                     children: (0, r.jsx)(v.PlayIcon, {
                                         size: "xs",
                                         color: "currentColor",
-                                        className: z.z_,
+                                        className: W.z_,
                                     }),
                                 }),
-                            (0, r.jsx)(k, {}),
+                            (0, r.jsx)(M, {}),
                             (0, r.jsx)(s.P, {}),
                         ],
                     }),
                 }),
             }),
         });
-    return (0, r.jsx)(s.Jh, { enabled: t2, children: rO });
+    return (0, r.jsx)(s.Jh, { enabled: t6, children: rW });
 }

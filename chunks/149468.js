@@ -1,7 +1,7 @@
 n.d(t, {
-    dI: () => b,
-    Ou: () => D,
-    H$: () => y,
+    dI: () => D,
+    Ou: () => b,
+    H$: () => L,
     QS: () => v,
     Ay: () => G,
     dL: () => w,
@@ -16,12 +16,12 @@ var i = n(435558),
     l = n(95701),
     o = n(46653),
     d = n(734057),
-    c = n(808728),
-    u = n(498642),
+    u = n(808728),
+    c = n(498642),
     _ = n(696451),
     E = n(317525),
-    A = n(71393),
-    f = n(988468),
+    f = n(71393),
+    A = n(24898),
     h = n(576705),
     I = n(290863),
     p = n(495867),
@@ -31,23 +31,23 @@ var i = n(435558),
     S = n(977997),
     N = n(129230),
     C = n(488926),
-    O = n(644727),
+    O = n(787763),
     R = n(652215),
-    L = n(746080);
-function y(e) {
+    y = n(746080);
+function L(e) {
     if (null == e) return null;
-    let t = A.A.getGuild(e);
+    let t = f.A.getGuild(e);
     if (null == t) return null;
     let n = E.A.getNumRoles(t.id),
         i = o.default.getId(),
         r = _.Ay.getMember(e, i),
-        a = c.A.getChannels(e),
-        s = a[c.I].length,
+        a = u.A.getChannels(e),
+        s = a[u.I].length,
         l = a.VOCAL.length,
         d = S.A.getVoiceStates(e);
     return {
         guild_id: t.id,
-        guild_size_total: u.A.getMemberCount(e),
+        guild_size_total: c.A.getMemberCount(e),
         guild_num_channels: s + l,
         guild_num_text_channels: s,
         guild_num_voice_channels: l,
@@ -63,12 +63,12 @@ function y(e) {
         })(d),
     };
 }
-function D(e) {
+function b(e) {
     if (null == e) return null;
     let t = d.A.getChannel(e);
-    return null == t ? null : b(t);
+    return null == t ? null : D(t);
 }
-function b(e) {
+function D(e) {
     if (null == e) return null;
     let t = !1,
         n = e.getGuildId();
@@ -93,7 +93,7 @@ function v(e) {
     if (null == e) return null;
     let n = d.A.getChannel(e);
     if (null == n) return null;
-    let i = f.Ay.isVideoEnabled(),
+    let i = A.Ay.isVideoEnabled(),
         r = p.A.getMediaSessionId();
     return {
         channel_id: n.id,
@@ -118,8 +118,8 @@ function P(e) {
         l = null == s ? (r ?? null) : s.isPrivate() ? null : (s.getGuildId() ?? r ?? null),
         o = {
             ...t,
-            ...y(l),
-            ...(null != r && null != a && (0, L.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : b(s)),
+            ...L(l),
+            ...(null != r && null != a && (0, y.jq)(a) ? { channel_static_route: a, channel_hidden: !1 } : D(s)),
         };
     N.default.track(e, o, { flush: n });
 }

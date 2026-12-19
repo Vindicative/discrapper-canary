@@ -1,12 +1,12 @@
-(e.d(i, { default: () => Q }), e(508300), e(775859));
+(e.d(i, { default: () => X }), e(508300), e(775859));
 var l = e(477900),
     n = e(582128),
     a = e(503698),
     r = e.n(a),
     s = e(192308),
     o = e(834730),
-    c = e(176781),
-    d = e(646514),
+    d = e(176781),
+    c = e(646514),
     h = e(858899),
     u = e(793574),
     m = e(688810),
@@ -24,29 +24,31 @@ var l = e(477900),
 e(321073);
 var S = e(73153),
     T = e(157559),
-    b = e(138399),
+    b = e(966608),
     C = e(48325),
-    I = e(982024),
-    P = e(274652),
+    I = e(143133),
+    P = e(982024),
+    k = e(274652),
     O = e(458914),
     _ = e(451909),
-    k = e(518960),
-    D = e(382287),
-    R = e(341923),
+    D = e(518960),
+    R = e(382287),
     H = e(538724),
-    F = e(489496),
-    L = e(589553),
-    M = e(767637),
-    U = e(696016);
+    U = e(415132),
+    F = e(589553),
+    L = e(767637),
+    M = e(696016);
 e(652215);
 var V = e(381941),
-    q = e(792996);
+    W = e(146587),
+    q = e(549462);
 function B(t) {
-    (U.GU.error("Failed to share clip", t), (0, h.P0)({ text: q.intl.string(q.t.B3vFdU), variant: "critical" }));
+    (M.GU.error("Failed to share clip", t),
+        (0, h.P0)({ text: W.intl.string((0, I.dU)(W.t.B3vFdU, q.default.srWQky)), variant: "critical" }));
 }
 var G = e(954646),
-    W = e(739126);
-function J(t) {
+    J = e(739126);
+function Q(t) {
     let { clips: i } = t,
         e = i[0],
         n = e.thumbnail,
@@ -54,12 +56,12 @@ function J(t) {
     return (
         "" !== n &&
             ((a = (0, l.jsx)("div", {
-                className: r()(W.cR, W.JZ),
-                children: (0, l.jsx)(g.Ay, { className: W.xn, src: n, width: 56, height: 56 }),
+                className: r()(J.cR, J.JZ),
+                children: (0, l.jsx)(g.A, { className: J.xn, src: n, width: 56, height: 56 }),
             })),
             i.length > 1 &&
                 (a = (0, l.jsxs)("div", {
-                    className: W.EW,
+                    className: J.EW,
                     children: [
                         (0, l.jsx)(f.Ay, {
                             mask: f.Ay.Masks.FORWARD_ATTACHMENT_PILE_OVERFLOW,
@@ -68,7 +70,7 @@ function J(t) {
                             children: a,
                         }),
                         (0, l.jsxs)(o.E, {
-                            className: W.mB,
+                            className: J.mB,
                             variant: "body-xs/semibold",
                             color: "text-default",
                             children: ["+", i.length - 1],
@@ -76,17 +78,17 @@ function J(t) {
                     ],
                 }))),
         (0, l.jsxs)("div", {
-            className: W.sq,
+            className: J.sq,
             children: [
                 (0, l.jsx)("div", {
-                    className: W.FG,
+                    className: J.FG,
                     children: (0, l.jsxs)("div", {
-                        className: W.kp,
+                        className: J.kp,
                         children: [
-                            (0, l.jsx)(c.ClipsIcon, {
+                            (0, l.jsx)(d.ClipsIcon, {
                                 className: G.$,
                                 size: "refresh_sm",
-                                color: d.A.colors.TEXT_MUTED,
+                                color: c.A.colors.TEXT_MUTED,
                             }),
                             (0, l.jsx)(o.E, {
                                 variant: "body-md/medium",
@@ -94,7 +96,7 @@ function J(t) {
                                 children:
                                     1 === i.length
                                         ? (0, j.l)(e)
-                                        : q.intl.formatToPlainString(q.t.SJ6pPX, { count: i.length }),
+                                        : W.intl.formatToPlainString(W.t.SJ6pPX, { count: i.length }),
                             }),
                         ],
                     }),
@@ -104,13 +106,13 @@ function J(t) {
         })
     );
 }
-function Q(t) {
+function X(t) {
     let { clips: i, onClose: e, onShared: a, analyticsLocations: r, ...o } = t;
     (0, N.A)();
-    let { analyticsLocations: c } = (0, m.Ay)(...r, u.A.CLIPS_SHARE_MODAL),
-        d = n.useCallback(
+    let { analyticsLocations: d } = (0, m.Ay)(...r, u.A.CLIPS_SHARE_MODAL),
+        c = n.useCallback(
             async (t, l, n) => {
-                let { withMessage: r, transitionToDestination: o, closeAfterSend: d } = l,
+                let { withMessage: r, transitionToDestination: o, closeAfterSend: c } = l,
                     u = structuredClone(i);
                 n(!0);
                 try {
@@ -119,30 +121,29 @@ function Q(t) {
                         .filter((t) => (0, w.t)(t))
                         .map((t) => A.A.getChannel(t))
                         .filter(E.Vq);
-                    if (0 === i.length) return void (0, h.P0)({ text: q.intl.string(q.t.iufib1), variant: "critical" });
+                    if (0 === i.length) return void (0, h.P0)({ text: W.intl.string(W.t.iufib1), variant: "critical" });
                     if (
                         !(function (t, i, e, l) {
                             if (0 === t.length || 0 === i.length) return !1;
                             if (t.length > 10)
                                 return (
                                     T.A.show({
-                                        title: q.intl.string(q.t.wOr6hB),
-                                        body: q.intl.formatToPlainString(q.t["qqyp/e"], { limit: 10 }),
+                                        title: W.intl.string(W.t.wOr6hB),
+                                        body: W.intl.formatToPlainString(W.t["qqyp/e"], { limit: 10 }),
                                     }),
                                     !1
                                 );
                             let n = (0, H.D)(t.map((t) => t.id));
-                            if (null == n) return ((0, M.A)(), !1);
-                            let a = (0, R.s)(),
-                                r = i.map((i) => {
+                            if (null == n) return ((0, L.A)(), !1);
+                            let a = i.map((i) => {
                                     let {
                                         nonce: e,
                                         uploader: l,
                                         setPreparedCount: n,
-                                    } = (0, I.lH)({ channelId: i.id, content: "" }, void 0, t.length);
+                                    } = (0, P.lH)({ channelId: i.id, content: "" }, void 0, t.length);
                                     return { channel: i, nonce: e, uploader: l, setPreparedCount: n };
                                 }),
-                                s = new Set();
+                                r = new Set();
                             return (
                                 !(async function () {
                                     try {
@@ -150,50 +151,53 @@ function Q(t) {
                                             let i = [];
                                             try {
                                                 for (let l of t) {
-                                                    let t = await (0, F.VO)(l, { analyticsLocations: e, watermark: a });
+                                                    let t = await (0, U.VO)(l, {
+                                                        analyticsLocations: e,
+                                                        watermark: !1,
+                                                    });
                                                     for (let { setPreparedCount: e } of (i.push(
                                                         new File(
                                                             [t],
-                                                            (0, L.A)(l, l.type === U.nQ.SCREENSHOT ? "jpeg" : "mp4"),
+                                                            (0, F.A)(l, l.type === M.nQ.SCREENSHOT ? "jpeg" : "mp4"),
                                                             {
                                                                 type:
-                                                                    l.type === U.nQ.SCREENSHOT
+                                                                    l.type === M.nQ.SCREENSHOT
                                                                         ? "image/jpeg"
                                                                         : "video/mp4",
                                                             },
                                                         ),
                                                     ),
-                                                    r))
+                                                    a))
                                                         e(i.length);
                                                 }
                                             } finally {
                                                 n();
                                             }
                                             await Promise.all(
-                                                r.map(async (n) => {
-                                                    let { channel: a, nonce: r, uploader: o } = n;
+                                                a.map(async (n) => {
+                                                    let { channel: a, nonce: s, uploader: o } = n;
                                                     try {
                                                         if (!(0, w.t)(a.id))
                                                             throw Error("Cannot attach clips to destination");
-                                                        if ((0, D.fJ)({ files: i, guildId: a.getGuildId() }))
-                                                            return void (0, k.V)(a, i);
+                                                        if ((0, R.fJ)({ files: i, guildId: a.getGuildId() }))
+                                                            return void (0, D.V)(a, i);
                                                         let n = i.map(
                                                             (i, e) =>
                                                                 new C.bK(
                                                                     {
                                                                         file: i,
-                                                                        platform: P.x.WEB,
+                                                                        platform: k.x.WEB,
                                                                         origin: "unknown:clip_share",
                                                                         clip:
-                                                                            t[e].type === U.nQ.SCREENSHOT
+                                                                            t[e].type === M.nQ.SCREENSHOT
                                                                                 ? void 0
                                                                                 : (0, j.J)(t[e]),
                                                                     },
                                                                     a.id,
                                                                 ),
                                                         );
-                                                        s.add(a.id);
-                                                        let c = [
+                                                        r.add(a.id);
+                                                        let d = [
                                                             b.A.sendMessage(
                                                                 a.id,
                                                                 {
@@ -204,7 +208,7 @@ function Q(t) {
                                                                 },
                                                                 void 0,
                                                                 {
-                                                                    nonce: r,
+                                                                    nonce: s,
                                                                     eagerDispatch: !1,
                                                                     pendingUploadId: o.id,
                                                                     attachmentsToUpload: n,
@@ -223,12 +227,12 @@ function Q(t) {
                                                         ];
                                                         for (let t of (null != l &&
                                                             "" !== l.trim() &&
-                                                            c.push(
+                                                            d.push(
                                                                 b.A.sendMessage(a.id, _.Ay.parse(a, l), !1, {
                                                                     location: V.Hx.FORWARDING,
                                                                 }),
                                                             ),
-                                                        await Promise.allSettled(c)))
+                                                        await Promise.allSettled(d)))
                                                             "rejected" === t.status && B(t.reason);
                                                     } catch (t) {
                                                         B(t);
@@ -239,42 +243,42 @@ function Q(t) {
                                     } catch (t) {
                                         B(t);
                                     } finally {
-                                        for (let { channel: t, uploader: i } of r)
+                                        for (let { channel: t, uploader: i } of a)
                                             (S.h.dispatch({
                                                 type: "UPLOAD_COMPLETE",
                                                 channelId: t.id,
                                                 file: i._file,
                                                 aborted: !1,
                                             }),
-                                                s.has(t.id) || (0, I.Dx)(t.id));
+                                                r.has(t.id) || (0, P.Dx)(t.id));
                                     }
                                 })(),
                                 !0
                             );
-                        })(u, i, c, r)
+                        })(u, i, d, r)
                     )
                         return;
-                    (d && e(),
+                    (c && e(),
                         a?.(),
                         o && 1 === i.length && ((0, y.iN)(i[0].id, { openTextInVoiceIfVoiceChannel: !0 }), s.s7()));
                 } catch {
-                    (0, h.P0)({ text: q.intl.string(q.t.iufib1), variant: "critical" });
+                    (0, h.P0)({ text: W.intl.string(W.t.iufib1), variant: "critical" });
                 } finally {
                     n(!1);
                 }
             },
-            [i, e, a, c],
+            [i, e, a, d],
         ),
         f = n.useCallback((t) => {
-            if (t instanceof x.YB && !(0, w.t)(t.id)) return { label: q.intl.string(q.t.iufib1) };
+            if (t instanceof x.YB && !(0, w.t)(t.id)) return { label: W.intl.string(W.t.iufib1) };
         }, []);
     return (0, l.jsx)(p.ForwardModal, {
         ...o,
         onClose: e,
-        customTitle: q.intl.string(q.t.I8lglT),
-        customSubtitle: q.intl.string(q.t.Ey7mOU),
-        customPreview: (0, l.jsx)(J, { clips: i }),
-        customSendHandler: d,
+        customTitle: W.intl.string(W.t.I8lglT),
+        customSubtitle: W.intl.string(W.t.Ey7mOU),
+        customPreview: (0, l.jsx)(Q, { clips: i }),
+        customSendHandler: c,
         customValidateDestination: f,
     });
 }

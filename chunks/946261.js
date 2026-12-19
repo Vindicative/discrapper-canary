@@ -5,42 +5,42 @@ var i = n(435558),
     l = n(913379),
     o = n(102597),
     d = n(904054),
-    c = n(988468),
-    u = n(723702),
+    u = n(24898),
+    c = n(723702),
     _ = n(856383),
     E = n(257645);
-let A = "default",
-    f = /^( Device)?( \([^()]+\))+$/,
-    h = A;
+let f = "default",
+    A = /^( Device)?( \([^()]+\))+$/,
+    h = f;
 async function I() {
     if (null != window.navigator.mediaDevices)
         try {
             var e, t;
             let n = await window.navigator.mediaDevices.enumerateDevices(),
-                i = c.Ay.getOutputDevices(),
+                i = u.Ay.getOutputDevices(),
                 s = r()(i)
                     .sortBy((e) => e.index)
-                    .findIndex((e) => e.id === c.Ay.getOutputDeviceId()),
-                l = i[c.Ay.getOutputDeviceId()];
+                    .findIndex((e) => e.id === u.Ay.getOutputDeviceId()),
+                l = i[u.Ay.getOutputDeviceId()];
             if (null == l) {
-                h = A;
+                h = f;
                 return;
             }
             let o = n.filter((e) => "audiooutput" === e.kind && "communications" !== e.deviceId),
                 d = o[s];
-            if (((e = l.name), (t = d?.label ?? "").startsWith(e) && null != t.substring(e.length).match(f))) {
+            if (((e = l.name), (t = d?.label ?? "").startsWith(e) && null != t.substring(e.length).match(A))) {
                 h = d.deviceId;
                 return;
             }
             if (
                 ((d = r()(o).maxBy((e) => (0, a.jM)(e.label, l.name))), null == d || 0.6 > (0, a.jM)(d.label, l.name))
             ) {
-                h = A;
+                h = f;
                 return;
             }
             h = d.deviceId;
         } catch {
-            h = A;
+            h = f;
         }
 }
 function p(e, t) {
@@ -50,7 +50,7 @@ function p(e, t) {
 function m(e) {
     p("NotAllowedError" === e.name ? "autoplay_blocked" : "generic", e);
 }
-u.isPlatformEmbedded && (c.Ay.addChangeListener(I), I());
+c.isPlatformEmbedded && (u.Ay.addChangeListener(I), I());
 let g = class {
     name;
     _volume;
@@ -122,10 +122,10 @@ let g = class {
                     let i = new Audio();
                     ((i.src = n(696354)(`./${this.name}.mp3`)),
                         (i.onloadeddata = () => {
-                            ((i.volume = Math.min((c.Ay.getOutputVolume() / 100) * this._volume, 1)),
+                            ((i.volume = Math.min((u.Ay.getOutputVolume() / 100) * this._volume, 1)),
                                 1 !== this._playbackRate &&
                                     ((i.preservesPitch = !1), (i.playbackRate = this._playbackRate)),
-                                u.isPlatformEmbedded && i.setSinkId(this.outputChannel === E.a.DEFAULT ? A : h),
+                                c.isPlatformEmbedded && i.setSinkId(this.outputChannel === E.a.DEFAULT ? f : h),
                                 e(i));
                         }),
                         (i.onerror = () => {

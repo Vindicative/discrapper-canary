@@ -6,34 +6,34 @@ var l = n(477900),
     o = n(140735),
     u = n(355622),
     c = n(408018),
-    d = n(989161),
+    d = n(152678),
     m = n(915089),
     p = n(95701);
 n(682901);
 var h = n(652215),
-    C = n(792996),
-    f = n(540796);
-let E = (0, p.createChannelRecord)({ id: "1", type: h.rbe.DM }),
-    S = (0, m.Ld)();
+    f = n(146587),
+    C = n(540796);
+let g = (0, p.createChannelRecord)({ id: "1", type: h.rbe.DM }),
+    E = (0, m.Ld)();
 n.d(
     t,
     {},
     {
         A: function (e) {
             let {
-                    label: t = C.intl.string(C.t.B3miE8),
+                    label: t = f.intl.string(f.t.B3miE8),
                     onTextChange: n,
                     pendingText: r,
                     currentText: m,
                     className: p,
                     innerClassName: h,
-                    disableThemedBackground: g = !1,
+                    disableThemedBackground: S = !1,
                 } = e,
                 [I, y] = i.useState(r ?? m),
-                [A, P] = i.useState((0, c.x7)(I)),
-                v = i.useRef(!1);
+                [A, v] = i.useState((0, c.x7)(I)),
+                P = i.useRef(!1);
             function x(e, t, l) {
-                t !== I && (y(t), P(l), n(t));
+                t !== I && (y(t), v(l), n(t));
             }
             function _() {
                 return new Promise((e) => {
@@ -42,45 +42,45 @@ n.d(
             }
             return (
                 i.useEffect(() => {
-                    v.current = !0;
+                    P.current = !0;
                 }, []),
                 i.useEffect(() => {
                     if (void 0 === r) {
                         let e = (0, c.x7)(m);
-                        (y(m), P(e));
+                        (y(m), v(e));
                     }
                 }, [r, m]),
                 (0, l.jsx)("div", {
-                    className: a()(f.rf, p),
+                    className: a()(C.rf, p),
                     children: (0, l.jsx)(s.D, {
                         label: t,
                         children: (e) =>
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     (0, l.jsx)(d.Ay, {
-                                        "aria-describedby": `${e.describedById} ${S}`,
+                                        "aria-describedby": `${e.describedById} ${E}`,
                                         "aria-labelledby": e.labelId,
-                                        innerClassName: a()(f.Tg, h),
-                                        editorClassName: f.OT,
+                                        innerClassName: a()(C.Tg, h),
+                                        editorClassName: C.OT,
                                         maxCharacterCount: 190,
                                         onChange: x,
-                                        channel: E,
+                                        channel: g,
                                         textValue: I,
                                         richValue: A,
                                         type: u.oU.CUSTOM_GIFT,
                                         onBlur: () => {
-                                            v.current = !1;
+                                            P.current = !1;
                                         },
                                         onFocus: () => {
-                                            v.current = !0;
+                                            P.current = !0;
                                         },
-                                        focused: v.current,
+                                        focused: P.current,
                                         onSubmit: _,
-                                        disableThemedBackground: g,
+                                        disableThemedBackground: S,
                                     }),
                                     (0, l.jsx)(o.A, {
-                                        id: S,
-                                        children: C.intl.format(C.t["+DFxLc"], { maxLength: 190 }),
+                                        id: E,
+                                        children: f.intl.format(f.t["+DFxLc"], { maxLength: 190 }),
                                     }),
                                 ],
                             }),

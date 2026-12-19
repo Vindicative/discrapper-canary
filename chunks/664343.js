@@ -1,4 +1,4 @@
-n.d(t, { ST: () => y, oM: () => m });
+n.d(t, { ST: () => L, oM: () => m });
 var i,
     r = n(477900),
     a = n(582128),
@@ -6,12 +6,12 @@ var i,
     l = n.n(s),
     o = n(333007),
     d = n(156150),
-    c = n(607399),
-    u = n(621466),
+    u = n(607399),
+    c = n(621466),
     _ = n(844222),
     E = n(866323),
-    A = n(451988);
-let f = { tension: 2400, friction: 52 };
+    f = n(451988);
+let A = { tension: 2400, friction: 52 };
 var h = n(775602),
     I = n(750506),
     p = n(233680),
@@ -55,12 +55,12 @@ let N = (e) => {
                 color: a,
                 children: s,
                 onNonAccessibleClick: o,
-                tooltipClassName: c,
-                tooltipStyle: u,
+                tooltipClassName: u,
+                tooltipStyle: c,
                 tooltipContentClassName: _,
                 spacing: E = 8,
-                animationStyle: A,
-                disableTooltipPointerEvents: f = !1,
+                animationStyle: f,
+                disableTooltipPointerEvents: A = !1,
                 allowOverflow: h = !1,
                 tooltipPointerClassName: m,
                 positionKeyStemOverride: g,
@@ -68,7 +68,7 @@ let N = (e) => {
             } = e,
             C = `${g ?? ("string" == typeof s ? s : "")}:${i}`;
         return (0, r.jsx)(I.nE, {
-            disablePointerEvents: f,
+            disablePointerEvents: A,
             targetRef: t,
             position: i,
             autoInvert: !0,
@@ -80,8 +80,8 @@ let N = (e) => {
                 let { position: t, nudge: E } = e;
                 return (0, r.jsxs)(d.animated.div, {
                     onClick: o,
-                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: f }, c),
-                    style: { ...A, ...u },
+                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: A }, u),
+                    style: { ...f, ...c },
                     "data-mtctest-ignore": N,
                     children: [
                         (0, r.jsx)("div", { className: l()(p.xQ, p.yH, m), style: S(t ?? i, n, E) }),
@@ -95,14 +95,14 @@ let N = (e) => {
     C = { scale: 0.95, opacity: 0 },
     O = { scale: 1, opacity: 0 },
     R = { scale: 1, opacity: 1 };
-function L(e) {
+function y(e) {
     let { isVisible: t, onAnimationRest: n, targetElementRef: i, ...s } = e,
         { reducedMotion: l } = a.useContext(_.C);
     return (0, E.p)(
         t,
         {
             keys: (e) => (e ? "tooltip" : "empty"),
-            config: f,
+            config: A,
             from: l.enabled ? O : C,
             enter: R,
             leave: l.enabled ? O : C,
@@ -113,7 +113,7 @@ function L(e) {
         t ? (0, r.jsx)(N, { "data-migration-pending": !0, animationStyle: e, targetElementRef: i, ...s }) : null,
     );
 }
-class y extends a.Component {
+class L extends a.Component {
     static Colors = m;
     static defaultProps = {
         hideOnClick: !0,
@@ -128,7 +128,7 @@ class y extends a.Component {
     static getDerivedStateFromProps(e, t) {
         return t.shouldShowTooltip && null == e.text ? { shouldShowTooltip: !1 } : null;
     }
-    showTimeout = new A.Ep();
+    showTimeout = new f.Ep();
     domElementRef = a.createRef();
     hasDomElement = !1;
     siblingDomRef = a.createRef();
@@ -145,7 +145,7 @@ class y extends a.Component {
         if (null != this.props.text) {
             if (null != this.props.targetElementRef) {
                 if (null == (e = this.props.targetElementRef.current)) return;
-            } else if (((e = this.siblingDomRef.current?.previousElementSibling), !(0, u.vq)(e)))
+            } else if (((e = this.siblingDomRef.current?.previousElementSibling), !(0, c.vq)(e)))
                 throw Error("VoidTooltip cannot find DOM node");
             ((this.domElementRef.current = e), (this.hasDomElement = !0), this.forceUpdate());
         }
@@ -193,31 +193,31 @@ class y extends a.Component {
                 tooltipStyle: l,
                 tooltipContentClassName: o,
                 disableTooltipPointerEvents: d,
-                onAnimationRest: u,
+                onAnimationRest: c,
                 allowOverflow: _,
                 clickableOnMobile: E,
-                hideOnClick: A,
-                tooltipPointerClassName: f,
+                hideOnClick: f,
+                tooltipPointerClassName: A,
                 dataMeticulousIgnore: h,
             } = this.props,
-            I = (c.Fr || c.v1) && !0 === E && A,
+            I = (u.Fr || u.v1) && !0 === E && f,
             p = this.shouldShowTooltip(this.props, this.state) && this.hasDomElement,
             m = null;
         return (
             (m = e instanceof Function ? (p ? e() : null) : e),
-            (0, r.jsx)(L, {
+            (0, r.jsx)(y, {
                 disableTooltipPointerEvents: (!1 !== d && !I) || !0 === d,
                 targetElementRef: this.domElementRef,
                 tooltipStyle: l,
                 tooltipClassName: s,
                 tooltipContentClassName: o,
-                tooltipPointerClassName: f,
+                tooltipPointerClassName: A,
                 align: t,
                 position: n,
                 color: i,
                 spacing: a,
                 isVisible: p,
-                onAnimationRest: u,
+                onAnimationRest: c,
                 onNonAccessibleClick: I ? this.handleClick : void 0,
                 allowOverflow: _,
                 positionKeyStemOverride: this.props.positionKeyStemOverride,
@@ -230,7 +230,7 @@ class y extends a.Component {
         let { delay: e, overflowOnly: t } = this.props;
         if (t) {
             let e = this.domElementRef.current;
-            if (null == e || ((0, u.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth)) return;
+            if (null == e || ((0, c.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth)) return;
         }
         null != e ? this.showTimeout.start(e, () => this.toggleShow(!0), !1) : this.toggleShow(!0);
     }
@@ -245,10 +245,10 @@ class y extends a.Component {
             }));
     }
     handleMouseEnter = () => {
-        ((c.Fr || c.v1) && !0 === this.props.clickableOnMobile) || this.show();
+        ((u.Fr || u.v1) && !0 === this.props.clickableOnMobile) || this.show();
     };
     handleMouseLeave = () => {
-        ((c.Fr || c.v1) && !0 === this.props.clickableOnMobile) || this.hide();
+        ((u.Fr || u.v1) && !0 === this.props.clickableOnMobile) || this.hide();
     };
     handleFocus = () => {
         h.Ay.keyboardModeEnabled && this.show();
@@ -260,7 +260,7 @@ class y extends a.Component {
         let e = this.hasDomElement;
         e && this.props.hideOnClick
             ? this.hide()
-            : !e && (c.Fr || c.v1) && !0 === this.props.clickableOnMobile && this.show();
+            : !e && (u.Fr || u.v1) && !0 === this.props.clickableOnMobile && this.show();
     };
     handleContextMenu = () => {
         this.hide();

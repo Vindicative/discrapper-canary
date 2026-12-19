@@ -9,16 +9,16 @@ var i = t(477900),
     u = t(688810),
     d = t(628983),
     A = t(384059),
-    h = t(218461),
+    h = t(217366),
     m = t(309010),
     g = t(741961),
-    x = t(234320),
-    C = t(20465),
-    f = t(108460),
-    p = t(693409),
+    C = t(234320),
+    x = t(20465),
+    p = t(108460),
+    f = t(693409),
     E = t(652215),
-    I = t(792996);
-function j(e) {
+    I = t(146587);
+function N(e) {
     let n = (0, o.bG)([g.A], () => !(0, r.isEmpty)(g.A.getTypingUsers(e)), [e]),
         t = (0, o.bG)([m.Ay], () => m.Ay.getVoiceChannelId() === e, [e]),
         { unreadCount: i, mentionCount: l } = (0, o.cf)(
@@ -28,10 +28,10 @@ function j(e) {
         );
     return { unreadCount: i, mentionCount: l, voiceChannelIsSelected: t, isTyping: n };
 }
-function v(e) {
+function j(e) {
     let { className: n, channelId: t } = e,
-        { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = j(t);
-    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
+        { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = N(t);
+    return (0, i.jsx)(p.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
 }
 t.d(
     n,
@@ -46,26 +46,26 @@ t.d(
                     onClick: h,
                     inPopout: m,
                     showRequestToSpeakSidebar: g,
-                    toggleRequestToSpeakSidebar: f,
-                    ...N
+                    toggleRequestToSpeakSidebar: p,
+                    ...v
                 } = e,
                 { parentAnalyticsLocation: _ } = (0, u.Ay)(),
-                { disabled: T } = N,
-                b = l.useRef(null),
-                S = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
+                { disabled: S } = v,
+                T = l.useRef(null),
+                O = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
-                    isShowing: y,
-                    unreadCount: O,
+                    isShowing: b,
+                    unreadCount: y,
                     mentionCount: R,
                 } = (function (e) {
-                    let { unreadCount: n, mentionCount: t, isTyping: i } = j(e),
+                    let { unreadCount: n, mentionCount: t, isTyping: i } = N(e),
                         [s, a] = l.useState(!1);
                     return (
                         l.useEffect(() => {
                             a(n > 0);
                             let e = setTimeout(() => {
                                 a(!1);
-                            }, C.R);
+                            }, x.R);
                             return () => {
                                 (clearTimeout(e), a(!1));
                             };
@@ -73,53 +73,53 @@ t.d(
                         { isShowing: s || t > 0 || i, unreadCount: n, mentionCount: t }
                     );
                 })(t),
-                P = l.useCallback(() => {
-                    ((0, A.XJ)(_, A.OP.CHAT, !S), h?.(), !S && g && f?.(), c.A.updateChatOpen(t, !S));
-                }, [t, S, h, g, f, _]),
+                D = l.useCallback(() => {
+                    ((0, A.XJ)(_, A.OP.CHAT, !O), h?.(), !O && g && p?.(), c.A.updateChatOpen(t, !O));
+                }, [t, O, h, g, p, _]),
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
-                        return (0, i.jsx)(v, { className: n, channelId: t });
+                        return (0, i.jsx)(j, { className: n, channelId: t });
                     },
                     [t],
                 ),
-                D = l.useCallback(() => {
-                    b.current?.focus();
+                P = l.useCallback(() => {
+                    T.current?.focus();
                 }, []);
-            (0, x.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: T ? null : D });
-            let [L, G] = l.useState(!1),
-                k = l.useCallback(() => {
-                    m && G(!0);
+            (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: S ? null : P });
+            let [L, U] = l.useState(!1),
+                G = l.useCallback(() => {
+                    m && U(!0);
                 }, [m]);
-            ((0, x.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: k }),
+            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: G }),
                 l.useEffect(() => {
                     let e;
                     return (
                         L &&
                             (e = setTimeout(() => {
-                                G(!1);
+                                U(!1);
                             }, 3e3)),
                         () => {
                             clearTimeout(e);
                         }
                     );
                 }, [L]));
-            let U = [
-                (n = m && T ? I.intl.string(I.t.DPgc5h) : S ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
+            let k = [
+                (n = m && S ? I.intl.string(I.t.DPgc5h) : O ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
-                R > 0 && U.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
-                O > 0 && U.push(I.intl.string(I.t.x5zAGZ)),
-                (0, i.jsx)(p.A, {
-                    buttonRef: b,
-                    onClick: P,
+                R > 0 && k.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
+                y > 0 && k.push(I.intl.string(I.t.x5zAGZ)),
+                (0, i.jsx)(f.A, {
+                    buttonRef: T,
+                    onClick: D,
                     label: n,
-                    "aria-label": U.join(", "),
+                    "aria-label": k.join(", "),
                     iconComponent: M,
                     tooltipPosition: "bottom",
-                    wrapperClassName: a()(s, null != r && { [r]: y }),
+                    wrapperClassName: a()(s, null != r && { [r]: b }),
                     forceTooltipOpen: L,
-                    ...N,
+                    ...v,
                 })
             );
         },

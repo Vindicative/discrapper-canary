@@ -1,1 +1,1 @@
-o.exports = { N: "card_GWwbVP", L: "overflowable_GWwbVP" };
+t.exports = { N: "card_GWwbVP", L: "overflowable_GWwbVP" };

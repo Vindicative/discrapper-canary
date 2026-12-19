@@ -2,16 +2,16 @@ n(321073);
 var i = n(487899),
     r = n(991690),
     a = n(157559),
-    s = n(138399),
+    s = n(966608),
     l = n(155718),
     o = n(847381),
     d = n(264322),
-    c = n(392054),
-    u = n(168186),
+    u = n(392054),
+    c = n(168186),
     _ = n(545152),
     E = n(20015),
-    A = n(204776),
-    f = n(878014),
+    f = n(204776),
+    A = n(878014),
     h = n(451909),
     I = n(327891),
     p = n(486020),
@@ -21,18 +21,18 @@ var i = n(487899),
     S = n(652215),
     N = n(73510),
     C = n(381941),
-    O = n(792996);
+    O = n(146587);
 let R = { id: N.Ik.BUILT_IN };
-function L(e) {
+function y(e) {
     return e.id !== N.Ik.BUILT_IN;
 }
-function y(e) {
+function L(e) {
     return e instanceof I.Ay ? e.conjureProjectId : e.conjure_project_id;
 }
-function D(e) {
-    return L(e) && (0, f.W)(e, r.U.MAIN);
-}
 function b(e) {
+    return y(e) && (0, A.W)(e, r.U.MAIN);
+}
+function D(e) {
     let t = v(e),
         n = t?.client_platform_config[(0, o.A)((0, m.R0)())],
         i = Date.now();
@@ -44,7 +44,7 @@ function b(e) {
         : l.Hr.NONE;
 }
 function v(e) {
-    return L(e) && D(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
+    return y(e) && b(e) ? (e instanceof I.Ay ? e.embeddedActivityConfig : e.embedded_activity_config) : null;
 }
 function P(e) {
     return e instanceof I.Ay
@@ -65,7 +65,7 @@ n.d(
     t,
     {},
     {
-        $B: L,
+        $B: y,
         Cx: v,
         EF: function (e) {
             return {
@@ -76,7 +76,7 @@ n.d(
             };
         },
         Ii: function (e) {
-            switch (b(e)) {
+            switch (D(e)) {
                 case l.Hr.NEW:
                     return "New";
                 case l.Hr.UPDATED:
@@ -86,7 +86,7 @@ n.d(
             }
         },
         K4: function (e) {
-            return !!L(e) && (e instanceof I.Ay ? e.isMonetized : e.is_monetized);
+            return !!y(e) && (e instanceof I.Ay ? e.isMonetized : e.is_monetized);
         },
         ME: function (e) {
             let t = v(e);
@@ -100,9 +100,9 @@ n.d(
                     commandTargetId: r,
                     maxSizeCallback: l,
                     sectionName: o,
-                    commandOrigin: d = c.iw.APPLICATION_LAUNCHER,
+                    commandOrigin: d = u.iw.APPLICATION_LAUNCHER,
                 } = e,
-                { channel: u } = i,
+                { channel: c } = i,
                 E = async () => {
                     try {
                         let e = await (0, _.A)({
@@ -115,8 +115,8 @@ n.d(
                             sectionName: o,
                             source: g.A.entrypoint(),
                         });
-                        if (t.inputType === c.y$.BUILT_IN_TEXT && null != e && null != i.channel) {
-                            let t = h.Ay.parse(u, e.content);
+                        if (t.inputType === u.y$.BUILT_IN_TEXT && null != e && null != i.channel) {
+                            let t = h.Ay.parse(c, e.content);
                             ((t.tts = e.tts ?? !1),
                                 s.A.sendMessage(i.channel.id, t, !0, { location: C.Hx.APP_COMMAND }));
                         }
@@ -137,21 +137,21 @@ n.d(
         },
         N3: R,
         NO: function (e) {
-            return L(e) && (0, E.n)(e, S.gfo.PROMOTED);
+            return y(e) && (0, E.n)(e, S.gfo.PROMOTED);
         },
         Pp: P,
         SU: function (e) {
-            return { ...P(e), id: e.id, conjureProjectId: y(e) };
+            return { ...P(e), id: e.id, conjureProjectId: L(e) };
         },
         V1: function (e, t) {
             let n = null != t ? d.Ay.getGuildState(t) : null,
-                i = null != n && (0, u.gI)(e.id, n);
-            return (0, A.Kp)(e) || i;
+                i = null != n && (0, c.gI)(e.id, n);
+            return (0, f.Kp)(e) || i;
         },
         X2: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { fakeAppIconURL: n, ...i } = t;
-            return L(e)
+            return y(e)
                 ? {
                       iconURL: p.Ay.getApplicationIconURL({ ...i, id: e.id, icon: e.icon }),
                       name: e.name,
@@ -159,17 +159,17 @@ n.d(
                   }
                 : { iconURL: n ?? null, name: O.intl.string(O.t.UB2gG2), description: O.intl.string(O.t.X9fusn) };
         },
-        Z$: D,
-        Zd: y,
+        Z$: b,
+        Zd: L,
         b7: function (e) {
-            return L(e) && (0, E.n)(e, S.gfo.PARTNER);
+            return y(e) && (0, E.n)(e, S.gfo.PARTNER);
         },
-        fl: b,
+        fl: D,
         hX: function (e) {
             let t = [];
             for (let n of e) {
                 let e = n.application_directory_collection_items.filter(
-                    (e) => e.type === i.L.APPLICATION && D(e.application),
+                    (e) => e.type === i.L.APPLICATION && b(e.application),
                 );
                 0 !== e.length && t.push({ ...n, application_directory_collection_items: e });
             }
@@ -179,16 +179,16 @@ n.d(
             return null == e ? "" : (e.charAt(0).toLocaleUpperCase() + e.slice(1)).replaceAll("_", " ");
         },
         lq: function (e) {
-            return L(e) ? e.name : O.intl.string(O.t.UB2gG2);
+            return y(e) ? e.name : O.intl.string(O.t.UB2gG2);
         },
         sw: function (e) {
             return e === T.s4.TEXT;
         },
         u8: function (e) {
-            return L(e) ? e.description : O.intl.string(O.t.X9fusn);
+            return y(e) ? e.description : O.intl.string(O.t.X9fusn);
         },
         vW: function (e, t) {
-            return null == e.icon && (y(e) ?? t) != null;
+            return null == e.icon && (L(e) ?? t) != null;
         },
     },
 );

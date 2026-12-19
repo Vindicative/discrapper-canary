@@ -1,37 +1,57 @@
 (n(323874), n(14289), n(35956));
-var i = n(51906),
-    r = n(620632),
-    a = n(46653),
-    s = n(956518),
-    l = n(652215);
-let o = new Map();
-async function d(e, t, n, i) {
-    if (null != i) return { ticket: await u(e, t, n, i), prefetched: !1 };
-    let r = c(e, t, n),
-        a = o.get(r);
-    if ((o.delete(r), null != a && a.expiresAt > Date.now()))
+var i = n(991690),
+    r = n(51906),
+    a = n(620632),
+    s = n(938822),
+    l = n(436845),
+    o = n(46653),
+    d = n(956518),
+    u = n(652215),
+    c = n(935213);
+let _ = new Map();
+function E(e) {
+    return performance.now() <= e.monotonic && Date.now() <= e.wall;
+}
+async function f(e, t, n, r, a) {
+    if (null != r || n === i.U.DEMO) {
+        let { ticket: i } = await h(e, t, n, r, a);
+        return { ticket: i, prefetched: !1 };
+    }
+    let s = A(e, t, n),
+        l = _.get(s);
+    if ((_.delete(s), null != l))
         try {
-            let e = await a.ticket;
-            if (null != e) return { ticket: e, prefetched: !0 };
+            let { ticket: e, reuseUntil: t } = await l;
+            if (null != e && (null == t || E(t))) return { ticket: e, prefetched: !0 };
         } catch {}
-    return { ticket: await u(e, t, n), prefetched: !1 };
+    let { ticket: o } = await h(e, t, n);
+    return { ticket: o, prefetched: !1 };
 }
-function c(e, t, n) {
-    return [a.default.getId(), e, t ?? "", n ?? ""].join(":");
+function A(e, t, n) {
+    return [o.default.getId(), e, t ?? "", n ?? ""].join(":");
 }
-async function u(e, t, n, a) {
-    let s;
-    null != (s = _(e)) && (0, i.yO)(fetch(s, { method: "GET", mode: "no-cors", credentials: "omit" }));
-    let o = { use_stateless_ticket: !0 };
-    return (
-        null != a && ((o.invite_channel_id = a.channelId), (o.invite_message_id = a.messageId)),
-        null != t && (o.channel_id = t),
-        null != n && (o.surface = n),
-        (await r.Bo.post({ url: l.Rsh.APPLICATION_PROXY_TICKET(e), body: o, rejectWithError: !0 })).body.ticket
-    );
+async function h(e, t, n, o, d) {
+    let _;
+    n !== i.U.DEMO &&
+        null != (_ = I(e)) &&
+        (0, r.yO)(fetch((0, l.s)(_), { method: "GET", mode: "no-cors", credentials: "omit" }));
+    let E = { use_stateless_ticket: !0 };
+    (null != o && ((E.invite_channel_id = o.channelId), (E.invite_message_id = o.messageId)),
+        null != t && (E.channel_id = t),
+        null != n && ((E.surface = n), n === i.U.DEMO && null != d && (E.share_ticket = d)));
+    let f = (function () {
+            let e = (0, s.f)();
+            if (null != e) return { [c.T]: e };
+        })(),
+        A = await a.Bo.post({ url: u.Rsh.APPLICATION_PROXY_TICKET(e), body: E, headers: f, rejectWithError: !0 }),
+        h = Date.parse(A.body.expires_at) - Date.parse(A.headers?.date) - 15e3;
+    return {
+        ticket: A.body.ticket,
+        reuseUntil: Number.isFinite(h) ? { monotonic: performance.now() + h, wall: Date.now() + h } : null,
+    };
 }
-function _(e) {
-    let t = (0, s.Ay)(e);
+function I(e) {
+    let t = (0, d.Ay)(e);
     if (null == t) return null;
     try {
         return new URL("/.discord/prewarm", t).toString();
@@ -44,29 +64,26 @@ n.d(
     {},
     {
         D2: async function (e, t, n, i) {
-            return (await d(e, t, n, i)).ticket;
+            return (await f(e, t, n, i)).ticket;
         },
-        Gt: d,
+        Gt: f,
         M: async function (e, t, n) {
-            let i = c(e, t, n),
-                r = o.get(i);
-            if (null != r && r.expiresAt > Date.now()) return { alreadyPrefetched: !0 };
-            let a = u(e, t, n),
-                s = { ticket: a, expiresAt: Date.now() + 6e4 };
-            o.set(i, s);
+            let i,
+                r = A(e, t, n),
+                a = _.get(r);
+            if (a instanceof Promise || (a?.reuseUntil != null && E(a.reuseUntil))) return { alreadyPrefetched: !0 };
+            let s = h(e, t, n);
+            _.set(r, s);
             try {
-                await a;
-            } catch (e) {
-                throw (o.get(i) === s && o.delete(i), e);
+                i = await s;
+            } finally {
+                _.get(r) === s && (i?.reuseUntil != null ? _.set(r, i) : _.delete(r));
             }
             return { alreadyPrefetched: !1 };
         },
         SR: function (e) {
-            return (0, r.TP)() + l.Rsh.APPLICATION_PROXY_TICKET(e);
+            return (0, a.TP)() + u.Rsh.APPLICATION_PROXY_TICKET(e);
         },
-        WL: function (e, t, n, i) {
-            o.set(c(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });
-        },
-        ah: _,
+        ah: I,
     },
 );

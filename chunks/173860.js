@@ -1,19 +1,19 @@
 n(321073);
-var i = n(477900),
-    r = n(582128),
+var r = n(477900),
+    o = n(582128),
     a = n(503698),
-    s = n.n(a),
-    l = n(649852),
-    o = n.n(l),
-    d = n(615300),
+    i = n.n(a),
+    l = n(732787),
+    s = n.n(l),
+    _ = n(615300),
     c = n(52133),
-    u = n(844222),
-    _ = n(146916);
-let E = { friction: 10, tension: 300 };
-class A extends r.Component {
+    d = n(844222),
+    p = n(146916);
+let u = { friction: 10, tension: 300 };
+class m extends o.Component {
     _timeout;
     constructor(e) {
-        (super(e), (this.state = { translateY: new d.A.Value(), reduceMotion: !1 }));
+        (super(e), (this.state = { translateY: new _.A.Value(), reduceMotion: !1 }));
     }
     shouldComponentUpdate(e, t) {
         return !(0, c.A)(this.props, e, ["animate"]) || !(0, c.A)(this.state, t);
@@ -34,39 +34,41 @@ class A extends r.Component {
         let { translateY: e } = this.state;
         (null != this._timeout && clearTimeout(this._timeout), this.props.animate)
             ? (this._timeout = setTimeout(() => {
-                  d.A.spring(e, { toValue: 0, ...E }).start();
+                  _.A.spring(e, { toValue: 0, ...u }).start();
               }, 100))
             : e.setValue(0);
     }
     animateOut() {
         let { translateY: e } = this.state;
         (null != this._timeout && clearTimeout(this._timeout), this.props.animate)
-            ? d.A.spring(e, { toValue: 1, ...E }).start()
+            ? _.A.spring(e, { toValue: 1, ...u }).start()
             : e.setValue(1);
     }
     render() {
-        let { className: e, text: t, hide: n, onClick: r } = this.props;
-        return (0, i.jsx)(d.A.div, {
-            className: s()(_.M0, e, { [_.R]: n }),
-            onClick: r,
+        let { className: e, text: t, hide: n, onClick: o } = this.props;
+        return (0, r.jsx)(_.A.div, {
+            className: i()(p.M0, e, { [p.R]: n }),
+            onClick: o,
             style: this.getAnimatedStyle(),
             "aria-hidden": n,
-            children: (0, i.jsx)("span", { className: _.Qq, children: t }),
+            children: (0, r.jsx)("span", { className: p.Qq, children: t }),
         });
     }
     getAnimatedStyle() {
         let { translateY: e } = this.state,
-            { reverse: t } = this.props;
+            { reverse: t, mentionColor: n, mentionTextColor: r } = this.props;
         return {
+            backgroundColor: n,
+            color: r,
             transform: [
                 { translateY: e.interpolate({ inputRange: [0, 1], outputRange: ["0%", t ? "180%" : "-180%"] }) },
             ],
         };
     }
 }
-class f extends r.PureComponent {
-    static contextType = u.C;
-    static defaultProps = { className: _.kL, reverse: !1, hide: !1, animate: !0 };
+class g extends o.PureComponent {
+    static contextType = d.C;
+    static defaultProps = { className: p.kL, reverse: !1, hide: !1, animate: !0 };
     state = { unread: null, mention: null };
     componentDidMount() {
         this.calculateState();
@@ -77,41 +79,41 @@ class f extends r.PureComponent {
     componentWillUnmount() {
         this.calculateState.cancel();
     }
-    calculateState = o()(() => {
+    calculateState = s()(() => {
         let {
                 items: e,
                 expandedFolders: t,
                 isVisible: n,
-                isUnread: i,
-                isMentioned: r,
+                isUnread: r,
+                isMentioned: o,
                 reverse: a,
-                onCalculate: s,
+                onCalculate: i,
             } = this.props,
             l = null,
-            o = null,
-            d = [];
+            s = null,
+            _ = [];
         function c(e) {
-            (null == l && r(e, a, d) && (l = e), null == o && i(e, a, d) && (o = e));
+            (null == l && o(e, a, _) && (l = e), null == s && r(e, a, _) && (s = e));
         }
         e.forEach((e) => {
             "string" == typeof e
-                ? d.push(e)
+                ? _.push(e)
                 : "object" == typeof e && null != e.folderId
                   ? null != t && t.has(e.folderId)
-                      ? (d.push(`folder:${e.folderId}`), e.guildIds.forEach((e) => d.push(e)))
-                      : d.push(e.guildIds)
-                  : d.push(e.guildIds[0]);
+                      ? (_.push(`folder:${e.folderId}`), e.guildIds.forEach((e) => _.push(e)))
+                      : _.push(e.guildIds)
+                  : _.push(e.guildIds[0]);
         });
-        let u = a ? d.length - 1 : 0,
-            _ = d[u];
-        for (; null != _;) {
-            if ("string" == typeof _) {
-                if (n(_, a, d)) break;
-                c(_);
+        let d = a ? _.length - 1 : 0,
+            p = _[d];
+        for (; null != p;) {
+            if ("string" == typeof p) {
+                if (n(p, a, _)) break;
+                c(p);
             } else {
                 let e = !1;
-                for (let t of _) {
-                    if (n(t, a, d)) {
+                for (let t of p) {
+                    if (n(t, a, _)) {
                         e = !0;
                         break;
                     }
@@ -119,40 +121,44 @@ class f extends r.PureComponent {
                 }
                 if (e) break;
             }
-            ((u += a ? -1 : 1), (_ = d[u]));
+            ((d += a ? -1 : 1), (p = _[d]));
         }
-        (null != s && s(l, o, a), this.setState({ mention: l, unread: o }));
+        (null != i && i(l, s, a), this.setState({ mention: l, unread: s }));
     }, 200);
     handleClick = (e) => {
         (e.preventDefault(), e.stopPropagation());
         let { unread: t, mention: n } = this.state,
-            { onJumpTo: i } = this.props,
-            r = null != n ? n : t;
-        null != r && i(r, [n, t]);
+            { onJumpTo: r } = this.props,
+            o = null != n ? n : t;
+        null != o && r(o, [n, t]);
     };
     render() {
         let { unread: e, mention: t } = this.state,
             {
                 textMention: n,
-                textUnread: r,
+                textUnread: o,
                 reverse: a,
                 className: l,
-                barClassName: o,
-                hide: d,
+                barClassName: s,
+                hide: _,
                 animate: c,
+                mentionColor: d,
+                mentionTextColor: u,
             } = this.props,
-            { reducedMotion: u } = this.context;
-        return (0, i.jsx)("div", {
+            { reducedMotion: g } = this.context;
+        return (0, r.jsx)("div", {
             className: l ?? void 0,
-            children: (0, i.jsx)(A, {
-                hide: !0 === d || (null == e && null == t),
-                className: s()(o, null != t ? _.lE : _.gy),
-                text: null != t ? n : r,
+            children: (0, r.jsx)(m, {
+                hide: !0 === _ || (null == e && null == t),
+                className: i()(s, null != t ? p.lE : p.gy, { [p.tm]: null != t && null != d }),
+                text: null != t ? n : o,
                 reverse: a,
-                animate: c && !u.enabled,
+                animate: c && !g.enabled,
+                mentionColor: null != t ? d : void 0,
+                mentionTextColor: null != t ? u : void 0,
                 onClick: this.handleClick,
             }),
         });
     }
 }
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: g });

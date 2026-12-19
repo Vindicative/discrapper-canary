@@ -1,4 +1,4 @@
-(n.d(t, { ML: () => d, FH: () => h, P4: () => E, pd: () => A, pX: () => m, hw: () => p }), n(321073));
+(n.d(t, { ML: () => d, P4: () => E, pd: () => f, pX: () => p, hw: () => I }), n(321073));
 var i = n(284009),
     r = n.n(i),
     a = n(306173),
@@ -6,11 +6,11 @@ var i = n(284009),
     l = n(157016);
 let o = new s.A("libdiscoreExperiments"),
     d = [],
-    c = Symbol("unknown");
-class u {
+    u = Symbol("unknown");
+class c {
     id;
     inner = null;
-    cachedConfig = c;
+    cachedConfig = u;
     constructor(e, t) {
         ((this.id = e), d.push(this));
     }
@@ -20,8 +20,10 @@ class u {
     }
     getCachedConfig() {
         return (
-            this.cachedConfig === c &&
-                ((0, a.xd)() ? (this.cachedConfig = (0, a.Ih)().getConfig(this.id)) : (this.cachedConfig = void 0)),
+            this.cachedConfig === u &&
+                ((0, a.isLibdiscoreInitialized)()
+                    ? (this.cachedConfig = (0, a.Ih)().getConfig(this.id))
+                    : (this.cachedConfig = void 0)),
             this.cachedConfig
         );
     }
@@ -40,7 +42,7 @@ class u {
         t?.treatmentId === e.treatmentId && this.getCurrentConfig();
     }
 }
-class _ extends u {
+class _ extends c {
     label;
     defaultValue;
     constructor(e, t, n = !1) {
@@ -57,7 +59,7 @@ class _ extends u {
         return null == e || -1 === e.treatmentId ? this.defaultValue : 1 === e.treatmentId;
     }
 }
-let E = new (class extends u {
+let E = new (class extends c {
         storeName;
         constructor(e, t, n) {
             (super(e, n), (this.storeName = t));
@@ -90,7 +92,7 @@ let E = new (class extends u {
             return [{ treatmentId: 0 }, { treatmentId: 1 }, { treatmentId: 2 }];
         }
     })("2026-01-libdiscore-batch-store-refactor", "batch-store-refactor"),
-    A = new (class extends u {
+    f = new (class extends c {
         MAX_EMISSIONS_PER_APP_LAUNCH = 5;
         emissionsCount = 0;
         getLabel() {
@@ -124,7 +126,7 @@ let E = new (class extends u {
         }
     })("2025-09-libdiscore-telemetry");
 new _("2026-09-react-compiler-mobile", "React Compiler for mobile");
-class f extends u {
+class A extends c {
     label;
     treatmentCount;
     getLabel() {
@@ -137,13 +139,12 @@ class f extends u {
         (super(e), (this.label = t), (this.treatmentCount = n));
     }
 }
-let h = new f("2026-01-android-rmle", "Android Pull Mode Rendering", 4);
-(new f("2026-02-android-fresco-cache", "Android Fresco Cache", 3),
+(new A("2026-02-android-fresco-cache", "Android Fresco Cache", 3),
     new _("2026-02-android-chat-mosaic-shared-pool", "Android Chat Mosaic Shared Pool"),
     new _("2026-03-mobile-hermes-occupancy-target", "Android Hermes Occupancy Target"),
     new _("2026-08-android-jank-per-screen", "Android Per-Screen Jank Aggregation"),
-    new f("2026-10-android-chat-preinflation", "Android Chat Preinflation", 3),
-    new f("2026-10-uimanager-experiments", "UIManager Experiments", 3),
+    new A("2026-10-android-chat-preinflation", "Android Chat Preinflation", 3),
+    new A("2026-10-uimanager-experiments", "UIManager Experiments", 3),
     new _("2026-10-android-ui-manager-constants-cache", "Android UIManager Constants Cache"),
     new _("2026-09-ios-callkit-connected-on-rtc", "iOS: show CallKit connected only once voice flows"),
     new _("2026-11-android-telecom", "Android: Support TelecomManager on Android"),
@@ -152,11 +153,11 @@ let h = new f("2026-01-android-rmle", "Android Pull Mode Rendering", 4);
         "2026-08-android-rn-reparenting-flag",
         "RN Flag, was false on RN 0.81 and true in RN 0.86, suspect of causing RMLE regressions",
     ));
-let I = !1;
-function p() {
-    return I;
+let h = !1;
+function I() {
+    return h;
 }
-function m() {
-    (0, a.xd)() &&
-        (o.info("Clearing libdiscore experiment cache and disabling sync"), (I = !0), (0, a.Ih)().clearCache());
+function p() {
+    (0, a.isLibdiscoreInitialized)() &&
+        (o.info("Clearing libdiscore experiment cache and disabling sync"), (h = !0), (0, a.Ih)().clearCache());
 }

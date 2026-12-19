@@ -1,58 +1,65 @@
-t.r(a);
-var r = t(477900),
-    n = t(277057),
-    l = t.n(n),
-    i = t(192308);
-let d = null;
-t.d(
-    a,
+a.r(t);
+var l = a(477900),
+    n = a(240810),
+    i = a.n(n),
+    r = a(192308),
+    d = a(287809),
+    o = a(861304);
+let s = null;
+a.d(
+    t,
     {},
     {
         openBadgeDirectoryModal: function () {
             let {
                 initialBadgeId: e,
-                targetUserId: a,
+                targetUserId: t,
                 targetUsername: n,
-                viewingCurrentUserBadges: s,
-                stackingBehavior: o,
+                viewingCurrentUserBadges: c,
+                stackingBehavior: u,
+                onCloseProfilePopout: g,
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            null != d && (0, i.CT)(d);
-            let c = l()("badge-directory-modal");
-            return (
-                (d = c),
-                (0, i.mM)(
-                    async () => {
-                        let { default: l } = await Promise.all([
-                            t.e(398384),
-                            t.e(485480),
-                            t.e(399437),
-                            t.e(463095),
-                            t.e(710911),
-                            t.e(90373),
-                            t.e(332875),
-                            t.e(920481),
-                            t.e(571180),
-                            t.e(518097),
-                            t.e(312064),
-                            t.e(604131),
-                        ]).then(t.bind(t, 490670));
-                        return (t) =>
-                            (0, r.jsx)(l, {
-                                ...t,
-                                initialBadgeId: e,
-                                targetUserId: a,
-                                targetUsername: n,
-                                viewingCurrentUserBadges: s,
-                            });
+            null != s && (0, r.CT)(s);
+            let C = i()("badge-directory-modal");
+            s = C;
+            let p = d.default.getCurrentUser()?.id,
+                h = null != t && t !== p && !0 !== c,
+                k = { displayedUserId: h ? t : p, isSociallyNavigated: h };
+            function y(e) {
+                k = e;
+            }
+            return (0, r.mM)(
+                async () => {
+                    let { default: i } = await Promise.all([
+                        a.e(572274),
+                        a.e(258277),
+                        a.e(399437),
+                        a.e(90373),
+                        a.e(332875),
+                        a.e(571180),
+                        a.e(622324),
+                        a.e(887764),
+                        a.e(312064),
+                        a.e(643737),
+                    ]).then(a.bind(a, 347392));
+                    return (a) =>
+                        (0, l.jsx)(i, {
+                            ...a,
+                            initialBadgeId: e,
+                            targetUserId: t,
+                            targetUsername: n,
+                            viewingCurrentUserBadges: c,
+                            onCloseProfilePopout: g,
+                            onCloseAnalyticsContextChange: y,
+                        });
+                },
+                {
+                    modalKey: C,
+                    stackingBehavior: u ?? "stack",
+                    onCloseCallback: () => {
+                        ((0, o.default)({ actionName: "badge_directory_closed", ...k }), s === C && (s = null));
                     },
-                    {
-                        modalKey: c,
-                        stackingBehavior: o ?? "stack",
-                        onCloseCallback: () => {
-                            d === c && (d = null);
-                        },
-                    },
-                )
+                },
             );
         },
     },

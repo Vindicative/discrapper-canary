@@ -7,7 +7,7 @@ var i = e(350835),
     o = e(20805),
     c = e(409626),
     u = e(692969),
-    d = e(792996);
+    d = e(146587);
 function A(t) {
     let { user: n, activity: e, entry: l } = t;
     return null != l
@@ -26,7 +26,7 @@ e.d(
         Ay: function (t) {
             let { user: n, activity: e, entry: i, onAction: a, isMenuOpen: s, appContext: o } = t,
                 { applicationId: x, sourceUserId: m } = A({ activity: e, entry: i, user: n }),
-                f = (0, u.A)({
+                g = (0, u.A)({
                     location: "UserProfileActivityContextMenu",
                     source: c.GameProfileSources.UserProfileCardContextMenu,
                     trackEntryPointImpression: s,
@@ -34,13 +34,13 @@ e.d(
                     sourceUserId: m,
                     appContext: o,
                 });
-            return null == f
+            return null == g
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "game-profile",
                       label: d.intl.string(d.t.ajHoOr),
                       action: (t) => {
-                          (a?.({ action: "PRESS_VIEW_GAME_PROFILE_MENU_ITEM" }), f(t));
+                          (a?.({ action: "PRESS_VIEW_GAME_PROFILE_MENU_ITEM" }), g(t));
                       },
                   });
         },
@@ -56,7 +56,7 @@ e.d(
                       action: function () {
                           return (0, a.mM)(async () => {
                               let { default: t } = await Promise.all([
-                                  e.e(142753),
+                                  e.e(646103),
                                   e.e(568035),
                                   e.e(268582),
                                   e.e(733771),

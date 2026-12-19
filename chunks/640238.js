@@ -5,18 +5,18 @@ var i = n(477900),
     l = n(534514),
     o = n(862482),
     d = n(935462),
-    c = n(725570),
-    u = n(344146);
+    u = n(725570),
+    c = n(344146);
 function _(e) {
     let t,
         n,
         {
             header: a,
-            children: c,
+            children: u,
             confirmText: _,
             cancelText: E,
-            className: A,
-            onConfirm: f,
+            className: f,
+            onConfirm: A,
             onCancel: h,
             onClose: I,
             onCloseCallback: p,
@@ -39,7 +39,7 @@ function _(e) {
                 type: "button",
                 look: o.$n.Looks.FILLED,
                 color: o.$n.Colors.PRIMARY,
-                className: u.x,
+                className: c.x,
                 size: o.$n.Sizes.MEDIUM,
                 disabled: T,
                 onClick: () => {
@@ -58,7 +58,7 @@ function _(e) {
                 submitting: T,
                 onClick: async () => {
                     try {
-                        (await f?.(), I());
+                        (await A?.(), I());
                     } catch (e) {
                         throw e;
                     }
@@ -68,7 +68,7 @@ function _(e) {
             })),
         (0, i.jsxs)(d.EO, {
             "data-migration-pending": !0,
-            className: A,
+            className: f,
             transitionState: g,
             impression: C,
             parentComponent: "ConfirmModal",
@@ -80,7 +80,7 @@ function _(e) {
                           children: (0, i.jsx)(l.D, { variant: "heading-lg/semibold", children: a }),
                       })
                     : null,
-                (0, i.jsx)(d.$m, { "data-migration-pending": !0, className: s()(u.Q, m), children: c }),
+                (0, i.jsx)(d.$m, { "data-migration-pending": !0, className: s()(c.Q, m), children: u }),
                 (0, i.jsxs)(d.jl, { "data-migration-pending": !0, children: [n, t] }),
             ],
         })
@@ -91,7 +91,7 @@ n.d(
     {},
     {
         M: function (e) {
-            return (0, i.jsx)(c.aF, {
+            return (0, i.jsx)(u.aF, {
                 onCloseRequest: e.dismissable ? e.onCancel : null,
                 renderModal: (t) => (0, i.jsx)(_, { ...t, ...e }),
             });

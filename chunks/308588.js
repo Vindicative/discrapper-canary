@@ -5,8 +5,8 @@ var i,
     l = n(428420),
     o = n(505816),
     d = n(406935),
-    c = n(991023),
-    u =
+    u = n(991023),
+    c =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.OPEN_MARKETING_PAGE = 1)] = "OPEN_MARKETING_PAGE"),
         (i[(i.OPEN_TIER_2_PAYMENT_MODAL = 2)] = "OPEN_TIER_2_PAYMENT_MODAL"),
@@ -19,6 +19,9 @@ var i,
         (i[(i.OPEN_GUILD_BOOST_CHECKOUT = 8)] = "OPEN_GUILD_BOOST_CHECKOUT"),
         (i[(i.OPEN_SHOP = 9)] = "OPEN_SHOP"),
         (i[(i.OPEN_GIFT_MODAL = 10)] = "OPEN_GIFT_MODAL"),
+        (i[(i.OPEN_BADGE_DIRECTORY = 11)] = "OPEN_BADGE_DIRECTORY"),
+        (i[(i.OPEN_EDIT_PROFILE = 12)] = "OPEN_EDIT_PROFILE"),
+        (i[(i.OPEN_SETTINGS_PHOENIX = 13)] = "OPEN_SETTINGS_PHOENIX"),
         i),
     _ =
         (((r = {})[(r.UNSPECIFIED = 0)] = "UNSPECIFIED"),
@@ -33,10 +36,10 @@ class E extends o.G {
                 no: 2,
                 name: "button_action",
                 kind: "enum",
-                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", u, "BUTTON_ACTION_"],
+                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", c, "BUTTON_ACTION_"],
             },
             { no: 3, name: "deeplink_section", kind: "scalar", T: 9 },
-            { no: 4, name: "copy_localized", kind: "message", T: () => c.X },
+            { no: 4, name: "copy_localized", kind: "message", T: () => u.X },
             { no: 5, name: "navigable_storefront_application_id", kind: "message", T: () => d.ol },
             { no: 6, name: "shop_collection_id", kind: "message", T: () => d.ol },
             {
@@ -71,7 +74,7 @@ class E extends o.G {
                     r.deeplinkSection = e.string();
                     break;
                 case 4:
-                    r.copyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, r.copyLocalized);
+                    r.copyLocalized = u.X.internalBinaryRead(e, e.uint32(), n, r.copyLocalized);
                     break;
                 case 5:
                     r.navigableStorefrontApplicationId = d.ol.internalBinaryRead(
@@ -102,7 +105,7 @@ class E extends o.G {
             0 !== e.buttonAction && t.tag(2, a.O0.Varint).int32(e.buttonAction),
             "" !== e.deeplinkSection && t.tag(3, a.O0.LengthDelimited).string(e.deeplinkSection),
             e.copyLocalized &&
-                c.X.internalBinaryWrite(e.copyLocalized, t.tag(4, a.O0.LengthDelimited).fork(), n).join(),
+                u.X.internalBinaryWrite(e.copyLocalized, t.tag(4, a.O0.LengthDelimited).fork(), n).join(),
             e.navigableStorefrontApplicationId &&
                 d.ol
                     .internalBinaryWrite(e.navigableStorefrontApplicationId, t.tag(5, a.O0.LengthDelimited).fork(), n)
@@ -114,5 +117,5 @@ class E extends o.G {
         return (!1 !== i && (!0 == i ? a.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let A = new E();
-n.d(t, {}, { $J: A, We: _, dz: u });
+let f = new E();
+n.d(t, {}, { $J: f, We: _, dz: c });

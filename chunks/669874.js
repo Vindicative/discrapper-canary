@@ -18,7 +18,7 @@ class s extends l.z {
             isGift: a,
             purchaseType: s,
             locationStack: u,
-            checkoutStepsHistory: c,
+            checkoutStepsHistory: o,
         } = this.props;
         return {
             loadId: t,
@@ -29,7 +29,7 @@ class s extends l.z {
             skuIds: r,
             locationStack: u,
             checkoutStepsHistory:
-                null != c ? c.map((e) => (e.toLowerCase().includes("auth") ? e.replaceAll("auth", "a") : e)) : [],
+                null != o ? o.map((e) => (e.toLowerCase().includes("auth") ? e.replaceAll("auth", "a") : e)) : [],
             ...(e instanceof i.v ? { checkoutErrorExtraInformation: e.extraSentryInformation } : {}),
         };
     }

@@ -13,23 +13,23 @@ n.d(
                     offset: n = 4,
                     placement: o,
                     matchReferenceWidth: d = !0,
-                    setHeight: c,
-                    setWidth: u,
+                    setHeight: u,
+                    setWidth: c,
                     transform: _,
                 } = e,
-                [E, A] = i.useState(t ?? !1),
-                f = i.useContext(l.W),
-                h = i.useRef(c);
+                [E, f] = i.useState(t ?? !1),
+                A = i.useContext(l.W),
+                h = i.useRef(u);
             i.useEffect(() => {
-                h.current = c;
-            }, [c]);
-            let I = i.useRef(u);
-            i.useEffect(() => {
-                I.current = u;
+                h.current = u;
             }, [u]);
+            let I = i.useRef(c);
+            i.useEffect(() => {
+                I.current = c;
+            }, [c]);
             let p = i.useRef(d);
             function m() {
-                return { boundary: f?.ref.current ?? "clippingAncestors", padding: f?.padding };
+                return { boundary: A?.ref.current ?? "clippingAncestors", padding: A?.padding };
             }
             i.useEffect(() => {
                 p.current = d;
@@ -40,7 +40,7 @@ n.d(
                     context: S,
                 } = (0, r.we)({
                     open: E,
-                    onOpenChange: A,
+                    onOpenChange: f,
                     transform: _,
                     middleware: [
                         null == o ? (0, a.RK)(m) : void 0,
@@ -71,7 +71,7 @@ n.d(
                 { getReferenceProps: C, getFloatingProps: O } = (0, r.bv)([N]);
             return {
                 isOpen: E,
-                setIsOpen: A,
+                setIsOpen: f,
                 refs: g,
                 floatingStyles: T,
                 context: S,

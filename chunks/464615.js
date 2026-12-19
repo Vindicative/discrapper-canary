@@ -5,12 +5,12 @@ var i = n(439372),
     l = n(617617),
     o = n(803224),
     d = n(309010),
-    c = n(967198),
-    u = n(894768),
+    u = n(967198),
+    c = n(894768),
     _ = n(735769),
     E = n(260498),
-    A = n(189714),
-    f = n(519325),
+    f = n(189714),
+    A = n(519325),
     h = n(246338),
     I = n(901173),
     p = n(652215),
@@ -29,46 +29,46 @@ function N(e) {
     null != r && O(t, r.guild_id ?? r.preview_guild_id ?? null, r.name, n, i);
 }
 function C() {
-    b.clear();
+    D.clear();
 }
 function O(e, t, n, i, g) {
     if (null != g) {
-        if (g <= (b.get(e) ?? 0)) return;
-        b.set(e, g);
+        if (g <= (D.get(e) ?? 0)) return;
+        D.set(e, g);
     }
     if (
-        f.A.areTurnNotificationsDisabled() ||
-        u.A.getStatus() === p.clD.DND ||
+        A.A.areTurnNotificationsDisabled() ||
+        c.A.getStatus() === p.clD.DND ||
         s.NO.getSetting() ||
         r.A.isCurrentUserInRestrictedHours() ||
-        (0, A.j)(l.A.settings, e)
+        (0, f.j)(l.A.settings, e)
     )
         return;
-    let T = !o.A.isSoundDisabled(L),
-        S = c.A.getGuildId();
+    let T = !o.A.isSoundDisabled(y),
+        S = u.A.getGuildId();
     if (
         (_.A.getShownProjectId() === e ||
             E.Ay.getGlobalSelectedProjectId() === e ||
             (null != S && E.Ay.getSelectedProjectId(S) === e && d.Ay.getChannelId() === m.VV.CONJURE_PROJECT)) &&
-        f.A.isWindowFocused()
+        A.A.isWindowFocused()
     ) {
-        T && (0, a.Ak)(R, D);
+        T && (0, a.Ak)(R, b);
         return;
     }
-    let N = t ?? (0, h.oX)(y);
-    f.A.presentTurnNotification({
+    let N = t ?? (0, h.oX)(L);
+    A.A.presentTurnNotification({
         projectId: e,
         guildId: N,
         title: n,
         body: (0, I.Lj)(i),
         route: null == N ? null : p.BVt.CHANNEL(N, m.VV.CONJURE, e),
         sound: T ? R : void 0,
-        volume: D,
+        volume: b,
     });
 }
 let R = "bit_message1",
-    L = "message1",
-    y = "ConjureChatStore",
-    D = 0.4,
-    b = new Map();
+    y = "message1",
+    L = "ConjureChatStore",
+    b = 0.4,
+    D = new Map();
 n.d(t, {}, { A: T });

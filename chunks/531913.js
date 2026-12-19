@@ -1,35 +1,35 @@
-var l = t(582128),
-    s = t(90947),
-    a = t(855986),
-    i = t(549699),
-    r = t(29496),
-    o = t(201718),
-    u = t(339580),
-    c = t(773669),
-    d = t(403362),
-    m = t(352003);
-let x = [];
-t.d(
-    n,
+var i = n(582128),
+    r = n(90947),
+    a = n(855986),
+    s = n(549699),
+    l = n(29496),
+    o = n(201718),
+    d = n(339580),
+    u = n(773669),
+    c = n(403362),
+    _ = n(352003);
+let E = [];
+n.d(
+    t,
     {},
     {
-        A: function (e, n) {
+        A: function (e, t) {
             (0, o.P)(e);
-            let t = (0, a.bG)([u.A], () => u.A.getUserIdentityByApplication(e, n)),
-                h = (0, a.bG)([c.default], () => c.default.locale),
-                p = l.useMemo(() => [n], [n]),
-                [j] = (0, m.A)(p),
-                g = l.useMemo(() => (0, s.VG)(t?.profile ?? void 0), [t?.profile]),
-                f = (0, a.bG)([u.A], () => u.A.getFetchState(e) !== u.e.FETCHED),
-                v = (0, a.bG)([r.A], () => r.A.getAssets(n)),
-                N = l.useMemo(() => Object.values(v ?? {}).filter(d.Vq), [v]),
-                I = l.useCallback((e) => (0, i.Q)(n, e, e.metadata.width), [n]);
+            let n = (0, a.bG)([d.A], () => d.A.getUserIdentityByApplication(e, t)),
+                f = (0, a.bG)([u.default], () => u.default.locale),
+                A = i.useMemo(() => [t], [t]),
+                [h] = (0, _.A)(A),
+                I = i.useMemo(() => (0, r.VG)(n?.profile ?? void 0), [n?.profile]),
+                p = (0, a.bG)([d.A], () => d.A.getFetchState(e) !== d.e.FETCHED),
+                m = (0, a.bG)([l.A], () => l.A.getAssets(t)),
+                g = i.useMemo(() => Object.values(m ?? {}).filter(c.Vq), [m]),
+                T = i.useCallback((e) => (0, s.Q)(t, e, e.metadata.width), [t]);
             return {
-                locale: h,
-                surfaceConfigs: j?.surfaces ?? {},
-                isLoading: f,
-                hasIdentity: null != t,
-                resolutionContext: { data: g, applicationAssets: N, getApplicationAssetUrl: I, localizedStrings: x },
+                locale: f,
+                surfaceConfigs: h?.surfaces ?? {},
+                isLoading: p,
+                hasIdentity: null != n,
+                resolutionContext: { data: I, applicationAssets: g, getApplicationAssetUrl: T, localizedStrings: E },
             };
         },
     },

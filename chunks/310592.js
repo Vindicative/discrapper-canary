@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(703443),
     o = n(838624),
     d = n(116832),
-    c = n(652664),
-    u = n(77692),
+    u = n(652664),
+    c = n(77692),
     _ = n(677654),
     E = n(156150),
-    A = n(399522),
-    f = n(717421),
+    f = n(399522),
+    A = n(717421),
     h = n(844222),
     I = n(559106),
     p = n(452027),
@@ -32,10 +32,10 @@ function N(e) {
             errorMessageId: C,
             value: O,
             defaultValue: R,
-            minValue: L = 0,
-            maxValue: y = 100,
-            step: D = 1,
-            onChange: b,
+            minValue: y = 0,
+            maxValue: L = 100,
+            step: b = 1,
+            onChange: D,
             onChangeEnd: v,
             formatValue: P,
             marks: M,
@@ -53,8 +53,8 @@ function N(e) {
         W = r.useRef(null),
         Y = F ?? W,
         [K, $] = r.useState(!1),
-        { keyboardModeEnabled: X } = r.useContext(h.C),
-        z = r.useMemo(
+        { keyboardModeEnabled: z } = r.useContext(h.C),
+        X = r.useMemo(
             () =>
                 (M ?? [])
                     .map((e) =>
@@ -65,27 +65,27 @@ function N(e) {
                     .sort((e, t) => e.value - t.value),
             [M],
         ),
-        q = r.useMemo(() => z.map((e) => e.value), [z]),
+        q = r.useMemo(() => X.map((e) => e.value), [X]),
         Q = U && q.length > 1;
     function J(e) {
         return null != e && Q ? S(q, e) : e;
     }
     function Z(e) {
-        return Math.min(Math.max(((e - L) / (y - L)) * 100, 0), 100);
+        return Math.min(Math.max(((e - y) / (L - y)) * 100, 0), 100);
     }
     let ee = (0, l.J)();
     function et(e) {
         return null != P ? P(e) : ee.format(e);
     }
-    let en = (0, A.S)({
+    let en = (0, f.S)({
             value: J(O),
             defaultValue: J(R),
-            minValue: Q ? 0 : L,
-            maxValue: Q ? q.length - 1 : y,
-            step: Q ? 1 : D,
+            minValue: Q ? 0 : y,
+            maxValue: Q ? q.length - 1 : L,
+            step: Q ? 1 : b,
             isDisabled: a,
             numberFormatter: ee,
-            onChange: (e) => b?.(Q ? q[e] : e),
+            onChange: (e) => D?.(Q ? q[e] : e),
             onChangeEnd: (e) => v?.(Q ? q[e] : e),
         }),
         { groupProps: ei, trackProps: er } = (0, o.P)({ "aria-label": x, "aria-labelledby": p, isDisabled: a }, en, H),
@@ -103,8 +103,8 @@ function N(e) {
                 if (null == i) return;
                 let { left: l, width: d } = i.getBoundingClientRect();
                 if (d <= 0) return;
-                let c = Math.min(Math.max((e - l) / d, 0), 1);
-                ("rtl" === o && (c = 1 - c), t.setThumbValue(0, S(r, a + c * (s - a))));
+                let u = Math.min(Math.max((e - l) / d, 0), 1);
+                ("rtl" === o && (u = 1 - u), t.setThumbValue(0, S(r, a + u * (s - a))));
             }
             return {
                 onPointerDown(e) {
@@ -127,21 +127,21 @@ function N(e) {
                     t.isThumbDragging(0) && t.setThumbDragging(0, !1);
                 },
             };
-        })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: L, maxValue: y, disabled: a }),
-        ec = ((t = en.getThumbValue(0)), Q ? q[t] : t),
-        eu = et(ec),
-        e_ = `${Z(ec)}%`,
-        eE = eo && X,
-        eA = !a && (eE || el || K);
-    function ef(e) {
+        })({ state: en, trackRef: H, inputRef: Y, sortedMarks: q, minValue: y, maxValue: L, disabled: a }),
+        eu = ((t = en.getThumbValue(0)), Q ? q[t] : t),
+        ec = et(eu),
+        e_ = `${Z(eu)}%`,
+        eE = eo && z,
+        ef = !a && (eE || el || K);
+    function eA(e) {
         return (t) => {
             k && T.has(t.key) ? t.preventDefault() : e?.(t);
         };
     }
-    let eh = (0, c.v)(ei, Q ? ed : er),
-        eI = (0, f.z)({
-            "--grabber-size": eA ? "20px" : "16px",
-            "--bar-size": eA ? "6px" : "4px",
+    let eh = (0, u.v)(ei, Q ? ed : er),
+        eI = (0, A.z)({
+            "--grabber-size": ef ? "20px" : "16px",
+            "--bar-size": ef ? "6px" : "4px",
             config: { ...E.config.stiff, duration: 100 },
         });
     return (0, i.jsx)(I.vN, {
@@ -149,7 +149,7 @@ function N(e) {
         ringTarget: j,
         children: (0, i.jsxs)(E.animated.div, {
             ...eh,
-            onKeyDown: ef(eh.onKeyDown),
+            onKeyDown: eA(eh.onKeyDown),
             ref: V,
             className: s()(g.aw, { [g.ZF]: q.length > 0, [g.r9]: a }),
             style: { ...eI, touchAction: "none" },
@@ -158,7 +158,7 @@ function N(e) {
             children: [
                 (0, i.jsx)("div", {
                     className: g.u4,
-                    children: z.map((e) => {
+                    children: X.map((e) => {
                         let t = e.usesFormatValue ? et(e.value) : e.label;
                         return (0, i.jsxs)(
                             "div",
@@ -183,7 +183,7 @@ function N(e) {
                     className: g.u4,
                     ref: H,
                     children: (0, i.jsx)(m.m, {
-                        text: Q || G ? null : eu,
+                        text: Q || G ? null : ec,
                         forceOpen: el || eE,
                         positionKey: e_,
                         spacing: 10,
@@ -191,11 +191,11 @@ function N(e) {
                         children: (0, i.jsx)("div", {
                             ...ea,
                             ...(Q ? { onPointerDown: void 0, onMouseDown: void 0, onTouchStart: void 0 } : null),
-                            onKeyDown: ef(ea.onKeyDown),
+                            onKeyDown: eA(ea.onKeyDown),
                             ref: j,
                             className: g.Ub,
                             style: { insetInlineStart: e_, touchAction: "none" },
-                            children: (0, i.jsx)(u.s, {
+                            children: (0, i.jsx)(c.s, {
                                 children: (0, i.jsx)("input", {
                                     ref: Y,
                                     ...es,
@@ -205,10 +205,10 @@ function N(e) {
                                     "aria-describedby": N,
                                     "aria-errormessage": C,
                                     "aria-invalid": null != C,
-                                    "aria-valuetext": eu,
-                                    "aria-valuemin": Q ? q[0] : L,
-                                    "aria-valuemax": Q ? q[q.length - 1] : y,
-                                    "aria-valuenow": ec,
+                                    "aria-valuetext": ec,
+                                    "aria-valuemin": Q ? q[0] : y,
+                                    "aria-valuemax": Q ? q[q.length - 1] : L,
+                                    "aria-valuenow": eu,
                                 }),
                             }),
                         }),

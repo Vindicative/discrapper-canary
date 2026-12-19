@@ -2,7 +2,7 @@ var i = n(477900);
 n(582128);
 var r = n(503698),
     a = n.n(r),
-    s = n(359689),
+    s = n(298270),
     l = n.n(s),
     o = n(32690);
 function d(e) {
@@ -18,12 +18,12 @@ n.d(
                 as: n = "div",
                 gap: r = 8,
                 direction: s = "vertical",
-                align: c = "stretch",
-                justify: u = "start",
+                align: u = "stretch",
+                justify: c = "start",
                 wrap: _ = !1,
                 padding: E = 0,
-                fullWidth: A = !0,
-                style: f,
+                fullWidth: f = !0,
+                style: A,
                 className: h,
                 children: I,
                 ref: p,
@@ -31,14 +31,14 @@ n.d(
             } = e;
             return (0, i.jsx)(n, {
                 ref: p,
-                "data-align": c,
-                "data-justify": u,
+                "data-align": u,
+                "data-justify": c,
                 "data-direction": s,
                 "data-wrap": _,
-                "data-full-width": A,
+                "data-full-width": f,
                 className: a()(o.t, h),
                 style: {
-                    ...f,
+                    ...A,
                     gap: d(r),
                     ...("number" == typeof (t = E) || "string" == typeof t
                         ? { padding: d(t) }

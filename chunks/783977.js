@@ -3,7 +3,7 @@ var t = s(477900);
 s(582128);
 var i = s(646514),
     r = s(996682),
-    c = s(27989);
+    e = s(27989);
 s.d(
     h,
     {},
@@ -12,19 +12,19 @@ s.d(
             let {
                     size: h = "md",
                     width: s,
-                    height: e,
+                    height: l,
                     color: n = i.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: o = "",
-                    ...l
+                    ...c
                 } = a,
-                d = (0, c.J)(h),
-                p = d?.width ?? s,
-                w = d?.height ?? e;
+                d = (0, e.J)(h),
+                w = d?.width ?? s,
+                g = d?.height ?? l;
             return (0, t.jsx)("svg", {
-                ...(0, r.A)(l),
+                ...(0, r.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
-                width: p,
-                height: w,
+                width: w,
+                height: g,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: (0, t.jsx)("path", {

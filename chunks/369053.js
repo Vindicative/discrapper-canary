@@ -1,38 +1,39 @@
 var i,
-    a = n(582128),
-    _ = n(284009),
-    r = n.n(_),
-    d = n(2110),
-    l = n(517846),
-    o = n(620632),
+    r = n(582128),
+    a = n(284009),
+    d = n.n(a),
+    _ = n(2110),
+    o = n(517846),
+    l = n(620632),
     u = n(73153),
-    s = n(149468),
-    c = n(865116),
+    c = n(149468),
+    s = n(865116),
     E = n(669700),
-    m = n(662502),
-    S = n(17372),
-    T = n(652215),
-    I = n(835002);
+    m = n(440121),
+    S = n(495867),
+    T = n(17372),
+    I = n(652215),
+    h = n(835002);
 async function A(e, t) {
-    let n = g(e),
-        i = await o.Bo.get({
-            url: T.Rsh.GET_REPORT_MENU(n),
+    let n = R(e),
+        i = await l.Bo.get({
+            url: I.Rsh.GET_REPORT_MENU(n),
             query: t?.variant != null ? { variant: t.variant } : void 0,
             rejectWithError: !1,
         });
     return i.body ?? JSON.parse(i.text);
 }
-function R(e) {
-    let t = e.name;
-    return (r()(Object.values(S.tY).includes(t), `Invalid report type ${e.name}`), t);
-}
 function g(e) {
     let t = e.name;
-    return (r()(Object.values(S.t0).includes(t), `Invalid report type ${e.name}`), t);
+    return (d()(Object.values(T.tY).includes(t), `Invalid report type ${e.name}`), t);
 }
-function h(e, t, n, i) {
-    let { version: a, variant: _, language: r } = e,
-        d = {
+function R(e) {
+    let t = e.name;
+    return (d()(Object.values(T.t0).includes(t), `Invalid report type ${e.name}`), t);
+}
+function p(e, t, n, i) {
+    let { version: r, variant: a, language: d } = e,
+        _ = {
             channel_id: void 0,
             message_id: void 0,
             stage_instance_id: void 0,
@@ -44,10 +45,10 @@ function h(e, t, n, i) {
             entrypoint: void 0,
             widget_id: void 0,
         },
-        l = {
-            version: a,
-            variant: _,
-            language: r ?? "en",
+        o = {
+            version: r,
+            variant: a,
+            language: d ?? "en",
             breadcrumbs: n.map((e) => e.nodeRef),
             elements: n.reduce((e, t) => {
                 let { multiSelect: n, textInput: i } = t;
@@ -63,46 +64,57 @@ function h(e, t, n, i) {
                 };
             }, {}),
         };
-    if (t.name === S.t0.MESSAGE || t.name === S.t0.FIRST_DM) {
+    if (t.name === T.t0.MESSAGE || t.name === T.t0.FIRST_DM) {
         let { channel_id: e, id: n } = t.record;
-        return { ...l, ...d, name: t.name, channel_id: e, message_id: n };
+        return { ...o, ..._, name: t.name, channel_id: e, message_id: n };
     }
-    if (t.name === S.t0.GUILD || t.name === S.t0.GUILD_DISCOVERY) {
+    if (t.name === T.t0.GUILD || t.name === T.t0.GUILD_DISCOVERY) {
         let { id: e } = t.record;
-        return { ...l, ...d, name: t.name, guild_id: e };
+        return { ...o, ..._, name: t.name, guild_id: e };
     }
-    if (t.name === S.t0.GUILD_DIRECTORY_ENTRY) {
+    if (t.name === T.t0.GUILD_DIRECTORY_ENTRY) {
         let { guildId: e, channelId: n } = t.record;
-        return { ...l, ...d, name: t.name, channel_id: n, guild_id: e };
+        return { ...o, ..._, name: t.name, channel_id: n, guild_id: e };
     }
-    if (t.name === S.t0.STAGE_CHANNEL) {
-        let { id: e, guild_id: n, channel_id: i } = t.record;
-        return { ...l, ...d, name: t.name, channel_id: i, guild_id: n, stage_instance_id: e };
-    }
-    if (t.name === S.t0.GUILD_SCHEDULED_EVENT) {
+    if (t.name === T.t0.VOICE_CALL) {
         let { id: e, guild_id: n } = t.record;
-        return { ...l, ...d, name: t.name, guild_id: n, guild_scheduled_event_id: e };
-    } else if (t.name === S.t0.USER)
-        return { ...l, ...d, name: t.name, user_id: t.record.id, guild_id: t.contextualGuildId };
-    else if (t.name === S.tY.USER)
-        return { ...l, ...d, name: t.name, user_id: t.record.id, guild_id: t.contextualGuildId, email_token: i };
-    else if (t.name === S.tY.MESSAGE) return { ...l, ...d, name: t.name, message_id: t.record.id, email_token: i };
-    else if (t.name === S.tY.GUILD) return { ...l, ...d, name: t.name, guild_id: t.record.id, email_token: i };
-    else if (t.name === S.t0.APPLICATION)
         return {
-            ...l,
-            ...d,
+            ...o,
+            ..._,
+            name: t.name,
+            channel_id: e,
+            guild_id: n,
+            media_session_id: S.A.getChannelId() === e ? (S.A.getMediaSessionId() ?? void 0) : void 0,
+            location: t.location,
+        };
+    }
+    if (t.name === T.t0.STAGE_CHANNEL) {
+        let { id: e, guild_id: n, channel_id: i } = t.record;
+        return { ...o, ..._, name: t.name, channel_id: i, guild_id: n, stage_instance_id: e };
+    } else if (t.name === T.t0.GUILD_SCHEDULED_EVENT) {
+        let { id: e, guild_id: n } = t.record;
+        return { ...o, ..._, name: t.name, guild_id: n, guild_scheduled_event_id: e };
+    } else if (t.name === T.t0.USER)
+        return { ...o, ..._, name: t.name, user_id: t.record.id, guild_id: t.contextualGuildId };
+    else if (t.name === T.tY.USER)
+        return { ...o, ..._, name: t.name, user_id: t.record.id, guild_id: t.contextualGuildId, email_token: i };
+    else if (t.name === T.tY.MESSAGE) return { ...o, ..._, name: t.name, message_id: t.record.id, email_token: i };
+    else if (t.name === T.tY.GUILD) return { ...o, ..._, name: t.name, guild_id: t.record.id, email_token: i };
+    else if (t.name === T.t0.APPLICATION)
+        return {
+            ...o,
+            ..._,
             name: t.name,
             application_id: t.record.id,
             guild_id: t.contextualGuildId,
             channel_id: t.contextualChannelId,
             entrypoint: t.entrypoint,
         };
-    else if (t.name === S.t0.WIDGET) return { ...l, ...d, name: t.name, user_id: t.user_id, widget_id: t.widget_id };
-    else if (t.name === S.tY.MEDIA_TAKEDOWN) return { ...l, ...d, name: t.name, email_token: i };
+    else if (t.name === T.t0.WIDGET) return { ...o, ..._, name: t.name, user_id: t.user_id, widget_id: t.widget_id };
+    else if (t.name === T.tY.MEDIA_TAKEDOWN) return { ...o, ..._, name: t.name, email_token: i };
     return null;
 }
-var D =
+var O =
     (((i = {}).SETTINGS_UPSELLS_VIEWED = "SETTINGS_UPSELLS_VIEWED"),
     (i.SETTINGS_UPSELLS_APPLY_CLICKED = "SETTINGS_UPSELLS_APPLY_CLICKED"),
     (i.SETTINGS_UPSELLS_GO_TO_SETTINGS_LINK_CLICKED = "SETTINGS_UPSELLS_GO_TO_SETTINGS_LINK_CLICKED"),
@@ -113,56 +125,59 @@ n.d(
     {
         G_: async function (e, t, n) {
             return (
-                await o.Bo.post({
-                    url: T.Rsh.VERIFY_UNAUTHENTICATED_REPORT(e),
+                await l.Bo.post({
+                    url: I.Rsh.VERIFY_UNAUTHENTICATED_REPORT(e),
                     body: { name: e, email: t, code: n },
                     rejectWithError: !1,
                 })
             ).body;
         },
-        Hl: function (e, t, n) {
-            s.Ay.trackWithMetadata(T.HAw.IAR_MODAL_CLOSE, {
+        Hl: function (e, t, n, i) {
+            c.Ay.trackWithMetadata(I.HAw.IAR_MODAL_CLOSE, {
                 report_type: e.name,
                 report_id: n,
                 navigation_history: t,
-                message_id: e.name === S.t0.MESSAGE || e.name === S.t0.FIRST_DM ? e.record.id : void 0,
-                stage_instance_id: e.name === S.t0.STAGE_CHANNEL ? e.record.id : void 0,
-                guild_scheduled_event_id: e.name === S.t0.GUILD_SCHEDULED_EVENT ? e.record.id : void 0,
+                message_id: e.name === T.t0.MESSAGE || e.name === T.t0.FIRST_DM ? e.record.id : void 0,
+                stage_instance_id: e.name === T.t0.STAGE_CHANNEL ? e.record.id : void 0,
+                guild_scheduled_event_id: e.name === T.t0.GUILD_SCHEDULED_EVENT ? e.record.id : void 0,
                 guild_id:
-                    e.name === S.t0.GUILD || e.name === S.t0.GUILD_DISCOVERY
+                    e.name === T.t0.GUILD || e.name === T.t0.GUILD_DISCOVERY
                         ? e.record.id
-                        : e.name === S.t0.GUILD_DIRECTORY_ENTRY
+                        : e.name === T.t0.GUILD_DIRECTORY_ENTRY
                           ? e.record.guildId
-                          : e.name === S.t0.GUILD_SCHEDULED_EVENT
+                          : e.name === T.t0.GUILD_SCHEDULED_EVENT || e.name === T.t0.VOICE_CALL
                             ? e.record.guild_id
                             : void 0,
                 channel_id:
-                    e.name === S.t0.GUILD_SCHEDULED_EVENT
-                        ? e.record.channel_id
-                        : e.name === S.t0.GUILD_DIRECTORY_ENTRY
-                          ? e.record.channelId
-                          : void 0,
-                application_id: e.name === S.t0.APPLICATION ? e.record.id : void 0,
+                    e.name === T.t0.VOICE_CALL
+                        ? e.record.id
+                        : e.name === T.t0.GUILD_SCHEDULED_EVENT
+                          ? e.record.channel_id
+                          : e.name === T.t0.GUILD_DIRECTORY_ENTRY
+                            ? e.record.channelId
+                            : void 0,
+                application_id: e.name === T.t0.APPLICATION ? e.record.id : void 0,
+                media_session_id: i,
             });
         },
         IM: async function (e, t) {
-            let n = R(e),
-                i = await o.Bo.get({
-                    url: T.Rsh.GET_UNAUTHENTICATED_REPORT_MENU(n),
+            let n = g(e),
+                i = await l.Bo.get({
+                    url: I.Rsh.GET_UNAUTHENTICATED_REPORT_MENU(n),
                     query: t?.variant != null ? { variant: t.variant } : void 0,
                     rejectWithError: !1,
                 });
             return i.body ?? JSON.parse(i.text);
         },
         Mw: function (e, t, n) {
-            return a.useCallback(
-                (i) => (a) => {
-                    s.Ay.trackWithMetadata(T.HAw.IAR_SETTINGS_UPSELLS_ACTION, {
+            return r.useCallback(
+                (i) => (r) => {
+                    c.Ay.trackWithMetadata(I.HAw.IAR_SETTINGS_UPSELLS_ACTION, {
                         report_id: n,
                         report_type: e.name,
                         report_subtype: t,
                         settings_upsells_type: i,
-                        action: a,
+                        action: r,
                     });
                 },
                 [n, e, t],
@@ -170,24 +185,24 @@ n.d(
         },
         OY: async function () {
             let { capabilities: e, media_takedown_regulation: t } = (
-                await o.Bo.get({ url: T.Rsh.DSA_CAPABILITIES, rejectWithError: !1 })
+                await l.Bo.get({ url: I.Rsh.DSA_CAPABILITIES, rejectWithError: !1 })
             ).body;
-            return { capabilities: e, media_takedown_regulation: (0, S.c7)(t) ? t : null };
+            return { capabilities: e, media_takedown_regulation: (0, T.c7)(t) ? t : null };
         },
         Op: async function (e, t) {
             var n;
             let i,
-                a = ((i = (n = e).name), r()(Object.values(S.Yw).includes(i), `Invalid report type ${n.name}`), i),
-                _ = await o.Bo.get({
-                    url: T.Rsh.GET_REPORT_MENU(a),
+                r = ((i = (n = e).name), d()(Object.values(T.Yw).includes(i), `Invalid report type ${n.name}`), i),
+                a = await l.Bo.get({
+                    url: I.Rsh.GET_REPORT_MENU(r),
                     query: t?.variant != null ? { variant: t.variant } : void 0,
                     rejectWithError: !1,
                 });
-            return _.body ?? JSON.parse(_.text);
+            return a.body ?? JSON.parse(a.text);
         },
         TP: function (e, t) {
-            return o.Bo.post({
-                url: `${T.Rsh.SEND_UNAUTHENTICATED_REPORT_PINCODE(e)}?b=${(function (e) {
+            return l.Bo.post({
+                url: `${I.Rsh.SEND_UNAUTHENTICATED_REPORT_PINCODE(e)}?b=${(function (e) {
                     let t = 5381;
                     for (let n = 0; n < e.length; n++) t = ((t << 5) + t + e.charCodeAt(n)) | 0;
                     return (t >>> 0).toString(36);
@@ -201,20 +216,20 @@ n.d(
             u.h.dispatch({ type: "IN_APP_REPORTS_SHOW_FEEDBACK", reportId: t, reportType: e.name });
         },
         bo: function (e, t, n, i) {
-            if (c.Ay.get("iar_skip_api_report_submit")) return Promise.resolve();
-            let a = R(t);
-            return o.Bo.post({
-                url: T.Rsh.SUBMIT_UNAUTHENTICATED_REPORT_MENU(a),
-                body: h(e, t, n, i),
+            if (s.Ay.get("iar_skip_api_report_submit")) return Promise.resolve();
+            let r = g(t);
+            return l.Bo.post({
+                url: I.Rsh.SUBMIT_UNAUTHENTICATED_REPORT_MENU(r),
+                body: p(e, t, n, i),
                 rejectWithError: !0,
             });
         },
         gP: async function (e, t) {
-            let n = g(e),
+            let n = R(e),
                 i = await A(e, t);
-            await o.Bo.post({
-                url: T.Rsh.SUBMIT_REPORT_MENU(n),
-                body: h(i, e, [{ nodeRef: i.root_node_id, destination: ["", i.success_node_id] }]),
+            await l.Bo.post({
+                url: I.Rsh.SUBMIT_REPORT_MENU(n),
+                body: p(i, e, [{ nodeRef: i.root_node_id, destination: ["", i.success_node_id] }]),
                 rejectWithError: !1,
             });
         },
@@ -222,49 +237,49 @@ n.d(
             let {
                     freeTextElements: n,
                     dropdownElements: i,
-                    countrySelectElement: a,
-                    radioGroupElements: _,
-                    multiSelectElement: r,
-                    contentUrlInputElement: d,
+                    countrySelectElement: r,
+                    radioGroupElements: a,
+                    multiSelectElement: d,
+                    contentUrlInputElement: _,
                 } = e,
-                { textInput: l, multiSelect: o } = t;
+                { textInput: o, multiSelect: l } = t;
             return (
                 n.some(
                     (e) =>
                         !0 === e.should_submit_data &&
-                        (l?.[e.name] == null || l?.[e.name].value === "" || !l?.[e.name]?.isValid),
+                        (o?.[e.name] == null || o?.[e.name].value === "" || !o?.[e.name]?.isValid),
                 ) ||
-                i.some((e) => !0 === e.should_submit_data && (l?.[e.name] == null || l?.[e.name].value === "")) ||
-                (a?.should_submit_data === !0 && (l?.[a.name] == null || l?.[a.name].value === "")) ||
-                _.some((e) => !0 === e.should_submit_data && (l?.[e.name] == null || l?.[e.name].value === "")) ||
-                (r?.should_submit_data === !0 && (null == o || 0 === Object.keys(o).length)) ||
-                (r?.require_all_options === !0 &&
-                    r.data.some((e) => {
+                i.some((e) => !0 === e.should_submit_data && (o?.[e.name] == null || o?.[e.name].value === "")) ||
+                (r?.should_submit_data === !0 && (o?.[r.name] == null || o?.[r.name].value === "")) ||
+                a.some((e) => !0 === e.should_submit_data && (o?.[e.name] == null || o?.[e.name].value === "")) ||
+                (d?.should_submit_data === !0 && (null == l || 0 === Object.keys(l).length)) ||
+                (d?.require_all_options === !0 &&
+                    d.data.some((e) => {
                         let [t] = e;
-                        return o?.[t] == null;
+                        return l?.[t] == null;
                     })) ||
-                (d?.should_submit_data === !0 &&
-                    (l?.[d.name] == null || l?.[d.name].value === "" || !l?.[d.name]?.isValid))
+                (_?.should_submit_data === !0 &&
+                    (o?.[_.name] == null || o?.[_.name].value === "" || !o?.[_.name]?.isValid))
             );
         },
-        lJ: D,
+        lJ: O,
         m9: A,
         q: async function (e) {
-            return (await o.Bo.post({ url: T.Rsh.SUBMIT_REPORT_SECOND_LOOK, body: { token: e }, rejectWithError: !1 }))
+            return (await l.Bo.post({ url: I.Rsh.SUBMIT_REPORT_SECOND_LOOK, body: { token: e }, rejectWithError: !1 }))
                 .body;
         },
         zC: function (e, t, n) {
-            var i, a, _, s;
-            let A;
-            return c.Ay.get("iar_skip_api_report_submit")
+            var i, r, a, c;
+            let S;
+            return s.Ay.get("iar_skip_api_report_submit")
                 ? Promise.resolve()
-                : (d.x.REPORT_TO_MOD.has(t.name)
-                      ? ((A = (function (e, t, n) {
-                            let { version: i, variant: a, language: _ } = e,
-                                r = {
+                : (_.x.REPORT_TO_MOD.has(t.name)
+                      ? ((S = (function (e, t, n) {
+                            let { version: i, variant: r, language: a } = e,
+                                d = {
                                     version: i,
-                                    variant: a,
-                                    language: _ ?? "en",
+                                    variant: r,
+                                    language: a ?? "en",
                                     breadcrumbs: n.map((e) => e.nodeRef),
                                     elements: n.reduce((e, t) => {
                                         let { multiSelect: n, textInput: i } = t;
@@ -280,10 +295,10 @@ n.d(
                                         };
                                     }, {}),
                                 };
-                            if (t.name === S.Yw.MESSAGE) {
+                            if (t.name === T.Yw.MESSAGE) {
                                 let { channel_id: e, id: n } = t.record;
                                 return {
-                                    ...r,
+                                    ...d,
                                     ...{ channel_id: void 0, message_id: void 0, guild_id: void 0 },
                                     name: t.name,
                                     channel_id: e,
@@ -292,35 +307,35 @@ n.d(
                             }
                             return null;
                         })(e, (i = t), n)),
-                        o.Bo.post({
+                        l.Bo.post({
                             url: (function (e) {
                                 if (
-                                    (r()(d.x.REPORT_TO_MOD.has(e.name), `Invalid report type ${e.name}`),
-                                    e.name === S.Yw.MESSAGE)
+                                    (d()(_.x.REPORT_TO_MOD.has(e.name), `Invalid report type ${e.name}`),
+                                    e.name === T.Yw.MESSAGE)
                                 )
-                                    return T.Rsh.SUBMIT_MODERATOR_MESSAGE_REPORT(e.record.channel_id, e.record.id);
+                                    return I.Rsh.SUBMIT_MODERATOR_MESSAGE_REPORT(e.record.channel_id, e.record.id);
                                 throw Error(`Invalid report type ${e.name}`);
                             })(i),
-                            body: A,
+                            body: S,
                             rejectWithError: !1,
                         }).then(
                             (e) => (
-                                m.A.showSuccessToast(I.OB.REPORT_TO_MOD_SUCCESS),
-                                A?.channel_id != null &&
-                                    A?.message_id != null &&
+                                m.A.showSuccessToast(h.OB.REPORT_TO_MOD_SUCCESS),
+                                S?.channel_id != null &&
+                                    S?.message_id != null &&
                                     u.h.dispatch({
                                         type: "REPORT_TO_MOD_REPORT_MESSAGE_SUCCESS",
-                                        channelId: A.channel_id,
-                                        messageId: A.message_id,
+                                        channelId: S.channel_id,
+                                        messageId: S.message_id,
                                     }),
                                 e
                             ),
                         ))
-                      : ((a = e),
-                        (_ = t),
-                        (s = n),
-                        o.Bo.post({ url: T.Rsh.SUBMIT_REPORT_MENU(g(_)), body: h(a, _, s), rejectWithError: !1 }))
-                  ).then((e) => (E.Ay.fireSurveyAction(l.w.REPORT_SUBMITTED), e));
+                      : ((r = e),
+                        (a = t),
+                        (c = n),
+                        l.Bo.post({ url: I.Rsh.SUBMIT_REPORT_MENU(R(a)), body: p(r, a, c), rejectWithError: !1 }))
+                  ).then((e) => (E.Ay.fireSurveyAction(o.w.REPORT_SUBMITTED), e));
         },
     },
 );

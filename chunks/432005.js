@@ -8,15 +8,15 @@ function l(e) {
 }
 var o = n(378058),
     d = n(315069),
-    c = n(619019);
-class u extends d.A {
+    u = n(619019);
+class c extends d.A {
     id;
     name;
     type;
     user;
     displayName;
     static createFromServer(e) {
-        return new u({ ...e, user: new c.A(e.user) });
+        return new c({ ...e, user: new u.A(e.user) });
     }
     constructor(e) {
         (super(),
@@ -29,17 +29,17 @@ class u extends d.A {
 }
 var _ = n(383233),
     E = n(46653),
-    A = n(994500),
-    f = n(287809),
+    f = n(994500),
+    A = n(287809),
     h = n(659674),
     I = n(45938),
     p = n(661191),
     m = n(451919);
 n(763754);
 var g = n(652215);
-let T = new c.A({ id: "???", username: "???" });
+let T = new u.A({ id: "???", username: "???" });
 function S(e) {
-    return f.default.getUser(e.id) ?? new c.A(e);
+    return A.default.getUser(e.id) ?? new u.A(e);
 }
 function N(e) {
     return new _.go({
@@ -47,7 +47,7 @@ function N(e) {
         timestamp: new Date(e.timestamp),
         editedTimestamp: null != e.edited_timestamp ? new Date(e.edited_timestamp) : null,
         attachments: e.attachments ?? [],
-        embeds: y(e),
+        embeds: L(e),
         components: (0, s.ZV)(e.components ?? []),
         codedLinks: g.MRS.NON_PARSED.has(e.type) ? [] : (0, a.Ay)(e.content),
     });
@@ -60,18 +60,18 @@ function C(e) {
         s = e.mentions?.map((e) => e.id) ?? [],
         o = e.mention_roles ?? [],
         d = e.mention_channels ?? [],
-        f = e.message_reference,
-        h = null == e.author ? T : null != e.webhook_id ? new c.A(e.author) : S(e.author),
+        A = e.message_reference,
+        h = null == e.author ? T : null != e.webhook_id ? new u.A(e.author) : S(e.author),
         C = e?.gift_info,
         O = e.gifting_prompt,
-        R = null != e.interaction ? u.createFromServer(e.interaction) : null,
-        y = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
-        D = e.content;
+        R = null != e.interaction ? c.createFromServer(e.interaction) : null,
+        L = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
+        b = e.content;
     return (
         e.type === g.lAJ.PREMIUM_REFERRAL &&
-            ((t = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (D = "")),
+            ((t = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (b = "")),
         e.type === g.lAJ.PREMIUM_GROUP_INVITE &&
-            ((n = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (D = "")),
+            ((n = p.default.isProbablyAValidSnowflake(e.content) ? e.content : void 0), (b = "")),
         new _.Ay({
             ...e,
             ...null,
@@ -79,13 +79,13 @@ function C(e) {
             author: h,
             actor: null != e.actor ? S(e.actor) : null,
             webhookId: e.webhook_id,
-            blocked: A.A.isBlockedForMessage(e) || (null != y && A.A.isBlocked(y)),
-            ignored: A.A.isIgnoredForMessage(e) || (null != y && A.A.isIgnored(y)),
+            blocked: f.A.isBlockedForMessage(e) || (null != L && f.A.isBlocked(L)),
+            ignored: f.A.isIgnoredForMessage(e) || (null != L && f.A.isIgnored(L)),
             mentionEveryone: e.mention_everyone,
             mentions: s,
             mentionRoles: o,
             mentionChannels: d,
-            messageReference: f,
+            messageReference: A,
             mentioned: (0, m.Uj)({
                 userId: E.default.getId(),
                 channelId: e.channel_id,
@@ -94,12 +94,12 @@ function C(e) {
                 mentionRoles: o,
             }),
             giftCodes: (0, I.pF)(e) ? (0, I.e7)(e?.embeds[0].url) : (0, I.e7)(e.content),
-            content: D,
+            content: b,
             referralTrialOfferId: t,
             premiumGroupInviteId: n,
-            call: L(e.call, a.timestamp),
+            call: y(e.call, a.timestamp),
             messageSnapshots: v(e),
-            reactions: b(i ?? e.reactions, e.poll),
+            reactions: D(i ?? e.reactions, e.poll),
             interaction: R,
             interactionData: r ?? e.interaction_data,
             interactionMetadata: e.interaction_metadata,
@@ -123,19 +123,19 @@ function R(e, t) {
     let n = e,
         i = !1;
     return (
-        null != t.call && (n = n.set("call", L(t.call, e.timestamp))),
+        null != t.call && (n = n.set("call", y(t.call, e.timestamp))),
         null != t.attachments && (n = n.set("attachments", t.attachments)),
         null != t.application && (n = n.set("application", t.application)),
         null != t.activity && (n = n.set("activity", t.activity)),
         null != t.content && "" !== t.content && (n = n.set("content", t.content)),
-        null != t.embeds && (n = n.set("embeds", y(t))),
+        null != t.embeds && (n = n.set("embeds", L(t))),
         null != t.message_snapshots && (n = n.set("messageSnapshots", v(t))),
         t.pinned !== n.pinned && (n = n.set("pinned", t.pinned)),
-        null != n.webhookId && null != t.author && (n = n.set("author", new c.A(t.author))),
+        null != n.webhookId && null != t.author && (n = n.set("author", new u.A(t.author))),
         null != t.flags && t.flags !== n.flags && (n = n.set("flags", t.flags)),
         null != t.components && (n = n.set("components", (0, s.ZV)(t.components))),
         null != t.role_subscription_data && (n = n.set("roleSubscriptionData", t.role_subscription_data)),
-        null != t.reactions && (n = n.set("reactions", b(e.reactions ?? t.reactions))),
+        null != t.reactions && (n = n.set("reactions", D(e.reactions ?? t.reactions))),
         null != t.poll && (n = n.set("poll", l(t.poll))),
         null != t.mentions &&
             ((n = n.set(
@@ -149,7 +149,7 @@ function R(e, t) {
         n
     );
 }
-function L(e, t) {
+function y(e, t) {
     if (null != e) {
         let n = null != e.ended_timestamp ? r()(new Date(e.ended_timestamp)) : null,
             i = null != n ? r().duration(n.diff(t)) : null;
@@ -157,16 +157,16 @@ function L(e, t) {
     }
     return null;
 }
-function y(e) {
+function L(e) {
     if (null == e.embeds) return [];
     let t = e.embeds.map((t) => (0, h.fK)(e.channel_id, e.id, t));
     return (0, h.nh)(t);
 }
-function D(e) {
+function b(e) {
     let t = e.count_details;
     return null == t || null != t.vote || (t.normal ?? 0) + (t.burst ?? 0) > 0;
 }
-function b(e, t) {
+function D(e, t) {
     if (null == e && t?.results == null) return [];
     let n = t?.results?.answer_counts.map((e) => ({
         count_details: { vote: e.count },
@@ -177,7 +177,7 @@ function b(e, t) {
         count: e.count,
         burst_count: 0,
     }));
-    return [...(e ?? []).filter(D), ...(n ?? [])].map((e) => {
+    return [...(e ?? []).filter(b), ...(n ?? [])].map((e) => {
         let t = { ...e };
         return (
             t?.count_details != null &&

@@ -5,15 +5,15 @@ var i = n(435558),
     l = n(645619),
     o = n(71393),
     d = n(967198),
-    c = n(679787),
-    u = n(652215);
+    u = n(679787),
+    c = n(652215);
 let _ = null,
     E = null;
-function A(e) {
-    return o.A.getGuild(e)?.features.has(u.GuildFeatures.GUILD_THEME) === !0;
-}
 function f(e) {
-    return (0, c.yX)(o.A.getGuild(e)?.guildTheme);
+    return o.A.getGuild(e)?.features.has(c.GuildFeatures.GUILD_THEME) === !0;
+}
+function A(e) {
+    return (0, u.yX)(o.A.getGuild(e)?.guildTheme);
 }
 function h() {
     return null != _ && ((_ = null), !0);
@@ -25,7 +25,7 @@ function I(e, t, n) {
     );
 }
 function p(e) {
-    return null == e ? h() : I(e, f(e), A(e));
+    return null == e ? h() : I(e, A(e), f(e));
 }
 function m() {
     return p(d.A.getGuildId());
@@ -37,7 +37,7 @@ function g(e) {
 }
 function T(e) {
     let { guildId: t, guildTheme: n } = e;
-    return t === d.A.getGuildId() && I(t, (0, c.yX)(n), A(t));
+    return t === d.A.getGuildId() && I(t, (0, u.yX)(n), f(t));
 }
 class S extends a.Ay.Store {
     static displayName = "GuildThemeRuntimeStore";
@@ -68,19 +68,19 @@ let N = new S(s.h, {
         let { guild: t } = e,
             n = !1;
         return (
-            t.id !== E || A(t.id) || ((E = null), (n = !0)),
+            t.id !== E || f(t.id) || ((E = null), (n = !0)),
             (function (e) {
                 var t;
                 let n = _;
                 if (null == n || e !== n.guildId) return !1;
-                let i = A(e);
+                let i = f(e);
                 if (i === n.hasThemeFeature) return !1;
                 let a =
                     i &&
                     (l.A.getStateForGuild(e)?.unlockedPowerups?.[r.d0] == null ||
                         ((t = n.guildTheme), t?.enabled === !0))
                         ? n.guildTheme
-                        : f(e);
+                        : A(e);
                 return I(e, a, i);
             })(t.id) && (n = !0),
             n

@@ -9,7 +9,7 @@ var r = n(477900),
     c = n(267102),
     h = n(413599),
     f = n(712687),
-    g = n(188567),
+    g = n(203982),
     m = n(652215);
 function p() {
     window.getSelection()?.removeAllRanges();
@@ -28,9 +28,9 @@ function A(e) {
             disableClickTrap: y = !1,
             repositionOnContentChange: v = !1,
         } = e,
-        E = i.useRef(n);
+        x = i.useRef(n);
     i.useEffect(() => {
-        E.current = n;
+        x.current = n;
     });
     let w = i.useRef(o);
     (i.useEffect(() => {
@@ -38,13 +38,13 @@ function A(e) {
     }),
         i.useEffect(() => () => w.current?.(), []),
         (0, d.A)({ type: l.ImpressionTypes.MENU, name: g, properties: A }));
-    let x = (0, c.aL)(),
+    let E = (0, c.aL)(),
         b = i.useCallback(() => {
-            x.dispatch(m.jej.POPOUT_SHOW);
-        }, [x]),
+            E.dispatch(m.jej.POPOUT_SHOW);
+        }, [E]),
         C = i.useCallback(() => {
-            x.dispatch(m.jej.POPOUT_HIDE);
-        }, [x]),
+            E.dispatch(m.jej.POPOUT_HIDE);
+        }, [E]),
         N = a.ownerDocument;
     return (0, r.jsx)(s.Ow, {
         focus: "modal",
@@ -53,7 +53,7 @@ function A(e) {
         open: !0,
         ownerDocument: N,
         onOpenChange: (e, t, n) => {
-            e ? b() : (C(), "outside-press" === n && setTimeout(p, 0), E.current());
+            e ? b() : (C(), "outside-press" === n && setTimeout(p, 0), x.current());
         },
         overrideTargetRect: u,
         placement: (0, s.Pv)(h ?? "right", f ?? "top"),

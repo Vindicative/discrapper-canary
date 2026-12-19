@@ -18,7 +18,7 @@ X.exports = {
     Pi: "bannerVisible_XH4OpX",
     r9: "hasBanner_XH4OpX",
     UU: "name_XH4OpX",
-    PA: "favoritesIcon_XH4OpX",
+    FA: "viewIcon_XH4OpX",
     Vm: "guildDropdown_XH4OpX",
     LO: "guildBadgeAndName_XH4OpX",
     sq: "addActionButton_XH4OpX",

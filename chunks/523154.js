@@ -1,7 +1,7 @@
 var i = n(927813),
     r = n(518782),
-    a = n(135294),
-    s = n(792996);
+    a = n(760360),
+    s = n(146587);
 let l = {
     [r.zu.COMPETITION_ENDED]: {
         [r.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED]: a.default.unVTUQ,
@@ -48,16 +48,16 @@ let l = {
                 let n,
                     o,
                     d,
-                    c = (function (e) {
+                    u = (function (e) {
                         let { event: t, stat: n } = e;
                         return t === r.zu.UNSPECIFIED || n === r.RE.GAMING_LEADERBOARD_STAT_UNSPECIFIED
                             ? null
                             : { event: t, stat: n };
                     })(e);
-                return null == c
+                return null == u
                     ? null
                     : {
-                          message: l[c.event][c.stat],
+                          message: l[u.event][u.stat],
                           values:
                               ((o = Math.floor(
                                   (n = Math.floor(Math.max(e.secondaryValue, 0) / i.A.Millis.MINUTE)) /

@@ -1,4 +1,4 @@
-(i.d(t, { A: () => Z }), i(321073));
+(i.d(t, { A: () => ee }), i(321073));
 var a = i(477900),
     l = i(582128),
     n = i(90947),
@@ -15,8 +15,8 @@ var a = i(477900),
     x = i(403362),
     h = i(183555),
     E = i(633075),
-    j = i(646976),
-    I = i(289173);
+    I = i(424595),
+    j = i(289173);
 let v = (0, i(945810).mj)({
     name: "2026-07-clips-on-profile-viewer",
     kind: "user",
@@ -25,71 +25,68 @@ let v = (0, i(945810).mj)({
 });
 var C = i(80330),
     b = i(139730),
-    R = i(503698),
-    L = i.n(R),
-    y = i(3026),
+    y = i(503698),
+    L = i.n(y),
+    R = i(3026),
     A = i(534514),
     P = i(939249),
-    _ = i(834730),
-    k = i(123292),
-    w = i(946356),
-    S = i(782134),
-    N = i(682176),
-    M = i(741934),
-    G = i(798108),
-    T = i(558285),
-    V = i(608857),
-    U = i(792996),
-    D = i(599672);
-function W(e) {
-    let { className: t } = e;
-    return (0, a.jsx)("div", {
-        className: L()(D.Rr, t),
-        "aria-hidden": !0,
-        children: (0, a.jsx)(S.PlayIcon, { size: "xxs", color: "currentColor" }),
-    });
+    S = i(834730),
+    _ = i(123292),
+    k = i(946356),
+    w = i(939496),
+    N = i(65154),
+    M = i(682176),
+    G = i(741934),
+    T = i(798108),
+    V = i(558285),
+    D = i(608857),
+    U = i(146587),
+    W = i(977715),
+    Y = i(599672);
+function H() {
+    return (0, a.jsx)(N.CirclePlayIcon, { size: "xs", color: "currentColor", className: Y.r, "aria-hidden": !0 });
 }
-function Y(e) {
+function O(e) {
     let { title: t } = e;
     return null == t || "" === t.trim()
-        ? (0, a.jsx)(W, { className: D.Or })
-        : (0, a.jsx)(G.A, {
-              contentClassName: D.W_,
+        ? (0, a.jsx)("div", { className: Y.yL, "aria-hidden": !0, children: (0, a.jsx)(H, {}) })
+        : (0, a.jsx)(T.A, {
+              contentClassName: Y.W_,
               children: (0, a.jsxs)("div", {
-                  className: D.E4,
+                  className: Y.E4,
                   children: [
-                      (0, a.jsx)(_.E, {
-                          variant: "body-xs/semibold",
+                      (0, a.jsx)(H, {}),
+                      (0, a.jsx)(S.E, {
+                          variant: "body-xs/medium",
                           color: "text-overlay-light",
-                          className: D.rd,
-                          children: (0, a.jsx)(y.A, { children: t }),
+                          className: Y.rd,
+                          children: (0, a.jsx)(R.A, { children: t }),
                       }),
-                      (0, a.jsx)(W, { className: D.l9 }),
                   ],
               }),
           });
 }
-function O(e) {
+function z(e) {
     let { item: t, isPlaying: i, onPlay: l, onHoverStart: n, onHoverEnd: s, className: r, children: c } = e;
     return (0, a.jsxs)(P.D, {
-        className: L()(D.Vs, r),
-        "aria-label": U.intl.string(U.t.CscLHM),
+        className: L()(Y.Vs, r),
+        "aria-label": U.intl.string(W.default.CscLHM),
         onClick: l,
         onMouseEnter: () => n(t.key),
         onMouseLeave: s,
-        children: [(0, a.jsx)(M.A, { item: t, ringSize: "sm", isPlaying: i, className: D.nC }), c],
+        children: [(0, a.jsx)(G.A, { item: t, ringSize: "sm", isPlaying: i, className: Y.nC }), c],
     });
 }
-function H(e) {
+function B(e) {
     let { items: t, onPlay: i, onHoverPlay: n } = e,
         [s, r] = l.useState(null),
         c = l.useRef(void 0);
     l.useEffect(() => {
-        (0, N.v)();
+        (0, M.v)();
     }, []);
     let o = l.useCallback(
             (e) => {
-                (i?.(), (0, T.A)({ clips: t, startingIndex: e }));
+                (i?.(), (0, V.A)({ clips: t, startingIndex: e }));
             },
             [t, i],
         ),
@@ -113,31 +110,31 @@ function H(e) {
         x = 1 === f.length,
         h = g ? void 0 : m.title;
     return (0, a.jsxs)("div", {
-        className: L()(D.z7, { [D.J0]: g, [D.V2]: x }),
+        className: L()(Y.z7, { [Y.J0]: g, [Y.V2]: x }),
         children: [
-            (0, a.jsx)(O, {
+            (0, a.jsx)(z, {
                 item: m,
                 isPlaying: s === m.key,
                 onPlay: () => o(0),
                 onHoverStart: d,
                 onHoverEnd: u,
-                className: D.N4,
-                children: (0, a.jsx)(Y, { title: h }),
+                className: Y.N4,
+                children: (0, a.jsx)(O, { title: h }),
             }),
             f.length > 0 &&
                 (0, a.jsx)("div", {
-                    className: D.t$,
+                    className: Y.t$,
                     children: f.map((e, t) =>
                         (0, a.jsx)(
-                            O,
+                            z,
                             {
                                 item: e,
                                 isPlaying: s === e.key,
                                 onPlay: () => o(t + 1),
                                 onHoverStart: d,
                                 onHoverEnd: u,
-                                className: D.ZL,
-                                children: (0, a.jsx)(Y, { title: x ? e.title : void 0 }),
+                                className: Y.ZL,
+                                children: (0, a.jsx)(O, { title: x ? e.title : void 0 }),
                             },
                             e.key,
                         ),
@@ -146,72 +143,78 @@ function H(e) {
         ],
     });
 }
-var z = i(4431);
-function B(e) {
+var q = i(996988),
+    J = i(4431);
+function F(e) {
     let { items: t, onViewAll: i, className: n } = e,
         s = l.useId(),
         { trackUserProfileAction: c } = (0, h.NJ)(),
-        o = l.useRef(!1);
-    function d() {
+        { themeType: o } = (0, w.E)(),
+        d = o === q.d.SIDEBAR,
+        u = l.useRef(!1);
+    function m() {
         (c({ action: "PRESS_CLIPS_WIDGET_PREVIEW", widgetType: r.x.CLIPS_GALLERY }), i());
     }
     l.useEffect(() => {
-        o.current || (c({ action: "VIEW_CLIPS_WIDGET_PREVIEW", widgetType: r.x.CLIPS_GALLERY }), (o.current = !0));
+        u.current || (c({ action: "VIEW_CLIPS_WIDGET_PREVIEW", widgetType: r.x.CLIPS_GALLERY }), (u.current = !0));
     }, [c]);
-    let u = l.useCallback(() => {
+    let p = l.useCallback(() => {
             c({ action: "PRESS_PLAY_CLIP", widgetType: r.x.CLIPS_GALLERY });
         }, [c]),
-        m = l.useCallback(() => {
+        f = l.useCallback(() => {
             c({ action: "HOVER_PLAY_CLIP", widgetType: r.x.CLIPS_GALLERY });
         }, [c]),
-        p = (0, a.jsx)(A.D, { variant: "body-xs/medium", id: s, children: U.intl.string(U.t.zY8Ghg) }),
-        f = (0, a.jsx)(H, { items: t, onPlay: u, onHoverPlay: m }),
-        g = 1 === t.length,
-        x = g ? t[0].title?.trim() : void 0;
+        g = (0, a.jsx)(A.D, {
+            variant: d ? "body-sm/medium" : "body-xs/medium",
+            color: "text-strong",
+            id: s,
+            children: U.intl.string(W.default.zY8Ghg),
+        }),
+        x = (0, a.jsx)(B, { items: t, onPlay: p, onHoverPlay: f }),
+        E = 1 === t.length,
+        I = E ? t[0].title?.trim() : void 0;
     return (0, a.jsx)("section", {
         "aria-labelledby": s,
-        children: (0, a.jsxs)(w.A.Overlay, {
-            className: L()(z.kL, g && z.oE, n),
+        children: (0, a.jsxs)(k.A.Overlay, {
+            className: L()(J.kL, E && J.oE, n),
             children: [
-                g
+                E
                     ? (0, a.jsxs)(P.D, {
-                          className: z.XL,
+                          className: J.XL,
                           "aria-label": U.intl.string(U.t.rUEjBe),
-                          onClick: d,
+                          onClick: m,
                           children: [
-                              p,
-                              null != x &&
-                                  "" !== x &&
-                                  (0, a.jsx)(_.E, {
+                              g,
+                              null != I &&
+                                  "" !== I &&
+                                  (0, a.jsx)(S.E, {
                                       variant: "body-xs/normal",
-                                      color: "text-muted",
-                                      className: z.ID,
-                                      children: (0, a.jsx)(y.A, { children: x }),
+                                      color: "interactive-text-default",
+                                      className: J.ID,
+                                      children: (0, a.jsx)(R.A, { children: I }),
                                   }),
                           ],
                       })
                     : (0, a.jsxs)("div", {
-                          className: z.wx,
+                          className: J.wx,
                           children: [
-                              p,
-                              (0, a.jsx)(k.Q, {
+                              g,
+                              (0, a.jsx)(_.Q, {
                                   variant: "secondary",
                                   textVariant: "body-xs/medium",
-                                  onClick: d,
+                                  onClick: m,
                                   text: U.intl.string(U.t.rUEjBe),
                               }),
                           ],
                       }),
-                f,
+                x,
             ],
         }),
     });
 }
-var q = i(321108),
-    J = i(939496),
-    F = i(996988),
-    Q = i(580065);
-function K(e) {
+var Q = i(321108),
+    K = i(580065);
+function $(e) {
     var t;
     let i,
         { widgets: n = [], onClick: s, className: r } = e,
@@ -237,7 +240,7 @@ function K(e) {
                 ...new Set(
                     n
                         .map((e) =>
-                            e instanceof I.Yy
+                            e instanceof j.Yy
                                 ? e.games.map((e) => e.gameId)
                                 : e instanceof E.R
                                   ? o[e.applicationId]
@@ -249,11 +252,11 @@ function K(e) {
             ],
             [n, o],
         ),
-        { themeType: u } = (0, J.E)(),
-        m = u === F.d.SIDEBAR,
+        { themeType: u } = (0, w.E)(),
+        m = u === q.d.SIDEBAR,
         f = (0, l.useRef)(!1),
-        g = (0, q.A)(d),
-        j = (0, l.useMemo)(
+        g = (0, Q.A)(d),
+        I = (0, l.useMemo)(
             () =>
                 g
                     .map((e) => ({ image: e.getIconURL(48) ?? "", name: e.name }))
@@ -263,32 +266,32 @@ function K(e) {
         );
     return (
         (0, l.useEffect)(() => {
-            0 === j.length || f.current || (c({ action: "VIEW_GAME_WIDGET_BREADCRUMB" }), (f.current = !0));
-        }, [c, j.length]),
+            0 === I.length || f.current || (c({ action: "VIEW_GAME_WIDGET_BREADCRUMB" }), (f.current = !0));
+        }, [c, I.length]),
         (0, a.jsx)(P.D, {
             "aria-label": U.intl.string(U.t.JjiwFx),
             onClick: () => {
                 (c({ action: "PRESS_GAME_WIDGET_BREADCRUMB" }), s());
             },
-            className: Q.QF,
-            children: (0, a.jsxs)(w.A.Overlay, {
-                className: L()(Q.WH, r),
+            className: K.QF,
+            children: (0, a.jsxs)(k.A.Overlay, {
+                className: L()(K.WH, r),
                 children: [
-                    (0, a.jsx)(_.E, {
+                    (0, a.jsx)(S.E, {
                         variant: m ? "body-sm/medium" : "body-xs/medium",
                         color: "text-strong",
                         children: U.intl.string(U.t.JjiwFx),
                     }),
                     (0, a.jsx)("div", {
-                        className: Q.Pt,
-                        children: j.map((e, t) =>
+                        className: K.Pt,
+                        children: I.map((e, t) =>
                             (0, a.jsx)(
-                                $,
+                                X,
                                 {
                                     iconUrl: e.image,
                                     name: e.name,
-                                    displayCount: t === j.length - 1 && d.length > 4,
-                                    gameCount: d.length - j.length,
+                                    displayCount: t === I.length - 1 && d.length > 4,
+                                    gameCount: d.length - I.length,
                                 },
                                 t,
                             ),
@@ -299,33 +302,33 @@ function K(e) {
         })
     );
 }
-function $(e) {
+function X(e) {
     let { iconUrl: t, name: i, displayCount: l, gameCount: n } = e;
     return (0, a.jsxs)("div", {
-        className: Q.Kk,
+        className: K.Kk,
         children: [
-            (0, a.jsx)("img", { className: L()({ [Q.um]: l }), src: t, alt: i }),
+            (0, a.jsx)("img", { className: L()({ [K.um]: l }), src: t, alt: i }),
             l &&
                 (0, a.jsx)("div", {
-                    className: Q.pp,
-                    children: (0, a.jsxs)(_.E, { variant: "body-xs/medium", className: Q.gq, children: ["+", n] }),
+                    className: K.pp,
+                    children: (0, a.jsxs)(S.E, { variant: "body-xs/medium", className: K.gq, children: ["+", n] }),
                 }),
         ],
     });
 }
-var X = i(518477);
-function Z(e) {
-    let { user: t, widgets: i = [], ...R } = e,
+var Z = i(518477);
+function ee(e) {
+    let { user: t, widgets: i = [], ...y } = e,
         {
             openModal: L,
-            onExpand: y,
+            onExpand: R,
             openClipsGallery: A,
         } = (function (e) {
             let { onOpenUserProfileModal: t } = e,
                 { analyticsLocations: i } = (0, o.Ay)(),
                 { trackUserProfileAction: a } = (0, h.NJ)(),
                 n = l.useCallback(() => {
-                    t?.({ tabSection: X.RP.WIDGETS });
+                    t?.({ tabSection: Z.RP.WIDGETS });
                 }, [t]),
                 s = l.useCallback(() => {
                     (a({ action: "PRESS_SHOW_MORE_WIDGETS", analyticsLocations: i }), n());
@@ -334,28 +337,28 @@ function Z(e) {
                 openModal: n,
                 onExpand: s,
                 openClipsGallery: l.useCallback(() => {
-                    t?.({ tabSection: X.RP.WIDGETS, scrollTarget: r.x.CLIPS_GALLERY });
+                    t?.({ tabSection: Z.RP.WIDGETS, scrollTarget: r.x.CLIPS_GALLERY });
                 }, [t]),
             };
-        })({ user: t, widgets: i, ...R }),
+        })({ user: t, widgets: i, ...y }),
         P = v.useConfig({ location: "UserProfileStackedWidgetPreviews" }).enabled,
-        _ = l.useMemo(() => i.filter((e) => e instanceof E.R), [i]),
-        k = l.useMemo(() => _.map((e) => e.applicationId), [_]),
-        w = (0, p.A)(k),
-        S = l.useMemo(() => new Map(w.filter(x.Vq).map((e) => [e.id, e])), [w]),
-        N = (0, m.A)(k),
+        S = l.useMemo(() => i.filter((e) => e instanceof E.R), [i]),
+        _ = l.useMemo(() => S.map((e) => e.applicationId), [S]),
+        k = (0, p.A)(_),
+        w = l.useMemo(() => new Map(k.filter(x.Vq).map((e) => [e.id, e])), [k]),
+        N = (0, m.A)(_),
         M = l.useMemo(() => new Map(N.map((e) => [e.application_id, e])), [N]),
         { data: G } = (0, f.P)(t.id),
         T = l.useMemo(() => new Map(G?.map((e) => [e.application_id, e])), [G]),
-        D = (0, c.bG)([g.default], () => g.default.locale),
-        W = (0, c.cf)([u.A], () => Object.fromEntries(_.map((e) => [e.applicationId, u.A.getAssets(e.applicationId)]))),
+        V = (0, c.bG)([g.default], () => g.default.locale),
+        W = (0, c.cf)([u.A], () => Object.fromEntries(S.map((e) => [e.applicationId, u.A.getAssets(e.applicationId)]))),
         Y = l.useMemo(
             () =>
-                0 === S.size || 0 === M.size || 0 === T.size
+                0 === w.size || 0 === M.size || 0 === T.size
                     ? null
                     : new Map(
-                          _.map((e) => {
-                              let t = S.get(e.applicationId),
+                          S.map((e) => {
+                              let t = w.get(e.applicationId),
                                   i = M.get(e.applicationId),
                                   a = T.get(e.applicationId);
                               if (null == t || null == i || null == a) return null;
@@ -366,9 +369,9 @@ function Z(e) {
                               return [e, { surfaceConfigs: i.surfaces, data: r, application: t, assets: c }];
                           }).filter(x.Vq),
                       ),
-            [_, S, M, T, W],
+            [S, w, M, T, W],
         ),
-        O = l.useCallback(
+        H = l.useCallback(
             (e) => {
                 let t = [],
                     l = !1;
@@ -382,7 +385,7 @@ function Z(e) {
                                 {
                                     application: i.application,
                                     rendererProps: {
-                                        locale: D,
+                                        locale: V,
                                         surfaceConfigs: i.surfaceConfigs,
                                         isLoading: !1,
                                         hasIdentity: !0,
@@ -400,9 +403,9 @@ function Z(e) {
                                 `application-widget-${n.applicationId}`,
                             ),
                         );
-                    } else if (n instanceof I.Yy && !l)
-                        (t.push((0, a.jsx)(K, { widgets: i, onClick: L, ...e }, "collection-breadcrumb")), (l = !0));
-                    else if (n instanceof j.kM) {
+                    } else if (n instanceof j.Yy && !l)
+                        (t.push((0, a.jsx)($, { widgets: i, onClick: L, ...e }, "collection-breadcrumb")), (l = !0));
+                    else if (n instanceof I.kM) {
                         if (!P) continue;
                         let i = n.clips
                             .flatMap((e) =>
@@ -417,18 +420,17 @@ function Z(e) {
                                               spritesheetImageURL: e.spritesheetImageURL,
                                               spritesheetVttURL: e.spritesheetVttURL,
                                               title: e.title,
-                                              tags: e.tags,
                                           },
                                       ]
                                     : [],
                             )
-                            .filter(V.K);
+                            .filter(D.Kg);
                         if (0 === i.length) continue;
-                        t.push((0, a.jsx)(B, { items: i, onViewAll: A, ...e }, n.id ?? "clips-gallery-widget"));
+                        t.push((0, a.jsx)(F, { items: i, onViewAll: A, ...e }, n.id ?? "clips-gallery-widget"));
                     }
                 return t;
             },
-            [i, L, Y, D, P, A],
+            [i, L, Y, V, P, A],
         );
-    return 0 === i.length ? null : (0, a.jsx)(C.A, { renderCards: O, heading: U.intl.string(U.t.Y55Tua), onExpand: y });
+    return 0 === i.length ? null : (0, a.jsx)(C.A, { renderCards: H, heading: U.intl.string(U.t.Y55Tua), onExpand: R });
 }

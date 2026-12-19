@@ -1,0 +1,17 @@
+s.exports = {
+    MY: "page_08xPzs",
+    iW: "main_08xPzs",
+    XG: "scroller_08xPzs",
+    Qs: "content_08xPzs",
+    D7: "gradient_08xPzs",
+    fi: "column_08xPzs",
+    sc: "narrow_08xPzs",
+    Nr: "card_08xPzs",
+    Nq: "featuredCard_08xPzs",
+    wx: "header_08xPzs narrow_08xPzs",
+    L5: "serverName_08xPzs",
+    h_: "description_08xPzs",
+    co: "projectsFetchState_08xPzs",
+    DA: "composer_08xPzs narrow_08xPzs",
+    C5: "inset_08xPzs",
+};

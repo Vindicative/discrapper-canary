@@ -1,121 +1,145 @@
-var t = n(73153),
-    u = n(195880),
-    i = n(71393),
-    a = n(540665),
-    r = n(382541),
-    d = n(233470);
-n(951178);
-var o = n(246338),
-    c = n(525530),
-    s = n(191850),
-    f = n(792996);
-let p = new Map(),
-    h = new Set();
-(t.h.subscribe("CONJURE_PROJECT_CREATE_PROGRESS", (e) => {
-    let { nonce: l, projectId: n, wsTicket: t } = e;
-    p.get(l)?.(n, t);
+var i = t(73153),
+    l = t(195880),
+    r = t(71393),
+    u = t(596556),
+    a = t(382541),
+    d = t(639519),
+    c = t(233470);
+t(951178);
+var o = t(246338),
+    s = t(525530),
+    p = t(817784),
+    _ = t(146587);
+function f(e) {
+    (i.h.dispatch({ type: "CONJURE_REMIX_STARTING_SET", projectId: e, starting: !0 }),
+        setTimeout(() => i.h.dispatch({ type: "CONJURE_REMIX_STARTING_SET", projectId: e, starting: !1 }), 3e4));
+}
+let h = new Map(),
+    m = new Set();
+(i.h.subscribe("CONJURE_PROJECT_CREATE_PROGRESS", (e) => {
+    let { nonce: n, projectId: t, wsTicket: i } = e;
+    h.get(n)?.(t, i);
 }),
-    n.d(
-        l,
+    t.d(
+        n,
         {},
         {
             $c: function (e) {
                 return e.trim().length >= 2;
             },
             Du: function (e) {
-                return h.has(e);
+                return m.has(e);
             },
-            yG: function (e, l, n) {
-                let t = null,
-                    m = !1;
+            Zz: function (e, n) {
+                return ("guild" === e.install_scope) != (null != n);
+            },
+            yG: function (e, n, t) {
+                let i = null,
+                    k = !1;
                 return {
-                    confirm: async function (_, v, g) {
-                        let { name: k, copy: w } = v;
-                        if (m) return null;
-                        m = !0;
-                        let b = k.trim(),
-                            y = !0 === w;
+                    confirm: async function (R, g, C) {
+                        let { name: E, copy: w } = g;
+                        if (k) return null;
+                        k = !0;
+                        let y = E.trim(),
+                            x = !0 === w;
                         try {
-                            (t?.guildId !== _ || t.name !== b || t.copy !== y) &&
-                                (t?.abandon(),
-                                (t = (function (e, l, n, t) {
-                                    let m,
-                                        { name: _, copy: v } = n,
-                                        { preloadPreview: g, shareTicket: k, onReserved: w } = t,
-                                        b = f.intl.string(s.default.Cn8H0Y),
-                                        y = (0, r.gA)(e.id, null != k ? { share_ticket: k } : void 0);
-                                    y.catch(() => void 0);
-                                    let C = null,
-                                        E = null,
-                                        R = !1,
-                                        I = !1;
-                                    function P(e) {
-                                        return (
-                                            (0, a.ensureConnection)(e),
-                                            (C ??= (0, c.Io)(y, e, v).catch(() => "rejected"))
-                                        );
-                                    }
-                                    let A = (function (e, l) {
-                                            if (null == l || "guild" !== e.install_scope) return null;
-                                            let n = i.A.getGuild(l);
-                                            return null != n && (0, o.sM)(n, "ConjureRemix") ? l : null;
-                                        })(e, l),
-                                        S = (0, u.m)();
-                                    p.set(S, (e, l) => {
-                                        (p.delete(S), (E = e), h.add(e), (0, r.vG)(e, l), P(e), w?.(e, A));
+                            (i?.guildId !== R || i.name !== y || i.copy !== x) &&
+                                (i?.abandon(),
+                                (i = (function (e, n, t, i) {
+                                    let k,
+                                        { name: R, copy: g } = t,
+                                        { preloadPreview: C, shareTicket: E, onReserved: w } = i,
+                                        y = _.intl.string(p.default.Cn8H0Y),
+                                        x = y,
+                                        T = null,
+                                        b = null,
+                                        v = !1,
+                                        I = !1,
+                                        S = (function (e) {
+                                            if (null == e) return null;
+                                            let n = r.A.getGuild(e);
+                                            return null != n && (0, o.sM)(n, "ConjureRemix") ? e : null;
+                                        })(n),
+                                        G = (0, l.m)();
+                                    h.set(G, (e, n) => {
+                                        (h.delete(G),
+                                            (b = e),
+                                            m.add(e),
+                                            (0, a.vG)(e, n),
+                                            f(e),
+                                            (0, u.ensureConnection)(e),
+                                            w?.(e, S));
                                     });
-                                    let M = (0, d.iR)({
-                                        name: _,
-                                        ...(null != A ? { guild_id: A } : {}),
+                                    let j = (0, c.iR)({
+                                        name: R,
+                                        ...(null != S ? { guild_id: S } : {}),
                                         remix_source_project_id: e.id,
-                                        remix_share_ticket: k,
-                                        nonce: S,
+                                        remix_share_ticket: E,
+                                        remix_copy: g,
+                                        nonce: G,
                                     }).then(
                                         (e) => (
-                                            p.delete(S),
-                                            h.delete(e.id),
+                                            h.delete(G),
+                                            m.delete(e.id),
                                             null != e.remix_preview &&
-                                                ((0, d.A5)(e.id, e.remix_preview), I || (m = g?.(e))),
-                                            P(e.id),
+                                                ((0, c.A5)(e.id, e.remix_preview), I || (k = C?.(e))),
+                                            null == b && f(e.id),
+                                            (0, u.ensureConnection)(e.id),
                                             e
                                         ),
-                                        () => (p.delete(S), null != E && (h.delete(E), (0, a.Bn)(E)), null),
+                                        (e) => (
+                                            e instanceof d.DS && "project_limit" === e.reason && (x = (0, d.mG)(e)),
+                                            h.delete(G),
+                                            null != b && (m.delete(b), (0, u.Bn)(b)),
+                                            null
+                                        ),
                                     );
                                     return {
-                                        guildId: l,
-                                        name: _,
-                                        copy: v,
+                                        guildId: n,
+                                        name: R,
+                                        copy: g,
                                         open: async function () {
-                                            R = !0;
-                                            let e = await M;
-                                            if (null == e) return { ok: !1, message: b, kept: !1 };
-                                            let l = await P(e.id);
-                                            return "unreachable" === l
-                                                ? ((C = null), (R = !1), { ok: !1, message: b, kept: !0 })
-                                                : "rejected" === l
-                                                  ? (m?.(),
-                                                    (0, a.Bn)(e.id),
-                                                    await (0, d.xx)(e.id).catch(() => void 0),
-                                                    { ok: !1, message: b, kept: !1 })
-                                                  : { ok: !0, projectId: e.id, guildId: A };
+                                            v = !0;
+                                            let n = await j;
+                                            if (null == n) return { ok: !1, message: x, kept: !1 };
+                                            if (!0 !== n.remix_accepted) {
+                                                var t;
+                                                let i = await ((t = n.id),
+                                                (T ??= (0, s.Io)(
+                                                    (0, a.gA)(e.id, null != E ? { share_ticket: E } : void 0),
+                                                    t,
+                                                    g,
+                                                ).catch(() => "rejected")));
+                                                if ("unreachable" === i)
+                                                    return ((T = null), (v = !1), { ok: !1, message: y, kept: !0 });
+                                                if ("rejected" === i)
+                                                    return (
+                                                        k?.(),
+                                                        (0, u.Bn)(n.id),
+                                                        await (0, c.xx)(n.id).catch(() => void 0),
+                                                        { ok: !1, message: y, kept: !1 }
+                                                    );
+                                            }
+                                            return { ok: !0, projectId: n.id, guildId: S };
                                         },
                                         abandon: function () {
-                                            R ||
+                                            v ||
                                                 I ||
                                                 ((I = !0),
-                                                M.then((e) => {
-                                                    (m?.(), null != e && (0, a.Bn)(e.id));
+                                                j.then((e) => {
+                                                    (k?.(), null != e && (0, u.Bn)(e.id));
                                                 }));
                                         },
                                     };
-                                })(e, _, { name: b, copy: y }, { preloadPreview: l, shareTicket: n, onReserved: g })));
-                            let m = await t.open();
-                            return (m.ok || m.kept || (t = null), m);
+                                })(e, R, { name: y, copy: x }, { preloadPreview: n, shareTicket: t, onReserved: C })));
+                            let k = await i.open();
+                            return (k.ok || k.kept || (i = null), k);
                         } finally {
-                            m = !1;
+                            k = !1;
                         }
                     },
-                    dismiss: () => t?.abandon(),
+                    dismiss: () => i?.abandon(),
                 };
             },
         },

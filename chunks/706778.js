@@ -1,44 +1,48 @@
-n.d(t, { S: () => Y });
+n.d(t, { S: () => z });
 var a = n(477900),
     s = n(582128),
     i = n(503698),
     r = n.n(i),
     l = n(435558),
     d = n(613412),
-    c = n(855986),
-    o = n(821609),
+    c = n(621466),
+    o = n(855986),
     u = n(43990),
+    b = n(821609),
     m = n(462887),
-    b = n(602853),
+    f = n(602853),
     p = n(646514),
-    f = n(993077),
-    h = n(834730),
-    N = n(403581),
-    g = n(534514),
-    E = n(736653),
-    x = n(139286),
-    A = n(914410),
-    R = n(287809),
-    _ = n(129230),
-    v = n(872725),
-    O = n(721157),
-    P = n(555393),
-    I = n(51965),
-    C = n(140735),
-    M = n(496431),
-    T = n(116716),
-    j = n(792996),
-    U = n(191740);
-function y(e) {
+    h = n(993077),
+    g = n(805251),
+    E = n(478016),
+    N = n(834730),
+    x = n(403581),
+    A = n(534514),
+    R = n(736653),
+    _ = n(688810),
+    v = n(139286),
+    O = n(914410),
+    I = n(287809),
+    C = n(129230),
+    P = n(872725),
+    T = n(721157),
+    M = n(555393),
+    j = n(51965),
+    y = n(140735),
+    U = n(496431),
+    L = n(677934),
+    S = n(146587),
+    k = n(191740);
+function B(e) {
     let { digit: t } = e;
     return (0, a.jsx)("div", {
-        className: U.U2,
-        children: (0, a.jsx)(h.E, { variant: "body-sm/semibold", color: "text-overlay-light", children: t }),
+        className: k.U2,
+        children: (0, a.jsx)(N.E, { variant: "body-sm/semibold", color: "text-overlay-light", children: t }),
     });
 }
-function S() {
+function V() {
     return (0, a.jsxs)("svg", {
-        className: U.kx,
+        className: k.kx,
         width: "2",
         height: "7",
         viewBox: "0 0 2 7",
@@ -49,272 +53,310 @@ function S() {
         ],
     });
 }
-function L(e) {
+function Y(e) {
     let { value: t, hasColon: n } = e,
         [s, i] = String(t).padStart(2, "0");
     return (0, a.jsxs)("div", {
-        className: U.Os,
+        className: k.Os,
         children: [
-            (0, a.jsx)("div", { className: U.Mc, children: (0, a.jsx)(y, { digit: s }) }),
-            (0, a.jsx)(y, { digit: i }),
-            n && (0, a.jsx)(S, {}),
+            (0, a.jsx)("div", { className: k.Mc, children: (0, a.jsx)(B, { digit: s }) }),
+            (0, a.jsx)(B, { digit: i }),
+            n && (0, a.jsx)(V, {}),
         ],
     });
 }
-function k(e) {
+function w(e) {
     let { label: t } = e;
-    return (0, a.jsx)(h.E, { variant: "body-xs/medium", color: "text-strong", children: t });
+    return (0, a.jsx)(N.E, { variant: "body-xs/medium", color: "text-strong", children: t });
 }
-function B(e) {
+function D(e) {
     let { endsAt: t } = e,
-        { days: n, hours: s, minutes: i } = (0, M.A)(t, 6e4);
+        { days: n, hours: s, minutes: i } = (0, U.A)(t, 6e4);
     return (0, a.jsxs)("div", {
         role: "timer",
         children: [
             (0, a.jsxs)("div", {
-                className: U.Vg,
+                className: k.Vg,
                 "aria-hidden": "true",
                 children: [
-                    (0, a.jsx)(L, { value: n, hasColon: !0 }),
-                    (0, a.jsx)(L, { value: s, hasColon: !0 }),
-                    (0, a.jsx)(L, { value: i, hasColon: !1 }),
-                    (0, a.jsx)(k, { label: j.intl.string(T.default["7TxNKE"]) }),
-                    (0, a.jsx)(k, { label: j.intl.string(T.default["7pATiR"]) }),
-                    (0, a.jsx)(k, { label: j.intl.string(T.default.dXR9qI) }),
+                    (0, a.jsx)(Y, { value: n, hasColon: !0 }),
+                    (0, a.jsx)(Y, { value: s, hasColon: !0 }),
+                    (0, a.jsx)(Y, { value: i, hasColon: !1 }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default["7TxNKE"]) }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default["7pATiR"]) }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default.dXR9qI) }),
                 ],
             }),
-            (0, a.jsx)(C.A, { children: j.intl.format(j.t.j6IyVe, { days: n, hours: s, minutes: i }) }),
+            (0, a.jsx)(y.A, { children: S.intl.format(S.t.j6IyVe, { days: n, hours: s, minutes: i }) }),
         ],
     });
 }
-var G = n(465794),
-    V = n(325652),
-    w = n(652215),
-    D = n(799544);
-function Y(e) {
+var H = n(465794),
+    G = n(103271),
+    X = n(682901),
+    W = n(652215),
+    K = n(799544);
+function z(e) {
     let {
             id: t,
             title: n,
             description: i,
-            descriptionNote: C,
-            caption: M,
-            pillText: T,
-            primaryAsset: U,
-            primaryAssetClassName: y,
-            backgroundAssetUrl: S,
-            progress: L,
-            ctaIcon: k,
-            ctaIconPosition: Y,
-            ctaText: X,
-            ctaVariant: W,
-            ctaDisabled: F,
-            ctaLoading: z,
-            onCtaClick: K,
-            subscriptionRequired: q,
-            isThirdPartyPerk: $ = !1,
-            glowing: J = !1,
-            autoClickCta: Z = !1,
-            progressGlowing: Q = !1,
-            featured: ee = !1,
-            phase: et = V.L.DEFAULT,
-            teaserEndsAt: en,
-            className: ea,
-            containerClassName: es,
-            tabIndex: ei = 0,
-            blurTint: er,
-            footerContent: el,
-            analyticsOptions: ed,
-            onFocus: ec,
-            listItemProps: eo,
+            descriptionNote: y,
+            caption: U,
+            pillText: L,
+            monthlyReward: k = !1,
+            claimed: B = !1,
+            primaryAsset: V,
+            primaryAssetClassName: Y,
+            backgroundAssetUrl: w,
+            progress: z,
+            ctaIcon: q,
+            ctaIconPosition: $,
+            ctaText: J,
+            ctaContent: Z,
+            ctaVariant: Q,
+            ctaDisabled: ee,
+            ctaLoading: et,
+            onCtaClick: en,
+            subscriptionRequired: ea,
+            isThirdPartyPerk: es = !1,
+            glowing: ei = !1,
+            autoClickCta: er = !1,
+            progressGlowing: el = !1,
+            featured: ed = !1,
+            phase: ec = G.L.DEFAULT,
+            teaserEndsAt: eo,
+            className: eu,
+            containerClassName: eb,
+            tabIndex: em = 0,
+            blurTint: ef,
+            footerContent: ep,
+            analyticsOptions: eh,
+            onFocus: eg,
+            listItemProps: eE,
         } = e,
-        eu = (0, E.DP)(),
-        em = (0, c.bG)([R.default], () => R.default.getCurrentUser()),
-        eb = em?.isFractionalPremiumWithNoStandardSub() ?? !1,
-        ep = (0, P.N)(),
-        ef = { name: t };
-    (ed?.thirdPartyPartner != null && (ef.third_party_partner = ed.thirdPartyPartner),
-        (0, x.A)({ type: d.ImpressionTypes.VIEW, name: d.ImpressionNames.PERK_DISCOVERABILITY_CARD, properties: ef }));
-    let eh = s.useMemo(
+        eN = s.useRef(null),
+        ex = (0, R.DP)(),
+        eA = (0, o.bG)([I.default], () => I.default.getCurrentUser()),
+        eR = eA?.isFractionalPremiumWithNoStandardSub() ?? !1,
+        e_ = (0, M.N)(),
+        ev = { name: t };
+    (eh?.thirdPartyPartner != null && (ev.third_party_partner = eh.thirdPartyPartner),
+        (0, v.A)({ type: d.ImpressionTypes.VIEW, name: d.ImpressionNames.PERK_DISCOVERABILITY_CARD, properties: ev }));
+    let eO = s.useMemo(
             () =>
                 (0, l.debounce)(() => {
-                    _.default.track(w.HAw.PREMIUM_MARKETING_WHAT_IS_NEW_CARD_HOVERED, {
+                    C.default.track(W.HAw.PREMIUM_MARKETING_WHAT_IS_NEW_CARD_HOVERED, {
                         card_type: (0, l.snakeCase)(n),
-                        partner: ed?.thirdPartyPartner ?? null,
+                        partner: eh?.thirdPartyPartner ?? null,
                     });
                 }, 800),
-            [ed?.thirdPartyPartner, n],
+            [eh?.thirdPartyPartner, n],
         ),
-        eN = s.useCallback(() => {
-            null != K &&
-                (K(),
-                _.default.track(w.HAw.PERK_DISCOVERABILITY_CARD_CTA_CLICKED, {
-                    card_type: (0, l.snakeCase)(n),
-                    function_name: (0, l.snakeCase)(K.name),
+        eI = s.useCallback(() => {
+            null != en &&
+                (en(),
+                C.default.track(W.HAw.PERK_DISCOVERABILITY_CARD_CTA_CLICKED, {
+                    card_type: eh?.ctaCardType ?? (0, l.snakeCase)(n),
+                    function_name: (0, l.snakeCase)(en.name),
                 }));
-        }, [K, n]),
-        eg = !0 === q && ($ ? ep?.state === O.zE.UPSELL : eb),
-        eE = !$ || ep?.state === O.zE.CAN_CLAIM,
-        ex = s.useRef(!1);
+        }, [eh?.ctaCardType, en, n]),
+        eC = eh?.ctaCardType,
+        eP = s.useCallback(() => {
+            null != eC &&
+                C.default.track(W.HAw.PERK_DISCOVERABILITY_CARD_CTA_CLICKED, {
+                    card_type: eC,
+                    function_name: "subscribe",
+                });
+        }, [eC]),
+        eT = !0 === ea && (es ? e_?.state === T.zE.UPSELL : eR),
+        eM = !es || e_?.state === T.zE.CAN_CLAIM,
+        ej = s.useRef(!1);
     s.useEffect(() => {
-        !Z || ex.current || F || eg || !eE || ((ex.current = !0), eN());
-    }, [Z, eE, F, eN, eg]);
-    let eA = !(0, l.isEmpty)(S),
-        eR = eA && (0, m.q)(eu),
-        e_ = (0, b.r)(p.A.colors.BACKGROUND_BASE_LOW).hex(),
-        ev = eg || !(0, l.isEmpty)(X),
-        eO = W ?? (!eA && (0, m.q)(eu) ? "primary" : "overlay-primary"),
-        eP = (0, l.isEmpty)(X)
+        !er || ej.current || ee || eT || !eM || ((ej.current = !0), eI());
+    }, [er, eM, ee, eI, eT]);
+    let ey = !(0, l.isEmpty)(w),
+        eU = ey && (0, m.q)(ex),
+        eL = (0, f.r)(p.A.colors.BACKGROUND_BASE_LOW).hex(),
+        eS = null != Z || eT || !(0, l.isEmpty)(J),
+        ek = Q ?? (!ey && (0, m.q)(ex) ? "primary" : "overlay-primary");
+    function eB(e) {
+        if ((0, c.vq)(e.relatedTarget, Node) && e.currentTarget.contains(e.relatedTarget)) return;
+        let t = eN.current;
+        null != t && ((t.scrollTop = 0), (t.scrollLeft = 0));
+    }
+    let eV = (0, l.isEmpty)(J)
             ? null
             : {
-                  icon: k,
-                  iconPosition: Y,
-                  text: X,
-                  variant: eO,
-                  size: ee ? "md" : void 0,
-                  onClick: eN,
-                  disabled: F,
-                  loading: z,
-                  tabIndex: eo?.tabIndex,
+                  icon: q,
+                  iconPosition: $,
+                  text: J,
+                  variant: ek,
+                  size: ed ? "md" : void 0,
+                  onClick: eI,
+                  disabled: ee,
+                  loading: et,
+                  tabIndex: eE?.tabIndex,
               },
-        eI = (0, a.jsx)(G.A, {
-            fullWidth: !ee,
-            defaultTextOverride: j.intl.string(j.t.sEAnVH),
-            tabIndex: eo?.tabIndex,
+        eY = (0, a.jsx)(H.A, {
+            fullWidth: !ed,
+            defaultTextOverride: S.intl.string(S.t.sEAnVH),
+            text: k ? S.intl.string(S.t.sEAnVH) : void 0,
+            subscriptionTier: k ? X.pe.TIER_2 : void 0,
+            onClick: eh?.subscribeAnalyticsLocations != null ? eP : void 0,
+            tabIndex: eE?.tabIndex,
         }),
-        eC = null == eP ? null : $ ? (0, a.jsx)(I.A, { ...eP }) : (0, a.jsx)(o.$, { ...eP });
-    return (0, a.jsx)(u.N, {
-        theme: eR ? w.NJ8.DARK : void 0,
+        ew =
+            eh?.subscribeAnalyticsLocations != null
+                ? (0, a.jsx)(_.f5, { value: eh.subscribeAnalyticsLocations, children: eY })
+                : eY,
+        eD = null == eV ? null : es ? (0, a.jsx)(j.A, { ...eV }) : (0, a.jsx)(u.$, { ...eV });
+    return (0, a.jsx)(b.N, {
+        theme: eU ? W.NJ8.DARK : void 0,
         children: (e) =>
-            (0, a.jsxs)(v.A, {
+            (0, a.jsxs)(P.A, {
                 id: t,
-                tabIndex: ei,
-                onMouseEnter: eh,
-                onFocus: ec,
-                listItemProps: eo,
-                cardType: f.s.PRIMARY,
-                glowing: J,
+                tabIndex: k ? -1 : em,
+                onMouseEnter: eO,
+                onFocus: eg,
+                listItemProps: eE,
+                cardType: h.s.PRIMARY,
+                glowing: ei,
                 hueRotate: 25,
-                glowAmount: (0, m.M)(eu) ? 2 : 8,
+                glowAmount: (0, m.M)(ex) ? 2 : 8,
                 blurAmount: 10,
-                className: r()(D.Ui, es, { [D.Tn]: eA }),
-                cardClassName: r()(D.Nr, e, ea, { [D.j8]: ee, [D._7]: et === V.L.EXPIRED }),
+                className: r()(K.Ui, eb, { [K.Tn]: ey, [K.XN]: k }),
+                cardClassName: r()(K.Nr, e, eu, { [K.j8]: ed, [K.Sf]: B, [K._7]: ec === G.L.EXPIRED }),
                 cardStyle: {
-                    backgroundImage: null != S ? `url(${S})` : void 0,
+                    backgroundImage: null != w ? `url(${w})` : void 0,
                     backgroundSize: "cover",
                     backgroundOrigin: "padding-box",
                     backgroundClip: "padding-box",
                 },
                 children: [
-                    !(0, l.isEmpty)(T) &&
-                        (0, a.jsx)(h.E, {
+                    B &&
+                        null != L &&
+                        (0, a.jsx)("div", {
+                            className: K.VI,
+                            children: (0, a.jsx)(g.E, {
+                                type: { text: L },
+                                variant: "inverted",
+                                icon: E.CheckmarkSmallIcon,
+                            }),
+                        }),
+                    !B &&
+                        !(0, l.isEmpty)(L) &&
+                        (0, a.jsx)(N.E, {
                             variant: "body-xs/semibold",
-                            color: et === V.L.EXPIRED ? "badge-secondary-text" : "badge-expressive-text",
-                            className: D.Io,
-                            children: T,
+                            color: ec === G.L.EXPIRED ? "badge-secondary-text" : "badge-expressive-text",
+                            className: K.Io,
+                            children: L,
                         }),
                     (0, a.jsxs)("div", {
-                        className: D.qh,
+                        className: K.qh,
                         children: [
-                            ee &&
+                            ed &&
                                 (0, a.jsx)("div", {
-                                    className: D.gW,
+                                    className: K.gW,
                                     "aria-hidden": "true",
-                                    children: (0, a.jsx)(H, { asset: U, className: y }),
+                                    children: (0, a.jsx)(F, { asset: V, className: Y }),
                                 }),
-                            (0, a.jsx)(H, { asset: U, className: y }),
+                            (0, a.jsx)(F, { asset: V, className: Y }),
                         ],
                     }),
-                    ee &&
+                    ed &&
                         (0, a.jsxs)("div", {
-                            className: D.iy,
-                            style: { "--custom-tint-color": er ?? e_ },
+                            className: K.iy,
+                            style: { "--custom-tint-color": ef ?? eL },
                             "aria-hidden": !0,
-                            children: [(0, a.jsx)("div", { className: D.u_ }), (0, a.jsx)("div", { className: D.G3 })],
+                            children: [(0, a.jsx)("div", { className: K.u_ }), (0, a.jsx)("div", { className: K.G3 })],
                         }),
                     (0, a.jsxs)("div", {
-                        className: D.hQ,
+                        className: K.hQ,
+                        onBlur: k ? eB : void 0,
                         children: [
-                            !ee &&
+                            !ed &&
                                 (0, a.jsx)("div", {
-                                    className: D.u_,
-                                    style: { "--custom-tint-color": er ?? e_ },
+                                    className: K.u_,
+                                    style: { "--custom-tint-color": ef ?? eL },
                                     "aria-hidden": !0,
                                 }),
                             (0, a.jsxs)("div", {
-                                className: D.P_,
+                                className: K.P_,
                                 children: [
-                                    eg &&
+                                    eT &&
                                         (0, a.jsxs)("div", {
-                                            className: D.d_,
+                                            className: K.d_,
                                             children: [
-                                                (0, a.jsx)(N.NitroWheelIcon, {
+                                                (0, a.jsx)(x.NitroWheelIcon, {
                                                     size: "sm",
                                                     color: p.A.colors.ICON_MUTED,
                                                 }),
-                                                (0, a.jsx)(h.E, {
+                                                (0, a.jsx)(N.E, {
                                                     variant: "body-sm/normal",
                                                     color: "text-muted",
-                                                    children: j.intl.string(j.t.lHYDUu),
+                                                    children: S.intl.string(S.t.lHYDUu),
                                                 }),
                                             ],
                                         }),
-                                    !(0, l.isEmpty)(M) &&
+                                    !(0, l.isEmpty)(U) &&
                                         (0, a.jsx)("div", {
-                                            className: D.OU,
+                                            className: K.OU,
                                             children:
-                                                "string" == typeof M
-                                                    ? (0, a.jsx)(h.E, {
+                                                "string" == typeof U
+                                                    ? (0, a.jsx)(N.E, {
                                                           variant: "body-sm/normal",
                                                           color: "text-muted",
-                                                          children: M,
+                                                          children: U,
                                                       })
-                                                    : M,
+                                                    : U,
                                         }),
-                                    (0, a.jsx)(g.D, {
-                                        variant: ee ? "display-md" : "heading-lg/semibold",
-                                        className: r()(ee && D.jC),
+                                    (0, a.jsx)(A.D, {
+                                        variant: ed ? "display-md" : "heading-lg/semibold",
+                                        className: r()(ed && K.jC),
                                         children: n,
                                     }),
                                     !(0, l.isEmpty)(i) &&
-                                        (0, a.jsxs)(h.E, {
+                                        (0, a.jsxs)(N.E, {
+                                            ref: k ? eN : void 0,
                                             variant: "body-sm/normal",
                                             color: "text-default",
-                                            className: D.h_,
+                                            className: K.h_,
                                             children: [
                                                 i,
-                                                !(0, l.isEmpty)(C) &&
-                                                    (0, a.jsx)("div", { className: D.Ph, children: C }),
+                                                !(0, l.isEmpty)(y) &&
+                                                    (0, a.jsx)("div", { className: K.Ph, children: y }),
                                             ],
                                         }),
-                                    null != L &&
+                                    null != z &&
                                         (0, a.jsx)("div", {
-                                            className: D.oU,
-                                            children: (0, a.jsx)(A.Ay, {
-                                                variant: A.qP.BLUE,
-                                                progress: (0, l.clamp)(L, 0, 1),
+                                            className: K.oU,
+                                            children: (0, a.jsx)(O.Ay, {
+                                                variant: O.qP.BLUE,
+                                                progress: (0, l.clamp)(z, 0, 1),
                                                 maximum: 1,
-                                                glowing: Q,
+                                                glowing: el,
                                             }),
                                         }),
-                                    et === V.L.TEASER &&
-                                        null != en &&
-                                        (0, a.jsx)("div", { className: D.Gv, children: (0, a.jsx)(B, { endsAt: en }) }),
-                                    null != el && (0, a.jsx)("div", { className: D.Gv, children: el }),
-                                    ev && (0, a.jsx)("div", { className: D.Cj }),
+                                    ec === G.L.TEASER &&
+                                        null != eo &&
+                                        (0, a.jsx)("div", { className: K.Gv, children: (0, a.jsx)(D, { endsAt: eo }) }),
+                                    null != ep && (0, a.jsx)("div", { className: K.Gv, children: ep }),
+                                    eS && (0, a.jsx)("div", { className: K.Cj }),
                                 ],
                             }),
-                            ev && (0, a.jsx)("div", { className: D.yk, children: eg ? eI : eC }),
+                            eS && (0, a.jsx)("div", { className: K.yk, children: Z ?? (eT ? ew : eD) }),
                         ],
                     }),
                 ],
             }),
     });
 }
-function H(e) {
+function F(e) {
     let { asset: t, className: n } = e;
     return null == t || "" === t
         ? null
         : "string" == typeof t
-          ? (0, a.jsx)("img", { src: t, alt: "", className: r()(D.eq, n), draggable: "false" })
+          ? (0, a.jsx)("img", { src: t, alt: "", className: r()(K.eq, n), draggable: "false" })
           : t;
 }

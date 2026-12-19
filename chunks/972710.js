@@ -1,38 +1,38 @@
 var i = n(477900),
-    l = n(582128),
-    s = n(503698),
-    r = n.n(s),
+    s = n(582128),
+    l = n(503698),
+    r = n.n(l),
     a = n(284009),
     o = n.n(a),
     u = n(607399),
     c = n(855986),
-    d = n(189213),
-    m = n(683071),
-    g = n(192308),
+    d = n(404938),
+    g = n(683071),
+    m = n(192308),
     A = n(123292),
     E = n(834730),
     h = n(793574),
-    f = n(688810),
-    p = n(701273),
-    S = n(669815),
-    T = n(780964),
+    S = n(688810),
+    f = n(701273),
+    p = n(669815),
+    b = n(780964),
     x = n(766075),
-    I = n(287809),
-    _ = n(129230),
-    b = n(448645),
-    C = n(327479),
-    y = n(652215),
-    N = n(601107),
-    v = n(792996),
+    T = n(287809),
+    I = n(129230),
+    _ = n(927578),
+    y = n(327479),
+    N = n(652215),
+    C = n(601107),
+    v = n(146587),
     j = n(583690);
-let O = [y.Dmq.PAST_DUE, y.Dmq.ACCOUNT_HOLD, y.Dmq.BILLING_RETRY],
+let O = [N.Dmq.PAST_DUE, N.Dmq.ACCOUNT_HOLD, N.Dmq.BILLING_RETRY],
     D = (e) => {
-        let { transitionState: t, onClose: n, subscription: s, analyticsLocations: r, analyticsLocation: a } = e,
-            [o, u] = l.useState(!1),
-            [c, g] = l.useState(!1);
-        l.useEffect(() => {
-            _.default.track(y.HAw.GUILD_BOOST_PAST_DUE_CANCEL_MODAL_VIEWED, {
-                subscription_id: s.id,
+        let { transitionState: t, onClose: n, subscription: l, analyticsLocations: r, analyticsLocation: a } = e,
+            [o, u] = s.useState(!1),
+            [c, m] = s.useState(!1);
+        s.useEffect(() => {
+            I.default.track(N.HAw.GUILD_BOOST_PAST_DUE_CANCEL_MODAL_VIEWED, {
+                subscription_id: l.id,
                 location_stack: r,
             });
         }, []);
@@ -42,17 +42,17 @@ let O = [y.Dmq.PAST_DUE, y.Dmq.ACCOUNT_HOLD, y.Dmq.BILLING_RETRY],
                 text: v.intl.string(v.t["cY+Oob"]),
                 onClick: () =>
                     (async function () {
-                        (u(!0), g(!1));
+                        (u(!0), m(!1));
                         try {
-                            (await (0, S.M2)(s.id, r, a),
-                                _.default.track(y.HAw.GUILD_BOOST_PAST_DUE_CANCELLATION_FLOW_COMPLETED, {
-                                    subscription_id: s.id,
+                            (await (0, p.M2)(l.id, r, a),
+                                I.default.track(N.HAw.GUILD_BOOST_PAST_DUE_CANCELLATION_FLOW_COMPLETED, {
+                                    subscription_id: l.id,
                                     location_stack: r,
                                 }),
-                                (0, S.hP)(),
+                                (0, p.hP)(),
                                 n());
                         } catch (e) {
-                            (g(!0), u(!1));
+                            (m(!0), u(!1));
                         }
                     })(),
                 disabled: o,
@@ -68,7 +68,7 @@ let O = [y.Dmq.PAST_DUE, y.Dmq.ACCOUNT_HOLD, y.Dmq.BILLING_RETRY],
             actions: A,
             onClose: async () => n(),
             children: c
-                ? (0, i.jsx)(m.w, { type: "critical", message: v.intl.string(v.t["5mlOCW"]), role: "alert" })
+                ? (0, i.jsx)(g.w, { type: "critical", message: v.intl.string(v.t["5mlOCW"]), role: "alert" })
                 : null,
         });
     };
@@ -80,31 +80,31 @@ n.d(
             let t,
                 {
                     subscription: n,
-                    renewalInvoicePreview: l,
-                    fractionalPremiumInfo: s,
+                    renewalInvoicePreview: s,
+                    fractionalPremiumInfo: l,
                     fromStandaloneBillingPage: a = !0,
                     analyticsLocation: d,
                 } = e,
-                m = (0, c.bG)([I.default], () => {
-                    let e = I.default.getCurrentUser();
+                g = (0, c.bG)([T.default], () => {
+                    let e = T.default.getCurrentUser();
                     return (o()(null != e, "GuildBoostingHeader: currentUser cannot be undefined"), e);
                 }),
-                { analyticsLocations: S } = (0, f.Ay)(h.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
-            if (0 === (0, b.bx)(n.additionalPlans)) return null;
-            let { status: _ } = n,
-                P = (0, b.$k)(n),
+                { analyticsLocations: p } = (0, S.Ay)(h.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
+            if (0 === (0, _.bx)(n.additionalPlans)) return null;
+            let { status: I } = n,
+                P = (0, _.$k)(n),
                 R = !P && n.isBoostOnly && O.includes(n.status);
             if (P) t = j.v2;
             else
-                switch (_) {
-                    case y.Dmq.PAST_DUE:
-                    case y.Dmq.ACCOUNT_HOLD:
-                    case y.Dmq.BILLING_RETRY:
+                switch (I) {
+                    case N.Dmq.PAST_DUE:
+                    case N.Dmq.ACCOUNT_HOLD:
+                    case N.Dmq.BILLING_RETRY:
                         t = j.P7;
                         break;
-                    case y.Dmq.PAUSE_PENDING:
-                    case y.Dmq.PAUSED:
-                        t = n.pauseReason !== N.qf.FRACTIONAL_PREMIUM ? j.C7 : j.wG;
+                    case N.Dmq.PAUSE_PENDING:
+                    case N.Dmq.PAUSED:
+                        t = n.pauseReason !== C.qf.FRACTIONAL_PREMIUM ? j.C7 : j.wG;
                         break;
                     default:
                         t = j.wG;
@@ -121,11 +121,11 @@ n.d(
                                 children: [
                                     (0, i.jsx)("div", { className: r()(j.Ab, { [j.aD]: P }) }),
                                     (0, i.jsx)("div", {
-                                        children: (0, b.Uf)({
+                                        children: (0, _.Uf)({
                                             subscription: n,
-                                            renewalInvoicePreview: l,
-                                            user: m,
-                                            fractionalPremiumInfo: s,
+                                            renewalInvoicePreview: s,
+                                            user: g,
+                                            fractionalPremiumInfo: l,
                                         }),
                                     }),
                                 ],
@@ -141,12 +141,12 @@ n.d(
                                                     variant: "always-white",
                                                     onClick: function () {
                                                         O.includes(n.status) &&
-                                                            (0, g.mM)(
+                                                            (0, m.mM)(
                                                                 async () => (e) =>
                                                                     (0, i.jsx)(D, {
                                                                         ...e,
                                                                         subscription: n,
-                                                                        analyticsLocations: S,
+                                                                        analyticsLocations: p,
                                                                         analyticsLocation: d,
                                                                     }),
                                                             );
@@ -155,9 +155,11 @@ n.d(
                                                     text: v.intl.string(v.t["ETE/oC"]),
                                                 }),
                                             }),
-                                        (0, i.jsx)(C.A, {
+                                        (0, i.jsx)(y.A, {
                                             onClick: () =>
-                                                (0, x.openUserSettings)(T.X.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
+                                                (0, x.openUserSettings)(
+                                                    b.WebUserSettings.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL,
+                                                ),
                                             text: v.intl.string(v.t["NQ5g/U"]),
                                         }),
                                     ],
@@ -169,7 +171,7 @@ n.d(
                             className: j.yW,
                             variant: "body-sm/normal",
                             children: v.intl.format(u.Fr ? v.t.uxYBEa : v.t.k6haR9, {
-                                openAppHook: () => (0, p.A)("app"),
+                                openAppHook: () => (0, f.A)("app"),
                             }),
                         }),
                 ],

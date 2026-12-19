@@ -4,11 +4,11 @@ var l = n(477900),
     a = n.n(i),
     s = n(333007),
     u = n(855986),
-    c = n(430993),
-    o = n(430690),
+    o = n(430993),
+    c = n(430690),
     d = n(71804),
-    h = n(883645),
-    p = n(601194),
+    p = n(883645),
+    h = n(601194),
     f = n(682689),
     m = n(573359),
     C = n(166532),
@@ -26,61 +26,61 @@ n.d(
                     let { header: t, disableDefaultSlideTransformStyling: n, ...l } = e;
                     return { header: t, disableDefaultSlideTransformStyling: n, stepProps: l };
                 })(e),
-                { step: s, stepConfigs: _ } = (0, h.Ay)(),
-                { setBodyNode: E, setFooterNode: g, setModalOverlayNode: S } = (0, p.Gm)(),
+                { step: s, stepConfigs: E } = (0, p.Ay)(),
+                { setBodyNode: _, setFooterNode: g, setModalOverlayNode: S } = (0, h.Gm)(),
                 I = (0, u.bG)([m.A], () => m.A.isDisplayingWowMomentConfirmation),
-                { setReadySlideId: A, unifiedCheckoutFlow: P } = (0, f.t4)((e) => ({
+                { setReadySlideId: A, unifiedCheckoutFlow: x } = (0, f.t4)((e) => ({
                     setReadySlideId: e.setReadySlideId,
                     unifiedCheckoutFlow: e.unifiedCheckoutFlow,
                 })),
-                x = _.find((e) => e.key === s);
+                P = E.find((e) => e.key === s);
             if (
                 (r.useEffect(() => {
                     S(null);
                 }, [s, S]),
-                null == x)
+                null == P)
             )
                 throw new d.v({
                     message: "Unknown step for current payment flow (PaymentModalStep)",
-                    extraSentryInformation: { stepConfig: x, step: s, unifiedCheckoutFlow: P, stepConfigs: _ },
+                    extraSentryInformation: { stepConfig: P, step: s, unifiedCheckoutFlow: x, stepConfigs: E },
                 });
-            let v = x?.options?.hideSlider ?? !1,
-                R = x?.options?.hideDefaultModalBody ?? !1,
-                T = x?.options?.sliderBodyClassName,
-                M = s === C.pn.REVIEW,
-                b = r.useCallback(
+            let v = P?.options?.hideSlider ?? !1,
+                R = P?.options?.hideDefaultModalBody ?? !1,
+                T = P?.options?.sliderBodyClassName,
+                b = s === C.pn.REVIEW,
+                M = r.useCallback(
                     (e, t) => {
-                        t === s && E(e);
+                        t === s && _(e);
                     },
-                    [s, E],
+                    [s, _],
                 );
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (x?.options?.renderHeader ?? !0) ? t : null,
-                    x.renderStep(i),
+                    (P?.options?.renderHeader ?? !0) ? t : null,
+                    P.renderStep(i),
                     null == s || v
                         ? null
                         : (0, l.jsxs)(l.Fragment, {
                               children: [
                                   R
                                       ? null
-                                      : (0, l.jsx)(c.c, {
-                                            children: (0, l.jsx)(o.t, {
+                                      : (0, l.jsx)(o.c, {
+                                            children: (0, l.jsx)(c.t, {
                                                 shouldUseMediaQueriesForSizing: !0,
                                                 activeSlide: s,
                                                 centered: !1,
                                                 onSlideReady: (e) => A(e),
                                                 width: "100%",
-                                                disableDefaultTransformStyling: M || n,
+                                                disableDefaultTransformStyling: b || n,
                                                 overflow: I ? "visible" : void 0,
-                                                children: _.filter((e) => null != e.key).map((e) =>
+                                                children: E.filter((e) => null != e.key).map((e) =>
                                                     (0, l.jsx)(
-                                                        o.q,
+                                                        c.q,
                                                         {
                                                             id: e.key,
                                                             children: (0, l.jsx)("form", {
-                                                                className: a()(y.OO, { [y.Wq]: M }, T),
-                                                                ref: (t) => b(t, e.key),
+                                                                className: a()(y.OO, { [y.Wq]: b }, T),
+                                                                ref: (t) => M(t, e.key),
                                                                 onSubmit: (e) => e.preventDefault(),
                                                             }),
                                                         },
@@ -102,12 +102,12 @@ n.d(
         },
         UX: function (e) {
             let { children: t } = e,
-                { footerNode: n } = (0, p.Gm)();
+                { footerNode: n } = (0, h.Gm)();
             return null == n ? null : s.createPortal(t, n);
         },
         dZ: function (e) {
             let { children: t } = e,
-                { bodyNode: n } = (0, p.Gm)();
+                { bodyNode: n } = (0, h.Gm)();
             return null == n ? null : s.createPortal(t, n);
         },
     },

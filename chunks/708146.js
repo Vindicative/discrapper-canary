@@ -1,12 +1,13 @@
 var i = n(620632),
     r = n(136857),
-    a = n(626584),
-    s = n(949192),
-    l = n(818348),
-    o = n(792996);
-let d = new a.A("ClientBillingError"),
+    a = n(295562),
+    s = n(626584),
+    l = n(949192),
+    o = n(818348),
+    d = n(146587);
+let u = new s.A("ClientBillingError"),
     c = "staging" === window.GLOBAL_ENV.RELEASE_CHANNEL,
-    u = {
+    _ = {
         payment_method_confirmation: "PaymentMethodConfirmation",
         payment_confirmation: "PaymentConfirmation",
         submit_address_step: "SubmitAddressStep",
@@ -24,91 +25,112 @@ let d = new a.A("ClientBillingError"),
         order_signing_reopen_next_action: "OrderSigningReopenNextAction",
         subscription_plans_fetch: "SubscriptionPlansFetch",
     },
-    _ = new Set(["card_error", "api_connection_error", "validation_error"]),
-    E = new Set(["setup_intent_authentication_failure", "payment_intent_authentication_failure"]),
-    A = new Set(["email_invalid", "tax_id_invalid"]),
+    E = {
+        STRIPE_ERROR_TYPES: new Set(["card_error", "api_connection_error", "validation_error"]),
+        STRIPE_ERROR_CODES: new Set([
+            "email_invalid",
+            "tax_id_invalid",
+            "invalid_owner_name",
+            "consumer_session_credentials_invalid",
+            "consumer_session_expired",
+            "rate_limit_exceeded",
+            "payment_intent_payment_attempt_failed",
+            "payment_method_provider_decline",
+            "setup_intent_authentication_failure",
+            "payment_intent_authentication_failure",
+        ]),
+    },
     f = new Set([r.Ay.Fields.CARD_NUMBER, r.Ay.Fields.CARD_CVC, r.Ay.Fields.CARD_EXPIRATION_DATE]),
-    h = ["google_pay.", "apple_pay."],
-    I = new Set(["BraintreeError", "AdyenCheckoutError"]),
-    p = /Failed to fetch|NetworkError|Load failed|Failed to load Stripe\.js/,
-    m = new Set(["PAYPAL_TOKENIZATION_REQUEST_ACTIVE"]);
-function g(e, t) {
+    A = ["google_pay.", "apple_pay."],
+    h = new Set(["BraintreeError", "AdyenCheckoutError"]),
+    I = /Failed to fetch|NetworkError|Load failed|Failed to load Stripe\.js/,
+    p = new Set([
+        "PAYPAL_TOKENIZATION_REQUEST_ACTIVE",
+        "VENMO_TOKENIZATION_REQUEST_ACTIVE",
+        "PAYPAL_POPUP_OPEN_FAILED",
+        "CLIENT_GATEWAY_NETWORK",
+    ]);
+function m(e, t) {
     if ("object" != typeof e || null === e) return null;
     let n = e[t];
     return "string" == typeof n ? n : null;
 }
-function T(e) {
-    return e instanceof Error || (null != g(e, "name") && null != g(e, "message"));
+function g(e) {
+    return e instanceof Error || (null != m(e, "name") && null != m(e, "message"));
 }
-let S = [
+let T = [
     [/authentication/gi, "verification"],
     [/authoriz/gi, "approv"],
     [/token/gi, "tokn"],
     [/email/gi, "e_mail"],
 ];
-function N(e) {
-    return S.reduce((e, t) => {
+function S(e) {
+    return T.reduce((e, t) => {
         let [n, i] = t;
         return e.replace(n, (e) => (e === e.toUpperCase() ? i.toUpperCase() : i));
     }, e);
 }
-function C(e) {
+function N(e) {
     return Object.fromEntries(
         Object.entries(e).map((e) => {
             let [t, n] = e;
             return "string" == typeof n
-                ? [t, N(n)]
+                ? [t, S(n)]
                 : Array.isArray(n)
-                  ? [t, n.map((e) => ("string" == typeof e ? N(e) : e))]
+                  ? [t, n.map((e) => ("string" == typeof e ? S(e) : e))]
                   : [t, n];
         }),
     );
 }
-function O(e) {
+function C(e) {
     return e
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "_")
         .replace(/^_+|_+$/g, "")
         .slice(0, 48);
 }
-class R extends Error {
+class O extends Error {
     classification;
     key;
     shouldReport;
     source;
     cause;
     constructor(e, t) {
-        let n = R.classify(t);
-        (super(R.getMessage(n)),
+        let n = O.classify(t);
+        (super(O.getSentryMessage(n)),
             (this.classification = n),
             (this.source = e),
-            (this.key = R.getKeyFor(this.classification)),
+            (this.key = O.getKeyFor(this.classification)),
             (this.shouldReport = this.getShouldReport()),
-            (this.cause = t instanceof Error ? t : void 0),
-            (this.name = `${u[e.site]}Error[${this.key}]`));
+            (this.cause = n.error instanceof Error ? n.error : void 0),
+            (this.name = `${_[e.site]}Error[${this.key}]`));
     }
     static report(e, t, n) {
-        let i = new R(e, t),
-            r = i.getSentryOptions(n),
+        let i = new O(e, t);
+        "function" == typeof Error.captureStackTrace && Error.captureStackTrace(i, O.report);
+        let r = i.getSentryOptions(n),
             a = { fingerprint: r.fingerprint, tags: r.tags, ...(c ? { extra: r.extra } : {}) };
         return (
             i.shouldReport
-                ? (d.error("reporting error to Sentry:", i.name, a), (0, s.pM)(i, r))
-                : d.info("skipping Sentry report:", i.name, a),
+                ? (u.error("reporting error to Sentry:", i.name, a), (0, l.pM)(i, r))
+                : u.info("skipping Sentry report:", i.name, a),
             i
         );
     }
     static classify(e) {
+        if (e instanceof r.Ay && e.cause instanceof Error) return O.classify(e.cause);
         if (e instanceof r.Ay) return { shape: "billing_error", error: e };
-        if ((0, s.Lt)(e)) return { shape: "stripe_error", error: e };
+        if ((0, l.Lt)(e)) return { shape: "stripe_error", error: e };
         if (e instanceof i.oh) return { shape: "http_error", error: e };
+        if ("object" == typeof e && null !== e && "body" in e && "number" == typeof e.status)
+            return { shape: "billing_error", error: new r.Ay(e) };
         if ("string" == typeof e) return { shape: "string", error: e };
-        let t = g(e, "code");
-        return null != t && h.some((e) => t.startsWith(e))
+        let t = m(e, "code");
+        return null != t && A.some((e) => t.startsWith(e))
             ? { shape: "stripe_wallet_exception", error: e }
-            : null != t && T(e) && I.has(e.name)
+            : null != t && g(e) && h.has(e.name)
               ? { shape: "gateway_sdk_error", error: e }
-              : T(e)
+              : g(e)
                 ? { shape: "error", error: e }
                 : { shape: "unknown", error: e };
     }
@@ -117,25 +139,26 @@ class R extends Error {
             .filter((e) => "_misc" !== e)
             .sort();
     }
-    static getMessage(e) {
+    static getSentryMessage(e) {
         switch (e.shape) {
             case "string":
                 return e.error;
             case "stripe_error": {
-                let { type: t, code: n } = e.error;
-                return null != n ? `Stripe ${t} (${n})` : `Stripe ${t}`;
+                let { type: t, code: n, message: i } = e.error,
+                    r = null != n ? `Stripe ${t} (${n})` : `Stripe ${t}`;
+                return null != i && "" !== i ? `${r}: ${i}` : r;
             }
             case "billing_error": {
                 let { code: t, status: n } = e.error,
-                    i = R.getBillingErrorFieldNames(e.error);
+                    i = O.getBillingErrorFieldNames(e.error);
                 if (i.length > 0) return `BillingError (field error: ${i.join(", ")})`;
                 return t > 0 ? `BillingError (code: ${t})` : `BillingError${null != n ? ` (HTTP ${n})` : ""}`;
             }
             case "stripe_wallet_exception":
                 return `Stripe Wallet Exception (code: ${e.error.code})`;
             default: {
-                let t = g(e.error, "message");
-                return null != t && "" !== t ? t : R.getKeyFor(e);
+                let t = m(e.error, "message");
+                return null != t && "" !== t ? t : O.getKeyFor(e);
             }
         }
     }
@@ -143,11 +166,11 @@ class R extends Error {
         switch (e.shape) {
             case "billing_error": {
                 let { error: t } = e,
-                    n = R.getBillingErrorFieldNames(t);
+                    n = O.getBillingErrorFieldNames(t);
                 if (n.length > 0) return `field_error:${n.join("+")}`;
                 if (t.code > 0) return String(t.code);
                 if (null != t.status) return `http_${t.status}`;
-                let i = g(t, "name");
+                let i = m(t, "name");
                 return null != i ? i : "unknown";
             }
             case "stripe_error": {
@@ -159,49 +182,58 @@ class R extends Error {
             case "stripe_wallet_exception":
                 return e.error.code;
             case "gateway_sdk_error":
-                return `${O(e.error.name)}:${e.error.code}`;
+                return `${C(e.error.name)}:${e.error.code}`;
             case "string":
-                return O(e.error);
+                return C(e.error);
             case "error":
                 return e.error.name;
             case "unknown":
                 return "unknown";
         }
     }
+    static isClosedCaptcha(e) {
+        return (e instanceof r.Ay ? e.cause : e) instanceof a.CaptchaCancelError;
+    }
     getShouldReport() {
         let { classification: e } = this;
+        if (O.isClosedCaptcha(e.error)) return !1;
         switch (e.shape) {
             case "billing_error": {
                 let { error: t } = e;
                 if (t.code === r.Ay.ErrorCodes.INVALID_PAYMENT_SOURCE) return !1;
-                if (R.getBillingErrorFieldNames(t).some((e) => !f.has(e))) return !0;
-                return !(0, s.gr)(t);
+                if (O.getBillingErrorFieldNames(t).some((e) => !f.has(e))) return !0;
+                return !(0, l.gr)(t);
             }
             case "stripe_error": {
                 let { error: t } = e;
-                if (_.has(t.type)) return !1;
+                if (E.STRIPE_ERROR_TYPES.has(t.type)) return !1;
                 if ("invalid_request_error" !== t.type) return !0;
-                if (null != t.code && A.has(t.code)) return !1;
+                if (null != t.code && E.STRIPE_ERROR_CODES.has(t.code)) return !1;
                 if ("setup_intent_unexpected_state" === t.code && null != t.setup_intent)
                     return "canceled" !== t.setup_intent.status;
-                if (null != t.code) return !E.has(t.code);
+                if ("payment_intent_unexpected_state" === t.code && null != t.payment_intent)
+                    return "canceled" !== t.payment_intent.status;
+                if (null != t.code) return !0;
                 return !this.isStripeWalletSelected();
             }
             case "http_error":
-                return !(0, s.gr)(e.error);
+                return !(0, l.gr)(e.error);
             case "stripe_wallet_exception":
                 return !1;
-            case "error":
-                return !p.test(e.error.message);
+            case "error": {
+                let { name: t, message: n } = e.error;
+                if ("LinkJsError" === t && n.includes("ljs002")) return !1;
+                return !I.test(n);
+            }
             case "gateway_sdk_error":
-                return !m.has(e.error.code);
+                return !p.has(e.error.code);
             case "string":
             case "unknown":
                 return !0;
         }
     }
     isStripeWalletSelected() {
-        return !!this.source.isStripeWallet || this.source.selectedElementType === l.he.PAYMENT_REQUEST;
+        return !!this.source.isStripeWallet || this.source.selectedElementType === o.he.PAYMENT_REQUEST;
     }
     getApiError() {
         let { classification: e } = this;
@@ -225,7 +257,7 @@ class R extends Error {
             case "billing_error":
                 return {
                     error_code: String(e.error.code),
-                    has_field_error: String(R.getBillingErrorFieldNames(e.error).length > 0),
+                    has_field_error: String(O.getBillingErrorFieldNames(e.error).length > 0),
                     http_status: null != e.error.status ? String(e.error.status) : null,
                 };
             case "stripe_error":
@@ -255,42 +287,52 @@ class R extends Error {
             case "billing_error": {
                 let { code: t, status: n, message: i } = e.error;
                 return {
-                    raw_error: C({ code: t, status: n, message: i, fields: R.getBillingErrorFieldNames(e.error) }),
+                    raw_error: N({ code: t, status: n, message: i, fields: O.getBillingErrorFieldNames(e.error) }),
                 };
             }
             case "stripe_error": {
                 let { type: t, code: n, decline_code: i, param: r, doc_url: a, message: s } = e.error;
-                return { raw_error: C({ type: t, code: n, decline_code: i, param: r, doc_url: a, message: s }) };
+                return { raw_error: N({ type: t, code: n, decline_code: i, param: r, doc_url: a, message: s }) };
             }
             case "http_error": {
                 let { status: t, method: n, message: i } = e.error;
-                return { raw_error: C({ status: t, method: n, message: i }) };
+                return { raw_error: N({ status: t, method: n, message: i }) };
             }
             case "stripe_wallet_exception": {
                 let { code: t, message: n } = e.error;
-                return { raw_error: C({ code: t, message: n }) };
+                return { raw_error: N({ code: t, message: n }) };
             }
             case "gateway_sdk_error": {
                 let { name: t, code: n, message: i } = e.error;
-                return { raw_error: C({ name: t, code: n, message: i }) };
+                return { raw_error: N({ name: t, code: n, message: i }) };
             }
             case "error": {
                 let { name: t, message: n } = e.error;
-                return { raw_error: C({ name: t, message: n }) };
+                return { raw_error: N({ name: t, message: n }) };
             }
             case "string":
                 return {};
             case "unknown":
                 return null != e.error
-                    ? C({ raw_error_keys: Object.keys(e.error), raw_error_message: g(e.error, "message") })
+                    ? N({ raw_error_keys: Object.keys(e.error), raw_error_message: m(e.error, "message") })
                     : {};
         }
     }
+    getUserFacingBillingError() {
+        let { returnFallbackBillingError: e = !1 } =
+                arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+            { customerMessage: t } = this.source;
+        if (null != t) return new r.Ay(t);
+        if ("billing_error" === this.classification.shape) return this.classification.error;
+        let n = this.getApiError();
+        return n?.status != null && n.status < 500 && (n.code > 0 || 429 === n.status)
+            ? n
+            : e
+              ? new r.Ay(d.intl.string(d.t["5mlOCW"]))
+              : null;
+    }
     getUserFacingMessage() {
-        let e = this.getApiError();
-        return e?.status != null && e.status < 500 && (e.code > 0 || 429 === e.status)
-            ? e.message
-            : o.intl.string(o.t["5mlOCW"]);
+        return this.getUserFacingBillingError({ returnFallbackBillingError: !0 }).message;
     }
     getSentryOptions(e) {
         let { site: t, selectedElementType: n, tags: i, extra: r } = this.source;
@@ -301,7 +343,7 @@ class R extends Error {
                     error_shape: this.classification.shape,
                     error_key: this.key,
                     ...this.getErrorTags(),
-                    selected_element_type: null != n ? l.he[n] : null,
+                    selected_element_type: null != n ? o.he[n] : null,
                     ...i,
                 }).filter((e) => {
                     let [t, n] = e;
@@ -313,4 +355,4 @@ class R extends Error {
         };
     }
 }
-n.d(t, {}, { r: R });
+n.d(t, {}, { r: O });

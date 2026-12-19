@@ -1,20 +1,19 @@
 var i = n(613412),
     r = n(139286),
     a = n(129230),
-    l = n(855823),
-    s = n(652215),
-    d = n(412728);
-let u = 221552 == n.j ? { USER: "user", PERMISSION_LOST: "permission_lost" } : null;
-function c(e) {
-    return (0, l.Ny)(e) ? { is_new_widget: !0 } : { is_new_widget: !1, widget_id: e };
+    s = n(855823),
+    l = n(652215),
+    o = n(412728);
+function d(e) {
+    return (0, s.Ny)(e) ? { is_new_widget: !0 } : { is_new_widget: !1, widget_id: e };
 }
-function o(e) {
+function u(e) {
     let { guildId: t, widget: n, loadId: i, column: r, order: a } = e;
     return {
         guild_id: t,
         hub_load_id: i,
         widget_type: n.type,
-        ...((0, l.Ny)(n.id) ? {} : { widget_id: n.id }),
+        ...((0, s.Ny)(n.id) ? {} : { widget_id: n.id }),
         column_index: r,
         order_index: a,
     };
@@ -24,11 +23,11 @@ n.d(
     {},
     {
         $c: function (e) {
-            a.default.track(s.HAw.SERVER_HUB_WIDGET_EMPTY_VIEWED, o(e));
+            a.default.track(l.HAw.SERVER_HUB_WIDGET_EMPTY_VIEWED, u(e));
         },
         Fh: function (e, t, n) {
             let { widgetCount: i, isNewHub: r } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_STARTED, {
+            a.default.track(l.HAw.SERVER_HUB_EDIT_STARTED, {
                 guild_id: e,
                 edit_session_id: t,
                 widget_count: i,
@@ -36,33 +35,33 @@ n.d(
             });
         },
         Js: function (e, t, n) {
-            let { widget: i, from: r, to: l } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_WIDGET_MOVED, {
+            let { widget: i, from: r, to: s } = n;
+            a.default.track(l.HAw.SERVER_HUB_EDIT_WIDGET_MOVED, {
                 guild_id: e,
                 edit_session_id: t,
                 widget_type: i.type,
-                ...c(i.id),
+                ...d(i.id),
                 from_column_index: r.column,
                 from_order_index: r.order,
-                to_column_index: l.column,
-                to_order_index: l.order,
+                to_column_index: s.column,
+                to_order_index: s.order,
             });
         },
         Nv: function (e, t, n) {
-            a.default.track(s.HAw.SERVER_HUB_WIDGET_EDIT_CLICKED, {
+            a.default.track(l.HAw.SERVER_HUB_WIDGET_EDIT_CLICKED, {
                 guild_id: e,
                 widget_type: t,
-                ...((0, l.Ny)(n) ? {} : { widget_id: n }),
+                ...((0, s.Ny)(n) ? {} : { widget_id: n }),
             });
         },
         P7: function (e, t, n) {
-            let { reason: i, hadChanges: r, widgetCount: l } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_CANCELED, {
+            let { reason: i, hadChanges: r, widgetCount: s } = n;
+            a.default.track(l.HAw.SERVER_HUB_EDIT_CANCELED, {
                 guild_id: e,
                 edit_session_id: t,
                 reason: i,
                 had_changes: r,
-                widget_count: l,
+                widget_count: s,
             });
         },
         PY: {
@@ -81,41 +80,41 @@ n.d(
             WHITEBOARD_SYSTEM_MESSAGE: "whiteboard_system_message",
         },
         b_: function (e) {
-            (0, r.x)({ type: d.z.VIEW, name: i.ImpressionNames.SERVER_HUB_WIDGET, properties: o(e) }, !1, !0);
+            (0, r.x)({ type: o.z.VIEW, name: i.ImpressionNames.SERVER_HUB_WIDGET, properties: u(e) }, !1, !0);
         },
         jM: function (e, t, n) {
             let { widget: i, widgetCount: r } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_WIDGET_DELETED, {
+            a.default.track(l.HAw.SERVER_HUB_EDIT_WIDGET_DELETED, {
                 guild_id: e,
                 edit_session_id: t,
                 widget_type: i.type,
-                ...c(i.id),
+                ...d(i.id),
                 column_index: i.position.column,
                 order_index: i.position.order,
                 widget_count: r,
             });
         },
         jb: function (e, t) {
-            a.default.track(s.HAw.SERVER_HUB_VISIT, { guild_id: e, source: t });
+            a.default.track(l.HAw.SERVER_HUB_VISIT, { guild_id: e, source: t });
         },
         nn: function (e, t, n) {
-            let { widgetCount: i, addedWidgetCount: r, deletedWidgetCount: l, bannerChanged: d } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_SAVED, {
+            let { widgetCount: i, addedWidgetCount: r, deletedWidgetCount: s, bannerChanged: o } = n;
+            a.default.track(l.HAw.SERVER_HUB_EDIT_SAVED, {
                 guild_id: e,
                 edit_session_id: t,
                 widget_count: i,
                 added_widget_count: r,
-                deleted_widget_count: l,
-                banner_changed: d,
+                deleted_widget_count: s,
+                banner_changed: o,
             });
         },
-        pb: u,
+        pb: { USER: "user", PERMISSION_LOST: "permission_lost" },
         q9: function (e, t, n) {
-            a.default.track(s.HAw.SERVER_HUB_TOGGLE_SETTING, { guild_id: e, type: t, value: n });
+            a.default.track(l.HAw.SERVER_HUB_TOGGLE_SETTING, { guild_id: e, type: t, value: n });
         },
         qg: function (e, t, n) {
             let { widget: i, widgetCount: r } = n;
-            a.default.track(s.HAw.SERVER_HUB_EDIT_WIDGET_ADDED, {
+            a.default.track(l.HAw.SERVER_HUB_EDIT_WIDGET_ADDED, {
                 guild_id: e,
                 edit_session_id: t,
                 widget_type: i.type,

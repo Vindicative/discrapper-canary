@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(446080),
     o = n(456971),
     d = n(428689),
-    c = n(943812),
-    u = n(267102),
+    u = n(943812),
+    c = n(267102),
     _ = n(675991),
     E = n(693409),
-    A = n(652215),
-    f = n(792996),
+    f = n(652215),
+    A = n(146587),
     h = n(748292);
 function I(e) {
     let t,
@@ -19,19 +19,19 @@ function I(e) {
             enabled: a,
             cameraUnavailable: s,
             videoBlocked: E = !1,
-            onChange: f,
+            onChange: A,
             onCameraUnavailable: h,
             hasPermission: I,
             children: p,
             channelLimitReached: m = !1,
             join: g,
         } = e,
-        T = (0, u.Us)(),
-        S = s || E ? () => h() : () => f(!e.enabled, T),
+        T = (0, c.Us)(),
+        S = s || E ? () => h() : () => A(!e.enabled, T),
         { Component: N, play: C, events: O } = (0, l.K)(g || a ? "disable" : "enable");
     return (
         r.useEffect(() => () => C(), [a, C]),
-        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === A.BRT.POPOUT ? (a ? d.VideoIcon : c.VideoSlashIcon) : N),
+        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === f.BRT.POPOUT ? (a ? d.VideoIcon : u.VideoSlashIcon) : N),
         (0, i.jsx)(i.Fragment, {
             children: p({
                 onClick: S,
@@ -60,10 +60,10 @@ n.d(
                     onCameraUnavailable: l,
                     cameraUnavailable: o,
                     videoBlocked: d = !1,
-                    hasPermission: c,
-                    className: u,
+                    hasPermission: u,
+                    className: c,
                     channelLimitReached: _,
-                    channelLimit: A,
+                    channelLimit: f,
                     centerButton: p = !1,
                     onPopoutClick: m,
                     ...g
@@ -77,17 +77,17 @@ n.d(
                 onCameraUnavailable: l,
                 cameraUnavailable: o,
                 videoBlocked: d,
-                hasPermission: c,
+                hasPermission: u,
                 channelLimitReached: _,
-                channelLimit: A,
+                channelLimit: f,
                 children: (e) => {
-                    let { unavailable: r, onMouseEnter: a, onMouseLeave: l, isActive: o, ...c } = e;
+                    let { unavailable: r, onMouseEnter: a, onMouseLeave: l, isActive: o, ...u } = e;
                     return (0, i.jsx)(T, {
-                        ...c,
+                        ...u,
                         ...g,
                         color: n ? "join" : o ? "green" : g.color,
                         caretColor: n ? "join" : t ? "green" : "primaryDark",
-                        caretAriaLabel: f.intl.string(f.t.jO7lgy),
+                        caretAriaLabel: A.intl.string(A.t.jO7lgy),
                         isActive: o,
                         onMouseEnter: (e) => {
                             (g.onMouseEnter?.(e), a?.());
@@ -95,7 +95,7 @@ n.d(
                         onMouseLeave: (e) => {
                             (g.onMouseLeave?.(e), l?.());
                         },
-                        className: s()(u, { [h.t]: r && !d }),
+                        className: s()(c, { [h.t]: r && !d }),
                         onPopoutClick: m,
                         isTrayButton: !n,
                     });

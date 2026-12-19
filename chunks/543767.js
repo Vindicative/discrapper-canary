@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(73153),
     o = n(627784),
     d = n(570221),
-    c = n(448645),
-    u = n(371794),
+    u = n(927578),
+    c = n(371794),
     _ = n(652215);
 async function E(e) {
     let {
@@ -15,13 +15,13 @@ async function E(e) {
         paymentSourceId: i,
         renewal: r,
         currency: a,
-        applyEntitlements: u = !1,
+        applyEntitlements: c = !1,
         analyticsLocations: E,
-        analyticsLocation: A,
-        userDiscountOfferId: f,
+        analyticsLocation: f,
+        userDiscountOfferId: A,
         loadId: h,
     } = e;
-    null != n && (n = (0, c.qn)(n));
+    null != n && (n = (0, u.qn)(n));
     let I = {
         items: n?.map((e) => {
             let { planId: t, ...n } = e;
@@ -29,15 +29,15 @@ async function E(e) {
         }),
         payment_source_id: i,
         renewal: r,
-        apply_entitlements: u,
+        apply_entitlements: c,
         currency: a,
-        user_discount_offer_id: f,
+        user_discount_offer_id: A,
         load_id: h,
     };
     try {
         let e = await s.Bo.patch({
                 url: _.Rsh.BILLING_SUBSCRIPTION_PREVIEW(t),
-                query: { location: A, location_stack: E },
+                query: { location: f, location_stack: E },
                 body: I,
                 oldFormErrors: !0,
                 rejectWithError: !1,
@@ -53,6 +53,26 @@ async function E(e) {
                 }),
             n
         );
+    } catch (e) {
+        throw new o.Ey(e);
+    }
+}
+async function f(e) {
+    let {
+        paymentSourceId: t,
+        skuId: n,
+        subscriptionPlanId: i,
+        currency: r,
+        loadId: s,
+        quantity: l,
+        applyWalletBalance: u,
+    } = e;
+    a()(null != n && "" !== n, "SKU ID is missing for one time purchase gift invoice preview");
+    let E = { gift: !0, payment_source_id: t, sku_subscription_plan_id: i, currency: r, load_id: s };
+    (null != l && (E.quantity = l), null != u && (E.apply_wallet_balance = u));
+    try {
+        let e = await (0, c.aP)({ url: _.Rsh.STORE_SKU_PURCHASE(n), query: E, oldFormErrors: !0, rejectWithError: !1 });
+        return d.A.createFromOTPPreview(e.body);
     } catch (e) {
         throw new o.Ey(e);
     }
@@ -121,57 +141,25 @@ n.d(
             (0, i.useEffect)(() => {
                 n.current = e;
             });
-            let s = JSON.stringify(e);
+            let a = JSON.stringify(e);
             return A(
                 e,
                 (0, i.useCallback)(() => {
                     let e = n.current,
                         t = r.current ? e : { ...e, paymentSourceId: null };
-                    return (
-                        (r.current = !0),
-                        (async function (e) {
-                            let {
-                                paymentSourceId: t,
-                                skuId: n,
-                                subscriptionPlanId: i,
-                                currency: r,
-                                loadId: s,
-                                quantity: l,
-                                applyWalletBalance: c,
-                            } = e;
-                            a()(null != n && "" !== n, "SKU ID is missing for one time purchase gift invoice preview");
-                            let E = {
-                                gift: !0,
-                                payment_source_id: t,
-                                sku_subscription_plan_id: i,
-                                currency: r,
-                                load_id: s,
-                            };
-                            (null != l && (E.quantity = l), null != c && (E.apply_wallet_balance = c));
-                            try {
-                                let e = await (0, u.aP)({
-                                    url: _.Rsh.STORE_SKU_PURCHASE(n),
-                                    query: E,
-                                    oldFormErrors: !0,
-                                    rejectWithError: !1,
-                                });
-                                return d.A.createFromOTPPreview(e.body);
-                            } catch (e) {
-                                throw new o.Ey(e);
-                            }
-                        })(t)
-                    );
-                }, [s]),
+                    return ((r.current = !0), f(t));
+                }, [a]),
                 t,
             );
         },
+        Qx: f,
         YV: function (e, t) {
             let n, r, a;
             if ("subscriptionId" in e && null == e.subscriptionId) {
                 let { subscriptionId: t, ...n } = e;
                 e = n;
             }
-            let u = (0, i.useRef)(e),
+            let c = (0, i.useRef)(e),
                 f = (0, i.useRef)(!1),
                 {
                     serverPricedPreviewRef: h,
@@ -207,11 +195,11 @@ n.d(
                 }, [])),
                 { serverPricedPreviewRef: n, shouldReturnInvoiceCache: r, updateServerPricedPreviewRef: a });
             (0, i.useEffect)(() => {
-                u.current = e;
+                c.current = e;
             });
             let m = JSON.stringify(e),
                 g = (0, i.useCallback)(() => {
-                    let e = u.current,
+                    let e = c.current,
                         t = f.current ? e : { ...e, paymentSourceId: null };
                     if ("subscriptionId" in t) return ((f.current = !0), E(t));
                     if (!("items" in t)) return null;
@@ -228,13 +216,13 @@ n.d(
                                           trialId: i,
                                           code: r,
                                           applyEntitlements: a = !1,
-                                          currency: u,
+                                          currency: c,
                                           renewal: E,
-                                          metadata: A,
-                                          loadId: f,
+                                          metadata: f,
+                                          loadId: A,
                                       } = e,
                                       h = {
-                                          items: (t = (0, c.qn)(t)).map((e) => {
+                                          items: (t = (0, u.qn)(t)).map((e) => {
                                               let { planId: t, ...n } = e;
                                               return { ...n, plan_id: t };
                                           }),
@@ -242,10 +230,10 @@ n.d(
                                           trial_id: i,
                                           code: r,
                                           apply_entitlements: a,
-                                          currency: u,
+                                          currency: c,
                                           renewal: E,
-                                          metadata: A,
-                                          load_id: f,
+                                          metadata: f,
+                                          load_id: A,
                                       };
                                   try {
                                       let e = await s.Bo.post({

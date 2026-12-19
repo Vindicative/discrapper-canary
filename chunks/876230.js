@@ -5,8 +5,8 @@ var i,
     l,
     o,
     d,
-    c = (((i = {}).PLAYING = "playing"), (i.PAUSED = "paused"), (i.ENDED = "ended"), i),
-    u = (((r = {}).LOADING = "loading"), (r.BUFFERING = "buffering"), (r.READY = "ready"), r),
+    u = (((i = {}).PLAYING = "playing"), (i.PAUSED = "paused"), (i.ENDED = "ended"), i),
+    c = (((r = {}).LOADING = "loading"), (r.BUFFERING = "buffering"), (r.READY = "ready"), r),
     _ =
         (((a = {}).ERROR = "ERROR"),
         (a.SOURCE_ERROR = "SOURCE_ERROR"),
@@ -32,8 +32,8 @@ var i,
         (s.FULLSCREEN = "f"),
         (s.MUTE = "m"),
         s),
-    A = (((l = {}).SM = "sm"), (l.MD = "md"), (l.LG = "lg"), l),
-    f = (((o = {}).SM = "sm"), (o.MD = "md"), (o.LG = "lg"), o),
+    f = (((l = {}).SM = "sm"), (l.MD = "md"), (l.LG = "lg"), l),
+    A = (((o = {}).SM = "sm"), (o.MD = "md"), (o.LG = "lg"), o),
     h =
         (((d = {}).VISIBILITY = "visibility"),
         (d.FOCUS = "focus"),
@@ -43,4 +43,4 @@ var i,
         (d.BUFFERING_RECOVERY = "buffering_recovery"),
         (d.PICTURE_IN_PICTURE = "picture_in_picture"),
         d);
-n.d(t, {}, { KB: h, Q6: c, SB: _, TJ: E, h$: u, n4: f, oA: A });
+n.d(t, {}, { KB: h, Q6: u, SB: _, TJ: E, h$: c, n4: A, oA: f });

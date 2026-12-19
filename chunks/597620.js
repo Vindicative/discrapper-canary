@@ -26,7 +26,7 @@ function d() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
     return new o(t);
 }
-class c {
+class u {
     items;
     limit;
     get length() {
@@ -84,11 +84,11 @@ class c {
         return this.items.keys().next().value;
     }
 }
-class u {
+class c {
     primary;
     extended;
     constructor(e, t) {
-        ((this.primary = new c(e)), (this.extended = new c(t)));
+        ((this.primary = new u(e)), (this.extended = new u(t)));
     }
     get totalLength() {
         return this.primary.length + this.extended.length;
@@ -153,15 +153,15 @@ function E(e) {
     let t = r.A.getMemberCount(e?.guild_id) ?? 0;
     return null != e && e.type !== _.rbe.DM && e.type !== _.rbe.GROUP_DM && t >= 1e4;
 }
-var A = n(552618),
-    f = n(711014);
+var f = n(552618),
+    A = n(711014);
 function h(e, t) {
     for (let [n, i] of t.allEntries()) e.put(n, i);
     return e;
 }
 let I = null,
-    p = new u(750, 500),
-    m = new c(15),
+    p = new c(750, 500),
+    m = new u(15),
     g = !1;
 class T extends a.A {
     static displayName = "SaveableChannelsStore";
@@ -173,10 +173,10 @@ class T extends a.A {
             CHANNEL_DELETE: R,
             CHANNEL_UPDATES: O,
             CONNECTION_OPEN_SUPPLEMENTAL: N,
-            GUILD_DELETE: D,
-            LOGIN_SUCCESS: b,
-            THREAD_DELETE: y,
-            THREAD_UPDATE: L,
+            GUILD_DELETE: b,
+            LOGIN_SUCCESS: D,
+            THREAD_DELETE: L,
+            THREAD_UPDATE: y,
         });
     }
     initialize() {
@@ -210,8 +210,8 @@ class T extends a.A {
     static mergeSnapshot(e) {
         let t = p,
             n = m;
-        for (let n of ((p = new u(p.primaryCapacity, p.extendedCapacity)),
-        (m = new c(m.capacity)),
+        for (let n of ((p = new c(p.primaryCapacity, p.extendedCapacity)),
+        (m = new u(m.capacity)),
         (I = I ?? e.lastChannel),
         [e.channels, t.values()]))
             for (let e of n) e.fallback || p.put(e.channelId, e);
@@ -225,7 +225,7 @@ class T extends a.A {
     }
     static recordChannel(e) {
         let t = i.A.getBasicChannel(e);
-        if (null != t && (0, A.c)(t)) {
+        if (null != t && (0, f.c)(t)) {
             let n = { guildId: t.guild_id ?? null, channelId: e, channelType: t.type };
             if (((I = n), p.put(e, n), E(t))) {
                 let t = m.put(e, null);
@@ -242,11 +242,11 @@ class T extends a.A {
     static dropUnreachableChannels() {
         for (let e of [...p.allKeys()]) {
             let t = i.A.getBasicChannel(e);
-            (0, A.c)(t) || T.deleteChannel(e);
+            (0, f.c)(t) || T.deleteChannel(e);
         }
     }
     static deleteUnreadableGuildChannels(e) {
-        for (let t of [...p.allValues()]) e !== t.guildId || (0, A.J)(t.channelId) || T.deleteChannel(t.channelId);
+        for (let t of [...p.allValues()]) e !== t.guildId || (0, f.J)(t.channelId) || T.deleteChannel(t.channelId);
     }
     static replaceLru(e) {
         p = e;
@@ -261,9 +261,9 @@ function N() {
         T.replaceLru(
             (function (e) {
                 if (e.totalLength >= 1250) return e;
-                let t = new u(e.primaryCapacity, e.extendedCapacity),
+                let t = new c(e.primaryCapacity, e.extendedCapacity),
                     n = 1250 - e.totalLength;
-                for (let o of f.Ay.getGuildFolders())
+                for (let o of A.Ay.getGuildFolders())
                     for (let d of o.guildIds)
                         for (let o of Object.values(i.A.getMutableBasicGuildChannelsForGuild(d))) {
                             var r, a, s, l;
@@ -271,7 +271,7 @@ function N() {
                                 (((r = o).type === _.rbe.DM ||
                                     r.type === _.rbe.GROUP_DM ||
                                     r.type === _.rbe.GUILD_TEXT) &&
-                                    (0, A.c)(o) &&
+                                    (0, f.c)(o) &&
                                     !E(o) &&
                                     ((a = d),
                                     (s = o),
@@ -292,7 +292,7 @@ function N() {
 }
 function C(e) {
     let t = e.id,
-        n = (0, A.c)(e),
+        n = (0, f.c)(e),
         i = s.Ay.getChannelId();
     (n && t === i && T.recordChannel(t), n || T.deleteChannel(t));
 }
@@ -302,16 +302,16 @@ function O(e) {
 function R(e) {
     T.deleteChannel(e.channel.id);
 }
-function L(e) {
+function y(e) {
     C(e.channel);
 }
-function y(e) {
+function L(e) {
     T.deleteChannel(e.channel.id);
 }
-function D(e) {
+function b(e) {
     return !e.guild.unavailable && (T.deleteGuild(e.guild.id), !0);
 }
-function b(e) {
+function D(e) {
     (p.clear(), m.clear(), (g = !1));
 }
 function v(e) {

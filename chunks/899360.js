@@ -1,43 +1,44 @@
-var t = e(839516),
-    i = e(752222),
-    r = e(792996);
+var i = t(839516),
+    l = t(673383),
+    r = t(953760),
+    a = t(146587);
 let u = { kind: "available" },
-    a = { kind: "all_full" };
-function o(n) {
-    let { name: l } = n,
-        e = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-    return r.intl.formatToPlainString(i.default.xuM052, { orgName: l, displayNoun: e ?? "other" });
+    o = { kind: "all_full" };
+function A(e) {
+    let { name: n } = e,
+        t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.XG.GUILD;
+    return a.intl.formatToPlainString(r.default.xuM052, { orgName: n, displayNoun: t });
 }
-e.d(
-    l,
+t.d(
+    n,
     {},
     {
-        Ay: function (n) {
+        Ay: function (e) {
             if (
-                null == n ||
-                0 === n.length ||
-                !n.every((n) => {
-                    let { organization: l } = n;
-                    return (0, t.A)(l);
+                null == e ||
+                0 === e.length ||
+                !e.every((e) => {
+                    let { organization: n } = e;
+                    return (0, i.A)(n);
                 })
             )
                 return u;
-            if (1 === n.length) {
-                let [{ organization: l, displayNoun: e }] = n;
-                return { kind: "single_full", organization: l, displayNoun: e };
+            if (1 === e.length) {
+                let [{ organization: n }] = e;
+                return { kind: "single_full", organization: n };
             }
-            return a;
+            return o;
         },
-        m$: function (n) {
-            switch (n.kind) {
+        m$: function (e, n) {
+            switch (e.kind) {
                 case "available":
                     return;
                 case "single_full":
-                    return o(n.organization, n.displayNoun);
+                    return A(e.organization, n.get(e.organization.applicationId)?.displayNoun);
                 case "all_full":
-                    return r.intl.string(i.default.bY80Jh);
+                    return a.intl.string(r.default.bY80Jh);
             }
         },
-        zA: o,
+        zA: A,
     },
 );

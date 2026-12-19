@@ -1,104 +1,106 @@
 n(321073);
 var s = n(477900),
-    i = n(582128),
-    t = n(503698),
-    a = n.n(t),
+    t = n(582128),
+    i = n(503698),
+    a = n.n(i),
     o = n(156150),
     c = n(738678),
     d = n(12470),
     r = n(855986),
     u = n(646514),
     p = n(31300),
-    h = n(428689),
-    m = n(289020),
-    A = n(890856),
+    A = n(428689),
+    h = n(289020),
+    m = n(890856),
     I = n(646270),
     x = n(615675),
     y = n(666654),
     T = n(990836),
     g = n(83107),
     j = n(546861),
-    f = n(866665),
-    N = n(821609),
-    E = n(408278),
+    f = n(788120),
     S = n(609731),
-    b = n(788120),
-    v = n(687966),
-    C = n(943812),
-    R = n(834730),
-    M = n(717421),
-    O = n(365199),
-    V = n(358618),
-    D = n(983851),
-    k = n(428678),
-    P = n(952270),
-    L = n(254138),
-    U = n(827343),
+    E = n(687966),
+    N = n(943812),
+    b = n(834730),
+    C = n(717421),
+    v = n(365199),
+    R = n(983851),
+    M = n(358618),
+    O = n(428678),
+    V = n(952270),
+    D = n(866665),
+    P = n(254138),
+    k = n(827343),
     G = n(820284),
-    _ = n(765671),
-    w = n(672979),
-    z = n(793574),
-    Y = n(429913),
-    W = n(520698),
-    H = n(164617),
-    X = n(66004),
-    B = n(958005),
-    J = n(384059),
-    Q = n(556525),
-    F = n(609425),
-    K = n(73392),
-    Z = n(259264),
-    $ = n(40056),
-    q = n(117029),
+    U = n(765671),
+    L = n(672979),
+    _ = n(793574),
+    w = n(429913),
+    z = n(520698),
+    W = n(164617),
+    Y = n(66004),
+    H = n(958005),
+    X = n(384059),
+    B = n(556525),
+    Q = n(143133),
+    J = n(609425),
+    F = n(73392),
+    K = n(259264),
+    Z = n(40056),
+    $ = n(117029),
+    q = n(130444),
     ee = n(16833),
     el = n(881780),
     en = n(208603),
     es = n(612258),
-    ei = n(551826),
-    et = n(293432),
+    et = n(551826),
+    ei = n(293432),
     ea = n(574172),
     eo = n(986491),
     ec = n(665691),
     ed = n(635885),
     er = n(209932),
     eu = n(58303),
-    ep = n(123630),
-    eh = n(698547),
-    em = n(253932),
-    eA = n(461782),
+    ep = n(370012),
+    eA = n(698547),
+    eh = n(253932),
+    em = n(461782),
     eI = n(614518),
     ex = n(706787),
     ey = n(46653),
     eT = n(111162),
-    eg = n(988468),
+    eg = n(24898),
     ej = n(290863),
     ef = n(485296),
-    eN = n(977997),
+    eS = n(977997),
     eE = n(712687),
-    eS = n(790381),
+    eN = n(790381),
     eb = n(266080),
-    ev = n(723702),
-    eC = n(253400),
+    eC = n(723702),
+    ev = n(253400),
     eR = n(141035),
     eM = n(541157),
     eO = n(654820),
     eV = n(804980),
     eD = n(272812),
+    eP = n(943935),
     ek = n(304047),
-    eP = n(440545),
-    eL = n(83982),
-    eU = n(345812),
-    eG = n(110234),
-    e_ = n(652215),
-    ew = n(806931),
-    ez = n(31408),
+    eG = n(440545),
+    eU = n(83982),
+    eL = n(345812),
+    e_ = n(110234),
+    ew = n(652215),
+    ez = n(806931),
+    eW = n(31408),
     eY = n(778712),
-    eW = n(731854),
-    eH = n(792996),
-    eX = n(584841);
-let eB = [ew.lp.ACTIVITY],
-    eJ = i.memo((e) => {
-        var l, n, t;
+    eH = n(731854),
+    eX = n(146587),
+    eB = n(549462),
+    eQ = n(584841);
+let eJ = [ez.lp.ACTIVITY],
+    eF = t.memo((e) => {
+        var l, n, i;
         let o,
             c,
             d,
@@ -111,51 +113,51 @@ let eB = [ew.lp.ACTIVITY],
                 onClick: g,
                 onMouseDown: j,
                 onKeyDown: f,
-                className: N,
+                className: S,
                 style: E,
-                containerStyle: S,
+                containerStyle: N,
                 channel: b,
-                width: v,
-                onVideoResize: C,
+                width: C,
+                onVideoResize: v,
                 inCall: R = !1,
                 selected: M = !1,
                 noBorder: O = !1,
                 noVideoRender: V = !1,
                 focused: D = !1,
-                blocked: k = !1,
-                ignored: P = !1,
-                fit: L = Z.$.CONTAIN,
-                paused: w = !1,
-                pulseSpeakingIndicator: z = !1,
-                forceIdle: H = !1,
-                controlsBottom: B,
+                blocked: P = !1,
+                ignored: L = !1,
+                fit: _ = K.$.CONTAIN,
+                paused: W = !1,
+                pulseSpeakingIndicator: H = !1,
+                forceIdle: X = !1,
+                controlsBottom: Q,
             } = e,
-            J = i.useContext(eA.vG) || H,
-            [F, K] = i.useState(!1),
-            q = em.Q_.useSetting(),
+            J = t.useContext(em.vG) || X,
+            [F, $] = t.useState(!1),
+            q = eh.Q_.useSetting(),
             ee = (0, r.bG)([eT.default], () => eT.default.isStreamInfoOverlayEnabled),
-            [el, en] = i.useState(!1),
-            et = (0, r.bG)([ey.default], () => ey.default.getId()),
-            ea = I.type === ew.lp.ACTIVITY ? null : I.user,
+            [el, en] = t.useState(!1),
+            ei = (0, r.bG)([ey.default], () => ey.default.getId()),
+            ea = I.type === ez.lp.ACTIVITY ? null : I.user,
             eo = ea?.id ?? null,
-            [ed] = (0, Y.A)(I.type === ew.lp.ACTIVITY ? [I.applicationId] : []),
+            [ed] = (0, w.A)(I.type === ez.lp.ACTIVITY ? [I.applicationId] : []),
             ep = (0, r.bG)([er.A], () => null != eo && er.A.isLocalSoundboardMuted(eo)),
-            ej = (0, r.bG)([eg.Ay], () => null != eo && eg.Ay.isLocalVideoDisabled(eo, (0, W.A)(I.type)), [eo, I.type]),
+            ej = (0, r.bG)([eg.Ay], () => null != eo && eg.Ay.isLocalVideoDisabled(eo, (0, z.A)(I.type)), [eo, I.type]),
             eE = (0, r.bG)(
                 [eg.Ay],
-                () => (null != eo ? eg.Ay.getVideoToggleState(eo, (0, W.A)(I.type)) : e_.bb8.NONE),
+                () => (null != eo ? eg.Ay.getVideoToggleState(eo, (0, z.A)(I.type)) : ew.bb8.NONE),
                 [eo, I.type],
             ),
-            eS = eE === e_.bb8.AUTO_PROBING,
-            { speaking: eb, ringing: ev, hasVideo: eC } = (0, eG.A)(I, et),
-            ek = (0, r.bG)([er.A], () => null !== eo && er.A.isUserPlayingSounds(eo), [eo]),
-            eU =
-                ((l = et),
+            eN = eE === ew.bb8.AUTO_PROBING,
+            { speaking: eb, ringing: eC, hasVideo: ev } = (0, e_.A)(I, ei),
+            eP = (0, r.bG)([er.A], () => null !== eo && er.A.isUserPlayingSounds(eo), [eo]),
+            ek =
+                ((l = ei),
                 (n = I),
-                (t = b.getGuildId()),
-                (o = n.type !== ew.lp.ACTIVITY ? n.user.id : n.applicationId),
-                (c = (0, r.cf)([eN.A], () => {
-                    let e = eN.A.getVoiceState(t, o);
+                (i = b.getGuildId()),
+                (o = n.type !== ez.lp.ACTIVITY ? n.user.id : n.applicationId),
+                (c = (0, r.cf)([eS.A], () => {
+                    let e = eS.A.getVoiceState(i, o);
                     return {
                         muted: e?.mute ?? !1,
                         deafened: e?.deaf ?? !1,
@@ -166,7 +168,7 @@ let eB = [ew.lp.ACTIVITY],
                 (d = (0, r.cf)(
                     [eg.Ay],
                     () => {
-                        let e = (0, W.A)(n.type);
+                        let e = (0, z.A)(n.type);
                         return l === o
                             ? { muted: !1, deafened: !1 }
                             : {
@@ -177,7 +179,7 @@ let eB = [ew.lp.ACTIVITY],
                     },
                     [l, n.type, o],
                 )),
-                (u = (0, eM.Nd)(n.type === ew.lp.USER ? n.voiceState : null, (0, eM.oN)())),
+                (u = (0, eM.Nd)(n.type === ez.lp.USER ? n.voiceState : null, (0, eM.oN)())),
                 {
                     serverMuted: c.muted,
                     serverDeafened: c.deafened,
@@ -186,393 +188,375 @@ let eB = [ew.lp.ACTIVITY],
                     muted: u?.isVoiceMuted() ?? !1,
                     deafened: u?.isVoiceDeafened() ?? !1,
                 }),
-            eJ = I.type === ew.lp.STREAM && eo === et,
-            eQ = (0, r.bG)([eI.A], () => (I.type === ew.lp.USER && null != eo ? eI.A.getEffectForUserId(eo) : null)),
-            eF = (0, r.bG)([eN.A], () => eN.A.getVoicePlatformForChannel(b.id, eo ?? "")),
+            eL = I.type === ez.lp.STREAM && eo === ei,
+            eB = (0, r.bG)([eI.A], () => (I.type === ez.lp.USER && null != eo ? eI.A.getEffectForUserId(eo) : null)),
+            eF = (0, r.bG)([eS.A], () => eS.A.getVoicePlatformForChannel(b.id, eo ?? "")),
             eK = (0, ec.UF)({ userId: eo, channelId: b.id }),
-            eZ = (0, ec.DY)({ streamKey: I.type === ew.lp.STREAM ? I.id : null, channelId: b.id }),
-            eq = i.useMemo(
-                () => (I.type === ew.lp.STREAM ? (eZ ?? !1) : I.type === ew.lp.USER && (eK ?? !1)),
+            eZ = (0, ec.DY)({ streamKey: I.type === ez.lp.STREAM ? I.id : null, channelId: b.id }),
+            e$ = t.useMemo(
+                () => (I.type === ez.lp.STREAM ? (eZ ?? !1) : I.type === ez.lp.USER && (eK ?? !1)),
                 [eZ, eK, I.type],
             );
-        i.useEffect(() => {
-            K(D);
+        t.useEffect(() => {
+            $(D);
         }, [D]);
-        let e0 = i.useCallback(() => {
-                null != eo && U.default.toggleLocalMute(eo, eW.x.STREAM);
+        let e0 = t.useCallback(() => {
+                null != eo && k.default.toggleLocalMute(eo, eH.x.STREAM);
             }, [eo]),
-            e1 = i.useCallback(
+            e1 = t.useCallback(
                 (e) => {
                     g?.(I, e);
                 },
                 [g, I],
             ),
-            e8 = i.useCallback(
+            e6 = t.useCallback(
                 (e) => {
                     y?.(I, e);
                 },
                 [y, I],
             ),
-            e6 = (0, eh.A)(I.type === ew.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e8, onMouseDown: j }),
-            e2 = i.useCallback(
+            e8 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e6, onMouseDown: j }),
+            e5 = t.useCallback(
                 (e, l, n) => {
                     T?.(I, e, l, n);
                 },
                 [T, I],
             ),
-            e7 = null,
-            e5 = null,
-            e4 = "";
+            e2 = null,
+            e4 = null,
+            e7 = "";
         switch (I.type) {
-            case ew.lp.STREAM:
-                ((e7 = (0, s.jsx)(eP.A, {
+            case ez.lp.STREAM:
+                ((e2 = (0, s.jsx)(eG.A, {
                     participant: I,
                     selected: M,
                     popoutType: x,
-                    width: v,
-                    fit: L,
-                    onVideoResize: C,
-                    paused: w,
+                    width: C,
+                    fit: _,
+                    onVideoResize: v,
+                    paused: W,
                 })),
-                    (e5 = (0, s.jsx)(eP.D, {
+                    (e4 = (0, s.jsx)(eG.D, {
                         participant: I,
                         selected: M,
-                        width: v,
+                        width: C,
                         focused: D,
                         idle: J,
                         premiumIndicator: !1,
                     })),
-                    (e4 = eH.intl.formatToPlainString(eH.t.gHPz3Q, { streamerName: I.user.username })));
+                    (e7 = eX.intl.formatToPlainString(eX.t.gHPz3Q, { streamerName: I.user.username })));
                 break;
-            case ew.lp.USER:
-                ((e7 = (0, s.jsx)(eL.A, {
+            case ez.lp.USER:
+                ((e2 = (0, s.jsx)(eU.A, {
                     channel: b,
                     inCall: R,
                     participant: I,
                     popoutType: x,
-                    fit: L,
-                    onVideoResize: C,
-                    paused: w,
+                    fit: _,
+                    onVideoResize: v,
+                    paused: W,
                     selected: M,
-                    width: v,
-                    blocked: k,
-                    ignored: P,
-                    noVideoRender: V || eS,
-                    pulseSpeakingIndicator: z,
+                    width: C,
+                    blocked: P,
+                    ignored: L,
+                    noVideoRender: V || eN,
+                    pulseSpeakingIndicator: H,
                 })),
-                    (e5 = (0, s.jsxs)(s.Fragment, {
+                    (e4 = (0, s.jsxs)(s.Fragment, {
                         children: [
-                            (0, s.jsx)(eL.s, { participant: I, channelId: b.id }),
+                            (0, s.jsx)(eU.s, { participant: I, channelId: b.id }),
                             b.isGuildStageVoice() && !V ? (0, s.jsx)(eu.A, { channel: b, userId: I.user.id }) : null,
                         ],
                     })),
-                    (e4 = eH.intl.formatToPlainString(eH.t["iC/x/Q"], { username: I.user.username })));
+                    (e7 = eX.intl.formatToPlainString(eX.t["iC/x/Q"], { username: I.user.username })));
                 break;
-            case ew.lp.ACTIVITY:
-                ((e7 = (0, s.jsx)(eV.Ay, { interactible: D, participant: I, selected: M, channel: b, width: v })),
-                    (e4 = eH.intl.formatToPlainString(eH.t.YCvOsO, { activityName: ed?.name })));
+            case ez.lp.ACTIVITY:
+                ((e2 = (0, s.jsx)(eV.Ay, { interactible: D, participant: I, selected: M, channel: b, width: C })),
+                    (e7 = eX.intl.formatToPlainString(eX.t.YCvOsO, { activityName: ed?.name })));
                 break;
-            case ew.lp.HIDDEN_STREAM:
-                e7 = (0, s.jsx)(eP.A, {
+            case ez.lp.HIDDEN_STREAM:
+                e2 = (0, s.jsx)(eG.A, {
                     participant: I,
                     selected: M,
-                    width: v,
-                    fit: L,
-                    onVideoResize: C,
-                    paused: w,
+                    width: C,
+                    fit: _,
+                    onVideoResize: v,
+                    paused: W,
                     popoutType: x,
                 });
         }
-        let { ref: e9, width: e3, height: le } = (0, _.Ay)(),
-            ll = (0, r.bG)([ef.A], () => (I.type === ew.lp.USER ? ef.A.getVoiceVolume(I.id) : -1 / 0)),
-            ln = (0, Q.v)({
-                voiceStatus: ek ? eY.T2.PLAYING_SOUNDBOARD : eb ? eY.T2.SPEAKING : null,
+        let { ref: e3, width: e9, height: le } = (0, U.Ay)(),
+            ll = (0, r.bG)([ef.A], () => (I.type === ez.lp.USER ? ef.A.getVoiceVolume(I.id) : -1 / 0)),
+            ln = (0, B.v)({
+                voiceStatus: eP ? eY.T2.PLAYING_SOUNDBOARD : eb ? eY.T2.SPEAKING : null,
                 voiceDb: ll,
-                spreadDirection: Q.O.INSET_ONLY,
+                spreadDirection: B.O.INSET_ONLY,
                 maxInnerSpreadRadius: 4,
             }),
-            ls = (0, ew.Ay)(I) ? p.ScreenIcon : eC ? h.VideoIcon : m.PhoneIcon,
-            li = I.type === ew.lp.STREAM && D;
+            ls = (0, ez.Ay)(I) ? p.ScreenIcon : ev ? A.VideoIcon : h.PhoneIcon,
+            lt = I.type === ez.lp.STREAM && D;
         return (0, s.jsx)(G.A, {
-            section: e_.JJy.VOICE_CHANNEL_TILE,
-            children: (0, s.jsx)($.Ay, {
+            section: ew.JJy.VOICE_CHANNEL_TILE,
+            children: (0, s.jsx)(Z.Ay, {
                 streamKey: I.id,
-                enableZoom: li,
+                enableZoom: lt,
                 children: (0, s.jsx)("div", {
-                    className: a()(eX.iE, { [eX.DF]: ev }, N),
-                    style: S,
+                    className: a()(eQ.iE, { [eQ.DF]: eC }, S),
+                    style: N,
                     onMouseEnter: function () {
                         en(!0);
                     },
                     onMouseLeave: function () {
                         en(!1);
                     },
-                    children: (0, s.jsxs)(ei.A, {
-                        shakeLocation: ez.uD.VOICE_USER,
+                    children: (0, s.jsxs)(et.A, {
+                        shakeLocation: eW.uD.VOICE_USER,
                         isShaking: eb,
-                        className: eX.Vs,
+                        className: eQ.Vs,
                         children: [
                             (0, s.jsx)(eD.A, {
-                                ref: e9,
-                                className: a()(eX.Vs, { [eX.E7]: O, [eX.k_]: null == g, [eX.N7]: J }),
+                                ref: e3,
+                                className: a()(eQ.Vs, { [eQ.E7]: O, [eQ.k_]: null == g, [eQ.N7]: J }),
                                 noBorder: O,
                                 style: E,
                                 participantUserId: eo,
-                                children: (0, s.jsxs)(A.s, {
-                                    "aria-label": e4,
-                                    className: eX.lG,
-                                    onDoubleClick: e6.onDoubleClick,
-                                    onContextMenu: (e) => e2(e, I.type === ew.lp.STREAM),
-                                    onClick: e6.onClick,
-                                    onMouseDown: e6.onMouseDown,
+                                children: (0, s.jsxs)(m.s, {
+                                    "aria-label": e7,
+                                    className: eQ.lG,
+                                    onDoubleClick: e8.onDoubleClick,
+                                    onContextMenu: (e) => e5(e, I.type === ez.lp.STREAM),
+                                    onClick: e8.onClick,
+                                    onMouseDown: e8.onMouseDown,
                                     onKeyDown: f,
                                     focusProps: { offset: 1 },
                                     children: [
-                                        null != eQ && null != eo
+                                        null != eB && null != eo
                                             ? (0, s.jsx)(ex.A, {
-                                                  voiceChannelEffect: eQ,
+                                                  voiceChannelEffect: eB,
                                                   onComplete: () => (0, eI.a)(eo),
                                                   userId: eo,
                                               })
                                             : null,
-                                        I.type === ew.lp.USER
+                                        I.type === ez.lp.USER
                                             ? (0, s.jsx)("div", {
-                                                  className: eX.nl,
-                                                  children: (0, s.jsx)(X.A, {
+                                                  className: eQ.nl,
+                                                  children: (0, s.jsx)(Y.A, {
                                                       userId: eo,
                                                       channelId: b.id,
                                                       guildId: b.getGuildId(),
-                                                      containerDimensions: { width: e3 ?? 0, height: le ?? 0 },
+                                                      containerDimensions: { width: e9 ?? 0, height: le ?? 0 },
                                                   }),
                                               })
                                             : null,
-                                        e7,
-                                        O ? null : (0, s.jsx)("div", { className: eX.hD, children: e5 }),
+                                        e2,
+                                        O ? null : (0, s.jsx)("div", { className: eQ.hD, children: e4 }),
                                         M
                                             ? (0, s.jsx)("div", {
-                                                  className: eX._Q,
+                                                  className: eQ._Q,
                                                   children: (0, s.jsx)(ls, {
                                                       size: "md",
                                                       color: "currentColor",
-                                                      className: eX.Dt,
+                                                      className: eQ.Dt,
                                                   }),
                                               })
                                             : null,
-                                        eB.includes(I.type)
+                                        eJ.includes(I.type)
                                             ? null
-                                            : (0, s.jsx)(e$, {
+                                            : (0, s.jsx)(eq, {
                                                   focused: D,
-                                                  width: v,
+                                                  width: C,
                                                   inCall: R,
                                                   participantId: I.id,
                                                   participantType: I.type,
-                                                  hasVideo: eC ?? !1,
-                                                  ...eU,
+                                                  hasVideo: ev ?? !1,
+                                                  ...ek,
                                                   idle: J,
                                                   platform: eF,
                                                   title: (0, eR.A)(b, I),
-                                                  blocked: k,
-                                                  ignored: P,
+                                                  blocked: P,
+                                                  ignored: L,
                                                   localVideoDisabled: ej,
                                                   videoToggleState: eE,
-                                                  hideAudioIcon: eJ,
-                                                  onContextMenu: e2,
+                                                  hideAudioIcon: eL,
+                                                  onContextMenu: e5,
                                                   onToggleMute: e0,
                                                   participantUserId: eo,
                                                   channel: b,
-                                                  secureFramesVerified: eq,
+                                                  secureFramesVerified: e$,
                                                   isHovered: el,
                                                   popoutType: x,
-                                                  paused: w,
-                                                  controlsBottom: B,
-                                                  streamId: I.type === ew.lp.STREAM ? I.streamId : null,
+                                                  paused: W,
+                                                  controlsBottom: Q,
+                                                  streamId: I.type === ez.lp.STREAM ? I.streamId : null,
                                                   soundboardMuted: ep,
-                                                  stream: I.type === ew.lp.STREAM ? I.stream : null,
+                                                  stream: I.type === ez.lp.STREAM ? I.stream : null,
                                               }),
                                         R && !O
                                             ? (0, s.jsx)("div", {
-                                                  className: a()(eX.PQ, { [eX.pU]: !D && (ek || null != eQ) }),
-                                                  style: D || ek ? void 0 : ln,
+                                                  className: a()(eQ.PQ, { [eQ.pU]: !D && (eP || null != eB) }),
+                                                  style: D || eP ? void 0 : ln,
                                               })
                                             : null,
                                     ],
                                 }),
                             }),
-                            q && ee && el && (0, s.jsx)(eO.A, { currentUserId: et, participant: I }),
-                            (0, s.jsx)(es.A, { isFiring: F, callTileRef: e9 }),
+                            q && ee && el && (0, s.jsx)(eO.A, { currentUserId: ei, participant: I }),
+                            (0, s.jsx)(es.A, { isFiring: F, callTileRef: e3 }),
                         ],
                     }),
                 }),
             }),
         });
     });
-function eQ(e) {
-    let { participantType: l, platform: n, className: i } = e;
-    if (l === ew.lp.STREAM)
-        return n === ew.J7.XBOX
-            ? (0, s.jsx)(eb.A, { className: i })
-            : (0, s.jsx)(p.ScreenIcon, { size: "md", color: "currentColor", className: i });
+function eK(e) {
+    let { participantType: l, platform: n, className: t } = e;
+    if (l === ez.lp.STREAM)
+        return n === ez.J7.XBOX
+            ? (0, s.jsx)(eb.A, { className: t })
+            : (0, s.jsx)(p.ScreenIcon, { size: "md", color: "currentColor", className: t });
     switch (n) {
-        case ew.J7.MOBILE:
-            return (0, s.jsx)(I.MobilePhoneIcon, { size: "xs", color: "currentColor", className: i });
-        case ew.J7.XBOX:
-            return (0, s.jsx)(eb.A, { className: i });
-        case ew.J7.PLAYSTATION:
-            return (0, s.jsx)(eS.A, { className: i });
-        case ew.J7.QUEST:
-            return (0, s.jsx)(c.VrHeadsetIcon, { size: "xs", color: "currentColor", className: i });
+        case ez.J7.MOBILE:
+            return (0, s.jsx)(I.MobilePhoneIcon, { size: "xs", color: "currentColor", className: t });
+        case ez.J7.XBOX:
+            return (0, s.jsx)(eb.A, { className: t });
+        case ez.J7.PLAYSTATION:
+            return (0, s.jsx)(eN.A, { className: t });
+        case ez.J7.QUEST:
+            return (0, s.jsx)(c.VrHeadsetIcon, { size: "xs", color: "currentColor", className: t });
         default:
             return null;
     }
 }
-function eF(e) {
-    let { icon: l, tooltipText: n, hideWhenInactive: i, idle: t, onClick: o, highlighted: c = !1, text: d = null } = e;
-    function r(e) {
-        (e.stopPropagation(), o(e));
-    }
-    return (0, s.jsx)(f.m, {
-        text: n,
-        children: (0, s.jsx)("div", {
-            className: a()(eX.V7, { [eX.kl]: i, [eX.N7]: t, [eX.Ym]: c }),
-            children:
-                null != d
-                    ? (0, s.jsx)(N.$, { size: "sm", variant: "overlay-secondary", onClick: r, icon: l, text: d })
-                    : (0, s.jsx)(E.K, {
-                          size: "sm",
-                          variant: "overlay-secondary",
-                          onClick: r,
-                          "aria-label": n,
-                          icon: l,
-                      }),
-        }),
-    });
-}
-function eK(e) {
-    let { channelId: l, participantId: n, hideWhenInactive: t, idle: a } = e,
-        o = i.useMemo(() => (0, B.A)(l, n), [l, n]),
-        c = (0, r.bG)([et.A], () => et.A.getIsAlwaysOnTop(o)),
-        d = i.useCallback(() => {
-            ((0, J.XJ)(z.A.CALL_TILE_POPOUT, J.OP.STAY_ON_TOP, !c), ea.uR(o, !c));
+function eZ(e) {
+    let { channelId: l, participantId: n, hideWhenInactive: i, idle: a } = e,
+        o = t.useMemo(() => (0, H.A)(l, n), [l, n]),
+        c = (0, r.bG)([ei.A], () => ei.A.getIsAlwaysOnTop(o)),
+        d = t.useCallback(() => {
+            ((0, X.XJ)(_.A.CALL_TILE_POPOUT, X.OP.STAY_ON_TOP, !c), ea.uR(o, !c));
         }, [o, c]);
-    return ev.isPlatformEmbedded && eC.Ay.supportsFeature(e_.BYE.POPOUT_WINDOWS)
-        ? (0, s.jsx)(eF, {
+    return eC.isPlatformEmbedded && ev.Ay.supportsFeature(ew.BYE.POPOUT_WINDOWS)
+        ? (0, s.jsx)(eP.A, {
               onClick: d,
-              tooltipText: c ? eH.intl.string(eH.t.YdyDM9) : eH.intl.string(eH.t.ZVGHwP),
-              icon: c ? S.PinUprightSlashIcon : b.PinUprightIcon,
-              hideWhenInactive: t,
+              pressed: c,
+              "aria-label": eX.intl.string(eX.t.ZVGHwP),
+              tooltipText: c ? eX.intl.string(eX.t.YdyDM9) : eX.intl.string(eX.t.ZVGHwP),
+              icon: f.PinUprightIcon,
+              selectedIcon: S.PinUprightSlashIcon,
+              hideWhenInactive: i,
               idle: a,
           })
         : null;
 }
-function eZ(e) {
-    let { stream: l, hideWhenInactive: n, idle: i } = e,
-        t = (0, r.bG)([ey.default], () => ey.default.getId()),
-        a = (0, en.A)(l.ownerId === t ? l : null),
+function e$(e) {
+    let { stream: l, hideWhenInactive: n, idle: t } = e,
+        i = (0, r.bG)([ey.default], () => ey.default.getId()),
+        a = (0, en.A)(l.ownerId === i ? l : null),
         o = (0, ee.A)(l),
         c = (0, el.A)(l),
         d = a ?? o;
-    if (null == d) return null;
-    let u = null == a && o?.isActive === !0;
-    return (0, s.jsx)(eF, {
-        onClick: d.toggle,
-        tooltipText: d.label,
-        icon: v.GameControllerIcon,
-        hideWhenInactive: n && !d.isActive,
-        highlighted: a?.isActive === !0 || u,
-        idle: i,
-        text: c,
-    });
+    return null == d
+        ? null
+        : (0, s.jsx)(eP.A, {
+              icon: E.GameControllerIcon,
+              "aria-label": null != a ? q.Q.PASS : q.Q.GRAB,
+              tooltipText: d.label,
+              pressed: d.isActive,
+              onClick: d.toggle,
+              hideWhenInactive: n && !d.isActive,
+              idle: t,
+              text: c,
+          });
 }
-eJ.displayName = "CallTile";
-let e$ = i.memo((e) => {
+eF.displayName = "CallTile";
+let eq = t.memo((e) => {
     let {
             idle: l,
             title: n,
-            width: t,
+            width: i,
             focused: c,
             videoToggleState: p,
-            blocked: h,
-            ignored: m,
-            participantId: A,
+            blocked: A,
+            ignored: h,
+            participantId: m,
             participantType: I,
-            participantUserId: N,
-            channel: E,
-            platform: S,
-            secureFramesVerified: b,
-            onContextMenu: v,
+            participantUserId: f,
+            channel: S,
+            platform: E,
+            secureFramesVerified: k,
+            onContextMenu: G,
             muted: U,
-            deafened: G,
-            localMuted: _,
-            serverMuted: Y,
-            serverDeafened: X,
-            hasVideo: Q,
-            hideAudioIcon: Z,
-            onToggleMute: $,
-            popoutType: ee,
-            paused: el,
-            controlsBottom: en,
-            streamId: es,
+            deafened: w,
+            localMuted: Y,
+            serverMuted: B,
+            serverDeafened: K,
+            hasVideo: Z,
+            hideAudioIcon: q,
+            onToggleMute: ee,
+            popoutType: el,
+            paused: en,
+            controlsBottom: es,
+            streamId: et,
             inCall: ei,
-            soundboardMuted: et,
-            stream: ec,
+            soundboardMuted: ec,
+            stream: er,
         } = e,
-        er = (0, r.bG)([ey.default], () => ey.default.getId()),
-        eu = (0, r.bG)([ej.A], () =>
-            I === ew.lp.USER && null != N ? ej.A.getActivities(N).find(w.A)?.application_id : null,
+        eu = (0, r.bG)([ey.default], () => ey.default.getId()),
+        eA = (0, r.bG)([ej.A], () =>
+            I === ez.lp.USER && null != f ? ej.A.getActivities(f).find(L.A)?.application_id : null,
         ),
-        eh = ei && I === ew.lp.STREAM && null != N && null != er && N !== er,
-        em = (0, ed.V)(N),
-        eA = (0, r.bG)([eg.Ay], () => null != N && eg.Ay.isLocalVideoAutoDisabled(N, (0, W.A)(I)), [N, I]),
-        eI = (0, F.A)({ userId: N, guildId: E.getGuildId() }),
-        ex = (0, K.a)({ displayNameStyles: eI }),
-        eT = (0, eU.Yb)(t),
-        ef = (0, eU.VE)(t),
-        eN = (0, eU.DO)(t),
-        [eS, eb] = i.useState(!1);
-    i.useEffect(() => {
+        eh = ei && I === ez.lp.STREAM && null != f && null != eu && f !== eu,
+        em = (0, ed.V)(f),
+        eI = (0, r.bG)([eg.Ay], () => null != f && eg.Ay.isLocalVideoAutoDisabled(f, (0, z.A)(I)), [f, I]),
+        ex = (0, J.A)({ userId: f, guildId: S.getGuildId() }),
+        eT = (0, F.a)({ displayNameStyles: ex }),
+        ef = (0, eL.Yb)(i),
+        eS = (0, eL.VE)(i),
+        eN = (0, eL.DO)(i),
+        [eb, eC] = t.useState(!1);
+    t.useEffect(() => {
         let e = !1;
         function l() {
-            e !== eE.A.isOpen() && ((e = eE.A.isOpen()) || eb(!1));
+            e !== eE.A.isOpen() && ((e = eE.A.isOpen()) || eC(!1));
         }
         return (eE.A.addChangeListener(l), () => eE.A.removeChangeListener(l));
     }, []);
-    let ev = !Z && I === ew.lp.STREAM && Q && (!ef || _),
-        eC = (function (e) {
-            let { localMuted: l, serverMuted: n, serverDeafened: s, deafened: i, muted: t, soundboardMuted: a } = e;
+    let ev = !q && I === ez.lp.STREAM && Z && (!eS || Y),
+        eR = (function (e) {
+            let { localMuted: l, serverMuted: n, serverDeafened: s, deafened: t, muted: i, soundboardMuted: a } = e;
             return s
                 ? x.HeadphonesDenyIcon
                 : n
                   ? y.MicrophoneDenyIcon
-                  : i
+                  : t
                     ? T.HeadphonesSlashIcon
                     : l
                       ? y.MicrophoneDenyIcon
-                      : t
+                      : i
                         ? g.MicrophoneSlashIcon
                         : a
                           ? j.SoundboardDenyIcon
                           : null;
-        })({ localMuted: _, serverMuted: Y, serverDeafened: X, deafened: G, muted: U, soundboardMuted: et }),
-        eR = (0, M.z)({ value: null != en ? en : 0, config: { ...o.config.stiff, clamp: !0 } }, "animate-always"),
-        eM = [];
+        })({ localMuted: Y, serverMuted: B, serverDeafened: K, deafened: w, muted: U, soundboardMuted: ec }),
+        eM = (0, C.z)({ value: null != es ? es : 0, config: { ...o.config.stiff, clamp: !0 } }, "animate-always"),
+        eO = [];
     (c &&
-        I === ew.lp.STREAM &&
-        (eM.push((0, s.jsx)(ep.A, { streamKey: A }, "stream-drawing")),
-        null != ec && eM.push((0, s.jsx)(eZ, { stream: ec, hideWhenInactive: !1, idle: l }, "pass-the-controller")),
-        eM.push((0, s.jsx)(q.A, { streamId: es, paused: el }, "zoom-controls"))),
+        I === ez.lp.STREAM &&
+        (eO.push((0, s.jsx)(ep.A, { streamKey: m }, "stream-drawing")),
+        null != er && eO.push((0, s.jsx)(e$, { stream: er, hideWhenInactive: !1, idle: l }, "pass-the-controller")),
+        eO.push((0, s.jsx)($.A, { streamId: et, paused: en }, "zoom-controls"))),
         c
-            ? ee === H.N.CALL_TILE &&
-              (eM.push(
-                  (0, s.jsx)(eK, { channelId: E.id, participantId: A, hideWhenInactive: !1, idle: l }, "stay-on-top"),
+            ? el === W.N.CALL_TILE &&
+              (eO.push(
+                  (0, s.jsx)(eZ, { channelId: S.id, participantId: m, hideWhenInactive: !1, idle: l }, "stay-on-top"),
               ),
-              eM.push(
+              eO.push(
                   (0, s.jsx)(
-                      eF,
+                      eP.A,
                       {
                           onClick: () => {
-                              ((0, J.XJ)(z.A.CALL_TILE_POPOUT, J.OP.POPOUT_RETURN), ea.close((0, B.A)(E.id, A)));
+                              ((0, X.XJ)(_.A.CALL_TILE_POPOUT, X.OP.POPOUT_RETURN), ea.close((0, H.A)(S.id, m)));
                           },
-                          tooltipText: eH.intl.string(eH.t["7Dwcnj"]),
+                          tooltipText: eX.intl.string(eX.t["7Dwcnj"]),
                           icon: d.WindowReturnIcon,
                           hideWhenInactive: !1,
                           idle: l,
@@ -581,155 +565,158 @@ let e$ = i.memo((e) => {
                   ),
               ))
             : (eN ||
-                  I !== ew.lp.USER ||
-                  null == N ||
-                  N === er ||
+                  I !== ez.lp.USER ||
+                  null == f ||
+                  f === eu ||
                   null == em ||
-                  eM.push(
+                  eO.push(
                       (0, s.jsx)(
                           ek.M,
-                          { userId: N, channel: E, applicationId: em, hideWhenInactive: !eS, idle: l },
+                          { userId: f, channel: S, applicationId: em, hideWhenInactive: !eb, idle: l },
                           "gift",
                       ),
                   ),
-              I === ew.lp.STREAM &&
-                  null != ec &&
-                  eM.push((0, s.jsx)(eZ, { stream: ec, hideWhenInactive: !eS, idle: l }, "pass-the-controller")),
-              eM.push(
+              I === ez.lp.STREAM &&
+                  null != er &&
+                  eO.push((0, s.jsx)(e$, { stream: er, hideWhenInactive: !eb, idle: l }, "pass-the-controller")),
+              eO.push(
                   (0, s.jsx)(
-                      eF,
+                      eP.A,
                       {
                           onClick: function (e) {
-                              (e.stopPropagation(), eb(!0), v(e, !0, ew.GK.THREE_DOT));
+                              (e.stopPropagation(), eC(!0), G(e, !0, ez.GK.THREE_DOT));
                           },
-                          tooltipText: eH.intl.string(eH.t["+1H47t"]),
-                          icon: O.MoreHorizontalIcon,
-                          hideWhenInactive: !eS,
+                          tooltipText: eX.intl.string(eX.t["+1H47t"]),
+                          icon: v.MoreHorizontalIcon,
+                          hideWhenInactive: !eb,
                           idle: l,
                       },
                       "options",
                   ),
               ),
               ev &&
-                  eM.push(
+                  eO.push(
                       (0, s.jsx)(
-                          eF,
+                          eP.A,
                           {
-                              onClick: $,
-                              tooltipText: _ ? eH.intl.string(eH.t.YqAjXy) : eH.intl.string(eH.t.w4m945),
-                              icon: _ ? V.VoiceXIcon : D.VoiceNormalIcon,
-                              hideWhenInactive: !_ && !eS,
+                              pressed: Y,
+                              onClick: ee,
+                              "aria-label": eX.intl.string(eX.t.w4m945),
+                              tooltipText: Y ? eX.intl.string(eX.t.YqAjXy) : eX.intl.string(eX.t.w4m945),
+                              icon: R.VoiceNormalIcon,
+                              selectedIcon: M.VoiceXIcon,
+                              hideWhenInactive: !Y && !eb,
                               idle: l,
                           },
                           "mute",
                       ),
                   )));
-    let eO = [];
-    (null != eC &&
-        I === ew.lp.USER &&
-        eO.push((0, s.jsx)(eC, { className: eX.gr, size: "xs", color: "currentColor" }, "sound-icon")),
-        h &&
-            eO.push(
+    let eV = [];
+    (null != eR &&
+        I === ez.lp.USER &&
+        eV.push((0, s.jsx)(eR, { className: eQ.gr, size: "xs", color: "currentColor" }, "sound-icon")),
+        A &&
+            eV.push(
                 (0, s.jsx)(
                     "div",
                     {
-                        className: eX.Z5,
-                        children: (0, s.jsx)(k.DenyIcon, {
+                        className: eQ.Z5,
+                        children: (0, s.jsx)(O.DenyIcon, {
                             size: "lg",
-                            className: eX.Q6,
+                            className: eQ.Q6,
                             color: u.A.unsafe_rawColors.RED_400.css,
                         }),
                     },
                     "blocked-icon",
                 ),
             ),
-        m &&
-            eO.push(
+        h &&
+            eV.push(
                 (0, s.jsx)(
                     "div",
-                    { className: eX.PP, children: (0, s.jsx)(P.EyeSlashIcon, { size: "lg", className: eX.Q6 }) },
+                    { className: eQ.PP, children: (0, s.jsx)(V.EyeSlashIcon, { size: "lg", className: eQ.Q6 }) },
                     "ignored-icon",
                 ),
             ),
-        l || eO.push((0, s.jsx)(eQ, { participantType: I, platform: S, className: eX.gr }, "title-icon")),
+        l || eV.push((0, s.jsx)(eK, { participantType: I, platform: E, className: eQ.gr }, "title-icon")),
         null == n ||
             "" === n ||
             l ||
-            eO.push((0, s.jsx)("span", { className: a()(eX.Wk, ex), children: n }, "title-text")),
-        b &&
-            eO.push(
+            eV.push((0, s.jsx)("span", { className: a()(eQ.Wk, eT), children: n }, "title-text")),
+        k &&
+            eV.push(
                 (0, s.jsx)(
-                    f.m,
+                    D.m,
                     {
-                        text: eH.intl.string(eH.t.ZEem6O),
-                        children: (0, s.jsx)(L.ShieldLockIcon, {
-                            className: eX.vW,
+                        text: eX.intl.string(eX.t.ZEem6O),
+                        children: (0, s.jsx)(P.ShieldLockIcon, {
+                            className: eQ.vW,
                             size: "xs",
                             color: u.A.colors.TEXT_STRONG,
-                            "aria-label": eH.intl.string(eH.t.mR9cf3),
+                            "aria-label": eX.intl.string(eX.t.mR9cf3),
                         }),
                     },
                     "secure-frames-icon",
                 ),
             ));
-    let eV = em ?? eu,
-        eD =
-            (c && ee !== H.N.CALL_TILE) || l || eN || I !== ew.lp.USER || null == N || null == eV
+    let eD = em ?? eA,
+        eG =
+            (c && el !== W.N.CALL_TILE) || l || eN || I !== ez.lp.USER || null == f || null == eD
                 ? null
-                : (0, s.jsx)(ek.X, { applicationId: eV, hideApplicationName: ef });
+                : (0, s.jsx)(ek.X, { applicationId: eD, hideApplicationName: eS });
     return (0, s.jsxs)("div", {
-        className: a()(eX.MU, { [eX.oE]: ef, [eX.Ol]: c }),
+        className: a()(eQ.MU, { [eQ.oE]: eS, [eQ.Ol]: c }),
         children: [
             (0, s.jsx)("div", {
-                className: a()(eX.Ik, { [eX.EX]: t < 195 }),
+                className: a()(eQ.Ik, { [eQ.EX]: i < 195 }),
                 children:
-                    eA || p === e_.bb8.AUTO_PROBING
+                    eI || p === ew.bb8.AUTO_PROBING
                         ? l
                             ? (0, s.jsx)("div", {
-                                  className: eX.h5,
-                                  children: (0, s.jsx)(C.VideoSlashIcon, { size: "md", color: "currentColor" }),
+                                  className: eQ.h5,
+                                  children: (0, s.jsx)(N.VideoSlashIcon, { size: "md", color: "currentColor" }),
                               })
                             : (0, s.jsxs)("div", {
-                                  className: a()(eX.ns, eX.WP),
+                                  className: a()(eQ.ns, eQ.WP),
                                   children: [
                                       (0, s.jsx)("div", {
-                                          className: eX.h5,
-                                          children: (0, s.jsx)(C.VideoSlashIcon, { size: "md", color: "currentColor" }),
+                                          className: eQ.h5,
+                                          children: (0, s.jsx)(N.VideoSlashIcon, { size: "md", color: "currentColor" }),
                                       }),
-                                      (0, s.jsx)(R.E, {
+                                      (0, s.jsx)(b.E, {
                                           variant: "body-sm/normal",
-                                          className: eX.Wk,
-                                          children: eH.intl.string(eH.t.m2Hyj0),
+                                          className: eQ.Wk,
+                                          children: eX.intl.string((0, Q.dU)(eX.t.m2Hyj0, eB.default.u5hfnz)),
                                       }),
                                   ],
                               })
                         : null,
             }),
-            !eT &&
+            !ef &&
                 (0, s.jsxs)("div", {
-                    className: a()(eX.Qp, { [eX.EX]: t < 195 }),
+                    className: a()(eQ.Qp, { [eQ.EX]: i < 195 }),
                     children: [
                         (0, s.jsxs)("div", {
-                            className: eX.qV,
+                            className: eQ.qV,
                             children: [
-                                eO.length > 0 &&
-                                    (0, s.jsx)(R.E, {
-                                        className: eX.ac,
+                                eV.length > 0 &&
+                                    (0, s.jsx)(b.E, {
+                                        className: eQ.ac,
                                         color: "none",
-                                        variant: ef ? "body-sm/normal" : "body-md/normal",
-                                        children: eO,
+                                        variant: eS ? "body-sm/normal" : "body-md/normal",
+                                        children: eV,
                                     }),
-                                eh && null != N && !ef
-                                    ? (0, s.jsx)(eo.A, { streamerId: N, guildId: E.getGuildId(), idle: l })
+                                eh && null != f && !eS
+                                    ? (0, s.jsx)(eo.A, { streamerId: f, guildId: S.getGuildId(), idle: l })
                                     : null,
-                                eD,
+                                eG,
                             ],
                         }),
-                        eM.length > 0
+                        eO.length > 0
                             ? (0, s.jsx)(o.animated.div, {
-                                  className: a()(eX._v, { [eX.N7]: l }),
-                                  style: { marginBottom: eR.value },
-                                  children: eM,
+                                  className: a()(eQ._v, { [eQ.N7]: l }),
+                                  style: { marginBottom: eM.value },
+                                  children: eO,
                               })
                             : null,
                     ],
@@ -737,6 +724,6 @@ let e$ = i.memo((e) => {
         ],
     });
 });
-e$.displayName = "CallTileOverlay";
-let eq = Z.$;
-n.d(l, {}, { Ay: eJ, Yl: eq });
+eq.displayName = "CallTileOverlay";
+let e0 = /^(221552|614256)$/.test(n.j) ? K.$ : null;
+n.d(l, {}, { Ay: eF, Yl: e0 });

@@ -1,9 +1,9 @@
 var l = n(477900),
     s = n(582128),
     a = n(91871),
-    i = n.n(a),
-    r = n(164636),
-    o = n(189213),
+    r = n.n(a),
+    i = n(164636),
+    o = n(404938),
     u = n(97808),
     d = n(778712),
     c = n(123292),
@@ -17,7 +17,7 @@ var v = n(696451),
     f = n(287809),
     C = n(569944),
     k = n(721228),
-    j = n(792996),
+    j = n(146587),
     I = n(559357);
 n.d(
     t,
@@ -26,7 +26,7 @@ n.d(
         default: function (e) {
             let { transitionState: t, onClose: n, guildId: a, welcomeMessage: p, onSave: L } = e,
                 [S, y] = s.useState({ ...p }),
-                E = (0, r.bG)([b.A], () => b.A.getGuild(a)),
+                E = (0, i.bG)([b.A], () => b.A.getGuild(a)),
                 H = s.useCallback(
                     (e) => {
                         let t = {};
@@ -37,7 +37,7 @@ n.d(
                                     if ((null != l && (t[n.userId] = l), null == E || null == l || !(0, C.c)(E, l)))
                                         return !1;
                                     let s = `${n.nick ?? ""} ${l?.username}`;
-                                    return i()(e.toLowerCase(), s.toLowerCase());
+                                    return r()(e.toLowerCase(), s.toLowerCase());
                                 })
                                 .map((e) => ({
                                     id: e.userId,
@@ -146,6 +146,7 @@ n.d(
                                 ? (0, l.jsx)(m.E, {
                                       variant: "body-xs/normal",
                                       color: "text-feedback-critical",
+                                      role: "alert",
                                       children: M,
                                   })
                                 : null,

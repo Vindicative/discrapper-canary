@@ -1,10 +1,13 @@
-var i = a(582128);
-a.d(
+var n = i(582128);
+function a(e) {
+    return "saved" === e.status && null != e.videoURL;
+}
+i.d(
     t,
     {},
     {
-        A: function (e) {
-            return i.useMemo(
+        Ay: function (e) {
+            return n.useMemo(
                 () =>
                     e.clips.map((e) => {
                         switch (e.status) {
@@ -19,7 +22,6 @@ a.d(
                                     spritesheetVttURL: e.spritesheetVttURL,
                                     clipEventsTimeline: e.clipEventsTimeline,
                                     title: e.title,
-                                    tags: e.tags,
                                 };
                             case "pending":
                                 return {
@@ -27,8 +29,8 @@ a.d(
                                     key: e.id,
                                     gameId: e.gameId,
                                     thumbnail: e.thumbnail,
+                                    videoURL: e.previewVideoURL,
                                     title: e.title,
-                                    tags: e.tags,
                                 };
                             case "uploading":
                                 return { status: "uploading", key: e.id, gameId: e.gameId, thumbnail: e.thumbnail };
@@ -37,8 +39,20 @@ a.d(
                 [e.clips],
             );
         },
-        K: function (e) {
-            return "saved" === e.status && null != e.videoURL;
+        Kg: a,
+        s: function (e) {
+            return a(e)
+                ? e
+                : "pending" !== e.status || null == e.videoURL
+                  ? null
+                  : {
+                        status: "saved",
+                        key: e.key,
+                        gameId: e.gameId,
+                        videoURL: e.videoURL,
+                        thumbnailURL: e.thumbnail,
+                        title: e.title,
+                    };
         },
     },
 );

@@ -8,24 +8,24 @@ var s = i(477900),
     d = i(778712),
     o = i(97808),
     m = i(834730),
-    u = i(821609),
+    u = i(43990),
     p = i(534890),
     g = i(289873),
-    A = i(7724),
-    h = i(772707),
+    h = i(7724),
+    A = i(617020),
     R = i(308528),
-    x = i(854627),
-    f = i(830543),
+    f = i(854627),
+    x = i(830543),
     C = i(975571),
     b = i(427262),
     E = i(326084),
     v = i(851746),
     j = i(652215),
-    k = i(792996),
+    k = i(146587),
     N = i(37576);
 function _(t) {
     let { recipient: e, status: i, onClose: n } = t,
-        { avatarSrc: r, eventHandlers: l } = (0, x.A)({ userId: e?.id, size: d._3.SIZE_56 }),
+        { avatarSrc: r, eventHandlers: l } = (0, f.A)({ userId: e?.id, size: d._3.SIZE_56 }),
         c = b.Ay.getName(e),
         g = i === E.o.FAIL;
     return (0, s.jsxs)("div", {
@@ -57,7 +57,9 @@ function _(t) {
                 icon: p.ChatIcon,
                 onClick: () => {
                     var t;
-                    return ((t = e.id), void ((0, f.default)(), R.A.openPrivateChannel({ recipientIds: t }), n()));
+                    return (
+                        (t = e.id), void ((0, x.default)(), R.default.openPrivateChannel({ recipientIds: t }), n())
+                    );
                 },
             }),
         ],
@@ -76,13 +78,13 @@ function y(t) {
         { reducedMotion: u } = n.useContext(c.C);
     return null === m
         ? (0, s.jsx)(g.y, {})
-        : (0, s.jsx)(h.k, {
+        : (0, s.jsx)(A.k, {
               graphic: u.enabled
                   ? {
                         src: "https://cdn.discordapp.com/assets/content/7d3bb543f57192ba573ca7c515ef59c9cf5c285538f43508ccd8e10637ccd902.svg",
                         type: "image",
                     }
-                  : { rive: A.l, type: "rive" },
+                  : { rive: h.l, type: "rive" },
               gradientColor: "nitro-pink",
               title:
                   0 === i.filter((t) => t.status === E.o.SUCCESS).length

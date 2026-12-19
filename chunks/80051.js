@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(847374),
     o = n(177953),
     d = n(367513),
-    c = n(693409),
-    u = n(792996),
+    u = n(693409),
+    c = n(146587),
     _ = n(730393);
 function E(e) {
     let { className: t, isVertical: n } = e;
@@ -22,7 +22,7 @@ function E(e) {
         ],
     });
 }
-function A(e) {
+function f(e) {
     let { className: t, isVertical: n } = e;
     return (0, i.jsxs)("div", {
         className: _.zc,
@@ -42,22 +42,22 @@ n.d(
     {
         A: function (e) {
             let { channelId: t, className: n, isParticipantsOpen: a, isVertical: l = !1, hideTooltip: o = !1 } = e,
-                f = r.useCallback(
+                A = r.useCallback(
                     (e) => {
                         let { className: t } = e;
                         return a
-                            ? (0, i.jsx)(A, { className: t, isVertical: l })
+                            ? (0, i.jsx)(f, { className: t, isVertical: l })
                             : (0, i.jsx)(E, { className: t, isVertical: l });
                     },
                     [a, l],
                 );
-            return (0, i.jsx)(c.A, {
-                label: a ? u.intl.string(u.t.QJMRUB) : u.intl.string(u.t.vZiwmG),
+            return (0, i.jsx)(u.A, {
+                label: a ? c.intl.string(c.t.QJMRUB) : c.intl.string(c.t.vZiwmG),
                 className: s()(_.N9, n),
                 onClick: function (e) {
                     (e.stopPropagation(), d.A.toggleParticipants(t, !a));
                 },
-                iconComponent: f,
+                iconComponent: A,
                 shouldShowTooltip: !o,
             });
         },

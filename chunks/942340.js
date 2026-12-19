@@ -5,11 +5,11 @@ var l = n(582128),
     a = n(964486),
     s = n(558740),
     u = n(708146),
-    c = n(648335),
-    o = n(908166),
+    o = n(648335),
+    c = n(908166),
     d = n(818348);
-let h = { fontSize: "16px", lineHeight: "20px", fontWeight: "500" },
-    p = { spacingUnit: "3px", fontSizeSm: "13px" };
+let p = { fontSize: "16px", lineHeight: "20px", fontWeight: "500" },
+    h = { spacingUnit: "3px", fontSizeSm: "13px" };
 function f() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
         t = (0, r.r)(i.A.colors.MODAL_BACKGROUND),
@@ -17,8 +17,8 @@ function f() {
         a = (0, r.r)(i.A.colors.INPUT_BACKGROUND_DEFAULT),
         s = (0, r.r)(i.A.colors.INPUT_BORDER_DEFAULT),
         u = e.theme ?? "flat",
-        c = e.colorText ?? n.hex(),
-        o = e.colorBackground ?? t.hex(),
+        o = e.colorText ?? n.hex(),
+        c = e.colorBackground ?? t.hex(),
         d = e.inputBackgroundColor ?? a.hex(),
         f = s.hex(),
         m = e.tabBackgroundColor ?? a.hex(),
@@ -28,23 +28,23 @@ function f() {
         elementsAppearance: l.useMemo(
             () => ({
                 theme: u,
-                variables: { colorText: c, colorBackground: o, ...(y ? p : {}) },
+                variables: { colorText: o, colorBackground: c, ...(y ? h : {}) },
                 rules: {
-                    ".Label": { ...h, color: c, marginBottom: "8px" },
+                    ".Label": { ...p, color: o, marginBottom: "8px" },
                     ".Input": { backgroundColor: d, borderColor: f, borderWidth: "1px", borderStyle: "solid" },
-                    ".Error": { ...h },
+                    ".Error": { ...p },
                     ".CheckboxInput": { border: `1px solid ${f}` },
                     ".Tab": { backgroundColor: m },
                     ...(null != C ? { ".Tab--selected": { backgroundColor: C } } : {}),
-                    ".AccordionItem": { backgroundColor: o, borderColor: f },
+                    ".AccordionItem": { backgroundColor: c, borderColor: f },
                 },
             }),
-            [u, c, o, d, f, m, C, y],
+            [u, o, c, d, f, m, C, y],
         ),
         elementsAppearanceOptions: {
             theme: u,
-            colorText: c,
-            colorBackground: o,
+            colorText: o,
+            colorBackground: c,
             inputBackgroundColor: d,
             tabBackgroundColor: m,
         },
@@ -58,14 +58,14 @@ n.d(
         p: function (e) {
             let { onSetupError: t, elementsAppearanceOptions: n = {} } = e,
                 [r, i] = l.useState(void 0),
-                [h, p] = l.useState(null),
+                [p, h] = l.useState(null),
                 [m, C] = l.useState(!0),
-                [y, _] = l.useState([]),
-                { createSetupIntentDeduped: E } = (0, o.x)(),
+                [y, E] = l.useState([]),
+                { createSetupIntentDeduped: _ } = (0, c.x)(),
                 [g, S] = l.useState([]),
                 { customPaymentMethods: I, customPaymentMethodIdsToSourceTypes: A } = l.useMemo(
                     () => ({
-                        customPaymentMethods: (0, c.Dd)(y),
+                        customPaymentMethods: (0, o.Dd)(y),
                         customPaymentMethodIdsToSourceTypes: y.reduce(
                             (e, t) => ((e[t.custom_payment_method_id] = t.payment_source_type), e),
                             {},
@@ -73,16 +73,16 @@ n.d(
                     }),
                     [y],
                 ),
-                P = l.useCallback(async () => {
+                x = l.useCallback(async () => {
                     try {
                         let e,
                             t,
-                            { client_secret: n, custom_payment_methods: l, payment_method_order: r } = await E();
+                            { client_secret: n, custom_payment_methods: l, payment_method_order: r } = await _();
                         if (!Array.isArray(l)) {
                             let e = Error("Setup intent response is missing custom_payment_methods");
                             throw ((e.name = "MalformedSetupIntentResponse"), e);
                         }
-                        (_(l),
+                        (E(l),
                             i(n),
                             S(
                                 null != r && Array.isArray(r)
@@ -93,14 +93,14 @@ n.d(
                                       e),
                             ));
                     } catch (e) {
-                        (p(e), null != t && t(e), u.r.report({ site: "payment_element_setup" }, e));
+                        (h(e), null != t && t(e), u.r.report({ site: "payment_element_setup" }, e));
                     }
                     C(!1);
-                }, [t, E]);
+                }, [t, _]);
             (0, a.Ay)(() => {
-                P();
+                x();
             });
-            let { elementsAppearance: x, elementsAppearanceOptions: v } = f(n),
+            let { elementsAppearance: P, elementsAppearanceOptions: v } = f(n),
                 R = (0, s.PU)(),
                 T = l.useMemo(
                     () =>
@@ -108,23 +108,23 @@ n.d(
                             ? null
                             : {
                                   clientSecret: r,
-                                  appearance: x,
+                                  appearance: P,
                                   locale: R,
                                   customPaymentMethods: I,
                                   paymentMethodCreation: "manual",
                               },
-                    [x, R, r, I, m],
+                    [P, R, r, I, m],
                 ),
-                M = {
-                    setupError: h,
+                b = {
+                    setupError: p,
                     customPaymentMethods: I,
                     customPaymentMethodIdsToSourceTypes: A,
                     paymentMethodOrder: g,
                     elementsAppearanceOptions: v,
                 };
             return null == r || null == T || m
-                ? { ...M, isLoading: !0, elementsOptions: T, setupIntentSecret: r }
-                : { ...M, isLoading: !1, elementsOptions: T, setupIntentSecret: r };
+                ? { ...b, isLoading: !0, elementsOptions: T, setupIntentSecret: r }
+                : { ...b, isLoading: !1, elementsOptions: T, setupIntentSecret: r };
         },
     },
 );

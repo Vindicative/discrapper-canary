@@ -3,7 +3,7 @@ n(582128);
 var r = n(192308),
     a = n(834730),
     s = n(625075),
-    l = n(792996);
+    l = n(146587);
 n.d(
     t,
     {},
@@ -27,7 +27,7 @@ n.d(
                 });
             function e() {
                 (0, r.mM)(async () => {
-                    let { default: e } = await Promise.all([n.e(78987), n.e(825280)]).then(n.bind(n, 987482));
+                    let { default: e } = await Promise.all([n.e(133780), n.e(825280)]).then(n.bind(n, 987482));
                     return (t) => (0, i.jsx)(e, { source: "Screenshare Unavailable", ...t });
                 });
             }

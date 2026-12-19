@@ -5,10 +5,10 @@ var l,
     i = n.n(a),
     o = n(939249),
     u = n(534514),
-    c = n(821609),
-    d = n(692651),
+    c = n(43990),
+    d = n(915032),
     m = 221552 == n.j ? (((l = {}).FILL = "fill"), (l.CAROUSEL = "carousel"), l) : null;
-let h = { fill: d.GS, carousel: d.Dk };
+let g = { fill: d.GS, carousel: d.Dk };
 n.d(
     t,
     {},
@@ -20,35 +20,35 @@ n.d(
                     title: l,
                     ctaText: a,
                     "aria-label": m,
-                    onButtonClick: g,
-                    onBlockClick: E,
-                    badge: f,
+                    onButtonClick: h,
+                    onBlockClick: f,
+                    badge: E,
                     innerRef: p,
                     listItemProps: x,
                 } = e,
-                C = s.useId(),
-                v = s.useCallback(
+                v = s.useId(),
+                A = s.useCallback(
                     (e) => {
-                        (e.stopPropagation(), g());
+                        (e.stopPropagation(), h());
                     },
-                    [g],
+                    [h],
                 );
             return (0, r.jsxs)(o.D, {
                 ...x,
-                className: i()(d.iC, h[t]),
+                className: i()(d.iC, g[t]),
                 innerRef: p,
                 style: null != n ? { backgroundImage: `url(${n})` } : void 0,
                 "aria-label": m ?? a,
-                "aria-describedby": null != l ? C : void 0,
-                onClick: E,
+                "aria-describedby": null != l ? v : void 0,
+                onClick: f,
                 children: [
-                    (0, r.jsx)("div", { className: d.LI, children: f }),
+                    (0, r.jsx)("div", { className: d.LI, children: E }),
                     (0, r.jsx)("div", {
                         className: d.P4,
                         children:
                             null != l &&
                             (0, r.jsx)(u.D, {
-                                id: C,
+                                id: v,
                                 lineClamp: 4,
                                 className: l.className,
                                 color: "text-overlay-light",
@@ -62,14 +62,14 @@ n.d(
                         text: a,
                         tabIndex: -1,
                         "aria-hidden": !0,
-                        onClick: v,
+                        onClick: A,
                     }),
                 ],
             });
         },
         R3: (e) => {
             let { layout: t = "fill" } = e;
-            return (0, r.jsx)("div", { className: i()(d.qV, h[t]), children: (0, r.jsx)("div", { className: d.xA }) });
+            return (0, r.jsx)("div", { className: i()(d.qV, g[t]), children: (0, r.jsx)("div", { className: d.xA }) });
         },
         uf: m,
     },

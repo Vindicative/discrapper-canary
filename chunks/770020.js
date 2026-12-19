@@ -8,18 +8,21 @@ var l = n(477900),
     c = n(854354),
     d = n(677959),
     m = n(682689),
-    p = n(511484),
-    h = n(387278),
-    C = n(814576),
-    f = n(813267),
-    E = n(773669),
-    S = n(97352),
-    g = n(448645),
-    I = n(580630),
-    y = n(682901),
-    A = n(792996),
-    P = n(379912),
-    v = n(182428);
+    p = n(143133),
+    h = n(767803),
+    f = n(511484),
+    C = n(387278),
+    g = n(814576),
+    E = n(813267),
+    S = n(773669),
+    I = n(97352),
+    y = n(927578),
+    A = n(580630),
+    v = n(682901),
+    P = n(146587),
+    x = n(998058),
+    _ = n(549462),
+    T = n(182428);
 n.d(
     t,
     {},
@@ -29,219 +32,221 @@ n.d(
                     selectedPlanId: t,
                     priceOptions: n,
                     planOptions: r,
-                    subscriptionPeriodEnd: x,
-                    showPlanStatusSubText: _,
-                    disabled: T = !1,
-                    isInPlanSelectStep: b,
-                    headingSubText: N,
-                    planPricesLoading: j = !1,
+                    subscriptionPeriodEnd: b,
+                    showPlanStatusSubText: N,
+                    disabled: j = !1,
+                    isInPlanSelectStep: R,
+                    headingSubText: O,
+                    planPricesLoading: M = !1,
                 } = e,
                 {
-                    selectedPlan: R,
-                    selectedPlanPrice: O,
-                    isPrepaid: M,
-                    isPlansEligibleForDiscount: L,
-                    shouldShowHRKEuroWarning: k,
-                    shouldShowTotalInSubscriptionFlow: w,
-                    shouldShowTrialOrDiscountLayout: D,
-                    userTrialOffer: U,
-                    trialPeriodCopy: G,
-                    isEligibleForTrial: F,
-                    isEligibleForBOGOPromotion: B,
-                    premiumSubscriptionPlan: H,
-                    thePriceOptions: W,
-                    skuId: V,
-                } = (0, C.RO)({
+                    selectedPlan: L,
+                    selectedPlanPrice: k,
+                    isPrepaid: w,
+                    isPlansEligibleForDiscount: D,
+                    shouldShowHRKEuroWarning: U,
+                    shouldShowTotalInSubscriptionFlow: G,
+                    shouldShowTrialOrDiscountLayout: F,
+                    userTrialOffer: B,
+                    trialPeriodCopy: H,
+                    isEligibleForTrial: W,
+                    isEligibleForBOGOPromotion: V,
+                    hasGiftExpirationContext: Y,
+                    premiumSubscriptionPlan: K,
+                    thePriceOptions: Z,
+                    skuId: q,
+                } = (0, g.RO)({
                     selectedPlanId: t,
                     priceOptions: n,
                     planOptions: r,
-                    subscriptionPeriodEnd: x,
-                    showTotal: b,
+                    subscriptionPeriodEnd: b,
+                    showTotal: R,
                 }),
-                { shouldShowPremiumSwitchPlanSelectText: Y, premiumSwitchPlanSelectText: K } = i.useMemo(() => {
-                    let e = (0, C.U_)(H, { isEligibleForBOGOPromotion: B });
+                { shouldShowPremiumSwitchPlanSelectText: z, premiumSwitchPlanSelectText: $ } = i.useMemo(() => {
+                    let e = (0, g.U_)(K, { isEligibleForBOGOPromotion: V, hasGiftExpirationContext: Y });
                     return {
                         shouldShowPremiumSwitchPlanSelectText: e,
-                        premiumSwitchPlanSelectText: e ? (0, C.yq)(H, V) : null,
+                        premiumSwitchPlanSelectText: e ? (0, g.yq)(K, q) : null,
                     };
-                }, [H, B, V]),
-                Z = i.useMemo(
-                    () => (b && F ? (0, C.Ct)(U, { subscriptionPeriodEnd: x, trialPeriodCopy: G }) : N),
-                    [b, F, U, x, G, N],
+                }, [K, V, Y, q]),
+                Q = i.useMemo(
+                    () => (R && W ? (0, g.Ct)(B, { subscriptionPeriodEnd: b, trialPeriodCopy: H }) : O),
+                    [R, W, B, b, H, O],
                 ),
-                q = i.useMemo(() => (r.length > 0 ? y.hd[r[0]].premiumType : void 0), [r]),
-                { setSelectedPlanId: z } = (0, m.t4)((e) => ({ setSelectedPlanId: e.setSelectedPlanId })),
-                $ = i.useCallback(
+                J = i.useMemo(() => (r.length > 0 ? v.hd[r[0]].premiumType : void 0), [r]),
+                { setSelectedPlanId: X } = (0, m.t4)((e) => ({ setSelectedPlanId: e.setSelectedPlanId })),
+                ee = i.useCallback(
                     (e) => {
-                        z(e.value);
+                        X(e.value);
                     },
-                    [z],
+                    [X],
                 ),
-                Q = (function (e, t) {
+                et = (function (e, t) {
                     let {
                             disabled: n,
                             planPricesLoading: l,
                             isEligibleForDiscount: r,
                             priceOptions: u,
                             isEligibleForTrial: d,
-                            isEligibleForBOGOPromotion: v,
-                            showPlanStatusSubText: x,
-                            isInPlanSelectStep: _,
+                            isEligibleForBOGOPromotion: T,
+                            showPlanStatusSubText: b,
+                            isInPlanSelectStep: N,
                         } = t,
                         {
-                            currentPremiumSubscriptionForCheckout: T,
-                            isGift: b,
-                            discountInfo: N,
+                            currentPremiumSubscriptionForCheckout: j,
+                            isGift: R,
+                            discountInfo: O,
                         } = (0, m.t4)((e) => ({
                             currentPremiumSubscriptionForCheckout: e.isGift ? null : e.activeSubscription,
                             isGift: e.isGift,
                             discountInfo: e.premiumDiscountInfo,
                         })),
-                        j = (0, o.bG)([E.default], () => E.default.locale),
-                        { discountOffer: R, discountAmountOff: O, applicablePlan: M } = N;
+                        M = (0, o.bG)([S.default], () => S.default.locale),
+                        L = (0, h.A)(j),
+                        { discountOffer: k, discountAmountOff: w, applicablePlan: D } = O;
                     return i.useMemo(
                         () =>
                             e.map((e) => {
                                 let t,
                                     i,
                                     o,
-                                    { isCurrentPlan: m, disabled: E } = (0, C.cD)(T, e),
-                                    N = S.A.get(e);
-                                a()(null != N, "Missing subscriptionPlan");
-                                let L = (0, g.L_)({ planId: e, isGift: b, priceOptions: u, subscriptionPlan: N }),
-                                    k = null != L && null == R,
-                                    w = (0, g.y8)(e, !1, b, u),
-                                    D = (0, f.gS)(T, N, {
-                                        userLocale: j,
-                                        isEligibleForBOGOPromotion: v,
-                                        shouldShowSavingsPercent: k,
-                                        isGift: b,
+                                    { isCurrentPlan: m, disabled: h } = (0, g.cD)(j, e, L),
+                                    S = I.A.get(e);
+                                a()(null != S, "Missing subscriptionPlan");
+                                let O = (0, y.L_)({ planId: e, isGift: R, priceOptions: u, subscriptionPlan: S }),
+                                    U = null != O && null == k,
+                                    G = (0, y.y8)(e, !1, R, u),
+                                    F = (0, E.gS)(j, S, {
+                                        userLocale: M,
+                                        isEligibleForBOGOPromotion: T,
+                                        shouldShowSavingsPercent: U,
+                                        isGift: R,
                                         planId: e,
-                                        savingsPercent: L,
+                                        savingsPercent: O,
                                         priceOptions: u,
                                         isEligibleForTrial: d,
                                     }),
-                                    U = (0, h.sR)({
-                                        targetSubscriptionPlan: N,
-                                        isGift: b,
-                                        shouldShowSavingsPercent: k,
+                                    B = (0, C.sR)({
+                                        targetSubscriptionPlan: S,
+                                        isGift: R,
+                                        shouldShowSavingsPercent: U,
                                         isEligibleForTrial: d,
                                     }),
-                                    G = (function (e, t) {
+                                    H = (function (e, t) {
                                         let { isEligibleForTrial: n } = t;
                                         return n
-                                            ? A.intl.formatToPlainString(A.t.hXcaLT, {
-                                                  price: (0, I.$g)(0, e.currency, {
+                                            ? P.intl.formatToPlainString(P.t.hXcaLT, {
+                                                  price: (0, A.$g)(0, e.currency, {
                                                       minimumFractionDigits: 0,
                                                       maximumFractionDigits: 0,
                                                   }),
                                               })
-                                            : (0, I.$g)(e.amount, e.currency);
-                                    })(w, { isEligibleForTrial: d }),
-                                    F = G,
-                                    B = r && null != M && e === M ? O : null;
+                                            : (0, A.$g)(e.amount, e.currency);
+                                    })(G, { isEligibleForTrial: d }),
+                                    W = H,
+                                    V = r && null != D && e === D ? w : null;
                                 if (
-                                    (null != R &&
+                                    (null != k &&
                                         !d &&
-                                        ((0, p.p2)(R)
-                                            ? N.interval === y.WT.YEAR
-                                                ? (t = A.intl.format(P.default.ODKoJd, { percent: L ?? "" }))
-                                                : N.interval === y.WT.MONTH &&
-                                                  (null != B &&
-                                                      (F = A.intl.format(A.t.hXcaLT, {
-                                                          price: (0, I.$g)(w.amount - B, w.currency),
+                                        ((0, f.p2)(k)
+                                            ? S.interval === v.WT.YEAR
+                                                ? (t = P.intl.format(x.default.ODKoJd, { percent: O ?? "" }))
+                                                : S.interval === v.WT.MONTH &&
+                                                  (null != V &&
+                                                      (W = P.intl.format(P.t.hXcaLT, {
+                                                          price: (0, A.$g)(G.amount - V, G.currency),
                                                       })),
-                                                  (t = A.intl.format(P.default.JsSin7, {
-                                                      priceRate: (0, I.CE)(G, N.interval, N.intervalCount),
-                                                      intervalCount: R.discount.intervalCount,
+                                                  (t = P.intl.format(x.default.JsSin7, {
+                                                      priceRate: (0, A.CE)(H, S.interval, S.intervalCount),
+                                                      intervalCount: k.discount.intervalCount,
                                                   })))
-                                            : (0, p.hm)(R) &&
-                                              N.interval === y.WT.YEAR &&
-                                              null != B &&
-                                              ((F = A.intl.format(A.t.hXcaLT, {
-                                                  price: (0, I.$g)(w.amount - B, w.currency),
+                                            : (0, f.hm)(k) &&
+                                              S.interval === v.WT.YEAR &&
+                                              null != V &&
+                                              ((W = P.intl.format(P.t.hXcaLT, {
+                                                  price: (0, A.$g)(G.amount - V, G.currency),
                                               })),
-                                              (i = G),
-                                              (t = A.intl.format(A.t.VZ8Tvh, { regularPrice: G })),
-                                              (o = A.intl.formatToPlainString(P.default.nsG1jw, {
-                                                  savingsText: (0, s.l9)(j, parseInt(R.discount.amount) / 100),
+                                              (i = H),
+                                              (t = P.intl.format(P.t.VZ8Tvh, { regularPrice: H })),
+                                              (o = P.intl.formatToPlainString(x.default.nsG1jw, {
+                                                  savingsText: (0, s.l9)(M, parseInt(k.discount.amount) / 100),
                                               })))),
-                                    x &&
-                                        (_ && d
-                                            ? (t = (0, f.O7)(N, w))
+                                    b &&
+                                        (N && d
+                                            ? (t = (0, E.O7)(S, G))
                                             : m
-                                              ? (t = A.intl.string(A.t.ymSxhy))
-                                              : "string" != typeof D || U || (t = D)),
-                                    U && !m)
+                                              ? (t = P.intl.string((0, p.dU)(P.t.ymSxhy, _.default["6LdapR"])))
+                                              : "string" != typeof F || B || (t = F)),
+                                    B && !m)
                                 ) {
-                                    let e = (0, h.Cj)(N, b, u);
+                                    let e = (0, C.Cj)(S, R, u);
                                     null != e && (t = e);
                                 }
-                                let H = (function (e) {
+                                let Y = (function (e) {
                                     let { promoTextOverride: t, overrideBadgeText: n, defaultValue: l } = e;
                                     return t ?? n ?? l;
                                 })({
                                     promoTextOverride: o,
-                                    overrideBadgeText: null != D && "object" == typeof D ? (D.type, D.text) : null,
+                                    overrideBadgeText: null != F && "object" == typeof F ? (F.type, F.text) : null,
                                     defaultValue: (0, c.Nc)({
-                                        subscriptionPlan: N,
-                                        userLocale: j,
-                                        discountOffer: R,
-                                        savingsPercent: L,
-                                        shouldHideSavingsBadge: null != T || null != R || v,
+                                        subscriptionPlan: S,
+                                        userLocale: M,
+                                        discountOffer: k,
+                                        savingsPercent: O,
+                                        shouldHideSavingsBadge: null != j || null != k || T,
                                     }),
                                 });
                                 return {
                                     id: e,
                                     value: e,
-                                    primaryText: (0, c.YR)(N.interval, N.intervalCount, !0),
-                                    subText: l ? A.intl.string(A.t.ZTNur7) : F,
+                                    primaryText: (0, c.YR)(S.interval, S.intervalCount, !0),
+                                    subText: l ? P.intl.string(P.t.ZTNur7) : W,
                                     subTextStrikethrough: l ? null : i,
                                     secondarySubText: l ? null : t,
-                                    badgeText: l ? null : H,
-                                    isDisabled: E || n,
+                                    badgeText: l ? null : Y,
+                                    isDisabled: h || n,
                                 };
                             }),
-                        [l, e, r, u, d, v, x, _, T, O, M, R, b, j, n],
+                        [l, e, r, u, d, T, b, N, j, L, w, D, k, R, M, n],
                     );
                 })(r, {
-                    disabled: T,
-                    planPricesLoading: j,
-                    isEligibleForDiscount: L,
-                    priceOptions: W,
-                    isEligibleForTrial: F,
-                    isEligibleForBOGOPromotion: B,
-                    showPlanStatusSubText: _,
-                    isInPlanSelectStep: b,
+                    disabled: j,
+                    planPricesLoading: M,
+                    isEligibleForDiscount: D,
+                    priceOptions: Z,
+                    isEligibleForTrial: W,
+                    isEligibleForBOGOPromotion: V,
+                    showPlanStatusSubText: N,
+                    isInPlanSelectStep: R,
                 });
-            return null == q
+            return null == J
                 ? null
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
-                          Y &&
+                          z &&
                               (0, l.jsx)(u.E, {
                                   variant: "body-md/medium",
                                   color: "text-subtle",
-                                  className: v.S,
-                                  children: K,
+                                  className: T.S,
+                                  children: $,
                               }),
                           (0, l.jsx)(d.me, {
-                              headingComponent: (0, l.jsx)(d.ec, { size: "sm", color: "text-strong", premiumType: q }),
-                              headingSubText: Z,
-                              planRadioOptions: Q,
-                              value: R?.id ?? "",
-                              onChange: $,
+                              headingComponent: (0, l.jsx)(d.ec, { size: "sm", color: "text-strong", premiumType: J }),
+                              headingSubText: Q,
+                              planRadioOptions: et,
+                              value: L?.id ?? "",
+                              onChange: ee,
                           }),
-                          b
-                              ? (0, C.LR)({
-                                    selectedPlan: R,
-                                    selectedPlanPrice: O,
-                                    isPrepaid: M,
-                                    shouldShowHRKEuroWarning: k,
-                                    shouldShowTrialOrDiscountLayout: D,
-                                    showTotal: b,
-                                    shouldShowTotalInSubscriptionFlow: w,
-                                    previewTotalSectionClassName: v.$,
+                          R
+                              ? (0, g.LR)({
+                                    selectedPlan: L,
+                                    selectedPlanPrice: k,
+                                    isPrepaid: w,
+                                    shouldShowHRKEuroWarning: U,
+                                    shouldShowTrialOrDiscountLayout: F,
+                                    showTotal: R,
+                                    shouldShowTotalInSubscriptionFlow: G,
+                                    previewTotalSectionClassName: T.$,
                                 })
                               : null,
                       ],

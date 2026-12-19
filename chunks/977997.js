@@ -4,12 +4,12 @@ var a = n(435558),
     l = n(855986),
     o = n(73153),
     d = n(809733),
-    c = n(288737),
-    u = n(652215),
+    u = n(288737),
+    c = n(652215),
     _ = n(806931);
 let E = 0,
-    A = 0,
-    f = {},
+    f = 0,
+    A = {},
     h = new Set(),
     I = new Map(),
     p = {},
@@ -21,9 +21,9 @@ function S(e, t) {
     return (null == n && ((n = {}), (e[t] = n)), n);
 }
 function N(e) {
-    let t = f[u.ME] ?? {};
+    let t = A[c.ME] ?? {};
     s().each(t, (t, n) => {
-        t.channelId === e && O(u.ME, n, () => null);
+        t.channelId === e && O(c.ME, n, () => null);
     });
 }
 function C(e) {
@@ -31,7 +31,7 @@ function C(e) {
 }
 function O(e, t, n) {
     var i, r;
-    let a = S(f, e ?? u.ME),
+    let a = S(A, e ?? c.ME),
         s = a[t],
         l = n(s);
     if (s === l) return [!1, l, s];
@@ -40,13 +40,13 @@ function O(e, t, n) {
         (delete a[t],
             null != s.channelId && (delete S(p, s.channelId)[t], delete S(m, s.channelId)[t]),
             null != s.sessionId && delete S(g, t)[s.sessionId],
-            (i = e ?? u.ME),
+            (i = e ?? c.ME),
             (n = C(i)).has(t) && ((n = new Set(n)).delete(t), 0 === n.size ? I.delete(i) : I.set(i, n)));
     }
     if (null != l) {
         if (((a[t] = l), null != l.channelId && ((S(p, l.channelId)[t] = l), l.selfVideo))) {
             let n;
-            ((S(m, l.channelId)[t] = l), (r = e ?? u.ME), (n = C(r)).has(t) || ((n = new Set(n)).add(t), I.set(r, n)));
+            ((S(m, l.channelId)[t] = l), (r = e ?? c.ME), (n = C(r)).has(t) || ((n = new Set(n)).add(t), I.set(r, n)));
         }
         null != l.sessionId && (S(g, t)[l.sessionId] = l);
     }
@@ -71,27 +71,27 @@ function R(e, t) {
                 discoverable: t.discoverable,
                 connectedAt: t.connectedAt,
             };
-            return null != e ? e.merge(n) : new c.A(n);
+            return null != e ? e.merge(n) : new u.A(n);
         }
     });
 }
-function L(e) {
+function y(e) {
     let { guild: t } = e;
-    (s().forEach(f[t.id], (e) => {
+    (s().forEach(A[t.id], (e) => {
         O(t.id, e.userId, () => null);
     }),
-        delete f[t.id]);
+        delete A[t.id]);
 }
-class y extends l.Ay.Store {
+class L extends l.Ay.Store {
     static displayName = "VoiceStateStore";
     getAllVoiceStates() {
-        return f;
-    }
-    getVoiceStateVersion() {
         return A;
     }
+    getVoiceStateVersion() {
+        return f;
+    }
     getVoiceStates(e) {
-        return S(f, e ?? u.ME);
+        return S(A, e ?? c.ME);
     }
     getVoiceStatesForChannel(e) {
         return S(p, e);
@@ -115,6 +115,9 @@ class y extends l.Ay.Store {
     }
     getDiscoverableVoiceStateForUser(e) {
         return Object.values(S(g, e)).find((e) => !1 !== e.discoverable);
+    }
+    getVoiceStatesForUserBySession(e) {
+        return S(g, e);
     }
     getVoiceStateForSession(e, t) {
         return null != t ? S(g, e)?.[t] : null;
@@ -149,19 +152,19 @@ class y extends l.Ay.Store {
         return E;
     }
 }
-let D = new y(o.h, {
+let b = new L(o.h, {
     CONNECTION_OPEN: function (e) {
         let { user: t, sessionId: n } = e,
             a = null != i && i !== t.id;
-        return (a && ((f = {}), (p = {}), (g = {}), (m = {}), I.clear()), (i = t.id), (r = n), a);
+        return (a && ((A = {}), (p = {}), (g = {}), (m = {}), I.clear()), (i = t.id), (r = n), a);
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function () {
-        ((f = {}), (p = {}), (g = {}), (m = {}), I.clear());
+        ((A = {}), (p = {}), (g = {}), (m = {}), I.clear());
     },
     OVERLAY_INITIALIZE: function (e) {
         let { voiceStates: t, user: n, sessionId: a } = e;
-        for (let [e, n] of ((f = {}), (p = {}), (g = {}), (m = {}), Object.entries(t)))
-            for (let [t, i] of Object.entries(n)) O(e, t, () => new c.A(i));
+        for (let [e, n] of ((A = {}), (p = {}), (g = {}), (m = {}), Object.entries(t)))
+            for (let [t, i] of Object.entries(n)) O(e, t, () => new u.A(i));
         ((i = n.id), (r = a));
     },
     VOICE_CHANNEL_SELECT: function (e) {
@@ -174,12 +177,12 @@ let D = new y(o.h, {
         return t.reduce((e, t) => {
             let [n, i, a] = R(t.guildId, t);
             return n
-                ? (t.sessionId === r && null != i && null != a && a.channelId !== i.channelId && (E += 1), A++, !0)
+                ? (t.sessionId === r && null != i && null != a && a.channelId !== i.channelId && (E += 1), f++, !0)
                 : e;
         }, !1);
     },
-    GUILD_DELETE: L,
-    GUILD_CREATE: L,
+    GUILD_DELETE: y,
+    GUILD_CREATE: y,
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
         N(t.id);
@@ -195,11 +198,11 @@ let D = new y(o.h, {
             t = t || i;
         }
         for (let n of e.removedVoiceStateUsers) (O(e.guildId, n, () => null), (t = !0));
-        return (t && A++, t);
+        return (t && f++, t);
     },
     RTC_CONNECTION_PLATFORM: function (e) {
         let { userId: t, channelId: n, platform: i } = e;
         T[`${t}:${n}`] = i;
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

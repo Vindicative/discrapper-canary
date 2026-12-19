@@ -6,14 +6,14 @@ var i = n(435558),
     l = n(506774),
     o = n(73153),
     d = n(319317),
-    c = n(674378),
-    u = n(46653),
+    u = n(674378),
+    c = n(46653),
     _ = n(652215);
 let E = "LibraryApplicationStore";
-function A() {
+function f() {
     return l.w.get(E) ?? {};
 }
-let f = !1,
+let A = !1,
     h = {},
     I = {},
     p = new Set(),
@@ -21,34 +21,34 @@ let f = !1,
     g = {},
     T = !1;
 function S() {
-    l.w.set(E, { ...A(), activeLaunchOptionIds: g });
+    l.w.set(E, { ...f(), activeLaunchOptionIds: g });
 }
 function N() {
-    l.w.set(E, { ...A(), activeLibraryApplicationBranchIds: m });
+    l.w.set(E, { ...f(), activeLibraryApplicationBranchIds: m });
 }
 function C(e) {
     for (let t of e) {
         let e = d.A.createFromServer(t);
-        h[(0, c.gW)(e.id, e.branchId)] = e;
+        h[(0, u.gW)(e.id, e.branchId)] = e;
     }
 }
 function O(e) {
     let { libraryApplication: t } = e,
         n = d.A.createFromServer(t),
-        i = (0, c.gW)(n.id, n.branchId);
+        i = (0, u.gW)(n.id, n.branchId);
     ((h[i] = n), p.delete(i));
 }
 function R(e, t) {
-    let n = (0, c.gW)(e, t);
+    let n = (0, u.gW)(e, t);
     return h[n] ?? I[n];
 }
-function L() {
+function y() {
     return { ...I, ...h };
 }
-class y extends s.Ay.Store {
+class L extends s.Ay.Store {
     static displayName = "LibraryApplicationStore";
     initialize() {
-        this.waitFor(u.default);
+        this.waitFor(c.default);
         let e = l.w.get(E);
         null != e &&
             (null == e.activeLaunchOptionIds ? S() : (g = e.activeLaunchOptionIds),
@@ -59,56 +59,56 @@ class y extends s.Ay.Store {
         let t;
         return (
             (e = (e) => !e.isHidden()),
-            Object.keys((t = L())).forEach((n) => {
+            Object.keys((t = y())).forEach((n) => {
                 e(t[n]) || delete t[n];
             }),
             t
         );
     }
     getAllLibraryApplications() {
-        return L();
+        return y();
     }
     hasLibraryApplication() {
-        return Object.keys(L()).length > 0;
+        return Object.keys(y()).length > 0;
     }
     hasApplication(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
             i = R(e, t);
-        return !(null == i || (!n && i.isHidden())) && (0, c.XZ)(i);
+        return !(null == i || (!n && i.isHidden())) && (0, u.XZ)(i);
     }
     getLibraryApplication(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
             i = R(e, t);
-        return n && null != i ? ((0, c.XZ)(i) ? i : null) : i;
+        return n && null != i ? ((0, u.XZ)(i) ? i : null) : i;
     }
     getActiveLibraryApplication(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
             n = m[e];
         if (null != n) {
-            let i = (0, c.gW)(e, n),
+            let i = (0, u.gW)(e, n),
                 r = h[i] ?? I[i];
-            if (null != r && (0, c.XZ)(r) && (t || !r.isHidden())) return r;
+            if (null != r && (0, u.XZ)(r) && (t || !r.isHidden())) return r;
         }
-        let i = L();
+        let i = y();
         for (let n in i)
             if (i[n].id === e) {
                 let e = i[n];
-                if ((0, c.XZ)(e) && (t || !e.isHidden())) return e;
+                if ((0, u.XZ)(e) && (t || !e.isHidden())) return e;
             }
     }
     isUpdatingFlags(e, t) {
-        return p.has((0, c.gW)(e, t));
+        return p.has((0, u.gW)(e, t));
     }
     getActiveLaunchOptionId(e, t) {
-        return g[(0, c.gW)(e, t)];
+        return g[(0, u.gW)(e, t)];
     }
     get fetched() {
-        return f;
+        return A;
     }
     get entitledBranchIds() {
-        return r()(L())
+        return r()(y())
             .values()
-            .filter((e) => (0, c.XZ)(e))
+            .filter((e) => (0, u.XZ)(e))
             .map((e) => e.branchId)
             .value();
     }
@@ -117,17 +117,17 @@ class y extends s.Ay.Store {
     }
     whenInitialized(e) {
         this.addConditionalChangeListener(() => {
-            if (f) return (setImmediate(e), !1);
+            if (A) return (setImmediate(e), !1);
         });
     }
 }
-let D = new y(o.h, {
+let b = new L(o.h, {
     LOGOUT: function () {
-        f = !1;
+        A = !1;
     },
     LIBRARY_FETCH_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
-        ((h = {}), C(t), (f = !0));
+        ((h = {}), C(t), (A = !0));
     },
     SKU_PURCHASE_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
@@ -135,7 +135,7 @@ let D = new y(o.h, {
     },
     LIBRARY_APPLICATION_FLAGS_UPDATE_START: function (e) {
         let { applicationId: t, branchId: n, flags: i } = e,
-            r = (0, c.gW)(t, n),
+            r = (0, u.gW)(t, n),
             s = R(t, n);
         (null != s && !s.isHidden() && a.Lt(i, _.hM6.HIDDEN) && (T = !0), p.add(r));
     },
@@ -143,7 +143,7 @@ let D = new y(o.h, {
     LIBRARY_APPLICATION_UPDATE: O,
     LIBRARY_APPLICATION_ACTIVE_LAUNCH_OPTION_UPDATE: function (e) {
         let { applicationId: t, branchId: n, launchOptionId: i } = e;
-        ((g[(0, c.gW)(t, n)] = i), S());
+        ((g[(0, u.gW)(t, n)] = i), S());
     },
     LIBRARY_APPLICATION_ACTIVE_BRANCH_UPDATE: function (e) {
         let { applicationId: t, branchId: n } = e;
@@ -152,10 +152,10 @@ let D = new y(o.h, {
     },
     LIBRARY_APPLICATIONS_TEST_MODE_ENABLED: function (e) {
         let { libraryApplications: t } = e;
-        for (let e of t) I[(0, c.gW)(e.id, e.branchId)] = e;
+        for (let e of t) I[(0, u.gW)(e.id, e.branchId)] = e;
     },
     DEVELOPER_TEST_MODE_RESET: function () {
         I = {};
     },
 });
-n.d(t, {}, { A: D });
+n.d(t, {}, { A: b });

@@ -1,4 +1,4 @@
-(n.d(t, { p: () => A, k: () => E }), n(321073));
+(n.d(t, { p: () => f, k: () => E }), n(321073));
 var i = n(46653),
     r = n(495867),
     a = n(129230),
@@ -11,24 +11,24 @@ let o = (0, n(945810).mj)({
         variations: { 1: { enabled: !0 } },
     }),
     d = new Map(),
-    c = -1,
-    u = !1;
+    u = -1,
+    c = !1;
 function _() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     if (e) {
         let e = s.default.extractTimestamp(i.default.getId());
-        (e !== c && (A(!1), (c = e)),
-            (u = (function () {
+        (e !== u && (f(!1), (u = e)),
+            (c = (function () {
                 let { enabled: e } = o.getConfig({ location: "clickstream" });
                 return e;
             })()));
     }
-    return u;
+    return c;
 }
 function E(e, t) {
     _() && (d.has(e) || d.set(e, []), d.get(e)?.push({ timestamp: new Date(), rtc_state: r.A.getState(), ...t }));
 }
-function A() {
+function f() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     if (!_(e)) return void d.clear();
     for (let [e, t] of d)

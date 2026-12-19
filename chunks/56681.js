@@ -1,26 +1,26 @@
-var i = u(191850),
-    a = u(792996);
-function l(t) {
-    switch (t) {
+var r = n(817784),
+    l = n(146587);
+function a(e) {
+    switch (e) {
         case "simple":
-            return i.default["/tlOR5"];
+            return r.default["/tlOR5"];
         case "balanced":
-            return i.default.wNhuGQ;
+            return r.default.wNhuGQ;
         case "complex":
-            return i.default.FxoUwB;
+            return r.default.FxoUwB;
         default:
             return null;
     }
 }
-u.d(
-    e,
+n.d(
+    t,
     {},
     {
-        Q7: function (t, e) {
-            let u = l(e);
-            return null != u ? { title: t, body: a.intl.string(u) } : { body: t };
+        Q7: function (e, t) {
+            let n = a(t);
+            return null != n ? { title: e, body: l.intl.string(n) } : { body: e };
         },
-        bF: l,
+        bF: a,
         hW: { low: "Low", medium: "Medium", high: "High", xhigh: "Extra high", max: "Max" },
     },
 );

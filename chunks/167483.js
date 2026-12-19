@@ -1,49 +1,49 @@
 var e = n(477900),
     i = n(582128),
-    a = n(189213),
-    u = n(331322),
-    r = n(834730),
-    s = n(192308),
-    c = n(233470),
-    o = n(733791),
+    a = n(404938),
+    r = n(331322),
+    u = n(834730),
+    c = n(192308),
+    o = n(233470),
+    s = n(733791),
     d = n(936508),
     f = n(199267),
     g = n(706935),
-    A = n(191850),
-    h = n(792996);
-function C(t) {
-    let { project: l, target: n, otherTargets: s, ...d } = t,
-        [f, C] = i.useState(!1),
+    p = n(817784),
+    A = n(146587);
+function m(t) {
+    let { project: l, target: n, ...c } = t,
+        [d, f] = i.useState(!1),
         [m, v] = i.useState(null),
-        x = (0, o.fI)(n, s),
-        b = (0, o.Mi)(n);
+        y = (0, s.fI)(n),
+        b = (0, s.Mi)(n);
     return (0, e.jsx)(a.a, {
-        ...d,
+        ...c,
         role: "alertdialog",
-        title: h.intl.formatToPlainString(A.default.CJBhb2, { name: n.projectName }),
-        subtitle: (0, o.J)(n, s),
+        title: A.intl.formatToPlainString(p.default.CJBhb2, { name: n.projectName }),
+        subtitle: (0, s.J)(n),
         notice: null == m ? void 0 : { message: m, type: "critical", role: "alert" },
         actions: [
-            { text: h.intl.string(h.t["ETE/oC"]), variant: "secondary", onClick: d.onClose },
+            { text: A.intl.string(A.t["ETE/oC"]), variant: "secondary", onClick: c.onClose },
             {
-                text: h.intl.string(A.default.aC42bN),
+                text: A.intl.string(p.default.aC42bN),
                 variant: "critical-primary",
-                loading: f,
-                disabled: f,
+                loading: d,
+                disabled: d,
                 onClick: () => {
                     (async function () {
-                        (C(!0), v(null));
-                        let t = await (0, c.xx)(l.id).catch(() => null);
-                        (C(!1), t?.ok !== !0) ? v(h.intl.string(A.default["0XDHob"])) : d.onClose();
+                        (f(!0), v(null));
+                        let t = await (0, o.xx)(l.id).catch(() => null);
+                        (f(!1), t?.ok !== !0) ? v(A.intl.string(p.default["0XDHob"])) : c.onClose();
                     })().catch(() => {});
                 },
             },
         ],
-        children: (0, e.jsxs)(u.B, {
+        children: (0, e.jsxs)(r.B, {
             gap: 12,
             children: [
-                (0, e.jsx)(g.Ay, { items: x }),
-                null != b ? (0, e.jsx)(r.E, { variant: "body-sm/normal", color: "text-muted", children: b }) : null,
+                (0, e.jsx)(g.Ay, { items: y }),
+                null != b ? (0, e.jsx)(u.E, { variant: "body-sm/normal", color: "text-muted", children: b }) : null,
             ],
         }),
     });
@@ -54,13 +54,9 @@ n.d(
     {
         A: function (t) {
             let { project: l, target: n, action: i } = t;
-            if ("delete" === i) {
-                let t = (0, o.zu)(l);
-                (0, s.qf)((i) => (0, e.jsx)(C, { ...i, project: l, target: n, otherTargets: t }));
-                return;
-            }
+            if ("delete" === i) return void (0, c.qf)((t) => (0, e.jsx)(m, { ...t, project: l, target: n }));
             let a = (0, d.hJ)(l, n);
-            (0, s.qf)((t) => (0, e.jsx)(f.A, { ...t, target: a }));
+            (0, c.qf)((t) => (0, e.jsx)(f.A, { ...t, target: a }));
         },
     },
 );

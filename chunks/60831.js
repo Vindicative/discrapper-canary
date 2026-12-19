@@ -9,7 +9,7 @@ var i = n(477900),
     c = n(294454),
     u = n(758836),
     m = n(652215),
-    h = n(792996);
+    h = n(146587);
 function g(e) {
     let { skuId: t, product: s, productName: r, tab: a, source: h = "collectibles-shop-pdp", onTrackClick: g } = e;
     return l.useCallback(() => {
@@ -21,9 +21,9 @@ function g(e) {
                     async () => {
                         let { default: e } = await Promise.all([
                             n.e(796662),
-                            n.e(801781),
+                            n.e(25343),
                             n.e(933947),
-                            n.e(769281),
+                            n.e(866475),
                             n.e(241697),
                             n.e(844780),
                             n.e(236946),
@@ -32,6 +32,7 @@ function g(e) {
                             n.e(440963),
                             n.e(766031),
                             n.e(394317),
+                            n.e(338720),
                             n.e(12762),
                             n.e(304329),
                             n.e(312478),

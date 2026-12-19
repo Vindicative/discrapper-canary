@@ -4,7 +4,7 @@ var l = n(620632),
     a = n(26279),
     s = n(652215);
 let u = 15 * r.A.Millis.SECOND;
-class c extends Error {
+class o extends Error {
     name = "OrderCreateTimeout";
     constructor() {
         super(`Order creation took longer than ${u}ms`);
@@ -21,12 +21,12 @@ n.d(
         },
         fS: async function (e) {
             let t,
-                { skuId: n, paymentSourceId: r, paymentGateway: o, loadId: d, testMode: h, promotionIdOverride: p } = e,
+                { skuId: n, paymentSourceId: r, paymentGateway: c, loadId: d, testMode: p, promotionIdOverride: h } = e,
                 f = {};
-            (null != r && (f.payment_source_id = r), null != o && (f.payment_gateway = o));
+            (null != r && (f.payment_source_id = r), null != c && (f.payment_gateway = c));
             let m = { order_line_items: [{ sku_id: n, quantity: 1, purchase_type: a.BM.ONE_TIME }], billing_facet: f };
-            (h && (m.application_facet = { test_mode: !0 }),
-                null != p && (m.promotions_facet = { promotion_id_override: p }));
+            (p && (m.application_facet = { test_mode: !0 }),
+                null != h && (m.promotions_facet = { promotion_id_override: h }));
             try {
                 t = await l.Bo.post({
                     url: s.Rsh.ORDER_CREATE,
@@ -36,7 +36,7 @@ n.d(
                     rejectWithError: !0,
                 });
             } catch (e) {
-                throw e instanceof Error && "timeout" in e ? new c() : e;
+                throw e instanceof Error && "timeout" in e ? new o() : e;
             }
             let C = t.body;
             if (null == C || null == C.id || "" === C.id) throw new i.LG();
@@ -49,6 +49,7 @@ n.d(
                 "currency" in n && (a.billing_facet = { ...a.billing_facet, currency: n.currency }),
                 "applyWalletBalance" in n &&
                     (a.billing_facet = { ...a.billing_facet, apply_wallet_balance: n.applyWalletBalance }),
+                null != n.pricingOption && (a.billing_facet = { ...a.billing_facet, pricing_option: n.pricingOption }),
                 null != r && (a.expected_revision = r));
             let u = (await l.Bo.patch({ url: s.Rsh.ORDER_UPDATE(t), body: a, rejectWithError: !0 })).body;
             if (null == u || null == u.id || "" === u.id) throw new i.LG();

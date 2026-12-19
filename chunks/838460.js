@@ -6,15 +6,15 @@ var a = n(192308),
     l = n(695515),
     o = n(491815),
     d = n(577517),
-    c = n(748209),
-    u = n(191627);
+    u = n(748209),
+    c = n(191627);
 function _(e) {
-    return e.some((e) => e.link_status === u.Ef.ACTIVE && e.link_type === u.QM.PARENT);
+    return e.some((e) => e.link_status === c.Ef.ACTIVE && e.link_type === c.QM.PARENT);
 }
 function E(e) {
     let t = e?.daysRemaining;
     !(
-        e?.surfaces?.includes(c.x.MODAL) === !0 &&
+        e?.surfaces?.includes(u.x.MODAL) === !0 &&
         null != t &&
         t >= 0 &&
         !d.A.hasShownModalToday() &&
@@ -23,31 +23,31 @@ function E(e) {
         (0, a.ue)() ||
         (0, a.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(454048), n.e(790660)]).then(n.bind(n, 22063));
+                let { default: e } = await n.e(790660).then(n.bind(n, 22063));
                 return (n) => (0, r.jsx)(e, { ...n, daysRemaining: t });
             },
             { modalKey: "ParentalConsentWarningModal" },
         );
 }
-function A() {
+function f() {
     d.A.shouldFetchToday() || E(d.A.getWarning());
 }
-class f extends s.A {
+class A extends s.A {
     actions = {
         PARENTAL_CONSENT_WARNING_FETCH_SUCCESS: (e) => {
             let { warning: t } = e;
             E(t);
         },
         POST_CONNECTION_OPEN: () => {
-            ((i = _(Object.values(l.A.getLinkedUsers()))), (0, o.PU)(), A());
+            ((i = _(Object.values(l.A.getLinkedUsers()))), (0, o.PU)(), f());
         },
         WINDOW_FOCUS: (e) => {
             let { focused: t } = e;
-            t && ((0, o.PU)(), A());
+            t && ((0, o.PU)(), f());
         },
         WINDOW_VISIBILITY_CHANGE: (e) => {
             let { visible: t } = e;
-            t && ((0, o.PU)(), A());
+            t && ((0, o.PU)(), f());
         },
         CURRENT_USER_UPDATE: (e) => {
             let { user: t } = e;
@@ -57,12 +57,12 @@ class f extends s.A {
             ((i = n),
                 void 0 !== r &&
                     r !== n &&
-                    (n ? d.A.getWarning()?.surfaces?.includes(c.x.BANNER) === !0 && (0, o.QX)() : (0, o.QX)()));
+                    (n ? d.A.getWarning()?.surfaces?.includes(u.x.BANNER) === !0 && (0, o.QX)() : (0, o.QX)()));
         },
         LOGOUT: () => {
             ((i = void 0), (0, o.Ld)());
         },
     };
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

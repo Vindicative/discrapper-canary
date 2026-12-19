@@ -13,17 +13,17 @@ var i = n(855986),
     g = n(287809),
     m = n(645959),
     p = n(652215),
-    A = n(792996);
+    A = n(146587);
 let y = [o.rD.TEXT_CHANNEL, o.rD.GROUP_DM, o.rD.USER],
     v = null,
-    E = null,
+    x = null,
     w = [],
-    x = [],
+    E = [],
     b = [];
 function C(e) {
     ((w = [...w, e]),
-        (b = _((x = x.map((e) => (e.type === o.rD.HEADER ? e : { ...e, sent: w.includes(e.data.record.id) }))))),
-        k.emitChange());
+        (b = _((E = E.map((e) => (e.type === o.rD.HEADER ? e : { ...e, sent: w.includes(e.data.record.id) }))))),
+        T.emitChange());
 }
 function N(e) {
     let t = v?.application_id;
@@ -44,10 +44,10 @@ function _(e) {
 function D() {
     return (
         (null != v || null != r) &&
-        ((v = null), null != r && (r.destroy(), (r = null)), null != E && (E(), (E = null)), !0)
+        ((v = null), null != r && (r.destroy(), (r = null)), null != x && (x(), (x = null)), !0)
     );
 }
-function S(e) {
+function I(e) {
     if (null == v || null == r) return !1;
     let t =
             null != e
@@ -58,22 +58,22 @@ function S(e) {
                       }),
                   )
                 : null,
-        n = x.map((e) => {
+        n = E.map((e) => {
             if (e.type !== o.rD.USER || (null != t && !t.has(e.data.record.id))) return e;
             let n = h.A.getStatus(e.data.record.id),
                 r = N(e.data.record.id);
             return n === e.status && r === e.playingSameGame ? e : { ...e, status: n, playingSameGame: r };
         });
-    return !n.every((e, t) => e === x[t]) && ((b = _((x = n))), !0);
+    return !n.every((e, t) => e === E[t]) && ((b = _((E = n))), !0);
 }
-function I() {
-    return S(null);
+function S() {
+    return I(null);
 }
 function j() {
     let e = null != v && null != v.application_id ? c.A.getApplicationActivity(v.application_id) : null;
     return null != v && (null == e || null == e.party || null == e.party.id) && D();
 }
-class T extends i.Ay.Store {
+class k extends i.Ay.Store {
     static displayName = "ActivityInviteModalStore";
     initialize() {
         this.waitFor(u.A, d.A, c.A, h.A, m.A, g.default);
@@ -88,17 +88,17 @@ class T extends i.Ay.Store {
         return b;
     }
 }
-let k = new T(l.h, {
+let T = new k(l.h, {
         ACTIVITY_INVITE_MODAL_OPEN: function (e) {
             ((v = e.activity),
-                (E = e.resolve),
+                (x = e.resolve),
                 (w = []),
                 null == r &&
                     (r = new o.Ay(
                         (e, t) => {
                             let n;
                             ((b = _(
-                                (x = (
+                                (E = (
                                     "" === t.trim()
                                         ? ((n = []),
                                           m.A.getPrivateChannelIds().forEach((e) => {
@@ -149,7 +149,7 @@ let k = new T(l.h, {
                                     })
                                     .filter((e) => null != e)),
                             )),
-                                k.emitChange());
+                                T.emitChange());
                         },
                         y,
                         100,
@@ -190,12 +190,12 @@ let k = new T(l.h, {
         },
         PRESENCE_UPDATES: function (e) {
             let { updates: t } = e;
-            return S(t);
+            return I(t);
         },
-        PRESENCES_REPLACE: I,
-        CONNECTION_OPEN_SUPPLEMENTAL: I,
+        PRESENCES_REPLACE: S,
+        CONNECTION_OPEN_SUPPLEMENTAL: S,
         LOCAL_ACTIVITY_UPDATE: j,
         RPC_APP_DISCONNECTED: j,
     }),
-    R = 221552 == n.j ? k : null;
-n.d(t, {}, { A: R });
+    P = 221552 == n.j ? T : null;
+n.d(t, {}, { A: P });

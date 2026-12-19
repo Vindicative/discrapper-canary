@@ -13,7 +13,7 @@ var A = e(503698),
     d = e(562819),
     T = e(573435),
     I = e(209932),
-    N = e(988468),
+    N = e(24898),
     C = e(863089),
     O = e(556525),
     L = e(479464),
@@ -84,7 +84,7 @@ function g(s) {
                             ? (T.X7[s] ?? T.hW.AVATAR_DECORATION_CALL_STATUS_80)
                             : (T.aM[s] ?? T.hW.AVATAR_DECORATION_CALL_80);
                 })(e, { hasIcon: n, hasStatus: h }),
-                C = (0, d.Te)(t);
+                C = (0, d.T)(t);
             return (0, l.jsxs)("div", {
                 className: L.lN,
                 children: [
@@ -141,4 +141,4 @@ function m(s) {
         }),
     });
 }
-((m.RingingType = S), e.d(t, {}, { Ay: m, n6: g }));
+((m.RingingType = S), e.d(t, {}, { Ay: m }));

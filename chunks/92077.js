@@ -1,13 +1,13 @@
 n.d(t, {
-    BK: () => D,
+    BK: () => b,
     BO: () => O,
     K3: () => T,
     NQ: () => S,
     Ts: () => I,
     U: () => N,
-    Vt: () => L,
+    Vt: () => y,
     ZT: () => R,
-    jU: () => y,
+    jU: () => L,
     oc: () => m,
     qv: () => g,
     v7: () => C,
@@ -16,23 +16,23 @@ n.d(t, {
 var i = n(620632),
     r = n(73153),
     a = n(587895),
-    s = n(644727),
+    s = n(787763),
     l = n(976860),
     o = n(253932),
     d = n(775228),
-    c = n(129230),
-    u = n(645243),
+    u = n(129230),
+    c = n(645243),
     _ = n(292702),
     E = n(962052),
-    A = n(356645),
-    f = n(652215),
-    h = n(792996);
+    f = n(356645),
+    A = n(652215),
+    h = n(146587);
 function I(e, t) {
     E.A.init({
         userToken: e,
         userId: t,
         installPaths: d.A.installationPaths,
-        platform: (0, u.O)(),
+        platform: (0, c.O)(),
         stateCallback: (e) => {
             r.h.dispatch({ type: "DISPATCH_APPLICATION_STATE_UPDATE", state: e });
         },
@@ -56,7 +56,7 @@ function m(e) {
         installationPath: s,
     }),
         r.h.dispatch({ type: "DISPATCH_APPLICATION_INSTALL", applicationId: t.id, branchId: n, installationPath: s }),
-        c.default.track(f.HAw.LIBRARY_INSTALL_INITIATED, {
+        u.default.track(A.HAw.LIBRARY_INSTALL_INITIATED, {
             application_id: t.id,
             application_name: t.name,
             sku_id: t.primarySkuId,
@@ -64,10 +64,10 @@ function m(e) {
         }));
 }
 function g(e, t, n) {
-    ((0, A.n)(e.id, t).then(() => {
+    ((0, f.n)(e.id, t).then(() => {
         r.h.dispatch({ type: "DISPATCH_APPLICATION_REPAIR", applicationId: e.id, branchId: t });
     }),
-        c.default.track(f.HAw.LIBRARY_REPAIR_INITIATED, {
+        u.default.track(A.HAw.LIBRARY_REPAIR_INITIATED, {
             application_id: e.id,
             application_name: e.name,
             sku_id: e.primarySkuId,
@@ -96,7 +96,7 @@ function S(e, t, n) {
     let i = a.A.getApplication(e);
     (null != i &&
         (_.A.removeShortcuts(i.name),
-        c.default.track(f.HAw.LIBRARY_UNINSTALL_INITIATED, {
+        u.default.track(A.HAw.LIBRARY_UNINSTALL_INITIATED, {
             application_id: i.id,
             application_name: i.name,
             sku_id: i.primarySkuId,
@@ -117,16 +117,16 @@ function O(e, t) {
 function R(e, t) {
     (E.A.cancel(e, t), r.h.dispatch({ type: "DISPATCH_APPLICATION_CANCEL", applicationId: e, branchId: t }));
 }
-function L(e, t) {
+function y(e, t) {
     r.h.dispatch({ type: "DISPATCH_APPLICATION_REMOVE_FINISHED", applicationId: e, branchId: t });
 }
-function y(e, t) {
+function L(e, t) {
     let n = a.A.getApplication(e);
     null != n && _.A.createShortcuts(o.uB.getSetting(), o.Pf.getSetting(), n.name, n.id, t.installPath);
 }
-function D(e, t) {
+function b(e, t) {
     let r = a.A.getApplication(e);
-    (i.Bo.post({ url: f.Rsh.LIBRARY_APPLICATION_INSTALLED(e, e), oldFormErrors: !0, rejectWithError: !0 }),
+    (i.Bo.post({ url: A.Rsh.LIBRARY_APPLICATION_INSTALLED(e, e), oldFormErrors: !0, rejectWithError: !0 }),
         null != r &&
             (_.A.createShortcuts(o.uB.getSetting(), o.Pf.getSetting(), r.name, r.id, t.installPath),
             Promise.resolve()
@@ -138,7 +138,7 @@ function D(e, t) {
                         h.intl.string(h.t["1wR7yI"]),
                         h.intl.formatToPlainString(h.t["89VAgW"], { name: r.name }),
                         { notif_type: "Game Library Game Installed" },
-                        { onClick: () => (0, l.pX)(f.BVt.APPLICATION_LIBRARY), omitViewTracking: !0, isUserAvatar: !1 },
+                        { onClick: () => (0, l.pX)(A.BVt.APPLICATION_LIBRARY), omitViewTracking: !0, isUserAvatar: !1 },
                     );
                 })));
 }

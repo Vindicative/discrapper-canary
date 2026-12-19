@@ -1,24 +1,24 @@
 let i, r;
-n.d(t, { Ay: () => U, Zs: () => L });
+n.d(t, { Ay: () => U, Zs: () => y });
 var a = n(143236),
     s = n(424899),
     l = n.n(s),
     o = n(175259),
     d = n(478676),
-    c = n.n(d);
-let { newline: u, paragraph: _, url: E, link: A, strong: f, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
+    u = n.n(d);
+let { newline: c, paragraph: _, url: E, link: f, strong: A, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
     T = {
-        newline: u,
+        newline: c,
         paragraph: _,
         url: E,
         link: {
-            ...A,
+            ...f,
             parse(e, t, n) {
-                let i = A.parse(e, t, n);
+                let i = f.parse(e, t, n);
                 return ((i.context = n.context), i);
             },
         },
-        strong: f,
+        strong: A,
         u: h,
         br: I,
         em: p,
@@ -79,20 +79,20 @@ class R {
         return [e, n];
     }
 }
-function L(e) {
+function y(e) {
     let t, n, a;
-    ((t = c().parserFor(e(T))),
-        (n = c().reactFor(c().ruleOutput(T, "react"))),
+    ((t = u().parserFor(e(T))),
+        (n = u().reactFor(u().ruleOutput(T, "react"))),
         (i = (e, i, r) => {
             let a = !e.includes("\n\n");
             return (a || (e += "\n\n"), n(t(e, { inline: a, context: i, unsafeContext: r })));
         }),
-        (a = c().parserFor(T)),
+        (a = u().parserFor(T)),
         (r = (e, t, n) => a(e + "\n\n", { inline: !1, context: t, unsafeContext: n })));
 }
-function y(e, t) {
+function L(e, t) {
     if (null == e) return "";
-    (null == i && L(n(759794).A), (e = e.replace(/^\n+|\n+$/g, "")));
+    (null == i && y(n(759794).A), (e = e.replace(/^\n+|\n+$/g, "")));
     let r = S.test(e),
         a = N.test(e);
     return r || a ? new R(e, t, a) : e;
@@ -127,9 +127,9 @@ function y(e, t) {
     n(29274),
     n(525919),
     delete n.g.IntlMessageFormat);
-let D = "en-US";
-class b {
-    _context = { messages: {}, defaultMessages: {}, locale: D };
+let b = "en-US";
+class D {
+    _context = { messages: {}, defaultMessages: {}, locale: b };
     _parsedMessages = {};
     _getParsedMessages;
     constructor(e) {
@@ -139,7 +139,7 @@ class b {
         return this._parsedMessages;
     }
 }
-class v extends b {
+class v extends D {
     refresh(e) {
         ((this._context = e), this._refresh(e, this._parsedMessages));
     }
@@ -159,7 +159,7 @@ class v extends b {
         };
     })();
 }
-class P extends b {
+class P extends D {
     constructor(e) {
         (super(e), (this._parsedMessages = this._createProxy(this._context)));
     }
@@ -220,7 +220,7 @@ class M extends a.EventEmitter {
             this.emit("locale", this._chosenLocale, t));
     }
     setUpdateRules(e) {
-        L(e);
+        y(e);
     }
     getLanguages() {
         return this._languages;
@@ -248,7 +248,7 @@ class M extends a.EventEmitter {
         return this._languages.find((e) => e.code === this._chosenLocale);
     }
     getDefaultLocale() {
-        let e = (0, o.c)() ?? D,
+        let e = (0, o.c)() ?? b,
             t = this._languages
                 .filter((e) => {
                     let { enabled: t } = e;
@@ -263,8 +263,8 @@ class M extends a.EventEmitter {
         return t.includes(n[0])
             ? n[0]
             : "zh" === n[0] && n.length > 1 && "Hant" === n[1]
-              ? (t.find((e) => "zh-TW" === e) ?? D)
-              : (t.find((e) => e.split("-")[0] === n[0]) ?? D);
+              ? (t.find((e) => "zh-TW" === e) ?? b)
+              : (t.find((e) => e.split("-")[0] === n[0]) ?? b);
     }
     _loadMessagesForLocale(e) {
         let t = this._fetchMessages(e);
@@ -273,7 +273,7 @@ class M extends a.EventEmitter {
             : (this._applyMessagesForLocale(t, e), Promise.resolve());
     }
     _applyMessagesForLocale(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this._findMessages(D);
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : this._findMessages(b);
         this._requestedLocale === t &&
             (this._provider.refresh({ messages: e, defaultMessages: n, locale: t }), this.resolveLanguageLoaded());
     }
@@ -282,13 +282,13 @@ class M extends a.EventEmitter {
             s = i[t] || r[t];
         if ("object" == typeof s) return n({ messages: s, defaultMessages: r[t], locale: a });
         try {
-            return y(s, a);
+            return L(s, a);
         } catch (e) {
             if (
                 (console.warn(`Failed parsing intl key '${String(t)}' in locale '${a}' defaulting to English`, e),
                 "string" == typeof (s = r[t]))
             )
-                return y(s, a);
+                return L(s, a);
         }
         return "";
     };
@@ -299,13 +299,13 @@ class M extends a.EventEmitter {
     }
     _fetchMessages(e) {
         let t =
-            e === D
+            e === b
                 ? () => {
-                      throw Error(`Error Loading ${D}`);
+                      throw Error(`Error Loading ${b}`);
                   }
                 : () =>
                       (console.warn("Unsupported Locale", e), -1 === e.indexOf("-"))
-                          ? this._fetchMessages(D)
+                          ? this._fetchMessages(b)
                           : this._fetchMessages(e.split("-")[0]);
         try {
             let n = this._getMessages(e);

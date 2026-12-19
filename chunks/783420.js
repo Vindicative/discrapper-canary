@@ -4,14 +4,14 @@ var r = n(855986),
     a = n(192308),
     s = n(688810),
     l = n(822123),
-    o = n(778705),
-    d = n(976860),
-    c = n(780964),
+    o = n(976860),
+    d = n(780964),
     u = n(766075),
-    _ = n(287809),
-    E = n(166403),
-    A = n(77528),
-    f = n(682901),
+    c = n(287809),
+    _ = n(166403),
+    E = n(416226),
+    f = n(77528),
+    A = n(19399),
     h = n(652215);
 n.d(
     t,
@@ -23,29 +23,30 @@ n.d(
                     subscriptionTier: I,
                     postSuccessGuild: p,
                     onSubscribeModalClose: m,
-                    premiumModalAnalyticsLocation: g,
-                    applicationId: T,
-                    giftMessage: S,
-                    confirmationFooter: N,
-                    isGift: C,
-                    initialPlanId: O = null,
-                    shouldDisallowPlanSelection: R = !1,
+                    onSubscriptionConfirmation: g,
+                    premiumModalAnalyticsLocation: T,
+                    applicationId: S,
+                    giftMessage: N,
+                    confirmationFooter: C,
+                    isGift: O,
+                    initialPlanId: R = null,
+                    shouldDisallowPlanSelection: y = !1,
                     children: L,
                 } = e,
-                y = (0, r.bG)([_.default], () => _.default.getCurrentUser()),
-                D = (0, r.bG)([E.A], () => E.A.getPremiumTypeSubscription()),
-                { analyticsLocations: b } = (0, s.Ay)(),
-                v = (0, A.V)(),
-                P = !C && null != v && null != I && f.kb[v.trialId].skus.includes(I);
+                b = (0, r.bG)([c.default], () => c.default.getCurrentUser()),
+                D = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
+                { analyticsLocations: v } = (0, s.Ay)(),
+                P = (0, f.V)(),
+                M = !O && null != P && null != I && (0, E.d)(P, I);
             return L({
                 onClick: function (e) {
-                    if ((e.preventDefault(), null == y))
-                        return void (0, d.pX)(h.BVt.LOGIN, { source: "premium_subscribe_button" });
+                    if ((e.preventDefault(), null == b))
+                        return void (0, o.pX)(h.BVt.LOGIN, { source: "premium_subscribe_button" });
                     if ((t?.(e), D?.status === h.Dmq.ACCOUNT_HOLD)) {
-                        ((0, l.xf)(), (0, u.openUserSettings)(c.X.NITRO_PANEL), m?.(!1));
+                        ((0, l.xf)(), (0, u.openUserSettings)(d.WebUserSettings.NITRO_PANEL), m?.(!1));
                         return;
                     }
-                    if (!y.isClaimed())
+                    if (!b.isClaimed())
                         return void (0, a.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(671464),
@@ -58,7 +59,7 @@ n.d(
                                 return (0, i.jsx)(e, { ...r, onClose: n });
                             };
                         });
-                    if (!y.verified)
+                    if (!b.verified)
                         return void (0, a.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(928873),
@@ -71,25 +72,26 @@ n.d(
                                 return (0, i.jsx)(e, { ...r, onClose: n });
                             };
                         });
-                    let r = P ? v.subscriptionTrial?.id : null,
+                    let r = M ? P.subscriptionTrial?.id : null,
                         s = h.btD.BUY;
-                    null != r ? (s = h.btD.TRIAL) : C && (s = h.btD.GIFT);
-                    let _ = {
-                        isGift: C,
-                        initialPlanId: O,
+                    null != r ? (s = h.btD.TRIAL) : O && (s = h.btD.GIFT);
+                    let c = {
+                        isGift: O,
+                        initialPlanId: R,
                         subscriptionTier: I,
-                        analyticsLocations: b,
-                        analyticsObject: { object: h.ZSU.BUTTON_CTA, objectType: s, ...g },
+                        analyticsLocations: v,
+                        analyticsObject: { object: h.ZSU.BUTTON_CTA, objectType: s, ...T },
                         trialId: r,
                         postSuccessGuild: p,
                         onClose: m,
-                        applicationId: T,
-                        giftMessage: S,
-                        confirmationFooter: N,
+                        ...(null != g ? { onSubscriptionConfirmation: g } : {}),
+                        applicationId: S,
+                        giftMessage: N,
+                        confirmationFooter: C,
                     };
-                    R && null != O
-                        ? (0, o.A)({ ..._, initialPlanId: O, shouldDisallowPlanSelection: !0 })
-                        : (0, o.A)(_);
+                    y && null != R
+                        ? (0, A.A)({ ...c, initialPlanId: R, shouldDisallowPlanSelection: !0 })
+                        : (0, A.A)(c);
                 },
             });
         },

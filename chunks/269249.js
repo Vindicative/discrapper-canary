@@ -1,4 +1,4 @@
-n.d(t, { Y: () => f });
+n.d(t, { Y: () => C });
 var l = n(582128),
     i = n(855986),
     r = n(273626),
@@ -7,7 +7,7 @@ var l = n(582128),
 n(321073);
 var o = n(580630),
     u = n(652215),
-    c = n(792996);
+    c = n(146587);
 function d(e, t) {
     let n = e.prices[t]?.countryPrices?.prices?.[0];
     return null != n ? { amount: n.amount, currency: n.currency } : void 0;
@@ -21,15 +21,15 @@ function p(e) {
     return i?.title;
 }
 let h = n(568065).Wb,
-    C = [u.Puh.SUBSCRIPTION, u.Puh.SUBSCRIPTION_GROUP];
-function f() {
+    f = [u.Puh.SUBSCRIPTION, u.Puh.SUBSCRIPTION_GROUP];
+function C() {
     let [e, t] = l.useState(0);
     l.useEffect(() => {
-        ((0, a.d2)({ applicationId: h, skuTypes: C, includePricing: !0 }), r.A.getDetectableGames());
+        ((0, a.d2)({ applicationId: h, skuTypes: f, includePricing: !0 }), r.A.getDetectableGames());
     }, [e]);
     let n = (0, i.bG)([s.A], () => s.A.getCollectionsForApplication(h)),
         c = (0, i.bG)([s.A], () => s.A.getFetchStateForApplication(h)),
-        f = l.useMemo(
+        C = l.useMemo(
             () =>
                 null != n
                     ? (function (e) {
@@ -98,12 +98,12 @@ function f() {
                     : [],
             [n],
         ),
-        E = l.useCallback(() => t((e) => e + 1), []);
+        g = l.useCallback(() => t((e) => e + 1), []);
     return {
-        games: f,
+        games: C,
         isLoading: "loading" === c,
         hasError: "error" === c,
-        isEmpty: "success" === c && 0 === f.length,
-        refetch: E,
+        isEmpty: "success" === c && 0 === C.length,
+        refetch: g,
     };
 }

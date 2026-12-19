@@ -5,11 +5,11 @@ var a = n(855986),
     l = n(451988),
     o = n(73153),
     d = n(507821),
-    c = n(435558),
-    u = n(977997),
+    u = n(435558),
+    c = n(977997),
     _ = n(607567),
     E = n(731854);
-class A {
+class f {
     userId;
     channelId;
     maxVoiceStateCount = 1;
@@ -46,15 +46,15 @@ class A {
             n.delete(this.userId),
             t.delete(this.userId),
             {
-                num_local_voice_user_mutes: (0, c.intersection)(Array.from(t), Array.from(this.totalParticipants))
+                num_local_voice_user_mutes: (0, u.intersection)(Array.from(t), Array.from(this.totalParticipants))
                     .length,
-                num_local_voice_volumes: (0, c.intersection)(Array.from(n), Array.from(this.totalParticipants)).length,
+                num_local_voice_volumes: (0, u.intersection)(Array.from(n), Array.from(this.totalParticipants)).length,
             }
         );
     }
     setSpeaking(e, t) {
         if (t !== E.ME.NONE) {
-            let n = u.A.getVoiceStateForChannel(this.channelId, e);
+            let n = c.A.getVoiceStateForChannel(this.channelId, e);
             if (null != n && !n.selfMute && !n.mute) {
                 this.totalSpeakers[e] = t;
                 let n = Object.values(this.totalSpeakers).filter((e) => e !== E.ME.NONE).length;
@@ -64,7 +64,7 @@ class A {
         if (this.userId === e) {
             if (t === this.speaking) return;
             if (t !== E.ME.NONE) {
-                let e = Object.values(u.A.getVoiceStatesForChannel(this.channelId)).filter(
+                let e = Object.values(c.A.getVoiceStatesForChannel(this.channelId)).filter(
                     (e) => !e.selfDeaf && !e.deaf,
                 );
                 (e.forEach((e) => this.totalListeners.add(e.userId)),
@@ -76,7 +76,7 @@ class A {
     setChannelId(e) {
         if (e === this.channelId) return;
         ((this.channelId = e), (this.totalParticipants = new Set([this.userId])));
-        let t = Object.keys(u.A.getVoiceStatesForChannel(this.channelId));
+        let t = Object.keys(c.A.getVoiceStatesForChannel(this.channelId));
         (t.forEach((e) => this.totalParticipants.add(e)),
             (this.maxVoiceStateCount = t.length),
             (this.speaking = E.ME.NONE),
@@ -86,29 +86,29 @@ class A {
             (this.totalSpeakers = {}));
     }
 }
-var f = n(626584),
+var A = n(626584),
     h = n(643501),
     I = n(75076),
     p = n(46653),
     m = n(652215);
-let g = new f.A("RTCConnectionStore"),
+let g = new A.A("RTCConnectionStore"),
     T = [],
     S = null,
     N = null,
     C = null,
     O = null,
     R = !1,
-    L = !1,
-    y = null,
-    D = !1,
-    b = null,
+    y = !1,
+    L = null,
+    b = !1,
+    D = null,
     v = !1,
     P = null,
     M = null;
 function U(e, t, i) {
     if (null == r) throw Error("Creating RTCConnection without session.");
     let a = p.default.getId(),
-        s = new (n(777636).A)({ userId: a, sessionId: r, guildId: e, channelId: t, joinVoiceId: P, createdTime: i });
+        s = new (n(673779).A)({ userId: a, sessionId: r, guildId: e, channelId: t, joinVoiceId: P, createdTime: i });
     return (
         s.on(d.q.State, (e, t, n) => {
             o.h.dispatch({ type: "RTC_CONNECTION_STATE", state: e, ...t, ...n });
@@ -174,10 +174,10 @@ function U(e, t, i) {
         s.on(d.q.RosterMapUpdate, (e) => {
             o.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
         }),
-        (O = new A(p.default.getId(), t)),
+        (O = new f(p.default.getId(), t)),
         (N = null),
         (R = !1),
-        (L = !1),
+        (y = !1),
         s
     );
 }
@@ -189,7 +189,7 @@ function w() {
         mediaSessionId: i.getMediaSessionId() ?? null,
         rtcConnectionId: i.getRTCConnectionId(),
         wasEverMultiParticipant: R,
-        wasEverRtcConnected: L,
+        wasEverRtcConnected: y,
         voiceStateAnalytics: O,
         channelId: i.channelId,
     }),
@@ -201,7 +201,7 @@ function w() {
         (i = null),
         (O = null),
         (v = !1),
-        e && (y = null));
+        e && (L = null));
 }
 function G() {
     null != M && (M.timeout.stop(), (M = null));
@@ -289,13 +289,13 @@ class B extends a.Ay.Store {
         return O?.getUserVoiceSettingsStats(e);
     }
     didReconnectTimeOut() {
-        return D;
+        return b;
     }
     getWasEverMultiParticipant() {
         return R;
     }
     getWasEverRtcConnected() {
-        return L;
+        return y;
     }
     getUserIds() {
         return i?.getUserIds();
@@ -314,7 +314,7 @@ class B extends a.Ay.Store {
         return t?.get(e);
     }
     getLastNonZeroRemoteVideoSinkWantsTime() {
-        return b;
+        return D;
     }
     getWasMoved() {
         return v;
@@ -332,13 +332,13 @@ let V = new B(
                   ((r = null), (S = null), (C = null), w(!1), G());
               },
               LOGOUT: function () {
-                  return ((y = null), !1);
+                  return ((L = null), !1);
               },
               RTC_CONNECTION_STATE: function (e) {
-                  return (e.state === m.S7L.RTC_CONNECTED && ((L = !0), null != i && (y = (0, s.tB)())), !0);
+                  return (e.state === m.S7L.RTC_CONNECTED && ((y = !0), null != i && (L = (0, s.tB)())), !0);
               },
               RTC_CONNECTION_PING: function () {
-                  return (null != i && (y = (0, s.tB)()), !0);
+                  return (null != i && (L = (0, s.tB)()), !0);
               },
               RTC_CONNECTION_LOSS_RATE: F,
               RTC_CONNECTION_UPDATE_ID: function (e) {
@@ -357,7 +357,7 @@ let V = new B(
                       })
                   )
                       return !1;
-                  b = performance.now();
+                  D = performance.now();
               },
               VIDEO_SIZE_UPDATE: function (e) {
                   let { streamId: t, dimensions: n, zoom: r } = e;
@@ -366,7 +366,7 @@ let V = new B(
               VOICE_STATE_UPDATES: function (e) {
                   let { voiceStates: t, receivedAt: n } = e;
                   return (
-                      (D = !1),
+                      (b = !1),
                       t.reduce((e, t) => {
                           if (
                               (O?.updateVoiceStates(t.userId, t.channelId),
@@ -398,7 +398,7 @@ let V = new B(
                                     w());
                           else {
                               if (t.sessionId !== r || null == t.channelId) return e;
-                              if (!a && null != y && (0, s.tB)() - y >= 3e5) return ((D = !0), e);
+                              if (!a && null != L && (0, s.tB)() - L >= 3e5) return ((b = !0), e);
                               ((S = null),
                                   (C = null),
                                   (i = U(t.guildId, t.channelId, n)),

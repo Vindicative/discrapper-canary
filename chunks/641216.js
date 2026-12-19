@@ -1,33 +1,33 @@
-var e = u(855986),
-    r = u(290595),
-    i = u(171316),
-    o = u(419954),
-    c = u(153488),
-    A = u(975571),
-    f = u(780964),
-    l = u(972737),
-    T = u(652215),
-    s = u(792996);
-let a = (0, o.zD)(f.X.DATA_USAGE_PERSONALIZATION_SETTING, {
-    useTitle: () => s.intl.string(s.t.MNKzyg),
+var n = i(855986),
+    s = i(290595),
+    l = i(171316),
+    u = i(419954),
+    A = i(153488),
+    r = i(975571),
+    a = i(780964),
+    d = i(972737),
+    c = i(652215),
+    S = i(146587);
+let T = (0, u.zD)(a.WebUserSettings.DATA_USAGE_PERSONALIZATION_SETTING, {
+    useTitle: () => S.intl.string(S.t.MNKzyg),
     useSubtitle: () =>
-        s.intl.format(s.t["2SiYln"], { helpdeskArticle: A.A.getArticleURL(T.MVz.DATA_USED_FOR_RECOMMENDED) }),
+        S.intl.format(S.t["2SiYln"], { helpdeskArticle: r.A.getArticleURL(c.MVz.DATA_USED_FOR_RECOMMENDED) }),
     useValue: function () {
-        return (0, e.bG)([c.A], () => c.A.hasConsented(T.YAq.PERSONALIZATION));
+        return (0, n.bG)([A.A], () => A.A.hasConsented(c.YAq.PERSONALIZATION));
     },
     setValue: function (t) {
         t
-            ? (0, r.U)([T.YAq.PERSONALIZATION], []).catch(l.i)
-            : (0, l.O)({
-                  header: s.intl.string(s.t["9SNpzv"]),
-                  confirmText: s.intl.string(s.t["9g5UGw"]),
-                  cancelText: s.intl.string(s.t["+ZLPw9"]),
+            ? (0, s.U)([c.YAq.PERSONALIZATION], []).catch(d.i)
+            : (0, d.O)({
+                  header: S.intl.string(S.t["9SNpzv"]),
+                  confirmText: S.intl.string(S.t["9g5UGw"]),
+                  cancelText: S.intl.string(S.t["+ZLPw9"]),
                   onConfirm: () => {
-                      (0, r.U)([], [T.YAq.PERSONALIZATION]).catch(l.i);
+                      (0, s.U)([], [c.YAq.PERSONALIZATION]).catch(d.i);
                   },
-                  body: s.intl.string(s.t.gJvDDh),
+                  body: S.intl.string(S.t.gJvDDh),
               });
     },
-    useDisabled: i.uM,
+    useDisabled: l.uM,
 });
-u.d(n, {}, { _: a });
+i.d(e, {}, { _: T });

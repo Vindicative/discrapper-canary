@@ -5,42 +5,42 @@ var i = n(855986),
     l = n(287809),
     o = n(403362),
     d = n(661191);
-let c = {};
-function u(e) {
+let u = {};
+function c(e) {
     let t = s.A.getChannel(e?.channel_id);
     if (null == t || !t.isForumPost()) return !1;
-    let n = c[t.id];
+    let n = u[t.id];
     return d.default.compare(e?.id, n?.message?.id) > -1;
 }
 function _(e, t) {
     let n = null == t ? null : (0, a.rh)(t);
-    return ((c[e] = { loaded: !0, message: n }), !0);
+    return ((u[e] = { loaded: !0, message: n }), !0);
 }
 function E(e) {
-    return c[e]?.message;
+    return u[e]?.message;
 }
-function A(e) {
+function f(e) {
     let { threads: t, mostRecentMessages: n } = e;
     (t.forEach((e) => _(e.id, null)),
         n?.filter(o.Vq).forEach((e) => {
             _(e.channel_id, e);
         }));
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "ForumPostRecentMessageStore";
     initialize() {
         this.waitFor(s.A, l.default);
     }
     getMessageState(e) {
-        return (e in c || (c[e] = { loaded: !1, message: null }), c[e]);
+        return (e in u || (u[e] = { loaded: !1, message: null }), u[e]);
     }
 }
-new f(r.h, {
+new A(r.h, {
     CONNECTION_OPEN: function () {
-        c = {};
+        u = {};
     },
     MESSAGE_CREATE: function (e) {
-        if (e.isPushNotification || !u(e.message)) return !1;
+        if (e.isPushNotification || !c(e.message)) return !1;
         e.message.channel_id === d.default.castMessageIdAsChannelId(e.message.id)
             ? _(e.message.channel_id, null)
             : _(e.message.channel_id, e.message);
@@ -48,22 +48,22 @@ new f(r.h, {
     MESSAGE_UPDATE: function (e) {
         var t, n;
         let i, r;
-        if (!u(e.message) || e.message.channel_id === e.message.id) return !1;
+        if (!c(e.message) || e.message.channel_id === e.message.id) return !1;
         ((t = e.message.channel_id),
             (n = e.message),
-            (i = c[t]),
+            (i = u[t]),
             (r = E(t)),
-            null == i || null == r || (c[t] = { ...i, message: (0, a.IU)(r, n) }));
+            null == i || null == r || (u[t] = { ...i, message: (0, a.IU)(r, n) }));
     },
     MESSAGE_DELETE: function (e) {
         var t, n;
         let i;
-        return ((t = e.channelId), (n = e.id), (i = E(t)), i?.id === n && (delete c[t], !0));
+        return ((t = e.channelId), (n = e.id), (i = E(t)), i?.id === n && (delete u[t], !0));
     },
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e;
         for (let e in t) _(e, t[e].most_recent_message);
     },
-    LOAD_ARCHIVED_THREADS_SUCCESS: A,
-    LOAD_THREADS_SUCCESS: A,
+    LOAD_ARCHIVED_THREADS_SUCCESS: f,
+    LOAD_THREADS_SUCCESS: f,
 });

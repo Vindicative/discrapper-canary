@@ -5,7 +5,7 @@ var i = n(867051),
     l = n(240248),
     o = n(652215);
 let d = new Set([o.ftr.EXPLICIT, o.ftr.AGE_RESTRICTED]),
-    c = Object.freeze({
+    u = Object.freeze({
         mfaLevel: o.EkJ.NONE,
         preferredLocale: "en-US",
         afkTimeout: 0,
@@ -51,7 +51,7 @@ let d = new Set([o.ftr.EXPLICIT, o.ftr.AGE_RESTRICTED]),
         incidentsData: null,
         linkedGameOrganization: null,
     });
-function u(e, t) {
+function c(e, t) {
     let n = "string" == typeof t ? t : null != t ? t.id : null;
     return e.ownerId === n;
 }
@@ -70,19 +70,27 @@ n.d(
                 i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
             return a.Ay.getGuildIconURL({ id: e.id, size: t, icon: e.icon, canAnimate: n, lossless: i });
         },
+        Ns: function (e) {
+            return (
+                null != e &&
+                e.nsfwLevel === o.ftr.AGE_RESTRICTED &&
+                e.ownerConfiguredContentLevel !== o.ftr.AGE_RESTRICTED &&
+                (0, r.v)("guild_record")
+            );
+        },
         Rb: function (e) {
             return (0, l.oN)(e.name);
         },
         af: function (e) {
             return s.default.castGuildIdAsEveryoneGuildRoleId(e.id);
         },
-        bM: u,
-        do: c,
+        bM: c,
+        do: u,
         kn: function (e, t) {
             return (0, i.hZ)(e, "joinedAt", "string" == typeof t ? new Date(t) : t);
         },
         ok: function (e, t) {
-            return (!!t.mfaEnabled || e.mfaLevel !== o.EkJ.ELEVATED) && u(e, t);
+            return (!!t.mfaEnabled || e.mfaLevel !== o.EkJ.ELEVATED) && c(e, t);
         },
         uA: d,
         wh: function (e) {

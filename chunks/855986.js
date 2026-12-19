@@ -1,16 +1,16 @@
 let i;
 n.d(t, {
     ru: () => a.r,
-    AF: () => f,
+    AF: () => A,
     mk: () => I,
-    V5: () => B,
-    il: () => L,
-    UT: () => $,
-    Ay: () => X,
-    My: () => F.My,
-    bG: () => F.bG,
-    yK: () => F.yK,
-    cf: () => F.cf,
+    V5: () => H,
+    il: () => y,
+    UT: () => X,
+    Ay: () => q,
+    My: () => V.My,
+    bG: () => V.bG,
+    yK: () => V.yK,
+    cf: () => V.cf,
 });
 var r,
     a = n(968441);
@@ -20,8 +20,8 @@ var s = n(284009),
     o = n(61090);
 (n(423034), n.g.performance);
 var d = n(611599),
-    c = n(390225),
-    u = n(39304),
+    u = n(390225),
+    c = n(39304),
     _ = n(294997);
 let E = new Set([
         "APP_STATE_UPDATE",
@@ -39,8 +39,8 @@ let E = new Set([
         "UPLOAD_FAIL",
         "WRITE_CACHES",
     ]),
-    A = new d.Vy("Flux");
-var f = (((r = {})[(r.Early = 0)] = "Early"), (r[(r.Database = 1)] = "Database"), (r[(r.Default = 2)] = "Default"), r);
+    f = new d.Vy("Flux");
+var A = (((r = {})[(r.Early = 0)] = "Early"), (r[(r.Database = 1)] = "Database"), (r[(r.Default = 2)] = "Default"), r);
 let h = [0, 1, 2];
 class I {
     _interceptors = [];
@@ -89,13 +89,13 @@ class I {
     flushWaitQueue() {
         if (!this._processingWaitQueue)
             try {
-                ((this._processingWaitQueue = !0), (c.A.isDispatching = !0));
+                ((this._processingWaitQueue = !0), (u.A.isDispatching = !0));
                 let e = 0;
                 for (; this._waitQueue.length > 0;) {
                     if (++e > 100) {
-                        let e = u.lK();
+                        let e = c.lK();
                         throw (
-                            A.error("LastFewActions", e),
+                            f.error("LastFewActions", e),
                             this._sentryUtils?.addBreadcrumb({
                                 message: "Dispatcher: Dispatch loop detected",
                                 data: { lastFewActions: e },
@@ -104,10 +104,10 @@ class I {
                         );
                     }
                     for (; this._waitQueue.length > 0;) this._waitQueue.shift()();
-                    c.A.emit();
+                    u.A.emit();
                 }
             } finally {
-                ((this._processingWaitQueue = !1), (c.A.isDispatching = !1));
+                ((this._processingWaitQueue = !1), (u.A.isDispatching = !1));
             }
     }
     _dispatchWithDevtools(e) {
@@ -119,9 +119,9 @@ class I {
             `Dispatch.dispatch(...): Cannot dispatch in the middle of a dispatch. Action: ${e.type} Already dispatching: ${this._currentDispatchActionType}`,
         ),
             l()(null != e.type && "" !== e.type, "Dispatch.dispatch(...) called without an action type"),
-            E.has(e.type) && A.log(`Dispatching ${e.type}`),
+            E.has(e.type) && f.log(`Dispatching ${e.type}`),
             e.type,
-            u.WQ(e.type));
+            c.WQ(e.type));
         let t = this.actionLogger.log(e, (t) => {
             try {
                 ((this._currentDispatchActionType = e.type), this._dispatch(e, t));
@@ -129,7 +129,7 @@ class I {
                 this._currentDispatchActionType = null;
             }
         });
-        t.totalTime > 100 && A.verbose(`Slow dispatch on ${e.type}: ${t.totalTime}ms`);
+        t.totalTime > 100 && f.verbose(`Slow dispatch on ${e.type}: ${t.totalTime}ms`);
         try {
             (e.type, e.type);
         } catch (e) {}
@@ -247,7 +247,7 @@ class p {
 function m(e, t) {
     Object.defineProperty(e, "name", { value: t });
 }
-var g = n(64015),
+var g = n(500764),
     T = n.n(g),
     S = n(506774);
 n(142703);
@@ -291,7 +291,7 @@ let C = [],
             (e(), (i = null));
         };
     });
-class L {
+class y {
     _changeCallbacks = new N();
     _reactChangeCallbacks = new N();
     _syncWiths = [];
@@ -305,7 +305,7 @@ class L {
     }
     static initialized = R;
     static destroy() {
-        ((C.length = 0), c.A.destroy());
+        ((C.length = 0), u.A.destroy());
     }
     static getAll() {
         return C;
@@ -323,8 +323,8 @@ class L {
     }
     doEmitChanges = (e) => {
         (this._changeCallbacks.hasAny() || this._reactChangeCallbacks.hasAny() || this._syncWiths.length > 0) &&
-            (c.A.markChanged(this),
-            c.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && c.A.resume(!1));
+            (u.A.markChanged(this),
+            u.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && u.A.resume(!1));
     };
     getName() {
         return this.constructor.displayName ?? this.constructor.name;
@@ -344,7 +344,7 @@ class L {
             let a,
                 s = 0,
                 l = () => {
-                    s !== c.A.getChangeSentinel() && ((s = c.A.getChangeSentinel()), !1 !== t() && this.emitChange());
+                    s !== u.A.getChangeSentinel() && ((s = u.A.getChangeSentinel()), !1 !== t() && this.emitChange());
                 };
             ((i = n ?? 0),
                 (r = l),
@@ -385,7 +385,7 @@ class L {
         );
     }
     emitChange() {
-        c.A.markChanged(this);
+        u.A.markChanged(this);
     }
     addChangeListener = this._changeCallbacks.add;
     removeChangeListener = this._changeCallbacks.remove;
@@ -401,9 +401,11 @@ class L {
         this._mustEmitChanges = e;
     }
 }
-let y = { _state: void 0, _version: void 0 },
-    D = null;
-class b extends L {
+let L = { _state: void 0, _version: void 0 },
+    b = null,
+    D = new d.Vy("PersistedStore"),
+    v = !1;
+class P extends y {
     static allPersistKeys = new Set();
     static userAgnosticPersistKeys = new Set();
     static _writePromises = new Map();
@@ -420,27 +422,27 @@ class b extends L {
     _version = null == this.getClass().migrations ? 0 : this.getClass().migrations.length;
     static clearAll(e) {
         return (
-            (D = e),
-            null == b._clearAllPromise &&
-                (b._clearAllPromise = new Promise((t) => {
+            (b = e),
+            null == P._clearAllPromise &&
+                (P._clearAllPromise = new Promise((t) => {
                     requestIdleCallback(
                         () => {
-                            (b.clearPersistQueue(e),
-                                b.allPersistKeys.forEach((t) => {
-                                    b.shouldClear(e, t) && S.w.remove(t);
+                            (P.clearPersistQueue(e),
+                                P.allPersistKeys.forEach((t) => {
+                                    P.shouldClear(e, t) && S.w.remove(t);
                                 }),
-                                L.getAll().forEach((t) => {
-                                    t instanceof b &&
-                                        b.shouldClear(e, t.getClass().persistKey) &&
+                                y.getAll().forEach((t) => {
+                                    t instanceof P &&
+                                        P.shouldClear(e, t.getClass().persistKey) &&
                                         ((t._isInitialized = !1), t.initializeIfNeeded());
                                 }),
-                                (b._clearAllPromise = null),
+                                (P._clearAllPromise = null),
                                 t());
                         },
                         { timeout: 500 },
                     );
                 })),
-            b._clearAllPromise
+            P._clearAllPromise
         );
     }
     static shouldClear(e, t) {
@@ -449,34 +451,34 @@ class b extends L {
             case "all":
                 return !0;
             case "user-data-only":
-                return !b.userAgnosticPersistKeys.has(t);
+                return !P.userAgnosticPersistKeys.has(t);
             default:
                 return (e.type, !1);
         }
     }
     static clearPersistQueue(e) {
-        (b._writeResolvers.forEach((t, n) => {
+        (P._writeResolvers.forEach((t, n) => {
             let [i, r] = t;
-            b.shouldClear(e, n) &&
-                (b._writePromises.delete(n), b._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
+            P.shouldClear(e, n) &&
+                (P._writePromises.delete(n), P._writeResolvers.delete(n), cancelIdleCallback(r), i(!1));
         }),
-            b._writePromises.clear(),
-            b._writeResolvers.clear());
+            P._writePromises.clear(),
+            P._writeResolvers.clear());
     }
     static getAllStates() {
-        return Promise.all(Array.from(b._writePromises.values())).then(() => {
+        return Promise.all(Array.from(P._writePromises.values())).then(() => {
             let e = {};
             return (
-                b.allPersistKeys.forEach((t) => {
-                    e[t] = (S.w.get(t) ?? y)._state;
+                P.allPersistKeys.forEach((t) => {
+                    e[t] = (S.w.get(t) ?? L)._state;
                 }),
                 e
             );
         });
     }
     static initializeAll(e) {
-        L.getAll().forEach((t) => {
-            if (t instanceof b) {
+        y.getAll().forEach((t) => {
+            if (t instanceof P) {
                 let n = t.getClass().persistKey;
                 e.hasOwnProperty(n) && t.initializeFromState(e[n]);
             }
@@ -486,14 +488,14 @@ class b extends L {
         (this.initialize(e) && this.asyncPersist(),
             this._isInitialized
                 ? this.emitChange()
-                : (b.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
+                : (P.allPersistKeys.add(this.getClass().persistKey), (this._isInitialized = !0)));
     }
     static destroy() {
-        ((D = null),
-            L.destroy(),
-            b.clearPersistQueue({ type: "all" }),
-            b.allPersistKeys.clear(),
-            b.userAgnosticPersistKeys.clear());
+        ((b = null),
+            y.destroy(),
+            P.clearPersistQueue({ type: "all" }),
+            P.allPersistKeys.clear(),
+            P.userAgnosticPersistKeys.clear());
     }
     constructor(e, t, n) {
         if ((super(e, t, n), "string" != typeof this.getClass().persistKey))
@@ -513,8 +515,8 @@ class b extends L {
     initializeIfNeeded() {
         if (!this._isInitialized) {
             let e = Date.now();
-            b.allPersistKeys.add(this.getClass().persistKey);
-            let { state: t, requiresPersist: n } = b.migrateAndReadStoreState(
+            P.allPersistKeys.add(this.getClass().persistKey);
+            let { state: t, requiresPersist: n } = P.migrateAndReadStoreState(
                 this.getClass().persistKey,
                 this.getClass().migrations,
             );
@@ -524,8 +526,8 @@ class b extends L {
         }
     }
     static migrateAndReadStoreState(e, t) {
-        if (null != D && b.shouldClear(D, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
-        let { _state: n, _version: i, ...r } = (null != b._clearAllPromise ? null : S.w.get(e)) ?? y,
+        if (null != b && P.shouldClear(b, e)) return (S.w.remove(e), { state: void 0, requiresPersist: !1 });
+        let { _state: n, _version: i, ...r } = (null != P._clearAllPromise ? null : S.w.get(e)) ?? L,
             a = null == t ? 0 : t.length;
         if (0 !== a && i !== a && null != t) {
             let e = i ?? 0,
@@ -537,20 +539,32 @@ class b extends L {
     }
     callback = (e) => {
         let { persistKey: t } = this.getClass();
-        (this.persist(), b._writePromises.delete(t), b._writeResolvers.delete(t), e());
+        try {
+            this.persist();
+        } catch (n) {
+            if (
+                (P._writePromises.delete(t),
+                P._writeResolvers.delete(t),
+                e(!1),
+                "object" == typeof n && null != n && "QuotaExceededError" === n.name)
+            )
+                return void (!v && ((v = !0), D.warn("Storage is full, so stores are not being saved.")));
+            throw n;
+        }
+        (P._writePromises.delete(t), P._writeResolvers.delete(t), e());
     };
     throttledCallback = T()((e) => this.callback(e), this.getClass().throttleDelay, { leading: !1 });
     asyncPersist() {
         let { persistKey: e, disableWrite: t, throttleDelay: n } = this.getClass();
-        if (b.disableWrites || t) return Promise.resolve(!1);
-        let i = b._writePromises.get(e);
+        if (P.disableWrites || t) return Promise.resolve(!1);
+        let i = P._writePromises.get(e);
         return (
             null != i ||
                 ((i = new Promise((t) => {
                     let i = n > 0 ? () => this.throttledCallback(t) : () => this.callback(t);
-                    b._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
+                    P._writeResolvers.set(e, [t, requestIdleCallback(i, { timeout: 500 })]);
                 })),
-                b._writePromises.set(e, i)),
+                P._writePromises.set(e, i)),
             i
         );
     }
@@ -565,30 +579,30 @@ class b extends L {
         S.w.remove(e);
     }
 }
-class v extends b {
+class M extends P {
     initializeFromState(e) {
-        return (b.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
+        return (P.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeFromState(e));
     }
     initializeIfNeeded() {
-        return (b.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
+        return (P.userAgnosticPersistKeys.add(this.getClass().persistKey), super.initializeIfNeeded());
     }
     getState() {
         return this.getUserAgnosticState();
     }
 }
-var P = n(477900),
-    M = n(582128),
-    U = n(52133);
-function w(e) {
+var U = n(477900),
+    w = n(582128),
+    G = n(52133);
+function x(e) {
     return e.displayName ?? e.name ?? "<Unknown>";
 }
-function G(e) {
+function k(e) {
     let t = null,
         n = null;
     function i(e) {
-        return null != t && null != n && (0, U.A)(t, e)
+        return null != t && null != n && (0, G.A)(t, e)
             ? n
-            : null != t && null != n && (0, U.A)(t, e)
+            : null != t && null != n && (0, G.A)(t, e)
               ? ((t = e), n)
               : null;
     }
@@ -604,11 +618,11 @@ function G(e) {
         r
     );
 }
-var x = n(196765),
-    k = n(158390),
-    F = n(164636);
-let B = Symbol("NO_DATA");
-class V extends Error {
+var F = n(196765),
+    B = n(158390),
+    V = n(164636);
+let H = Symbol("NO_DATA");
+class j extends Error {
     name = "HTTPResponseError";
     status = 0;
     retryAfter;
@@ -619,43 +633,43 @@ class V extends Error {
         this.retryAfter = e;
     }
 }
-function H(e) {
+function W(e) {
     if ("number" == typeof e && Number.isFinite(e) && !(e <= 0)) return e;
 }
-function j(e, t) {
-    return Array.isArray(e) && Array.isArray(t) ? (0, U.v)(e, t) : Object.is(e, t);
+function Y(e, t) {
+    return Array.isArray(e) && Array.isArray(t) ? (0, G.v)(e, t) : Object.is(e, t);
 }
-function W(e) {
-    return e instanceof V && (e.status >= 500 || 429 === e.status);
+function K(e) {
+    return e instanceof j && (e.status >= 500 || 429 === e.status);
 }
-function Y() {
-    return new k.A();
+function $() {
+    return new B.A();
 }
-let K = (0, x.v)(() => ({
+let z = (0, F.v)(() => ({
     isLoading: !1,
     error: null,
-    backoff: new k.A(),
+    backoff: new B.A(),
     lastSuccessAt: null,
     failureLockedUntil: null,
 }));
-function $(e, t) {
+function X(e, t) {
     let {
             getQueryId: n,
             get: i,
             load: r,
             getIsLoading: a,
             getError: s,
-            retryConfig: { maxRetries: l = 5, backoff: o = Y, retryableErrors: d = W } = {},
-            staleAfter: c,
-            failureStaleAfter: u,
+            retryConfig: { maxRetries: l = 5, backoff: o = $, retryableErrors: d = K } = {},
+            staleAfter: u,
+            failureStaleAfter: c,
         } = t,
         _ = new Map();
     function E(e) {
-        if (null == e) return K;
+        if (null == e) return z;
         let t = _.get(e);
         return (
             null == t &&
-                ((t = (0, x.v)(() => ({
+                ((t = (0, F.v)(() => ({
                     isLoading: !1,
                     error: null,
                     backoff: o(),
@@ -666,21 +680,21 @@ function $(e, t) {
             t
         );
     }
-    async function A(e) {
+    async function f(e) {
         let { queryId: t, args: n, refetch: s = !1, useStoreState: o = E(t) } = e,
             _ = o.getState().backoff,
-            f = a?.(...n) ?? o.getState().isLoading;
-        if (null != t && !f) {
+            A = a?.(...n) ?? o.getState().isLoading;
+        if (null != t && !A) {
             if (!s) {
                 let e = i(...n);
                 if (
-                    e === B ||
+                    e === H ||
                     (null != e &&
                         !(function (e, t) {
                             if (null == t) return !1;
                             let { lastSuccessAt: n } = e.getState();
                             return null == n || Date.now() - n > 1e3 * t;
-                        })(o, c))
+                        })(o, u))
                 )
                     return;
                 let { failureLockedUntil: t } = o.getState();
@@ -695,12 +709,12 @@ function $(e, t) {
                 let e = (function (e) {
                     if (e instanceof Error) return e;
                     if ("object" == typeof e && null != e && "status" in e && "number" == typeof e.status) {
-                        let t = H(e.retryAfter);
+                        let t = W(e.retryAfter);
                         if ("body" in e && null != e.body && "object" == typeof e.body && "message" in e.body) {
-                            let n = new V(String(e.body.message));
+                            let n = new j(String(e.body.message));
                             return (n.setStatus(e.status), n.setRetryAfter(t), n);
                         }
-                        let n = new V(
+                        let n = new j(
                             Object.entries(e)
                                 .map((e) => {
                                     let [t, n] = e;
@@ -714,59 +728,59 @@ function $(e, t) {
                 })(i);
                 if ((o.setState({ error: e, isLoading: !1 }), d(e) && l > _.fails)) {
                     let i;
-                    (await _.failAsync(null == (i = H(e.retryAfter)) ? 0 : 1e3 * i),
-                        await A({ queryId: t, args: n, useStoreState: o, refetch: s }));
-                } else null != u && o.setState({ failureLockedUntil: Date.now() + 1e3 * u });
+                    (await _.failAsync(null == (i = W(e.retryAfter)) ? 0 : 1e3 * i),
+                        await f({ queryId: t, args: n, useStoreState: o, refetch: s }));
+                } else null != c && o.setState({ failureLockedUntil: Date.now() + 1e3 * c });
             }
         }
     }
-    function f() {
+    function A() {
         for (var t = arguments.length, r = Array(t), l = 0; l < t; l++) r[l] = arguments[l];
         let o = (function (e) {
-                let [t, n] = (0, M.useState)(e);
-                return (e === t || (0, U.v)(e, t) || n(e), t);
+                let [t, n] = (0, w.useState)(e);
+                return (e === t || (0, G.v)(e, t) || n(e), t);
             })(r),
             d = Array.isArray(e) ? e : [e],
-            c = n(...o),
-            u = E(c),
-            _ = (0, F.bG)(d, () => a?.(...o), [o]),
-            f = u((e) => null == a && e.isLoading),
-            h = (0, F.bG)(d, () => s?.(...o), [o]),
-            I = u((e) => (null == s ? e.error : null)),
-            p = (0, F.bG)(d, () => i(...o), [o], j);
+            u = n(...o),
+            c = E(u),
+            _ = (0, V.bG)(d, () => a?.(...o), [o]),
+            A = c((e) => null == a && e.isLoading),
+            h = (0, V.bG)(d, () => s?.(...o), [o]),
+            I = c((e) => (null == s ? e.error : null)),
+            p = (0, V.bG)(d, () => i(...o), [o], Y);
         return (
-            (0, M.useEffect)(() => {
-                A({ queryId: c, args: o, useStoreState: u });
-            }, [c, o, u]),
+            (0, w.useEffect)(() => {
+                f({ queryId: u, args: o, useStoreState: c });
+            }, [u, o, c]),
             {
-                data: p === B ? null : p,
+                data: p === H ? null : p,
                 error: h ?? I,
-                isLoading: _ ?? f,
-                refetch: (0, M.useCallback)(() => {
-                    A({ queryId: c, args: o, useStoreState: u, refetch: !0 });
-                }, [c, o, u]),
+                isLoading: _ ?? A,
+                refetch: (0, w.useCallback)(() => {
+                    f({ queryId: u, args: o, useStoreState: c, refetch: !0 });
+                }, [u, o, c]),
             }
         );
     }
     return (
-        (f.refetch = async function () {
+        (A.refetch = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             let r = n(...t),
                 a = E(r);
             (a.getState().backoff.succeed(),
                 a.setState({ failureLockedUntil: null }),
-                await A({ queryId: r, args: t, useStoreState: a, refetch: !0 }));
+                await f({ queryId: r, args: t, useStoreState: a, refetch: !0 }));
         }),
-        (f.fetchMany = async function () {
+        (A.fetchMany = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             await Promise.all(
                 t.map((e) => {
                     let t = n(...e);
-                    return A({ queryId: t, args: e, useStoreState: E(t) });
+                    return f({ queryId: t, args: e, useStoreState: E(t) });
                 }),
             );
         }),
-        (f.refetchMany = async function () {
+        (A.refetchMany = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             await Promise.all(
                 t.map((e) => {
@@ -775,33 +789,33 @@ function $(e, t) {
                     return (
                         i.getState().backoff.succeed(),
                         i.setState({ failureLockedUntil: null }),
-                        A({ queryId: t, args: e, useStoreState: i, refetch: !0 })
+                        f({ queryId: t, args: e, useStoreState: i, refetch: !0 })
                     );
                 }),
             );
         }),
-        f
+        A
     );
 }
-let X = {
-    Emitter: c.A,
-    Store: L,
-    PersistedStore: b,
-    DeviceSettingsStore: class extends v {},
-    OfflineCacheStore: class extends v {},
+let q = {
+    Emitter: u.A,
+    Store: y,
+    PersistedStore: P,
+    DeviceSettingsStore: class extends M {},
+    OfflineCacheStore: class extends M {},
     connectStores: function (e, t, n) {
         return null != n && n.forwardRef
             ? (function (e, t) {
                   return (n) => {
-                      let i = `FluxContainer(${w(n)})`;
-                      class r extends M.Component {
+                      let i = `FluxContainer(${x(n)})`;
+                      class r extends w.Component {
                           static displayName = i;
-                          memoizedGetStateFromStores = G(t);
+                          memoizedGetStateFromStores = k(t);
                           listener = new a.r(e, () => {
                               let e = this.memoizedGetStateFromStores.getCachedResult(this.props.childProps);
                               (null != e &&
                                   (this.memoizedGetStateFromStores.clear(),
-                                  (0, U.A)(this.memoizedGetStateFromStores(this.props.childProps), e))) ||
+                                  (0, G.A)(this.memoizedGetStateFromStores(this.props.childProps), e))) ||
                                   this.forceUpdate();
                           });
                           componentDidMount() {
@@ -813,27 +827,27 @@ let X = {
                           render() {
                               let { forwardedConnectStoresRef: e, childProps: t } = this.props,
                                   i = this.memoizedGetStateFromStores(t);
-                              return (0, P.jsx)(n, { ref: e, ...t, ...i });
+                              return (0, U.jsx)(n, { ref: e, ...t, ...i });
                           }
                       }
                       function s(e) {
                           let { ref: t, ...n } = e;
-                          return (0, P.jsx)(r, { childProps: n, forwardedConnectStoresRef: t });
+                          return (0, U.jsx)(r, { childProps: n, forwardedConnectStoresRef: t });
                       }
                       return ((s.displayName = `ForwardRef(${i})`), s);
                   };
               })(e, t)
             : (function (e, t) {
                   return (n) => {
-                      let i = `FluxContainer(${w(n)})`;
-                      class r extends M.Component {
+                      let i = `FluxContainer(${x(n)})`;
+                      class r extends w.Component {
                           static displayName = i;
-                          memoizedGetStateFromStores = G(t);
+                          memoizedGetStateFromStores = k(t);
                           listener = new a.r(e, () => {
                               let e = this.memoizedGetStateFromStores.getCachedResult(this.props);
                               (null != e &&
                                   (this.memoizedGetStateFromStores.clear(),
-                                  (0, U.A)(this.memoizedGetStateFromStores(this.props), e))) ||
+                                  (0, G.A)(this.memoizedGetStateFromStores(this.props), e))) ||
                                   this.forceUpdate();
                           });
                           componentDidMount() {
@@ -844,7 +858,7 @@ let X = {
                           }
                           render() {
                               let e = this.memoizedGetStateFromStores(this.props);
-                              return (0, P.jsx)(n, { ...this.props, ...e });
+                              return (0, U.jsx)(n, { ...this.props, ...e });
                           }
                       }
                       return r;
@@ -852,9 +866,9 @@ let X = {
               })(e, t);
     },
     initialize: function () {
-        L.initialize();
+        y.initialize();
     },
     get initialized() {
-        return L.initialized;
+        return y.initialized;
     },
 };

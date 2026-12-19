@@ -1,9 +1,9 @@
 var i = n(477900),
-    s = n(582128),
-    l = n(866665),
+    l = n(582128),
+    s = n(866665),
     r = n(683063),
-    a = n(426983),
-    o = n(176128),
+    o = n(426983),
+    a = n(176128),
     c = n(454938),
     u = n(714991),
     d = n(554783),
@@ -14,12 +14,12 @@ n.d(
     {
         Q: function (e) {
             let t,
-                { guild: n, children: f, subtitle: E } = e,
-                I = (0, c.A)(n),
-                h = s.useMemo(() => {
-                    if (I) {
-                        let e = (0, o.Jp)(n);
-                        return (0, a.K)(e) !== a._.NONE;
+                { guild: n, children: f, subtitle: g } = e,
+                h = (0, c.A)(n),
+                E = l.useMemo(() => {
+                    if (h) {
+                        let e = (0, a.Jp)(n);
+                        return (0, o.K)(e) !== o._.NONE;
                     }
                     return (
                         n.features.has(m.GuildFeatures.INTERNAL_EMPLOYEE_ONLY) ||
@@ -27,21 +27,21 @@ n.d(
                         n.features.has(m.GuildFeatures.VERIFIED) ||
                         n.features.has(m.GuildFeatures.PARTNERED)
                     );
-                }, [n, I]);
-            return h || null != E
-                ? (h && I
+                }, [n, h]);
+            return E || null != g
+                ? (E && h
                       ? (t = (0, i.jsx)(d.A, { disableBoostClick: !0, guild: n, size: 20 }))
-                      : h && (t = (0, i.jsx)(u.A, { guild: n, size: 20 })),
+                      : E && (t = (0, i.jsx)(u.A, { guild: n, size: 20 })),
                   (0, i.jsx)(r.u, {
                       asset: t,
                       assetSize: 20,
                       position: "right",
                       align: "center",
-                      title: null != E ? n.name : void 0,
-                      body: E ?? n.name,
+                      title: null != g ? n.name : void 0,
+                      body: g ?? n.name,
                       children: f,
                   }))
-                : (0, i.jsx)(l.m, { position: "right", align: "center", text: n.name, children: f });
+                : (0, i.jsx)(s.m, { position: "right", align: "center", text: n.name, children: f });
         },
     },
 );

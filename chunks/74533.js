@@ -1,26 +1,29 @@
-(n.d(t, { $: () => g }), n(321073));
+(n.d(t, { $: () => T }), n(321073));
 var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
-    l = n(515029),
+    l = n(397524),
     o = n.n(l),
     d = n(330573),
-    c = n(448539),
-    u = n(154327),
+    u = n(448539),
+    c = n(154327),
     _ = n(715828),
     E = n(484702),
-    A = n(403431);
-let f = Object.freeze({ spacerTop: 0, totalHeight: 0, items: [], isSidebarVisible: !1 });
+    f = n(403431);
+let A = Object.freeze({ spacerTop: 0, totalHeight: 0, items: [], isSidebarVisible: !1 });
 var h = n(354730),
     I = n(584648),
     p = n(751591),
     m = n(6095);
-function g(e, t, n, a) {
+function g() {
+    return { headers: [], rows: [], footers: [] };
+}
+function T(e, t, n, a) {
     let l = new Map(),
-        g =
+        T =
             "u" < typeof document
-                ? c.F
+                ? u.F
                 : new a((e) => {
                       e.forEach((e) => {
                           let { target: t } = e;
@@ -28,57 +31,57 @@ function g(e, t, n, a) {
                       });
                   });
     return function (a) {
-        let T,
-            S,
+        let S,
+            N,
             {
-                className: N,
-                onScroll: C,
-                onResize: O = null,
-                onContentResize: R = null,
+                className: C,
+                onScroll: O,
+                onResize: R = null,
+                onContentResize: y = null,
                 sections: L,
-                sectionHeight: y,
+                sectionHeight: b,
                 rowHeight: D,
-                footerHeight: b = 0,
-                sidebarHeight: v,
-                listHeaderHeight: P = 0,
-                renderSection: M,
-                renderRow: U,
-                renderFooter: w,
-                renderSidebar: G,
-                renderListHeader: x,
-                stickyListHeader: k,
-                wrapSection: F,
-                getAnchorId: B,
-                paddingTop: V,
-                paddingBottom: H,
-                scrollbarGutter: j = "stable",
-                fade: W = !1,
-                customTheme: Y = !1,
-                chunkSize: K,
-                style: $,
+                footerHeight: v = 0,
+                sidebarHeight: P,
+                listHeaderHeight: M = 0,
+                renderSection: U,
+                renderRow: w,
+                renderFooter: G,
+                renderSidebar: x,
+                renderListHeader: k,
+                stickyListHeader: F,
+                wrapSection: B,
+                getAnchorId: V,
+                paddingTop: H,
+                paddingBottom: j,
+                scrollbarGutter: W = "stable",
+                fade: Y = !1,
+                customTheme: K = !1,
+                chunkSize: $,
+                style: z,
                 innerId: X,
-                innerRole: z,
-                innerAriaLabel: q,
-                innerAriaMultiselectable: Q,
-                innerAriaOrientation: J,
-                innerClassName: Z,
-                innerTag: ee = "div",
-                disableFocusRingScope: et = !1,
-                ref: en,
-                ...ei
+                innerRole: q,
+                innerAriaLabel: Q,
+                innerAriaMultiselectable: J,
+                innerAriaOrientation: Z,
+                innerClassName: ee,
+                innerTag: et = "div",
+                disableFocusRingScope: en = !1,
+                ref: ei,
+                ...er
             } = a,
-            er = r.useRef(null),
             ea = r.useRef(null),
-            [es, el] = r.useState(!1),
-            { scrollerRef: eo, scrollerState: ed, getScrollerState: ec } = (0, u.A)(),
+            es = r.useRef(null),
+            [el, eo] = r.useState(!1),
+            { scrollerRef: ed, scrollerState: eu, getScrollerState: ec } = (0, c.A)(),
             {
-                spacerTop: eu,
-                totalHeight: e_,
-                items: eE,
+                spacerTop: e_,
+                totalHeight: eE,
+                items: ef,
                 isSidebarVisible: eA,
-                listComputer: ef,
-                forceUpdateOnChunkChange: eh,
-                anchor: eI,
+                listComputer: eh,
+                forceUpdateOnChunkChange: eI,
+                anchor: ep,
             } = (function (e) {
                 let {
                         sections: t,
@@ -89,22 +92,22 @@ function g(e, t, n, a) {
                         listHeaderHeight: l,
                         chunkSize: o = 256,
                         paddingTop: d = 0,
-                        paddingBottom: c = 0,
-                        getScrollerState: u,
+                        paddingBottom: u = 0,
+                        getScrollerState: c,
                         getAnchorId: h,
                     } = e,
                     I = (0, E.A)(),
-                    p = (0, r.useRef)(f),
+                    p = (0, r.useRef)(A),
                     [m] = (0, r.useState)(() => new _.A()),
                     {
                         dirty: g,
                         chunkStart: T,
                         chunkEnd: S,
                         forceUpdateOnChunkChange: N,
-                    } = (0, A.A)({ chunkSize: o, getScrollerState: u, forceUpdate: I }),
+                    } = (0, f.A)({ chunkSize: o, getScrollerState: c, forceUpdate: I }),
                     { items: C } = p.current,
                     O = null,
-                    { scrollTop: R } = u();
+                    { scrollTop: R } = c();
                 for (let e of C) {
                     if (0 === R) break;
                     if ("footer" === e.type || "header" === e.type || null == e.anchorId) continue;
@@ -114,11 +117,11 @@ function g(e, t, n, a) {
                         break;
                     }
                 }
-                let L = (0, r.useMemo)(() => {
+                let y = (0, r.useMemo)(() => {
                         let e = Math.max(0, T * o);
                         return null != s && e < s;
                     }, [o, T, s]),
-                    y = (0, r.useMemo)(
+                    L = (0, r.useMemo)(
                         () =>
                             g > 0
                                 ? p.current
@@ -127,62 +130,62 @@ function g(e, t, n, a) {
                                       rowHeight: i,
                                       footerHeight: a,
                                       listHeaderHeight: l,
-                                      paddingBottom: c,
+                                      paddingBottom: u,
                                       paddingTop: d,
                                       sections: t,
                                       getAnchorId: h,
                                   }),
                                   m.compute(Math.max(0, T * o), S * o)),
-                        [g, T, S, n, i, a, l, c, d, t, m, o, h],
+                        [g, T, S, n, i, a, l, u, d, t, m, o, h],
                     );
                 return (
                     (0, r.useLayoutEffect)(() => {
-                        p.current = y;
+                        p.current = L;
                     }),
-                    { ...y, listComputer: m, forceUpdateOnChunkChange: N, anchor: O, isSidebarVisible: L }
+                    { ...L, listComputer: m, forceUpdateOnChunkChange: N, anchor: O, isSidebarVisible: y }
                 );
             })({
                 sections: L,
-                sectionHeight: y,
+                sectionHeight: b,
                 rowHeight: D,
-                footerHeight: b,
-                sidebarHeight: v,
-                listHeaderHeight: P,
-                paddingTop: V,
-                paddingBottom: H,
-                chunkSize: K,
+                footerHeight: v,
+                sidebarHeight: P,
+                listHeaderHeight: M,
+                paddingTop: H,
+                paddingBottom: j,
+                chunkSize: $,
                 getScrollerState: ec,
-                getAnchorId: B,
+                getAnchorId: V,
             }),
-            ep = (0, h.A)(eo),
-            em = r.useRef(O),
-            eg = r.useRef(R);
+            em = (0, h.A)(ed),
+            eg = r.useRef(R),
+            eT = r.useRef(y);
         r.useLayoutEffect(() => {
-            ((em.current = O), (eg.current = R));
+            ((eg.current = R), (eT.current = y));
         });
-        let eT = r.useCallback(
+        let eS = r.useCallback(
                 function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 2;
-                    (e > ed.current.dirty && (ed.current.dirty = e), 2 === e && em.current?.(), eh(e));
+                    (e > eu.current.dirty && (eu.current.dirty = e), 2 === e && eg.current?.(), eI(e));
                 },
-                [eh, ed],
+                [eI, eu],
             ),
-            eS = r.useCallback(() => eT(), [eT]);
-        ((0, c.A)({ ref: eo, onUpdate: eS, key: "container", resizeObserver: g, listenerMap: l }),
-            (0, c.A)({ ref: ea, onUpdate: () => eg.current?.(), key: "content", resizeObserver: g, listenerMap: l }));
-        let eN =
-                ((T = r.useRef(eE)),
+            eN = r.useCallback(() => eS(), [eS]);
+        ((0, u.A)({ ref: ed, onUpdate: eN, key: "container", resizeObserver: T, listenerMap: l }),
+            (0, u.A)({ ref: es, onUpdate: () => eT.current?.(), key: "content", resizeObserver: T, listenerMap: l }));
+        let eC =
+                ((S = r.useRef(ef)),
                 r.useEffect(() => {
-                    T.current = eE;
-                }, [eE]),
-                r.useCallback(() => T.current, [])),
-            eC =
-                ((S = r.useRef(L)),
+                    S.current = ef;
+                }, [ef]),
+                r.useCallback(() => S.current, [])),
+            eO =
+                ((N = r.useRef(L)),
                 r.useEffect(() => {
-                    S.current = L;
+                    N.current = L;
                 }, [L]),
                 r.useCallback((e) => {
-                    let { current: t } = S,
+                    let { current: t } = N,
                         n = 0;
                     for (let i = 0; i < t.length; i++) {
                         let r = t[i];
@@ -192,12 +195,12 @@ function g(e, t, n, a) {
                     return [0, 0];
                 }, []));
         r.useImperativeHandle(
-            en,
+            ei,
             () => ({
-                getScrollerNode: () => eo.current,
+                getScrollerNode: () => ed.current,
                 getScrollerState: ec,
-                getItems: eN,
-                getSectionRowFromIndex: eC,
+                getItems: eC,
+                getSectionRowFromIndex: eO,
                 ...(function (e, t, n, i) {
                     let r = (0, I.A)(e, t, i);
                     function a(e, t) {
@@ -220,25 +223,25 @@ function g(e, t, n, a) {
                             r.scrollIntoViewRect({ start: o, end: o + d, padding: l, animate: i, callback: s });
                         },
                     };
-                })(eo, ec, ef, ep),
+                })(ed, ec, eh, em),
             }),
-            [eo, ec, eC, eN, ef, ep],
+            [ed, ec, eO, eC, eh, em],
         );
-        let eO = r.useCallback(
+        let eR = r.useCallback(
             (e) => {
-                (eT(1),
-                    null == er.current ? el(!0) : clearTimeout(er.current),
-                    (er.current = setTimeout(() => {
-                        ((er.current = null), el(!1));
+                (eS(1),
+                    null == ea.current ? eo(!0) : clearTimeout(ea.current),
+                    (ea.current = setTimeout(() => {
+                        ((ea.current = null), eo(!1));
                     }, 200)),
-                    null != C && C(e));
+                    null != O && O(e));
             },
-            [C, eT],
+            [O, eS],
         );
         return (
             r.useLayoutEffect(() => {
-                2 !== ed.current.dirty && (ed.current.dirty = 2);
-            }, [M, U, w, F, e_, eu, ed]),
+                2 !== eu.current.dirty && (eu.current.dirty = 2);
+            }, [U, w, G, B, eE, e_, eu]),
             !(function (e) {
                 let {
                     scrollerRef: t,
@@ -273,100 +276,117 @@ function g(e, t, n, a) {
                         (l(n.row) || l(n.row - 1) || l(n.row + 1));
                 }, [l]);
             })({
-                scrollerRef: eo,
-                anchor: eI,
+                scrollerRef: ed,
+                anchor: ep,
                 getScrollerState: ec,
-                listComputer: ef,
-                getAnchorId: B,
-                totalHeight: e_,
+                listComputer: eh,
+                getAnchorId: V,
+                totalHeight: eE,
             }),
             (0, i.jsxs)("div", {
-                ref: eo,
-                onScroll: eO,
-                className: s()(N, !1 === j ? void 0 : "stable" === j ? m.x2 : m.GV, {
+                ref: ed,
+                onScroll: eR,
+                className: s()(C, !1 === W ? void 0 : "stable" === W ? m.x2 : m.GV, {
                     [e]: !0,
-                    [t]: W,
-                    [n]: Y,
-                    [m.qw]: es,
+                    [t]: Y,
+                    [n]: K,
+                    [m.qw]: el,
                 }),
-                style: (0, p.Ay)($),
-                ...ei,
+                style: (0, p.Ay)(z),
+                ...er,
                 children: [
                     r.useMemo(
                         () =>
-                            (0, i.jsx)(ee, {
+                            (0, i.jsx)(et, {
                                 id: X,
-                                role: z,
-                                "aria-label": q,
-                                "aria-multiselectable": Q,
-                                "aria-orientation": J,
-                                style: { height: e_ },
-                                className: s()(m.Qs, Z),
-                                ref: ea,
+                                role: q,
+                                "aria-label": Q,
+                                "aria-multiselectable": J,
+                                "aria-orientation": Z,
+                                style: { height: eE },
+                                className: s()(m.Qs, ee),
+                                ref: es,
                                 children: (0, i.jsx)(d.t, {
-                                    disableFocusRingScope: et,
-                                    containerRef: ea,
+                                    disableFocusRingScope: en,
+                                    containerRef: es,
                                     children: (function (e) {
-                                        let {
-                                                renderSection: t,
-                                                renderRow: n,
-                                                renderFooter: a,
-                                                renderListHeader: s,
-                                                stickyListHeader: l,
-                                                wrapSection: d,
+                                        let t,
+                                            {
+                                                renderSection: n,
+                                                renderRow: a,
+                                                renderFooter: s,
+                                                renderListHeader: l,
+                                                stickyListHeader: d,
+                                                wrapSection: u,
                                                 items: c,
-                                                spacerTop: u,
+                                                spacerTop: _,
                                             } = e,
-                                            _ = [
+                                            E = [
                                                 (0, i.jsx)(
                                                     "div",
-                                                    { "aria-hidden": !0, style: { height: u } },
+                                                    { "aria-hidden": !0, style: { height: _ } },
                                                     "---list-spacer-top",
                                                 ),
                                             ],
-                                            E = [],
-                                            A = 0;
+                                            f = [];
+                                        null != u && (t = g());
+                                        let A = 0;
+                                        function h() {
+                                            0 !== f.length &&
+                                                (null != u && null != t ? E.push(u(A, f, t) ?? f) : E.push(f),
+                                                (f = []),
+                                                null != u && (t = g()));
+                                        }
                                         return (
-                                            !0 === l &&
-                                                null != s &&
-                                                _.push((0, i.jsx)(r.Fragment, { children: s() }, "---sticky-header")),
+                                            !0 === d &&
+                                                null != l &&
+                                                E.push((0, i.jsx)(r.Fragment, { children: l() }, "---sticky-header")),
                                             c.forEach((e) => {
                                                 switch (
-                                                    (e.section !== A &&
-                                                        E.length > 0 &&
-                                                        (_.push(d?.(A, E) ?? E), (E = [])),
+                                                    (e.section !== A && f.length > 0 && h(),
                                                     (A = e.section ?? 0),
                                                     e.type)
                                                 ) {
                                                     case "section":
-                                                        null != t && E.push(t(e));
+                                                        if (null != n) {
+                                                            let i = n(e);
+                                                            (f.push(i), t?.headers.push(i));
+                                                        }
                                                         break;
-                                                    case "row":
-                                                        E.push(n(e));
+                                                    case "row": {
+                                                        let n = a(e);
+                                                        (f.push(n), t?.rows.push(n));
                                                         break;
+                                                    }
                                                     case "footer":
-                                                        null != a && E.push(a(e));
+                                                        if (null != s) {
+                                                            let n = s(e);
+                                                            (f.push(n), t?.footers.push(n));
+                                                        }
                                                         break;
                                                     case "header":
-                                                        null != s && !0 !== l && E.push(s());
+                                                        if (null != l && !0 !== d) {
+                                                            let e = l();
+                                                            (f.push(e), t?.headers.push(e));
+                                                        }
                                                 }
                                             }),
-                                            E.length > 0 && _.push(d?.(A, E) ?? E),
-                                            o()(_)
+                                            h(),
+                                            o()(E)
                                         );
                                     })({
-                                        items: eE,
-                                        renderListHeader: x,
-                                        stickyListHeader: k,
-                                        renderSection: M,
-                                        renderRow: U,
-                                        renderFooter: w,
-                                        wrapSection: F,
-                                        spacerTop: eu,
+                                        items: ef,
+                                        renderListHeader: k,
+                                        stickyListHeader: F,
+                                        renderSection: U,
+                                        renderRow: w,
+                                        renderFooter: G,
+                                        wrapSection: B,
+                                        spacerTop: e_,
                                     }),
                                 }),
                             }),
-                        [ee, X, z, q, Q, J, e_, Z, eE, x, k, M, U, w, F, eu, et],
+                        [et, X, q, Q, J, Z, eE, ee, ef, k, F, U, w, G, B, e_, en],
                     ),
                     r.useMemo(
                         () =>
@@ -375,11 +395,11 @@ function g(e, t, n, a) {
                                 return null == n || null == t ? null : t(r, i);
                             })({
                                 isSidebarVisible: eA,
-                                renderSidebar: G,
-                                sidebarHeight: v,
-                                isListVisible: 0 !== eE.length,
+                                renderSidebar: x,
+                                sidebarHeight: P,
+                                isListVisible: 0 !== ef.length,
                             }),
-                        [eA, G, v, eE.length],
+                        [eA, x, P, ef.length],
                     ),
                 ],
             })

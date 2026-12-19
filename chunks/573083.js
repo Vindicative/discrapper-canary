@@ -33,16 +33,16 @@ function d(e) {
     }
     return (t.timers.add(i), l(), a);
 }
-let c = new Map();
-function u(e) {
-    let t = c.get(e);
-    null != t && (c.delete(e), clearTimeout(t.timer), t.release());
+let u = new Map();
+function c(e) {
+    let t = u.get(e);
+    null != t && (u.delete(e), clearTimeout(t.timer), t.release());
 }
 let _ = new Set();
 function E(e) {
     return (r.get(e)?.holders ?? 0) > 0;
 }
-function A(e) {
+function f(e) {
     return (
         a.add(e),
         () => {
@@ -56,12 +56,12 @@ n.d(
     {
         CU: function (e) {
             let t = i.useCallback(() => null != e && _.has(e), [e]);
-            return i.useSyncExternalStore(A, t, t);
+            return i.useSyncExternalStore(f, t, t);
         },
         GU: function (e) {
             _.delete(e);
-            let t = c.get(e);
-            null != t && (c.delete(e), clearTimeout(t.timer));
+            let t = u.get(e);
+            null != t && (u.delete(e), clearTimeout(t.timer));
             let n = r.get(e);
             if (null != n) {
                 for (let e of n.timers) clearTimeout(e);
@@ -71,12 +71,12 @@ n.d(
         T7: function () {
             return [...r.keys()];
         },
-        W3: A,
+        W3: f,
         Wg: d,
-        YN: u,
+        YN: c,
         Zv: function (e) {
             let t = i.useCallback(() => null != e && E(e), [e]);
-            return i.useSyncExternalStore(A, t, t);
+            return i.useSyncExternalStore(f, t, t);
         },
         h2: function (e) {
             return (
@@ -87,15 +87,15 @@ n.d(
             );
         },
         oJ: function (e) {
-            let t = c.get(e),
-                n = setTimeout(() => u(e), 2e4);
+            let t = u.get(e),
+                n = setTimeout(() => c(e), 2e4);
             if (null != t) {
                 clearTimeout(t.timer);
                 let i = d(e);
-                (t.release(), c.set(e, { release: i, timer: n }));
+                (t.release(), u.set(e, { release: i, timer: n }));
                 return;
             }
-            c.set(e, { release: d(e), timer: n });
+            u.set(e, { release: d(e), timer: n });
         },
         pF: function (e, t) {
             _.has(e) !== t && (t ? _.add(e) : _.delete(e), l());

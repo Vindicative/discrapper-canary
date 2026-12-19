@@ -1,11 +1,11 @@
 let i, r, a, s, l, o, d;
 n(321073);
-var c = n(855986),
-    u = n(73153),
+var u = n(855986),
+    c = n(73153),
     _ = n(643501),
-    E = n(644727),
-    A = n(652896),
-    f = n(279250),
+    E = n(787763),
+    f = n(652896),
+    A = n(279250),
     h = n(254057),
     I = n(613235),
     p = n(830012),
@@ -14,24 +14,23 @@ var c = n(855986),
     T = n(46653),
     S = n(734057),
     N = n(71393),
-    C = n(988468),
+    C = n(24898),
     O = n(576705),
     R = n(495867),
-    L = n(309010),
-    y = n(977997),
-    D = n(652215),
-    b = n(55010);
+    y = n(309010),
+    L = n(977997),
+    b = n(652215),
+    D = n(55010);
 let v = null,
     P = {},
-    M = null,
-    U = 10 * g.A.Millis.SECOND;
-function w() {
+    M = 10 * g.A.Millis.SECOND;
+function U() {
     ((i = new Map()), (r = {}), (a = {}), (s = {}), (l = new Map()));
 }
-function G(e) {
+function w(e) {
     i.delete(e);
 }
-function x() {
+function G() {
     let e = [];
     for (let t in r) {
         let n = r[t];
@@ -39,29 +38,29 @@ function x() {
     }
     return e;
 }
-function k(e) {
+function x(e) {
     let t,
         { streamKey: n, region: r, viewerIds: s, paused: o } = e;
-    (null == (t = l.get(n)) || Date.now() - t < U || l.delete(n),
-        i.set(n, { ...(0, A.Iy)(n), state: o ? D.XYD.PAUSED : D.XYD.ACTIVE }),
+    (null == (t = l.get(n)) || Date.now() - t < M || l.delete(n),
+        i.set(n, { ...(0, f.Iy)(n), state: o ? b.XYD.PAUSED : b.XYD.ACTIVE }),
         (a[n] = { streamKey: n, region: r, viewerIds: s }));
 }
-function F(e, t) {
+function k(e, t) {
     let n = S.A.getBasicChannel(t);
-    return e === b.U4.CALL || (null != n && O.A.canBasicChannel(D.hVb.VIEW_CHANNEL, n));
+    return e === D.U4.CALL || (null != n && O.A.canBasicChannel(b.hVb.VIEW_CHANNEL, n));
 }
-function B(e) {
-    if (F(e.streamType, e.channelId)) return !0;
+function F(e) {
+    if (k(e.streamType, e.channelId)) return !0;
     let t = S.A.getBasicChannel(e.channelId);
-    return null != t && (0, f.eo)(t, y.A, N.A, O.A, _.default)[0];
+    return null != t && (0, A.eo)(t, L.A, N.A, O.A, _.default)[0];
 }
-w();
-class V extends c.Ay.PersistedStore {
+U();
+class B extends u.Ay.PersistedStore {
     static displayName = "ApplicationStreamingStore";
     static persistKey = "ApplicationStreamingStore";
     initialize(e) {
         (this.syncWith([O.A], () => !0),
-            this.waitFor(T.default, S.A, O.A, R.A, E.Ay, L.Ay),
+            this.waitFor(T.default, S.A, O.A, R.A, E.Ay, y.Ay),
             e?.selfStreamParticipantsHidden !== void 0 && Object.assign(P, e?.selfStreamParticipantsHidden));
     }
     getState() {
@@ -84,11 +83,11 @@ class V extends c.Ay.PersistedStore {
     }
     getActiveStreamForApplicationStream(e) {
         if (!(0, h.A)(C.Ay) || null == e) return null;
-        let t = (0, A._z)(e);
+        let t = (0, f._z)(e);
         return this.getActiveStreamForStreamKey(t) ?? null;
     }
     getCurrentUserActiveStream() {
-        let e = L.Ay.getVoiceChannelId(),
+        let e = y.Ay.getVoiceChannelId(),
             t = S.A.getChannel(e);
         return null == t ? null : this.getActiveStreamForUser(T.default.getId(), t.getGuildId());
     }
@@ -102,11 +101,11 @@ class V extends c.Ay.PersistedStore {
             : (this.getAllActiveStreams().find((t) => t.ownerId === e) ?? null);
     }
     getStreamerActiveStreamMetadata() {
-        let e = L.Ay.getVoiceChannelId(),
+        let e = y.Ay.getVoiceChannelId(),
             t = S.A.getChannel(e);
         if (null == t) return null;
         let n = this.getActiveStreamForUser(T.default.getId(), t.getGuildId());
-        return null == n ? null : (s[(0, A._z)(n)] ?? null);
+        return null == n ? null : (s[(0, f._z)(n)] ?? null);
     }
     getStreamerActiveStreamMetadataForStream(e) {
         return s[e] ?? null;
@@ -118,35 +117,32 @@ class V extends c.Ay.PersistedStore {
     getAnyStreamForUser(e) {
         if (!(0, h.A)(C.Ay)) return null;
         let t = r[e];
-        return null == t ? null : (Object.values(t).find((e) => B(e)) ?? null);
+        return null == t ? null : (Object.values(t).find((e) => F(e)) ?? null);
     }
     getAnyDiscoverableStreamForUser(e) {
         if (!(0, h.A)(C.Ay)) return null;
         let t = r[e];
-        return null == t ? null : (Object.values(t).find((e) => B(e) && !1 !== e.discoverable) ?? null);
+        return null == t ? null : (Object.values(t).find((e) => F(e) && !1 !== e.discoverable) ?? null);
     }
     getStreamForUser(e, t) {
         if (!(0, h.A)(C.Ay)) return null;
         let n = r[e]?.[t ?? "null"];
-        return null != n && B(n) ? n : null;
+        return null != n && F(n) ? n : null;
     }
     getRTCStream(e) {
         return (0, h.A)(C.Ay) ? (a[e] ?? null) : null;
     }
     getAllApplicationStreams() {
-        return (0, h.A)(C.Ay) ? x().filter((e) => null != e && F(e.streamType, e.channelId)) : [];
+        return (0, h.A)(C.Ay) ? G().filter((e) => null != e && k(e.streamType, e.channelId)) : [];
     }
     getAllApplicationStreamsForChannel(e) {
-        return (0, h.A)(C.Ay) ? x().filter((t) => null != t && t.channelId === e && F(t.streamType, t.channelId)) : [];
+        return (0, h.A)(C.Ay) ? G().filter((t) => null != t && t.channelId === e && k(t.streamType, t.channelId)) : [];
     }
     getViewerIds(e) {
         if (!(0, h.A)(C.Ay)) return [];
         let t = null,
-            n = null != (t = "string" == typeof e ? e : (0, A._z)(e)) ? a[t] : null;
+            n = null != (t = "string" == typeof e ? e : (0, f._z)(e)) ? a[t] : null;
         return null != n ? n.viewerIds : [];
-    }
-    getCurrentAppIntent() {
-        return M;
     }
     getStreamingState() {
         return (0, h.A)(C.Ay)
@@ -159,14 +155,14 @@ class V extends c.Ay.PersistedStore {
             : { activeStreams: [], streamsByUserAndGuild: {}, rtcStreams: {}, streamerActiveStreamMetadatas: {} };
     }
 }
-let H = new V(u.h, {
+let V = new B(c.h, {
     MEDIA_ENGINE_SET_GO_LIVE_SOURCE: function (e) {
         let { settings: t, endReason: n, errorCode: r } = e;
         if (t?.desktopSettings != null || t?.cameraSettings != null || null == r) return !1;
         let a = !1;
         for (let e in s) {
             let t = i.get(e);
-            null != t && (i.set(e, { ...t, state: D.XYD.FAILED, endReason: n, errorCode: r }), (a = !0));
+            null != t && (i.set(e, { ...t, state: b.XYD.FAILED, endReason: n, errorCode: r }), (a = !0));
         }
         return a;
     },
@@ -208,17 +204,17 @@ let H = new V(u.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             var n;
-            let { userId: i, guildId: a, channelId: s, sessionId: o, selfStream: d, discoverable: c } = t;
+            let { userId: i, guildId: a, channelId: s, sessionId: o, selfStream: d, discoverable: u } = t;
             if (d && null != s)
                 return (
                     null ==
                         r[
                             (n = {
-                                streamType: null != a ? b.U4.GUILD : b.U4.CALL,
+                                streamType: null != a ? D.U4.GUILD : D.U4.CALL,
                                 ownerId: i,
                                 guildId: a,
                                 channelId: s,
-                                discoverable: c,
+                                discoverable: u,
                             }).ownerId
                         ] && (r[n.ownerId] = {}),
                     (r[n.ownerId][n.guildId ?? "null"] = n),
@@ -230,22 +226,22 @@ let H = new V(u.h, {
                     s = T.default.getId(),
                     d = T.default.getSessionId();
                 if (i === s && o !== d && null != R.A.getChannelId()) return e;
-                let c =
+                let u =
                     ((t = !1),
                     l.forEach((e, n) => {
-                        let r = (0, A.Iy)(n);
+                        let r = (0, f.Iy)(n);
                         r.ownerId === i && (r.guildId ?? null) === (a ?? null) && (t = l.delete(n) || t);
                     }),
                     t);
-                return ((n = a ?? "null"), (r[i]?.[n] != null && (delete r[i][n], !0)) || c || e);
+                return ((n = a ?? "null"), (r[i]?.[n] != null && (delete r[i][n], !0)) || u || e);
             }
         }, !1);
     },
     STREAM_WATCH: function (e) {
         let { streamKey: t } = e,
-            n = (0, A.Iy)(t);
+            n = (0, f.Iy)(t);
         (i.delete(t),
-            i.set(t, { ...n, state: D.XYD.CONNECTING }),
+            i.set(t, { ...n, state: b.XYD.CONNECTING }),
             n.ownerId === T.default.getId() && (P[n.channelId] = !1));
     },
     STREAM_START: function (e) {
@@ -255,54 +251,54 @@ let H = new V(u.h, {
                 channelId: r,
                 pid: a,
                 sourceName: l,
-                sourceId: c,
-                sourceIcon: u,
+                sourceId: u,
+                sourceIcon: c,
                 previewDisabled: _,
             } = e,
-            f = (0, A._z)({ streamType: t, guildId: n, channelId: r, ownerId: T.default.getId() });
-        c?.startsWith("prepicked:") && null == a && (a = o);
+            A = (0, f._z)({ streamType: t, guildId: n, channelId: r, ownerId: T.default.getId() });
+        u?.startsWith("prepicked:") && null == a && (a = o);
         let h =
-            (c?.startsWith("prepicked:") && null != d
+            (u?.startsWith("prepicked:") && null != d
                 ? d
                 : null != a
                   ? E.Ay.getGameForPID(a)
-                  : null != c
+                  : null != u
                     ? (function (e) {
                           let t = E.Ay.getRunningGames().find((t) => (0, p.A)(e, t.windowHandle));
                           if (null != t || !e.startsWith("window:")) return t ?? null;
                           let n = m.A.getPidFromDesktopSource(e);
                           return null != n ? E.Ay.getGameForPID(n) : null;
-                      })(c)
+                      })(u)
                     : null) ?? null;
-        ((s[f] = { id: h?.id, pid: a, gamePid: h?.pid, sourceName: l, previewDisabled: _, sourceIcon: u, sourceId: c }),
-            i.delete(f),
-            i.set(f, { streamType: t, guildId: n, channelId: r, ownerId: T.default.getId(), state: D.XYD.CONNECTING }));
+        ((s[A] = { id: h?.id, pid: a, gamePid: h?.pid, sourceName: l, previewDisabled: _, sourceIcon: c, sourceId: u }),
+            i.delete(A),
+            i.set(A, { streamType: t, guildId: n, channelId: r, ownerId: T.default.getId(), state: b.XYD.CONNECTING }));
     },
     STREAM_STOP: function (e) {
         let { streamKey: t } = e;
         s[t] = null;
     },
-    STREAM_CREATE: k,
-    STREAM_UPDATE: k,
+    STREAM_CREATE: x,
+    STREAM_UPDATE: x,
     STREAM_TIMED_OUT: function (e) {
         let { streamKey: t } = e,
             n = i.get(t);
         if (null == n) return !1;
-        i.set(t, { ...n, state: D.XYD.FAILED });
+        i.set(t, { ...n, state: b.XYD.FAILED });
     },
     STREAM_DELETE: function (e) {
         let t,
             { streamKey: r, unavailable: s, reason: o } = e;
         delete a[r];
         let d = !1;
-        o === D.H2B.STREAM_FULL && ((t = !l.has(r)), l.set(r, Date.now()), (d = t));
-        let c = i.get(r);
-        if (null == c) return d;
-        let u = D.XYD.ENDED;
-        if (s) u = D.XYD.RECONNECTING;
-        else if (o === D.H2B.UNAUTHORIZED) u = D.XYD.FAILED;
-        else if (o === D.H2B.SAFETY_GUILD_RATE_LIMITED) {
-            let { guildId: e } = (0, A.Iy)(r);
+        o === b.H2B.STREAM_FULL && ((t = !l.has(r)), l.set(r, Date.now()), (d = t));
+        let u = i.get(r);
+        if (null == u) return d;
+        let c = b.XYD.ENDED;
+        if (s) c = b.XYD.RECONNECTING;
+        else if (o === b.H2B.UNAUTHORIZED) c = b.XYD.FAILED;
+        else if (o === b.H2B.SAFETY_GUILD_RATE_LIMITED) {
+            let { guildId: e } = (0, f.Iy)(r);
             (n
                 .e(452729)
                 .then(n.bind(n, 116960))
@@ -310,17 +306,17 @@ let H = new V(u.h, {
                     let { default: n } = t;
                     n(e);
                 }),
-                (u = D.XYD.ENDED));
-        } else c.state === D.XYD.FAILED && o === D.H2B.USER_REQUESTED && (u = D.XYD.FAILED);
-        (i.set(r, { ...c, state: u }), u === D.XYD.ENDED && v !== r && G(r));
+                (c = b.XYD.ENDED));
+        } else u.state === b.XYD.FAILED && o === b.H2B.USER_REQUESTED && (c = b.XYD.FAILED);
+        (i.set(r, { ...u, state: c }), c === b.XYD.ENDED && v !== r && w(r));
     },
     STREAM_CLOSE: function (e) {
         let { streamKey: t } = e;
-        G(t);
+        w(t);
     },
     STREAM_UPDATE_SELF_HIDDEN: function (e) {
         let { channelId: t, selfStreamHidden: n } = e;
-        ((0, A.wL)(v) && v?.includes(T.default.getId()) && !1 === P[t] && !0 === n && (v = null), (P[t] = n));
+        ((0, f.wL)(v) && v?.includes(T.default.getId()) && !1 === P[t] && !0 === n && (v = null), (P[t] = n));
     },
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
@@ -328,28 +324,24 @@ let H = new V(u.h, {
         let n = !1;
         return (
             l.forEach((e, i) => {
-                (0, A.Iy)(i).channelId !== t && (n = l.delete(i) || n);
+                (0, f.Iy)(i).channelId !== t && (n = l.delete(i) || n);
             }),
             n
         );
-    },
-    SET_STREAM_APP_INTENT: function (e) {
-        let { intent: t } = e;
-        M = t;
     },
     RTC_CONNECTION_STATE: function (e) {
         let { streamKey: t, state: n } = e;
         if (null == t) return !1;
         let r = i.get(t);
-        if (null == r || r.state === D.XYD.ENDED || (r.state === D.XYD.FAILED && r.ownerId === T.default.getId()))
+        if (null == r || r.state === b.XYD.ENDED || (r.state === b.XYD.FAILED && r.ownerId === T.default.getId()))
             return !1;
         let a = r.state;
         switch (n) {
-            case D.S7L.DISCONNECTED:
-                a = D.XYD.RECONNECTING;
+            case b.S7L.DISCONNECTED:
+                a = b.XYD.RECONNECTING;
                 break;
-            case D.S7L.RTC_CONNECTED:
-                a = D.XYD.ACTIVE;
+            case b.S7L.RTC_CONNECTED:
+                a = b.XYD.ACTIVE;
         }
         if (a === r.state) return !1;
         i.set(t, { ...r, state: a });
@@ -358,12 +350,12 @@ let H = new V(u.h, {
         let { id: t, channelId: n } = e;
         ((v = t),
             Array.from(i.values()).forEach((e) => {
-                (0, A._z)(e) !== v && e.state === D.XYD.ENDED && G((0, A._z)(e));
+                (0, f._z)(e) !== v && e.state === b.XYD.ENDED && w((0, f._z)(e));
             }),
-            null == t || ((0, A.wL)(t) && t.includes(T.default.getId()) && (P[n] = !1)));
+            null == t || ((0, f.wL)(t) && t.includes(T.default.getId()) && (P[n] = !1)));
     },
-    CONNECTION_OPEN: w,
-    CONNECTION_CLOSED: w,
-    LOGOUT: w,
+    CONNECTION_OPEN: U,
+    CONNECTION_CLOSED: U,
+    LOGOUT: U,
 });
-n.d(t, {}, { A: H });
+n.d(t, {}, { A: V });

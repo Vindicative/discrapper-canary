@@ -26,13 +26,13 @@ function u(t) {
 }
 function c(t, e, r, n) {
     var s = r.value;
-    (d(t, s) && (y(t, r), h(t, "allowStale") || (s = void 0)), s && e.call(n, s.value, s.key, t));
+    (d(t, s) && (x(t, r), h(t, "allowStale") || (s = void 0)), s && e.call(n, s.value, s.key, t));
 }
 function f(t, e, r) {
     var n = h(t, "cache").get(e);
     if (n) {
         var s = n.value;
-        (d(t, s) ? (y(t, n), h(t, "allowStale") || (s = void 0)) : r && h(t, "lruList").unshiftNode(n),
+        (d(t, s) ? (x(t, n), h(t, "allowStale") || (s = void 0)) : r && h(t, "lruList").unshiftNode(n),
             s && (s = s.value));
     }
     return s;
@@ -46,10 +46,10 @@ function p(t) {
     if (h(t, "length") > h(t, "max"))
         for (var e = h(t, "lruList").tail; h(t, "length") > h(t, "max") && null !== e;) {
             var r = e.prev;
-            (y(t, e), (e = r));
+            (x(t, e), (e = r));
         }
 }
-function y(t, e) {
+function x(t, e) {
     if (e) {
         var r = e.value;
         (h(t, "dispose") && h(t, "dispose").call(this, r.key, r.value),
@@ -207,7 +207,7 @@ function g(t, e, r, n, s) {
         var n = (r = r || h(this, "maxAge")) ? Date.now() : 0,
             s = h(this, "lengthCalculator").call(this, e, t);
         if (h(this, "cache").has(t)) {
-            if (s > h(this, "max")) return (y(this, h(this, "cache").get(t)), !1);
+            if (s > h(this, "max")) return (x(this, h(this, "cache").get(t)), !1);
             var i = h(this, "cache").get(t).value;
             return (
                 h(this, "dispose") && h(this, "dispose").call(this, t, i.value),
@@ -241,10 +241,10 @@ function g(t, e, r, n, s) {
     }),
     (u.prototype.pop = function () {
         var t = h(this, "lruList").tail;
-        return t ? (y(this, t), t.value) : null;
+        return t ? (x(this, t), t.value) : null;
     }),
     (u.prototype.del = function (t) {
-        y(this, h(this, "cache").get(t));
+        x(this, h(this, "cache").get(t));
     }),
     (u.prototype.load = function (t) {
         this.reset();

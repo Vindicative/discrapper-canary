@@ -6,36 +6,36 @@ var i = n(435558),
     l = n(287809),
     o = n(403362),
     d = n(851767);
-let c = null,
-    u = null,
+let u = null,
+    c = null,
     _ = !1,
     E = { suggestedGamesIds: [], suggestedWishlistGamesIds: [] },
-    A = !1,
     f = !1,
+    A = !1,
     h = !1;
 class I extends a.Ay.Store {
     initialize() {
         this.waitFor(l.default);
     }
     getPendingWidgets() {
-        return c;
+        return u;
     }
     getSaveablePendingWidgets() {
-        return null == c
+        return null == u
             ? null
-            : c
-                  .map((e) => (e.isUpdatable() ? e : u?.find((t) => t.getUniqueKey() === e.getUniqueKey())))
+            : u
+                  .map((e) => (e.isUpdatable() ? e : c?.find((t) => t.getUniqueKey() === e.getUniqueKey())))
                   .filter(o.Vq)
                   .filter((e) => !e.isDiscardable());
     }
     hasPendingChanges() {
-        return null !== c && (null === u || !r().isEqual(c, u));
+        return null !== u && (null === c || !r().isEqual(u, c));
     }
     getWidgetUpdates() {
         let e = this.getSaveablePendingWidgets();
-        if (null == e || null == u) return { changedWidgets: e ?? [], removedWidgets: [], hasOrderChanges: !1 };
+        if (null == e || null == c) return { changedWidgets: e ?? [], removedWidgets: [], hasOrderChanges: !1 };
         let t = (e) => e.id ?? e.getUniqueKey(),
-            n = new Map(u.map((e) => [t(e), e])),
+            n = new Map(c.map((e) => [t(e), e])),
             i = new Map(e.map((e) => [t(e), e])),
             r = [],
             a = [];
@@ -46,7 +46,7 @@ class I extends a.Ay.Store {
         for (let [e, t] of n) i.has(e) || a.push(t);
         let s = !1;
         for (let [n, i] of e.entries()) {
-            let e = u[n];
+            let e = c[n];
             if (null == e || t(i) !== t(e)) {
                 s = !0;
                 break;
@@ -74,10 +74,10 @@ class I extends a.Ay.Store {
         return _;
     }
     get suggestedFetchError() {
-        return A;
+        return f;
     }
     get suggestedFetchIsLoading() {
-        return f;
+        return A;
     }
     get suggestedFetchAttempted() {
         return h;
@@ -89,11 +89,11 @@ class I extends a.Ay.Store {
 let p = new I(s.h, {
     WIDGET_PENDING_SET: function (e) {
         let { widgets: t } = e;
-        if (((c = t), null === u)) {
+        if (((u = t), null === c)) {
             let e = l.default.getCurrentUser();
             if (null != e) {
                 let t = d.A.getUserProfile(e.id);
-                u = t?.widgets ?? [];
+                c = t?.widgets ?? [];
             }
         }
     },
@@ -101,23 +101,23 @@ let p = new I(s.h, {
         _ = !0;
     },
     WIDGET_PENDING_SAVE_SUCCESS: function (e) {
-        ((_ = !1), null !== c && ((u = null), (c = null)));
+        ((_ = !1), null !== u && ((c = null), (u = null)));
     },
     WIDGET_PENDING_SAVE_FAILURE: function (e) {
         _ = !1;
     },
     WIDGET_SUGGESTED_FETCH_SUCCESS: function (e) {
         let { suggestedGamesIds: t, suggestedWishlistGamesIds: n } = e;
-        ((E.suggestedGamesIds = t), (E.suggestedWishlistGamesIds = n), (f = !1), (A = !1));
+        ((E.suggestedGamesIds = t), (E.suggestedWishlistGamesIds = n), (A = !1), (f = !1));
     },
     WIDGET_SUGGESTED_FETCH_FAILURE: function () {
-        ((A = !0), (f = !1));
+        ((f = !0), (A = !1));
     },
     WIDGET_SUGGESTED_FETCH_START: function () {
-        ((f = !0), (A = !1), (h = !0));
+        ((A = !0), (f = !1), (h = !0));
     },
     WIDGET_PENDING_CLEAR: function () {
-        ((c = null), (u = null));
+        ((u = null), (c = null));
     },
     WIDGET_SUGGESTED_REMOVE_GAME: function (e) {
         let { applicationId: t } = e;

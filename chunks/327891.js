@@ -1,4 +1,4 @@
-(n.d(t, { kJ: () => h, lg: () => f, Ay: () => I }), n(938796));
+(n.d(t, { kJ: () => h, lg: () => A, Ay: () => I }), n(938796));
 var i,
     r = (((i = {})[(i.DEFAULT = 0)] = "DEFAULT"), (i[(i.OUT_OF_PROCESS = 1)] = "OUT_OF_PROCESS"), i),
     a = n(136722),
@@ -6,21 +6,21 @@ var i,
     l = n(878014),
     o = n(486020),
     d = n(661191);
-class c extends s.A {
+class u extends s.A {
     id;
     name;
     static createFromServer(e) {
-        return new c(e);
+        return new u(e);
     }
     constructor(e) {
         (super(), (this.id = e.id), (this.name = e.name));
     }
 }
-var u = n(619019),
+var c = n(619019),
     _ = n(487887),
     E = n(705751);
-let A = { [_.I4]: 7, [_.qA]: 12 };
-function f(e) {
+let f = { [_.I4]: 7, [_.qA]: 12 };
+function A(e) {
     let t = { os: e.os, name: e.name };
     null != e.arguments && (t.arguments = e.arguments);
     let n = e.is_launcher ?? e.isLauncher;
@@ -48,7 +48,7 @@ class h extends s.A {
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new u.A(e.bot) : null,
+            bot: null != e.bot ? new c.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             parentId: e.parent_id,
             _connectionEntrypointUrl: e.connection_entrypoint_url,
@@ -138,7 +138,7 @@ class I extends h {
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new u.A(e.bot) : null,
+            bot: null != e.bot ? new c.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             overlayWarn: e.overlay_warn,
             overlayCompatibilityHook: e.overlay_compatibility_hook,
@@ -147,8 +147,8 @@ class I extends h {
             storeListingSkuId: e.store_listing_sku_id,
             guildId: e.guild_id,
             guild: e.guild,
-            publishers: null != e.publishers ? e.publishers.map(c.createFromServer) : [],
-            developers: null != e.developers ? e.developers.map(c.createFromServer) : [],
+            publishers: null != e.publishers ? e.publishers.map(u.createFromServer) : [],
+            developers: null != e.developers ? e.developers.map(u.createFromServer) : [],
             eulaId: e.eula_id,
             slug: e.slug,
             flags: a.iu(e.flags_new ?? e.flags ?? 0),
@@ -231,7 +231,7 @@ class I extends h {
         return new I({
             id: e.id ?? this.id,
             name: e.name ?? this.name,
-            icon: e.icon ?? this.icon,
+            icon: void 0 !== e.icon ? e.icon : this.icon,
             splash: e.splash ?? this.splash,
             overlay: e.overlay ?? this.overlay,
             overlayWarn: e.overlayWarn ?? this.overlayWarn,
@@ -296,7 +296,7 @@ class I extends h {
         });
     }
     getMaxParticipants() {
-        return this.maxParticipants ?? A[this.id] ?? 0;
+        return this.maxParticipants ?? f[this.id] ?? 0;
     }
     get isEmbedded() {
         return (0, l.D)(this);

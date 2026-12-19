@@ -1,4 +1,4 @@
-n.d(t, { qu: () => ev, Lg: () => eT, nH: () => ep, ZP: () => ej, Nz: () => ef, pw: () => eE });
+n.d(t, { qu: () => ej, Lg: () => ep, nH: () => eh, ZP: () => ev, Nz: () => eA, pw: () => eP });
 var r,
     i = n(477900),
     l = n(582128),
@@ -13,32 +13,33 @@ var r,
     I = n(736653),
     x = n(793574),
     T = n(688810),
-    p = n(536071),
-    h = n(773669),
-    f = n(287809),
-    j = n(166403),
+    f = n(536071),
+    p = n(773669),
+    h = n(287809),
+    E = n(166403),
     A = n(224016),
-    E = n(217392),
-    v = n(526292),
-    R = n(778712),
-    P = n(775602),
-    _ = n(418200),
-    y = n(810498),
-    N = n(298305),
-    M = n(420754);
-function S() {
-    let e = (0, o.bG)([P.Ay], () => P.Ay.useReducedMotion),
-        { claimableRewards: t } = (0, _.Pv)(),
+    v = n(217392),
+    R = n(526292),
+    P = n(515981),
+    j = n(778712),
+    y = n(775602),
+    N = n(418200),
+    _ = n(810498),
+    S = n(298305),
+    b = n(420754);
+function C() {
+    let e = (0, o.bG)([y.Ay], () => y.Ay.useReducedMotion),
+        { claimableRewards: t } = (0, N.Pv)(),
         n;
     if (null == n || null == t || 0 === t.length) return null;
-    let r = (0, y.gc)(n.getBannerImageUrl?.()),
-        l = (0, y.K5)(n.gradientConfig, { defaultAngle: 180 });
+    let r = (0, _.gc)(n.getBannerImageUrl?.()),
+        l = (0, _.K5)(n.gradientConfig, { defaultAngle: 180 });
     return (0, i.jsxs)("div", {
-        className: M.us,
+        className: b.us,
         style: r ?? l,
         children: [
             (0, i.jsxs)("div", {
-                className: M.ZR,
+                className: b.ZR,
                 children: [
                     (0, i.jsx)(u.E, {
                         variant: "body-sm/semibold",
@@ -54,56 +55,57 @@ function S() {
                 ],
             }),
             (0, i.jsx)("div", {
-                className: M.my,
-                children: (0, i.jsx)(N.A, {
+                className: b.my,
+                children: (0, i.jsx)(S.A, {
                     maxRewardImageSrc: n.getImageUrl(!0, e),
                     claimableRewards: t,
-                    size: R._3.SIZE_80,
+                    size: j._3.SIZE_80,
                 }),
             }),
         ],
     });
 }
-var C = n(589152),
+var M = n(848245),
     U = n(423814),
-    b = n(77528),
-    L = n(511484),
-    k = n(774774),
-    O = n(349563),
-    w = n(97808),
-    G = n(854627),
-    D = n(792996),
-    F = n(896423);
-function H() {
-    let e = (0, C.b)().slice(0, 3),
+    L = n(77528),
+    k = n(483566),
+    O = n(511484),
+    w = n(774774),
+    D = n(349563),
+    G = n(97808),
+    F = n(854627),
+    B = n(146587),
+    H = n(896423);
+function V() {
+    let e = (0, M.b)().slice(0, 3),
         t = e[0],
-        { avatarSrc: n, eventHandlers: r } = (0, G.A)({ userId: t?.id, size: R._3.SIZE_24, animateOnHover: !0 });
+        { avatarSrc: n, eventHandlers: r } = (0, F.A)({ userId: t?.id, size: j._3.SIZE_24, animateOnHover: !0 });
     function a(e) {
         return null != e.globalName ? e.globalName : e.username;
     }
     let s = l.useMemo(
         () =>
             e.length >= 2
-                ? D.intl.formatToPlainString(D.t.c7ETJH, { username: a(e[0]) })
+                ? B.intl.formatToPlainString(B.t.c7ETJH, { username: a(e[0]) })
                 : 1 === e.length
-                  ? D.intl.formatToPlainString(D.t.dpjXPL, { username: a(e[0]) })
+                  ? B.intl.formatToPlainString(B.t.dpjXPL, { username: a(e[0]) })
                   : "",
         [e],
     );
     return 0 === e.length
         ? null
         : (0, i.jsxs)("div", {
-              className: F.kL,
+              className: H.kL,
               children: [
-                  (0, i.jsx)(w.eu, {
-                      className: F.__invalid_icon,
+                  (0, i.jsx)(G.eu, {
+                      className: H.__invalid_icon,
                       src: n,
                       "aria-label": t.username,
-                      size: R._3.SIZE_24,
+                      size: j._3.SIZE_24,
                       ...r,
                   }),
                   (0, i.jsx)(u.E, {
-                      className: F.Qq,
+                      className: H.Qq,
                       variant: "body-sm/normal",
                       color: "text-overlay-light",
                       children: s,
@@ -112,176 +114,188 @@ function H() {
           });
 }
 var Z = n(214947),
-    V = n(403581),
-    W = n(104510),
-    B = n(22231),
-    Y = n(95635),
-    z = n(343032),
-    K = n(460905),
-    J = n(183623),
-    Q = n(861004),
-    q = n(448645),
-    X = n(682901);
+    W = n(403581),
+    Y = n(104510),
+    z = n(22231),
+    K = n(95635),
+    J = n(343032),
+    Q = n(460905),
+    q = n(183623),
+    X = n(861004),
+    $ = n(927578),
+    ee = n(682901);
 n(88001);
-var $ = n(107198);
-let ee = [
-        { Icon: Z.FriendsIcon, getText: () => D.intl.formatToPlainString($.default.eP3Ar7, { totalSeats: 6 }) },
-        { Icon: V.NitroWheelIcon, getText: () => D.intl.string($.default.woz1Kg) },
-        { Icon: W.BoostGemIcon, getText: () => D.intl.string($.default.QnbVrt) },
-        { Icon: B.PencilIcon, getText: () => D.intl.string($.default["409DEa"]) },
+var et = n(63240);
+let en = [
+        { Icon: Z.FriendsIcon, getText: () => B.intl.formatToPlainString(et.default.eP3Ar7, { totalSeats: 6 }) },
+        { Icon: W.NitroWheelIcon, getText: () => B.intl.string(et.default.woz1Kg) },
+        { Icon: Y.BoostGemIcon, getText: () => B.intl.string(et.default.QnbVrt) },
+        { Icon: z.PencilIcon, getText: () => B.intl.string(et.default["409DEa"]) },
     ],
-    et = [
-        { Icon: Z.FriendsIcon, getText: () => D.intl.formatToPlainString($.default.eP3Ar7, { totalSeats: 6 }) },
+    er = [
+        { Icon: Z.FriendsIcon, getText: () => B.intl.formatToPlainString(et.default.eP3Ar7, { totalSeats: 6 }) },
         {
-            Icon: Y.UploadIcon,
+            Icon: K.UploadIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: z.SuperReactionIcon, getText: () => D.intl.string(D.t["taMwg/"]) },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: J.ScreenArrowIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: W.BoostGemIcon, getText: () => D.intl.formatToPlainString($.default.HVCRVf, { numBoosts: 2 }) },
-        { Icon: Q.UserSquareIcon, getText: () => D.intl.string(D.t.CNIZfy) },
+        { Icon: J.SuperReactionIcon, getText: () => B.intl.string(B.t["taMwg/"]) },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: q.ScreenArrowIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: Y.BoostGemIcon, getText: () => B.intl.formatToPlainString(et.default.HVCRVf, { numBoosts: 2 }) },
+        { Icon: X.UserSquareIcon, getText: () => B.intl.string(B.t.CNIZfy) },
     ],
-    en = [
+    ei = [
         {
-            Icon: Y.UploadIcon,
+            Icon: K.UploadIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: z.SuperReactionIcon, getText: () => D.intl.string(D.t["taMwg/"]) },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: J.ScreenArrowIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: Q.UserSquareIcon, getText: () => D.intl.string(D.t.CNIZfy) },
+        { Icon: J.SuperReactionIcon, getText: () => B.intl.string(B.t["taMwg/"]) },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: q.ScreenArrowIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: X.UserSquareIcon, getText: () => B.intl.string(B.t.CNIZfy) },
     ];
-var er = n(118751),
-    ei = n(933832);
-let el = [
-        { Icon: ei.CheckmarkLargeIcon, getText: () => D.intl.string(D.t.kpMomJ) },
+var el = n(118751),
+    ea = n(933832);
+let es = [
+        { Icon: ea.CheckmarkLargeIcon, getText: () => B.intl.string(B.t.kpMomJ) },
         {
-            Icon: ei.CheckmarkLargeIcon,
+            Icon: ea.CheckmarkLargeIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: ei.CheckmarkLargeIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: ei.CheckmarkLargeIcon, getText: () => D.intl.string(D.t.zTk8Ul) },
-    ],
-    ea = [
-        {
-            Icon: W.BoostGemIcon,
-            getText: function () {
-                let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "en-US";
-                return D.intl.formatToPlainString(D.t["T9RTr/"], { numBoosts: 2, percentageOff: (0, er.l9)(e, 0.3) });
-            },
-        },
-        {
-            Icon: Y.UploadIcon,
-            getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
-                }),
-        },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: J.ScreenArrowIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: Q.UserSquareIcon, getText: () => D.intl.string(D.t.CNIZfy) },
-    ],
-    es = [
-        {
-            Icon: Y.UploadIcon,
-            getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
-                }),
-        },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: z.SuperReactionIcon, getText: () => D.intl.string(D.t["taMwg/"]) },
-        { Icon: J.ScreenArrowIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: Q.UserSquareIcon, getText: () => D.intl.string(D.t.CNIZfy) },
+        { Icon: ea.CheckmarkLargeIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: ea.CheckmarkLargeIcon, getText: () => B.intl.string(B.t.zTk8Ul) },
     ],
     eo = [
         {
-            Icon: Y.UploadIcon,
+            Icon: Y.BoostGemIcon,
+            getText: function () {
+                let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "en-US";
+                return B.intl.formatToPlainString(B.t["T9RTr/"], { numBoosts: 2, percentageOff: (0, el.l9)(e, 0.3) });
+            },
+        },
+        {
+            Icon: K.UploadIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_2, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: z.SuperReactionIcon, getText: () => D.intl.string(D.t["taMwg/"]) },
-        { Icon: J.ScreenArrowIcon, getText: () => D.intl.string(D.t.W180bY) },
-        { Icon: W.BoostGemIcon, getText: () => D.intl.string(D.t.cdfuUU) },
-        { Icon: Q.UserSquareIcon, getText: () => D.intl.string(D.t.CNIZfy) },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: q.ScreenArrowIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: X.UserSquareIcon, getText: () => B.intl.string(B.t.CNIZfy) },
     ],
     ec = [
-        { Icon: ei.CheckmarkLargeIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
         {
-            Icon: ei.CheckmarkLargeIcon,
+            Icon: K.UploadIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_0, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: ei.CheckmarkLargeIcon, getText: () => D.intl.string(D.t.Uukj4o) },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: J.SuperReactionIcon, getText: () => B.intl.string(B.t["taMwg/"]) },
+        { Icon: q.ScreenArrowIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: X.UserSquareIcon, getText: () => B.intl.string(B.t.CNIZfy) },
     ],
     eu = [
         {
-            Icon: Y.UploadIcon,
+            Icon: K.UploadIcon,
             getText: () =>
-                D.intl.formatToPlainString(D.t.p8QVLT, {
-                    maxUploadPremium: (0, q.EJ)(X.PremiumTypes.TIER_0, { useSpace: !1 }),
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_2, { useSpace: !1 }),
                 }),
         },
-        { Icon: K.ReactionIcon, getText: () => D.intl.string(D.t.KjrZ8Z) },
-        { Icon: z.SuperReactionIcon, getText: () => D.intl.string(D.t["taMwg/"]) },
-        { Icon: V.NitroWheelIcon, getText: () => D.intl.string(D.t["8ukxAW"]) },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: J.SuperReactionIcon, getText: () => B.intl.string(B.t["taMwg/"]) },
+        { Icon: q.ScreenArrowIcon, getText: () => B.intl.string(B.t.W180bY) },
+        { Icon: Y.BoostGemIcon, getText: () => B.intl.string(B.t.cdfuUU) },
+        { Icon: X.UserSquareIcon, getText: () => B.intl.string(B.t.CNIZfy) },
+    ],
+    em = [
+        { Icon: ea.CheckmarkLargeIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        {
+            Icon: ea.CheckmarkLargeIcon,
+            getText: (e, t) =>
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_0, {
+                        useSpace: !1,
+                        isEclairUploadLimitRaised: t?.isEclairUploadLimitRaised,
+                    }),
+                }),
+            isTier0UploadItem: !0,
+        },
+        { Icon: ea.CheckmarkLargeIcon, getText: () => B.intl.string(B.t.Uukj4o) },
+    ],
+    ed = [
+        {
+            Icon: K.UploadIcon,
+            getText: (e, t) =>
+                B.intl.formatToPlainString(B.t.p8QVLT, {
+                    maxUploadPremium: (0, $.EJ)(ee.PremiumTypes.TIER_0, {
+                        useSpace: !1,
+                        isEclairUploadLimitRaised: t?.isEclairUploadLimitRaised,
+                    }),
+                }),
+            isTier0UploadItem: !0,
+        },
+        { Icon: Q.ReactionIcon, getText: () => B.intl.string(B.t.KjrZ8Z) },
+        { Icon: J.SuperReactionIcon, getText: () => B.intl.string(B.t["taMwg/"]) },
+        { Icon: W.NitroWheelIcon, getText: () => B.intl.string(B.t["8ukxAW"]) },
     ];
-var em = n(222719),
-    ed = n(838541),
-    eg = n(367740),
-    eI = n(174788);
-function ex(e) {
+var eg = n(222719),
+    eI = n(838541),
+    ex = n(367740),
+    eT = n(174788);
+function ef(e) {
     let {
         Icon: t,
         text: n,
         isNew: r = !1,
-        className: l,
-        textVariant: a,
-        isApplicationHome: o,
-        enablePremiumBrandRefresh: c,
+        showBetaBadge: l = !1,
+        className: a,
+        textVariant: o,
+        isApplicationHome: c,
+        enablePremiumBrandRefresh: m,
     } = e;
     return (0, i.jsxs)("div", {
-        className: s()(l, { [eI.featureItem]: c, [eI.featureItemApplicationHome]: c && o }),
+        className: s()(a, { [eT.featureItem]: m, [eT.featureItemApplicationHome]: m && c }),
         children: [
-            (0, i.jsx)(t, { className: c ? eg.hi : eg.Kk, color: "currentColor" }),
-            (0, i.jsx)(u.E, {
-                variant: a ?? "body-md/normal",
-                color: c || o ? "currentColor" : "text-overlay-light",
-                children: n,
+            (0, i.jsx)(t, { className: m ? ex.hi : ex.Kk, color: "currentColor" }),
+            (0, i.jsx)(P.I, {
+                showBadge: l,
+                children: (0, i.jsx)(u.E, {
+                    variant: o ?? "body-md/normal",
+                    color: m || c ? "currentColor" : "text-overlay-light",
+                    children: n,
+                }),
             }),
-            r ? (0, i.jsx)(p.A, { className: eg.OC, forceUseColorForSparkles: !0, variant: "inverted" }) : null,
+            r ? (0, i.jsx)(f.A, { className: ex.OC, forceUseColorForSparkles: !0, variant: "inverted" }) : null,
         ],
     });
 }
-function eT(e) {
+function ep(e) {
     let { isApplicationHome: t, textVariant: n } = e;
     return (0, i.jsxs)(i.Fragment, {
         children: [
             t &&
                 (0, i.jsx)(u.E, {
                     variant: "body-sm/semibold",
-                    className: eI.tier2ApplicationHomeSubheader,
-                    children: D.intl.string($.default.ItfIa5),
+                    className: eT.tier2ApplicationHomeSubheader,
+                    children: B.intl.string(et.default.ItfIa5),
                 }),
-            ee.map((e, r) => {
+            en.map((e, r) => {
                 let { Icon: l, getText: a } = e;
                 return (0, i.jsx)(
-                    ex,
+                    ef,
                     { Icon: l, text: a(), textVariant: n, enablePremiumBrandRefresh: !0, isApplicationHome: t },
                     r,
                 );
@@ -289,18 +303,20 @@ function eT(e) {
         ],
     });
 }
-function ep(e) {
-    let { isApplicationHome: t, enablePremiumBrandRefresh: n, textVariant: r } = e,
-        l = t && !n ? ec : eu;
+function eh(e) {
+    let { isApplicationHome: t, enablePremiumBrandRefresh: n, textVariant: r, showEclairUploadLimit: l = !1 } = e,
+        a = (0, k.Z)("Tier0FeatureItems", { showEclairUploadLimit: l }),
+        s = t && !n ? em : ed;
     return (0, i.jsx)(i.Fragment, {
-        children: l.map((e, l) => {
-            let { Icon: a, getText: s } = e;
+        children: s.map((e, l) => {
+            let { Icon: s, getText: o, isTier0UploadItem: c } = e;
             return (0, i.jsx)(
-                ex,
+                ef,
                 {
-                    Icon: a,
-                    text: s(),
-                    className: t && !n ? eg.dT : eg.HW,
+                    Icon: s,
+                    text: o(void 0, { isEclairUploadLimitRaised: a }),
+                    showBetaBadge: a && !0 === c,
+                    className: t && !n ? ex.dT : ex.HW,
                     textVariant: r ?? (t && !n ? "body-sm/normal" : void 0),
                     enablePremiumBrandRefresh: n,
                     isApplicationHome: t,
@@ -310,38 +326,38 @@ function ep(e) {
         }),
     });
 }
-function eh(e) {
+function eE(e) {
     let { showWumpus: t, ctaButton: n, showYearlyPrice: r, className: l, isGift: a = !1, priceOptions: c } = e,
-        u = (0, o.bG)([j.A], () => j.A.getPremiumTypeSubscription()),
-        I = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
-        x = (0, b.V)(),
+        u = (0, o.bG)([E.A], () => E.A.getPremiumTypeSubscription()),
+        I = (0, o.bG)([h.default], () => h.default.getCurrentUser()),
+        x = (0, L.V)(),
         T = x?.subscriptionTrial?.skuId,
-        p = !!u?.hasActiveTrial,
-        h = p ? I?.premiumType : null,
-        A = null != T || p,
-        v = (0, k.Lj)(h, T);
+        f = !!u?.hasActiveTrial,
+        p = f ? I?.premiumType : null,
+        A = null != T || f,
+        R = (0, w.Lj)(p, T);
     return (0, i.jsxs)("div", {
-        className: s()(eg.Vd, eg.Nr, l, { [eg.vt]: !a && A, [eg.lr]: !a && A }),
+        className: s()(ex.Vd, ex.Nr, l, { [ex.vt]: !a && A, [ex.lr]: !a && A }),
         children: [
             !a &&
-                null != v &&
+                null != R &&
                 (0, i.jsxs)(i.Fragment, {
                     children: [
-                        (0, i.jsx)(k.e4, { text: v, className: eg.LW, colorOptions: k.at.PREMIUM_TIER_0_WHITE_FILL }),
-                        (0, i.jsx)("div", { className: eg.o4 }),
+                        (0, i.jsx)(w.e4, { text: R, className: ex.LW, colorOptions: w.at.PREMIUM_TIER_0_WHITE_FILL }),
+                        (0, i.jsx)("div", { className: ex.o4 }),
                     ],
                 }),
             t
                 ? (0, i.jsx)("div", {
-                      className: eg.wp,
+                      className: ex.wp,
                       children: (0, i.jsx)(m._, {
                           src: "/assets/dc589b1488adf4e7.svg",
-                          alt: D.intl.string(D.t["02VBaY"]),
-                          mediaLayoutType: ed.d.RESPONSIVE,
+                          alt: B.intl.string(B.t["02VBaY"]),
+                          mediaLayoutType: eI.d.RESPONSIVE,
                           width: 270,
                           height: 242,
                           zoomable: !1,
-                          imageClassName: eg.Fm,
+                          imageClassName: ex.Fm,
                       }),
                   })
                 : null,
@@ -349,13 +365,13 @@ function eh(e) {
                 children: [
                     (0, i.jsxs)("div", {
                         children: [
-                            (0, i.jsx)(d.A, { children: (0, i.jsx)(g.H, { children: D.intl.string(D.t["t9uG/o"]) }) }),
-                            (0, i.jsx)(E.A, { className: s()(eg.DD, eg.ZD) }),
-                            (0, i.jsx)(em.A, {
+                            (0, i.jsx)(d.A, { children: (0, i.jsx)(g.H, { children: B.intl.string(B.t["t9uG/o"]) }) }),
+                            (0, i.jsx)(v.A, { className: s()(ex.DD, ex.ZD) }),
+                            (0, i.jsx)(eg.A, {
                                 isGift: a,
-                                premiumTier: X.PremiumTypes.TIER_0,
-                                offerType: X.Vk.PREMIUM_TRIAL,
-                                offerTierMatchesCard: T === X.pe.TIER_0,
+                                premiumTier: ee.PremiumTypes.TIER_0,
+                                offerType: ee.Vk.PREMIUM_TRIAL,
+                                offerTierMatchesCard: T === ee.pe.TIER_0,
                                 showYearlyPrice: r,
                                 priceOptions: c,
                                 headingVariant: "heading-sm/medium",
@@ -363,15 +379,15 @@ function eh(e) {
                             }),
                         ],
                     }),
-                    (0, i.jsx)("div", { children: (0, i.jsx)(ep, {}) }),
+                    (0, i.jsx)("div", { children: (0, i.jsx)(eh, { showEclairUploadLimit: !a }) }),
                 ],
             }),
-            a || T !== X.pe.TIER_0 ? null : (0, i.jsx)(O.Wy, { tier: X.PremiumTypes.TIER_0 }),
+            a || T !== ee.pe.TIER_0 ? null : (0, i.jsx)(D.Wy, { tier: ee.PremiumTypes.TIER_0 }),
             n,
         ],
     });
 }
-var ef =
+var eA =
     (((r = {})[(r.DEFAULT = 0)] = "DEFAULT"),
     (r[(r.BOOSTING = 1)] = "BOOSTING"),
     (r[(r.FRACTIONAL_PREMIUM = 2)] = "FRACTIONAL_PREMIUM"),
@@ -379,7 +395,7 @@ var ef =
     (r[(r.PREMIUM_GROUP_PRIMARY = 4)] = "PREMIUM_GROUP_PRIMARY"),
     (r[(r.PREMIUM_GROUP_MEMBER = 5)] = "PREMIUM_GROUP_MEMBER"),
     r);
-function ej(e) {
+function ev(e) {
     let {
             featureSet: t = 0,
             isModal: n = !1,
@@ -389,24 +405,24 @@ function ej(e) {
             firstFeatureItemClassName: c,
             textVariant: m,
         } = e,
-        d = (0, o.bG)([h.default], () => h.default.locale),
-        g = (0, C.b)(),
+        d = (0, o.bG)([p.default], () => p.default.locale),
+        g = (0, M.b)(),
         I = !l && n && !r && g.length > 0,
         x = 3 === t || (0 === t && l && a),
         T = (function () {
             switch (t) {
                 case 3:
-                    return el;
-                case 1:
-                    return ea;
-                case 2:
                     return es;
-                case 4:
-                    return et;
-                case 5:
-                    return en;
-                default:
+                case 1:
                     return eo;
+                case 2:
+                    return ec;
+                case 4:
+                    return er;
+                case 5:
+                    return ei;
+                default:
+                    return eu;
             }
         })();
     return (0, i.jsxs)(i.Fragment, {
@@ -414,17 +430,17 @@ function ej(e) {
             x &&
                 (0, i.jsx)(u.E, {
                     variant: "body-sm/semibold",
-                    className: l ? eI.tier2ApplicationHomeSubheader : eg.RQ,
-                    children: D.intl.string(D.t.AozD3Q),
+                    className: l ? eT.tier2ApplicationHomeSubheader : ex.RQ,
+                    children: B.intl.string(B.t.AozD3Q),
                 }),
             T.map((e, n) => {
                 let { Icon: r, getText: o } = e;
                 return (0, i.jsx)(
-                    ex,
+                    ef,
                     {
                         Icon: r,
                         text: o(d),
-                        className: s()(3 === t ? eg.dT : eg.HW, 0 === n ? c : void 0),
+                        className: s()(3 === t ? ex.dT : ex.HW, 0 === n ? c : void 0),
                         textVariant: m ?? (3 === t ? "body-sm/normal" : void 0),
                         isApplicationHome: a,
                         enablePremiumBrandRefresh: l,
@@ -432,11 +448,11 @@ function ej(e) {
                     n,
                 );
             }),
-            I && (3 === t || 0 === t) && (0, i.jsx)(H, {}),
+            I && (3 === t || 0 === t) && (0, i.jsx)(V, {}),
         ],
     });
 }
-function eA(e) {
+function eR(e) {
     let {
             showWumpus: t,
             ctaButton: n,
@@ -446,49 +462,49 @@ function eA(e) {
             isGift: u = !1,
             isModal: x = !1,
             priceOptions: T,
-            showPromotionalGiftBanner: p = !1,
+            showPromotionalGiftBanner: f = !1,
         } = e,
-        h = (0, o.bG)([j.A], () => j.A.getPremiumTypeSubscription()),
-        E = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
-        R = (0, b.V)(),
-        P = R?.subscriptionTrial?.skuId,
-        _ = h?.hasActiveTrial ? E?.premiumType : null,
-        y = (0, v.ar)(),
-        N = (0, U.O)(),
-        M = (0, v.k5)(),
-        C = null != P || null != _ ? X.Vk.PREMIUM_TRIAL : null != N || M ? X.Vk.PREMIUM_DISCOUNT : null,
-        w = !u && y,
-        G,
-        F = G?.getBackgroundImageUrl?.(),
-        H = G?.getCardImageUrl?.(),
-        Z = (0, c.q)((0, I.Ay)()),
-        V = Z ? k.at.PREMIUM_TIER_2_OLD_GRADIENT_FILL_LIGHT_MODE : k.at.PREMIUM_TIER_2_WHITE_FILL,
-        W = (0, k.rm)(M, _, N, R, P),
-        B = w && !Z ? eg.on : void 0;
+        p = (0, o.bG)([E.A], () => E.A.getPremiumTypeSubscription()),
+        v = (0, o.bG)([h.default], () => h.default.getCurrentUser()),
+        P = (0, L.V)(),
+        j = P?.subscriptionTrial?.skuId,
+        y = p?.hasActiveTrial ? v?.premiumType : null,
+        N = (0, R.ar)(),
+        _ = (0, U.O)(),
+        S = (0, R.k5)(),
+        b = null != j || null != y ? ee.Vk.PREMIUM_TRIAL : null != _ || S ? ee.Vk.PREMIUM_DISCOUNT : null,
+        M = !u && N,
+        k,
+        G = k?.getBackgroundImageUrl?.(),
+        F = k?.getCardImageUrl?.(),
+        H = (0, c.q)((0, I.Ay)()),
+        V = H ? w.at.PREMIUM_TIER_2_OLD_GRADIENT_FILL_LIGHT_MODE : w.at.PREMIUM_TIER_2_WHITE_FILL,
+        Z = (0, w.rm)(S, y, _, P, j),
+        W = M && !H ? ex.on : void 0;
     return (0, i.jsxs)("div", {
-        className: s()(eg.Nr, eg.hA, a, { [eg.J5]: w, [eg.lr]: w, [eg.jx]: p, [eg.ud]: p && null != H }),
+        className: s()(ex.Nr, ex.hA, a, { [ex.J5]: M, [ex.lr]: M, [ex.jx]: f, [ex.ud]: f && null != F }),
         children: [
-            p && null !== H && (0, i.jsx)("img", { className: eg.Cr, alt: "", src: H }),
-            p && null !== F && (0, i.jsx)("img", { className: eg.gx, alt: "", src: F }),
+            f && null !== F && (0, i.jsx)("img", { className: ex.Cr, alt: "", src: F }),
+            f && null !== G && (0, i.jsx)("img", { className: ex.gx, alt: "", src: G }),
             !u &&
-                null != W &&
+                null != Z &&
                 (0, i.jsxs)(i.Fragment, {
                     children: [
-                        (0, i.jsx)(k.e4, { text: W, className: eg.LW, colorOptions: V }),
-                        (0, i.jsx)("div", { className: B }),
+                        (0, i.jsx)(w.e4, { text: Z, className: ex.LW, colorOptions: V }),
+                        (0, i.jsx)("div", { className: W }),
                     ],
                 }),
             t
                 ? (0, i.jsx)("div", {
-                      className: eg.wp,
+                      className: ex.wp,
                       children: (0, i.jsx)(m._, {
                           src: "/assets/e958f5c07cd6f090.svg",
-                          alt: D.intl.string(D.t.XP8vWR),
-                          mediaLayoutType: ed.d.RESPONSIVE,
+                          alt: B.intl.string(B.t.XP8vWR),
+                          mediaLayoutType: eI.d.RESPONSIVE,
                           width: 270,
                           height: 242,
                           zoomable: !1,
-                          imageClassName: eg.Fm,
+                          imageClassName: ex.Fm,
                       }),
                   })
                 : null,
@@ -496,13 +512,13 @@ function eA(e) {
                 children: [
                     (0, i.jsxs)("div", {
                         children: [
-                            (0, i.jsx)(d.A, { children: (0, i.jsx)(g.H, { children: D.intl.string(D.t.lG6a5x) }) }),
-                            (0, i.jsx)(A.A, { className: s()(eg.DD, eg.$l) }),
-                            (0, i.jsx)(em.A, {
+                            (0, i.jsx)(d.A, { children: (0, i.jsx)(g.H, { children: B.intl.string(B.t.lG6a5x) }) }),
+                            (0, i.jsx)(A.A, { className: s()(ex.DD, ex.$l) }),
+                            (0, i.jsx)(eg.A, {
                                 isGift: u,
-                                premiumTier: X.PremiumTypes.TIER_2,
-                                offerType: C,
-                                offerTierMatchesCard: P === X.pe.TIER_2 || (0, L.U9)(N, X.pe.TIER_2),
+                                premiumTier: ee.PremiumTypes.TIER_2,
+                                offerType: b,
+                                offerTierMatchesCard: j === ee.pe.TIER_2 || (0, O.U9)(_, ee.pe.TIER_2),
                                 showYearlyPrice: r,
                                 priceOptions: T,
                                 headingVariant: "heading-sm/medium",
@@ -510,32 +526,32 @@ function eA(e) {
                             }),
                         ],
                     }),
-                    (0, i.jsx)("div", { children: (0, i.jsx)(ej, { featureSet: l, isModal: x, isGift: u }) }),
+                    (0, i.jsx)("div", { children: (0, i.jsx)(ev, { featureSet: l, isModal: x, isGift: u }) }),
                 ],
             }),
-            u || (P !== X.pe.TIER_2 && null == N) ? null : (0, i.jsx)(O.Wy, { tier: X.PremiumTypes.TIER_2 }),
+            u || (j !== ee.pe.TIER_2 && null == _) ? null : (0, i.jsx)(D.Wy, { tier: ee.PremiumTypes.TIER_2 }),
             n,
-            p && (0, i.jsx)(S, {}),
+            f && (0, i.jsx)(C, {}),
         ],
     });
 }
-function eE(e) {
+function eP(e) {
     return (t) => {
         null != e && ("function" == typeof e ? e(t) : e.hasOwnProperty("current") && (e.current = t));
     };
 }
-function ev(e) {
+function ej(e) {
     let { innerRef: t, className: n, tier0CTAButton: r, tier2CTAButton: l } = e,
         { analyticsLocations: a } = (0, T.Ay)(x.A.PREMIUM_MARKETING_TIER_CARD),
-        o = eE(t);
+        o = eP(t);
     return (0, i.jsx)(T.f5, {
         value: a,
         children: (0, i.jsxs)("div", {
             ref: o,
-            className: s()(eg.Zo, n),
+            className: s()(ex.Zo, n),
             children: [
-                (0, i.jsx)(eh, { showWumpus: !0, ctaButton: r }),
-                (0, i.jsx)(eA, { showWumpus: !0, ctaButton: l }),
+                (0, i.jsx)(eE, { showWumpus: !0, ctaButton: r }),
+                (0, i.jsx)(eR, { showWumpus: !0, ctaButton: l }),
             ],
         }),
     });

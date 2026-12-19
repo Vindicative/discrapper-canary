@@ -1,15 +1,15 @@
 var i = e(477900),
     r = e(582128),
-    o = e(189213),
+    o = e(404938),
     a = e(964486),
     u = e(129230),
-    s = e(736560),
+    s = e(122328),
     l = e(470147),
     c = e(682901),
     d = e(88001),
     f = e(652215),
-    m = e(107198),
-    _ = e(792996);
+    m = e(63240),
+    _ = e(146587);
 let p = { 1: "what_you_lose", 2: "confirmation" };
 function P(t) {
     let { onClose: n, currentUser: e, onNext: r, ...a } = t;

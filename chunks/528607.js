@@ -9,8 +9,8 @@ var l = n(477900);
 n(582128);
 var o = n(192308),
     d = n(129230),
-    c = n(105600),
-    u = n(64175),
+    u = n(105600),
+    c = n(64175),
     _ = n(652215);
 function E(e) {
     let { channelId: t } = e;
@@ -27,12 +27,11 @@ function E(e) {
                 (0, o.mM)(
                     async () => {
                         let { default: e } = await Promise.all([
-                            n.e(677625),
-                            n.e(560338),
+                            n.e(701406),
+                            n.e(89100),
                             n.e(524434),
                             n.e(921327),
                             n.e(722640),
-                            n.e(454048),
                             n.e(481647),
                             n.e(565617),
                             n.e(488934),
@@ -55,11 +54,11 @@ function E(e) {
                     },
                     {
                         onCloseCallback: () => {
-                            ((0, c.U)(t),
+                            ((0, u.U)(t),
                                 d.default.track(_.HAw.GDM_BLOCKED_USER_WARNING_ENGAGEMENT, {
-                                    action: u.Qi.DISMISS,
+                                    action: c.Qi.DISMISS,
                                     channel_id: t,
-                                    warning_medium: u.W_.MODAL,
+                                    warning_medium: c.W_.MODAL,
                                     blocked_user_ids: i,
                                     ignored_user_ids: r,
                                 }));
@@ -69,11 +68,11 @@ function E(e) {
             })({ channelId: t, blockedUserIds: e, ignoredUserIds: r });
     }
 }
-function A(e) {
+function f(e) {
     let { state: t } = e;
 }
 (n(227724), n(100544));
-class f extends i.A {
-    actions = { CHANNEL_SELECT: E, APP_STATE_UPDATE: A };
+class A extends i.A {
+    actions = { CHANNEL_SELECT: E, APP_STATE_UPDATE: f };
 }
-let h = new f();
+let h = new A();

@@ -2,25 +2,25 @@ var r = n(477900),
     i = n(582128),
     l = n(435558),
     s = n.n(l),
-    o = n(258873),
+    o = n(481254),
     a = n(622242),
     u = n(731738),
     d = n(70298),
     c = n(855986),
     h = n(143592),
-    f = n(821609),
+    f = n(43990),
     g = n(825484),
     m = n(148810),
     p = n(521502),
     A = n(380610),
     y = n(913379),
     v = n(976860),
-    E = n(129230),
+    x = n(129230),
     w = n(856383),
-    x = n(253400),
+    E = n(253400),
     b = n(721668),
     C = n(652215),
-    N = n(792996),
+    N = n(146587),
     O = n(684637);
 function _() {
     let [e, t] = i.useState(!1);
@@ -53,7 +53,7 @@ let D = s().throttle(
     100,
     { trailing: !1 },
 );
-class S extends i.PureComponent {
+class I extends i.PureComponent {
     state = { error: null, info: null };
     discordErrorsSet = !1;
     componentDidCatch(e, t) {
@@ -64,7 +64,7 @@ class S extends i.PureComponent {
         this.setState({ error: e, info: t });
         let r = (0, d.b)(),
             i = w.A.captureCrash(e, { extra: t });
-        (E.default.track(C.HAw.APP_CRASHED, {
+        (x.default.track(C.HAw.APP_CRASHED, {
             path: n.pathname,
             extra: t,
             error_message: e.message,
@@ -74,7 +74,7 @@ class S extends i.PureComponent {
             error_level: "fatal",
         }),
             D(r),
-            x.Ay.cleanupDisplaySleep());
+            E.Ay.cleanupDisplaySleep());
     }
     _handleSubmitReport() {
         location.reload(!0);
@@ -126,4 +126,4 @@ class S extends i.PureComponent {
         return e;
     }
 }
-n.d(t, {}, { A: S });
+n.d(t, {}, { A: I });

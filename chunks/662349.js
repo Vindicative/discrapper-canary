@@ -4,9 +4,9 @@ var s = n(477900),
     r = n.n(l),
     o = n(855986),
     a = n(597770),
-    c = n(821609),
+    c = n(43990),
     u = n(287809),
-    d = n(792996),
+    d = n(146587),
     p = n(164463);
 function h(i) {
     let { spec: t, label: n, icon: l, onClick: o, isHoveringOrFocusing: a, fullWidth: u = !1 } = i,

@@ -5,23 +5,23 @@ var i = n(73153),
     l = n(457827),
     o = n(919638),
     d = n(71393),
-    c = n(83880),
-    u = n(897720),
+    u = n(83880),
+    c = n(897720),
     _ = n(644434),
     E = n(652215),
-    A = n(165610);
-class f extends a.A {
+    f = n(165610);
+class A extends a.A {
     actions = { GUILD_DELETE: m, CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: g };
 }
-let h = new f();
+let h = new A();
 function I(e) {
     let t = new Set();
-    for (let n of c.A.getWidgetsByTypeAndLayout(E.uss.CONJURE, _.GJ))
-        (0, u.Du)(n) && e(n) && ((0, r.uv)(n.id), t.add(n.meta.applicationId));
+    for (let n of u.A.getWidgetsByTypeAndLayout(E.uss.CONJURE, _.GJ))
+        (0, c.Du)(n) && e(n) && ((0, r.uv)(n.id), t.add(n.meta.applicationId));
     return t;
 }
 function p(e) {
-    for (let t of e) (0, l.r)((0, A.VA)(t, A.ZN));
+    for (let t of e) (0, l.r)((0, f.VA)(t, f.ZN));
 }
 function m(e) {
     let { guild: t } = e;
@@ -39,14 +39,17 @@ function m(e) {
         p(new Set([...r, ...a])));
 }
 function g(e) {
-    let { projects: t } = e,
-        n = new Set(t.map((e) => e.application_id));
+    let { projects: t, projectIds: n } = e,
+        i = new Set(t.map((e) => e.application_id)),
+        r = null != n ? new Set(n) : null;
     p(
         I((e) => {
             let {
-                meta: { applicationId: t, guildId: i },
+                meta: { applicationId: t, projectId: n, guildId: a },
             } = e;
-            return null != i && !n.has(t) && null == d.A.getGuild(i) && !o.A.isUnavailable(i);
+            return (
+                null != a && (null == r || r.has(n)) && !i.has(t) && null == d.A.getGuild(a) && !o.A.isUnavailable(a)
+            );
         }),
     );
 }

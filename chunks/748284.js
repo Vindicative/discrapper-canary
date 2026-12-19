@@ -1,6 +1,7 @@
 e.exports = {
     kL: "container_K7aN4Z",
     AA: "mobileContainer_K7aN4Z",
+    Kt: "editorScroller_K7aN4Z",
     sV: "editorBody_K7aN4Z",
     uW: "section_K7aN4Z",
     WA: "resetButton_K7aN4Z",
@@ -14,10 +15,6 @@ e.exports = {
     Zp: "sliderWrapper_K7aN4Z",
     xQ: "footerContainer_K7aN4Z",
     NI: "footerContainerNonPremium_K7aN4Z",
-    CG: "coachmarkHeaderContainer_K7aN4Z",
-    dI: "headerAndCloseRow_K7aN4Z",
-    VA: "subtitle_K7aN4Z",
-    M0: "coachmarkFooterContainer_K7aN4Z",
     Vt: "controlLabelContainer_K7aN4Z",
     A9: "controlLabelInput_K7aN4Z " + t(736541)["body-md/medium"],
     rV: "footerUpsellRow_K7aN4Z",

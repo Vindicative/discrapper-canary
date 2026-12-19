@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(938796));
+(n.d(t, { A: () => y }), n(938796));
 var i = n(392421),
     r = n(620632),
     a = n(73153),
@@ -6,12 +6,12 @@ var i = n(392421),
     l = n(465532),
     o = n(149468),
     d = n(721768),
-    c = n(95701),
-    u = n(46653),
+    u = n(95701),
+    c = n(46653),
     _ = n(734057),
     E = n(576705),
-    A = n(403362),
-    f = n(45494),
+    f = n(403362),
+    A = n(45494),
     h = n(152007),
     I = n(858899);
 let p = {
@@ -24,11 +24,11 @@ var m = n(780057),
     T = n(736130),
     S = n(652215),
     N = n(746080),
-    C = n(792996);
+    C = n(146587);
 function O(e, t) {
     return r.Bo.patch({ url: S.Rsh.CHANNEL(e.id), body: t, rejectWithError: (0, r.fT)() }).then(
         (t) => (
-            a.h.dispatch({ type: "THREAD_UPDATE", channel: (0, c.UE)(t.body) }),
+            a.h.dispatch({ type: "THREAD_UPDATE", channel: (0, u.UE)(t.body) }),
             e.isForumPost() && null != e.parent_id && a.h.dispatch({ type: "RESORT_THREADS", channelId: e.parent_id }),
             t
         ),
@@ -39,11 +39,11 @@ function R(e, t) {
         type: "THREAD_MEMBER_LOCAL_UPDATE",
         id: e.id,
         guildId: e.getGuildId(),
-        userId: u.default.getId(),
+        userId: c.default.getId(),
         isJoining: t,
     });
 }
-let L = {
+let y = {
     archiveThread(e, t) {
         let n = { archived: !0 };
         return (t && (n.locked = !0), O(e, n));
@@ -202,7 +202,7 @@ let L = {
     },
     loadArchivedThreads(e) {
         let { guildId: t, channelId: n, sortOrder: i, tagFilter: s, tagSetting: l, offset: o } = e;
-        f.A.isLoading(n, i, s, l) ||
+        A.A.isLoading(n, i, s, l) ||
             (a.h.dispatch({ type: "LOAD_ARCHIVED_THREADS", channelId: n, sortOrder: i, tagFilter: s, tagSetting: l }),
             r.Bo.get({
                 url: S.Rsh.THREAD_SEARCH(n),
@@ -220,7 +220,7 @@ let L = {
             }).then(
                 (e) => {
                     let {
-                        body: { threads: r, members: d, has_more: c, first_messages: u, most_recent_messages: _ },
+                        body: { threads: r, members: d, has_more: u, first_messages: c, most_recent_messages: _ },
                     } = e;
                     null == r
                         ? a.h.dispatch({
@@ -239,11 +239,11 @@ let L = {
                               tagFilter: s,
                               tagSetting: l,
                               threads: r,
-                              firstMessages: u,
+                              firstMessages: c,
                               mostRecentMessages: _,
                               members: (d ?? []).map((e) => (0, T.A)(e)),
-                              owners: r.map((e) => e.owner).filter(A.Vq),
-                              hasMore: c,
+                              owners: r.map((e) => e.owner).filter(f.Vq),
+                              hasMore: u,
                           });
                 },
                 () => {
@@ -261,7 +261,7 @@ let L = {
         let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : i.n.MATCH_SOME,
             o = null != s && s.size > 0 ? Array.from(s).join(",") : void 0,
             {
-                body: { threads: d, members: c, first_messages: u, most_recent_messages: _ },
+                body: { threads: d, members: u, first_messages: c, most_recent_messages: _ },
             } = await r.Bo.get({
                 url: S.Rsh.THREAD_SEARCH(t),
                 query: { name: n, tag: o, tag_setting: l },
@@ -271,9 +271,9 @@ let L = {
             a.h.dispatch({
                 type: "LOAD_THREADS_SUCCESS",
                 threads: d,
-                members: c,
+                members: u,
                 guildId: e,
-                firstMessages: u,
+                firstMessages: c,
                 mostRecentMessages: _,
             }),
             d.map((e) => e.id)

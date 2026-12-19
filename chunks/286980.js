@@ -4,13 +4,13 @@ var i = n(582128),
     s = n(855986),
     l = n(52133),
     o = n(765548),
-    d = n(347481),
-    c = n(988468),
-    u = n(495867),
+    d = n(443637),
+    u = n(24898),
+    c = n(495867),
     _ = n(179172),
     E = n(868162),
-    A = n(731854);
-let f = new Set(["DisplayPort"]);
+    f = n(731854);
+let A = new Set(["DisplayPort"]);
 function h(e) {
     var t;
     let n,
@@ -19,8 +19,8 @@ function h(e) {
         a,
         s =
             ((t = e.displayName),
-            (i = null != (n = E.A.inputDevices[t]) ? c.Ay.getInputDevices()[n] : void 0),
-            (a = null != (r = E.A.outputDevices[t]) ? c.Ay.getOutputDevices()[r] : void 0),
+            (i = null != (n = E.A.inputDevices[t]) ? u.Ay.getInputDevices()[n] : void 0),
+            (a = null != (r = E.A.outputDevices[t]) ? u.Ay.getOutputDevices()[r] : void 0),
             i ?? a);
     return null == s
         ? null
@@ -37,13 +37,13 @@ function h(e) {
           };
 }
 function I() {
-    if (!u.A.isConnected()) return !1;
-    let e = c.Ay.getInputDeviceId(),
-        t = c.Ay.getOutputDeviceId();
+    if (!c.A.isConnected()) return !1;
+    let e = u.Ay.getInputDeviceId(),
+        t = u.Ay.getOutputDeviceId();
     if (!0 === E.A.getState().neverShowModal || a().isEmpty(E.A.lastDeviceConnected)) return !1;
-    let n = (0, E.x)(c.Ay.getInputDevices()[e]),
-        i = (0, E.x)(c.Ay.getOutputDevices()[t]);
-    if (a().some(E.A.lastDeviceConnected, (e) => f.has(e.displayName) || e.displayName === n || e.displayName === i))
+    let n = (0, E.x)(u.Ay.getInputDevices()[e]),
+        i = (0, E.x)(u.Ay.getOutputDevices()[t]);
+    if (a().some(E.A.lastDeviceConnected, (e) => A.has(e.displayName) || e.displayName === n || e.displayName === i))
         return !1;
     let r = a().some(E.A.lastDeviceConnected, (e) => {
         let t = E.A.inputDevices[e.displayName],
@@ -51,8 +51,8 @@ function I() {
         return (null != t && d.A.isCertified(t)) || (null != n && d.A.isCertified(n));
     });
     return (
-        ((e !== A.dx || !E.A.lastInputSystemDevice.justChanged) &&
-            (t !== A.dx || !E.A.lastOutputSystemDevice.justChanged)) ||
+        ((e !== f.dx || !E.A.lastInputSystemDevice.justChanged) &&
+            (t !== f.dx || !E.A.lastOutputSystemDevice.justChanged)) ||
         !!r
     );
 }
@@ -72,7 +72,7 @@ n.d(
     {},
     {
         Bp: function () {
-            return (0, s.bG)([E.A, c.Ay, d.A, u.A], m, void 0, p);
+            return (0, s.bG)([E.A, u.Ay, d.A, c.A], m, void 0, p);
         },
         Hs: function () {
             if (!I()) return null;

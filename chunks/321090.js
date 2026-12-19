@@ -5,12 +5,12 @@ var i = n(855986),
     l = n(253400),
     o = n(206885),
     d = n(41984),
-    c = n(244055);
-let u = new s.A("OverlayV3NativeGPUBoostManager"),
+    u = n(244055);
+let c = new s.A("OverlayV3NativeGPUBoostManager"),
     _ = new Set(),
     E = !1,
-    A = !1;
-function f(e, t) {
+    f = !1;
+function A(e, t) {
     (t ? _.add(e) : _.delete(e), I());
 }
 function h() {
@@ -18,20 +18,20 @@ function h() {
 }
 async function I() {
     try {
-        let e = !A && _.size > 0;
+        let e = !f && _.size > 0;
         if (E === e || !o.O) return;
         let t = await a.A?.processUtils?.getGpuProcessId?.();
         if (null == t) return;
         (l.Ay.SetGPUBoostEnabledByPid(t, e) && (E = e), m.emitChange());
     } catch (e) {
         (e.message?.includes("IPC method called after context was released") && h(),
-            u.error("Error during GPU boost request flush:", e));
+            c.error("Error during GPU boost request flush:", e));
     }
 }
 class p extends i.Ay.Store {
     static displayName = "Overlay-v3-Native-GPU-Boost-Store";
     initialize() {
-        this.waitFor(c.A);
+        this.waitFor(u.A);
     }
     getGPUBoostRequests() {
         return _;
@@ -40,7 +40,7 @@ class p extends i.Ay.Store {
         return E;
     }
     getIsDisabledGPUBoost() {
-        return A;
+        return f;
     }
 }
 let m = new p(
@@ -49,26 +49,26 @@ let m = new p(
         ? {}
         : {
               OVERLAY_SET_GPU_BOOST_REQUESTED: function (e) {
-                  f(e.reason, e.enabled);
+                  A(e.reason, e.enabled);
               },
               OVERLAY_RENDER_DEBUG_MODE: function (e) {
                   let { enabled: t, mode: n } = e;
-                  (n === d.x7.DisabledGPUBoost && ((A = t), I()),
-                      n === d.x7.ForceGPUBoost && f(d.y7.DEV_FORCED_GPU_BOOST, t));
+                  (n === d.x7.DisabledGPUBoost && ((f = t), I()),
+                      n === d.x7.ForceGPUBoost && A(d.y7.DEV_FORCED_GPU_BOOST, t));
               },
               OVERLAY_CRASHED: function () {
                   h();
               },
               OVERLAY_V3_CREATE_WINDOW_HANDLE_SUCCESS: function () {
                   (l.Ay.IsHardwareAcceleratedGPUSchedulingEnabled() &&
-                      f(d.y7.HARDWARE_ACCELERATED_GPU_SCHEDULING_ENABLED, !0),
-                      f(d.y7.OVERLAY_RENDERING, !0));
+                      A(d.y7.HARDWARE_ACCELERATED_GPU_SCHEDULING_ENABLED, !0),
+                      A(d.y7.OVERLAY_RENDERING, !0));
               },
               OVERLAY_V3_NATIVE_DESTROY_HOST_WINDOW: function () {
                   h();
               },
               OVERLAY_SET_INPUT_LOCKED: function (e) {
-                  f(d.y7.OVERLAY_UNLOCKED, !e.locked);
+                  A(d.y7.OVERLAY_UNLOCKED, !e.locked);
               },
           },
 );

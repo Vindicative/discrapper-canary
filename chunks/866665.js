@@ -5,9 +5,10 @@ var i = n(477900),
     l = n(834730),
     o = n(160733),
     d = n(710778),
-    c = n(280336),
-    u = n(402883),
-    _ = n(770915);
+    u = n(280336),
+    c = n(57587),
+    _ = n(402883),
+    E = n(770915);
 n.d(
     t,
     {},
@@ -16,42 +17,33 @@ n.d(
             let {
                     children: t,
                     text: n,
-                    keyboardShortcut: E,
+                    keyboardShortcut: f,
                     __unsupportedReactNodeAsText: A,
-                    asContainer: f = !1,
-                    tag: h = "span",
-                    position: I = "top",
-                    align: p = "center",
-                    spacing: m,
-                    targetElementRef: g,
-                    anchorRef: T,
-                    caretConfig: S,
-                    positionKey: N,
-                    ariaHidden: C = !1,
-                    ...O
+                    asContainer: h = !1,
+                    tag: I = "span",
+                    position: p = "top",
+                    align: m = "center",
+                    spacing: g,
+                    targetElementRef: T,
+                    anchorRef: S,
+                    caretConfig: N,
+                    positionKey: C,
+                    ariaHidden: O = !1,
+                    ...R
                 } = e,
-                [R, L] = r.useState(null);
-            r.useLayoutEffect(() => {
-                null != T && L(T.current);
-            }, [T]);
-            let y = r.useCallback(
-                    (e) => {
-                        (null == T && L(e), (0, d.cZ)(g, e));
-                    },
-                    [g, T],
-                ),
+                { targetElement: y, setTargetElementRef: L } = (0, c.q)(S, T),
                 {
-                    tooltipId: D,
-                    isVisible: b,
+                    tooltipId: b,
+                    isVisible: D,
                     targetElementRef: v,
                     trigger: P,
-                } = (0, u.D)({
+                } = (0, _.D)({
                     children: t,
-                    targetElementRef: y,
-                    asContainer: f,
-                    containerTag: h,
-                    ariaHidden: C,
-                    ...O,
+                    targetElementRef: L,
+                    asContainer: h,
+                    containerTag: I,
+                    ariaHidden: O,
+                    ...R,
                 }),
                 [M, U] = r.useState(!1),
                 w = r.useMemo(
@@ -60,50 +52,50 @@ n.d(
                             ? A
                             : null == n || "" === n
                               ? null
-                              : null != E && "" !== E
+                              : null != f && "" !== f
                                 ? (0, i.jsxs)("div", {
-                                      className: _.Cl,
+                                      className: E.Cl,
                                       children: [
                                           (0, i.jsx)(l.E, { variant: "body-sm/medium", children: n }),
-                                          (0, i.jsx)(s.e, { shortcut: E }),
+                                          (0, i.jsx)(s.e, { shortcut: f }),
                                       ],
                                   })
                                 : n,
-                    [n, E, A],
+                    [n, f, A],
                 ),
                 G = null != w && ("string" != typeof w || "" !== w),
-                x = b || M;
+                x = D || M;
             r.useEffect(() => {
-                b && G ? U(!0) : G || U(!1);
-            }, [b, G]);
+                D && G ? U(!0) : G || U(!1);
+            }, [D, G]);
             let k = r.useCallback(() => {
                     U(!1);
                 }, []),
-                F = (0, c.j)({ shouldShow: b, onExitComplete: k });
-            if (!G && (b || !M)) return t;
-            if (null == t || (!f && !r.isValidElement(t))) return null;
-            let B = N ?? (0, d.Xj)(n),
+                F = (0, u.j)({ shouldShow: D, onExitComplete: k });
+            if (!G && (D || !M)) return t;
+            if (null == t || (!h && !r.isValidElement(t))) return null;
+            let B = C ?? (0, d.Xj)(n),
                 V = F((e, t) =>
                     t
                         ? (0, i.jsx)(o.R, {
-                              isVisible: b,
+                              isVisible: D,
                               isRendered: x,
                               targetElementRef: v,
-                              targetElement: R,
-                              anchorRef: T,
-                              id: D,
+                              targetElement: y,
+                              anchorRef: S,
+                              id: b,
                               content: w,
-                              position: I,
-                              align: p,
-                              spacing: m,
-                              caretConfig: S,
+                              position: p,
+                              align: m,
+                              spacing: g,
+                              caretConfig: N,
                               animationStyle: e,
                               positionKey: B,
                           })
                         : null,
                 );
             return (0, i.jsxs)(i.Fragment, {
-                children: [P, C || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: D, children: w }), V],
+                children: [P, O || null == w || "" === w ? null : (0, i.jsx)(a.A, { id: b, children: w }), V],
             });
         },
     },

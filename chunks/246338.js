@@ -5,23 +5,39 @@ var i = n(615606),
     l = n(576705),
     o = n(967198),
     d = n(499466),
-    c = n(951178),
-    u = n(652215);
-let _ = new Set([u.rbe.GUILD_DIRECTORY, u.rbe.GUILD_STORE]);
+    u = n(951178),
+    c = n(652215);
+let _ = new Set([c.rbe.GUILD_DIRECTORY, c.rbe.GUILD_STORE]);
 function E(e) {
-    return e?.type === u.rbe.GUILD_APP ? (e.application_id ?? null) : null;
-}
-function A(e, t) {
-    return (0, d.L0)({ guildId: e.id, location: t });
+    return e?.type === c.rbe.GUILD_APP ? (e.application_id ?? null) : null;
 }
 function f(e, t) {
-    return e?.type === u.rbe.GUILD_APP && t?.conjureProjectId != null;
+    return (0, d.L0)({ guildId: e.id, location: t });
+}
+function A(e, t) {
+    return e?.type === c.rbe.GUILD_APP && t?.conjureProjectId != null;
 }
 n.d(
     t,
     {},
     {
         Lp: function (e, t) {
+            if ("category" === t) {
+                let t = new Set(
+                    [...e[a.I], ...e.VOCAL]
+                        .map((e) => {
+                            let { channel: t } = e;
+                            return t.parent_id;
+                        })
+                        .filter((e) => null != e),
+                );
+                return (e[c.rbe.GUILD_CATEGORY] ?? [])
+                    .map((e) => {
+                        let { channel: t } = e;
+                        return t;
+                    })
+                    .filter((e) => "null" !== e.id && (t.has(e.id) || l.A.can(c.xBc.VIEW_CHANNEL, e)));
+            }
             let n = "voice" === t ? [] : e[a.I],
                 i = "text" === t ? [] : e.VOCAL;
             return [...n, ...i]
@@ -32,7 +48,7 @@ n.d(
                 .filter((e) => !_.has(e.type));
         },
         N: function (e, t) {
-            return A(e, t);
+            return f(e, t);
         },
         Ot: function (e, t) {
             return (
@@ -40,45 +56,41 @@ n.d(
                 (e.guild_id === t || e.preview_guild_id === t || (null == e.guild_id && null == e.preview_guild_id))
             );
         },
-        Q9: function (e, t) {
-            return (0, d.m0)({ guildId: e.id, location: t });
-        },
         Ux: function (e, t) {
             return null == e || "guild" !== e.install_scope
                 ? null
                 : ((t ? e.preview_guild_id : null) ?? e.guild_id ?? null);
         },
         XF: function (e, t) {
-            return e.some((e) => A(e, t));
+            return e.some((e) => f(e, t));
         },
         Xs: function (e, t) {
             let n = E(e);
             return (
-                f(e, null != n && r.A.isHydrated(n) ? r.A.getApplication(n) : null) &&
+                A(e, null != n && r.A.isHydrated(n) ? r.A.getApplication(n) : null) &&
                 (0, d.L0)({ guildId: e?.guild_id, location: t })
             );
         },
-        dd: A,
         i8: function (e, t) {
             for (let { channel: n } of a.A.getChannels(e)[a.I]) if (E(n) === t) return n.id;
             return null;
         },
         n5: function (e) {
-            return { isPublic: (e & c.Zh.PUBLIC) != 0, isGuildCollaboration: (e & c.Zh.GUILD_COLLABORATION) != 0 };
+            return { isPublic: (e & u.Zh.PUBLIC) != 0, isGuildCollaboration: (e & u.Zh.GUILD_COLLABORATION) != 0 };
         },
         oX: function (e) {
             var t;
             let n = o.A.getGuildId(),
                 i = null == n ? null : s.A.getGuild(n);
-            return null != i && A(i, e)
+            return null != i && f(i, e)
                 ? i.id
                 : (((t = s.A.getGuildsArray()),
-                  t.filter((t) => A(t, e)).sort((e, t) => (e.id < t.id ? -1 : +(e.id > t.id))))[0]?.id ?? null);
+                  t.filter((t) => f(t, e)).sort((e, t) => (e.id < t.id ? -1 : +(e.id > t.id))))[0]?.id ?? null);
         },
         sM: function (e, t) {
             return (
-                l.A.can(u.xBc.MANAGE_CHANNELS, e) &&
-                l.A.can(u.xBc.MANAGE_GUILD, e) &&
+                l.A.can(c.xBc.MANAGE_CHANNELS, e) &&
+                l.A.can(c.xBc.MANAGE_GUILD, e) &&
                 (0, d.L0)({ guildId: e.id, location: t })
             );
         },
@@ -86,7 +98,7 @@ n.d(
         w$: function (e, t) {
             let n = (0, i.q)(e),
                 r = (0, d.m0)({ guildId: e?.guild_id, location: t });
-            return f(e, n) && r;
+            return A(e, n) && r;
         },
     },
 );

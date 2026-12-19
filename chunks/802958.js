@@ -5,10 +5,10 @@ var i = n(435558),
     l = n(95701),
     o = n(734057);
 let d = {};
-function c(e) {
-    e.threads?.forEach(u);
-}
 function u(e) {
+    e.threads?.forEach(c);
+}
+function c(e) {
     if (!l.A_.has(e.type)) return !1;
     let t =
         (e.id in d ||
@@ -24,13 +24,13 @@ function u(e) {
 }
 function _(e) {
     let { channel: t } = e;
-    return u(t);
+    return c(t);
 }
 function E(e) {
     let { threads: t } = e;
-    t.forEach(f);
+    t.forEach(A);
 }
-function A(e) {
+function f(e) {
     let { data: t } = e,
         n = !1;
     return (
@@ -38,20 +38,20 @@ function A(e) {
             let { threads: t, messages: i } = e;
             (i.forEach((e) => {
                 e.forEach((e) => {
-                    n = f(e.thread) || n;
+                    n = A(e.thread) || n;
                 });
             }),
                 t.forEach((e) => {
-                    n = f(e) || n;
+                    n = A(e) || n;
                 }));
         }),
         n
     );
 }
-function f(e) {
+function A(e) {
     if (null != e && !(e.id in d)) {
         let t = o.A.getChannel(e.id);
-        if (null != t) return (u(t), !0);
+        if (null != t) return (c(t), !0);
     }
     return !1;
 }
@@ -72,7 +72,7 @@ class h extends a.Ay.Store {
 }
 let I = new h(s.h, {
     CONNECTION_OPEN: function (e) {
-        ((d = {}), e.guilds.forEach(c));
+        ((d = {}), e.guilds.forEach(u));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { threadMembers: t } = e;
@@ -80,7 +80,7 @@ let I = new h(s.h, {
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        c(t);
+        u(t);
     },
     GUILD_DELETE: function (e) {
         var t;
@@ -96,15 +96,15 @@ let I = new h(s.h, {
     THREAD_UPDATE: _,
     THREAD_LIST_SYNC: function (e) {
         let { threads: t } = e;
-        t.forEach(u);
+        t.forEach(c);
     },
     THREAD_MEMBERS_UPDATE: function (e) {
         let t = d[e.id];
         if (null == t) return !1;
         (null != e.memberIdsPreview && (t.memberIdsPreview = e.memberIdsPreview), (t.memberCount = e.memberCount));
     },
-    SEARCH_MESSAGES_SUCCESS: A,
-    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: A,
+    SEARCH_MESSAGES_SUCCESS: f,
+    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: f,
     LOAD_THREADS_SUCCESS: E,
     LOAD_ARCHIVED_THREADS_SUCCESS: E,
     THREAD_DELETE: function (e) {
@@ -113,7 +113,7 @@ let I = new h(s.h, {
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let t = !1;
-        for (let n of e.messages) t = f(n.thread) || t;
+        for (let n of e.messages) t = A(n.thread) || t;
         return t;
     },
 });

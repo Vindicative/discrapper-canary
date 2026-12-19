@@ -15,7 +15,7 @@ let l = Object.freeze({
             channelFlag: a.D.SWP_CHANNEL_MESSAGES_EXCLUDED,
         },
     }),
-    c = new Set([i.r.GUILD_TEXT, i.r.GUILD_ANNOUNCEMENT, i.r.GUILD_FORUM]);
+    c = new Set([i.r.GUILD_TEXT, i.r.GUILD_ANNOUNCEMENT, i.r.GUILD_FORUM, i.r.GUILD_MEDIA]);
 function d(e) {
     return s.MJ(o.xBc.VIEW_CHANNEL, e) && s.MJ(o.xBc.READ_MESSAGE_HISTORY, e);
 }

@@ -6,12 +6,12 @@ var i,
     l = n.n(s),
     o = n(136722),
     d = n(855986),
-    c = n(73153),
-    u = n(343446),
+    u = n(73153),
+    c = n(343446),
     _ = n(488926),
     E = n(616356),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(498642),
     I = n(696451),
     p = n(317525),
@@ -20,7 +20,7 @@ var i,
     T = n(894768),
     S = n(287809),
     N = n(652215),
-    C = n(792996);
+    C = n(146587);
 let O = "everyone";
 var R =
     (((i = {}).GROUP = "GROUP"),
@@ -30,7 +30,7 @@ var R =
     (i.HIDDEN_CONTENT_INVENTORY = "HIDDEN_CONTENT_INVENTORY"),
     (i.CONTENT_INVENTORY_LEADERBOARD = "CONTENT_INVENTORY_LEADERBOARD"),
     i);
-function L(e, t, n, i) {
+function y(e, t, n, i) {
     switch (t) {
         case N.clD.ONLINE:
         case N.clD.OFFLINE:
@@ -58,8 +58,8 @@ function L(e, t, n, i) {
             return { type: "GROUP", key: t, id: t, title: null != a ? a.name : "", count: n, index: i };
     }
 }
-function y(e, t, n) {
-    let i = n === A.default.getId(),
+function L(e, t, n) {
+    let i = n === f.default.getId(),
         r = g.A.isMobileOnline(n),
         a = g.A.isVROnline(n),
         s = i ? T.A.getStatus() : g.A.getStatus(n, e),
@@ -80,9 +80,9 @@ function y(e, t, n) {
               isVROnline: a,
           };
 }
-function D(e) {
+function b(e) {
     var t;
-    let n = f.A.getChannel(e);
+    let n = A.A.getChannel(e);
     return null == n
         ? O
         : null == n.memberListId
@@ -107,7 +107,7 @@ function D(e) {
                       .toString())
           : n.memberListId;
 }
-class b {
+class D {
     guildId;
     listId;
     ownerId;
@@ -129,7 +129,7 @@ class b {
         ((this.groups = e.map((e) => {
             let n = t,
                 i = Math.max(0, e.count ?? 0);
-            return ((t += i + 1), L(this.guildId, e.id, i, n));
+            return ((t += i + 1), y(this.guildId, e.id, i, n));
         })),
             (this.rows.length = t));
     }
@@ -148,9 +148,9 @@ class b {
     }
     insert(e, t) {
         let { group: n, member: i } = t;
-        if (null != n) this.rows.splice(e, 0, L(this.guildId, n.id, n.count));
+        if (null != n) this.rows.splice(e, 0, y(this.guildId, n.id, n.count));
         else if (null != i) {
-            let t = y(this.guildId, this.ownerId, i.user.id);
+            let t = L(this.guildId, this.ownerId, i.user.id);
             if (null == t) return;
             (this.rows.splice(e, 0, t), (this.members[i.user.id] = t));
         }
@@ -160,9 +160,9 @@ class b {
         let { group: n, member: i } = t,
             r = this.rows[e];
         if ((null != r && "MEMBER" === r.type && delete this.members[r.user.id], null != n))
-            this.rows[e] = L(this.guildId, n.id, n.count);
+            this.rows[e] = y(this.guildId, n.id, n.count);
         else if (null != i) {
-            let t = y(this.guildId, this.ownerId, i.user.id);
+            let t = L(this.guildId, this.ownerId, i.user.id);
             if (null == t) return;
             ((this.rows[e] = t), (this.members[i.user.id] = t));
         }
@@ -174,7 +174,7 @@ class b {
     }
     rebuildMember(e) {
         let t = this.members[e];
-        null != t && (Object.assign(t, y(this.guildId, this.ownerId, e)), this.version++);
+        null != t && (Object.assign(t, L(this.guildId, this.ownerId, e)), this.version++);
     }
     rebuildMembers() {
         let e = Object.keys(this.members);
@@ -186,7 +186,7 @@ class b {
     rebuildGroup(e) {
         let t = this.groups.findIndex((t) => t.id === e),
             n = this.groups[t];
-        null != n && (this.groups.splice(t, 1, L(this.guildId, e, n.count, n.index)), this.version++);
+        null != n && (this.groups.splice(t, 1, y(this.guildId, e, n.count, n.index)), this.version++);
     }
 }
 let v = new (class {
@@ -195,7 +195,7 @@ let v = new (class {
         let n = this._guildLists[e];
         null == n && (n = this._guildLists[e] = {});
         let i = n[t];
-        return (null == i && ((i = new b(e, t)).setGroups([{ id: N.clD.UNKNOWN, count: 0 }]), (n[t] = i)), i);
+        return (null == i && ((i = new D(e, t)).setGroups([{ id: N.clD.UNKNOWN, count: 0 }]), (n[t] = i)), i);
     }
     forEach(e, t) {
         if (null == e)
@@ -227,25 +227,25 @@ function U() {
         }));
 }
 function w() {
-    let e = A.default.getId();
+    let e = f.default.getId();
     v.forEach(null, (t) => t.rebuildMember(e));
 }
 class G extends d.Ay.Store {
     static displayName = "ChannelMemberStore";
     initialize() {
-        (this.waitFor(S.default, m.A, p.A, f.A, I.Ay, g.A, T.A, A.default, h.A, E.A, u.A),
+        (this.waitFor(S.default, m.A, p.A, A.A, I.Ay, g.A, T.A, f.default, h.A, E.A, c.A),
             this.syncWith([T.A], w),
             this.syncWith([E.A], U));
     }
     getProps(e, t) {
-        let n = v.get(e, D(t));
+        let n = v.get(e, b(t));
         return { listId: `${n.guildId}:${n.listId}`, groups: n.groups, rows: n.rows, version: n.version };
     }
     getRows(e, t) {
-        return v.get(e, D(t)).rows;
+        return v.get(e, b(t)).rows;
     }
 }
-let x = new G(c.h, {
+let x = new G(u.h, {
     CONNECTION_OPEN: P,
     OVERLAY_INITIALIZE: P,
     GUILD_MEMBER_LIST_UPDATE: function (e) {

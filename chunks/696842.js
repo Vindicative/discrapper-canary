@@ -3,13 +3,13 @@ t(582128);
 var l = t(284009),
     s = t.n(l),
     a = t(855986),
-    r = t(821609),
+    r = t(43990),
     o = t(698441),
     c = t(520006),
     u = t(71393),
     d = t(576705),
     A = t(652215),
-    h = t(792996);
+    h = t(146587);
 t.d(
     n,
     {},
@@ -21,24 +21,24 @@ t.d(
                     channel: l,
                     exitFullScreen: m,
                     appContext: g,
-                    analyticsLocation: x,
-                    className: C,
-                    size: f = "sm",
+                    analyticsLocation: C,
+                    className: x,
+                    size: p = "sm",
                 } = e,
-                p = l?.getGuildId(),
+                f = l?.getGuildId(),
                 E = l?.id,
-                I = (0, a.bG)([u.A], () => (null != p ? u.A.getGuild(p) : null), [p]),
-                j = (0, a.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
+                I = (0, a.bG)([u.A], () => (null != f ? u.A.getGuild(f) : null), [f]),
+                N = (0, a.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
             if (!(null != I && null != l && d.A.can(A.xBc.CREATE_INSTANT_INVITE, l))) return null;
-            let v = h.intl.string(h.t.VINpSK);
+            let j = h.intl.string(h.t.VINpSK);
             return (
-                null != n ? (v = h.intl.string(h.t["6VQaqd"])) : null != t && (v = h.intl.string(h.t["OzOM/q"])),
+                null != n ? (j = h.intl.string(h.t["6VQaqd"])) : null != t && (j = h.intl.string(h.t["OzOM/q"])),
                 (0, i.jsx)("div", {
-                    className: C,
+                    className: x,
                     children: (0, i.jsx)(r.$, {
-                        size: f,
+                        size: p,
                         variant: "secondary",
-                        text: v,
+                        text: j,
                         onClick: () => {
                             (s()(null != I, "guild cannot be null"),
                                 s()(null != l, "channel cannot be null"),
@@ -49,8 +49,8 @@ t.d(
                                     applicationId: t,
                                     appContext: g,
                                     exitFullScreen: m,
-                                    analyticsLocation: x,
-                                    guildScheduledEvent: j,
+                                    analyticsLocation: C,
+                                    guildScheduledEvent: N,
                                     source: A.PE1.STAGE_CHANNEL,
                                 }));
                         },

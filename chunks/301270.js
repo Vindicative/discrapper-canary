@@ -16,24 +16,24 @@ let s = (0, a.mj)({
     });
 var o = n(437614),
     d = n(69236),
-    c = n(210343),
-    u = n(792996);
+    u = n(948237),
+    c = n(146587);
 function _() {
     let e = (0, d.W8)();
-    return { body: u.intl.string(e ? c.default.zi2Lmo : c.default.gt4IWi), decideVisibility: () => "show" };
+    return { body: c.intl.string(e ? u.default.zi2Lmo : u.default.gt4IWi), decideVisibility: () => "show" };
 }
 var E = n(288106),
-    A = n(871123),
-    f = n(832163),
+    f = n(871123),
+    A = n(832163),
     h = n(429635),
     I = n(741899),
     p = n(188275),
-    m = n(25082);
+    m = n(396400);
 let g = "GameExitPromoPanel",
     T = "1288512934112264234",
     S = Date.parse("2026-12-01T07:59:59Z") + 1;
 function N(e) {
-    return u.intl.formatToPlainString(m.default["8OFeFD"], { applicationName: e });
+    return c.intl.formatToPlainString(m.default["8OFeFD"], { applicationName: e });
 }
 let C = {
     [o.Xb.BLOONS_2026_BF]: {
@@ -73,7 +73,7 @@ let C = {
         imageUrl:
             "https://cdn.discordapp.com/assets/content/b67b65e666d1350c52ff2abab5ac4eb205fa6545f63665aef16beeaa0efef060.webp",
         useContent: function () {
-            return { body: u.intl.string(m.default["93iWsv"]), decideVisibility: () => "show" };
+            return { body: c.intl.string(m.default["93iWsv"]), decideVisibility: () => "show" };
         },
     },
     [o.Xb.BLOONS_2026_11]: {
@@ -91,15 +91,15 @@ let C = {
             (0, h.A)({ applicationId: t && !n && null != i ? p.S3 : null });
             let r = i?.discountPercent ?? (n ? 10 : null);
             return {
-                body: null == r ? "" : u.intl.formatToPlainString(m.default.anpjzy, { discountPercent: r }),
+                body: null == r ? "" : c.intl.formatToPlainString(m.default.anpjzy, { discountPercent: r }),
                 decideVisibility: () => {
                     if (null == i) return ((0, I.s)(g), "hide");
-                    let e = f.A.getStorefrontDataForApplicationId(p.S3);
+                    let e = A.A.getStorefrontDataForApplicationId(p.S3);
                     if (null == e || "loading" === e.state) return "loading";
                     if ("error" === e.state) return "hide";
                     (0, I.s)(g);
                     let t = Object.values(e.storefront?.promotions ?? {}).find((e) =>
-                        e.rewardRequirements.some((e) => (0, A.Ww)(e) && e.skuIds.includes(i.offerSkuId)),
+                        e.rewardRequirements.some((e) => (0, f.Ww)(e) && e.skuIds.includes(i.offerSkuId)),
                     );
                     return null != t && t.rewardStatus !== E.GM.EARNED && t.rewardStatus !== E.GM.CONSUMED
                         ? "show"

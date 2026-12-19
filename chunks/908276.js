@@ -5,11 +5,11 @@ var i = n(499979),
     l = n(927813),
     o = n(998979),
     d = n(276983),
-    c = n(947980),
-    u = n(165610);
+    u = n(947980),
+    c = n(165610);
 let _ = new Set(),
     E = l.A.Millis.SECOND;
-function A(e, t) {
+function f(e, t) {
     return (0, d.yG)(t)
         ? { permission: t, state: o.A.getDecision(e, t) ?? "prompt" }
         : { permission: t, state: "unsupported" };
@@ -26,10 +26,10 @@ n.d(
                 modalContextKey: o,
                 permissions: d,
             } = e;
-            function f() {
-                return d.map((e) => A(t, e));
+            function A() {
+                return d.map((e) => f(t, e));
             }
-            let h = d.filter((e) => "prompt" === A(t, e).state);
+            let h = d.filter((e) => "prompt" === f(t, e).state);
             if (
                 0 === h.length ||
                 null == n ||
@@ -37,21 +37,21 @@ n.d(
                 !(function (e) {
                     if (null == e) return !0;
                     let t = s.A.getFrameByIframeId(e);
-                    return null != t && s.A.isFrameVisible(t.id) && t.data.layoutMode !== u.y0.PIP;
+                    return null != t && s.A.isFrameVisible(t.id) && t.data.layoutMode !== c.y0.PIP;
                 })(l)
             )
                 return (async function () {
                     return (
-                        f().some((e) => {
+                        A().some((e) => {
                             let { state: t } = e;
                             return "granted" !== t;
                         }) && (await (0, i.yy)(E)),
-                        f()
+                        A()
                     );
                 })();
             _.add(t);
             try {
-                let e = await (0, c.A)({ appName: n, iframeId: l, modalContextKey: o, permissions: h });
+                let e = await (0, u.A)({ appName: n, iframeId: l, modalContextKey: o, permissions: h });
                 null != e &&
                     r.h.dispatch({
                         type: "CONJURE_DEVICE_PERMISSIONS_DECIDE",
@@ -62,8 +62,8 @@ n.d(
             } finally {
                 _.delete(t);
             }
-            return f();
+            return A();
         },
-        Cp: A,
+        Cp: f,
     },
 );

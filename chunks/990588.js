@@ -1,24 +1,25 @@
-n.d(t, { A: () => z });
+n.d(t, { A: () => Z, r: () => j });
 var i = n(535558),
     r = n(439372),
     a = n(91242),
-    s = n(188567),
+    s = n(203982),
     l = n(633802),
     o = n(435558),
     d = n(332874);
 n(321073);
-var c = n(780594),
-    u = n.n(c),
+var u = n(780594),
+    c = n.n(u),
     _ = n(64460),
-    E = n(426819),
-    A = n(775121),
-    f = n(429582),
+    E = n(179026),
+    f = n(775121),
+    A = n(429582),
     h = n(484697),
-    I = n(532624),
-    p = n(723702),
-    m = n(350535),
-    g = n(652215);
-let T = new Set([
+    I = n(170971),
+    p = n(532624),
+    m = n(723702),
+    g = n(350535),
+    T = n(652215);
+let S = new Set([
         "esc",
         "shift+esc",
         "pageup",
@@ -34,23 +35,22 @@ let T = new Set([
         "mod+u",
         "mod+g",
         "mod+return",
-        "alt+left",
-        "alt+right",
         ..._.J.binds,
+        ...I.hH.binds,
     ]),
-    S = null;
-function N(e) {
+    N = null;
+function C(e) {
     if (e.includes(" ")) return [];
-    let { key: t, modifiers: n } = A.A.combokeys.getKeyInfo(e, "keydown");
+    let { key: t, modifiers: n } = f.A.combokeys.getKeyInfo(e, "keydown");
     return (function (e) {
-        if (null == S) {
-            S = new Map();
+        if (null == N) {
+            N = new Map();
             for (let e = 1; e < 256; e++) {
-                let t = String(u()({ type: "keydown", which: e }));
-                S.set(t, [...(S.get(t) ?? []), e]);
+                let t = String(c()({ type: "keydown", which: e }));
+                N.set(t, [...(N.get(t) ?? []), e]);
             }
         }
-        return S.get(e) ?? [];
+        return N.get(e) ?? [];
     })(t).map((e) => ({
         keyCode: e,
         ctrlKey: n.includes("ctrl"),
@@ -59,36 +59,36 @@ function N(e) {
         metaKey: n.includes("meta"),
     }));
 }
-function C(e) {
+function O(e) {
     let { keyCode: t, ctrlKey: n, altKey: i, shiftKey: r, metaKey: a } = e;
     return `${t} ${n} ${i} ${r} ${a}`;
 }
-let O = null;
-function R() {
+let R = null;
+function y() {
     return (
-        null == O &&
-            (O = new Map(
+        null == R &&
+            (R = new Map(
                 (function () {
                     let e = [];
                     for (let t of Object.values(E.zR))
                         if (t?.comboKeysBindGlobal === !0)
-                            for (let n of A.A.getRegistrableBinds(t)) T.has(n) || e.push(n);
-                    if (!p.isPlatformEmbedded)
-                        for (let t of Object.values(I.Ay.getUserAgnosticState()))
+                            for (let n of f.A.getRegistrableBinds(t)) S.has(n) || e.push(n);
+                    if (!m.isPlatformEmbedded)
+                        for (let t of Object.values(p.Ay.getUserAgnosticState()))
                             t.enabled &&
                                 t.shortcut.length > 0 &&
-                                t.action !== g.hCu.UNASSIGNED &&
-                                e.push((0, m.dI)(t.shortcut));
+                                t.action !== T.hCu.UNASSIGNED &&
+                                e.push((0, g.dI)(t.shortcut));
                     return e;
                 })()
-                    .flatMap(N)
-                    .map((e) => [C(e), e]),
+                    .flatMap(C)
+                    .map((e) => [O(e), e]),
             )),
-        O
+        R
     );
 }
 let L = new Map();
-function y(e, t) {
+function b(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = e?.isConnected === !0 ? e : document,
         r = new (i.ownerDocument?.defaultView ?? window).KeyboardEvent(t.type, {
@@ -106,19 +106,19 @@ function y(e, t) {
 }
 let D = function (e) {
         function t() {
-            ((O = null), e());
+            ((R = null), e());
         }
-        return (I.Ay.addChangeListener(t), () => I.Ay.removeChangeListener(t));
+        return (p.Ay.addChangeListener(t), () => p.Ay.removeChangeListener(t));
     },
-    b = function (e, t) {
+    v = function (e, t) {
         let n = (0, h.fl)(e),
             i = L.get(e),
             r = !1;
         if ("keydown" === t.type) {
             if (
                 null == n ||
-                ((0, f.t8)(n) ? !(0, f.r8)(n) : !n.ownerDocument.hasFocus() || n.ownerDocument.activeElement !== n) ||
-                !R().has(C(t))
+                ((0, A.t8)(n) ? !(0, A.r8)(n) : !n.ownerDocument.hasFocus() || n.ownerDocument.activeElement !== n) ||
+                !y().has(O(t))
             )
                 return;
             (null == i && ((i = new Map()), L.set(e, i)), (r = i.has(t.keyCode)), i.set(t.keyCode, t));
@@ -132,15 +132,15 @@ let D = function (e) {
                 })(n))
         )
             return;
-        y(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
+        b(n, { ...t, type: "keydown" === t.type ? "keydown" : "keyup" }, r);
     },
-    v = function (e) {
+    P = function (e) {
         let t = L.get(e);
         if ((L.delete(e), null == t)) return;
         let n = (0, h.fl)(e);
-        for (let e of t.values()) y(n, { ...e, type: "keyup" });
+        for (let e of t.values()) b(n, { ...e, type: "keyup" });
     },
-    P = {
+    M = {
         name: "string",
         startTime: "number",
         duration: "number",
@@ -150,10 +150,13 @@ let D = function (e) {
         responseEnd: "number",
         transferSize: "number",
     },
-    M = { name: "string", startTime: "number" },
-    U = { startTime: "number", size: "number" },
-    w = { startTime: "number", duration: "number" };
-function G(e, t) {
+    U = { name: "string", startTime: "number" },
+    w = { startTime: "number", size: "number" },
+    G = { startTime: "number", duration: "number" };
+function x(e) {
+    return "number" == typeof e ? e : 0;
+}
+function k(e, t) {
     let n = [];
     if (!Array.isArray(e)) return n;
     for (let i of e)
@@ -164,30 +167,43 @@ function G(e, t) {
         })(i, t) && n.push(i);
     return n;
 }
-function x(e, t) {
-    return Array.isArray(e) ? G(e, t) : null;
+function F(e, t) {
+    return Array.isArray(e) ? k(e, t) : null;
 }
-let k = { muted: !1 },
-    F = new Map();
-function B(e) {
+let B = { muted: !1 },
+    V = new Map(),
+    H = 0;
+function j(e, t) {
+    let n = V.get(e);
+    if (null == n || !n.connected) return Promise.resolve(null);
+    let r = String(H);
+    return (
+        H++,
+        new Promise((e) => {
+            (n.launchTimingsRequests.set(r, e),
+                n.host.dispatch({ type: i.Ii.LAUNCH_TIMINGS_REQUEST, nonce: r, markPrefixes: t }));
+        })
+    );
+}
+function W(e) {
     let t = a.A.getFrameByIframeId(e);
     if (null != t) return { muted: t.data.muted };
-    let n = F.get(e);
-    return null != n ? n.parentState : k;
+    let n = V.get(e);
+    return null != n ? n.parentState : B;
 }
-function V(e) {
-    ((e.parentState = B(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
+function Y(e) {
+    ((e.parentState = W(e.iframeId)), e.host.dispatch({ type: i.Ii.STATE_UPDATED, state: e.parentState }));
 }
-function H() {
-    return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...R().values()] };
+function K() {
+    return { type: i.Ii.KEYBINDS_UPDATED, keybinds: [...y().values()] };
 }
-function j(e) {
+function $(e) {
     let t = [...e.launchTimingsRequests.values()];
     for (let n of (e.launchTimingsRequests.clear(), t)) n(null);
 }
-function W(e) {
+function z(e) {
     let { iframeId: t, pipe: n } = e,
-        r = F.get(t);
+        r = V.get(t);
     if (null == r) {
         let e;
         ((r = e =
@@ -212,14 +228,14 @@ function W(e) {
                 })({
                     onConnect: () => {
                         var t;
-                        (((t = e).connected = !0), j(t), V(t), t.host.dispatch(H()), (0, l.lB)(t.iframeId));
+                        (((t = e).connected = !0), $(t), Y(t), t.host.dispatch(K()), (0, l.lB)(t.iframeId));
                     },
                     onMessage: (t) =>
                         (function (e, t) {
                             if (t.type === i._i.STATE_UPDATED) (0, l.WR)(e.iframeId, t.state);
                             else if (t.type === i._i.DISCONNECTED)
-                                ((e.connected = !1), j(e), v(e.iframeId), (0, l.QQ)(e.iframeId));
-                            else if (t.type === i._i.KEYBIND_CAPTURED) b(e.iframeId, t.keybind);
+                                ((e.connected = !1), $(e), P(e.iframeId), (0, l.QQ)(e.iframeId));
+                            else if (t.type === i._i.KEYBIND_CAPTURED) v(e.iframeId, t.keybind);
                             else if (t.type === i._i.LAUNCH_TIMINGS_RESPONSE) {
                                 let n = e.launchTimingsRequests.get(t.nonce);
                                 (e.launchTimingsRequests.delete(t.nonce),
@@ -235,60 +251,58 @@ function W(e) {
                                                 }
                                                 if ("object" != typeof t || null == t) return null;
                                                 let n = t;
-                                                if ("number" != typeof n.timeOrigin) return null;
-                                                let i = 0;
-                                                return (
-                                                    "number" == typeof n.droppedResources && (i = n.droppedResources),
-                                                    {
-                                                        timeOrigin: n.timeOrigin,
-                                                        navigation: G(n.navigation, P),
-                                                        resources: G(n.resources, P),
-                                                        droppedResources: i,
-                                                        paints: G(n.paints, M),
-                                                        marks: G(n.marks, M),
-                                                        largestContentfulPaints: x(n.largestContentfulPaints, U),
-                                                        longAnimationFrames: x(n.longAnimationFrames, w),
-                                                    }
-                                                );
+                                                return "number" != typeof n.timeOrigin
+                                                    ? null
+                                                    : {
+                                                          timeOrigin: n.timeOrigin,
+                                                          navigation: k(n.navigation, M),
+                                                          resources: k(n.resources, M),
+                                                          droppedResources: x(n.droppedResources),
+                                                          skippedRequests: x(n.skippedRequests),
+                                                          paints: k(n.paints, U),
+                                                          marks: k(n.marks, U),
+                                                          largestContentfulPaints: F(n.largestContentfulPaints, w),
+                                                          longAnimationFrames: F(n.longAnimationFrames, G),
+                                                      };
                                             })(t.timingsJson),
                                         ));
                             }
                         })(e, t),
                 }),
-                parentState: B(t),
+                parentState: W(t),
                 connected: !1,
                 launchTimingsRequests: new Map(),
             }),
-            F.set(t, r));
+            V.set(t, r));
     }
     r.host.offer(n);
 }
-function Y(e) {
+function X(e) {
     let { id: t } = e,
-        n = F.get(t);
-    null != n && (F.delete(t), n.host.close());
+        n = V.get(t);
+    null != n && (V.delete(t), n.host.close());
 }
-function K() {
-    let e = H();
-    for (let t of F.values()) t.host.dispatch(e);
+function q() {
+    let e = K();
+    for (let t of V.values()) t.host.dispatch(e);
 }
-function $() {
-    for (let e of F.values()) V(e);
+function Q() {
+    for (let e of V.values()) Y(e);
 }
-class X extends r.A {
-    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: W };
-    stores = new Map().set(a.A, $);
+class J extends r.A {
+    actions = { EMBEDDED_APP_SHIM_PIPE_OPEN: z };
+    stores = new Map().set(a.A, Q);
     _unsubscribeKeybinds = null;
     _initialize() {
-        (s._.subscribe(g.jej.IFRAME_UNMOUNT, Y), (this._unsubscribeKeybinds = D(K)));
+        (s._.subscribe(T.jej.IFRAME_UNMOUNT, X), (this._unsubscribeKeybinds = D(q)));
     }
     _terminate() {
-        for (let e of (s._.unsubscribe(g.jej.IFRAME_UNMOUNT, Y),
+        for (let e of (s._.unsubscribe(T.jej.IFRAME_UNMOUNT, X),
         this._unsubscribeKeybinds?.(),
         (this._unsubscribeKeybinds = null),
-        F.values()))
+        V.values()))
             e.host.close();
-        F.clear();
+        V.clear();
     }
 }
-let z = new X();
+let Z = new J();

@@ -1,4 +1,4 @@
-n.d(t, { A: () => f });
+n.d(t, { A: () => A });
 var i = n(855986),
     r = n(73153),
     a = n(994500);
@@ -6,16 +6,16 @@ let s = 8 * n(927813).A.Millis.HOUR,
     l = new Map(),
     o = !1,
     d = null,
-    c = null,
-    u = Object.freeze({ userAffinities: [], lastFetched: 0 }),
-    _ = { ...u };
+    u = null,
+    c = Object.freeze({ userAffinities: [], lastFetched: 0 }),
+    _ = { ...c };
 function E() {
     ((l = new Map(
         _.userAffinities.filter((e) => !a.A.isBlockedOrIgnored(e.otherUserId)).map((e) => [e.otherUserId, e]),
     )),
-        null != d && ((c = l.get(d.otherUserId) ?? null), l.set(d.otherUserId, d)));
+        null != d && ((u = l.get(d.otherUserId) ?? null), l.set(d.otherUserId, d)));
 }
-class A extends i.Ay.PersistedStore {
+class f extends i.Ay.PersistedStore {
     static displayName = "UserAffinitiesV2Store";
     static persistKey = "UserAffinitiesStoreV2";
     initialize(e) {
@@ -54,7 +54,7 @@ class A extends i.Ay.PersistedStore {
         return (l.get(e)?.vcProbability ?? 0) > 0.5;
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     LOAD_USER_AFFINITIES_V2: function () {
         o = !0;
     },
@@ -72,10 +72,10 @@ let f = new A(r.h, {
             ((d = t), l.set(t.otherUserId, t));
             return;
         }
-        (null != d && (null != c ? l.set(d.otherUserId, c) : l.delete(d.otherUserId), (c = null), (d = null)),
-            null != t && ((c = l.get(t.otherUserId) ?? null), (d = t), l.set(t.otherUserId, t)));
+        (null != d && (null != u ? l.set(d.otherUserId, u) : l.delete(d.otherUserId), (u = null), (d = null)),
+            null != t && ((u = l.get(t.otherUserId) ?? null), (d = t), l.set(t.otherUserId, t)));
     },
     LOGOUT: function () {
-        ((_ = { ...u }), (l = new Map()), (o = !1), (d = null), (c = null));
+        ((_ = { ...c }), (l = new Map()), (o = !1), (d = null), (u = null));
     },
 });

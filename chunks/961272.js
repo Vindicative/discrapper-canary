@@ -1,367 +1,383 @@
-n.d(t, { A: () => eh });
-var l = n(477900);
+n.d(t, { A: () => eA });
+var i = n(477900);
 n(582128);
-var i = n(503698),
-    a = n.n(i),
-    r = n(284009),
-    s = n.n(r),
+var r = n(503698),
+    a = n.n(r),
+    s = n(284009),
+    l = n.n(s),
     o = n(570138),
-    u = n(855986),
-    c = n(802516),
-    d = n(22363),
-    m = n(825484),
-    A = n(707606),
-    p = n(573648),
-    h = n(793574),
-    f = n(688810),
-    g = n(235986),
-    x = n(25528),
-    I = n(655724),
-    v = n(82149),
+    d = n(855986),
+    u = n(802516),
+    c = n(22363),
+    _ = n(825484),
+    E = n(707606),
+    f = n(573648),
+    A = n(793574),
+    h = n(688810),
+    I = n(235986),
+    p = n(25528),
+    m = n(655724),
+    g = n(82149),
     T = n(734057),
     S = n(287809),
-    y = n(874546),
-    N = n(90644),
-    E = n(61330),
-    C = n(73963),
-    j = n(663249),
-    _ = n(821609),
+    N = n(874546),
+    C = n(90644),
+    O = n(61330),
+    R = n(73963),
+    y = n(663249),
+    L = n(43990),
     b = n(522978),
-    P = n(417869),
-    R = n(792996);
-function O(e) {
-    let { platform: t, variant: n = "secondary", size: i = "sm", onAction: a, icon: r, ...s } = e;
-    return (0, u.bG)([P.A], () => P.A.getAccounts().some((e) => e.type === t.type))
+    D = n(417869),
+    v = n(146587);
+function P(e) {
+    let { platform: t, variant: n = "secondary", size: r = "sm", onAction: a, icon: s, ...l } = e;
+    return (0, d.bG)([D.A], () => D.A.getAccounts().some((e) => e.type === t.type))
         ? null
-        : (0, l.jsx)(_.$, {
+        : (0, i.jsx)(L.$, {
               onClick: function () {
                   (a?.(), (0, b.A)({ platformType: t.type, location: "Activity Action" }));
               },
               variant: n,
-              size: i,
-              icon: r,
-              text: R.intl.format(R.t.XWSHTb, { platform: t.name }),
+              size: r,
+              icon: s,
+              text: v.intl.format(v.t.XWSHTb, { platform: t.name }),
               fullWidth: !0,
-              ...s,
+              ...l,
           });
 }
-var D = n(729937),
-    U = n(889558),
-    L = n(998218);
-function M(e) {
-    let { activity: t, user: n, variant: i = "secondary", onAction: a, ...r } = e;
+var M = n(729937),
+    U = n(421682),
+    w = n(998218);
+function G(e) {
+    let { activity: t, user: n, variant: r = "secondary", onAction: a, ...s } = e;
     return t?.buttons == null || t.buttons.length < 1
         ? null
-        : (0, l.jsx)(l.Fragment, {
-              children: t.buttons.map((e, s) =>
-                  (0, l.jsx)(
-                      _.$,
+        : (0, i.jsx)(i.Fragment, {
+              children: t.buttons.map((e, l) =>
+                  (0, i.jsx)(
+                      L.$,
                       {
                           text: e,
-                          variant: i,
+                          variant: r,
                           size: "sm",
                           fullWidth: !0,
                           onClick: () => {
                               (a?.(),
                                   (async function (e, t, n) {
                                       try {
-                                          let l = await (0, D.yb)(e, t);
-                                          if (l.button_urls.length <= n) return;
-                                          let i = l.button_urls[n];
-                                          if ("string" != typeof i) return;
-                                          let a = L.A.safeParseWithQuery(i);
+                                          let i = await (0, M.yb)(e, t);
+                                          if (i.button_urls.length <= n) return;
+                                          let r = i.button_urls[n];
+                                          if ("string" != typeof r) return;
+                                          let a = w.A.safeParseWithQuery(r);
                                           if (null == a || null == a.protocol || null == a.hostname) return;
-                                          (0, U.h)({ href: L.A.format(a), trusted: !1 });
+                                          (0, U.h)({ href: w.A.format(a), trusted: !1 });
                                       } catch (e) {}
-                                  })(t, n.id, s));
+                                  })(t, n.id, l));
                           },
-                          ...r,
+                          ...s,
                       },
-                      `customButton-${s}`,
+                      `customButton-${l}`,
                   ),
               ),
           });
 }
-var G = n(284525),
-    w = n(129095),
-    Y = n(977997);
-let k = function (e) {
-    let { guildId: t, channelId: n, variant: i = "active", size: a = "sm", onAction: r, ...s } = e,
-        o = (0, u.bG)([Y.A], () => Y.A.isInChannel(n), [n]);
-    return (0, l.jsx)(_.$, {
-        variant: i,
+var x = n(284525),
+    k = n(129095),
+    F = n(977997);
+let B = function (e) {
+    let { guildId: t, channelId: n, variant: r = "active", size: a = "sm", onAction: s, ...l } = e,
+        o = (0, d.bG)([F.A], () => F.A.isInChannel(n), [n]);
+    return (0, i.jsx)(L.$, {
+        variant: r,
         size: a,
-        text: R.intl.string(R.t.ZYO5OK),
+        text: v.intl.string(v.t.ZYO5OK),
         disabled: o,
         onClick: function () {
-            (r?.(), w.CH(t, n));
+            (s?.(), k.CH(t, n));
         },
         fullWidth: !0,
-        ...s,
+        ...l,
     });
 };
 var V = n(626584),
-    $ = n(55730),
-    F = n(652215);
-function H(e) {
-    let { activity: t, user: n, variant: i = "secondary", onAction: a, ...r } = e;
-    return (0, $.A)(t, F.jUm.INSTANCE)
-        ? (0, l.jsx)(_.$, {
-              text: R.intl.string(R.t.vwl1PK),
-              variant: i,
+    H = n(55730),
+    j = n(652215);
+function W(e) {
+    let { activity: t, user: n, variant: r = "secondary", onAction: a, ...s } = e;
+    return (0, H.A)(t, j.jUm.INSTANCE)
+        ? (0, i.jsx)(L.$, {
+              text: v.intl.string(v.t.vwl1PK),
+              variant: r,
               size: "sm",
               onClick: function () {
                   (a?.(), new V.A("UserActivityActions").log("notify", n.id, t));
               },
               fullWidth: !0,
-              ...r,
+              ...s,
           })
         : null;
 }
-var B = n(607781),
-    J = n(866665),
-    W = n(109487),
+var Y = n(607781),
+    K = n(866665),
+    $ = n(109487),
     z = n(353411);
-function Z(e) {
+function X(e) {
     let {
             activity: t,
             user: n,
-            source: i,
+            source: r,
             size: a = "sm",
-            variant: r = "secondary",
-            fullWidth: s,
+            variant: s = "secondary",
+            fullWidth: l,
             onAction: o,
-            ...u
+            ...d
         } = e,
-        { label: c, tooltip: d, loading: m, disabled: A, onClick: p } = (0, z._B)(t, n, i);
-    return (0, l.jsx)(J.m, {
-        text: d,
-        children: (0, l.jsx)(_.$, {
-            variant: r,
+        { label: u, tooltip: c, loading: _, disabled: E, onClick: f } = (0, z._B)(t, n, r);
+    return (0, i.jsx)(K.m, {
+        text: c,
+        children: (0, i.jsx)(L.$, {
+            variant: s,
             size: a,
-            icon: W.SpotifyNeutralIcon,
-            text: c,
-            fullWidth: s,
+            icon: $.SpotifyNeutralIcon,
+            text: u,
+            fullWidth: l,
             onClick: function () {
-                (o?.(), p());
+                (o?.(), f());
             },
-            disabled: A,
-            loading: m,
-            ...u,
+            disabled: E,
+            loading: _,
+            ...d,
         }),
     });
 }
-function X(e) {
-    let { activity: t, user: n, source: i, onAction: a } = e;
-    return null != t && (0, $.A)(t, F.jUm.PLAY) && (0, N.A)(t)
-        ? (0, l.jsx)(Z, { fullWidth: !0, activity: t, user: n, source: i, onAction: a })
+function q(e) {
+    let { activity: t, user: n, source: r, onAction: a } = e;
+    return null != t && (0, H.A)(t, j.jUm.PLAY) && (0, C.A)(t)
+        ? (0, i.jsx)(X, { fullWidth: !0, activity: t, user: n, source: r, onAction: a })
         : null;
 }
 var Q = n(408278),
-    q = n(835723),
-    K = n(562153);
+    J = n(835723),
+    Z = n(562153);
 function ee(e) {
     let {
             activity: t,
             user: n,
-            channelId: i,
+            channelId: r,
             guildId: a,
-            source: r,
-            size: s = "sm",
+            source: s,
+            size: l = "sm",
             variant: o = "secondary",
-            onAction: u,
-            ...c
+            onAction: d,
+            ...u
         } = e,
-        { tooltip: d, loading: m, disabled: A, onClick: p } = (0, z.J$)(t, n, r, K.Ay.getNickname(a, i, n));
-    return (0, l.jsx)(J.m, {
-        text: d,
-        children: (0, l.jsx)(Q.K, {
-            icon: q.UserPlayIcon,
-            size: s,
+        { tooltip: c, loading: _, disabled: E, onClick: f } = (0, z.J$)(t, n, s, Z.Ay.getNickname(a, r, n));
+    return (0, i.jsx)(K.m, {
+        text: c,
+        children: (0, i.jsx)(Q.K, {
+            icon: J.UserPlayIcon,
+            size: l,
             variant: o,
             onClick: function () {
-                (u?.(), p());
+                (d?.(), f());
             },
-            disabled: A,
-            loading: m,
-            "aria-label": d ?? t.name,
-            ...c,
+            disabled: E,
+            loading: _,
+            "aria-label": c ?? t.name,
+            ...u,
         }),
     });
 }
 function et(e) {
-    let { activity: t, user: n, guildId: i, channelId: a, source: r, onAction: s } = e;
-    return null != t && (0, $.A)(t, F.jUm.SYNC) && (0, N.A)(t)
-        ? (0, l.jsx)(ee, {
+    let { activity: t, user: n, guildId: r, channelId: a, source: s, onAction: l } = e;
+    return null != t && (0, H.A)(t, j.jUm.SYNC) && (0, C.A)(t)
+        ? (0, i.jsx)(ee, {
               size: "sm",
               variant: "secondary",
               user: n,
               activity: t,
-              guildId: i ?? void 0,
+              guildId: r ?? void 0,
               channelId: a,
-              source: r,
-              onAction: s,
+              source: s,
+              onAction: l,
           })
         : null;
 }
 var en = n(648246),
-    el = n(183623),
-    ei = n(622631),
+    ei = n(183623),
+    er = n(622631),
     ea = n(136969),
-    er = n(597798),
-    es = n(401843),
+    es = n(597798),
+    el = n(401843),
     eo = n(711589),
-    eu = n(267102),
-    ec = n(616356),
-    ed = n(188567),
-    em = n(408399);
-function eA(e) {
-    let { isCurrentUser: t, applicationStream: n, onAction: i } = e,
-        a = (0, u.bG)(
-            [ec.A],
+    ed = n(267102),
+    eu = n(616356),
+    ec = n(203982),
+    e_ = n(408399);
+function eE(e) {
+    let { isCurrentUser: t, applicationStream: n, onAction: r, primaryButton: a } = e,
+        s = (0, d.bG)(
+            [eu.A],
             () =>
                 null != n &&
-                ec.A.getAllActiveStreamsForChannel(n.channelId).filter((e) => {
+                eu.A.getAllActiveStreamsForChannel(n.channelId).filter((e) => {
                     let { ownerId: t } = e;
                     return t !== n.ownerId;
                 }).length > 0,
         ),
-        { actionString: r, canWatch: s, isWatching: o } = (0, eo.K)(n),
-        c = (0, eu.aL)();
-    function d(e) {
+        { actionString: l, canWatch: o, isWatching: u } = (0, eo.K)(n),
+        c = (0, ed.aL)();
+    function _(e) {
         null != n &&
-            (i?.(),
-            er.default.selectVoiceChannel(n.channelId),
-            o || (0, es.Nl)(n, { forceMultiple: e }),
-            c.dispatch(F.jej.POPOUT_CLOSE),
-            ed._.dispatch(F.jej.MODAL_CLOSE),
+            (r?.(),
+            es.default.selectVoiceChannel(n.channelId),
+            u || (0, el.Nl)(n, { forceMultiple: e }),
+            c.dispatch(j.jej.POPOUT_CLOSE),
+            ec._.dispatch(j.jej.MODAL_CLOSE),
             ea.A.popAll());
     }
-    return null == n
-        ? null
-        : (0, l.jsxs)("div", {
-              className: em.w,
+    if (null == n) return null;
+    let E = s && !u;
+    return null == a || E
+        ? (0, i.jsxs)("div", {
+              className: e_.w,
               children: [
-                  (0, l.jsx)(_.$, {
-                      size: "sm",
-                      variant: o ? "secondary" : "active",
-                      icon: el.ScreenArrowIcon,
-                      text: r,
-                      disabled: t || o || !s,
-                      onClick: () => d(!1),
-                      fullWidth: !0,
-                  }),
-                  a && !o
-                      ? (0, l.jsx)(J.m, {
-                            text: R.intl.string(R.t.wCrzut),
-                            children: (0, l.jsx)(Q.K, {
+                  a ??
+                      (0, i.jsx)(L.$, {
+                          size: "sm",
+                          variant: u ? "secondary" : "active",
+                          icon: ei.ScreenArrowIcon,
+                          text: l,
+                          disabled: t || u || !o,
+                          onClick: () => _(!1),
+                          fullWidth: !0,
+                      }),
+                  E
+                      ? (0, i.jsx)(K.m, {
+                            text: v.intl.string(v.t.wCrzut),
+                            children: (0, i.jsx)(Q.K, {
                                 variant: "secondary",
                                 size: "sm",
-                                icon: ei.EyePlusIcon,
-                                "aria-label": R.intl.string(R.t.wCrzut),
+                                icon: er.EyePlusIcon,
+                                "aria-label": v.intl.string(v.t.wCrzut),
+                                disabled: null != a && !o,
                                 onClick: () => {
-                                    d(!0);
+                                    _(!0);
                                 },
                             }),
                         })
                       : null,
               ],
-          });
+          })
+        : a;
 }
-var ep = n(279954);
-let eh = (0, A.A)((e) => {
+var ef = n(279954);
+let eA = (0, E.A)((e) => {
     let {
             activity: t,
             embeddedActivity: n,
-            user: i,
-            applicationStream: r,
-            className: A,
-            guildId: _,
+            user: r,
+            applicationStream: s,
+            className: E,
+            guildId: L,
             channelId: b,
-            source: P,
-            buttonVariant: R,
-            type: D,
+            source: D,
+            buttonVariant: v,
+            type: M,
             onAction: U,
         } = e,
-        L = (0, u.bG)([S.default], () => {
+        w = (0, d.bG)([S.default], () => {
             let e = S.default.getCurrentUser();
-            return (s()(null != e, "UserActivityActions: currentUser cannot be undefined"), e);
+            return (l()(null != e, "UserActivityActions: currentUser cannot be undefined"), e);
         }),
-        w = D === j.O.STREAM_PREVIEW || null != r,
-        Y = (0, N.A)(t),
-        V = Y ? g.A.Direction.HORIZONTAL : g.A.Direction.VERTICAL,
-        $ = (0, u.bG)([T.A], () => (null != b ? T.A.getChannel(b) : null), [b]),
-        J = null != $ && (0, x.F9)(t),
-        W = t?.application_id,
-        z = (0, C.A)(W),
-        { analyticsLocations: Z } = (0, f.Ay)(h.A.VOICE_CHANNEL_ACTIVITY_ACTIONS),
-        Q = V === g.A.Direction.VERTICAL;
-    return (0, l.jsx)(g.A, {
+        k = M === y.O.STREAM_PREVIEW || null != s,
+        F = (0, C.A)(t),
+        V = F ? I.A.Direction.HORIZONTAL : I.A.Direction.VERTICAL,
+        H = (0, d.bG)([T.A], () => (null != b ? T.A.getChannel(b) : null), [b]),
+        K = null != H && (0, p.F9)(t),
+        $ = t?.application_id,
+        z = (0, R.A)($),
+        { analyticsLocations: X } = (0, h.Ay)(A.A.VOICE_CHANNEL_ACTIVITY_ACTIONS),
+        Q = V === I.A.Direction.VERTICAL;
+    return (0, i.jsx)(I.A, {
         grow: 0,
-        align: g.A.Align.STRETCH,
+        align: I.A.Align.STRETCH,
         direction: V,
-        wrap: Q ? g.A.Wrap.WRAP : g.A.Wrap.NO_WRAP,
-        className: a()(A, ep.jx, Q ? ep.Vd : ep.xM),
+        wrap: Q ? I.A.Wrap.WRAP : I.A.Wrap.NO_WRAP,
+        className: a()(E, ef.jx, Q ? ef.Vd : ef.xM),
         children: (function () {
-            if (!(0, y.Ay)(t)) {
-                if ((0, E.A)(t))
-                    return (0, l.jsx)(O, {
-                        platform: p.A.get(F.fg2.XBOX),
-                        variant: R,
-                        onAction: U,
-                        icon: c.XboxNeutralIcon,
-                    });
-                if (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5)
-                    return (0, l.jsx)(O, {
-                        variant: R,
-                        platform: p.A.get(F.fg2.PLAYSTATION),
-                        onAction: U,
-                        icon: d.PlaystationNeutralIcon,
-                    });
+            if (!(0, N.Ay)(t)) {
+                let e = null;
+                if (
+                    ((0, O.A)(t)
+                        ? (e = (0, i.jsx)(P, {
+                              platform: f.A.get(j.fg2.XBOX),
+                              variant: v,
+                              onAction: U,
+                              icon: u.XboxNeutralIcon,
+                          }))
+                        : (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5) &&
+                          (e = (0, i.jsx)(P, {
+                              variant: v,
+                              platform: f.A.get(j.fg2.PLAYSTATION),
+                              onAction: U,
+                              icon: c.PlaystationNeutralIcon,
+                          })),
+                    null != e)
+                )
+                    return null != s
+                        ? (0, i.jsx)(eE, {
+                              isCurrentUser: w.id === r.id,
+                              applicationStream: s,
+                              onAction: U,
+                              primaryButton: e,
+                          })
+                        : e;
             }
-            if (Y) {
-                let e = (0, l.jsx)(et, { activity: t, user: i, guildId: _, channelId: b, source: P, onAction: U }),
-                    n = (0, l.jsx)(X, { activity: t, user: i, source: P, onAction: U });
-                return (0, l.jsxs)(m.e, { size: "sm", fullWidth: !0, children: [n, e] });
+            if (F) {
+                let e = (0, i.jsx)(et, { activity: t, user: r, guildId: L, channelId: b, source: D, onAction: U }),
+                    n = (0, i.jsx)(q, { activity: t, user: r, source: D, onAction: U });
+                return (0, i.jsxs)(_.e, { size: "sm", fullWidth: !0, children: [n, e] });
             }
-            if ((0, v.Cy)(t)) {
-                let e = (0, v.UW)(t);
+            if ((0, g.Cy)(t)) {
+                let e = (0, g.UW)(t);
                 return null == e
                     ? null
-                    : (0, l.jsx)(k, { guildId: e.guildId, channelId: e.channelId, variant: R, onAction: U });
+                    : (0, i.jsx)(B, { guildId: e.guildId, channelId: e.channelId, variant: v, onAction: U });
             }
-            return w
-                ? (0, l.jsxs)(l.Fragment, {
+            return k
+                ? (0, i.jsxs)(i.Fragment, {
                       children: [
-                          (0, l.jsx)(eA, { isCurrentUser: L.id === i.id, applicationStream: r, onAction: U }),
+                          (0, i.jsx)(eE, { isCurrentUser: w.id === r.id, applicationStream: s, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(B.A, {
+                              ? (0, i.jsx)(Y.A, {
                                     distributorCTAConfigs: z,
-                                    applicationId: W ?? "",
-                                    analyticsLocations: Z,
+                                    applicationId: $ ?? "",
+                                    analyticsLocations: X,
                                     buttonVariant: "secondary",
                                 })
                               : null,
                       ],
                   })
-                : (0, l.jsxs)(l.Fragment, {
+                : (0, i.jsxs)(i.Fragment, {
                       children: [
-                          J && (0, l.jsx)(I.B, { userId: i.id, channel: $, onAction: U }),
-                          (0, l.jsx)(en.A, { activity: t, variant: J ? "secondary" : R, onAction: U }),
-                          (0, l.jsx)(G.A, {
+                          K && (0, i.jsx)(m.B, { userId: r.id, channel: H, onAction: U }),
+                          (0, i.jsx)(en.A, { activity: t, variant: K ? "secondary" : v, onAction: U }),
+                          (0, i.jsx)(x.A, {
                               activity: t,
                               embeddedActivity: n,
-                              user: i,
-                              variant: J ? "secondary" : R,
+                              user: r,
+                              variant: K ? "secondary" : v,
                               onAction: U,
                           }),
-                          (0, l.jsx)(H, { activity: t, user: i, variant: J ? "secondary" : R, onAction: U }),
-                          (0, l.jsx)(M, { user: i, activity: t, variant: J ? "secondary" : R, onAction: U }),
+                          (0, i.jsx)(W, { activity: t, user: r, variant: K ? "secondary" : v, onAction: U }),
+                          (0, i.jsx)(G, { user: r, activity: t, variant: K ? "secondary" : v, onAction: U }),
                           z.length > 0
-                              ? (0, l.jsx)(B.A, {
+                              ? (0, i.jsx)(Y.A, {
                                     distributorCTAConfigs: z,
-                                    applicationId: W ?? "",
-                                    analyticsLocations: Z,
+                                    applicationId: $ ?? "",
+                                    analyticsLocations: X,
                                     buttonVariant: "secondary",
                                 })
                               : null,

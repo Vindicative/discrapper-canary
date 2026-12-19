@@ -1,52 +1,52 @@
 var t = a(582128),
-    o = a(855986),
-    n = a(506774),
+    n = a(855986),
+    o = a(506774),
     i = a(73153);
-let s = "GlobalBannerAppPreview.v12";
-class r extends o.Ay.Store {
+let r = "GlobalBannerAppPreview.v12";
+class s extends n.Ay.Store {
     static displayName = "GlobalBannerPreviewStore";
     config;
     getConfig() {
-        return (void 0 === this.config && (this.config = n.w.get(s) ?? null), this.config);
+        return (void 0 === this.config && (this.config = o.w.get(r) ?? null), this.config);
     }
     setConfig(e) {
-        ((this.config = e), null == e ? n.w.remove(s) : n.w.set(s, e), this.emitChange());
+        ((this.config = e), null == e ? o.w.remove(r) : o.w.set(r, e), this.emitChange());
     }
 }
-let d = new r(i.h),
+let d = new s(i.h),
     u = 221552 == a.j ? d : null;
 function c(e) {
     d.setConfig(e);
 }
-let b = new Set(),
-    p = !1;
+let p = new Set(),
+    b = !1;
 function m(e) {
     return (
-        b.add(e),
+        p.add(e),
         () => {
-            b.delete(e);
+            p.delete(e);
         }
     );
 }
-function y(e) {
-    if ((e && null != v.pending && g({ ...v, pending: null }), e !== p)) for (let l of ((p = e), b)) l();
+function h(e) {
+    if ((e && null != f.pending && g({ ...f, pending: null }), e !== b)) for (let l of ((b = e), p)) l();
 }
-let h = new Set(),
-    v = { pending: null, replayId: 0 },
+let y = new Set(),
+    f = { pending: null, replayId: 0 },
     x = 0;
-function f(e) {
+function v(e) {
     return (
-        h.add(e),
+        y.add(e),
         () => {
-            h.delete(e);
+            y.delete(e);
         }
     );
 }
 function g(e) {
-    for (let l of ((v = e), h)) l();
+    for (let l of ((f = e), y)) l();
 }
-function V(e) {
-    p || g({ ...v, pending: { action: e, id: ++x } });
+function j(e) {
+    b || g({ ...f, pending: { action: e, id: ++x } });
 }
 a.d(
     l,
@@ -54,31 +54,31 @@ a.d(
     {
         Ay: u,
         HF: function () {
-            return t.useSyncExternalStore(f, () => v);
+            return t.useSyncExternalStore(v, () => f);
         },
         MF: function () {
-            V("hide");
+            j("hide");
         },
         XP: function () {
-            return (0, o.bG)([d], () => d.getConfig());
+            return (0, n.bG)([d], () => d.getConfig());
         },
         aL: function () {
-            (d.setConfig(null), y(!1));
+            (d.setConfig(null), h(!1));
         },
         dR: function () {
-            return t.useSyncExternalStore(m, () => p);
+            return t.useSyncExternalStore(m, () => b);
         },
         gQ: function () {
-            let { pending: e } = v;
-            null != e && g({ pending: null, replayId: "replay" === e.action ? e.id : v.replayId });
+            let { pending: e } = f;
+            null != e && g({ pending: null, replayId: "replay" === e.action ? e.id : f.replayId });
         },
         iM: function (e) {
             return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
         },
         nb: function (e) {
-            (c(e), V("replay"));
+            (c(e), j("replay"));
         },
         nh: c,
-        s2: y,
+        s2: h,
     },
 );

@@ -6,13 +6,14 @@ var i = n(855986),
     l = n(815807),
     o = n(46653),
     d = n(734057),
-    c = n(994500),
-    u = n(652215);
+    u = n(994500),
+    c = n(652215);
 class _ {
     isIndexing = !1;
     isHistoricalIndexing = !1;
     isFetching = !1;
     analyticsId = null;
+    contextualProperties = null;
     error = null;
     messages = null;
     documentsIndexed = 0;
@@ -40,30 +41,38 @@ class _ {
             (this.documentsIndexed = 0));
     }
     handleSearchSuccess(e, t) {
-        let { analyticsId: n, cursor: i, totalResults: r, doingHistoricalIndex: a, documentsIndexed: s } = e;
+        let {
+            analyticsId: n,
+            contextualProperties: i,
+            cursor: r,
+            totalResults: a,
+            doingHistoricalIndex: s,
+            documentsIndexed: l,
+        } = e;
         ((this.analyticsId = n),
+            (this.contextualProperties = i ?? null),
             (this.isFetching = !1),
             (this.isIndexing = !1),
             (this.isInitialFetchComplete = !0),
-            (this.isHistoricalIndexing = a),
+            (this.isHistoricalIndexing = s),
             (this.error = null),
-            (this.documentsIndexed = s),
-            (this.cursor = i));
-        let l = [...(this.messages ?? [])],
-            o = [];
+            (this.documentsIndexed = l),
+            (this.cursor = r));
+        let o = [...(this.messages ?? [])],
+            d = [];
         return (
             t.forEach((e) => {
-                this.messageIds.has(e.id) || (this.messageIds.add(e.id), l.push(e), o.push(e));
+                this.messageIds.has(e.id) || (this.messageIds.add(e.id), o.push(e), d.push(e));
             }),
-            (this.messages = l),
-            (this.totalResults = r),
-            o
+            (this.messages = o),
+            (this.totalResults = a),
+            d
         );
     }
 }
 let E = new Map(),
-    A = new Map(),
-    f = new Map();
+    f = new Map(),
+    A = new Map();
 function h(e) {
     return E.get(e) ?? new _();
 }
@@ -72,33 +81,36 @@ function I(e) {
     return (E.set(e, t), t);
 }
 function p(e, t) {
-    let n = A.get(e);
+    let n = f.get(e);
     if (null == n) return !1;
     let i = t(n);
-    return (A.set(e, i), !0);
+    return (f.set(e, i), !0);
 }
 function m(e) {
     let { type: t, messageId: n, userId: i, emoji: r, channelId: a } = e;
     if (!(0, l.vp)(e)) return !1;
     let s = o.default.getId() === i,
-        c = d.A.getBasicChannel(a)?.type === u.rbe.DM;
+        u = d.A.getBasicChannel(a)?.type === c.rbe.DM;
     return p(n, (n) => {
         let { reactionType: i } = e;
         return "MESSAGE_REACTION_ADD" === t
-            ? n.addReaction(r, s, { colors: e.colors, reactionType: i, isDMChannel: c })
+            ? n.addReaction(r, s, { colors: e.colors, reactionType: i, isDMChannel: u })
             : n.removeReaction(r, s, i);
     });
 }
 class g extends i.Ay.Store {
     static displayName = "SearchMessageStore";
     initialize() {
-        this.waitFor(o.default, d.A, c.A);
+        this.waitFor(o.default, d.A, u.A);
     }
     getMessage(e) {
-        return A.get(e);
+        return f.get(e);
     }
     getTotalCount(e) {
         return h(e).totalResults;
+    }
+    getContextualProperties(e) {
+        return h(e).contextualProperties;
     }
     getIsInitialFetchComplete(e) {
         return h(e).isInitialFetchComplete;
@@ -145,9 +157,9 @@ let T = new g(r.h, {
                     return (0, s.rh)(t);
                 });
             t.handleSearchSuccess(e, n).forEach((e) => {
-                A.set(e.id, e);
-                let t = f.get(e.id) ?? 0;
-                f.set(e.id, t + 1);
+                f.set(e.id, e);
+                let t = A.get(e.id) ?? 0;
+                A.set(e.id, t + 1);
             });
         });
     },
@@ -165,21 +177,21 @@ let T = new g(r.h, {
         let t = E.get(e.id);
         if (null == t) return !1;
         (t.messageIds.forEach((e) => {
-            let t = f.get(e) ?? 0;
-            t <= 1 ? (A.delete(e), f.delete(e)) : f.set(e, t - 1);
+            let t = A.get(e) ?? 0;
+            t <= 1 ? (f.delete(e), A.delete(e)) : A.set(e, t - 1);
         }),
             E.delete(e.id));
     },
     SEARCH_MESSAGES_CLEAR_ALL: function (e) {
-        ((E = new Map()), (A = new Map()), (f = new Map()));
+        ((E = new Map()), (f = new Map()), (A = new Map()));
     },
     MESSAGE_UPDATE: function (e) {
         let t = e.message.id;
         if (null == t) return !1;
-        let n = A.get(t);
+        let n = f.get(t);
         if (null == n) return !1;
         let i = (0, s.IU)(n, e.message);
-        A.set(t, i);
+        f.set(t, i);
     },
     MESSAGE_REACTION_ADD: m,
     MESSAGE_REACTION_ADD_MANY: function (e) {
@@ -197,7 +209,7 @@ let T = new g(r.h, {
         return p(t, (e) => e.removeReactionsForEmoji(n));
     },
     CONNECTION_OPEN: function () {
-        ((E = new Map()), (A = new Map()), (f = new Map()));
+        ((E = new Map()), (f = new Map()), (A = new Map()));
     },
 });
 n.d(t, {}, { A: T });

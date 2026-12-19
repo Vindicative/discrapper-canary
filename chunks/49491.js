@@ -1,19 +1,19 @@
-var l = t(855986),
-    s = t(501592),
-    a = t(287809);
-function i(e, n) {
-    return null != e && !1 === n && (0, s.K)(e.contentClassification);
+var i = n(855986),
+    r = n(501592),
+    a = n(287809);
+function s(e, t) {
+    return null != e && !1 === t && (0, r.K)(e.contentClassification);
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            return i(
+            return s(
                 e,
-                (0, l.bG)([a.default], () => a.default.getCurrentUser()?.nsfwAllowed),
+                (0, i.bG)([a.default], () => a.default.getCurrentUser()?.nsfwAllowed),
             );
         },
-        b: i,
+        b: s,
     },
 );

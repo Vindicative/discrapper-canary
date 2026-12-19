@@ -1,16 +1,16 @@
-var l = n(477900),
-    a = n(582128);
-let r = a.createContext(null);
+var a = n(477900),
+    r = n(582128);
+let i = r.createContext(null);
 n.d(
     t,
     {},
     {
         Cl: function (e) {
             let { clip: t, children: n } = e;
-            return (0, l.jsx)(r.Provider, { value: t, children: n });
+            return (0, a.jsx)(i.Provider, { value: t, children: n });
         },
         Y_: function () {
-            return a.useContext(r);
+            return r.useContext(i);
         },
     },
 );

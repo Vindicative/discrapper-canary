@@ -6,108 +6,111 @@ var i = n(681154),
     l = n(20805),
     o = n(583846),
     d = n(343446),
-    c = n(340344),
-    u = n(698441),
+    u = n(598476),
+    c = n(698441),
     _ = n(432005),
     E = n(841643),
+    f = n(562815),
     A = n(46653),
-    f = n(734057),
-    h = n(504047),
-    I = n(71393),
-    p = n(596344),
-    m = n(576705),
-    g = n(218461),
-    T = n(994500),
-    S = n(543465),
-    N = n(287809),
-    C = n(927813),
-    O = n(449054),
-    R = n(983253),
+    h = n(734057),
+    I = n(504047),
+    p = n(71393),
+    m = n(596344),
+    g = n(576705),
+    T = n(217366),
+    S = n(994500),
+    N = n(543465),
+    C = n(287809),
+    O = n(927813),
+    R = n(449054),
+    y = n(983253),
     L = n(435713),
-    y = n(116127),
+    b = n(116127),
     D = n(596720),
-    b = n(449e3),
-    v = n(859524),
-    P = n(522606),
-    M = n(3030),
-    U = n(733811),
-    w = n(689554),
-    G = n(652215),
-    x = n(424994);
-let k = +C.A.Millis.DAY,
-    F = "icymi_store",
-    B = 3 * C.A.Millis.DAY,
-    V = [],
-    H = null,
-    j = 0,
-    W = [],
+    v = n(449e3),
+    P = n(859524),
+    M = n(522606),
+    U = n(3030),
+    w = n(733811),
+    G = n(689554),
+    x = n(652215),
+    k = n(424994);
+let F = +O.A.Millis.DAY,
+    B = "icymi_store",
+    V = 3 * O.A.Millis.DAY,
+    H = [],
+    j = null,
+    W = 0,
     Y = [],
-    K = {},
+    K = [],
     $ = {},
-    X = {},
     z = {},
+    X = {},
     q = {},
     Q = {},
-    J = 0,
-    Z = !1,
+    J = {},
+    Z = 0,
     ee = !1,
     et = !1,
-    en = null,
+    en = !1,
     ei = null,
-    er = 0,
-    ea = [],
+    er = null,
+    ea = 0,
     es = [],
-    el = 0,
-    eo = [],
-    ed = 0,
+    el = [],
+    eo = 0,
+    ed = [],
+    eu = 0,
     ec = !0,
-    eu = !1,
-    e_ = new Set(),
-    eE = !1,
+    e_ = !1,
+    eE = new Set(),
+    ef = !1,
     eA = !1,
-    ef = 0,
     eh = 0,
-    eI = R.lo,
-    ep = null;
-function em() {
-    ((eI = R.lo), (ep = null));
+    eI = 0,
+    ep = y.lo,
+    em = null,
+    eg = null,
+    eT = new Set();
+function eS() {
+    ((ep = y.lo), (em = null), (eg = null));
 }
-function eg() {
-    (R.C2.resetSession(), em());
+function eN() {
+    (eT.clear(), y.C2.resetSession(), eS());
 }
-function eT(e) {
+function eC(e) {
     return (
         null != e.userId &&
         A.default.isAuthenticated() &&
         A.default.getId() === e.userId &&
-        N.default.getCurrentUser()?.id === e.userId &&
+        C.default.getCurrentUser()?.id === e.userId &&
         (A.default.getAuthSessionIdHash() ?? null) === e.authSessionIdHash
     );
 }
-function eS() {
-    let e = R.C2.observeGate((0, E.SL)(F));
-    return null == ep || eT(ep) ? !(!e && (null == ep || R.C2.matches(ep))) && (em(), !0) : (eg(), !0);
+function eO() {
+    let e = y.C2.observeGate((0, E.SL)(B));
+    return null == em || eC(em) ? !(!e && (null == em || y.C2.matches(em))) && (eS(), !0) : (eN(), !0);
 }
-function eN(e) {
-    return eT(e) && R.C2.canApply(e, (0, E.SL)(F));
+function eR(e) {
+    return eC(e) && y.C2.canApply(e, (0, E.SL)(B));
 }
-function eC(e, t) {
-    if (Date.now() - j > 6 * C.A.Millis.HOUR) {
+function ey(e, t) {
+    if (Date.now() - W > 6 * O.A.Millis.HOUR) {
         let n = new Set(e.map((e) => e.id));
         return t.slice(0, 20).filter((e) => n.has(e.id)).length >= 3;
     }
     return !1;
 }
-function eO(e) {
-    if (!y.A.filterStaffContent()) return !0;
-    if ((0, v.xj)(e)) {
+function eL(e) {
+    if (!b.A.filterStaffContent()) return !0;
+    if ((0, P.xj)(e)) {
         if (e.data.guild_id === D.VL) return !0;
-        let t = I.A.getGuild(e.data.guild_id);
-        if (null == t || t.features.has(G.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)) return !1;
+        let t = p.A.getGuild(e.data.guild_id);
+        if (null == t || t.features.has(x.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)) return !1;
     }
     return !0;
 }
-function eR(e, t, n, i) {
+function eb(e, t, n, i) {
     let r = e.filter((e) => e.type !== n);
     return (
         t.forEach((e, t) => {
@@ -116,67 +119,67 @@ function eR(e, t, n, i) {
         r
     );
 }
-function eL() {
+function eD() {
     if (
-        ((ea = ea.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
-        (es = es.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
-        0 === eo.length)
+        ((es = es.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
+        (el = el.filter((e) => e.type !== D.Mm.RECOMMENDED_GUILDS)),
+        0 === ed.length)
     )
         return;
     let e = "recommendedGuilds",
-        t = I.A.getGuildsArray().filter((e) => e.features.has(G.GuildFeatures.COMMUNITY)).length >= 5,
-        n = b.A.getReadTimestamp(e);
-    if (t && null != n && Date.now() - ed > k && Date.now() - n < B) return;
+        t = p.A.getGuildsArray().filter((e) => e.features.has(x.GuildFeatures.COMMUNITY)).length >= 5,
+        n = v.A.getReadTimestamp(e);
+    if (t && null != n && Date.now() - eu > F && Date.now() - n < V) return;
     let i = { id: e, type: D.Mm.RECOMMENDED_GUILDS, score: 50 };
-    if (((X[i.id] = i), ($[i.id] = i), 0 === ea.length)) es = [i, ...es];
-    else if ((!t && ea.length < 5) || (t && ea.length < 10)) ea = [...ea, i];
+    if (((X[i.id] = i), (z[i.id] = i), 0 === es.length)) el = [i, ...el];
+    else if ((!t && es.length < 5) || (t && es.length < 10)) es = [...es, i];
     else if (t) {
         let e = Math.round(2 * Math.random()) + 3 - 1;
-        ea.splice(e, 0, i);
-    } else ea.splice(5, 0, i);
+        es.splice(e, 0, i);
+    } else es.splice(5, 0, i);
 }
-function ey() {
+function ev() {
     let e = new Set();
     if (
-        (W.forEach((t) => {
+        (Y.forEach((t) => {
             e.add(t.id);
         }),
-        null != ei)
+        null != er)
     )
-        if (e.has(ei.id)) {
-            let e = ei.id,
-                t = ei.type,
-                n = W.findIndex((n) => n.id === e && n.type === t);
-            -1 !== n && ((ei = W[n]), (W = W.filter((t) => t.id !== e)), (W = [ei, ...W]));
-        } else ((W = [ei, ...W]), e.add(ei.id));
-    W.forEach((e) => {
-        (($[e.id] = e),
+        if (e.has(er.id)) {
+            let e = er.id,
+                t = er.type,
+                n = Y.findIndex((n) => n.id === e && n.type === t);
+            -1 !== n && ((er = Y[n]), (Y = Y.filter((t) => t.id !== e)), (Y = [er, ...Y]));
+        } else ((Y = [er, ...Y]), e.add(er.id));
+    Y.forEach((e) => {
+        ((z[e.id] = e),
             e.type === D.Mm.CUSTOM_STATUS &&
-                (T.A.isBlockedOrIgnored(e.data.user_id) ? (z[e.id] = !0) : (X[e.id] = (0, v.YM)(e))));
+                (S.A.isBlockedOrIgnored(e.data.user_id) ? (q[e.id] = !0) : (X[e.id] = (0, P.YM)(e))));
     });
 }
-function eD(e) {
+function eP(e) {
     let t, n, r, a, d;
-    if ((W.length > 0 && ((V = W), (W = []), (Y = [])), J++, null != e)) ((ea = e.newUnread), (es = e.newRead));
+    if ((Y.length > 0 && ((H = Y), (Y = []), (K = [])), Z++, null != e)) ((es = e.newUnread), (el = e.newRead));
     else {
-        let [e, t] = eb(V);
-        ((ea = e), (es = t));
+        let [e, t] = eM(H);
+        ((es = e), (el = t));
     }
     ((function () {
-        let e = I.A.getGuildIds(),
+        let e = p.A.getGuildIds(),
             t = [];
         for (let n of e) {
-            if (null != q[n] && q[n] < 0) continue;
-            let e = u.Ay.getGuildScheduledEventsForGuild(n),
+            if (null != Q[n] && Q[n] < 0) continue;
+            let e = c.Ay.getGuildScheduledEventsForGuild(n),
                 i = 0;
             for (let n of e)
-                if (!(0, u.AZ)(n)) {
+                if (!(0, c.AZ)(n)) {
                     if (null != n.channel_id) {
-                        let e = f.A.getChannel(n.channel_id);
-                        if (!m.A.can(G.xBc.VIEW_CHANNEL, e)) continue;
+                        let e = h.A.getChannel(n.channel_id);
+                        if (!g.A.can(x.xBc.VIEW_CHANNEL, e)) continue;
                     }
                     if (
-                        ((0, u.W$)(n, 2 * C.A.Seconds.DAY) || (0, u.Fd)(n)) &&
+                        ((0, c.W$)(n, 2 * O.A.Seconds.DAY) || (0, c.Fd)(n)) &&
                         (null == X[n.id] && (X[n.id] = { id: n.id, type: D.Mm.GUILD_EVENT, score: 10, event_id: n.id }),
                         t.push({
                             id: n.id,
@@ -190,23 +193,23 @@ function eD(e) {
                 }
         }
         t.sort((e, t) => {
-            let n = h.A.getGuildAffinity(e.data.guild_id),
-                i = h.A.getGuildAffinity(t.data.guild_id);
+            let n = I.A.getGuildAffinity(e.data.guild_id),
+                i = I.A.getGuildAffinity(t.data.guild_id);
             return (null != i ? i.score : 0) - (null != n ? n.score : 0);
         });
         let n = [],
             i = [];
         (t.forEach((e) => {
-            (($[e.id] = e), null != b.A.getReadTimestamp(e.id) ? i.push(e) : n.push(e));
+            ((z[e.id] = e), null != v.A.getReadTimestamp(e.id) ? i.push(e) : n.push(e));
         }),
-            (ea = eR(ea, n, D.Mm.GUILD_EVENT, 7)),
-            (es = eR(es, i, D.Mm.GUILD_EVENT, 7)));
+            (es = eb(es, n, D.Mm.GUILD_EVENT, 7)),
+            (el = eb(el, i, D.Mm.GUILD_EVENT, 7)));
     })(),
         (t = new Set()),
         (n = {}),
         (r = []),
         (a = []),
-        (d = s.A.getFeed(x.X1.GLOBAL_FEED)?.entries ?? []).sort((e, t) => e.rank - t.rank).slice(0, 5),
+        (d = s.A.getFeed(k.X1.GLOBAL_FEED)?.entries ?? []).sort((e, t) => e.rank - t.rank).slice(0, 5),
         d.forEach((e) => {
             if (
                 t.has(e.content.id) ||
@@ -232,65 +235,65 @@ function eD(e) {
                 score: 15,
                 data: { user_id: e.content.author_id, content_id: e.content.id },
             };
-            (t.add(e.content.id), ($[s.id] = s), null != b.A.getReadTimestamp(s.id) ? a.push(s) : r.push(s));
+            (t.add(e.content.id), (z[s.id] = s), null != v.A.getReadTimestamp(s.id) ? a.push(s) : r.push(s));
         }),
-        (ea = eR(ea, r, D.Mm.ACTIVITY, 5)),
-        (es = eR(es, a, D.Mm.ACTIVITY, 5)),
-        eL(),
-        null != K.load_id &&
-            H !== K.load_id &&
-            ((0, w.h)({
-                newTrackingProps: K,
-                hasNewContent: ee,
-                unreadFeedItems: ea,
-                readFeedItems: es,
+        (es = eb(es, r, D.Mm.ACTIVITY, 5)),
+        (el = eb(el, a, D.Mm.ACTIVITY, 5)),
+        eD(),
+        null != $.load_id &&
+            j !== $.load_id &&
+            ((0, G.h)({
+                newTrackingProps: $,
+                hasNewContent: et,
+                unreadFeedItems: es,
+                readFeedItems: el,
                 homeSessionId: "gravity",
             }),
-            (H = K.load_id ?? null),
-            (K = {})),
-        (el = 0),
-        ea.length + es.length === 0 && (eA = !0),
-        (0, v.kx)([...ea, ...es], 0, 15, X),
-        (eu = !1));
+            (j = $.load_id ?? null),
+            ($ = {})),
+        (eo = 0),
+        es.length + el.length === 0 && (eA = !0),
+        (0, P.kx)([...es, ...el], 0, 15, X),
+        (e_ = !1));
 }
-function eb(e) {
+function eM(e) {
     let t = [],
         n = [],
         i = [];
     return (
         e.forEach((e) => {
-            let r = null != b.A.getReadTimestamp(e.id);
+            let r = null != v.A.getReadTimestamp(e.id);
             (e.type === D.Mm.MESSAGE &&
                 e.data.message_context?.external_content_application_id == null &&
-                (r = r || !(0, M.$)(e.data.channel_id, e.data.message_id)),
+                (r = r || !(0, U.$)(e.data.channel_id, e.data.message_id)),
                 r ? t.push(e) : e.type === D.Mm.MESSAGE && e.data.has_mention ? i.push(e) : n.push(e));
         }),
-        [[...i, ...n], t.sort((e, t) => (0, v.tI)(e.id, t.id))]
+        [[...i, ...n], t.sort((e, t) => (0, P.tI)(e.id, t.id))]
     );
 }
-function ev(e, t) {
+function eU(e, t) {
     let n = [],
-        i = new Set(V.map((e) => e.id));
+        i = new Set(H.map((e) => e.id));
     for (let r of e)
         !(r.type === D.Mm.RECOMMENDED_GUILDS || i.has(r.id)) &&
-            null == b.A.getReadTimestamp(r.id) &&
-            (r.type !== D.Mm.MESSAGE || ((0, M.$)(r.data.channel_id, r.data.message_id) && r.data.channel_id !== t)) &&
+            null == v.A.getReadTimestamp(r.id) &&
+            (r.type !== D.Mm.MESSAGE || ((0, U.$)(r.data.channel_id, r.data.message_id) && r.data.channel_id !== t)) &&
             n.push(r);
     return n;
 }
-function eP(e, t) {
-    return e.filter((e) => !(0, v.xj)(e) || e.data.channel_id !== t);
-}
-function eM(e, t) {
-    (0, v.Wu)(t) === v.n$.MUTED && ((V = eP(V, e)), (ea = eP(ea, e)), (es = eP(es, e)), (W = eP(W, e)), (Y = eP(Y, e)));
-}
-function eU(e, t) {
-    return e.filter((e) => !(0, v.xj)(e) || e.data.guild_id !== t);
-}
 function ew(e, t) {
-    (0, v.Wu)(t) === v.n$.MUTED && ((V = eU(V, e)), (ea = eU(ea, e)), (es = eU(es, e)), (W = eU(W, e)), (Y = eU(Y, e)));
+    return e.filter((e) => !(0, P.xj)(e) || e.data.channel_id !== t);
 }
-function eG(e) {
+function eG(e, t) {
+    (0, P.Wu)(t) === P.n$.MUTED && ((H = ew(H, e)), (es = ew(es, e)), (el = ew(el, e)), (Y = ew(Y, e)), (K = ew(K, e)));
+}
+function ex(e, t) {
+    return e.filter((e) => !(0, P.xj)(e) || e.data.guild_id !== t);
+}
+function ek(e, t) {
+    (0, P.Wu)(t) === P.n$.MUTED && ((H = ex(H, e)), (es = ex(es, e)), (el = ex(el, e)), (Y = ex(Y, e)), (K = ex(K, e)));
+}
+function eF(e) {
     let { type: t, messageId: n, userId: i, emoji: r, reactionType: a } = e,
         s = X[n];
     if (null == s || s.type !== D.Mm.MESSAGE) return !1;
@@ -299,49 +302,57 @@ function eG(e) {
         ? (s.message = s.message.addReaction(r, l, { colors: e.colors, reactionType: a }))
         : (s.message = s.message.removeReaction(r, l, a));
 }
-function ex(e) {
+function eB(e) {
     let { channelId: t } = e,
         n = [],
         i = [];
-    ea.forEach((e, r) => {
-        (r > el || !et) && e.type === D.Mm.MESSAGE && e.data.channel_id === t ? n.push(e) : i.push(e);
+    es.forEach((e, r) => {
+        (r > eo || !en) && e.type === D.Mm.MESSAGE && e.data.channel_id === t ? n.push(e) : i.push(e);
     });
-    let r = ee,
-        [a, s] = eb(W);
-    if (((Y = ev(a, t)), (ee = et ? r && Y.length >= 3 : r && eC(i, W)), 0 === n.length && r === ee)) return !1;
-    0 !== n.length && ((ea = i), (es = [...es, ...n]));
+    let r = et,
+        [a, s] = eM(Y);
+    if (((K = eU(a, t)), (et = en ? r && K.length >= 3 : r && ey(i, Y)), 0 === n.length && r === et)) return !1;
+    0 !== n.length && ((es = i), (el = [...el, ...n]));
 }
-class ek extends r.Ay.PersistedStore {
+class eV extends r.Ay.PersistedStore {
     static displayName = "ICYMIStore";
     static persistKey = "ICYMIStore";
     initialize(e) {
-        (this.waitFor(c.A, A.default, f.A, s.A, d.A, h.A, u.Ay, I.A, y.A, b.A, p.A, m.A, g.Ay, T.A, S.Ay, N.default),
-            this.syncWith([c.A, A.default, N.default], eS),
+        (this.waitFor(u.A, A.default, h.A, s.A, d.A, I.A, c.Ay, p.A, b.A, v.A, m.A, g.A, T.Ay, S.A, N.Ay, C.default),
+            this.syncWith([u.A, A.default, C.default], eO),
             null != e &&
-                ((V = e.dehydratedItems ?? []).forEach((e) => {
-                    $[e.id] = e;
+                ((H = e.dehydratedItems ?? []).forEach((e) => {
+                    z[e.id] = e;
                 }),
-                (q = e.customGuildScores ?? {}),
-                (Q = e.customChannelScoresByGuild ?? {}),
-                (er = e.numOpens ?? 0),
-                (j = e.lastOpened ?? 0),
-                (ed = e.lastJoinedRecommendedGuild ?? 0),
-                (eh = e.lastTakenICYMISurvey ?? 0)));
+                (Q = e.customGuildScores ?? {}),
+                (J = e.customChannelScoresByGuild ?? {}),
+                (ea = e.numOpens ?? 0),
+                (W = e.lastOpened ?? 0),
+                (eu = e.lastJoinedRecommendedGuild ?? 0),
+                (eI = e.lastTakenICYMISurvey ?? 0)));
     }
     getDiscoverSnapshot() {
-        return null != ep && eN(ep) ? eI : R.lo;
+        return null != em && eR(em) ? ep : y.lo;
+    }
+    getDiscoverAnnouncementSlot() {
+        let e = eg;
+        return null != e && null != em && eR(em) && (null != e.announcement) === (0, f.GG)(B) ? e : null;
+    }
+    claimDiscoverAnnouncementExposure(e) {
+        let t = this.getDiscoverAnnouncementSlot();
+        return !(t?.loadId !== e || Date.now() >= t.expiresAt || eT.has(e)) && (eT.add(e), !0);
     }
     getVersion() {
-        return J;
+        return Z;
     }
     getDehydratedItems() {
-        return V;
+        return H;
     }
     getNewDehydratedItems() {
-        return W;
+        return Y;
     }
     getDehydratedItem(e) {
-        return $[e] ?? null;
+        return z[e] ?? null;
     }
     getHydratedItem(e) {
         return X[e] ?? null;
@@ -354,169 +365,169 @@ class ek extends r.Ay.PersistedStore {
         return X;
     }
     getUnreadDisplayItems() {
-        return ea;
-    }
-    getNewUnreadDehydratedItems() {
-        return Y;
-    }
-    getReadDisplayItems() {
         return es;
     }
-    getNextIndexToHydrate() {
+    getNewUnreadDehydratedItems() {
+        return K;
+    }
+    getReadDisplayItems() {
         return el;
     }
+    getNextIndexToHydrate() {
+        return eo;
+    }
     getMissingItems() {
-        return z;
-    }
-    customMuted(e, t) {
-        return this.getCustomGuildScore(e) === v.n$.MUTED || this.getCustomChannelScore(e, t) === v.n$.MUTED;
-    }
-    getCustomChannelScore(e, t) {
-        return null == Q[e] || null == Q[e][t] ? v.n$.UNKNOWN : (0, v.Wu)(Q[e][t]);
-    }
-    getCustomGuildScore(e) {
-        return q[e] ?? 0;
-    }
-    getCustomGuildScores() {
         return q;
     }
+    customMuted(e, t) {
+        return this.getCustomGuildScore(e) === P.n$.MUTED || this.getCustomChannelScore(e, t) === P.n$.MUTED;
+    }
+    getCustomChannelScore(e, t) {
+        return null == J[e] || null == J[e][t] ? P.n$.UNKNOWN : (0, P.Wu)(J[e][t]);
+    }
+    getCustomGuildScore(e) {
+        return Q[e] ?? 0;
+    }
+    getCustomGuildScores() {
+        return Q;
+    }
     hasNewContent() {
-        return ee;
-    }
-    getCurrentStatusAttachments(e) {
-        return null == en || en[0] !== e ? [] : en[1];
-    }
-    getLoadId() {
-        return H;
-    }
-    hasOpenedEnoughTimes() {
-        return 5 === er;
-    }
-    hasOpened() {
         return et;
     }
+    getCurrentStatusAttachments(e) {
+        return null == ei || ei[0] !== e ? [] : ei[1];
+    }
+    getLoadId() {
+        return j;
+    }
+    hasOpenedEnoughTimes() {
+        return 5 === ea;
+    }
+    hasOpened() {
+        return en;
+    }
     getDiscoverableGuilds() {
-        return eo;
+        return ed;
     }
     videosMuted() {
         return ec;
     }
     isRefreshing() {
-        return eu;
+        return e_;
     }
     isHydrating() {
-        return e_.size > 0;
+        return eE.size > 0;
     }
     notificationItem() {
-        return ei;
+        return er;
     }
     getIsTabFocused() {
-        return eE;
+        return ef;
     }
     isFirstPageHydrated() {
         return eA;
     }
     lastScrollEvent() {
-        return ef;
+        return eh;
     }
     lastTakenICYMISurvey() {
-        return eh;
+        return eI;
     }
     getIndexInHydratedFeed(e) {
         return "recommended_guilds" === e || "recommendedGuilds" === e
-            ? [...ea, ...es].findIndex((e) => e.type === D.Mm.RECOMMENDED_GUILDS)
-            : [...ea, ...es].filter((e) => null != X[e.id]).findIndex((t) => t.id === e);
+            ? [...es, ...el].findIndex((e) => e.type === D.Mm.RECOMMENDED_GUILDS)
+            : [...es, ...el].filter((e) => null != X[e.id]).findIndex((t) => t.id === e);
     }
     getState() {
         return {
-            dehydratedItems: V,
-            numOpens: er,
-            customGuildScores: q,
-            customChannelScoresByGuild: Q,
-            lastOpened: j,
-            lastJoinedRecommendedGuild: ed,
-            lastTakenICYMISurvey: eh,
+            dehydratedItems: H,
+            numOpens: ea,
+            customGuildScores: Q,
+            customChannelScoresByGuild: J,
+            lastOpened: W,
+            lastJoinedRecommendedGuild: eu,
+            lastTakenICYMISurvey: eI,
         };
     }
 }
-let eF = new ek(a.h, {
+let eH = new eV(a.h, {
     LOGOUT: function () {
-        (eg(),
-            (V = []),
-            (W = []),
+        (eN(),
+            (H = []),
             (Y = []),
-            ($ = {}),
-            (K = {}),
-            (X = {}),
+            (K = []),
             (z = {}),
-            (H = null),
+            ($ = {}),
+            (X = {}),
             (q = {}),
+            (j = null),
             (Q = {}),
-            (J = 0),
-            (Z = !1),
+            (J = {}),
+            (Z = 0),
             (ee = !1),
             (et = !1),
-            (ea = []),
+            (en = !1),
             (es = []),
-            (el = 0),
-            (j = 0),
-            (ed = 0),
+            (el = []),
+            (eo = 0),
+            (W = 0),
+            (eu = 0),
             (ec = !0),
-            (eu = !1),
-            (e_ = new Set()),
-            (ei = null),
-            (eE = !1),
+            (e_ = !1),
+            (eE = new Set()),
+            (er = null),
+            (ef = !1),
             (eA = !1),
-            (en = null),
-            (ef = 0));
+            (ei = null),
+            (eh = 0));
     },
-    LOGIN_SUCCESS: eg,
+    LOGIN_SUCCESS: eN,
     LOGIN_RESET: function (e) {
         let { isMultiAccount: t } = e;
         if (t) return !1;
-        eg();
+        eN();
     },
-    AGE_GATE_LOGOUT_UNDERAGE_NEW_USER: eg,
-    CLOSE_SUSPENDED_USER: eg,
+    AGE_GATE_LOGOUT_UNDERAGE_NEW_USER: eN,
+    CLOSE_SUSPENDED_USER: eN,
     CONNECTION_CLOSED: function (e) {
         let { code: t } = e;
         if (4004 !== t) return !1;
-        eg();
+        eN();
     },
-    CONNECTION_OPEN: eS,
-    AUTH_SESSION_CHANGE: eS,
-    CURRENT_USER_UPDATE: eS,
-    USER_UPDATE: eS,
-    CONNECTION_OPEN_STATE_UPDATE: eS,
-    APEX_EXPERIMENT_OVERRIDE_CREATE: eS,
-    APEX_EXPERIMENT_OVERRIDE_DELETE: eS,
-    APEX_EXPERIMENT_OVERRIDE_CLEAR: eS,
-    APEX_EXPERIMENT_SESSION_OVERRIDE_CREATE: eS,
-    APEX_EXPERIMENT_SESSION_OVERRIDE_DELETE: eS,
-    APEX_EXPERIMENT_CLEAR_FOR_TESTS: eS,
-    APEX_EXPERIMENTS_METADATA_FETCH_SUCCESS: eS,
-    APEX_EXPERIMENTS_FETCH_START: eS,
-    APEX_EXPERIMENTS_FETCH_SUCCESS: eS,
-    APEX_EXPERIMENTS_FETCH_FAILURE: eS,
+    CONNECTION_OPEN: eO,
+    AUTH_SESSION_CHANGE: eO,
+    CURRENT_USER_UPDATE: eO,
+    USER_UPDATE: eO,
+    CONNECTION_OPEN_STATE_UPDATE: eO,
+    APEX_EXPERIMENT_OVERRIDE_CREATE: eO,
+    APEX_EXPERIMENT_OVERRIDE_DELETE: eO,
+    APEX_EXPERIMENT_OVERRIDE_CLEAR: eO,
+    APEX_EXPERIMENT_SESSION_OVERRIDE_CREATE: eO,
+    APEX_EXPERIMENT_SESSION_OVERRIDE_DELETE: eO,
+    APEX_EXPERIMENT_CLEAR_FOR_TESTS: eO,
+    APEX_EXPERIMENTS_METADATA_FETCH_SUCCESS: eO,
+    APEX_EXPERIMENTS_FETCH_START: eO,
+    APEX_EXPERIMENTS_FETCH_SUCCESS: eO,
+    APEX_EXPERIMENTS_FETCH_FAILURE: eO,
     DISCOVER_PICKER_COMMIT: function (e) {
         let { identity: t, clearSnapshot: n } = e,
-            i = (0, E.SL)(F);
-        if ((R.C2.observeGate(i), !R.C2.matches(t) || !eT(t))) return !1;
-        (n && em(), (eI = (0, R.Sw)(eI, { type: "commit", enabled: i })), (ep = t));
+            i = (0, E.SL)(B);
+        if ((y.C2.observeGate(i), !y.C2.matches(t) || !eC(t))) return !1;
+        (n && eS(), (ep = (0, y.Sw)(ep, { type: "commit", enabled: i })), (em = t));
     },
     DISCOVER_REQUEST_STARTED: function (e) {
         let { identity: t } = e;
-        if (!eN(t)) return !1;
-        ((null != ep && R.C2.matches(ep)) || em(), (eI = (0, R.Sw)(eI, { type: "start" })), (ep = t));
+        if (!eR(t)) return !1;
+        ((null != em && y.C2.matches(em)) || eS(), (ep = (0, y.Sw)(ep, { type: "start" })), (em = t));
     },
     DISCOVER_REQUEST_FAILED: function (e) {
         let { identity: t, retryAfterAt: n } = e;
-        if (!eN(t)) return !1;
-        ((eI = (0, R.Sw)(eI, { type: "error", retryAfterAt: n })), (ep = t));
+        if (!eR(t)) return !1;
+        ((ep = (0, y.Sw)(ep, { type: "error", retryAfterAt: n })), (em = t));
     },
     LOAD_ICYMI_FROM_NOTIFICATION: function (e) {
         let { messageItem: t, customStatusItem: n } = e;
-        if (null != n) return ((ei = n), null != H && ((W = W.length > 0 ? W : [...V]), ey(), eD()), !0);
+        if (null != n) return ((er = n), null != j && ((Y = Y.length > 0 ? Y : [...H]), ev(), eP()), !0);
         if (null != t) {
             let e = {
                 id: t.message.id,
@@ -526,17 +537,17 @@ let eF = new ek(a.h, {
                     channel_id: t.channel_id,
                     message_id: t.message.id,
                     guild_id: t.guild_id,
-                    channel_type: G.rbe.GUILD_TEXT,
+                    channel_type: x.rbe.GUILD_TEXT,
                 },
             };
             if (
-                (($[t.message.id] = e),
+                ((z[t.message.id] = e),
                 (X[t.message.id] = { ...e, message: (0, _.rh)(t.message) }),
-                null == H && null == K)
+                null == j && null == $)
             ) {
-                let [t, n] = eb((V = [e, ...V]));
-                ((ea = t), (es = n));
-            } else ((W = [e, ...W]), eD());
+                let [t, n] = eM((H = [e, ...H]));
+                ((es = t), (el = n));
+            } else ((Y = [e, ...Y]), eP());
             return !0;
         }
         return !1;
@@ -545,12 +556,21 @@ let eF = new ek(a.h, {
         let t,
             n,
             i,
-            { items: r, loadId: a, startTime: s, isInitialLoad: l, isReloading: o, discoverRequest: d } = e;
-        if (null != d && !eN(d)) return !1;
-        let c =
+            {
+                items: r,
+                loadId: a,
+                startTime: s,
+                isInitialLoad: l,
+                isReloading: o,
+                discoverRequest: d,
+                announcement: u = null,
+                announcement_eligible: c = !1,
+            } = e;
+        if (null != d && !eR(d)) return !1;
+        let _ =
             ((t = new Set(D.H8)),
             (n = new Map()),
-            (i = (0, E.SL)(F) ? (0, U.I)(r, (e, t) => n.set(e, t)) : []),
+            (i = (0, E.SL)(B) ? (0, w.I)(r, (e, t) => n.set(e, t)) : []),
             {
                 items: r
                     .filter((e) => t.has(e.type))
@@ -559,7 +579,7 @@ let eF = new ek(a.h, {
                         let t = n.get(e);
                         return null != t && ((X[e.id] = t), !0);
                     })
-                    .filter(eO)
+                    .filter(eL)
                     .map((e) => {
                         if (e.type === D.Mm.MESSAGE && null != e.data.message_context) {
                             let t = {};
@@ -585,31 +605,47 @@ let eF = new ek(a.h, {
                     }),
                 discoverItems: i,
             });
-        ((W = c.items),
-            null != d && ((eI = (0, R.Sw)(eI, { type: "success", items: c.discoverItems, loadId: a })), (ep = d)),
-            ey(),
-            (K = {
+        if (
+            null != d &&
+            0 === _.discoverItems.length &&
+            ep.items.length > 0 &&
+            null != ep.loadedAt &&
+            Date.now() - ep.loadedAt < y.$I
+        ) {
+            ((ep = { ...ep, status: "success", retryAfterAt: null }), (em = d));
+            return;
+        }
+        ((Y = _.items),
+            null != d &&
+                ((eg = null),
+                _.discoverItems.length > 0 &&
+                    c &&
+                    (eg = { announcement: u, expiresAt: Date.now() + (u?.expiresInMs ?? f.sr), loadId: a }),
+                (ep = (0, y.Sw)(ep, { type: "success", items: _.discoverItems, loadId: a })),
+                (em = d)),
+            ev(),
+            ($ = {
                 load_id: null != d && "none" === a && 0 === r.length ? null : a,
                 load_time_millis: Date.now() - s,
-                feed_item_ids: W.flatMap((e) => {
+                feed_item_ids: Y.flatMap((e) => {
                     let t = (0, L.v)(e);
                     return null == t ? [] : [t];
                 }),
             }));
-        let [u, _] = eb(W);
-        if (((Y = ev(u)), !et || 0 === J || l))
-            ((J = 0), !eE && eC(u, W) ? ((ee = !0), (Z = !0)) : (ee = !1), eD({ newUnread: u, newRead: _ }));
+        let [A, h] = eM(Y);
+        if (((K = eU(A)), !en || 0 === Z || l))
+            ((Z = 0), !ef && ey(A, Y) ? ((et = !0), (ee = !0)) : (et = !1), eP({ newUnread: A, newRead: h }));
         else {
-            J > 0 && (ei = null);
-            let e = Y.length > 3;
-            (o || (ee = e), e && ((0, v.kx)([...u, ..._], 0, 15, X), u.length + _.length === 0 && (eA = !0)));
+            Z > 0 && (er = null);
+            let e = K.length > 3;
+            (o || (et = e), e && ((0, P.kx)([...A, ...h], 0, 15, X), A.length + h.length === 0 && (eA = !0)));
         }
-        (0, w.h)({
-            newTrackingProps: K,
-            hasNewContent: ee,
-            unreadFeedItems: u,
-            readFeedItems: _,
-            homeSessionId: eE ? "foreground_load" : "background_load",
+        (0, G.h)({
+            newTrackingProps: $,
+            hasNewContent: et,
+            unreadFeedItems: A,
+            readFeedItems: h,
+            homeSessionId: ef ? "foreground_load" : "background_load",
         });
     },
     LOAD_ICYMI_HYDRATED: function (e) {
@@ -627,10 +663,10 @@ let eF = new ek(a.h, {
         (i.forEach((e) => {
             let t = l[e.message_id];
             if (null == t) {
-                z[e.message_id] = !0;
+                q[e.message_id] = !0;
                 return;
             }
-            let n = $[e.message_id];
+            let n = z[e.message_id];
             null == n &&
                 (n = {
                     id: e.message_id,
@@ -640,66 +676,66 @@ let eF = new ek(a.h, {
                         guild_id: t.guild_id,
                         channel_id: t.channel_id,
                         message_id: t.message.id,
-                        channel_type: G.rbe.GUILD_TEXT,
+                        channel_type: x.rbe.GUILD_TEXT,
                         has_mention: !1,
                     },
                 });
-            let i = p.A.getMessage(t.channel_id, t.message.id);
+            let i = m.A.getMessage(t.channel_id, t.message.id);
             if (null != i) {
-                let e = (0, v.Rh)(t, n);
+                let e = (0, P.Rh)(t, n);
                 X[t.message.id] = { ...e, message: i };
-            } else X[t.message.id] = (0, v.Rh)(t, n);
+            } else X[t.message.id] = (0, P.Rh)(t, n);
         }),
             r.forEach((e) => {
                 let t = o[e.content_id];
                 if (null == t) {
-                    z[e.content_id] = !0;
+                    q[e.content_id] = !0;
                     return;
                 }
-                let n = $[e.content_id];
+                let n = z[e.content_id];
                 if (null == n) {
-                    z[e.content_id] = !0;
+                    q[e.content_id] = !0;
                     return;
                 }
                 X[t.id] = { ...n, activity: t };
             }),
-            a === el && (el = s),
-            e_.delete((0, P.V)(a, s)));
+            a === eo && (eo = s),
+            eE.delete((0, M.V)(a, s)));
     },
     LOAD_ICYMI_CUSTOM_SCORES: function (e) {
         let { scores: t } = e;
         for (let e of t)
-            for (let t of ((q[e.guild_id] = e.guild_score),
-            ew(e.guild_id, e.guild_score),
+            for (let t of ((Q[e.guild_id] = e.guild_score),
+            ek(e.guild_id, e.guild_score),
             Object.keys(e.custom_channel_scores)))
-                (null == Q[e.guild_id] && (Q[e.guild_id] = {}),
-                    (Q[e.guild_id][t] = e.custom_channel_scores[t]),
-                    eM(t, e.custom_channel_scores[t]));
-        ((q = { ...q }), (Q = { ...Q }));
+                (null == J[e.guild_id] && (J[e.guild_id] = {}),
+                    (J[e.guild_id][t] = e.custom_channel_scores[t]),
+                    eG(t, e.custom_channel_scores[t]));
+        ((Q = { ...Q }), (J = { ...J }));
     },
     LOAD_ICYMI_RECOMMENDED_GUILDS: function (e) {
         let { guilds: t } = e;
-        ((eo = t.map((e) => (0, O.jE)(e.guild))), eL());
+        ((ed = t.map((e) => (0, R.jE)(e.guild))), eD());
     },
     ICYMI_CUSTOM_SCORES_UPDATED: function (e) {
         let { channelScores: t, guildId: n, guildScore: i } = e;
-        (null != i && ((q[n] = i), ew(n, i), (q = { ...q })),
+        (null != i && ((Q[n] = i), ek(n, i), (Q = { ...Q })),
             t?.forEach((e) => {
                 let { channelId: t, score: i } = e;
-                (null == Q[n] && (Q[n] = {}), (Q[n][t] = i), eM(t, i), (Q = { ...Q }));
+                (null == J[n] && (J[n] = {}), (J[n][t] = i), eG(t, i), (J = { ...J }));
             }));
     },
     RELOAD_ICYMI: function () {
-        if (0 === W.length) return !1;
-        (eD(), (ee = !1));
+        if (0 === Y.length) return !1;
+        (eP(), (et = !1));
     },
     ICYMI_TAB_OPENED: function () {
-        ((et = !0), (j = Date.now()), Z && ((Z = !1), (ee = !1)), er < 5 && er++);
+        ((en = !0), (W = Date.now()), ee && ((ee = !1), (et = !1)), ea < 5 && ea++);
     },
     ICYMI_FEEDBACK_GIVEN: function () {
-        er = 6;
+        ea = 6;
     },
-    MESSAGE_REACTION_ADD: eG,
+    MESSAGE_REACTION_ADD: eF,
     MESSAGE_REACTION_ADD_MANY: function (e) {
         let { messageId: t, reactions: n } = e,
             i = X[t];
@@ -707,7 +743,7 @@ let eF = new ek(a.h, {
         let r = A.default.getId();
         i.message = i.message.addReactionBatch(n, r);
     },
-    MESSAGE_REACTION_REMOVE: eG,
+    MESSAGE_REACTION_REMOVE: eF,
     MESSAGE_REACTION_REMOVE_ALL: function (e) {
         let { messageId: t } = e,
             n = X[t];
@@ -720,10 +756,10 @@ let eF = new ek(a.h, {
         if (null == i || i.type !== D.Mm.MESSAGE) return !1;
         i.message = i.message.removeReactionsForEmoji(n);
     },
-    CHANNEL_ACK: ex,
-    MESSAGE_ACK: ex,
+    CHANNEL_ACK: eB,
+    MESSAGE_ACK: eB,
     ICYMI_JOINED_RECOMMENDED_GUILD: function () {
-        ed = Date.now();
+        eu = Date.now();
     },
     ICYMI_SET_VIDEOS_MUTED: function (e) {
         let { muted: t } = e;
@@ -731,35 +767,35 @@ let eF = new ek(a.h, {
     },
     ICYMI_SET_REFRESHING: function (e) {
         let { refreshing: t } = e;
-        eu = t;
+        e_ = t;
     },
     LOAD_ICYMI_HYDRATED_ATTEMPT: function (e) {
         let { hydrationId: t } = e;
-        e_.add(t);
+        eE.add(t);
     },
     LOAD_ICYMI_HYDRATED_FAILED: function (e) {
         let { hydrationId: t } = e;
-        e_.delete(t);
+        eE.delete(t);
     },
     ICYMI_SET_FOCUSED_TAB: function (e) {
         let { focused: t } = e;
-        eE = t;
+        ef = t;
     },
     LOAD_ICYMI_CURRENT_STATUS_MEDIA: function (e) {
         let { attachments: t, createdAtMs: n } = e;
         if (null == t || 0 === t.length) {
-            en = null;
+            ei = null;
             return;
         }
-        en = [n, [...t]];
+        ei = [n, [...t]];
     },
     ICYMI_SCROLL_EVENT: function (e) {
         let { timestamp: t } = e;
-        ef = t;
+        eh = t;
     },
     ICYMI_TAKE_SURVEY: function (e) {
         let { takenAt: t } = e;
-        eh = t;
+        eI = t;
     },
 });
-n.d(t, {}, { A: eF });
+n.d(t, {}, { A: eH });

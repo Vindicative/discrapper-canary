@@ -2,7 +2,7 @@ n.d(t, { i: () => I });
 var i = n(477900);
 n(582128);
 var l = n(164636),
-    s = n(821609),
+    s = n(43990),
     r = n(884345),
     a = n(192308),
     o = n(465932),
@@ -14,8 +14,8 @@ var l = n(164636),
     g = n(579970),
     p = n(500770),
     A = n(571654),
-    x = n(339808),
-    f = n(731423);
+    f = n(339808),
+    x = n(731423);
 function I(e) {
     let {
             guildProductListing: t,
@@ -31,15 +31,15 @@ function I(e) {
             showOpaqueBackground: T = !1,
         } = e,
         S = (0, l.bG)([c.A], () => c.A.getGuild(I), [I]),
-        k = (0, l.bG)([d.A], () => d.A.getRole(I, t?.role_id ?? "")),
-        R = (0, r.R)(t, 600),
+        R = (0, l.bG)([d.A], () => d.A.getRole(I, t?.role_id ?? "")),
+        k = (0, r.R)(t, 600),
         L = (0, A.z)(t),
         M = (0, m.BB)(S),
         { shouldHideGuildPurchaseEntryPoints: P } = (0, o.MH)(I),
         D = (0, A.X)(t),
-        O = (0, f.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
+        O = (0, x.A)({ guildId: I, guildProductListingId: t.id, sourceAnalyticsLocations: E });
     if (null == S || P) return null;
-    function U() {
+    function G() {
         var e;
         return (
             (e = { guildId: I, guildProductListingId: t.id, analyticsLocation: E }),
@@ -55,7 +55,7 @@ function I(e) {
             })
         );
     }
-    let G = (0, i.jsx)(x.i, {
+    let U = (0, i.jsx)(f.i, {
         product: t,
         guildId: I,
         showEditProduct: M,
@@ -88,17 +88,17 @@ function I(e) {
     return (0, i.jsx)(
         p.A,
         {
-            imageUrl: R,
+            imageUrl: k,
             name: t.name,
             description: t.description,
             formattedPrice: D,
-            role: k,
+            role: R,
             ctaComponent: (0, i.jsx)(s.$, { ...O }),
             productType: L,
             shouldShowFullDescriptionButton: v,
-            onShowFullDescription: U,
-            onTapCard: U,
-            actionMenu: G,
+            onShowFullDescription: G,
+            onTapCard: G,
+            actionMenu: U,
             showOpaqueBackground: T,
             hideRoleTag: C,
             lineClamp: _,

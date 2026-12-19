@@ -11,8 +11,8 @@ function o(e) {
 var m = i(144705),
     h = i(696016),
     d = i(826685),
-    u = i(683825),
-    p = i(792996);
+    u = i(977715),
+    p = i(146587);
 let c = new Map([
     ...[0, 1, 2, 3, 4].map((e) => [String(e), "LEFT"]),
     ...[5, 6, 7, 8, 9].map((e) => [String(e), "RIGHT"]),

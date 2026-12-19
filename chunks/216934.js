@@ -11,12 +11,12 @@ n.d(
         m: function (e) {
             let { fromContent: t, questId: n, searchParams: o } = e;
             (0, a.jQ)({ questId: n, fromContent: t });
-            let d = new URLSearchParams((0, s.p)() ? (0, i.JK)().location.search : "");
+            let d = new URLSearchParams((0, s.p)() && null == n ? (0, i.JK)().location.search : "");
             for (let [e, t] of Object.entries(o ?? {})) d.set(e, t);
-            let c = d.toString(),
-                u = "" !== c ? `?${c}` : "",
+            let u = d.toString(),
+                c = "" !== u ? `?${u}` : "",
                 _ = null != n ? `#${n}` : "";
-            ((0, r.default)(), (0, i.pX)(l.BVt.QUEST_HOME, { search: u, hash: _ }));
+            ((0, r.default)(), (0, i.pX)(l.BVt.QUEST_HOME, { search: c, hash: _ }));
         },
     },
 );

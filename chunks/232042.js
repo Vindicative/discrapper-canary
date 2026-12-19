@@ -1,267 +1,267 @@
-var l = t(477900);
-t(582128);
-var s = t(503698),
-    a = t.n(s),
-    i = t(983851),
-    r = t(194261),
-    o = t(512474),
-    u = t(445567),
-    c = t(451394),
-    d = t(163328),
-    m = t(276293),
-    x = t(11779),
-    h = t(446057),
-    p = t(778492),
-    j = t(922288),
-    g = t(986226),
-    f = t(56059),
-    v = t(781481),
-    N = t(760911),
-    I = t(534890),
-    b = t(855473),
-    E = t(740426),
-    A = t(191023),
-    C = t(87221),
-    T = t(173936),
-    y = t(323384),
-    _ = t(367332),
-    S = t(91166),
-    O = t(936755),
-    R = t(792996),
-    M = t(147190);
-t.d(
-    n,
+var i = n(477900);
+n(582128);
+var r = n(503698),
+    a = n.n(r),
+    s = n(983851),
+    l = n(194261),
+    o = n(512474),
+    d = n(445567),
+    u = n(451394),
+    c = n(163328),
+    _ = n(276293),
+    E = n(11779),
+    f = n(446057),
+    A = n(778492),
+    h = n(922288),
+    I = n(986226),
+    p = n(56059),
+    m = n(781481),
+    g = n(760911),
+    T = n(534890),
+    S = n(855473),
+    N = n(740426),
+    C = n(191023),
+    O = n(87221),
+    R = n(173936),
+    y = n(323384),
+    L = n(367332),
+    b = n(91166),
+    D = n(936755),
+    v = n(146587),
+    P = n(924809);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { iconType: n, children: t } = e,
-                s = null;
-            switch (n) {
+            let { iconType: t, children: n } = e,
+                r = null;
+            switch (t) {
                 case "voice":
-                    s = (0, l.jsx)(i.VoiceNormalIcon, {
+                    r = (0, i.jsx)(s.VoiceNormalIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.BVZqJl),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.BVZqJl),
                     });
                     break;
                 case "voice-locked":
-                    s = (0, l.jsx)(r.LockIcon, {
+                    r = (0, i.jsx)(l.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.aa0FYn),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.aa0FYn),
                     });
                     break;
                 case "voice-nsfw":
-                    s = (0, l.jsx)(o.VoiceWarningIcon, {
+                    r = (0, i.jsx)(o.VoiceWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.ajeTKN),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.ajeTKN),
                     });
                     break;
                 case "voice-spoiler":
-                    s = (0, l.jsx)(u.VoiceNormalSpoilerIcon, {
+                    r = (0, i.jsx)(d.VoiceNormalSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.hGmOlP),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.hGmOlP),
                     });
                     break;
                 case "stage":
-                    s = (0, l.jsx)(c.StageIcon, {
+                    r = (0, i.jsx)(u.StageIcon, {
                         size: "lg",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.EErMzA),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.EErMzA),
                     });
                     break;
                 case "stage-locked":
-                    s = (0, l.jsx)(r.LockIcon, {
+                    r = (0, i.jsx)(l.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.pKZ4I8),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.pKZ4I8),
                     });
                     break;
                 case "thread":
-                    s = (0, l.jsx)(d.ThreadIcon, {
+                    r = (0, i.jsx)(c.ThreadIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["7Xm5QI"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["7Xm5QI"]),
                     });
                     break;
                 case "text":
-                    s = (0, l.jsx)(m.TextIcon, {
+                    r = (0, i.jsx)(_.TextIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.t1yj0N),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.t1yj0N),
                     });
                     break;
                 case "text-nsfw":
-                    s = (0, l.jsx)(x.TextWarningIcon, {
+                    r = (0, i.jsx)(E.TextWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.vvASTb),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.vvASTb),
                     });
                     break;
                 case "text-spoiler":
-                    s = (0, l.jsx)(h.TextSpoilerIcon, {
+                    r = (0, i.jsx)(f.TextSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["8QsJXA"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["8QsJXA"]),
                     });
                     break;
                 case "announcement":
-                    s = (0, l.jsx)(p.AnnouncementsIcon, {
+                    r = (0, i.jsx)(A.AnnouncementsIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.GtDRi2),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.GtDRi2),
                     });
                     break;
                 case "announcement-nsfw":
-                    s = (0, l.jsx)(j.AnnouncementsWarningIcon, {
+                    r = (0, i.jsx)(h.AnnouncementsWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.eRc6o9),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.eRc6o9),
                     });
                     break;
                 case "announcement-spoiler":
-                    s = (0, l.jsx)(g.AnnouncementsSpoilerIcon, {
+                    r = (0, i.jsx)(I.AnnouncementsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["7F1TCC"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["7F1TCC"]),
                     });
                     break;
                 case "forum":
-                    s = (0, l.jsx)(f.ForumIcon, {
+                    r = (0, i.jsx)(p.ForumIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.GbryDd),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.GbryDd),
                     });
                     break;
                 case "forum-nsfw":
-                    s = (0, l.jsx)(v.ForumWarningIcon, {
+                    r = (0, i.jsx)(m.ForumWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.ibmpPi),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.ibmpPi),
                     });
                     break;
                 case "forum-spoiler":
-                    s = (0, l.jsx)(N.ForumSpoilerIcon, {
+                    r = (0, i.jsx)(g.ForumSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.TDGaxd),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.TDGaxd),
                     });
                     break;
                 case "post":
-                    s = (0, l.jsx)(I.ChatIcon, {
+                    r = (0, i.jsx)(T.ChatIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.Y4REmB),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.Y4REmB),
                     });
                     break;
                 case "home":
                 case "guide":
-                    s = (0, l.jsx)(b.SignPostIcon, {
+                    r = (0, i.jsx)(S.SignPostIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.VbpLyU),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.VbpLyU),
                     });
                     break;
                 case "browse":
                 case "customize":
-                    s = (0, l.jsx)(E.ChannelListMagnifyingGlassIcon, {
+                    r = (0, i.jsx)(N.ChannelListMagnifyingGlassIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.et6wav),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.et6wav),
                     });
                     break;
                 case "message":
-                    s = (0, l.jsx)(I.ChatIcon, {
+                    r = (0, i.jsx)(T.ChatIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.BAB0yK),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.BAB0yK),
                     });
                     break;
                 case "locked":
-                    s = (0, l.jsx)(r.LockIcon, {
+                    r = (0, i.jsx)(l.LockIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["/YzI63"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["/YzI63"]),
                     });
                     break;
                 case "media":
-                    s = (0, l.jsx)(A.ImageIcon, {
+                    r = (0, i.jsx)(C.ImageIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.seKITE),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.seKITE),
                     });
                     break;
                 case "media-nsfw":
-                    s = (0, l.jsx)(C.ImageWarningIcon, {
+                    r = (0, i.jsx)(O.ImageWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["pZ/fYa"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["pZ/fYa"]),
                     });
                     break;
                 case "linked-roles":
-                    s = (0, l.jsx)(T.LinkIcon, {
+                    r = (0, i.jsx)(R.LinkIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.ghtnss),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.ghtnss),
                     });
                     break;
                 case "app":
-                    s = (0, l.jsx)(y.AppsIcon, {
+                    r = (0, i.jsx)(y.AppsIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["A+8d6M"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["A+8d6M"]),
                     });
                     break;
                 case "app-nsfw":
-                    s = (0, l.jsx)(_.AppsWarningIcon, {
+                    r = (0, i.jsx)(L.AppsWarningIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t.zAEV11),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t.zAEV11),
                     });
                     break;
                 case "app-spoiler":
-                    s = (0, l.jsx)(S.AppsSpoilerIcon, {
+                    r = (0, i.jsx)(b.AppsSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: M.Kk,
-                        "aria-label": R.intl.string(R.t["HO/lY5"]),
+                        className: P.Kk,
+                        "aria-label": v.intl.string(v.t["HO/lY5"]),
                     });
             }
-            return (0, l.jsxs)("span", {
+            return (0, i.jsxs)("span", {
                 className: a()("channelWithIcon", {
-                    [M.bV]: "text" === n || "text-nsfw" === n || "text-spoiler" === n,
+                    [P.bV]: "text" === t || "text-nsfw" === t || "text-spoiler" === t,
                 }),
                 children: [
-                    (0, l.jsx)(O.A, { children: s }),
-                    null != t && "" !== t ? (0, l.jsx)("span", { className: M.UU, children: t }) : null,
+                    (0, i.jsx)(D.A, { children: r }),
+                    null != n && "" !== n ? (0, i.jsx)("span", { className: P.UU, children: n }) : null,
                 ],
             });
         },

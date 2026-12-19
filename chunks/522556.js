@@ -1,70 +1,72 @@
-var l = t(477900),
-    i = t(582128),
-    a = t(503698),
-    s = t.n(a),
-    r = t(516521),
-    o = t(778858),
-    c = t(871309),
-    u = t(171576),
-    d = t(323073),
-    h = t(506164),
-    g = t(792996),
-    m = t(814316);
-function A(e) {
-    let { guild: n, channelId: t } = e,
-        { modalType: a, emphasiseDisagree: s, ...r } = (0, d.k$)(n),
-        m = i.useCallback(() => {
-            null != n && o.A.nsfwReturnToSafety(n.id);
-        }, [n]),
+var t = l(477900),
+    i = l(582128),
+    a = l(503698),
+    r = l.n(a),
+    s = l(516521),
+    c = l(778858),
+    o = l(478835),
+    u = l(171576),
+    d = l(323073),
+    h = l(506164),
+    g = l(146587),
+    A = l(814316);
+function m(e) {
+    let { guild: n, channelId: l } = e,
+        { modalType: a, emphasiseDisagree: r, ...s } = (0, d.k$)(n),
         A = i.useCallback(() => {
-            null != n && o.A.nsfwAgree(n.id);
+            null != n && c.A.nsfwReturnToSafety(n.id);
+        }, [n]),
+        m = i.useCallback(() => {
+            null != n && c.A.nsfwAgree(n.id);
         }, [n]),
         p = i.useCallback(() => {
-            c.A.showAgeVerificationGetStartedModal({ entryPoint: u.q1.NSFW_GUILD });
+            o.A.showAgeVerificationGetStartedModal({ entryPoint: u.q1.NSFW_GUILD });
         }, []),
-        j = {
-            ...r,
+        x = {
+            ...s,
             guildId: n?.id,
-            channelId: t,
+            channelId: l,
             disagreement: g.intl.string(g.t["/g10LC"]),
             "data-testid": `age-gate-${a}`,
         };
     switch (a) {
         case u.A5.NSFW_CHANNEL_AGE_VERIFY:
         case u.A5.GUILD_LARGE_SERVER:
-            return (0, l.jsx)(h.A, {
+            return (0, t.jsx)(h.A, {
                 onAgree: p,
-                onDisagree: m,
+                onDisagree: A,
                 modalType: a,
-                agreementButtonVariant: !0 === s ? "secondary" : "primary",
-                disagreementButtonVariant: !0 === s ? "primary" : "secondary",
-                ...j,
+                agreementButtonVariant: !0 === r ? "secondary" : "primary",
+                disagreementButtonVariant: !0 === r ? "primary" : "secondary",
+                ...x,
             });
         default:
-            return (0, l.jsx)(h.A, { onAgree: A, onDisagree: m, modalType: a, ...j });
+            return (0, t.jsx)(h.A, { onAgree: m, onDisagree: A, modalType: a, ...x });
     }
 }
-t.d(
+function p(e) {
+    let { className: n, children: l } = e,
+        a = i.useRef(null);
+    return (
+        i.useEffect(() => {
+            let { current: e } = a;
+            e?.scrollToBottom();
+        }, []),
+        (0, t.jsx)(s.Ch, {
+            ref: a,
+            className: A.X,
+            children: (0, t.jsx)("div", { className: r()(n, A.i), children: l }),
+        })
+    );
+}
+l.d(
     n,
     {},
     {
         A: function (e) {
-            let { guild: n, channelId: t, className: a } = e,
-                o = i.useRef(null);
-            return (
-                i.useEffect(() => {
-                    let { current: e } = o;
-                    e?.scrollToBottom();
-                }, []),
-                (0, l.jsx)(r.Ch, {
-                    ref: o,
-                    className: m.X,
-                    children: (0, l.jsx)("div", {
-                        className: s()(a, m.i),
-                        children: (0, l.jsx)(A, { guild: n, channelId: t }),
-                    }),
-                })
-            );
+            let { guild: n, channelId: l, className: i } = e;
+            return (0, t.jsx)(p, { className: i, children: (0, t.jsx)(m, { guild: n, channelId: l }) });
         },
+        k: p,
     },
 );

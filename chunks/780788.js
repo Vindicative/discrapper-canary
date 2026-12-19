@@ -1,12 +1,13 @@
 (n.d(t, {
     st: () => V,
-    F9: () => ed,
+    F9: () => eu,
     Ay: () => ei,
-    br: () => eo,
+    br: () => ed,
     rL: () => en,
+    Db: () => el,
     $9: () => es,
     ts: () => ea,
-    l7: () => el,
+    l7: () => eo,
     tl: () => ee,
 }),
     n(321073),
@@ -23,13 +24,13 @@ n(100392);
 var o = n(21599);
 n(346542);
 var d = n(417964),
-    c = n(123677),
-    u = n(227327),
+    u = n(123677),
+    c = n(227327),
     _ = n(299091),
     E = n(257120),
-    A = n(167189),
-    f = n(477450);
-let h = n.n(f)().v4().source,
+    f = n(167189),
+    A = n(477450);
+let h = n.n(A)().v4().source,
     I = RegExp(
         `(?:(?:(?:https?:)?//)|www\\.)(?:[^\\s:@]+(?::[^\\s@]*)?@)?(?:localhost|${h}|(?:[a-z\\u00a1-\\uffff0-9-_]+\\.)+(?:(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#][^\\s"()\\[\\]<>]*)?`,
         "ig",
@@ -45,10 +46,10 @@ let N = /^\/([a-zA-Z0-9-]+)$/,
     C = /^\/channels\/([0-9]+|@me)\/([0-9]+)$/,
     O = /^\/(invite|template)\/([a-zA-Z0-9-]+)\/?\.?$/,
     R = RegExp("^/events/(\\d+)(?:/)(\\d+)?((?:/)(\\d+))?"),
-    L = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/?((about|images|privacy)\/?)?$/,
-    y = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/store\/?([0-9-]+)?\/?$/,
-    D = /^\/activities\/([0-9-]+)\/?$/,
-    b = /^\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
+    y = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/?((about|images|privacy)\/?)?$/,
+    L = /^\/(application-directory|discovery\/applications)\/([0-9-]+)\/store\/?([0-9-]+)?\/?$/,
+    b = /^\/activities\/([0-9-]+)\/?$/,
+    D = /^\/channels\/([0-9]+)\/shop\/([0-9]+)$/,
     v =
         /^(?:\/game-shop\/([0-9]+)(?:\/([0-9]+)(?:\/[^/]+)?)?|\/channels\/([0-9]+)\/game-shop(?:\/([0-9]+)(?:\/([0-9]+)(?:\/[^/]+)?)?)?)\/?$/,
     P = /^\/channels\/([0-9]+)\/shop$/,
@@ -68,15 +69,15 @@ let F = /^\/oauth2\/authorize/,
     Y = Q(`//canary.${T.U2_}`),
     K = Q(`//ptb.${T.U2_}`),
     $ = Q("discordapp.com"),
-    X = Q("discord.com"),
-    z = [
+    z = Q("discord.com"),
+    X = [
         E.A.escape(H.host ?? ""),
         E.A.escape(j.host ?? ""),
         E.A.escape(W.host ?? ""),
         E.A.escape($.host ?? ""),
-        E.A.escape(X.host ?? ""),
+        E.A.escape(z.host ?? ""),
     ].filter(Boolean),
-    q = RegExp(`((https?://[^ ]*)|^|\\s)(${z.join("|")})`, "g");
+    q = RegExp(`((https?://[^ ]*)|^|\\s)(${X.join("|")})`, "g");
 function Q(e) {
     if (null == e) return { host: null, pathPrefix: null };
     if (e.indexOf("/") >= 0) {
@@ -97,10 +98,10 @@ function Z(e, t) {
     return "" === r ? null : r;
 }
 function ee(e) {
-    return Z(W, e) ?? Z(Y, e) ?? Z(K, e) ?? Z($, e) ?? Z(X, e);
+    return Z(W, e) ?? Z(Y, e) ?? Z(K, e) ?? Z($, e) ?? Z(z, e);
 }
 function et(e) {
-    let t = el(e);
+    let t = eo(e);
     if (null == t || null == t.pathname)
         return {
             url: null,
@@ -110,15 +111,15 @@ function et(e) {
         };
     let n = Z(H, t),
         i = Z(j, t),
-        r = Z(W, t) ?? Z(Y, t) ?? Z(K, t) ?? Z($, t) ?? Z(X, t);
+        r = Z(W, t) ?? Z(Y, t) ?? Z(K, t) ?? Z($, t) ?? Z(z, t);
     return { url: t, inviteHostRemainingPath: n, templateHostRemainingPath: i, primaryHostRemainingPath: r };
 }
 function en(e) {
     if (e.includes("\\")) {
-        let t = el(e);
+        let t = eo(e);
         if (null == t) return !1;
         if (J(H, t)) return !0;
-        if ([W, Y, K, $, X].some((e) => J(e, t))) return t.pathname?.toUpperCase().includes(A.I.INVITE) ?? !1;
+        if ([W, Y, K, $, z].some((e) => J(e, t))) return t.pathname?.toUpperCase().includes(f.I.INVITE) ?? !1;
     }
     return !1;
 }
@@ -137,7 +138,7 @@ function ei(e) {
             let {
                 url: e,
                 inviteHostRemainingPath: E,
-                templateHostRemainingPath: f,
+                templateHostRemainingPath: A,
                 primaryHostRemainingPath: h,
             } = et(d);
             if (null == e || null == e.pathname) continue;
@@ -148,19 +149,19 @@ function ei(e) {
             if (E?.match(N) != null && ("https:" === e.protocol || "http:" === e.protocol)) {
                 let t = (0, o.fB)(E.substring(1), e.search);
                 if ((_.A.getInvite(t), d.includes("\\"))) continue;
-                r(A.I.INVITE, t);
+                r(f.I.INVITE, t);
             }
-            f?.match(N) != null && r(A.I.TEMPLATE, f.substring(1));
+            A?.match(N) != null && r(f.I.TEMPLATE, A.substring(1));
             let p = h?.match(O);
             if (null != p) {
                 let t = p[1].toUpperCase();
-                if (t === A.I.INVITE) {
+                if (t === f.I.INVITE) {
                     if (d.includes("\\")) continue;
                     let t = (0, o.fB)(p[2], e.search);
-                    r(A.I.INVITE, t);
+                    r(f.I.INVITE, t);
                 } else r(t, p[2]);
             }
-            h?.match(C) != null && r(A.I.CHANNEL_LINK, h.replace("/channels/", ""));
+            h?.match(C) != null && r(f.I.CHANNEL_LINK, h.replace("/channels/", ""));
             let m = (function (e) {
                 if (null == e) return null;
                 let t = e.match(R);
@@ -173,41 +174,41 @@ function ei(e) {
             if (
                 (null != m &&
                     r(
-                        A.I.EVENT,
+                        f.I.EVENT,
                         `${m.guildId}-${m.guildEventId}` + (null != m.recurrenceId ? `-${m.recurrenceId}` : ""),
                     ),
                 null != h?.match(F) && null != I)
             ) {
-                let e = (0, c._)(I),
+                let e = (0, u._)(I),
                     t = e.clientId;
                 null == t ||
                     "" === t ||
                     e.scopes?.some((e) => e !== a.F.APPLICATIONS_COMMANDS) ||
-                    r(A.I.APP_OAUTH2_LINK, t);
+                    r(f.I.APP_OAUTH2_LINK, t);
             }
-            let g = h?.match(L);
+            let g = h?.match(y);
             if (null != g) {
                 let e = g[2];
-                r(A.I.APP_DIRECTORY_PROFILE, e);
+                r(f.I.APP_DIRECTORY_PROFILE, e);
             }
-            let T = h?.match(y);
+            let T = h?.match(L);
             if (null != T) {
                 let e = T[2],
                     t = T[3];
                 if (null != t) {
                     let n = (0, s.L)(e, t);
-                    r(A.I.APP_DIRECTORY_STOREFRONT_SKU, n);
-                } else r(A.I.APP_DIRECTORY_STOREFRONT, e);
+                    r(f.I.APP_DIRECTORY_STOREFRONT_SKU, n);
+                } else r(f.I.APP_DIRECTORY_STOREFRONT, e);
             }
-            let M = h?.match(D);
+            let M = h?.match(b);
             if (null != M) {
                 let e = M[1];
-                r(A.I.ACTIVITY_BOOKMARK, e);
+                r(f.I.ACTIVITY_BOOKMARK, e);
             }
-            let V = h?.match(b);
-            null != V && r(A.I.GUILD_PRODUCT, `${V[1]}-${V[2]}`);
+            let V = h?.match(D);
+            null != V && r(f.I.GUILD_PRODUCT, `${V[1]}-${V[2]}`);
             let H = h?.match(P);
-            null != H && r(A.I.SERVER_SHOP, H[1]);
+            null != H && r(f.I.SERVER_SHOP, H[1]);
             let j = (function (e) {
                 let { allowUnpagedChannelPath: t = !1 } =
                         arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
@@ -218,32 +219,32 @@ function ei(e) {
             })(h);
             if (null != j) {
                 let e = er(j.skuId, null != I ? (0, i.qg)(I) : null);
-                e.length > 0 && r(A.I.SOCIAL_LAYER_STOREFRONT, (0, u.m5)(e, j.guildId));
+                e.length > 0 && r(f.I.SOCIAL_LAYER_STOREFRONT, (0, c.m5)(e, j.guildId));
             }
             let W = ea(d);
-            null != W && r(A.I.QUESTS_EMBED, W);
+            null != W && r(f.I.QUESTS_EMBED, W);
             let Y = h?.match(G);
-            null != Y && r(A.I.GAME_PROFILE, Y[1]);
+            null != Y && r(f.I.GAME_PROFILE, Y[1]);
             let K = h?.match(U);
-            null != K && r(A.I.GAME_SERVER_SHARE, K[1]);
+            null != K && r(f.I.GAME_SERVER_SHARE, K[1]);
             let $ = h?.match(w);
-            null != $ && r(A.I.GAME_ORGANIZATION_INVITE, $[1]);
-            let X = h?.match(x);
-            if (null != X) {
-                let e = X[1],
+            null != $ && r(f.I.GAME_ORGANIZATION_INVITE, $[1]);
+            let z = h?.match(x);
+            if (null != z) {
+                let e = z[1],
                     t = null != I ? new URLSearchParams(I).getAll("tab") : [];
-                1 === t.length && "wishlist" === t[0] ? r(A.I.USER_WISHLIST, `${k}${e}`) : r(A.I.USER_PROFILE, e);
+                1 === t.length && "wishlist" === t[0] ? r(f.I.USER_WISHLIST, `${k}${e}`) : r(f.I.USER_PROFILE, e);
             }
-            let z = (0, l.tY)(e);
-            if ((null != z && r(A.I.CONJURE_PROJECT, z.applicationId), "/shop" === h)) {
+            let X = (0, l.tY)(e);
+            if ((null != X && r(f.I.CONJURE_PROJECT, X.applicationId), "/shop" === h)) {
                 let t = null != I ? (0, i.qg)(I) : null,
                     n = t?.tab,
                     a = t?.applicationId,
                     s = n === S.G2.GAME_SHOPS && "string" == typeof a ? er(t?.skuId, t) : [];
-                if ("string" == typeof a && s.length > 0) r(A.I.SOCIAL_LAYER_STOREFRONT_APP, (0, u.m5)(s, a));
+                if ("string" == typeof a && s.length > 0) r(f.I.SOCIAL_LAYER_STOREFRONT_APP, (0, c.m5)(s, a));
                 else {
                     let t = e.hash?.match(B);
-                    r(A.I.COLLECTIBLES_SHOP, `${n ?? ""}-${t?.[1] ?? ""}`);
+                    r(f.I.COLLECTIBLES_SHOP, `${n ?? ""}-${t?.[1] ?? ""}`);
                 }
             }
         }
@@ -251,12 +252,12 @@ function ei(e) {
     })((n = n.concat(r ?? []))).slice(0, 10);
 }
 function er(e, t) {
-    if ("string" == typeof e) return (0, u.Z_)([e]);
+    if ("string" == typeof e) return (0, c.Z_)([e]);
     let n = t?.skuIds;
     return "string" == typeof n
-        ? (0, u.Z_)(n.split(","))
+        ? (0, c.Z_)(n.split(","))
         : Array.isArray(n)
-          ? (0, u.Z_)(n.flatMap((e) => ("string" == typeof e ? e.split(",") : [])))
+          ? (0, c.Z_)(n.flatMap((e) => ("string" == typeof e ? e.split(",") : [])))
           : [];
 }
 function ea(e) {
@@ -270,15 +271,20 @@ function es(e) {
     return n?.[1] ?? null;
 }
 function el(e) {
+    let t = et(e),
+        n = t?.primaryHostRemainingPath?.match(w);
+    return n?.[1] ?? null;
+}
+function eo(e) {
     try {
         return (0, r.qg)(e);
     } catch (e) {
         return null;
     }
 }
-function eo(e) {
+function ed(e) {
     return ei(e)[0];
 }
-function ed(e) {
+function eu(e) {
     return null != e && ei((0, d.El)(e)).length > 0;
 }

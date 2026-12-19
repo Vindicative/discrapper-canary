@@ -1,3 +1,3 @@
-p.exports = JSON.parse(
-    '{"jBvMiO":["\u0417\u0430\u043C\u0435\u0441\u0442\u0432\u0430\u043D\u0435 \u043D\u0430 \u043A\u043E\u043C\u043F\u0438\u043B\u0430\u0446\u0438\u044F: \u0430\u043A\u0442\u0438\u0432\u043D\u043E"],"d11XdP":["\u0417\u0430\u043C\u0435\u0441\u0442\u0432\u0430\u043D\u0435 \u043D\u0430 \u043A\u043E\u043C\u043F\u0438\u043B\u0430\u0446\u0438\u044F:"]}',
+e.exports = JSON.parse(
+    '{"q0eP6a":["Video ausschalten"],"aySLZX":["Video einschalten"],"f9Cdb5":["ist gerade beigetreten"],"aZoM2c":["gerade gegangen"],"syN59i":["hat mit dem Streamen begonnen"],"1CIzQl":["\xd6ffne den Anruf mit zentriertem ",[1,"thing"]],"MPtef8":["Anruf \xf6ffnen"],"gLoosj":["Schau auf dem Hauptbildschirm des Anrufs weiter."],"g9x8/M":["Stream von ",[1,"username"]],"w1cTI7":["Video von ",[1,"username"]]}',
 );

@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(612324),
     o = n(646514),
     d = n(765178),
-    c = n(219869),
-    u = n(939249),
+    u = n(219869),
+    c = n(939249),
     _ = n(559106),
     E = n(452027),
-    A = n(15626),
-    f = n(668639),
+    f = n(15626),
+    A = n(668639),
     h = n(285796),
     I = n(952270),
     p = n(39623),
@@ -22,9 +22,9 @@ var i = n(477900),
     C = n(710778),
     O = n(205086),
     R = n(281595),
-    L = n(358983);
-function y(e, t) {
-    let n = r.useContext(f.cK);
+    y = n(358983);
+function L(e, t) {
+    let n = r.useContext(A.cK);
     return (
         r.useEffect(() => {
             (n.setHasValue?.((null != t && "" !== t) || (null != e && "" !== e)), n.setIsFocused?.(!1));
@@ -35,21 +35,21 @@ function y(e, t) {
         n
     );
 }
-function D(e) {
+function b(e) {
     let { accessory: t, inputSize: n, disabled: r } = e;
     if ("string" == typeof t)
         return (0, i.jsx)(S.E, {
             variant: "sm" === n ? "body-sm/normal" : "body-md/normal",
             color: "input-placeholder-text-default",
-            className: L.leadingText,
+            className: y.leadingText,
             children: t,
         });
     if ("icon" in t) {
         let { tooltip: e, ...a } = t,
-            s = (0, i.jsx)(c.T, { ...a, size: "md" === n ? "sm" : "xs", variant: "input-accessory" });
+            s = (0, i.jsx)(u.T, { ...a, size: "md" === n ? "sm" : "xs", variant: "input-accessory" });
         return null != e ? (0, i.jsx)(N.m, { asContainer: !0, text: e, shouldShow: !r, children: s }) : s;
     }
-    if ("button" in t) return (0, i.jsx)("div", { className: L.icon, children: t.button });
+    if ("button" in t) return (0, i.jsx)("div", { className: y.icon, children: t.button });
     if ("type" in t)
         switch (t.type) {
             case "tags": {
@@ -57,22 +57,24 @@ function D(e) {
                 return (0, i.jsx)(T.C, { ...n, layout: "inline" });
             }
             case "image":
-                return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", src: t.src, className: L.image });
+                return (0, i.jsx)("img", { "aria-hidden": !0, alt: "", src: t.src, className: y.image });
             default:
                 return null;
         }
     return (0, i.jsx)("div", {
-        className: L.icon,
+        className: y.icon,
         children: (0, i.jsx)(t, { size: "xs", color: o.A.colors.INPUT_ICON_DEFAULT }),
     });
 }
-function b(e) {
+function D(e) {
     let { onClick: t, disabled: n } = e,
-        { i18n: r } = (0, g.G9)();
-    return (0, i.jsx)(u.D, {
-        className: L.clearButton,
+        { i18n: a } = (0, g.G9)(),
+        s = r.useContext(f._);
+    return (0, i.jsx)(c.D, {
+        className: y.clearButton,
         onClick: n ? void 0 : t,
-        "aria-label": r.TEXT_INPUT_CLEAR,
+        "aria-label": a.TEXT_INPUT_CLEAR,
+        "aria-describedby": s?.labelId,
         "aria-disabled": n,
         tabIndex: n ? -1 : 0,
         children: (0, i.jsx)(h.CircleXIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
@@ -80,8 +82,8 @@ function b(e) {
 }
 function v(e) {
     let { accessory: t, disabled: n } = e;
-    return (0, i.jsx)(u.D, {
-        className: L.pressableLeadingText,
+    return (0, i.jsx)(c.D, {
+        className: y.pressableLeadingText,
         onClick: n ? void 0 : t.onClick,
         "aria-label": t["aria-label"],
         "aria-disabled": n,
@@ -92,7 +94,7 @@ function v(e) {
 function P(e) {
     let { inputSize: t, isRevealed: n, disabled: r, onClick: a } = e,
         { i18n: s } = (0, g.G9)();
-    return (0, i.jsx)(D, {
+    return (0, i.jsx)(b, {
         accessory: {
             icon: n ? I.EyeSlashIcon : p.EyeIcon,
             "aria-label": n ? s.TEXT_INPUT_HIDE_PASSWORD : s.TEXT_INPUT_VIEW_PASSWORD,
@@ -115,19 +117,19 @@ function M(e) {
             "aria-invalid": o,
             ...d
         } = e,
-        c = y(t, n),
-        u = r.useContext(A._),
-        _ = l ?? u?.errorMessageId ?? c.errorId,
-        E = (0, C.iO)((0, C.iO)(s, u?.describedById), _);
+        u = L(t, n),
+        c = r.useContext(f._),
+        _ = l ?? c?.errorMessageId ?? u.errorId,
+        E = (0, C.iO)((0, C.iO)(s, c?.describedById), _);
     return (0, i.jsx)("input", {
         ...d,
         value: t,
         defaultValue: n,
-        id: u?.controlId,
-        "aria-labelledby": a ?? c.titleId,
+        id: c?.controlId,
+        "aria-labelledby": a ?? u.titleId,
         "aria-describedby": "" !== E ? E : void 0,
         "aria-errormessage": _,
-        "aria-invalid": o ?? (null != _ || null != c.error),
+        "aria-invalid": o ?? (null != _ || null != u.error),
     });
 }
 n.d(
@@ -141,10 +143,10 @@ n.d(
                     inputRef: a,
                     focusProps: o,
                     name: d = "",
-                    type: c = "text",
-                    placeholder: u = "",
-                    maxLength: A,
-                    value: f,
+                    type: u = "text",
+                    placeholder: c = "",
+                    maxLength: f,
+                    value: A,
                     defaultValue: h,
                     minLength: I,
                     error: p,
@@ -163,32 +165,32 @@ n.d(
                 V = (0, R.Y)({
                     validateOn: N,
                     error: p,
-                    value: f,
+                    value: A,
                     minLength: I,
-                    maxLength: A,
+                    maxLength: f,
                     min: null != k.min ? Number(k.min) : void 0,
                     max: null != k.max ? Number(k.max) : void 0,
                     defaultDirty: g,
                 }),
                 { setShouldValidate: H } = V,
-                j = y(f, h),
+                j = L(A, h),
                 W = "object" == typeof T && "type" in T && "tags" === T.type,
                 Y = r.useRef(null),
                 K = (0, l.A)(Y, a),
                 $ = r.useRef(null),
-                X = k.readOnly;
-            null == X && !1 === n && (X = !0);
-            let [z, q] = r.useState(!1),
-                Q = "password" === c;
-            z && (t || !G || !Q) && q(!1);
+                z = k.readOnly;
+            null == z && !1 === n && (z = !0);
+            let [X, q] = r.useState(!1),
+                Q = "password" === u;
+            X && (t || !G || !Q) && q(!1);
             let J = G && Q,
-                Z = J && z ? "text" : c,
+                Z = J && X ? "text" : u,
                 ee = null,
-                et = !X && ("boolean" == typeof w ? w && null != f && "" !== f : w.show);
+                et = !z && ("boolean" == typeof w ? w && null != A && "" !== A : w.show);
             J
-                ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: z, disabled: t, onClick: () => q((e) => !e) }))
+                ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: X, disabled: t, onClick: () => q((e) => !e) }))
                 : et
-                  ? (ee = (0, i.jsx)(b, {
+                  ? (ee = (0, i.jsx)(D, {
                         onClick: function (e) {
                             (null != k.onClear ? k.onClear(e) : k.onChange?.("", d),
                                 requestAnimationFrame(() => {
@@ -197,13 +199,13 @@ n.d(
                         },
                         disabled: t,
                     }))
-                  : null != S && (ee = (0, i.jsx)(D, { accessory: S, inputSize: C }));
+                  : null != S && (ee = (0, i.jsx)(b, { accessory: S, inputSize: C }));
             let en = "object" == typeof T && "text" in T,
                 ei = null;
             en
                 ? (ei = (0, i.jsx)(v, { accessory: T, disabled: t }))
-                : null != T && (ei = (0, i.jsx)(D, { accessory: T, inputSize: C }));
-            let er = x ? (0, i.jsx)(O.n, { value: f, maxLength: A }) : null;
+                : null != T && (ei = (0, i.jsx)(b, { accessory: T, inputSize: C }));
+            let er = x ? (0, i.jsx)(O.n, { value: A, maxLength: f }) : null;
             return (0, i.jsx)(E.D, {
                 ...F,
                 errorMessage: V.hasError ? (V.errorMessage ?? void 0) : void 0,
@@ -213,13 +215,13 @@ n.d(
                     disabled: t,
                     validation: V,
                     fullWidth: U,
-                    readOnly: X,
-                    className: s()(L.container, L[C], {
-                        [L.hasLeading]: null != ei,
-                        [L.hasLeadingText]: "string" == typeof T,
-                        [L.hasPressableLeadingText]: en,
-                        [L.hasTrailing]: null != ee,
-                        [L.hasTags]: W,
+                    readOnly: z,
+                    className: s()(y.container, y[C], {
+                        [y.hasLeading]: null != ei,
+                        [y.hasLeadingText]: "string" == typeof T,
+                        [y.hasPressableLeadingText]: en,
+                        [y.hasTrailing]: null != ee,
+                        [y.hasTags]: W,
                     }),
                     children: [
                         ei,
@@ -228,16 +230,16 @@ n.d(
                             ...o,
                             children: (0, i.jsx)(M, {
                                 name: d,
-                                className: L.input,
+                                className: y.input,
                                 disabled: t,
-                                readOnly: X,
+                                readOnly: z,
                                 required: F.required,
                                 "aria-required": F.required,
                                 type: Z,
-                                placeholder: u,
-                                maxLength: A,
+                                placeholder: c,
+                                maxLength: f,
                                 minLength: I,
-                                value: f,
+                                value: A,
                                 defaultValue: h,
                                 "data-mana-component": "text-input",
                                 ...B,

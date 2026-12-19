@@ -6,7 +6,7 @@ var i = n(852015),
     l = n(308588),
     o = n(330287),
     d = n(991023);
-class c extends s.G {
+class u extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.FeatureCard", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
@@ -88,7 +88,7 @@ class c extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let u = new c();
+let c = new u();
 class _ extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.Variant1Storage", [
@@ -242,7 +242,7 @@ class _ extends s.G {
     }
 }
 let E = new _();
-class A extends s.G {
+class f extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.Subtitle", [
             { no: 1, name: "link", kind: "scalar", T: 9 },
@@ -291,7 +291,7 @@ class A extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let f = new A();
+let A = new f();
 class h extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.Disclaimer", [
@@ -351,13 +351,12 @@ class p extends s.G {
             { no: 2, name: "subheader", kind: "scalar", T: 9 },
             { no: 3, name: "video_link", kind: "scalar", T: 9 },
             { no: 4, name: "help_article_id", kind: "scalar", T: 9 },
-            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => u },
             { no: 6, name: "button", kind: "message", T: () => l.$J },
             { no: 8, name: "hero_art_video_link_light_theme", kind: "scalar", T: 9 },
             { no: 9, name: "hero_art_image_link_dark_theme", kind: "scalar", T: 9 },
             { no: 10, name: "hero_art_image_link_light_theme", kind: "scalar", T: 9 },
             { no: 11, name: "modal_top_pill", kind: "scalar", T: 9 },
-            { no: 13, name: "hero_art_video_subtitles", kind: "message", repeat: 1, T: () => f },
+            { no: 13, name: "hero_art_video_subtitles", kind: "message", repeat: 1, T: () => A },
             { no: 14, name: "storage", kind: "message", T: () => E },
             { no: 15, name: "disclaimer", kind: "message", T: () => I },
             { no: 18, name: "help_article", kind: "message", T: () => o.O },
@@ -366,6 +365,7 @@ class p extends s.G {
             { no: 21, name: "modal_top_pill_localized", kind: "message", T: () => d.X },
             { no: 7, name: "dismiss_key", kind: "scalar", T: 9 },
             { no: 12, name: "body", kind: "scalar", T: 9 },
+            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => c },
         ]);
     }
     create(e) {
@@ -374,7 +374,6 @@ class p extends s.G {
             subheader: "",
             videoLink: "",
             helpArticleId: "",
-            featureCards: [],
             heroArtVideoLinkLightTheme: "",
             heroArtImageLinkDarkTheme: "",
             heroArtImageLinkLightTheme: "",
@@ -382,6 +381,7 @@ class p extends s.G {
             heroArtVideoSubtitles: [],
             dismissKey: "",
             body: "",
+            featureCards: [],
         };
         return (
             globalThis.Object.defineProperty(t, a.$, { enumerable: !1, value: this }),
@@ -407,9 +407,6 @@ class p extends s.G {
                 case 4:
                     a.helpArticleId = e.string();
                     break;
-                case 5:
-                    a.featureCards.push(u.internalBinaryRead(e, e.uint32(), n));
-                    break;
                 case 6:
                     a.button = l.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
@@ -426,7 +423,7 @@ class p extends s.G {
                     a.modalTopPill = e.string();
                     break;
                 case 13:
-                    a.heroArtVideoSubtitles.push(f.internalBinaryRead(e, e.uint32(), n));
+                    a.heroArtVideoSubtitles.push(A.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 14:
                     a.storage = E.internalBinaryRead(e, e.uint32(), n, a.storage);
@@ -452,12 +449,15 @@ class p extends s.G {
                 case 12:
                     a.body = e.string();
                     break;
+                case 5:
+                    a.featureCards.push(c.internalBinaryRead(e, e.uint32(), n));
+                    break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${r}) for ${this.typeName}`);
-                    let c = e.skip(r);
-                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, c);
+                    let u = e.skip(r);
+                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, u);
             }
         }
         return a;
@@ -466,16 +466,14 @@ class p extends s.G {
         ("" !== e.header && t.tag(1, i.O0.LengthDelimited).string(e.header),
             "" !== e.subheader && t.tag(2, i.O0.LengthDelimited).string(e.subheader),
             "" !== e.videoLink && t.tag(3, i.O0.LengthDelimited).string(e.videoLink),
-            "" !== e.helpArticleId && t.tag(4, i.O0.LengthDelimited).string(e.helpArticleId));
-        for (let r = 0; r < e.featureCards.length; r++)
-            u.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
-        (e.button && l.$J.internalBinaryWrite(e.button, t.tag(6, i.O0.LengthDelimited).fork(), n).join(),
+            "" !== e.helpArticleId && t.tag(4, i.O0.LengthDelimited).string(e.helpArticleId),
+            e.button && l.$J.internalBinaryWrite(e.button, t.tag(6, i.O0.LengthDelimited).fork(), n).join(),
             "" !== e.heroArtVideoLinkLightTheme && t.tag(8, i.O0.LengthDelimited).string(e.heroArtVideoLinkLightTheme),
             "" !== e.heroArtImageLinkDarkTheme && t.tag(9, i.O0.LengthDelimited).string(e.heroArtImageLinkDarkTheme),
             "" !== e.heroArtImageLinkLightTheme && t.tag(10, i.O0.LengthDelimited).string(e.heroArtImageLinkLightTheme),
             "" !== e.modalTopPill && t.tag(11, i.O0.LengthDelimited).string(e.modalTopPill));
         for (let r = 0; r < e.heroArtVideoSubtitles.length; r++)
-            f.internalBinaryWrite(e.heroArtVideoSubtitles[r], t.tag(13, i.O0.LengthDelimited).fork(), n).join();
+            A.internalBinaryWrite(e.heroArtVideoSubtitles[r], t.tag(13, i.O0.LengthDelimited).fork(), n).join();
         (e.storage && E.internalBinaryWrite(e.storage, t.tag(14, i.O0.LengthDelimited).fork(), n).join(),
             e.disclaimer && I.internalBinaryWrite(e.disclaimer, t.tag(15, i.O0.LengthDelimited).fork(), n).join(),
             e.helpArticle && o.O.internalBinaryWrite(e.helpArticle, t.tag(18, i.O0.LengthDelimited).fork(), n).join(),
@@ -487,6 +485,8 @@ class p extends s.G {
                 d.X.internalBinaryWrite(e.modalTopPillLocalized, t.tag(21, i.O0.LengthDelimited).fork(), n).join(),
             "" !== e.dismissKey && t.tag(7, i.O0.LengthDelimited).string(e.dismissKey),
             "" !== e.body && t.tag(12, i.O0.LengthDelimited).string(e.body));
+        for (let r = 0; r < e.featureCards.length; r++)
+            c.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
         let r = n.writeUnknownFields;
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }

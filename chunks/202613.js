@@ -53,15 +53,15 @@ class l extends r.A {
                 return new m({ ...n, username: e.username });
             case s.hes.SEPA_DEBIT:
             case s.hes.SOFORT:
-                return new c({ ...n, email: e.email });
+                return new u({ ...n, email: e.email });
             case s.hes.GIROPAY:
-                return new u({ ...n });
+                return new c({ ...n });
             case s.hes.PRZELEWY24:
                 return new _({ ...n, email: e.email, bank: e.bank });
             case s.hes.EPS:
                 return new E({ ...n, bank: e.bank });
             case s.hes.PAYSAFE_CARD:
-                return new f({ ...n });
+                return new A({ ...n });
             case s.hes.GCASH:
                 return new h({ ...n });
             case s.hes.GRABPAY_MY:
@@ -75,7 +75,7 @@ class l extends r.A {
             case s.hes.BANCONTACT:
                 return new S({ ...n });
             case s.hes.IDEAL:
-                return new A({ ...n, bank: e.bank });
+                return new f({ ...n, bank: e.bank });
             case s.hes.CASH_APP:
                 return new N({ ...n, username: e.username });
             case s.hes.TDS_WALLET:
@@ -97,13 +97,13 @@ class l extends r.A {
                 return new d(e);
             case s.hes.SOFORT:
             case s.hes.SEPA_DEBIT:
-                return new c(e);
-            case s.hes.GIROPAY:
                 return new u(e);
+            case s.hes.GIROPAY:
+                return new c(e);
             case s.hes.PRZELEWY24:
                 return new _(e);
             case s.hes.PAYSAFE_CARD:
-                return new f(e);
+                return new A(e);
             case s.hes.GCASH:
                 return new h(e);
             case s.hes.GRABPAY_MY:
@@ -121,7 +121,7 @@ class l extends r.A {
             case s.hes.EPS:
                 return new E(e);
             case s.hes.IDEAL:
-                return new A(e);
+                return new f(e);
             case s.hes.CASH_APP:
                 return new N(e);
             case s.hes.TDS_WALLET:
@@ -182,7 +182,7 @@ class d extends l {
         this.email = e.email || "";
     }
 }
-class c extends l {
+class u extends l {
     email;
     constructor(e) {
         if ((super(e), e.type !== s.hes.SOFORT && e.type !== s.hes.SEPA_DEBIT))
@@ -193,7 +193,7 @@ class c extends l {
         this.email = e.email || "";
     }
 }
-class u extends l {
+class c extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.GIROPAY))
             throw Error(`Cannot instantiate GiropaySourceRecord with type: ${e.type}, must be ${s.hes.GIROPAY}`);
@@ -213,14 +213,14 @@ class E extends l {
         this.bank = e.bank;
     }
 }
-class A extends l {
+class f extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.IDEAL))
             throw Error(`Cannot instantiate IdealSourceRecord with type: ${e.type}, must be ${s.hes.IDEAL}`);
         this.bank = e.bank;
     }
 }
-class f extends l {
+class A extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.PAYSAFE_CARD))
             throw Error(`Cannot instantiate PaysafeSourceRecord with type: ${e.type}, must be ${s.hes.PAYSAFE_CARD}`);
@@ -306,9 +306,9 @@ n.d(
     t,
     {},
     {
-        A0: c,
+        A0: u,
         Ay: l,
-        EE: A,
+        EE: f,
         FQ: N,
         F_: h,
         IE: O,
@@ -330,11 +330,11 @@ n.d(
                     throw Error(`Cannot instantiate AppleSourceRecord with type: ${e.type}, must be ${s.hes.APPLE}`);
             }
         },
-        Qh: u,
+        Qh: c,
         SJ: d,
         Tu: _,
         UG: S,
-        Ux: f,
+        Ux: A,
         WV: R,
         Xj: I,
         YS: o,

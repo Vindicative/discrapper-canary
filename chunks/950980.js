@@ -1,121 +1,131 @@
-var l = t(477900),
-    a = t(582128),
-    i = t(855986),
-    r = t(858899),
-    s = t(939249),
-    o = t(173936),
-    c = t(834730),
-    u = t(331322),
-    d = t(776078),
-    m = t(821609),
-    h = t(46653),
-    p = t(287809),
-    x = t(957565),
-    g = t(100392),
-    j = t(102609),
-    f = t(271478),
-    A = t(386976),
-    y = t(257433),
-    I = t(32523),
-    k = t(688151),
-    C = t(263748);
-function v(e) {
-    let { url: n } = e,
-        t = a.useCallback(() => {
-            (0, x.C)(n, () => (0, r.P0)({ text: "Copied experiment link", variant: "success" }));
-        }, [n]);
-    return (0, l.jsx)(s.D, {
-        className: C.wp,
-        onClick: t,
-        children: (0, l.jsx)(o.LinkIcon, { size: "sm", color: "currentColor" }),
+var i = n(477900),
+    r = n(582128),
+    a = n(855986),
+    s = n(858899),
+    l = n(939249),
+    o = n(173936),
+    d = n(834730),
+    u = n(331322),
+    c = n(776078),
+    _ = n(43990),
+    E = n(46653),
+    f = n(287809),
+    A = n(957565),
+    h = n(100392),
+    I = n(102609),
+    p = n(271478),
+    m = n(386976),
+    g = n(257433),
+    T = n(32523),
+    S = n(688151),
+    N = n(263748);
+function C(e) {
+    let { url: t } = e,
+        n = r.useCallback(() => {
+            (0, A.C)(t, () => (0, s.P0)({ text: "Copied experiment link", variant: "success" }));
+        }, [t]);
+    return (0, i.jsx)(l.D, {
+        className: N.wp,
+        onClick: n,
+        children: (0, i.jsx)(o.LinkIcon, { size: "sm", color: "currentColor" }),
     });
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
         ExperimentEmbed: function (e) {
-            let { url: n } = e,
-                t = (0, g.OL)(n),
-                r = (0, g.Kb)(n),
-                { experiments: s, overridesInfo: o } = (0, I.hI)(),
-                { experiments: x, overridesInfo: E } = (0, A.op)(),
-                N = a.useMemo(() => (null == t ? null : null != s[t] ? s[t] : x[t]), [s, x, t]),
-                b = a.useMemo(() => {
-                    if (null == t);
-                    else if (null != o[t]) return o[t];
-                    else if (null != E[t]) return E[t];
-                }, [o, E, t]),
-                S = h.default.getId(),
-                _ = (0, y.Fm)(N, S),
-                M = a.useMemo(() => (0, g.GI)(N, _), [_, N]),
-                T = (0, i.bG)([p.default], () => {
-                    let e = p.default.getCurrentUser();
+            let { url: t, actions: n, stackedHeader: s = !1 } = e,
+                l = (0, h.OL)(t),
+                o = (0, h.Kb)(t),
+                { experiments: A, overridesInfo: O } = (0, T.hI)(),
+                { experiments: R, overridesInfo: y } = (0, m.op)(),
+                L = r.useMemo(() => (null == l ? null : null != A[l] ? A[l] : R[l]), [A, R, l]),
+                b = r.useMemo(() => {
+                    if (null == l);
+                    else if (null != O[l]) return O[l];
+                    else if (null != y[l]) return y[l];
+                }, [O, y, l]),
+                D = E.default.getId(),
+                v = (0, g.Fm)(L, D),
+                P = r.useMemo(() => (0, h.GI)(L, v), [v, L]),
+                M = (0, a.bG)([f.default], () => {
+                    let e = f.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
                 });
-            if (null == t || null == N) return null;
-            let w = (0, g.hp)(N).find((e) => e.value === r),
-                L = null != w ? k.Ps.EXPERIMENT_TREATMENT : k.Ps.EXPERIMENT,
-                O = null != b && null != w && b.variantId === w.value,
-                P = (0, l.jsx)(v, { url: n }),
-                D = null;
-            return (L === k.Ps.EXPERIMENT_TREATMENT && null != w
-                ? (D = (0, l.jsx)(c.E, { variant: "body-xs/normal", color: "text-muted", children: w.label }))
-                : null != _ &&
-                  (D = (0, l.jsxs)(c.E, {
+            if (null == l || null == L) return null;
+            let U = (0, h.hp)(L).find((e) => e.value === o),
+                w = null != U ? S.Ps.EXPERIMENT_TREATMENT : S.Ps.EXPERIMENT,
+                G = null != b && null != U && b.variantId === U.value,
+                x = (0, i.jsx)(C, { url: t }),
+                k = null;
+            return (w === S.Ps.EXPERIMENT_TREATMENT && null != U
+                ? (k = (0, i.jsx)(d.E, { variant: "body-xs/normal", color: "text-muted", children: U.label }))
+                : null != v &&
+                  (k = (0, i.jsxs)(d.E, {
                       variant: "body-xs/normal",
                       color: "text-muted",
-                      children: ["Server Config: ", M],
+                      children: ["Server Config: ", P],
                   })),
-            T)
-                ? (0, l.jsxs)("div", {
-                      className: C.zr,
+            M)
+                ? (0, i.jsxs)("div", {
+                      className: N.zr,
                       children: [
-                          (0, l.jsx)("div", {
-                              children: (0, l.jsx)("div", {
-                                  className: C.wx,
-                                  children: (0, l.jsxs)(u.B, {
-                                      direction: "horizontal",
+                          (0, i.jsx)("div", {
+                              children: (0, i.jsx)("div", {
+                                  className: N.wx,
+                                  children: (0, i.jsxs)(u.B, {
+                                      direction: s ? "vertical" : "horizontal",
                                       justify: "space-between",
+                                      align: s ? "stretch" : void 0,
                                       children: [
-                                          (0, l.jsxs)(u.B, {
+                                          (0, i.jsxs)(u.B, {
                                               direction: "horizontal",
                                               gap: 8,
                                               children: [
-                                                  (0, l.jsx)(d.ScienceIcon, { size: "lg" }),
-                                                  (0, l.jsxs)(u.B, {
+                                                  (0, i.jsx)(c.ScienceIcon, { size: "lg" }),
+                                                  (0, i.jsxs)(u.B, {
                                                       direction: "vertical",
                                                       gap: 0,
                                                       children: [
-                                                          (0, l.jsx)(c.E, {
+                                                          (0, i.jsx)(d.E, {
                                                               variant: "body-md/semibold",
-                                                              children: N.title,
+                                                              children: L.title,
                                                           }),
-                                                          D,
+                                                          k,
                                                       ],
                                                   }),
                                               ],
                                           }),
-                                          P,
+                                          null != n || s
+                                              ? (0, i.jsxs)(u.B, {
+                                                    direction: "horizontal",
+                                                    gap: 4,
+                                                    align: "center",
+                                                    justify: "end",
+                                                    fullWidth: s,
+                                                    children: [n, x],
+                                                })
+                                              : x,
                                       ],
                                   }),
                               }),
                           }),
-                          null != w
-                              ? (0, l.jsx)(m.$, {
+                          null != U
+                              ? (0, i.jsx)(_.$, {
                                     fullWidth: !0,
-                                    variant: O ? "critical-primary" : "primary",
-                                    text: O ? `Clear Treatment ${w.value}` : `Apply Treatment ${w.value}`,
+                                    variant: G ? "critical-primary" : "primary",
+                                    text: G ? `Clear Treatment ${U.value}` : `Apply Treatment ${U.value}`,
                                     onClick: function () {
-                                        null == t ||
-                                            null == N ||
-                                            (null != w &&
-                                                (O ? (0, j.t$)(N.system, t, null) : (0, j.t$)(N.system, t, w.value)));
+                                        null == l ||
+                                            null == L ||
+                                            (null != U &&
+                                                (G ? (0, I.t$)(L.system, l, null) : (0, I.t$)(L.system, l, U.value)));
                                     },
                                 })
-                              : (0, l.jsx)("div", {
-                                    className: C.uh,
-                                    children: (0, l.jsx)(f.g, { experiment: N, experimentId: t, overrideInfo: b }),
+                              : (0, i.jsx)("div", {
+                                    className: N.uh,
+                                    children: (0, i.jsx)(p.g, { experiment: L, experimentId: l, overrideInfo: b }),
                                 }),
                       ],
                   })

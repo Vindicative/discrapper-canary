@@ -1,27 +1,27 @@
 n.d(t, { $: () => u, p: () => c });
 var i = n(192308),
-    s = n(486020),
-    l = n(339143),
+    l = n(486020),
+    s = n(339143),
     r = n(80569),
-    a = n(157559),
-    o = n(792996);
+    o = n(157559),
+    a = n(146587);
 function c() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-    if (!(0, l.W)()) {
+    if (!(0, s.W)()) {
         ((0, i.Oo)(r.y), e.onClose?.());
         return;
     }
     !(function (e) {
         let { onConfirm: t } = e;
-        a.A.show({
-            title: o.intl.string(o.t.rWQr9U),
-            body: o.intl.string(o.t["7Aa3S7"]),
-            confirmText: o.intl.string(o.t["/k52hw"]),
+        o.A.show({
+            title: a.intl.string(a.t.rWQr9U),
+            body: a.intl.string(a.t["7Aa3S7"]),
+            confirmText: a.intl.string(a.t["/k52hw"]),
             confirmVariant: "critical-primary",
-            cancelText: o.intl.string(o.t["4nkxA+"]),
+            cancelText: a.intl.string(a.t["4nkxA+"]),
             onConfirm: t,
             onCancel: () => {
-                a.A.close();
+                o.A.close();
             },
         });
     })({
@@ -31,19 +31,19 @@ function c() {
     });
 }
 async function u(e) {
-    let t = s.Ay.getEmojiURL({ id: e.id, animated: e.animated, size: 128, forcePNG: !0 }),
+    let t = l.Ay.getEmojiURL({ id: e.id, animated: e.animated, size: 128, forcePNG: !0 }),
         n = await fetch(t),
         i = await n.blob(),
-        l = i.type;
-    (null == l || "application/octet-stream" === l) &&
-        (l = t.includes(".gif")
+        s = i.type;
+    (null == s || "application/octet-stream" === s) &&
+        (s = t.includes(".gif")
             ? "image/gif"
             : t.includes(".webp")
               ? "image/webp"
               : e.animated
                 ? "image/gif"
                 : "image/png");
-    let r = new File([i], `${e.name}.${l.split("/")[1]}`, { type: l });
+    let r = new File([i], `${e.name}.${s.split("/")[1]}`, { type: s });
     return {
         data: await new Promise((e, t) => {
             let n = new FileReader();

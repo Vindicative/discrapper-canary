@@ -16,7 +16,7 @@ var i = n(164636),
     h = n.n(p),
     y = n(827343),
     T = n(597798),
-    I = n(988468),
+    I = n(24898),
     S = n(433061),
     b = n(350701),
     G = n(857253),
@@ -31,7 +31,7 @@ var i = n(164636),
 function Y(e) {
     return null != e ? (0, m.k)(e === X.f$.XBOX ? C.A : k.A) : v.MobilePhoneControllerIcon;
 }
-var w = n(792996);
+var w = n(146587);
 function x(e) {
     let t = (0, i.bG)([g.A], () => g.A.getChannelId() === e.id),
         p = (0, G.A)(),
@@ -97,10 +97,10 @@ function x(e) {
                               : i.type === O.fg2.XBOX
                                 ? (0, a.mM)(async () => {
                                       let { default: t } = await Promise.all([
-                                          n.e(72338),
+                                          n.e(562255),
                                           n.e(648241),
                                           n.e(595429),
-                                          n.e(836233),
+                                          n.e(370432),
                                           n.e(525989),
                                           n.e(898038),
                                       ]).then(n.bind(n, 351637));

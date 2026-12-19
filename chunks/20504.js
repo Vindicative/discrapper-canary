@@ -7,7 +7,7 @@ var a = s(477900),
     h = s(793920),
     d = s(939249),
     u = s(122641),
-    p = s(792996),
+    p = s(146587),
     c = s(28680);
 class g extends n.PureComponent {
     _mediaBar = n.createRef();
@@ -72,18 +72,18 @@ class g extends n.PureComponent {
                 className: n,
                 sliderWrapperClassName: i,
                 sliderClassName: g,
-                currentWindow: v,
-                muted: m,
+                currentWindow: m,
+                muted: v,
                 minValue: f,
-                maxValue: w,
-                value: D,
+                maxValue: D,
+                value: w,
                 onVolumeShow: M,
                 onVolumeHide: b,
             } = this.props,
             { hovered: E, focused: L, dragging: T } = this.state,
             x = o.VoiceNormalIcon;
         return (
-            m || D === f ? (x = l.VoiceXIcon) : D < w / 2 && (x = h.VoiceLowIcon),
+            v || w === f ? (x = l.VoiceXIcon) : w < D / 2 && (x = h.VoiceLowIcon),
             (0, a.jsxs)("div", {
                 className: r()(n, c.kL),
                 onMouseEnter: () => {
@@ -111,11 +111,11 @@ class g extends n.PureComponent {
                             className: c.YZ,
                             sliderClassName: g,
                             type: u.A.Types.VOLUME,
-                            value: D / w,
+                            value: w / D,
                             onDrag: this.handleValueChange,
                             onDragStart: this.handleDragStart,
                             onDragEnd: this.handleDragEnd,
-                            currentWindow: v,
+                            currentWindow: m,
                             ref: this._mediaBar,
                         }),
                     }),

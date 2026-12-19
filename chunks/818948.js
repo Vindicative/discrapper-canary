@@ -1,17 +1,25 @@
 (n(321073), n(134528), n(947204));
-var l = n(359787),
+var l = n(752517),
     i = n(152959),
     r = n(677413),
     s = n(339200);
 let a = new Set(["line", "blockQuote"]),
     o = { bold: "strong", italic: "em", underline: "u", strikethrough: "s", spoiler: "spoiler" },
     u = new WeakMap(),
-    c = { blocks: [], codeBlocks: [] };
+    c = { blocks: [], codeBlocks: [], inlineCodes: [] };
 function d(e, t) {
+    let n = e.blocks[t.path[0]];
+    if (null == n) return null;
+    let l = n.start,
+        i = t.path[1] ?? 0;
+    for (let e = 0; e < i; e++) l += n.serializedChildren[e]?.length ?? 0;
+    return 2 === t.path.length ? l + t.offset : l;
+}
+function h(e, t) {
     if (t(e)) return e;
     for (let n of e.children) {
         if ("node" !== n.type) continue;
-        let e = d(n, t);
+        let e = h(n, t);
         if (null != e) return e;
     }
     return null;
@@ -20,6 +28,16 @@ n.d(
     t,
     {},
     {
+        JK: function (e, t) {
+            let n = d(e, t);
+            return (
+                null != n &&
+                e.inlineCodes.some((e) => {
+                    let { start: t, end: l } = e;
+                    return n > t && n < l;
+                })
+            );
+        },
         Sd: function (e) {
             return null != e.nativeMarkdownSyntax && (0, i.YK)() ? e.nativeMarkdownSyntax : null;
         },
@@ -29,7 +47,7 @@ n.d(
             if (!(0, i.YK)()) return c;
             let n = u.get(e);
             if (null != n && n.children === e.children && n.syntax === t) return n.document;
-            let h = (function (e) {
+            let d = (function (e) {
                     let t = [[]];
                     for (let n = 0; n < e.length; n++) {
                         let l = e[n];
@@ -43,17 +61,17 @@ n.d(
                     }
                     return t.filter((e) => e.length > 0);
                 })(e.children),
-                m = e.children
+                f = e.children
                     .map((e) => {
                         var t;
                         return s.AS.isInTypes(e, a)
-                            ? `\x01${("blockQuote" === (t = e).type ? "> " : "") + s.cv.serializeMarkdownChildren(t).join("")}`
+                            ? `\x01${e.type}:${("blockQuote" === (t = e).type ? "> " : "") + s.cv.serializeMarkdownChildren(t).join("")}`
                             : "\x02";
                     })
                     .join("\n");
-            if (null != n && n.key === m && n.syntax === t) return ((n.children = e.children), n.document);
-            let f = (function (e, t, n) {
-                let i = { blocks: Array(t).fill(null), codeBlocks: [] },
+            if (null != n && n.key === f && n.syntax === t) return ((n.children = e.children), n.document);
+            let m = (function (e, t, n) {
+                let i = { blocks: Array(t).fill(null), codeBlocks: [], inlineCodes: [] },
                     s = 0;
                 for (let t of e)
                     s +=
@@ -67,30 +85,30 @@ n.d(
                             try {
                                 if (((s = (0, l.IS)(u, i)), u.includes("```"))) {
                                     let e = (0, l.IS)(u + "\n```", i);
-                                    null != d(e, (t) => "code_block" === t.kind.type && t.span.end === e.span.end) &&
+                                    null != h(e, (t) => "code_block" === t.kind.type && t.span.end === e.span.end) &&
                                         (s = e);
                                 }
                             } catch {
                                 return u.length;
                             }
                             let c = [],
-                                h = 0;
+                                d = 0;
                             for (let e = 0; e < t.length; e++) {
-                                let n = h + a[e].length;
-                                (c.push({ start: h, contentStart: h + t[e].prefix.length, end: n }), (h = n + 1));
+                                let n = d + a[e].length;
+                                (c.push({ start: d, contentStart: d + t[e].prefix.length, end: n }), (d = n + 1));
                             }
-                            function m(e) {
+                            function f(e) {
                                 let t = c.findIndex((t) => {
                                     let { end: n } = t;
                                     return e <= n;
                                 });
                                 return -1 === t ? null : t;
                             }
-                            let f = new Set();
+                            let m = new Set();
                             for (let l of (function (e) {
                                 let t = [];
                                 return (
-                                    d(e, (e) => {
+                                    h(e, (e) => {
                                         if ("code_block" !== e.kind.type) return !1;
                                         let n = e.children.filter((e) => "token" === e.type),
                                             l = n.filter((e) => "code_fence" === e.kind.type),
@@ -113,10 +131,10 @@ n.d(
                                     t
                                 );
                             })(s)) {
-                                let i = m(l.openStart);
+                                let i = f(l.openStart);
                                 if (null == i) continue;
-                                let r = m(l.closeStart);
-                                for (let e = i + 1; e < (r ?? t.length); e++) f.add(e);
+                                let r = f(l.closeStart);
+                                for (let e = i + 1; e < (r ?? t.length); e++) m.add(e);
                                 e.codeBlocks.push({
                                     openLine: t[i].index,
                                     closeLine: null != r ? t[r].index : null,
@@ -126,6 +144,14 @@ n.d(
                                     closeStart: n + Math.min(l.closeStart, u.length),
                                 });
                             }
+                            for (let t of (function e(t) {
+                                let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
+                                if ("quote" === t.kind.type) return n;
+                                if ("code" === t.kind.type) return (n.push(t.span), n);
+                                for (let l of t.children) "node" === l.type && e(l, n);
+                                return n;
+                            })(s))
+                                e.inlineCodes.push({ start: n + t.start, end: n + t.end });
                             let p = (function (e) {
                                     let t = [];
                                     function n(e, n) {
@@ -235,7 +261,7 @@ n.d(
                                         r = Math.min(t, s);
                                     if (
                                         (r > n &&
-                                            !(f.has(l) && e.attributes.includes("codeBlockText")) &&
+                                            !(m.has(l) && e.attributes.includes("codeBlockText")) &&
                                             o.push({
                                                 ...e,
                                                 text: e.text.slice(n - e.start, r - e.start),
@@ -269,18 +295,11 @@ n.d(
                             return u.length;
                         })(i, t, s, n) + 1;
                 return i;
-            })(h, e.children.length, t);
-            return (u.set(e, { children: e.children, syntax: t, key: m, document: f }), f);
+            })(d, e.children.length, t);
+            return (u.set(e, { children: e.children, syntax: t, key: f, document: m }), m);
         },
         tA: function (e, t) {
-            let n = (function (e, t) {
-                let n = e.blocks[t.path[0]];
-                if (null == n) return null;
-                let l = n.start,
-                    i = t.path[1] ?? 0;
-                for (let e = 0; e < i; e++) l += n.serializedChildren[e]?.length ?? 0;
-                return 2 === t.path.length ? l + t.offset : l;
-            })(e, t);
+            let n = d(e, t);
             return null != n && e.codeBlocks.some((e) => n >= e.openEnd && n <= e.closeStart);
         },
     },

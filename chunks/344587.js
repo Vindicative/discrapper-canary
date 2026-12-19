@@ -1,36 +1,36 @@
-var l = n(582128),
-    a = n(218394);
+var r = n(582128),
+    l = n(218394);
 n.d(
     t,
     {},
     {
         Q: function (e) {
-            let [t, n] = l.useState(e),
-                [r, s] = l.useState("idle"),
-                [i, o] = l.useState(e),
-                d = (0, a.j)();
+            let [t, n] = r.useState(e),
+                [a, i] = r.useState("idle"),
+                [o, s] = r.useState(e),
+                u = (0, l.j)();
             return (
-                i !== e
-                    ? (o(e), s(d && e !== t ? "exit" : "idle"), d || n(e))
-                    : d || ("idle" === r && t === i) || (n(i), s("idle")),
-                l.useEffect(() => {
-                    if ("exit" !== r) return;
+                o !== e
+                    ? (s(e), i(u && e !== t ? "exit" : "idle"), u || n(e))
+                    : u || ("idle" === a && t === o) || (n(o), i("idle")),
+                r.useEffect(() => {
+                    if ("exit" !== a) return;
                     let e = setTimeout(() => {
-                        (n(i), s("enter"));
+                        (n(o), i("enter"));
                     }, 150);
                     return () => clearTimeout(e);
-                }, [r, i]),
-                l.useEffect(() => {
-                    if ("enter" !== r) return;
+                }, [a, o]),
+                r.useEffect(() => {
+                    if ("enter" !== a) return;
                     let e = 0,
                         t = requestAnimationFrame(() => {
-                            e = requestAnimationFrame(() => s("idle"));
+                            e = requestAnimationFrame(() => i("idle"));
                         });
                     return () => {
                         (cancelAnimationFrame(t), cancelAnimationFrame(e));
                     };
-                }, [r]),
-                { text: t, phase: r }
+                }, [a]),
+                { text: t, phase: a }
             );
         },
     },

@@ -3,7 +3,7 @@ var i = t(477900),
     s = t(855986),
     a = t(534514),
     r = t(834730),
-    o = t(821609),
+    o = t(43990),
     c = t(597798),
     u = t(628983),
     d = t(164617),
@@ -11,37 +11,37 @@ var i = t(477900),
     h = t(202384),
     m = t(51758),
     g = t(175203),
-    x = t(426660),
-    C = t(403362),
-    f = t(597886),
-    p = t(110618),
+    C = t(426660),
+    x = t(403362),
+    p = t(597886),
+    f = t(110618),
     E = t(743115),
-    I = t(792996),
-    j = t(853325);
+    I = t(146587),
+    N = t(853325);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { participants: n, channel: t, hasConnectPermission: v } = e,
-                N = (0, m.H)(t.guild_id),
+            let { participants: n, channel: t, hasConnectPermission: j } = e,
+                v = (0, m.H)(t.guild_id),
                 _ = l.useCallback(() => {
-                    N
+                    v
                         ? (0, h.Ze)(t.guild_id, () => c.default.selectVoiceChannel(t.id))
                         : c.default.selectVoiceChannel(t.id);
-                }, [t.id, t.guild_id, N]),
-                T = n.filter((e) => e.type === f.wY.VOICE),
-                b = (0, A.Ay)(t),
-                S = 4 === T.length ? 2 : 3,
-                y = (0, s.yK)([u.A], () => T.map((e) => u.A.getParticipant(t.id, e.id)).filter(C.Vq), [t.id, T]);
+                }, [t.id, t.guild_id, v]),
+                S = n.filter((e) => e.type === p.wY.VOICE),
+                T = (0, A.Ay)(t),
+                O = 4 === S.length ? 2 : 3,
+                b = (0, s.yK)([u.A], () => S.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, S]);
             return (0, i.jsxs)("div", {
-                className: j.kL,
+                className: N.kL,
                 children: [
-                    (0, i.jsx)(x.A, {}),
+                    (0, i.jsx)(C.A, {}),
                     (0, i.jsx)("div", {
-                        className: j.os,
-                        style: { maxWidth: 168 * S },
-                        children: y
+                        className: N.os,
+                        style: { maxWidth: 168 * O },
+                        children: b
                             .slice(0, 5)
                             .map((e) =>
                                 (0, i.jsx)(
@@ -49,7 +49,7 @@ t.d(
                                     {
                                         participant: e,
                                         channel: t,
-                                        className: j.Vs,
+                                        className: N.Vs,
                                         inCall: !0,
                                         noVideoRender: !0,
                                         popoutType: d.N.NO_POPOUT,
@@ -59,26 +59,26 @@ t.d(
                                 ),
                             ),
                     }),
-                    (0, i.jsx)(a.D, { className: j.HA, variant: "heading-xxl/medium", children: b }),
+                    (0, i.jsx)(a.D, { className: N.HA, variant: "heading-xxl/medium", children: T }),
                     (0, i.jsx)("div", {
-                        className: j.Nu,
+                        className: N.Nu,
                         children: (0, i.jsx)(r.E, {
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",
-                            children: (0, p.DO)(t, T),
+                            children: (0, f.DO)(t, S),
                         }),
                     }),
                     (0, i.jsxs)("div", {
-                        className: j.UD,
+                        className: N.UD,
                         children: [
                             (0, i.jsx)("div", {
-                                className: j.PD,
+                                className: N.PD,
                                 children: (0, i.jsx)(o.$, {
                                     variant: "overlay-primary",
-                                    text: v ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
+                                    text: j ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
                                     onClick: _,
-                                    disabled: !v,
+                                    disabled: !j,
                                 }),
                             }),
                             (0, i.jsx)(E.l, { channel: t }),

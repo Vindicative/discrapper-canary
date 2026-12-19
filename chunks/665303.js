@@ -1,39 +1,33 @@
-var l = t(477900),
-    s = t(582128),
-    a = t(442433),
-    i = t(374846),
-    r = t(734057);
-t.d(
-    n,
+var i = n(477900),
+    r = n(582128),
+    a = n(442433),
+    s = n(152465),
+    l = n(734057);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { channelId: n, originalLink: o, messageId: u } = e,
-                c = (0, i.I)();
-            return s.useCallback(
+            let { channelId: t, originalLink: o, messageId: d } = e,
+                u = (0, s.I)();
+            return r.useCallback(
                 (e) => {
-                    if (null == n) return;
-                    let s = r.A.getChannel(n);
+                    if (null == t) return;
+                    let r = l.A.getChannel(t);
                     return (0, a.L3)(e, async () => {
-                        let { default: e } = await Promise.all([
-                            t.e(638221),
-                            t.e(302008),
-                            t.e(951811),
-                            t.e(343266),
-                            t.e(359729),
-                        ]).then(t.bind(t, 223816));
-                        return (t) =>
-                            (0, l.jsx)(e, {
-                                ...t,
-                                composerChannelId: c,
-                                channel: s,
-                                channelId: n,
+                        let { default: e } = await Promise.all([n.e(343266), n.e(359729)]).then(n.bind(n, 223816));
+                        return (n) =>
+                            (0, i.jsx)(e, {
+                                ...n,
+                                composerChannelId: u,
+                                channel: r,
+                                channelId: t,
                                 originalLink: o,
-                                messageId: u,
+                                messageId: d,
                             });
                     });
                 },
-                [n, o, u, c],
+                [t, o, d, u],
             );
         },
     },

@@ -4,11 +4,11 @@ i(582128);
 var n = i(503698),
     r = i.n(n),
     a = i(104510),
-    l = i(957485),
+    l = i(179866),
     o = i(926268),
     c = i(534514),
     d = i(834730),
-    u = i(792996),
+    u = i(146587),
     m = i(778072);
 let g = [
     { icon: a.BoostGemIcon, getText: () => u.intl.string(u.t.TZigSO) },

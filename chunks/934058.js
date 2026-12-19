@@ -5,12 +5,12 @@ var i = n(855986),
     l = n(190488),
     o = n(652215),
     d = n(644434);
-let c = [],
-    u = c,
-    _ = c,
-    E = c,
-    A = !1,
-    f = 0,
+let u = [],
+    c = u,
+    _ = u,
+    E = u,
+    f = !1,
+    A = 0,
     h = 0;
 function I() {
     let e = new Set(E.map((e) => e.application_id));
@@ -21,7 +21,7 @@ function p(e, t) {
 }
 function m() {
     let e = s.Ay.getOwnedProjects().filter(l.o);
-    p(e, _) || (_ = 0 === e.length ? c : e);
+    p(e, _) || (_ = 0 === e.length ? u : e);
     let t = new Set(_.map((e) => e.application_id)),
         n = (function () {
             let e = new Set();
@@ -32,11 +32,11 @@ function m() {
             return e;
         })(),
         i = [..._, ...[...E, ...I()].filter((e) => !t.has(e.application_id) && n.has(e.application_id))];
-    p(i, u) || (u = 0 === i.length ? c : i);
+    p(i, c) || (c = 0 === i.length ? u : i);
 }
 function g() {
-    let e = u;
-    return (m(), u !== e);
+    let e = c;
+    return (m(), c !== e);
 }
 function T(e) {
     let { guildId: t } = e;
@@ -53,7 +53,7 @@ class S extends i.Ay.Store {
             this.syncWith([a.A], g));
     }
     getProjects() {
-        return u;
+        return c;
     }
     getOwnedProjects() {
         return _;
@@ -62,10 +62,10 @@ class S extends i.Ay.Store {
         return E;
     }
     getProject(e) {
-        if (null != e) return u.find((t) => t.application_id === e) ?? E.find((t) => t.application_id === e);
+        if (null != e) return c.find((t) => t.application_id === e) ?? E.find((t) => t.application_id === e);
     }
     isServerProjectEnabled(e) {
-        return u.some((t) => t.application_id === e);
+        return c.some((t) => t.application_id === e);
     }
     getServerStaleVersion() {
         return h;
@@ -74,20 +74,21 @@ class S extends i.Ay.Store {
         return s.Ay.hasFetchedOwnedProjects();
     }
     hasServerFetchSucceeded() {
-        return A;
+        return f;
     }
     getServerFetchFailures() {
-        return f;
+        return A;
     }
 }
 let N = new S(r.h, {
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: function (e) {
-        let { projects: t } = e,
-            n = t.filter(l.j);
-        ((E = 0 === n.length ? c : n), (A = !0), (f = 0), m());
+        let { projects: t, projectIds: n } = e,
+            i = null != n ? new Set([...n, ...t.map((e) => e.id)]) : null,
+            r = [...(null != i ? E.filter((e) => !i.has(e.id)) : []), ...t.filter(l.j)];
+        ((E = 0 === r.length ? u : r), (f = !0), (A = 0), m());
     },
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_FAIL: function () {
-        f++;
+        A++;
     },
     INTEGRATION_DELETE: T,
     GUILD_INTEGRATIONS_UPDATE: T,
@@ -95,13 +96,13 @@ let N = new S(r.h, {
         let { guildId: t } = e,
             n = E.filter((e) => e.guild_id !== t);
         if (n.length === E.length) return !1;
-        ((E = 0 === n.length ? c : n), m());
+        ((E = 0 === n.length ? u : n), m());
     },
     CONNECTION_OPEN: function () {
-        ((A = !1), (f = 0), h++, m());
+        ((f = !1), (A = 0), h++, m());
     },
     LOGOUT: function () {
-        ((u = c), (_ = c), (E = c), (A = !1), (f = 0), h++);
+        ((c = u), (_ = u), (E = u), (f = !1), (A = 0), h++);
     },
 });
 n.d(t, {}, { A: N });

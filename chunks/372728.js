@@ -1,59 +1,59 @@
 var i = n(477900),
-    a = n(582128),
-    l = n(517352),
-    r = n(793574),
+    l = n(582128),
+    r = n(517352),
+    a = n(793574),
     o = n(688810),
     s = n(975571),
     d = n(713271),
     c = n(852218),
-    u = n(88210),
-    f = n(323390),
-    m = n(562730),
+    u = n(824614),
+    m = n(323390),
+    f = n(562730),
     g = n(60163),
-    b = n(652215),
-    A = n(749962),
-    p = n(116716),
-    P = n(770300),
-    E = n(792996),
-    _ = n(635088);
+    A = n(652215),
+    p = n(864988),
+    b = n(677934),
+    C = n(106750),
+    T = n(146587),
+    P = n(635088);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { enabled: t } = m.A.useConfig({ location: e }),
-                { enabled: n } = f.A.useConfig({ location: e }),
-                { assetUrl: C } = (0, g.A)(l.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
-                { analyticsLocations: T } = (0, o.Ay)(r.A.PREMIUM_MARKETING_BENTO_BOX);
-            return (0, a.useMemo)(
+            let { enabled: t } = f.A.useConfig({ location: e }),
+                { enabled: n } = m.A.useConfig({ location: e }),
+                { assetUrl: _ } = (0, g.A)(r.oW.MARKETING_PAGE_REWARDS_BENTO_BOX),
+                { analyticsLocations: E } = (0, o.Ay)(a.A.PREMIUM_MARKETING_BENTO_BOX);
+            return (0, l.useMemo)(
                 () =>
-                    t && n && null != C
+                    t && n && null != _
                         ? {
                               name: d.N.CODE_BLURPLE,
-                              caption: (0, i.jsx)("img", { src: _.A, alt: "Call of Duty: MW4" }),
-                              title: E.intl.string(P.default.E1sPHw),
-                              description: E.intl.string(P.default.py5vQi),
-                              previewImage: C,
-                              descriptionCta: E.intl.string(p.default.WMK6Pg),
+                              caption: (0, i.jsx)("img", { src: P.A, alt: "Call of Duty: MW4" }),
+                              title: T.intl.string(C.default.E1sPHw),
+                              description: T.intl.string(C.default.py5vQi),
+                              previewImage: _,
+                              descriptionCta: T.intl.string(b.default.WMK6Pg),
                               actions: [
                                   {
                                       variant: "secondary",
-                                      text: E.intl.string(p.default.WMK6Pg),
+                                      text: T.intl.string(b.default.WMK6Pg),
                                       onClick: () =>
                                           (0, u.P)({
                                               partnerIds: [c.Bt],
-                                              title: E.intl.string(P.default.PFtZV6),
-                                              subtitle: E.intl.format(A.default.ieA3V0, {
-                                                  termsUrl: s.A.getArticleURL(b.MVz.CODE_BLURPLE_PROMOTION),
+                                              title: T.intl.string(C.default.PFtZV6),
+                                              subtitle: T.intl.format(p.default.ieA3V0, {
+                                                  termsUrl: s.A.getArticleURL(A.MVz.CODE_BLURPLE_PROMOTION),
                                               }),
-                                              analyticsLocations: T,
+                                              analyticsLocations: E,
                                               isLocked: !0,
                                           }),
                                   },
                               ],
                           }
                         : null,
-                [t, n, C, T],
+                [t, n, _, E],
             );
         },
     },

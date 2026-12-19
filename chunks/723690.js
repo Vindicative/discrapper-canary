@@ -7,7 +7,7 @@ var i = s(477900),
     u = s(97808),
     c = s(297413),
     h = s(562819),
-    d = s(215689),
+    d = s(377673),
     A = s(386467),
     m = s(994500);
 s(427262);
@@ -35,7 +35,7 @@ s.d(
                 {
                     avatarDecorationSrc: G,
                     eventHandlers: { onMouseEnter: S, onMouseLeave: L },
-                } = (0, d.A)({ user: t, guildId: C, size: (0, h.Te)(o._3.SIZE_32), onlyAnimateOnHoverOrFocus: !0 });
+                } = (0, d.A)({ user: t, guildId: C, size: (0, h.T)(o._3.SIZE_32), onlyAnimateOnHoverOrFocus: !0 });
             n.useEffect(() => {
                 s ? S() : L();
             }, [s, S, L]);

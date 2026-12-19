@@ -6,157 +6,150 @@ var i = n(435558),
     l = n(73153),
     o = n(717125),
     d = n(47167),
-    c = n(181079),
-    u = n(5180),
-    _ = n(774452),
-    E = n(95701),
-    A = n(488926),
-    f = n(46653),
-    h = n(734057),
-    I = n(696451),
-    p = n(71393),
-    m = n(576705),
-    g = n(994500),
-    T = n(287809),
-    S = n(652215);
-let N = "SELECTABLE",
-    C = "VOCAL",
-    O = null,
+    u = n(648787),
+    c = n(95701),
+    _ = n(488926),
+    E = n(46653),
+    f = n(734057),
+    A = n(696451),
+    h = n(71393),
+    I = n(576705),
+    p = n(994500),
+    m = n(287809),
+    g = n(652215);
+let T = "SELECTABLE",
+    S = "VOCAL",
+    N = null,
+    C = {},
+    O = {},
     R = {},
+    y = null,
     L = {},
-    y = {},
-    D = null,
-    b = {},
-    v = {
+    b = {
         comparator: -1,
-        channel: (0, E.createChannelRecord)({ id: "null", type: S.rbe.GUILD_CATEGORY, name: "Uncategorized" }),
+        channel: (0, c.createChannelRecord)({ id: "null", type: g.rbe.GUILD_CATEGORY, name: "Uncategorized" }),
     },
-    P = w("null"),
-    M = [],
-    U = {};
-function w(e) {
-    return { id: e, [N]: [], [C]: [], [S.rbe.GUILD_CATEGORY]: [v], count: 0 };
+    D = M("null"),
+    v = [],
+    P = {};
+function M(e) {
+    return { id: e, [T]: [], [S]: [], [g.rbe.GUILD_CATEGORY]: [b], count: 0 };
 }
-function G(e, t) {
+function U(e, t) {
     let { comparator: n } = e,
         { comparator: i } = t;
     return n - i;
 }
-function x() {
-    ((R = {}), (b = {}), (L = {}), (y = {}), null != O && k(O));
+function w() {
+    ((C = {}), (L = {}), (O = {}), (R = {}), null != N && G(N));
 }
-function k(e) {
+function G(e) {
     var t, n;
     let i,
         a,
-        s = w(e);
+        s = M(e);
     return (
-        (R[e] = s),
-        (b[e] = []),
+        (C[e] = s),
+        (L[e] = []),
         !(function (e) {
             let { id: t } = e,
                 n = (function (e) {
-                    if ((0, u.ai)(e))
-                        return (function () {
-                            let e = {},
-                                t = c.A.getFavoriteChannels();
-                            for (let n in t) {
-                                let i = h.A.getChannel(n);
-                                if (null == i) continue;
-                                let r = t[n],
-                                    a = (0, _.R)(t, r, i);
-                                e[n] = { channel: a, comparator: a.position };
-                            }
-                            return e;
-                        })();
-                    let t = {},
-                        n = h.A.getMutableGuildChannelsForGuild(e);
-                    for (let e in n) t[e] = { channel: n[e], comparator: n[e].position };
-                    return t;
+                    let t = (0, u.yU)(e);
+                    if (null != t) {
+                        let e = {};
+                        if (!t.availability.isAvailable()) return e;
+                        for (let n of t.channels.getChannelRecords((e) => f.A.getChannel(e)))
+                            e[n.id] = { channel: n, comparator: n.position };
+                        return e;
+                    }
+                    let n = {},
+                        i = f.A.getMutableGuildChannelsForGuild(e);
+                    for (let e in i) n[e] = { channel: i[e], comparator: i[e].position };
+                    return n;
                 })(t);
             r().forEach(n, (n) => {
                 var i;
                 let r = n.channel;
                 if (
                     ((e.count += 1),
-                    E.JT.has(r.type) &&
-                        !m.A.can(S.xBc.VIEW_CHANNEL, r) &&
+                    c.JT.has(r.type) &&
+                        !I.A.can(g.xBc.VIEW_CHANNEL, r) &&
                         !o.A.isChannelGated(r.guild_id, r.id) &&
-                        r.id !== D)
+                        r.id !== y)
                 )
                     return;
-                let a = ((i = r.type), (0, E.tr)(i) ? N : (0, E.ay)(i) ? C : i);
-                (r.type === S.rbe.GUILD_DIRECTORY && (null == b[t] && (b[t] = []), b[t].push(n)),
+                let a = ((i = r.type), (0, c.tr)(i) ? T : (0, c.ay)(i) ? S : i);
+                (r.type === g.rbe.GUILD_DIRECTORY && (null == L[t] && (L[t] = []), L[t].push(n)),
                     null != e[a] && e[a].push(n));
             });
         })(s),
-        s[N].sort(G),
-        s[C].sort(G),
-        s[S.rbe.GUILD_CATEGORY].sort(G),
-        (i = L[(t = s).id] = {}),
+        s[T].sort(U),
+        s[S].sort(U),
+        s[g.rbe.GUILD_CATEGORY].sort(U),
+        (i = O[(t = s).id] = {}),
         (a = {}),
-        t[N].forEach((e) => {
+        t[T].forEach((e) => {
             let { channel: t } = e,
-                n = (0, d.m1)(t, T.default, g.A),
+                n = (0, d.m1)(t, m.default, p.A),
                 r = Object.prototype.hasOwnProperty.call(a, n) ? a[n] : null;
             (null == r ? (a[n] = 1) : ((a[n] = r + 1), (n += `~${r}`)), (i[t.id] = { id: t.id, name: n }));
         }),
         (n = e),
         !(function (e, t) {
-            let n = p.A.getGuild(t);
-            if (null != n && H(e, n)) return !0;
-            let i = R[t];
-            null == i && (i = k(t));
-            let { [N]: r, [C]: a } = i;
-            for (let { channel: t } of r) if (H(e, t)) return !0;
-            for (let { channel: t } of a) if (H(e, t)) return !0;
+            let n = h.A.getGuild(t);
+            if (null != n && B(e, n)) return !0;
+            let i = C[t];
+            null == i && (i = G(t));
+            let { [T]: r, [S]: a } = i;
+            for (let { channel: t } of r) if (B(e, t)) return !0;
+            for (let { channel: t } of a) if (B(e, t)) return !0;
             return !1;
-        })(T.default.getCurrentUser(), n)
-            ? delete y[n]
-            : (y[n] = !0),
+        })(m.default.getCurrentUser(), n)
+            ? delete R[n]
+            : (R[n] = !0),
         s
     );
 }
-function F(e) {
+function x(e) {
     let {
         guild: { id: t },
     } = e;
     if (null == t) return !1;
-    ((R[t] = void 0), O === t && k(t));
+    ((C[t] = void 0), N === t && G(t));
 }
-function B(e) {
+function k(e) {
     let {
         channel: { guild_id: t },
     } = e;
     if (null == t) return !1;
-    ((R[t] = void 0), t === O && k(t));
+    ((C[t] = void 0), t === N && G(t));
 }
-function V(e) {
+function F(e) {
     let { guildId: t } = e;
-    ((R[t] = void 0), t === O && k(t));
+    ((C[t] = void 0), t === N && G(t));
 }
-function H(e, t) {
-    return a.X8(A.cc({ user: e, context: t, checkElevated: !1 }), S.Lti);
+function B(e, t) {
+    return a.X8(_.cc({ user: e, context: t, checkElevated: !1 }), g.Lti);
 }
-function j(e, t) {
-    D = t;
+function V(e, t) {
+    y = t;
     let n = e?.getGuildId() ?? null;
-    return null != n && ((R[n] = void 0), n === O && k(n), !0);
+    return null != n && ((C[n] = void 0), n === N && G(n), !0);
 }
-function W() {
-    k(S.YYv);
+function H() {
+    for (let e of (0, u.VK)()) G(e.identity.id);
 }
-class Y extends s.Ay.Store {
+class j extends s.Ay.Store {
     static displayName = "GuildChannelStore";
     initialize() {
-        (this.waitFor(f.default, h.A, c.A, o.A, I.Ay, p.A, m.A, T.default), this.syncWith([c.A], W));
+        (this.waitFor(E.default, f.A, o.A, A.Ay, h.A, I.A, m.default), this.syncWith((0, u.IY)(), H));
     }
     getAllGuilds() {
-        return R;
+        return C;
     }
     getChannels(e) {
         let t;
-        return null != e ? (null == (t = R[e]) && (t = k(e)), t) : P;
+        return null != e ? (null == (t = C[e]) && (t = G(e)), t) : D;
     }
     getFirstChannelOfType(e, t, n) {
         let i = this.getChannels(e)[n].find(t);
@@ -164,110 +157,110 @@ class Y extends s.Ay.Store {
     }
     getFirstChannel(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-        return this.getFirstChannelOfType(e, t, N) ?? (n ? this.getFirstChannelOfType(e, t, C) : null);
+        return this.getFirstChannelOfType(e, t, T) ?? (n ? this.getFirstChannelOfType(e, t, S) : null);
     }
     getDefaultChannel(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : S.xBc.VIEW_CHANNEL;
-        return this.getFirstChannel(e, (e) => m.A.can(n, e.channel), t);
+            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : g.xBc.VIEW_CHANNEL;
+        return this.getFirstChannel(e, (e) => I.A.can(n, e.channel), t);
     }
     getSFWDefaultChannel(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : S.xBc.VIEW_CHANNEL;
-        return this.getFirstChannel(e, (e) => m.A.can(n, e.channel) && !e.channel.nsfw, t);
+            n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : g.xBc.VIEW_CHANNEL;
+        return this.getFirstChannel(e, (e) => I.A.can(n, e.channel) && !e.channel.nsfw, t);
     }
     getSelectableChannelIds(e) {
-        return this.getChannels(e)[N].map((e) => {
+        return this.getChannels(e)[T].map((e) => {
             let { channel: t } = e;
             return t.id;
         });
     }
     getSelectableChannels(e) {
-        return this.getChannels(e)[N];
+        return this.getChannels(e)[T];
     }
     getVocalChannelIds(e) {
-        return this.getChannels(e)[C].map((e) => {
+        return this.getChannels(e)[S].map((e) => {
             let { channel: t } = e;
             return t.id;
         });
     }
     getDirectoryChannelIds(e) {
         return (
-            b[e]?.map((e) => {
+            L[e]?.map((e) => {
                 let { channel: t } = e;
                 return t.id;
-            }) ?? M
+            }) ?? v
         );
     }
     hasSelectableChannel(e, t) {
         return this.getSelectableChannelIds(e).includes(t);
     }
     hasElevatedPermissions(e) {
-        return y[e] || !1;
+        return R[e] || !1;
     }
     hasChannels(e) {
         return this.getChannels(e).count > 0;
     }
     hasCategories(e) {
-        return this.getChannels(e)[S.rbe.GUILD_CATEGORY].length > 1;
+        return this.getChannels(e)[g.rbe.GUILD_CATEGORY].length > 1;
     }
     getTextChannelNameDisambiguations(e) {
-        return null != e ? (L[e] ?? U) : U;
+        return null != e ? (O[e] ?? P) : P;
     }
 }
-let K = new Y(l.h, {
-    BACKGROUND_SYNC: x,
+let W = new j(l.h, {
+    BACKGROUND_SYNC: w,
     CHANNEL_SELECT: function (e) {
         let { guildId: t } = e;
-        if (((O = t ?? null), null == t || null != R[t])) return !1;
-        k(t);
+        if (((N = t ?? null), null == t || null != C[t])) return !1;
+        G(t);
     },
-    CONNECTION_OPEN: x,
-    OVERLAY_INITIALIZE: x,
-    CACHE_LOADED_LAZY: x,
-    GUILD_CREATE: F,
-    GUILD_UPDATE: F,
+    CONNECTION_OPEN: w,
+    OVERLAY_INITIALIZE: w,
+    CACHE_LOADED_LAZY: w,
+    GUILD_CREATE: x,
+    GUILD_UPDATE: x,
     GUILD_DELETE: function (e) {
         let {
             guild: { id: t },
         } = e;
-        return (delete R[t], delete L[t], delete y[t], delete b[t], !0);
+        return (delete C[t], delete O[t], delete R[t], delete L[t], !0);
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
-        if (f.default.getId() !== n.id) return !1;
-        ((R[t] = void 0), t === O && k(t));
+        if (E.default.getId() !== n.id) return !1;
+        ((C[t] = void 0), t === N && G(t));
     },
-    CHANNEL_CREATE: B,
-    CHANNEL_DELETE: B,
+    CHANNEL_CREATE: k,
+    CHANNEL_DELETE: k,
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e,
             n = !1;
         for (let e of t) {
             let { guild_id: t } = e;
-            null != t && ((R[t] = void 0), (n = !0), O === t && k(t));
+            null != t && ((C[t] = void 0), (n = !0), N === t && G(t));
         }
         return n;
     },
-    GUILD_ROLE_CREATE: V,
-    GUILD_ROLE_UPDATE: V,
-    GUILD_ROLE_DELETE: V,
-    IMPERSONATE_UPDATE: V,
-    IMPERSONATE_STOP: V,
+    GUILD_ROLE_CREATE: F,
+    GUILD_ROLE_UPDATE: F,
+    GUILD_ROLE_DELETE: F,
+    IMPERSONATE_UPDATE: F,
+    IMPERSONATE_STOP: F,
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return null == t && null != D ? j(h.A.getChannel(D), null) : j(h.A.getChannel(t), t);
+        return null == t && null != y ? V(f.A.getChannel(y), null) : V(f.A.getChannel(t), t);
     },
     VOICE_CHANNEL_STATUS_UPDATE: function (e) {
-        let t = h.A.getBasicChannel(e.id);
-        null != t && null != t.guild_id && k(t.guild_id);
+        let t = f.A.getBasicChannel(e.id);
+        null != t && null != t.guild_id && G(t.guild_id);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             let { channelId: n, sessionId: i } = t;
-            return f.default.getSessionId() !== i ? e : j(h.A.getChannel(n), n) || e;
+            return E.default.getSessionId() !== i ? e : V(f.A.getChannel(n), n) || e;
         }, !1);
     },
 });
-n.d(t, {}, { A: K, I: N });
+n.d(t, {}, { A: W, I: T });

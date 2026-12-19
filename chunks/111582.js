@@ -1,48 +1,38 @@
-var a = r(582128),
-    i = r(858899),
-    e = r(949757),
-    c = r(540665),
-    l = r(639519),
-    u = r(391712),
-    s = r(233470),
-    f = r(191850),
-    d = r(792996);
-r.d(
-    n,
+var i = a(582128),
+    r = a(858899),
+    n = a(447590),
+    c = a(949757);
+a.d(
+    e,
     {},
     {
         A: function (t) {
-            let [n, r] = a.useState(!1),
-                o = a.useRef(!1),
-                h = a.useCallback(
-                    async (n) => {
-                        let a = (0, e.vt)(n);
-                        if (null != a) return void (0, i.P0)({ text: a, variant: "critical" });
-                        if (o.current) return;
-                        ((o.current = !0), r(!0));
-                        let h = null;
-                        try {
-                            ((h = await (0, s.gA)({})),
-                                (0, c.ensureConnection)(h),
-                                (0, c.r2)(h, u.A4),
-                                await (0, e.Hj)(h, n, d.intl.string(f.default["LUc7/5"])),
-                                t(h));
-                        } catch (t) {
-                            if (null != h)
-                                try {
-                                    await (0, s.xx)(h);
-                                } catch {}
-                            (0, i.P0)({
-                                text: null != h ? d.intl.string(f.default["Q+l4Hv"]) : (0, l.mG)(t),
-                                variant: "critical",
-                            });
-                        } finally {
-                            ((o.current = !1), r(!1));
+            let [e, a] = i.useState(!1),
+                l = i.useRef(!1),
+                u = i.useCallback(
+                    async (e) => {
+                        let i = (0, c.vt)(e);
+                        if (null != i) return void (0, r.P0)({ text: i, variant: "critical" });
+                        if (!l.current) {
+                            ((l.current = !0), a(!0));
+                            try {
+                                let a = await (0, n.A)({
+                                    guildId: null,
+                                    modelSettings: null,
+                                    archive: e,
+                                    fileName: e.name,
+                                });
+                                t(a);
+                            } catch (t) {
+                                (0, r.P0)({ text: (0, n.y)(t), variant: "critical" });
+                            } finally {
+                                ((l.current = !1), a(!1));
+                            }
                         }
                     },
                     [t],
                 );
-            return { ...(0, e.yN)(h), importing: n };
+            return { ...(0, c.yN)(u), importing: e };
         },
     },
 );

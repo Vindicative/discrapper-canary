@@ -1,6 +1,6 @@
 n.d(t, { t: () => C });
 var l = n(582128),
-    i = n(800754),
+    i = n(196075),
     s = n.n(i),
     a = n(627784),
     r = n(928658),
@@ -18,17 +18,17 @@ function C(e) {
     let { user: t, onAcceptSuccess: i, onRejectSuccess: C, onError: E } = e,
         x = (0, f.A)(),
         [I, S] = l.useState(!1),
-        [y, b] = l.useState(!1),
-        [_, j] = l.useState(!1),
-        [v, T] = l.useState(!1),
-        [N, M] = l.useState(!1),
-        R = I || y || _,
+        [b, y] = l.useState(!1),
+        [_, T] = l.useState(!1),
+        [j, N] = l.useState(!1),
+        [v, M] = l.useState(!1),
+        R = I || b || _,
         D = l.useCallback(
             async (e) => {
                 if (!R) {
                     S(!0);
                     try {
-                        (await (0, h.RK)(e), T(!0), i?.());
+                        (await (0, h.RK)(e), N(!0), i?.());
                     } catch (t) {
                         let e = new a.LG(t);
                         E?.(e);
@@ -39,26 +39,26 @@ function C(e) {
             },
             [R, i, E],
         ),
-        k = l.useCallback(
+        L = l.useCallback(
             async (e) => {
                 if (!R) {
-                    b(!0);
+                    y(!0);
                     try {
                         (await (0, h.UK)(e), M(!0), C?.());
                     } catch (t) {
                         let e = new a.LG(t);
                         E?.(e);
                     } finally {
-                        b(!1);
+                        y(!1);
                     }
                 }
             },
             [R, C, E],
         ),
-        L = l.useCallback(
+        k = l.useCallback(
             async (e) => {
                 if (R) return;
-                b(!0);
+                y(!0);
                 let t = s()(e, 50);
                 try {
                     for (let e of t) await (0, h.ST)(e);
@@ -67,16 +67,16 @@ function C(e) {
                     let e = new a.LG(t);
                     E?.(e);
                 } finally {
-                    b(!1);
+                    y(!1);
                 }
             },
             [R, C, E],
         ),
-        P = l.useCallback(
+        O = l.useCallback(
             async (e) => {
                 if (!R) {
                     if (null != t && null == o.A.getMutualGuilds(t.id)) {
-                        j(!0);
+                        T(!0);
                         try {
                             await (0, c.A)(t.id, t.getAvatarURL(void 0, 80), {
                                 withMutualGuilds: !0,
@@ -84,7 +84,7 @@ function C(e) {
                             });
                         } catch (e) {
                         } finally {
-                            j(!1);
+                            T(!1);
                         }
                     }
                     !(function (e) {
@@ -120,7 +120,7 @@ function C(e) {
             },
             [D, R, t],
         ),
-        O = l.useCallback(
+        P = l.useCallback(
             (e, t, l) => {
                 function i(n, i) {
                     (i && d.WY.updateSetting(n),
@@ -157,14 +157,14 @@ function C(e) {
             [D],
         );
     return {
-        acceptMessageRequest: x ? P : D,
-        rejectMessageRequest: k,
-        rejectAll: L,
-        markAsNotSpam: O,
+        acceptMessageRequest: x ? O : D,
+        rejectMessageRequest: L,
+        rejectAll: k,
+        markAsNotSpam: P,
         isAcceptLoading: I,
-        isRejectLoading: y,
+        isRejectLoading: b,
         isUserProfileLoading: _,
-        isOptimisticAccepted: v,
-        isOptimisticRejected: N,
+        isOptimisticAccepted: j,
+        isOptimisticRejected: v,
     };
 }

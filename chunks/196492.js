@@ -1,18 +1,18 @@
 var i = n(477900);
 n(582128);
-var r = n(189213),
+var r = n(404938),
     a = n(231723),
     s = n(192308),
     l = n(834730),
     o = n(73153),
     d = n(272355),
-    c = n(652215),
-    u = n(792996);
+    u = n(652215),
+    c = n(146587);
 let _ = "ActivityInviteManager";
 function E() {
     o.h.dispatch({ type: "ACTIVITY_INVITE_MODAL_CLOSE" });
 }
-class A extends d.A {
+class f extends d.A {
     _initialize() {
         (o.h.subscribe("ACTIVITY_INVITE_MODAL_OPEN", this.handleModalOpen),
             o.h.subscribe("ACTIVITY_INVITE_MODAL_CLOSE", this.handleModalClose));
@@ -23,43 +23,43 @@ class A extends d.A {
     }
     handleModalOpen(e) {
         let { activity: t, isPrivate: o, context: d } = e,
-            A = d === c.BRT.POPOUT ? "popout" : a.SY;
+            f = d === u.BRT.POPOUT ? "popout" : a.SY;
         o
             ? (0, s.qf)(
                   (e) =>
                       (0, i.jsx)(r.a, {
-                          title: u.intl.formatToPlainString(u.t["2tN7ih"], { name: t.name }),
+                          title: c.intl.formatToPlainString(c.t["2tN7ih"], { name: t.name }),
                           actions: [
                               {
                                   variant: "primary",
-                                  text: u.intl.string(u.t.BddRzS),
+                                  text: c.intl.string(c.t.BddRzS),
                                   onClick: e.onClose,
                                   autoFocus: !0,
                               },
                           ],
                           ...e,
-                          children: (0, i.jsx)(l.E, { variant: "body-md/normal", children: u.intl.string(u.t.MAxtks) }),
+                          children: (0, i.jsx)(l.E, { variant: "body-md/normal", children: c.intl.string(c.t.MAxtks) }),
                       }),
                   { onCloseCallback: E, modalKey: _ },
-                  A,
+                  f,
               )
             : (0, s.mM)(
                   async () => {
                       let { default: e } = await Promise.all([
-                          n.e(769281),
+                          n.e(866475),
                           n.e(31331),
                           n.e(692639),
                           n.e(890480),
                           n.e(842573),
-                      ]).then(n.bind(n, 333189));
+                      ]).then(n.bind(n, 555570));
                       return (t) => (0, i.jsx)(e, { ...t });
                   },
-                  { onCloseCallback: E, modalKey: _, contextKey: A },
+                  { onCloseCallback: E, modalKey: _, contextKey: f },
               );
     }
     handleModalClose(e) {
         (0, s.Oo)(_);
     }
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

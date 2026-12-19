@@ -6,57 +6,57 @@ var i = n(439372),
     l = n(71393),
     o = n(576705),
     d = n(994500),
-    c = n(309010),
-    u = n(287809),
+    u = n(309010),
+    c = n(287809),
     _ = n(486020),
     E = n(403362),
-    A = n(427262),
-    f = n(77729);
+    f = n(427262),
+    A = n(77729);
 let h = new (n(626584).A)("IntentsBindings");
 function I() {
-    return f.A?.features.supports("intents") ?? !1;
+    return A.A?.features.supports("intents") ?? !1;
 }
 let p = {
         hasSearch: () => I(),
         hasUserActivity: () => I(),
         clearSearchIndex() {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_CLEAR_INDEX");
+                A.A?.ipc.invoke("DISCORD_SEARCH_CLEAR_INDEX");
             } catch (e) {
                 h.warn(`clearSearchIndex: ${e}`);
             }
         },
         deleteSearchDomains(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_DELETE_DOMAINS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_DELETE_DOMAINS", e);
             } catch (e) {
                 h.warn(`deleteSearchDomains: ${e}`);
             }
         },
         deleteSearchItems(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_DELETE_ITEMS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_DELETE_ITEMS", e);
             } catch (e) {
                 h.warn(`deleteSearchItems: ${e}`);
             }
         },
         indexDomains(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_INDEX_DOMAINS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_INDEX_DOMAINS", e);
             } catch (e) {
                 h.warn(`indexDomains: ${e}`);
             }
         },
         resignActivity() {
             try {
-                f.A?.ipc.invoke("DISCORD_INTENTS_RESIGN_ACTIVITY");
+                A.A?.ipc.invoke("DISCORD_INTENTS_RESIGN_ACTIVITY");
             } catch (e) {
                 h.warn(`resignActivity: ${e}`);
             }
         },
         setActivity(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_INTENTS_SET_ACTIVITY", e);
+                A.A?.ipc.invoke("DISCORD_INTENTS_SET_ACTIVITY", e);
             } catch (e) {
                 h.warn(`setActivity: ${e}`);
             }
@@ -92,31 +92,31 @@ function N(e) {
 }
 function C(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        i = (0, a.m1)(e, u.default, d.A, !0),
-        l = (0, a.m1)(e, u.default, d.A, !1),
+        i = (0, a.m1)(e, c.default, d.A, !0),
+        l = (0, a.m1)(e, c.default, d.A, !1),
         o = [],
-        c = [i, l],
+        u = [i, l],
         _ = [];
-    e.isGuildVocal() && c.push(`!${l}`);
+    e.isGuildVocal() && u.push(`!${l}`);
     let E = s.A.getChannel(e.parent_id);
     if (null != E) {
-        let e = (0, a.m1)(E, u.default, d.A, !0),
-            t = (0, a.m1)(E, u.default, d.A, !1);
+        let e = (0, a.m1)(E, c.default, d.A, !0),
+            t = (0, a.m1)(E, c.default, d.A, !1);
         (_.push(e), _.push(t), o.push(e));
     }
     null != t && (_.push(t.name), o.push(t.name));
-    let A = i + (o.length > 0 ? ` (${o.join(", ")})` : ""),
-        f = g.BVt.CHANNEL(t?.id ?? g.ME, e.id);
+    let f = i + (o.length > 0 ? ` (${o.join(", ")})` : ""),
+        A = g.BVt.CHANNEL(t?.id ?? g.ME, e.id);
     return {
-        id: f,
-        relatedUniqueIdentifier: f,
+        id: A,
+        relatedUniqueIdentifier: A,
         type: "url",
-        title: A,
-        displayName: A,
+        title: f,
+        displayName: f,
         thumbnailURL: N((0, r.Y)(e, 128, !1)),
         rankingHint: e.type === g.rbe.DM ? 75 : 50,
         keywords: _,
-        alternateNames: c,
+        alternateNames: u,
         isUpdate: n,
     };
 }
@@ -146,7 +146,7 @@ function R(e) {
     for (let n of s.A.getAllThreadsForGuild(e.id)) o.A.can(g.xBc.VIEW_CHANNEL, n) && r.push(C(n, e, t));
     return { id: e.id, items: r, defaultThumbnailURL: n, isUpdate: t };
 }
-function L(e) {
+function y(e) {
     if (
         !m.getCurrentConfig(
             { location: "NativeIntentsManager" },
@@ -157,7 +157,7 @@ function L(e) {
     let t = null != e ? s.A.getChannel(e) : void 0;
     if (null == t) return void p.resignActivity();
     let n = l.A.getGuild(t.guild_id),
-        i = (0, a.m1)(t, u.default, d.A, !0),
+        i = (0, a.m1)(t, c.default, d.A, !0),
         r = i + (null != n ? ` (${n.name})` : ""),
         o = [
             ...new Set([
@@ -169,13 +169,13 @@ function L(e) {
                         null != e.nicks && t.push(...Object.values(e.nicks)),
                         e.type === g.rbe.DM)
                     ) {
-                        let [n] = e.recipients.map(u.default.getUser).filter(E.Vq);
+                        let [n] = e.recipients.map(c.default.getUser).filter(E.Vq);
                         if (null != n) {
-                            let e = A.Ay.getGlobalName(n);
+                            let e = f.Ay.getGlobalName(n);
                             (null != e && t.push(e), t.push(n.username), t.push("@" + n.username));
                             let i = d.A.getNickname(n.id);
                             null != i && t.push(i);
-                            let r = A.Ay.getName(n);
+                            let r = f.Ay.getName(n);
                             null != r && t.push(r);
                         }
                     }
@@ -183,10 +183,10 @@ function L(e) {
                 })(t),
             ]),
         ],
-        c = g.BVt.CHANNEL(t.guild_id, t.id),
+        u = g.BVt.CHANNEL(t.guild_id, t.id),
         _ = {
-            webpageURL: `${g.qF7.BASE_URL}${c}`,
-            relatedUniqueIdentifier: c,
+            webpageURL: `${g.qF7.BASE_URL}${u}`,
+            relatedUniqueIdentifier: u,
             eligibleForHandoff: !0,
             eligibleForSearch: !0,
             title: r,
@@ -196,11 +196,11 @@ function L(e) {
         };
     p.setActivity(_);
 }
-function y(e) {
+function L(e) {
     let t = s.A.getDMChannelFromUserId(e);
-    null != t && D([t]);
+    null != t && b([t]);
 }
-function D(e) {
+function b(e) {
     if (!T()) return;
     let t = [],
         n = [],
@@ -220,7 +220,7 @@ function D(e) {
         } else n.push(r.id);
     (t.length > 0 && p.indexDomains(t), n.length > 0 && p.deleteSearchItems(n));
 }
-class b extends i.A {
+class D extends i.A {
     actions = {
         POST_CONNECTION_OPEN: this.handleInit,
         LOGOUT: this.handleLogout,
@@ -240,7 +240,7 @@ class b extends i.A {
         USER_UPDATE: this.handleUserUpdate,
     };
     handleInit() {
-        (L(c.Ay.getCurrentlySelectedChannelId()),
+        (y(u.Ay.getCurrentlySelectedChannelId()),
             S() && p.clearSearchIndex(),
             T() &&
                 (function () {
@@ -260,7 +260,7 @@ class b extends i.A {
     }
     handleChannelSelect(e) {
         let { channelId: t } = e;
-        L(t);
+        y(t);
     }
     handleChannelCreate(e) {
         let { channel: t } = e;
@@ -276,7 +276,7 @@ class b extends i.A {
     }
     handleChannelUpdates(e) {
         let { channels: t } = e;
-        D(t);
+        b(t);
     }
     handleGuildCreateOrUpdate(e) {
         let { guild: t, type: n } = e;
@@ -291,15 +291,15 @@ class b extends i.A {
     }
     handleThreadUpdate(e) {
         let { channel: t } = e;
-        D([t]);
+        b([t]);
     }
     handleUserUpdate(e) {
         let { user: t } = e;
-        y(t.id);
+        L(t.id);
     }
     handleRelationshipChange(e) {
         let { relationship: t } = e;
-        y(t.id);
+        L(t.id);
     }
 }
-let v = new b();
+let v = new D();

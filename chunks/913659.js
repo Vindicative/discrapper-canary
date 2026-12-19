@@ -67,25 +67,25 @@ var i = n(284009),
     l = n(435558),
     o = n.n(l),
     d = n(855986);
-let c = {},
-    u = {};
+let u = {},
+    c = {};
 function _(e) {
     let { assets: t } = e,
-        n = { ...c };
+        n = { ...u };
     for (let e in t) {
         let i = t[e];
-        ((n[e] = 2), (u[e] = { assets: o().keyBy(i, "name") ?? {}, lastUpdated: Date.now() }));
+        ((n[e] = 2), (c[e] = { assets: o().keyBy(i, "name") ?? {}, lastUpdated: Date.now() }));
     }
-    c = n;
+    u = n;
 }
 class E extends d.Ay.Store {
     static displayName = "ApplicationAssetsStore";
     getApplicationAssetFetchState(e) {
-        return c[e] ?? 0;
+        return u[e] ?? 0;
     }
     getFetchingIds() {
         return [
-            ...Object.entries(c)
+            ...Object.entries(u)
                 .filter((e) => {
                     let [, t] = e;
                     return 1 === t;
@@ -97,26 +97,26 @@ class E extends d.Ay.Store {
         ];
     }
     getApplicationAssets(e) {
-        return u[e];
+        return c[e];
     }
 }
-let A = new E(s.h, {
+let f = new E(s.h, {
     APPLICATION_ASSETS_FETCH: function (e) {
         let { applicationId: t } = e;
-        c = { ...c, [t]: 1 };
+        u = { ...u, [t]: 1 };
     },
     APPLICATION_ASSETS_FETCH_SUCCESS: function (e) {
         let { applicationId: t } = e;
-        c = { ...c, [t]: 2 };
+        u = { ...u, [t]: 2 };
     },
     APPLICATION_ASSETS_UPDATE: function (e) {
         let { applicationId: t, assets: n } = e;
-        null != n ? (u[t] = { assets: o().keyBy(n, "name") ?? {}, lastUpdated: Date.now() }) : delete u[t];
+        null != n ? (c[t] = { assets: o().keyBy(n, "name") ?? {}, lastUpdated: Date.now() }) : delete c[t];
     },
     EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS: _,
     DEVELOPER_ACTIVITY_SHELF_FETCH_SUCCESS: _,
 });
-var f = n(626584),
+var A = n(626584),
     h = n(776231),
     I = n(652215);
 let p = "https://i.scdn.co/image/",
@@ -156,7 +156,7 @@ let p = "https://i.scdn.co/image/",
                 try {
                     t = new URL(e, location.protocol + window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT);
                 } catch {
-                    new f.A("ApplicationAssetUtils").warn(`getAssetImage: invalid media proxy asset path: ${e}`);
+                    new A.A("ApplicationAssetUtils").warn(`getAssetImage: invalid media proxy asset path: ${e}`);
                     return;
                 }
                 let n = e.toLowerCase().endsWith(".gif"),
@@ -175,7 +175,7 @@ let p = "https://i.scdn.co/image/",
 async function N(e) {
     let { body: t } = await a.Bo.get({ url: I.Rsh.APPLICATION_ASSETS(e), oldFormErrors: !0, rejectWithError: !1 });
     return (
-        s.h.dispatch({ type: "APPLICATION_ASSETS_UPDATE", applicationId: e, assets: t }), A.getApplicationAssets(e)
+        s.h.dispatch({ type: "APPLICATION_ASSETS_UPDATE", applicationId: e, assets: t }), f.getApplicationAssets(e)
     );
 }
 function C(e, t) {
@@ -189,7 +189,7 @@ function O(e, t, n) {
         return Object.prototype.hasOwnProperty.call(T, e)
             ? e === I.fg2.TWITCH
                 ? null == n || "number" == typeof n
-                    ? void new f.A("ApplicationAssetUtils").warn(
+                    ? void new A.A("ApplicationAssetUtils").warn(
                           "getAssetImage: size must === [number, number] for Twitch",
                       )
                     : T[I.fg2.TWITCH].deserialize(i, n)
@@ -206,7 +206,7 @@ function O(e, t, n) {
 async function R(e) {
     var t;
     let n,
-        i = await (null == (n = A.getApplicationAssets(e)) || ((t = n.lastUpdated), Date.now() - t > 36e5)
+        i = await (null == (n = f.getApplicationAssets(e)) || ((t = n.lastUpdated), Date.now() - t > 36e5)
             ? N(e)
             : Promise.resolve(n));
     return i?.assets;

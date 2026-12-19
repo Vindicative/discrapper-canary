@@ -19,12 +19,12 @@ n.d(
                     overrideRenewalDate: m,
                     fractionalPremiumInfo: p,
                     isInvoiceBilledImmediately: h = !0,
-                    unifiedLegalType: C,
-                    discountOffer: f,
-                    subscriptionTrial: E,
+                    unifiedLegalType: f,
+                    discountOffer: C,
+                    subscriptionTrial: g,
                 } = e,
-                { immediateDelivery: S } = (0, s.U)(),
-                { checkoutReviewButtonLabel: g, isExpressCheckoutVisibleInFooter: I } = (0, u.t4)((e) => ({
+                { immediateDelivery: E } = (0, s.U)(),
+                { checkoutReviewButtonLabel: S, isExpressCheckoutVisibleInFooter: I } = (0, u.t4)((e) => ({
                     checkoutReviewButtonLabel: e.checkoutReviewButtonLabel,
                     isExpressCheckoutVisibleInFooter:
                         e.getExpressCheckoutVisibilityState().isExpressCheckoutVisibleInFooter,
@@ -32,31 +32,31 @@ n.d(
             if (d.type === a.u$.LOADING) return null;
             let { invoicePreview: y } = d,
                 A = ("renewalInvoicePreview" in d ? d.renewalInvoicePreview : null) ?? y,
-                P = (0, r.de)({
+                v = (0, r.de)({
                     overrideRenewalDate: m,
                     currentInvoice: h ? y : void 0,
                     renewalInvoice: A,
                     isSubscriptionUpdate: null != c,
                     fractionalPremiumInfo: p,
                 }),
-                { renewalPrice: v, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
-                    discountOffer: f,
-                    subscriptionTrial: E,
+                { renewalPrice: P, multiPeriodDiscountAttributes: x } = (0, i.QM)(A, t, {
+                    discountOffer: C,
+                    subscriptionTrial: g,
                 }),
                 _ = {
-                    purchaseButtonText: g,
+                    purchaseButtonText: S,
                     totalDue: h ? y.total : 0,
-                    renewalPrice: v,
+                    renewalPrice: P,
                     multiPeriodDiscountAttributes: x,
                     currency: y.currency,
                     interval: t.interval,
                     intervalCount: t.intervalCount,
-                    startDate: P,
+                    startDate: v,
                 };
             return (0, l.jsx)(o._P, {
-                variant: { type: C, ..._ },
+                variant: { type: f, ..._ },
                 paymentSourceType: n,
-                immediateDelivery: S,
+                immediateDelivery: E,
                 isExpressCheckout: I,
             });
         },

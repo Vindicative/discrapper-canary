@@ -1,24 +1,25 @@
 e.exports = (function () {
+    "use strict";
     var e,
         t,
         r,
         n,
         i,
-        o,
         a,
+        o,
         s,
         l = /\r\n?/g,
         u = /\t/g,
         c = /\f/g,
-        f = function (e) {
+        d = function (e) {
             return e.replace(l, "\n").replace(c, "").replace(u, "    ");
         },
-        d = function (e, t) {
+        f = function (e, t) {
             var r = e || {};
             if (null != t) for (var n in t) Object.prototype.hasOwnProperty.call(t, n) && (r[n] = t[n]);
             return r;
         },
-        p = function (e, t) {
+        h = function (e, t) {
             var r,
                 n = Object.keys(e).filter(function (t) {
                     var r = e[t];
@@ -34,79 +35,79 @@ e.exports = (function () {
             n.sort(function (t, r) {
                 var n = e[t],
                     i = e[r],
-                    o = n.order,
-                    a = i.order;
-                if (o !== a) return o - a;
+                    a = n.order,
+                    o = i.order;
+                if (a !== o) return a - o;
                 var s = +!n.quality,
                     l = +!i.quality;
                 return s !== l ? s - l : t < r ? -1 : 1 * !!(t > r);
             });
-            for (var i = new Map(), o = [], a = 0; a < n.length; a++) {
-                var s = n[a],
+            for (var i = new Map(), a = [], o = 0; o < n.length; o++) {
+                var s = n[o],
                     l = e[s].requiredFirstCharacters;
                 null == l
-                    ? o.push(s)
+                    ? a.push(s)
                     : l.map((e) => {
                           let t = e.charCodeAt(0);
                           (i.has(t) || i.set(t, []), i.get(t).push(s));
                       });
             }
-            var u = function (t, a) {
+            var u = function (t, o) {
                     var s = [];
-                    r = a = a || r;
-                    var l = (a._parseDepth ?? 0) + 1;
+                    r = o = o || r;
+                    var l = (o._parseDepth ?? 0) + 1;
                     if (l > 1e3) return (t && s.push({ type: "text", content: t }), s);
-                    for (r = a = Object.assign({}, a, { _parseDepth: l }); t;) {
+                    for (r = o = Object.assign({}, o, { _parseDepth: l }); t;) {
                         for (
-                            var c = null, f = null, d = null, p = -1e5, h = 1e5, m = [i.get(t.charCodeAt(0)), o], v = 0;
-                            v < m.length;
-                            v++
+                            var c = null, d = null, f = null, h = -1e5, p = 1e5, m = [i.get(t.charCodeAt(0)), a], g = 0;
+                            g < m.length;
+                            g++
                         ) {
-                            var g = m[v];
-                            if (null != g)
-                                for (var y = 0; y < g.length; y++) {
-                                    var b = g[y],
-                                        w = e[b],
-                                        _ = w.order;
-                                    if (_ > h) break;
-                                    var S = null == a.prevCapture ? "" : a.prevCapture[0],
-                                        E = w.match(t, a, S);
-                                    if (E) {
-                                        var x = w.quality ? w.quality(E, a, S) : 0;
-                                        (_ < h || x > p) && ((c = b), (f = w), (d = E), (p = x), (h = _));
+                            var y = m[g];
+                            if (null != y)
+                                for (var v = 0; v < y.length; v++) {
+                                    var b = y[v],
+                                        _ = e[b],
+                                        w = _.order;
+                                    if (w > p) break;
+                                    var E = null == o.prevCapture ? "" : o.prevCapture[0],
+                                        x = _.match(t, o, E);
+                                    if (x) {
+                                        var T = _.quality ? _.quality(x, o, E) : 0;
+                                        (w < p || T > h) && ((c = b), (d = _), (f = x), (h = T), (p = w));
                                     }
                                 }
                         }
-                        if (null == f || null == d)
+                        if (null == d || null == f)
                             throw Error(
                                 "Could not find a matching rule for the below content. The rule with highest `order` should always match content provided to it. Check the definition of `match` for '" +
                                     n[n.length - 1] +
                                     "'. It seems to not match the following source:\n" +
                                     t,
                             );
-                        if (d.index)
+                        if (f.index)
                             throw Error(
                                 "`match` must return a capture starting at index 0 (the current parse index). Did you forget a ^ at the start of the RegExp?",
                             );
-                        var C = f.parse(d, u, a);
+                        var C = d.parse(f, u, o);
                         (Array.isArray(C)
                             ? Array.prototype.push.apply(s, C)
                             : (null == C.type && (C.type = c), s.push(C)),
-                            (a.prevCapture = d),
-                            (t = t.substring(a.prevCapture[0].length)));
+                            (o.prevCapture = f),
+                            (t = t.substring(o.prevCapture[0].length)));
                     }
                     return s;
                 },
                 c = function (e, n) {
                     return (
-                        (r = d(n, t)).inline || r.disableAutoBlockNewlines || (e += "\n\n"),
+                        (r = f(n, t)).inline || r.disableAutoBlockNewlines || (e += "\n\n"),
                         (r.prevCapture = null),
-                        u(f(e), r)
+                        u(d(e), r)
                     );
                 };
             return ((u.rules = e), (c.rules = e), c);
         },
-        h = function (e) {
+        p = function (e) {
             var t = function (t, r) {
                 return r.inline ? e.exec(t) : null;
             };
@@ -118,28 +119,28 @@ e.exports = (function () {
             };
             return ((t.regex = e), t);
         },
-        v = function (e) {
+        g = function (e) {
             var t = function (t, r) {
                 return e.exec(t);
             };
             return ((t.regex = e), t);
         },
-        g = ("function" == typeof Symbol && Symbol.for && Symbol.for("react.transitional.element")) || 60103,
-        y = function (e, t, r) {
-            return { $$typeof: g, type: e, key: null == t ? void 0 : t, ref: null, props: r, _owner: null };
+        y = ("function" == typeof Symbol && Symbol.for && Symbol.for("react.transitional.element")) || 60103,
+        v = function (e, t, r) {
+            return { $$typeof: y, type: e, key: null == t ? void 0 : t, ref: null, props: r, _owner: null };
         },
         b = function (e, t, r, n) {
             n = void 0 === n || n;
             var i = "";
-            for (var o in (r = r || {})) {
-                var a = r[o];
-                Object.prototype.hasOwnProperty.call(r, o) && a && (i += " " + x(o) + '="' + x(a) + '"');
+            for (var a in (r = r || {})) {
+                var o = r[a];
+                Object.prototype.hasOwnProperty.call(r, a) && o && (i += " " + T(a) + '="' + T(o) + '"');
             }
             var s = "<" + e + i + ">";
             return n ? s + t + "</" + e + ">" : s;
         },
-        w = {},
-        _ = function (e) {
+        _ = {},
+        w = function (e) {
             if (null == e) return null;
             try {
                 var t = new URL(e, "https://localhost").protocol;
@@ -150,59 +151,59 @@ e.exports = (function () {
             }
             return e;
         },
-        S = /[<>&"']/g,
-        E = { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#x27;", "/": "&#x2F;", "`": "&#96;" },
-        x = function (e) {
-            return String(e).replace(S, function (e) {
-                return E[e];
+        E = /[<>&"']/g,
+        x = { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#x27;", "/": "&#x2F;", "`": "&#96;" },
+        T = function (e) {
+            return String(e).replace(E, function (e) {
+                return x[e];
             });
         },
         C = /\\([^0-9A-Za-z\s])/g,
-        k = function (e) {
+        P = function (e) {
             return e.replace(C, "$1");
         },
-        T = function (e, t, r) {
+        S = function (e, t, r) {
             var n = r.inline || !1;
             r.inline = !0;
             var i = e(t, r);
             return ((r.inline = n), i);
         },
-        M = function (e, t, r) {
-            return { content: T(t, e[1], r) };
+        k = function (e, t, r) {
+            return { content: S(t, e[1], r) };
         },
-        P = function () {
+        A = function () {
             return {};
         },
-        A = "(?:[*+-]|\\d+\\.)",
-        I = "( *)(" + A + ") +",
-        O = RegExp("^" + I),
-        R = RegExp(I + "[^\\n]*(?:\\n(?!\\1" + A + " )[^\\n]*)*(\n|$)", "gm"),
-        L = /\n{2,}$/,
-        D = /^ (?= *`)|(` *) $/g,
-        F = / *\n+$/,
-        N = RegExp("^( *)(" + A + ") [\\s\\S]+?(?:\n{2,}(?! )(?!\\1" + A + " )\\n*|\\s*\n*$)"),
+        M = "(?:[*+-]|\\d+\\.)",
+        R = "( *)(" + M + ") +",
+        O = RegExp("^" + R),
+        I = RegExp(R + "[^\\n]*(?:\\n(?!\\1" + M + " )[^\\n]*)*(\n|$)", "gm"),
+        D = /\n{2,}$/,
+        L = /^ (?= *`)|(` *) $/g,
+        N = / *\n+$/,
+        F = RegExp("^( *)(" + M + ") [\\s\\S]+?(?:\n{2,}(?! )(?!\\1" + M + " )\\n*|\\s*\n*$)"),
         j = /(?:^|\n)( *)$/,
-        B =
+        V =
             ((e = /^ *\| *| *\| *$/g),
             (t = / *$/),
             (r = /^ *-+: *$/),
             (n = /^ *:-+: *$/),
             (i = /^ *:-+ *$/),
-            (o = function (e) {
+            (a = function (e) {
                 return r.test(e) ? "right" : n.test(e) ? "center" : i.test(e) ? "left" : null;
             }),
-            (a = function (e, r, n, i) {
-                var o = n.inTable;
+            (o = function (e, r, n, i) {
+                var a = n.inTable;
                 n.inTable = !0;
-                var a = r(e.trim(), n);
-                n.inTable = o;
+                var o = r(e.trim(), n);
+                n.inTable = a;
                 var s = [[]];
                 return (
-                    a.forEach(function (e, r) {
+                    o.forEach(function (e, r) {
                         "tableSeparator" === e.type
-                            ? (i && (0 === r || r === a.length - 1)) || s.push([])
+                            ? (i && (0 === r || r === o.length - 1)) || s.push([])
                             : ("text" === e.type &&
-                                  (null == a[r + 1] || "tableSeparator" === a[r + 1].type) &&
+                                  (null == o[r + 1] || "tableSeparator" === o[r + 1].type) &&
                                   (e.content = e.content.replace(t, "")),
                               s[s.length - 1].push(e));
                     }),
@@ -215,27 +216,27 @@ e.exports = (function () {
                         i.inline = !0;
                         var s,
                             l,
-                            u = a(r[1], n, i, t),
-                            c = ((s = r[2]), t && (s = s.replace(e, "")), s.trim().split("|").map(o)),
-                            f =
+                            u = o(r[1], n, i, t),
+                            c = ((s = r[2]), t && (s = s.replace(e, "")), s.trim().split("|").map(a)),
+                            d =
                                 ((l = r[3]),
                                 l
                                     .trim()
                                     .split("\n")
                                     .map(function (e) {
-                                        return a(e, n, i, t);
+                                        return o(e, n, i, t);
                                     }));
-                        return ((i.inline = !1), { type: "table", header: u, align: c, cells: f });
+                        return ((i.inline = !1), { type: "table", header: u, align: c, cells: d });
                     };
                 })(!0),
                 parseNpTable: s(!1),
                 TABLE_REGEX: /^ *(\|.+)\n *\|( *[-:]+[-| :]*)\n((?: *\|.*(?:\n|$))*)\n*/,
                 NPTABLE_REGEX: /^ *(\S.*\|.*)\n *([-:]+ *\|[-| :]*)\n((?:.*\|.*(?:\n|$))*)\n*/,
             }),
-        U = "(?:\\[[^\\]]*\\]|[^\\[\\]]|\\](?=[^\\[]*\\]))*",
-        $ = "\\s*<?((?:\\([^)]*\\)|[^\\s\\\\()]|\\\\.)*?)>?(?:\\s+['\"]([\\s\\S]*?)['\"])?\\s*",
-        V = /mailto:/i,
-        H = function (e, t, r) {
+        B = "(?:\\[[^\\]]*\\]|[^\\[\\]]|\\](?=[^\\[]*\\]))*",
+        U = "\\s*<?((?:\\([^)]*\\)|[^\\s\\\\()]|\\\\.)*?)>?(?:\\s+['\"]([\\s\\S]*?)['\"])?\\s*",
+        $ = /mailto:/i,
+        W = function (e, t, r) {
             var n = (e[2] || e[1]).replace(/\s+/g, " ").toLowerCase();
             if (t._defs && t._defs[n]) {
                 var i = t._defs[n];
@@ -243,39 +244,39 @@ e.exports = (function () {
             }
             return ((t._refs = t._refs || {}), (t._refs[n] = t._refs[n] || []), t._refs[n].push(r), r);
         },
-        K = !1;
+        H = !1;
     try {
-        (RegExp("(?<=a)"), RegExp("(?<!a)"), (K = !1));
+        (RegExp("(?<=a)"), RegExp("(?<!a)"), (H = !1));
     } catch (e) {}
     var z = 0,
-        W = {
+        K = {
             Array: {
                 react: function (e, t, r) {
-                    for (var n = r.key, i = [], o = 0, a = 0; o < e.length; o++, a++) {
-                        r.key = "" + o;
-                        var s = e[o];
+                    for (var n = r.key, i = [], a = 0, o = 0; a < e.length; a++, o++) {
+                        r.key = "" + a;
+                        var s = e[a];
                         if ("text" === s.type)
                             for (
                                 s = { type: "text", content: s.content };
-                                o + 1 < e.length && "text" === e[o + 1].type;
-                                o++
+                                a + 1 < e.length && "text" === e[a + 1].type;
+                                a++
                             )
-                                s.content += e[o + 1].content;
+                                s.content += e[a + 1].content;
                         i.push(t(s, r));
                     }
                     return ((r.key = n), i);
                 },
                 html: function (e, t, r) {
                     for (var n = "", i = 0; i < e.length; i++) {
-                        var o = e[i];
-                        if ("text" === o.type)
+                        var a = e[i];
+                        if ("text" === a.type)
                             for (
-                                o = { type: "text", content: o.content };
+                                a = { type: "text", content: a.content };
                                 i + 1 < e.length && "text" === e[i + 1].type;
                                 i++
                             )
-                                o.content += e[i + 1].content;
-                        n += t(o, r);
+                                a.content += e[i + 1].content;
+                        n += t(a, r);
                     }
                     return n;
                 },
@@ -284,21 +285,21 @@ e.exports = (function () {
                 order: z++,
                 match: m(/^ *(#{1,6})([^\n]+?)#* *(?:\n *)+\n/),
                 parse: function (e, t, r) {
-                    return { level: e[1].length, content: T(t, e[2].trim(), r) };
+                    return { level: e[1].length, content: S(t, e[2].trim(), r) };
                 },
                 react: function (e, t, r) {
-                    return y("h" + e.level, r.key, { children: t(e.content, r) });
+                    return v("h" + e.level, r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("h" + e.level, t(e.content, r));
                 },
             },
-            nptable: { order: z++, match: m(B.NPTABLE_REGEX), parse: B.parseNpTable, react: null, html: null },
+            nptable: { order: z++, match: m(V.NPTABLE_REGEX), parse: V.parseNpTable, react: null, html: null },
             lheading: {
                 order: z++,
                 match: m(/^([^\n]+)\n *(=|-){3,} *(?:\n *)+\n/),
                 parse: function (e, t, r) {
-                    return { type: "heading", level: "=" === e[2] ? 1 : 2, content: T(t, e[1], r) };
+                    return { type: "heading", level: "=" === e[2] ? 1 : 2, content: S(t, e[1], r) };
                 },
                 react: null,
                 html: null,
@@ -306,9 +307,9 @@ e.exports = (function () {
             hr: {
                 order: z++,
                 match: m(/^( *[-*_]){3,} *(?:\n *)+\n/),
-                parse: P,
+                parse: A,
                 react: function (e, t, r) {
-                    return y("hr", r.key, w);
+                    return v("hr", r.key, _);
                 },
                 html: function (e, t, r) {
                     return "<hr>";
@@ -322,11 +323,11 @@ e.exports = (function () {
                 },
                 react: function (e, t, r) {
                     var n = e.lang ? "markdown-code-" + e.lang : void 0;
-                    return y("pre", r.key, { children: y("code", null, { className: n, children: e.content }) });
+                    return v("pre", r.key, { children: v("code", null, { className: n, children: e.content }) });
                 },
                 html: function (e, t, r) {
                     var n = e.lang ? "markdown-code-" + e.lang : void 0,
-                        i = b("code", x(e.content), { class: n });
+                        i = b("code", T(e.content), { class: n });
                     return b("pre", i);
                 },
             },
@@ -346,7 +347,7 @@ e.exports = (function () {
                     return { content: t(e[0].replace(/^ *> ?/gm, ""), r) };
                 },
                 react: function (e, t, r) {
-                    return y("blockquote", r.key, { children: t(e.content, r) });
+                    return v("blockquote", r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("blockquote", t(e.content, r));
@@ -358,41 +359,41 @@ e.exports = (function () {
                     var r = null == t.prevCapture ? "" : t.prevCapture[0],
                         n = j.exec(r),
                         i = t._list || !t.inline;
-                    return n && i ? ((e = n[1] + e), N.exec(e)) : null;
+                    return n && i ? ((e = n[1] + e), F.exec(e)) : null;
                 },
                 parse: function (e, t, r) {
                     var n = e[2],
                         i = n.length > 1,
-                        o = i ? +n : void 0,
-                        a = e[0].replace(L, "\n").match(R),
+                        a = i ? +n : void 0,
+                        o = e[0].replace(D, "\n").match(I),
                         s = !1;
                     return {
                         ordered: i,
-                        start: o,
-                        items: a.map(function (e, n) {
+                        start: a,
+                        items: o.map(function (e, n) {
                             var i,
-                                o = O.exec(e),
-                                l = RegExp("^ {1," + (o ? o[0].length : 0) + "}", "gm"),
+                                a = O.exec(e),
+                                l = RegExp("^ {1," + (a ? a[0].length : 0) + "}", "gm"),
                                 u = e.replace(l, "").replace(O, ""),
-                                c = n === a.length - 1,
-                                f = -1 !== u.indexOf("\n\n") || (c && s);
-                            s = f;
-                            var d = r.inline,
-                                p = r._list;
+                                c = n === o.length - 1,
+                                d = -1 !== u.indexOf("\n\n") || (c && s);
+                            s = d;
+                            var f = r.inline,
+                                h = r._list;
                             ((r._list = !0),
-                                f
-                                    ? ((r.inline = !1), (i = u.replace(F, "\n\n")))
-                                    : ((r.inline = !0), (i = u.replace(F, ""))));
-                            var h = t(i, r);
-                            return ((r.inline = d), (r._list = p), h);
+                                d
+                                    ? ((r.inline = !1), (i = u.replace(N, "\n\n")))
+                                    : ((r.inline = !0), (i = u.replace(N, ""))));
+                            var p = t(i, r);
+                            return ((r.inline = f), (r._list = h), p);
                         }),
                     };
                 },
                 react: function (e, t, r) {
-                    return y(e.ordered ? "ol" : "ul", r.key, {
+                    return v(e.ordered ? "ol" : "ul", r.key, {
                         start: e.start,
                         children: e.items.map(function (e, n) {
-                            return y("li", "" + n, { children: t(e, r) });
+                            return v("li", "" + n, { children: t(e, r) });
                         }),
                     });
                 },
@@ -411,16 +412,16 @@ e.exports = (function () {
                 parse: function (e, t, r) {
                     var n = e[1].replace(/\s+/g, " ").toLowerCase(),
                         i = e[2],
-                        o = e[3];
+                        a = e[3];
                     return (
                         r._refs &&
                             r._refs[n] &&
                             r._refs[n].forEach(function (e) {
-                                ((e.target = i), (e.title = o));
+                                ((e.target = i), (e.title = a));
                             }),
                         (r._defs = r._defs || {}),
-                        (r._defs[n] = { target: i, title: o }),
-                        { def: n, target: i, title: o }
+                        (r._defs[n] = { target: i, title: a }),
+                        { def: n, target: i, title: a }
                     );
                 },
                 react: function () {
@@ -432,26 +433,26 @@ e.exports = (function () {
             },
             table: {
                 order: z++,
-                match: m(B.TABLE_REGEX),
-                parse: B.parseTable,
+                match: m(V.TABLE_REGEX),
+                parse: V.parseTable,
                 react: function (e, t, r) {
                     var n = function (t) {
                             return null == e.align[t] ? {} : { textAlign: e.align[t] };
                         },
                         i = e.header.map(function (e, i) {
-                            return y("th", "" + i, { style: n(i), scope: "col", children: t(e, r) });
+                            return v("th", "" + i, { style: n(i), scope: "col", children: t(e, r) });
                         }),
-                        o = e.cells.map(function (e, i) {
-                            return y("tr", "" + i, {
+                        a = e.cells.map(function (e, i) {
+                            return v("tr", "" + i, {
                                 children: e.map(function (e, i) {
-                                    return y("td", "" + i, { style: n(i), children: t(e, r) });
+                                    return v("td", "" + i, { style: n(i), children: t(e, r) });
                                 }),
                             });
                         });
-                    return y("table", r.key, {
+                    return v("table", r.key, {
                         children: [
-                            y("thead", "thead", { children: y("tr", null, { children: i }) }),
-                            y("tbody", "tbody", { children: o }),
+                            v("thead", "thead", { children: v("tr", null, { children: i }) }),
+                            v("tbody", "tbody", { children: a }),
                         ],
                     });
                 },
@@ -464,7 +465,7 @@ e.exports = (function () {
                                 return b("th", t(e, r), { style: n(i), scope: "col" });
                             })
                             .join(""),
-                        o = e.cells
+                        a = e.cells
                             .map(function (e) {
                                 var i = e
                                     .map(function (e, i) {
@@ -474,16 +475,16 @@ e.exports = (function () {
                                 return b("tr", i);
                             })
                             .join(""),
-                        a = b("thead", b("tr", i)),
-                        s = b("tbody", o);
-                    return b("table", a + s);
+                        o = b("thead", b("tr", i)),
+                        s = b("tbody", a);
+                    return b("table", o + s);
                 },
             },
             newline: {
                 order: z++,
                 requiredFirstCharacters: ["\n"],
                 match: m(/^(?:\n *)*\n/),
-                parse: P,
+                parse: A,
                 react: function (e, t, r) {
                     return "\n";
                 },
@@ -494,9 +495,9 @@ e.exports = (function () {
             paragraph: {
                 order: z++,
                 match: m(/^((?:[^\n]|\n(?! *\n))+)(?:\n *)+\n/),
-                parse: M,
+                parse: k,
                 react: function (e, t, r) {
-                    return y("div", r.key, { className: "paragraph", children: t(e.content, r) });
+                    return v("div", r.key, { className: "paragraph", children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("div", t(e.content, r), { class: "paragraph" });
@@ -505,7 +506,7 @@ e.exports = (function () {
             escape: {
                 order: z++,
                 requiredFirstCharacters: ["\\"],
-                match: h(/^\\([^0-9A-Za-z\s])/),
+                match: p(/^\\([^0-9A-Za-z\s])/),
                 parse: function (e, t, r) {
                     return { type: "text", content: e[1] };
                 },
@@ -530,7 +531,7 @@ e.exports = (function () {
             autolink: {
                 order: z++,
                 requiredFirstCharacters: ["<"],
-                match: h(/^<([^: >]+:\/[^ >]+)>/),
+                match: p(/^<([^: >]+:\/[^ >]+)>/),
                 parse: function (e, t, r) {
                     return { type: "link", content: [{ type: "text", content: e[1] }], target: e[1] };
                 },
@@ -539,12 +540,12 @@ e.exports = (function () {
             },
             mailto: {
                 order: z++,
-                match: h(/^<([^ >]+@[^ >]+)>/),
+                match: p(/^<([^ >]+@[^ >]+)>/),
                 parse: function (e, t, r) {
                     var n = e[1],
                         i = e[1];
                     return (
-                        V.test(i) || (i = "mailto:" + i),
+                        $.test(i) || (i = "mailto:" + i),
                         { type: "link", content: [{ type: "text", content: n }], target: i }
                     );
                 },
@@ -554,7 +555,7 @@ e.exports = (function () {
             url: {
                 order: z++,
                 requiredFirstCharacters: ["h"],
-                match: h(/^(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/),
+                match: p(/^(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/),
                 parse: function (e, t, r) {
                     return { type: "link", content: [{ type: "text", content: e[1] }], target: e[1], title: void 0 };
                 },
@@ -564,54 +565,54 @@ e.exports = (function () {
             link: {
                 order: z++,
                 requiredFirstCharacters: ["["],
-                match: h(RegExp("^\\[(" + U + ")\\]\\(" + $ + "\\)")),
+                match: p(RegExp("^\\[(" + B + ")\\]\\(" + U + "\\)")),
                 parse: function (e, t, r) {
-                    return { content: t(e[1], r), target: k(e[2]), title: e[3] };
+                    return { content: t(e[1], r), target: P(e[2]), title: e[3] };
                 },
                 react: function (e, t, r) {
-                    return y("a", r.key, { href: _(e.target), title: e.title, children: t(e.content, r) });
+                    return v("a", r.key, { href: w(e.target), title: e.title, children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
-                    var n = { href: _(e.target), title: e.title };
+                    var n = { href: w(e.target), title: e.title };
                     return b("a", t(e.content, r), n);
                 },
             },
             image: {
                 order: z++,
-                match: h(RegExp("^!\\[(" + U + ")\\]\\(" + $ + "\\)")),
+                match: p(RegExp("^!\\[(" + B + ")\\]\\(" + U + "\\)")),
                 parse: function (e, t, r) {
-                    return { alt: e[1], target: k(e[2]), title: e[3] };
+                    return { alt: e[1], target: P(e[2]), title: e[3] };
                 },
                 react: function (e, t, r) {
-                    return y("img", r.key, { src: _(e.target), alt: e.alt, title: e.title });
+                    return v("img", r.key, { src: w(e.target), alt: e.alt, title: e.title });
                 },
                 html: function (e, t, r) {
-                    return b("img", "", { src: _(e.target), alt: e.alt, title: e.title }, !1);
+                    return b("img", "", { src: w(e.target), alt: e.alt, title: e.title }, !1);
                 },
             },
             reflink: {
                 order: z++,
-                match: h(RegExp("^\\[(" + U + ")\\]\\s*\\[([^\\]]*)\\]")),
+                match: p(RegExp("^\\[(" + B + ")\\]\\s*\\[([^\\]]*)\\]")),
                 parse: function (e, t, r) {
-                    return H(e, r, { type: "link", content: t(e[1], r) });
+                    return W(e, r, { type: "link", content: t(e[1], r) });
                 },
                 react: null,
                 html: null,
             },
             refimage: {
                 order: z++,
-                match: h(RegExp("^!\\[(" + U + ")\\]\\s*\\[([^\\]]*)\\]")),
+                match: p(RegExp("^!\\[(" + B + ")\\]\\s*\\[([^\\]]*)\\]")),
                 parse: function (e, t, r) {
-                    return H(e, r, { type: "image", alt: e[1] });
+                    return W(e, r, { type: "image", alt: e[1] });
                 },
                 react: null,
                 html: null,
             },
             em: {
                 order: z,
-                match: h(
+                match: p(
                     RegExp(
-                        (K
+                        (H
                             ? "^\\b_((?:_[_(]|\\\\[\\s\\S]|(?<!_)\\B_\\B|[^\\\\_])+?)_(?![(])\\b"
                             : "^\\b_((?:__|\\\\[\\s\\S]|[^\\\\_])+?)_\\b") +
                             "|^\\*(?=\\S)((?:\\*\\*|\\\\[\\s\\S]|\\s+(?:\\\\[\\s\\S]|[^\\s\\*\\\\]|\\*\\*)|[^\\s\\*\\\\])+?)\\*(?!\\*)",
@@ -624,7 +625,7 @@ e.exports = (function () {
                     return { content: t(e[2] || e[1], r) };
                 },
                 react: function (e, t, r) {
-                    return y("em", r.key, { children: t(e.content, r) });
+                    return v("em", r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("em", t(e.content, r));
@@ -633,13 +634,13 @@ e.exports = (function () {
             strong: {
                 order: z,
                 requiredFirstCharacters: ["*"],
-                match: h(/^\*\*((?:\\[\s\S]|[^\\])+?)\*\*(?!\*)/),
+                match: p(/^\*\*((?:\\[\s\S]|[^\\])+?)\*\*(?!\*)/),
                 quality: function (e) {
                     return e[0].length + 0.1;
                 },
-                parse: M,
+                parse: k,
                 react: function (e, t, r) {
-                    return y("strong", r.key, { children: t(e.content, r) });
+                    return v("strong", r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("strong", t(e.content, r));
@@ -648,13 +649,13 @@ e.exports = (function () {
             u: {
                 order: z++,
                 requiredFirstCharacters: ["_"],
-                match: h(/^__((?:\\[\s\S]|[^\\])+?)__(?!_)/),
+                match: p(/^__((?:\\[\s\S]|[^\\])+?)__(?!_)/),
                 quality: function (e) {
                     return e[0].length;
                 },
-                parse: M,
+                parse: k,
                 react: function (e, t, r) {
-                    return y("u", r.key, { children: t(e.content, r) });
+                    return v("u", r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("u", t(e.content, r));
@@ -663,10 +664,10 @@ e.exports = (function () {
             del: {
                 order: z++,
                 requiredFirstCharacters: ["~"],
-                match: h(/^~~(?=\S)((?:\\[\s\S]|~(?!~)|[^\s~]|\s(?!~~))+?)~~/),
-                parse: M,
+                match: p(/^~~(?=\S)((?:\\[\s\S]|~(?!~)|[^\s~]|\s(?!~~))+?)~~/),
+                parse: k,
                 react: function (e, t, r) {
-                    return y("del", r.key, { children: t(e.content, r) });
+                    return v("del", r.key, { children: t(e.content, r) });
                 },
                 html: function (e, t, r) {
                     return b("del", t(e.content, r));
@@ -675,24 +676,24 @@ e.exports = (function () {
             inlineCode: {
                 order: z++,
                 requiredFirstCharacters: ["`"],
-                match: h(/^(`+)([\s\S]*?[^`])\1(?!`)/),
+                match: p(/^(`+)([\s\S]*?[^`])\1(?!`)/),
                 parse: function (e, t, r) {
-                    return { content: e[2].replace(D, "$1") };
+                    return { content: e[2].replace(L, "$1") };
                 },
                 react: function (e, t, r) {
-                    return y("code", r.key, { children: e.content });
+                    return v("code", r.key, { children: e.content });
                 },
                 html: function (e, t, r) {
-                    return b("code", x(e.content));
+                    return b("code", T(e.content));
                 },
             },
             br: {
                 order: z++,
                 requiredFirstCharacters: [" "],
-                match: v(/^ {2,}\n/),
-                parse: P,
+                match: g(/^ {2,}\n/),
+                parse: A,
                 react: function (e, t, r) {
-                    return y("br", r.key, w);
+                    return v("br", r.key, _);
                 },
                 html: function (e, t, r) {
                     return "<br>";
@@ -700,7 +701,7 @@ e.exports = (function () {
             },
             text: {
                 order: z++,
-                match: v(/^[\s\S]+?(?=[^0-9A-Za-z\s\u00c0-\uffff]|\n\n| {2,}\n|\w+:\S|$)/),
+                match: g(/^[\s\S]+?(?=[^0-9A-Za-z\s\u00c0-\uffff]|\n\n| {2,}\n|\w+:\S|$)/),
                 parse: function (e, t, r) {
                     return { content: e[0] };
                 },
@@ -708,7 +709,7 @@ e.exports = (function () {
                     return e.content;
                 },
                 html: function (e, t, r) {
-                    return x(e.content);
+                    return T(e.content);
                 },
             },
         },
@@ -718,41 +719,41 @@ e.exports = (function () {
                     "simple-markdown: outputFor: `property` must be defined. if you just upgraded, you probably need to replace `outputFor` with `reactFor`",
                 );
             var n,
-                i = (e.Array || W.Array)[t];
+                i = (e.Array || K.Array)[t];
             if (!i)
                 throw Error(
                     "simple-markdown: outputFor: to join nodes of type `" +
                         t +
                         "` you must provide an `Array:` joiner rule with that type, Please see the docs for details on specifying an Array rule.",
                 );
-            var o = function (r, a) {
-                return ((n = a = a || n), Array.isArray(r)) ? i(r, o, a) : e[r.type][t](r, o, a);
+            var a = function (r, o) {
+                return ((n = o = o || n), Array.isArray(r)) ? i(r, a, o) : e[r.type][t](r, a, o);
             };
             return function (e, t) {
-                return o(e, (n = d(t, r)));
+                return a(e, (n = f(t, r)));
             };
         },
-        q = p(W),
-        Y = function (e, t) {
-            return (((t = t || {}).inline = !1), q(e, t));
+        Y = h(K),
+        q = function (e, t) {
+            return (((t = t || {}).inline = !1), Y(e, t));
         },
         X = function (e, t) {
-            var r = L.test(e);
-            return (((t = t || {}).inline = !r), q(e, t));
+            var r = D.test(e);
+            return (((t = t || {}).inline = !r), Y(e, t));
         },
-        J = G(W, "react"),
-        Z = G(W, "html"),
+        J = G(K, "react"),
+        Z = G(K, "html"),
         Q = function (e, t) {
-            return J(Y(e, t), t);
+            return J(q(e, t), t);
         };
     return {
-        defaultRules: W,
-        parserFor: p,
+        defaultRules: K,
+        parserFor: h,
         outputFor: G,
-        inlineRegex: h,
+        inlineRegex: p,
         blockRegex: m,
-        anyScopeRegex: v,
-        parseInline: T,
+        anyScopeRegex: g,
+        parseInline: S,
         parseBlock: function (e, t, r) {
             var n = r.inline || !1;
             r.inline = !1;
@@ -761,27 +762,27 @@ e.exports = (function () {
         },
         markdownToReact: Q,
         markdownToHtml: function (e, t) {
-            return Z(Y(e, t), t);
+            return Z(q(e, t), t);
         },
         ReactMarkdown: function (e) {
             var t = {};
             for (var r in e) "source" !== r && Object.prototype.hasOwnProperty.call(e, r) && (t[r] = e[r]);
-            return ((t.children = Q(e.source)), y("div", null, t));
+            return ((t.children = Q(e.source)), v("div", null, t));
         },
-        defaultBlockParse: Y,
+        defaultBlockParse: q,
         defaultInlineParse: function (e, t) {
-            return (((t = t || {}).inline = !0), q(e, t));
+            return (((t = t || {}).inline = !0), Y(e, t));
         },
         defaultImplicitParse: X,
         defaultReactOutput: J,
         defaultHtmlOutput: Z,
-        preprocess: f,
-        sanitizeText: x,
-        sanitizeUrl: _,
-        unescapeUrl: k,
+        preprocess: d,
+        sanitizeText: T,
+        sanitizeUrl: w,
+        unescapeUrl: P,
         htmlTag: b,
-        reactElement: y,
-        defaultRawParse: q,
+        reactElement: v,
+        defaultRawParse: Y,
         ruleOutput: function (e, t) {
             return (
                 !t &&
@@ -795,14 +796,14 @@ e.exports = (function () {
         reactFor: function (e) {
             var t = function (r, n) {
                 if (((n = n || {}), !Array.isArray(r))) return e(r, t, n);
-                for (var i = n.key, o = [], a = null, s = 0; s < r.length; s++) {
+                for (var i = n.key, a = [], o = null, s = 0; s < r.length; s++) {
                     n.key = "" + s;
                     var l = t(r[s], n);
-                    "string" == typeof l && "string" == typeof a
-                        ? ((a += l), (o[o.length - 1] = a))
-                        : (o.push(l), (a = l));
+                    "string" == typeof l && "string" == typeof o
+                        ? ((o += l), (a[a.length - 1] = o))
+                        : (a.push(l), (o = l));
                 }
-                return ((n.key = i), o);
+                return ((n.key = i), a);
             };
             return t;
         },

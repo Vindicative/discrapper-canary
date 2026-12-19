@@ -1,10 +1,10 @@
-n.d(t, { iB: () => E, Y0: () => S, A: () => g });
+n.d(t, { iB: () => g, Y0: () => E, A: () => S });
 var l = n(582128),
     i = n(164636),
-    r = n(682689),
-    a = n(166403),
-    s = n(459357),
-    o = n(813873),
+    r = n(712868),
+    a = n(682689),
+    s = n(166403),
+    o = n(459357),
     u = n(176095),
     c = n(11939),
     d = n(652215);
@@ -32,6 +32,7 @@ class p {
     giftCardsEnabled;
     hasInitialPaymentSourceSeed;
     hasAddedPaymentSourceThisSession;
+    isOneButtonOneCheckoutOrder;
     constructor({
         checkoutPaymentSources: e,
         dropdownPaymentSources: t,
@@ -43,6 +44,7 @@ class p {
         giftCardsEnabled: s,
         hasInitialPaymentSourceSeed: o,
         hasAddedPaymentSourceThisSession: u,
+        isOneButtonOneCheckoutOrder: c,
     }) {
         ((this.checkoutPaymentSources = e),
             (this.isReady = i),
@@ -53,7 +55,8 @@ class p {
             (this.giftCardWallet = l),
             (this.giftCardsEnabled = s),
             (this.hasInitialPaymentSourceSeed = o),
-            (this.hasAddedPaymentSourceThisSession = u));
+            (this.hasAddedPaymentSourceThisSession = u),
+            (this.isOneButtonOneCheckoutOrder = c));
     }
     get hasPaymentSourcesFromCheckoutStore() {
         return this.isReady && this.checkoutPaymentSources.length > 0;
@@ -81,6 +84,8 @@ class p {
     }
     checkAndResolveInitialPaymentSourceId(e) {
         let { hasCheckedInitialPaymentSourceRef: t } = e;
+        if (!0 === this.isOneButtonOneCheckoutOrder)
+            return ((t.current = !0), { shouldSet: !1, initialPaymentSourceId: null });
         if (!this.shouldSetInitialPaymentSourceId({ hasCheckedInitialPaymentSourceRef: t }))
             return { shouldSet: !1, initialPaymentSourceId: null };
         t.current = !0;
@@ -104,6 +109,7 @@ class p {
     shouldSelfCorrectPaymentSourceId(e) {
         let { hasCheckedInitialPaymentSourceRef: t } = e;
         return (
+            !0 !== this.isOneButtonOneCheckoutOrder &&
             !!this.hasPaymentSourcesFromCheckoutStore &&
             null != this.selectedPaymentSourceId &&
             !!t.current &&
@@ -118,17 +124,17 @@ class p {
             : { shouldSet: !1, correctedPaymentSourceId: null };
     }
 }
-var h = n(792996),
-    C = n(140624);
-function f(e) {
+var h = n(146587),
+    f = n(577370);
+function C(e) {
     let { giftCardsEnabled: t } = e,
         {
             walletId: n,
             invoiceSubtotalAmount: l,
-            invoiceTotalAmount: a,
+            invoiceTotalAmount: r,
             isWalletCoverageLoading: s,
             walletLegBalance: o,
-        } = (0, r.t4)((e) => ({
+        } = (0, a.t4)((e) => ({
             walletId: e.getGiftCardWallet()?.id,
             invoiceSubtotalAmount: e.getWalletCoverageSubtotal(),
             invoiceTotalAmount: e.getWalletCoverageTotal(),
@@ -140,7 +146,7 @@ function f(e) {
     return t && null != d
         ? {
               walletCoversSubtotal: null != l && d >= l,
-              walletCoversTotal: null != a && d >= a,
+              walletCoversTotal: null != r && d >= r,
               walletId: n,
               isWalletBalanceLoaded: null != l && !s,
               isWalletCoverageLoading: s,
@@ -155,31 +161,31 @@ function f(e) {
               walletBalanceAmount: null,
           };
 }
-function E(e) {
+function g(e) {
     let { paymentSourceId: t, location: n } = e,
-        { enabled: l } = (0, s.c)({ location: n }),
-        { walletCoversTotal: i, walletId: r, isWalletBalanceLoaded: a } = f({ giftCardsEnabled: l });
+        { enabled: l } = (0, o.c)({ location: n }),
+        { walletCoversTotal: i, walletId: r, isWalletBalanceLoaded: a } = C({ giftCardsEnabled: l });
     return a && null != t && t === r && !i;
 }
-function S(e) {
+function E(e) {
     let t,
         n,
-        { paymentSourceId: i, setPaymentSourceId: a, location: u, isReady: d = !0, subscriptionPaymentSourceId: E } = e,
-        { enabled: S } = (0, s.c)({ location: u }),
-        { enabled: g } = (0, o.U)({ location: u }),
+        { paymentSourceId: i, setPaymentSourceId: s, location: u, isReady: d = !0, subscriptionPaymentSourceId: g } = e,
+        { enabled: E } = (0, o.c)({ location: u }),
+        S = (0, r.Y)(),
         {
             pendingPaymentSourceId: I,
             hasInitialPaymentSourceSeed: y,
             hasAddedPaymentSourceThisSession: A,
-            applyWalletBalance: P,
-            previewApplyWalletBalance: v,
+            applyWalletBalance: v,
+            previewApplyWalletBalance: P,
             setApplyWalletBalance: x,
             setCheckoutCurrency: _,
             checkoutPaymentSources: T,
             dropdownPaymentSources: b,
             storeGiftCardWallet: N,
             isSplitPaymentMode: j,
-        } = (0, r.t4)((e) => ({
+        } = (0, a.t4)((e) => ({
             pendingPaymentSourceId: e.pendingPaymentSourceId,
             hasInitialPaymentSourceSeed: null != e.getSharedCheckoutParams().initialPaymentSourceId,
             hasAddedPaymentSourceThisSession: e.hasAddedPaymentSourceThisSession,
@@ -190,32 +196,33 @@ function S(e) {
             checkoutPaymentSources: e.get("checkoutPaymentSources"),
             dropdownPaymentSources: e.getDropdownPaymentSources(),
             storeGiftCardWallet: e.getGiftCardWallet(),
-            isSplitPaymentMode: e.getIsSplitPaymentMode({ splitPaymentsEnabled: g, giftCardsEnabled: S }),
+            isSplitPaymentMode: e.getIsSplitPaymentMode({ giftCardsEnabled: E }),
         })),
-        R = S ? N : null,
+        R = E ? N : null,
         O = j ? null : R,
         [M, L] = l.useState(null),
         k = null != R && i === R.id,
         w = l.useMemo(
             () =>
-                null != M ? M : m({ giftCardWallet: null, dropdownPaymentSources: b, subscriptionPaymentSourceId: E }),
-            [b, E, M],
+                null != M ? M : m({ giftCardWallet: null, dropdownPaymentSources: b, subscriptionPaymentSourceId: g }),
+            [b, g, M],
         ),
         D = l.useMemo(() => (k ? w : (i ?? null)), [w, k, i]),
         U = l.useMemo(
             () => ({
                 checkoutPaymentSources: T,
                 dropdownPaymentSources: b,
-                subscriptionPaymentSourceId: E,
+                subscriptionPaymentSourceId: g,
                 giftCardWallet: O,
                 isReady: d,
                 pendingPaymentSourceId: I,
                 paymentSourceId: i,
-                giftCardsEnabled: S,
+                giftCardsEnabled: E,
                 hasInitialPaymentSourceSeed: y,
                 hasAddedPaymentSourceThisSession: A,
+                isOneButtonOneCheckoutOrder: S,
             }),
-            [T, b, E, O, d, I, i, S, y, A],
+            [T, b, g, O, d, I, i, E, y, A, S],
         );
     ((t = l.useRef(!1)),
         (n = l.useMemo(() => new p(U), [U])),
@@ -223,19 +230,19 @@ function S(e) {
             let { shouldSet: e, initialPaymentSourceId: l } = n.checkAndResolveInitialPaymentSourceId({
                 hasCheckedInitialPaymentSourceRef: t,
             });
-            e && a(l);
-        }, [n, a]),
+            e && s(l);
+        }, [n, s]),
         l.useEffect(() => {
             let { shouldSet: e, correctedPaymentSourceId: l } = n.resolveSelfCorrectPaymentSourceId({
                 hasCheckedInitialPaymentSourceRef: t,
             });
-            e && a(l);
-        }, [n, a]));
+            e && s(l);
+        }, [n, s]));
     let G = l.useCallback(
             (e) => {
-                a(null != e ? e.id : null);
+                s(null != e ? e.id : null);
             },
-            [a],
+            [s],
         ),
         { giftCardCurrency: F } = (0, c.h)(),
         B = l.useCallback(() => {
@@ -244,12 +251,12 @@ function S(e) {
         H = l.useCallback(
             (e) => {
                 if (e && null != R) {
-                    (i !== R.id && L(i ?? null), B(), a(R.id));
+                    (i !== R.id && L(i ?? null), B(), s(R.id));
                     return;
                 }
-                a(w);
+                s(w);
             },
-            [a, R, i, w, B],
+            [s, R, i, w, B],
         ),
         W = l.useCallback(
             (e) => {
@@ -263,24 +270,24 @@ function S(e) {
             isWalletBalanceLoaded: K,
             isWalletCoverageLoading: Z,
             walletBalanceAmount: q,
-        } = f({ giftCardsEnabled: S }),
+        } = C({ giftCardsEnabled: E }),
         z = null != q && q > 0,
         $ = null != q && q <= 0,
-        Q = (P ?? v) === !0,
-        J = null != E && null != R && E === R.id,
-        X = (0, r.t4)((e) => e.getWalletSettlesCheckoutAlone({ isSplitPaymentMode: j, walletCoversTotal: Y }));
+        Q = (v ?? P) === !0,
+        J = null != g && null != R && g === R.id,
+        X = (0, a.t4)((e) => e.getWalletSettlesCheckoutAlone({ isSplitPaymentMode: j, walletCoversTotal: Y }));
     (l.useEffect(() => {
-        if (j && null != R) {
+        if (!S && j && null != R) {
             if (X) {
-                null == i && a(R.id);
+                null == i && s(R.id);
                 return;
             }
-            k && a(w);
+            k && s(w);
         }
-    }, [j, R, X, k, i, w, a]),
+    }, [S, j, R, X, k, i, w, s]),
         l.useEffect(() => {
-            !J && K && !V && k && a(w);
-        }, [J, K, V, k, a, w]));
+            S || J || (K && !V && k && s(w));
+        }, [S, J, K, V, k, s, w]));
     let ee = l.useMemo(
         () =>
             null == R
@@ -300,12 +307,12 @@ function S(e) {
                         onChange: H,
                         loading: Z,
                         disabled: !Z && !V,
-                        disabledTooltip: Z || V ? void 0 : h.intl.string(C.default.ccWIdu),
+                        disabledTooltip: Z || V ? void 0 : h.intl.string(f.default.ccWIdu),
                     },
         [R, j, Q, W, k, H, V, Z, $, z],
     );
     return {
-        giftCardsEnabled: S,
+        giftCardsEnabled: E,
         dropdownPaymentSources: b,
         dropdownPaymentSourceId: D,
         giftCardWallet: R,
@@ -319,18 +326,19 @@ function S(e) {
         isWalletBalanceLoaded: K,
         isWalletCoverageLoading: Z,
         isSplitPaymentMode: j,
+        isOneButtonOneCheckoutOrder: S,
     };
 }
-function g(e) {
+function S(e) {
     let { location: t, message: n } = e,
-        o = (0, i.bG)([a.A], () => {
-            let e = a.A.getPremiumTypeSubscription();
+        r = (0, i.bG)([s.A], () => {
+            let e = s.A.getPremiumTypeSubscription();
             return null != e ? e.paymentSourceId : null;
         }),
-        u = (0, r.t4)((e) => e.getGiftCardWallet()?.id),
-        { enabled: c } = (0, s.c)({ location: t }),
-        d = c && null != o && null != u && o === u,
-        { walletCoversTotal: m, isWalletBalanceLoaded: p } = f({ giftCardsEnabled: c });
+        u = (0, a.t4)((e) => e.getGiftCardWallet()?.id),
+        { enabled: c } = (0, o.c)({ location: t }),
+        d = c && null != r && null != u && r === u,
+        { walletCoversTotal: m, isWalletBalanceLoaded: p } = C({ giftCardsEnabled: c });
     return l.useMemo(() => {
         if (d && p && !m) return { type: "warning", key: "wallet-insufficient-balance", message: n, role: "status" };
     }, [d, p, m, n]);

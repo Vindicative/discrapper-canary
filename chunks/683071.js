@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(646514),
     o = n(84571),
     d = n(765178),
-    c = n(821609),
-    u = n(815021),
+    u = n(43990),
+    c = n(815021),
     _ = n(140735),
     E = n(628284),
-    A = n(695366),
-    f = n(885574),
+    f = n(695366),
+    A = n(885574),
     h = n(738188),
     I = n(116711),
     p = n(331322),
@@ -38,9 +38,9 @@ n.d(
     {},
     {
         w: function (e) {
-            let { type: t, title: n, message: a, messageList: p, onDismiss: O, action: R, role: L, hidden: y } = e,
-                { i18n: D } = (0, I.G9)(),
-                b = r.useId(),
+            let { type: t, title: n, message: a, messageList: p, onDismiss: O, action: R, role: y, hidden: L } = e,
+                { i18n: b } = (0, I.G9)(),
+                D = r.useId(),
                 v = r.useId(),
                 P = (function (e) {
                     let t = { size: "xs", "aria-hidden": !0 };
@@ -48,9 +48,9 @@ n.d(
                         case "success":
                             return (0, i.jsx)(E.CircleCheckIcon, { color: l.A.colors.ICON_FEEDBACK_POSITIVE, ...t });
                         case "critical":
-                            return (0, i.jsx)(A.CircleErrorIcon, { color: l.A.colors.ICON_FEEDBACK_CRITICAL, ...t });
+                            return (0, i.jsx)(f.CircleErrorIcon, { color: l.A.colors.ICON_FEEDBACK_CRITICAL, ...t });
                         case "info":
-                            return (0, i.jsx)(f.CircleInformationIcon, { color: l.A.colors.ICON_FEEDBACK_INFO, ...t });
+                            return (0, i.jsx)(A.CircleInformationIcon, { color: l.A.colors.ICON_FEEDBACK_INFO, ...t });
                         default:
                             return (0, i.jsx)(h.WarningIcon, { color: l.A.colors.ICON_FEEDBACK_WARNING, ...t });
                     }
@@ -66,34 +66,34 @@ n.d(
                         case "success":
                             return t.FEEDBACK_POSITIVE_ICON_A11Y_LABEL;
                     }
-                })(t, D),
+                })(t, b),
                 U = [M, (0, o.O)(n), (0, o.O)(a), ...(p ?? []).map(o.O)].filter(Boolean).join(", ");
             return (
                 r.useEffect(() => {
-                    "status" !== L || y || d.O.announce(U, "polite");
-                }, [L, y, U]),
+                    "status" !== y || L || d.O.announce(U, "polite");
+                }, [y, L, U]),
                 (0, i.jsx)(S, {
-                    hidden: y,
+                    hidden: L,
                     children: (0, i.jsxs)("div", {
-                        role: "alert" === L ? "alert" : void 0,
+                        role: "alert" === y ? "alert" : void 0,
                         className: s()(g.container, g[t]),
                         children: [
                             (0, i.jsxs)("div", {
-                                className: g.iconAndTextContainer,
+                                className: s()(g.contentsContainer, { [g.horizontal]: null == O }),
                                 children: [
-                                    (0, i.jsx)(m.E, {
-                                        variant: null != n ? N : C,
-                                        color: "none",
-                                        className: g.iconContainer,
-                                        children: P,
-                                    }),
                                     (0, i.jsxs)("div", {
-                                        className: s()(g.contentsContainer, { [g.vertical]: null != O }),
+                                        className: g.iconAndTextContainer,
                                         children: [
+                                            (0, i.jsx)(m.E, {
+                                                variant: null != n ? N : C,
+                                                color: "none",
+                                                className: g.iconContainer,
+                                                children: P,
+                                            }),
                                             (0, i.jsxs)("div", {
                                                 className: g.copyContainer,
                                                 children: [
-                                                    (0, i.jsxs)(_.A, { id: b, children: [M, ":"] }),
+                                                    (0, i.jsxs)(_.A, { id: D, children: [M, ":"] }),
                                                     null == n
                                                         ? null
                                                         : (0, i.jsx)(m.E, {
@@ -110,17 +110,20 @@ n.d(
                                                     }),
                                                 ],
                                             }),
-                                            null == R
-                                                ? null
-                                                : (0, i.jsx)(c.$, {
-                                                      variant: "secondary",
-                                                      size: "sm",
-                                                      text: R.text,
-                                                      onClick: R.onClick,
-                                                      loading: R.loading,
-                                                  }),
                                         ],
                                     }),
+                                    null == R
+                                        ? null
+                                        : (0, i.jsx)("div", {
+                                              className: g.actionContainer,
+                                              children: (0, i.jsx)(u.$, {
+                                                  variant: "secondary",
+                                                  size: "sm",
+                                                  text: R.text,
+                                                  onClick: R.onClick,
+                                                  loading: R.loading,
+                                              }),
+                                          }),
                                 ],
                             }),
                             null != O
@@ -128,9 +131,9 @@ n.d(
                                       variant: null != n ? N : C,
                                       color: "none",
                                       className: g.iconContainer,
-                                      children: (0, i.jsx)(u.J, {
-                                          "aria-label": D.DISMISS_BUTTON_LABEL,
-                                          "aria-describedby": `${b} ${v}`,
+                                      children: (0, i.jsx)(c.J, {
+                                          "aria-label": b.DISMISS_BUTTON_LABEL,
+                                          "aria-describedby": `${D} ${v}`,
                                           size: "sm",
                                           onClick: O,
                                       }),

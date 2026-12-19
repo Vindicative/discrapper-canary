@@ -1,114 +1,103 @@
-n.d(e, { o1: () => E, bV: () => h, FY: () => x, O9: () => p, bf: () => A, PA: () => b });
-var l = n(855986),
-    r = n(780964),
-    a = n(766075),
-    i = n(287809),
-    u = n(166403),
-    s = n(448645),
+n.d(t, { o1: () => p, bV: () => f, FY: () => h, PA: () => E });
+var r = n(855986),
+    i = n(780964),
+    l = n(766075),
+    a = n(287809),
+    s = n(166403),
     o = n(427262),
-    f = n(593032),
-    c = n(682901),
-    d = n(88001),
-    m = n(107198),
-    P = n(792996),
-    g = n(97352),
-    I = n(580630);
-function h(t, e) {
-    let { withIntervals: n } = e ?? {};
-    if (null == t || !t.hasAnyPremiumGroup) return null;
-    let l = t.planIdFromItems;
-    if (null == l) return null;
-    let r = g.A.get(l);
+    c = n(593032),
+    u = n(682901),
+    m = n(88001),
+    d = n(63240),
+    g = n(146587),
+    I = n(97352),
+    x = n(927578),
+    T = n(580630);
+function f(e, t) {
+    let { withIntervals: n } = t ?? {};
+    if (null == e || !e.hasAnyPremiumGroup) return null;
+    let r = e.planIdFromItems;
     if (null == r) return null;
-    let a = (0, s.y8)(l),
-        i = (0, I.$g)(a.amount, a.currency);
-    if (!n) return i;
+    let i = I.A.get(r);
+    if (null == i) return null;
+    let l = (0, x.y8)(r),
+        a = (0, T.$g)(l.amount, l.currency);
+    if (!n) return a;
     {
-        let { interval: t, intervalCount: e } = r;
-        return (0, I.CE)(i, t, e);
+        let { interval: e, intervalCount: t } = i;
+        return (0, T.CE)(a, e, t);
     }
 }
-function E(t) {
-    let e,
+function p(e) {
+    let t,
         n,
-        { sender: l, channel: u, isSender: s, inviteState: f } = t,
-        c = (0, d.DP)();
-    if (s) {
-        let t = (function (t, e) {
-            if (null == e) return null;
-            let n = e.recipients?.find((e) => e !== t.id),
-                l = i.default.getUser(n);
-            return null == l ? null : (0, o.$3)(l);
-        })(l, u);
-        if (null == t) return null;
-        let s = P.intl.format(m.default.MkcFjx, { receiverName: t, premiumGroupProductName: c });
-        switch (f) {
-            case d.xI.ACCEPTED:
-                ((e = P.intl.formatToPlainString(m.default.K37xCB, { premiumGroupProductName: c })),
-                    (n = P.intl.formatToPlainString(m.default["W7e/z1"], { receiverName: t })));
+        { sender: r, channel: s, isSender: c, inviteState: u } = e,
+        I = (0, m.DP)();
+    if (c) {
+        let e = (function (e, t) {
+            if (null == t) return null;
+            let n = t.recipients?.find((t) => t !== e.id),
+                r = a.default.getUser(n);
+            return null == r ? null : (0, o.$3)(r);
+        })(r, s);
+        if (null == e) return null;
+        let c = g.intl.format(d.default.MkcFjx, { receiverName: e, premiumGroupProductName: I });
+        switch (u) {
+            case m.xI.ACCEPTED:
+                ((t = g.intl.formatToPlainString(d.default.K37xCB, { premiumGroupProductName: I })),
+                    (n = g.intl.formatToPlainString(d.default["W7e/z1"], { receiverName: e })));
                 break;
-            case d.xI.REMOVED:
-            case d.xI.NOT_FOUND:
-            case d.xI.ERROR:
-                ((e = P.intl.formatToPlainString(m.default.YLvraS, { premiumGroupProductName: c })),
-                    (n = P.intl.format(m.default.BHxlIR, {
-                        premiumGroupProductName: c,
+            case m.xI.REMOVED:
+            case m.xI.NOT_FOUND:
+            case m.xI.ERROR:
+                ((t = g.intl.formatToPlainString(d.default.YLvraS, { premiumGroupProductName: I })),
+                    (n = g.intl.format(d.default.BHxlIR, {
+                        premiumGroupProductName: I,
                         onClick: () => {
-                            (0, a.openUserSettings)(r.X.SUBSCRIPTIONS_PANEL);
+                            (0, l.openUserSettings)(i.WebUserSettings.SUBSCRIPTIONS_PANEL);
                         },
                     })));
                 break;
-            case d.xI.PENDING:
+            case m.xI.PENDING:
             default:
-                ((e = P.intl.formatToPlainString(m.default["5uwv8J"], { premiumGroupProductName: c })),
-                    (n = P.intl.formatToPlainString(m.default["AmE0B/"], { receiverName: t })));
+                ((t = g.intl.formatToPlainString(d.default["5uwv8J"], { premiumGroupProductName: I })),
+                    (n = g.intl.formatToPlainString(d.default["AmE0B/"], { receiverName: e })));
         }
-        return { message: s, header: e, body: n };
+        return { message: c, header: t, body: n };
     }
     {
-        let t = (0, o.$3)(l),
-            r = P.intl.format(m.default["51Kv/4"], { senderName: t, premiumGroupProductName: c, helpCenterLink: d.TE });
-        switch (f) {
-            case d.xI.ACCEPTED:
-                ((e = P.intl.string(m.default.ssge1y)),
-                    (n = P.intl.formatToPlainString(m.default.fTAcw3, { senderName: t })));
+        let e = (0, o.$3)(r),
+            i = g.intl.format(d.default["51Kv/4"], { senderName: e, premiumGroupProductName: I, helpCenterLink: m.TE });
+        switch (u) {
+            case m.xI.ACCEPTED:
+                ((t = g.intl.string(d.default.ssge1y)),
+                    (n = g.intl.formatToPlainString(d.default.fTAcw3, { senderName: e })));
                 break;
-            case d.xI.REMOVED:
-            case d.xI.NOT_FOUND:
-            case d.xI.ERROR:
-                ((e = P.intl.formatToPlainString(m.default["AmLUw+"], { premiumGroupProductName: c })),
-                    (n = P.intl.formatToPlainString(m.default["7XAuyg"], { premiumGroupProductName: c })));
+            case m.xI.REMOVED:
+            case m.xI.NOT_FOUND:
+            case m.xI.ERROR:
+                ((t = g.intl.formatToPlainString(d.default["AmLUw+"], { premiumGroupProductName: I })),
+                    (n = g.intl.formatToPlainString(d.default["7XAuyg"], { premiumGroupProductName: I })));
                 break;
-            case d.xI.PENDING:
+            case m.xI.PENDING:
             default:
-                ((e = P.intl.string(m.default.ssge1y)),
-                    (n = P.intl.formatToPlainString(m.default.MkcdX8, { senderName: t, premiumGroupProductName: c })));
+                ((t = g.intl.string(d.default.ssge1y)),
+                    (n = g.intl.formatToPlainString(d.default.MkcdX8, { senderName: e, premiumGroupProductName: I })));
         }
-        return { message: r, header: e, body: n };
+        return { message: i, header: t, body: n };
     }
 }
-function x(t) {
-    let { isGift: e } = t;
-    return b() && !e;
+function h(e) {
+    let { isGift: t } = e;
+    return E() && !t;
 }
-function b() {
-    let t = (0, f.A)({ location: "PremiumGroupPurchase" }),
-        e = (0, l.bG)([u.A], () => u.A.getPremiumSubscription()),
-        n = (0, l.bG)([i.default], () => i.default.getCurrentUser());
+function E() {
+    let e = (0, c.A)({ location: "PremiumGroupPurchase" }),
+        t = (0, r.bG)([s.A], () => s.A.getPremiumSubscription()),
+        n = (0, r.bG)([a.default], () => a.default.getCurrentUser());
     return (
         !n?.isPremiumWithFractionalPremiumOnly() &&
-        !!t &&
-        (null == e || (c.BL.has(e.premiumPlanIdFromItems ?? "") && !e.isPurchasedExternally))
+        !!e &&
+        (null == t || (u.BL.has(t.premiumPlanIdFromItems ?? "") && !t.isPurchasedExternally))
     );
-}
-function p() {
-    let t = (0, f.A)({ location: "PremiumGroupPurchase" }),
-        e = b(),
-        n = (0, l.bG)([i.default], () => i.default.getCurrentUser());
-    return !!t && !!e && (null == n || !n.isPremiumWithPremiumGroup());
-}
-function A() {
-    let t = p(),
-        e = (0, l.bG)([i.default], () => i.default.getCurrentUser());
-    return t && ((0, s.TW)(e) || !(0, s.mv)(e));
 }

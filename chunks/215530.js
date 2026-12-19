@@ -1,23 +1,23 @@
-var s = i(582128),
-    n = i(855986),
-    r = i(253932),
-    l = i(994500);
-i.d(
+var i = n(582128),
+    r = n(855986),
+    a = n(253932),
+    s = n(994500);
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let t = r.j0.useSetting(),
-                { isBlocked: i, isIgnored: a } = (0, n.cf)([l.A], () => ({
-                    isBlocked: l.A.isBlocked(e),
-                    isIgnored: l.A.isIgnored(e),
+            let t = a.j0.useSetting(),
+                { isBlocked: n, isIgnored: l } = (0, r.cf)([s.A], () => ({
+                    isBlocked: s.A.isBlocked(e),
+                    isIgnored: s.A.isIgnored(e),
                 })),
-                [c, d] = (0, s.useState)(i || a);
+                [o, d] = (0, i.useState)(n || l);
             return (
-                (0, s.useEffect)(() => d(i || a), [i, a]),
+                (0, i.useEffect)(() => d(n || l), [n, l]),
                 [
-                    c && !(a && t),
-                    (0, s.useCallback)(() => {
+                    o && !(l && t),
+                    (0, i.useCallback)(() => {
                         d(!1);
                     }, []),
                 ]

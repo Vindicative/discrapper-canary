@@ -7,12 +7,12 @@ var i = n(435558),
 var l = n(323073),
     o = n(597306),
     d = n(782460),
-    c = n(753727),
-    u = n(807632),
+    u = n(753727),
+    c = n(807632),
     _ = n(143413),
     E = n(95701),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(576705),
     I = n(661191),
     p = n(863005);
@@ -61,47 +61,42 @@ function O(e, t) {
 function R(e, t, n) {
     return !(null == e || !e.isThread() || e.isMediaThread()) && (e.threadMetadata?.locked ? n : t);
 }
-function L(e) {
+function y(e) {
     let t = (0, s.bG)(
             [h.A],
             () => null != e && h.A.can(m.xBc.SEND_MESSAGES_IN_THREADS, e) && h.A.can(m.xBc.SEND_MESSAGES, e),
         ),
         n = (0, s.bG)(
-            [h.A, f.A],
+            [h.A, A.A],
             () => {
-                let t = null != e ? f.A.getChannel(e.parent_id) : null;
+                let t = null != e ? A.A.getChannel(e.parent_id) : null;
                 return null != t && h.A.can(m.xBc.SEND_MESSAGES_IN_THREADS, e) && h.A.can(m.xBc.SEND_MESSAGES, t);
             },
             [e],
         ),
-        i = b(e);
+        i = D(e);
     return R(e, t && n, i);
 }
-function y(e) {
+function L(e) {
     let t = O(e, h.A),
-        n = O(null != e ? f.A.getChannel(e.parent_id) : null, h.A),
+        n = O(null != e ? A.A.getChannel(e.parent_id) : null, h.A),
         i = v(e);
     return R(e, t && n, i);
 }
-function D(e) {
-    let t = L(e);
+function b(e) {
+    let t = y(e);
     return (
         null != e &&
         (!e.isThread() || e.isActiveThread() || (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && t))
     );
 }
-function b(e) {
+function D(e) {
     return (0, s.bG)([h.A], () => v(e, [h.A]));
 }
 function v(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [h.A],
         [n] = t;
     return null != e && n.can(m.xBc.MANAGE_THREADS, e);
-}
-function P(e) {
-    let t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e)),
-        n = D(e);
-    return t && n;
 }
 n.d(
     t,
@@ -118,13 +113,13 @@ n.d(
                 : a.kg(m.xBc.CREATE_PUBLIC_THREADS, m.xBc.READ_MESSAGE_HISTORY);
             return C(h.A.can(n, e), e, t);
         },
-        Et: y,
-        H_: b,
-        Id: D,
+        Et: L,
+        H_: D,
+        Id: b,
         NI: function (e) {
-            let t = (0, s.bG)([f.A], () => f.A.getChannel(e?.parent_id)),
+            let t = (0, s.bG)([A.A], () => A.A.getChannel(e?.parent_id)),
                 n = (0, s.bG)([h.A], () => null != t && h.A.can(m.xBc.MANAGE_THREADS, t), [t]),
-                i = (0, s.bG)([A.default], () => A.default.getId());
+                i = (0, s.bG)([f.default], () => f.default.getId());
             return null != e && null != t && !!e.isThread() && (!!n || (!e.isLockedThread() && e.ownerId === i));
         },
         NR: function (e) {
@@ -140,7 +135,7 @@ n.d(
         },
         R: function (e) {
             var t, n, i;
-            let r = (0, s.bG)([f.A], () => f.A.getChannel(I.default.castMessageIdAsChannelId(e.id)), [e]);
+            let r = (0, s.bG)([A.A], () => A.A.getChannel(I.default.castMessageIdAsChannelId(e.id)), [e]);
             return (
                 (t = (0, s.bG)([h.A], () => h.A.can(m.xBc.VIEW_CHANNEL, r), [r])),
                 (n = e),
@@ -155,35 +150,36 @@ n.d(
             return e.isArchivedLockedThread() && !t;
         },
         _M: function (e) {
-            let t = (0, c.A)(),
-                n = P(e),
-                i = g.useExperiment({ guildId: e.guild_id, location: "e791ea_1" }, { autoTrackExposure: !1 }).enabled,
-                r = (0, u.YG)(e),
-                a = (0, o.a)() && (0, l.UK)(e.id);
-            return !t && e.isVocalThread() && (i || r) && n && !a;
+            let t,
+                n,
+                i = (0, u.A)(),
+                r = ((t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e))), (n = b(e)), t && n),
+                a = g.useExperiment({ guildId: e.guild_id, location: "e791ea_1" }, { autoTrackExposure: !1 }).enabled,
+                d = (0, c.YG)(e),
+                _ = (0, o.a)() && (0, l.UK)(e.id);
+            return !i && e.isVocalThread() && (a || d) && r && !_;
         },
-        gZ: P,
         io: g,
         jr: function (e) {
             return (
                 null != e &&
                 (!e.isThread() ||
                     e.isActiveThread() ||
-                    (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && y(e)))
+                    (e.isArchivedThread() && e.threadMetadata?.locked !== !0 && L(e)))
             );
         },
-        lK: L,
+        lK: y,
         n: T,
         qi: function (e) {
-            return (0, s.bG)([f.A, h.A, A.default], () => {
-                let t = f.A.getChannel(e);
+            return (0, s.bG)([A.A, h.A, f.default], () => {
+                let t = A.A.getChannel(e);
                 if (null == t) return !1;
-                let n = A.default.getId();
+                let n = f.default.getId();
                 return (t.type === m.rbe.PRIVATE_THREAD && t.ownerId === n) || v(t, [h.A]);
             });
         },
         s5: function (e) {
-            let t = b(e);
+            let t = D(e);
             return e.isLockedThread() && !t;
         },
         vy: function (e, t) {

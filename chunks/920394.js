@@ -1,53 +1,49 @@
-var t = o(477900),
-    i = o(582128),
-    l = o(855986),
-    s = o(442433),
-    u = o(540665),
-    r = o(971079),
-    c = o(61577),
-    d = o(686507),
-    p = o(381991),
-    b = o(260498),
-    a = o(174865),
-    h = o(119199),
-    A = o(738604),
-    C = o(50181),
-    j = o(719593),
-    f = o(95264),
-    v = o(465080);
-o.d(
-    n,
+var i = n(477900),
+    l = n(582128),
+    r = n(855986),
+    o = n(442433),
+    u = n(596556),
+    c = n(686507),
+    s = n(381991),
+    a = n(260498),
+    d = n(174865),
+    P = n(119199),
+    b = n(738604),
+    y = n(752605),
+    h = n(557175),
+    v = n(95264),
+    j = n(802645);
+n.d(
+    t,
     {},
     {
         default: function (e) {
-            let { projectId: n, guildId: o, onExport: x, onImport: _ } = e,
-                y = (0, l.bG)([b.Ay], () => b.Ay.getProject(n), [n]),
-                k = null != y && (0, b.jf)(y),
-                m = (0, l.bG)([u.Ay], () => "open" === u.Ay.getConnState(n), [n]);
-            i.useEffect(() => {
-                k && (0, u.ensureConnection)(n);
-            }, [k, n]);
-            let P = (0, r.f)("ConjureServerProjectContextMenu"),
-                { publishOptions: g, publish: w, state: D, text: E } = (0, j.A)(n, o, !m),
-                G = (0, C.A)(n, w, g);
-            return null == y
+            let { projectId: t, guildId: n, onExport: p, onImport: C } = e,
+                A = (0, r.bG)([a.Ay], () => a.Ay.getProject(t), [t]),
+                _ = null != A && (0, a.jf)(A),
+                f = (0, r.bG)([u.Ay], () => "open" === u.Ay.getConnState(t), [t]);
+            l.useEffect(() => {
+                _ && (0, u.ensureConnection)(t);
+            }, [_, t]);
+            let { publishOptions: E, publish: m, state: g, text: S } = (0, h.A)(t, n, !f),
+                T = (0, y.A)(t, m, E);
+            return null == A
                 ? null
-                : (0, t.jsx)(A.bI.Provider, {
-                      value: g,
-                      children: (0, t.jsx)(h.z, {
-                          ...(0, a.A)(y, o),
-                          onPublish: "action_needed" === D || "publishing" === D ? () => G("context_menu") : void 0,
-                          publishLabel: E,
-                          publishDisabled: null == w || w.disabled,
-                          onRemix: () => (0, f.A)(y, o),
-                          onExport: x,
-                          onImport: _,
-                          onConnectTool: P ? () => (0, c.A)(n) : void 0,
+                : (0, i.jsx)(b.bI.Provider, {
+                      value: E,
+                      children: (0, i.jsx)(P.z, {
+                          ...(0, d.A)(A, n),
+                          onPublish: "action_needed" === g || "publishing" === g ? () => T("context_menu") : void 0,
+                          publishLabel: S,
+                          publishDisabled: null == m || m.disabled,
+                          onRemix: () => (0, v.A)(A, n),
+                          onExport: p,
+                          onImport: C,
                           onHistory: () => {
-                              !(0, d.N)(n) && (0, p.A)(n, "project_list");
+                              !(0, c.N)(t) && (0, s.A)(t, "project_list");
                           },
-                          onDismiss: () => (0, v.tb)(n),
-                          onCloseMenu: s.Z_,
+                          onDismiss: () => (0, j.tb)(t),
+                          onCloseMenu: o.Z_,
                       }),
                   });
         },

@@ -1,58 +1,73 @@
-var u = e(582128),
-    a = e(855986),
-    t = e(233470),
-    i = e(260498),
-    r = e(951178),
-    s = e(171890),
-    c = e(685033),
-    b = e(191850),
-    d = e(792996);
-function h() {
+var e = t(582128),
+    u = t(855986),
+    a = t(233470),
+    i = t(260498),
+    r = t(951178),
+    s = t(877770),
+    c = t(685033),
+    d = t(817784),
+    o = t(146587);
+function b(l) {
+    let n = "user" === l;
     return [
-        { value: "collaborators", label: d.intl.string(b.default["a/Tlqf"]) },
-        { value: "link", label: d.intl.string(b.default.e0VakN) },
-        { value: "public", label: d.intl.string(b.default["98MAcX"]) },
+        {
+            value: "collaborators",
+            label: o.intl.string(n ? d.default.umob1Q : d.default.GLdC7b),
+            description: o.intl.string(n ? d.default.mU6fzr : d.default.Nvva0C),
+        },
+        { value: "link", label: o.intl.string(d.default["ezD+PA"]), description: o.intl.string(d.default.EcB0kq) },
+        { value: "public", label: o.intl.string(d.default.f9AcX6), description: o.intl.string(d.default.vA37l0) },
     ];
 }
-e.d(
+t.d(
     n,
     {},
     {
         A: function (l) {
-            let n = (0, a.bG)([i.Ay], () => i.Ay.getProject(l) ?? null, [l]),
-                { shareLinksEnabled: e, loadFailed: b, setShareLinksEnabled: d, reload: k } = (0, c.A)(l),
-                [o, g] = u.useState(null),
-                [p, f] = u.useState(!1),
-                _ = u.useCallback(
+            let { loadShareLinks: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                t = (0, u.bG)([i.Ay], () => i.Ay.getProject(l) ?? null, [l]),
+                { shareLinksEnabled: d, loadFailed: o, setShareLinksEnabled: p, reload: f } = (0, c.A)(l, n),
+                [h, g] = e.useState(null),
+                [k, v] = e.useState(!1),
+                C = e.useCallback(
                     async (l) => {
-                        let u = null != n && (null != e || b) ? (0, s.F)(n, e, l) : null;
-                        if (null == n || null == u || 0 === Object.keys(u).length) return !0;
-                        (g(l), f(!1));
-                        let a = !0;
+                        let e = null == t ? null : (0, s.F)(t, d, l);
+                        if (null == t || null == e || 0 === Object.keys(e).length) return !0;
+                        (g(l), v(!1));
+                        let u = !0;
                         try {
-                            (await (0, t.CW)(n.id, u), null != u.share_links_enabled && d(u.share_links_enabled));
+                            (await (0, a.CW)(t.id, e), null != e.share_links_enabled && p(e.share_links_enabled));
                         } catch {
-                            ((a = !1), f(!0), await k());
+                            ((u = !1), v(!0), n && (await f()));
                         }
-                        return (g(null), a);
+                        return (g(null), u);
                     },
-                    [n, e, b, d, k],
+                    [t, d, p, n, f],
                 ),
-                y = u.useMemo(() => h(), []),
-                A = null != n && (0, i.PV)(n);
+                A = t?.install_scope,
+                _ = e.useMemo(() => b(A), [A]),
+                y = null != t && (0, i.PV)(t),
+                P = h ?? (null != t ? (0, s.E)(t, d) : null),
+                w =
+                    null == t
+                        ? null
+                        : (h ?? ((0, r.XE)(t) ? "public" : "collaborators")) === "public"
+                          ? "public"
+                          : "collaborators";
             return {
-                project: n,
-                isOwner: A,
-                options: y,
-                mode: o ?? (null != n ? (0, s.E)(n, e) : null),
-                canChange: null != n && A && (0, r.IU)(n) && (null != e || b),
-                changing: null != o,
-                loadFailed: b,
-                saveFailed: p,
-                reload: k,
-                changeMode: _,
+                project: t,
+                isOwner: y,
+                options: _,
+                access: w,
+                mode: P,
+                canChange: null != t && y,
+                changing: null != h,
+                loadFailed: o,
+                saveFailed: k,
+                reload: f,
+                changeMode: C,
             };
         },
-        R: h,
+        R: b,
     },
 );

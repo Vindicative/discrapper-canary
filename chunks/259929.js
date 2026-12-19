@@ -5,7 +5,7 @@ var i = n(477900),
     r = n.n(s),
     d = n(877227),
     l = n(855986),
-    o = n(43990),
+    o = n(821609),
     c = n(663417),
     u = n(768622),
     m = n(944791),
@@ -359,7 +359,7 @@ function F(e, t, n, i, a) {
                 unread: n,
             };
         case M.Mm.DISCOVER_ITEM:
-            if (!i || a?.(t.card) === !1) return null;
+            if (!i || "game_card" === t.card.layout.type || a?.(t.card) === !1) return null;
             return {
                 id: e.id,
                 timestamp: Date.now(),
@@ -427,7 +427,7 @@ function Q(e) {
 }
 var W = n(429913),
     X = n(287809),
-    K = n(792996),
+    K = n(146587),
     Z = n(886072);
 function $(e) {
     let { item: t } = e,
@@ -558,7 +558,7 @@ var em = n(837381),
     eA = n(699352),
     ef = n(715628),
     ev = n(752636),
-    ex = n(117096),
+    ex = n(842787),
     eE = n(268719),
     eT = n(69282),
     eb = n(661191),

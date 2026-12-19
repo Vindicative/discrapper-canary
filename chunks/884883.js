@@ -4,17 +4,17 @@ var i = n(435558),
     a = n(855986),
     s = n(73153),
     l = n(343446),
-    o = n(340344),
+    o = n(598476),
     d = n(812020),
-    c = n(253932),
-    u = n(617617),
+    u = n(253932),
+    c = n(617617),
     _ = n(153488),
     E = n(994500);
-function A(e) {
+function f(e) {
     return { enabled: !0 };
 }
-var f = n(536637),
-    h = n.n(f);
+var A = n(536637),
+    h = n.n(A);
 function I(e, t, n) {
     let i = {};
     for (let r in e) {
@@ -39,12 +39,12 @@ let T = g(),
     C = new Set(),
     O = {},
     R = null,
-    L = null,
-    y = null;
-function D() {
-    return y ?? Date.now();
-}
+    y = null,
+    L = null;
 function b() {
+    return L ?? Date.now();
+}
+function D() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         { highestAffinity: t, highAffinity: n } = (function (e, t, n) {
             let i = new Set(),
@@ -68,7 +68,7 @@ function b() {
 }
 function v() {
     if (null != R) return void U(R);
-    if ((P(), !_.A.hasConsented(p.YAq.PERSONALIZATION) || !c.oz.getSetting())) return;
+    if ((P(), !_.A.hasConsented(p.YAq.PERSONALIZATION) || !u.oz.getSetting())) return;
     for (let e of E.A.getFriendIDs()) {
         let t = E.A.getSince(e),
             n = d.A.getUserAffinity(e);
@@ -87,24 +87,24 @@ function v() {
         }
     }
     if (0 === S.length) return;
-    let { enabled: e } = A({ location: "PremiumGiftingIntentStore updateFriendAnniversaries" });
-    e ? (S.sort((e, t) => d.A.compareByDmProbability(e, t)), b()) : P();
+    let { enabled: e } = f({ location: "PremiumGiftingIntentStore updateFriendAnniversaries" });
+    e ? (S.sort((e, t) => d.A.compareByDmProbability(e, t)), D()) : P();
 }
 function P() {
     ((S.length = 0), (N = new Set()), (C = new Set()), (O = {}));
 }
 function M(e) {
-    null == T.messageGiftIntentLastShownMap[e] && (T.messageGiftIntentLastShownMap[e] = D());
+    null == T.messageGiftIntentLastShownMap[e] && (T.messageGiftIntentLastShownMap[e] = b());
 }
 function U(e) {
     P();
-    let { enabled: t } = A({ location: "PremiumGiftingIntentStore generateFriendAnniversaries" });
-    if (!t || !c.oz.getSetting()) return;
+    let { enabled: t } = f({ location: "PremiumGiftingIntentStore generateFriendAnniversaries" });
+    if (!t || !u.oz.getSetting()) return;
     R = e;
     let n = E.A.getFriendIDs().filter((e) => !E.A.isIgnored(e)),
         i = new Set(n),
-        a = null != L && L.length === e && L.every((e) => i.has(e)) ? L : r().sampleSize(n, e);
-    ((L = a),
+        a = null != y && y.length === e && y.every((e) => i.has(e)) ? y : r().sampleSize(n, e);
+    ((y = a),
         a.forEach((e) => {
             let t = E.A.getSince(e);
             if (null != t) {
@@ -113,7 +113,7 @@ function U(e) {
             }
         }),
         S.sort((e, t) => d.A.compareByDmProbability(e, t)),
-        b(!0));
+        D(!0));
 }
 class w extends a.Ay.PersistedStore {
     static displayName = "PremiumGiftingIntentStore";
@@ -161,8 +161,8 @@ class w extends a.Ay.PersistedStore {
                 (T.lastShownFriendsListGiftIntents = Array.from(e.lastShownFriendsListGiftIntents)),
                 (T.messageGiftIntentLastShownMap = { ...e.messageGiftIntentLastShownMap }),
                 (T.lastKnownGiftIntentDismissedAtMs = e.lastKnownGiftIntentDismissedAtMs ?? 0)),
-            this.syncWith([E.A, d.A, _.A, l.A, o.A, u.A], v),
-            (T.messageGiftIntentLastShownMap = I(T.messageGiftIntentLastShownMap, D(), 12096e5)));
+            this.syncWith([E.A, d.A, _.A, l.A, o.A, c.A], v),
+            (T.messageGiftIntentLastShownMap = I(T.messageGiftIntentLastShownMap, b(), 12096e5)));
     }
     getState() {
         return T;
@@ -185,7 +185,7 @@ class w extends a.Ay.PersistedStore {
         return R;
     }
     getDevToolCurrentDate() {
-        return y;
+        return L;
     }
     getHighestAffinityFriendAnniversaries() {
         return Array.from(N);
@@ -225,7 +225,7 @@ let G = new w(s.h, {
             let t = i[e];
             i[e] = null == t ? n : Math.max(t, n);
         }
-        ((T.messageGiftIntentLastShownMap = I(i, D(), 1296e6)), (T.lastKnownGiftIntentDismissedAtMs = n));
+        ((T.messageGiftIntentLastShownMap = I(i, b(), 1296e6)), (T.lastKnownGiftIntentDismissedAtMs = n));
     },
     DEV_TOOLS_FRIENDS_LIST_GIFT_INTENTS_SHOWN_RESET: function () {
         T.lastShownFriendsListGiftIntents = [];
@@ -236,19 +236,19 @@ let G = new w(s.h, {
     DEV_TOOLS_SET_FRIEND_ANNIVERSARY_COUNT: function (e) {
         let { total: t } = e;
         if (null == t) {
-            ((R = null), (L = null), v());
+            ((R = null), (y = null), v());
             return;
         }
         U(t);
     },
     DEV_TOOLS_RESAMPLE_FRIEND_ANNIVERSARIES: function () {
-        return null != R && ((L = null), U(R), !0);
+        return null != R && ((y = null), U(R), !0);
     },
     DEV_TOOLS_SET_CURRENT_DATE: function (e) {
         let { date: t } = e;
-        y = t;
+        L = t;
     },
     DEV_TOOLS_RESET_CURRENT_DATE: function () {
-        y = null;
+        L = null;
     },
 });

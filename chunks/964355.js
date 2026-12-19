@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(310592),
     o = n(900283),
     d = n(889553);
-function c(e) {
+function u(e) {
     return `${e.toFixed(0)}%`;
 }
 n.d(
@@ -16,16 +16,16 @@ n.d(
             let { ref: t, ...n } = e,
                 {
                     value: a,
-                    minValue: u = 0,
+                    minValue: c = 0,
                     maxValue: _ = 100,
                     tabIndex: E,
-                    onChange: A,
-                    onInteraction: f,
-                    renderValue: h = c,
+                    onChange: f,
+                    onInteraction: A,
+                    renderValue: h = u,
                     "aria-label": I,
                 } = n,
                 p = r.useRef(null),
-                m = r.useMemo(() => s().debounce(() => f?.(o.Q.SLIDER), 100), [f]);
+                m = r.useMemo(() => s().debounce(() => A?.(o.Q.SLIDER), 100), [A]);
             return (
                 r.useImperativeHandle(
                     t,
@@ -37,12 +37,12 @@ n.d(
                     children: (0, i.jsx)(l.j, {
                         inputRef: p,
                         defaultValue: a,
-                        minValue: u,
+                        minValue: c,
                         maxValue: _,
                         tabIndex: E,
-                        onChange: A,
+                        onChange: f,
                         onChangeEnd: function (e) {
-                            (A(e), m());
+                            (f(e), m());
                         },
                         formatValue: h,
                         passThroughVerticalArrowKeys: !0,

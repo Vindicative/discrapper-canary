@@ -1,40 +1,40 @@
-var l = t(73153),
-    a = t(976860),
-    i = t(696451),
-    r = t(317525),
-    s = t(71393),
-    o = t(652215),
-    c = t(746080);
-t.d(
-    n,
+var i = n(73153),
+    r = n(976860),
+    a = n(696451),
+    s = n(317525),
+    l = n(71393),
+    o = n(652215),
+    d = n(746080);
+n.d(
+    t,
     {},
     {
-        i: function (e, n, t) {
-            let u = s.A.getGuild(e);
+        i: function (e, t, n) {
+            let u = l.A.getGuild(e);
             if (null != e && null != u)
-                switch (n) {
+                switch (t) {
                     case "home":
                     case "guide":
-                        d(c.VV.GUILD_HOME);
+                        c(d.VV.GUILD_HOME);
                         break;
                     case "browse":
-                        d(c.VV.CHANNEL_BROWSER);
+                        c(d.VV.CHANNEL_BROWSER);
                         break;
                     case "customize":
-                        d(c.VV.CUSTOMIZE_COMMUNITY);
+                        c(d.VV.CUSTOMIZE_COMMUNITY);
                         break;
                     case "linked-roles":
-                        if (null != t) {
-                            let n = i.Ay.getSelfMember(e);
-                            if (null == n) return;
-                            let a = r.A.getRole(e, t);
-                            null == a || n.roles.includes(a.id)
-                                ? l.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e })
-                                : l.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e, role: a });
-                        } else l.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e });
+                        if (null != n) {
+                            let t = a.Ay.getSelfMember(e);
+                            if (null == t) return;
+                            let r = s.A.getRole(e, n);
+                            null == r || t.roles.includes(r.id)
+                                ? i.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e })
+                                : i.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e, role: r });
+                        } else i.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e });
                 }
-            function d(n) {
-                null != e && null != u && u.features.has(o.GuildFeatures.COMMUNITY) && (0, a.pX)(o.BVt.CHANNEL(e, n));
+            function c(t) {
+                null != e && null != u && u.features.has(o.GuildFeatures.COMMUNITY) && (0, r.pX)(o.BVt.CHANNEL(e, t));
             }
         },
     },

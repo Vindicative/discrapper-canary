@@ -6,8 +6,8 @@ var i = n(503698),
     s = n(834730),
     o = n(688810),
     u = n(139286),
-    c = n(339514),
-    d = n(792996),
+    c = n(369432),
+    d = n(146587),
     m = n(70393);
 n.d(
     t,
@@ -15,13 +15,13 @@ n.d(
     {
         A: function (e) {
             let { giftsToNextTier: t, nextTierName: n, nextTierIcon: i, analyticsLocations: p, className: h } = e,
-                { analyticsLocations: C } = (0, o.Ay)();
+                { analyticsLocations: f } = (0, o.Ay)();
             return (
                 (0, u.A)(
                     {
                         name: a.ImpressionNames.GIFTING_BADGE_PROGRESS_BANNER,
                         type: a.ImpressionTypes.VIEW,
-                        properties: { gifts_to_next_tier: t, next_tier: n, location_stack: p ?? C },
+                        properties: { gifts_to_next_tier: t, next_tier: n, location_stack: p ?? f },
                     },
                     { trackOnInitialLoad: !0 },
                 ),

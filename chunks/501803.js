@@ -1,8 +1,8 @@
 n.d(t, {
-    kv: () => u,
+    kv: () => c,
     cf: () => p,
     Fj: () => _,
-    $0: () => A,
+    $0: () => f,
     gN: () => N,
     as: () => E,
     Xr: () => O,
@@ -11,8 +11,8 @@ n.d(t, {
     eT: () => C,
     mT: () => S,
     nO: () => m,
-    A5: () => c,
-    xo: () => f,
+    A5: () => u,
+    xo: () => A,
 });
 var i = n(310784),
     r = n.n(i),
@@ -23,12 +23,12 @@ function o(e, t) {
     return null != e && 0 !== e.length && !t.some((t) => t.length === e.length && t.every((t, n) => t === e[n]));
 }
 var d = n(750656);
-function c(e, t) {
+function u(e, t) {
     if (null == e) return null;
     let { fontId: n, effectId: i, colors: r } = e;
     return { fontId: n, effectId: i, colors: r.length > 0 ? r : t[i] };
 }
-function u(e, t) {
+function c(e, t) {
     return null == e || null == t
         ? null == e && null == t
         : e.fontId === t.fontId && e.effectId === t.effectId && (0, l.v)(e.colors, t.colors);
@@ -54,7 +54,7 @@ function E(e) {
             return 1;
     }
 }
-function A(e) {
+function f(e) {
     let t = r()(e).alpha(1),
         n = t.get("hsl.l"),
         i = Math.min(1, 1.2 * t.get("hsl.s")),
@@ -69,7 +69,7 @@ function A(e) {
         neonStroke: t.set("hsl.s", i).set("hsl.l", a).hex(),
     };
 }
-function f(e) {
+function A(e) {
     return ((e % 360) + 360) % 360;
 }
 (a.z.NEON, a.z.TOON, a.z.POP, a.z.GUMMY);
@@ -88,7 +88,7 @@ function p(e) {
     return h.map((e) => {
         let { hueShift: n, saturation: i, lightness: a } = e;
         return r()
-            .hsl(f(t + n), i, a)
+            .hsl(A(t + n), i, a)
             .num();
     });
 }
@@ -96,7 +96,7 @@ function m(e) {
     let t = e[0];
     if (null == t) return g(0);
     let [n] = I(t);
-    return g(f(n - h[0].hueShift));
+    return g(A(n - h[0].hueShift));
 }
 function g(e) {
     return r().hsl(e, 0.78, 0.72).num();

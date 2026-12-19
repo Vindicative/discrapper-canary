@@ -1,7 +1,7 @@
 var n = l(477900),
-    a = l(582128),
-    r = l(855986),
-    i = l(97808),
+    r = l(582128),
+    i = l(855986),
+    a = l(97808),
     s = l(778712),
     u = l(290863),
     o = l(351906),
@@ -13,16 +13,16 @@ l.d(
     {},
     {
         A: function (e, t) {
-            let l = (0, r.bG)([o.A], () => o.A.hidePersonalInformation),
-                m = (0, c.B5)(e),
-                g = (0, r.cf)([u.A], () => Object.fromEntries(m.map((e) => [e.id, u.A.getStatus(e.id)])), [m]),
-                p = a.useMemo(
+            let l = (0, i.bG)([o.A], () => o.A.hidePersonalInformation),
+                h = (0, c.B5)(e),
+                g = (0, i.cf)([u.A], () => Object.fromEntries(h.map((e) => [e.id, u.A.getStatus(e.id)])), [h]),
+                m = r.useMemo(
                     () =>
-                        m.map((t) => ({
+                        h.map((t) => ({
                             id: t.id,
                             value: t.id,
                             label: (0, d.mG)(e, null, t),
-                            leading: (0, n.jsx)(i.eu, {
+                            leading: (0, n.jsx)(a.eu, {
                                 size: s._3.SIZE_24,
                                 src: t.getAvatarURL(e, 24),
                                 "aria-hidden": !0,
@@ -30,12 +30,12 @@ l.d(
                             }),
                             description: (0, c.hY)(t, l),
                         })),
-                    [e, l, g, m],
+                    [e, l, g, h],
                 ),
-                v = (0, c.S6)(e, t);
+                p = (0, c.S6)(e, t);
             return {
-                options: p,
-                onQueryChange: a.useCallback((e) => v(e.currentTarget.value), [v]),
+                options: m,
+                onQueryChange: r.useCallback((e) => p(e.currentTarget.value), [p]),
                 matchSorterOptions: f,
             };
         },

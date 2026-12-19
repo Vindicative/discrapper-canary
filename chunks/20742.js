@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(646514),
     o = n(805251),
     d = n(815021),
-    c = n(315629),
-    u = n(566345),
+    u = n(315629),
+    c = n(566345),
     _ = n(978495),
     E = n(534514),
-    A = n(911608),
-    f = n(331322),
+    f = n(911608),
+    A = n(331322),
     h = n(834730),
     I = n(22856),
     p = n(592551);
@@ -48,7 +48,7 @@ function T(e) {
 function S(e) {
     let { leading: t, trailing: n, hasGradient: a, children: l } = e,
         [o, d] = r.useState(24),
-        [c, u] = r.useState(24),
+        [u, c] = r.useState(24),
         _ = r.useRef(null),
         E = r.useRef(null);
     return (
@@ -64,7 +64,7 @@ function S(e) {
                     let n = E.current.getBoundingClientRect();
                     ((e = Math.max(e, n.height)), (t = Math.max(t, n.width)));
                 }
-                (u(Math.ceil(t)), d(Math.ceil(e)));
+                (c(Math.ceil(t)), d(Math.ceil(e)));
             });
             return (
                 null != _.current && e.observe(_.current),
@@ -75,9 +75,9 @@ function S(e) {
         (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)("div", { ref: _, className: s()(p.headerLeading, p.headerLeadingAbsolute), children: t }),
-                (0, i.jsx)("div", { className: p.headerLeadingSpacer, style: { height: o, width: c } }),
+                (0, i.jsx)("div", { className: p.headerLeadingSpacer, style: { height: o, width: u } }),
                 l,
-                (0, i.jsx)("div", { className: p.headerTrailingSpacer, style: { height: o, width: c } }),
+                (0, i.jsx)("div", { className: p.headerTrailingSpacer, style: { height: o, width: u } }),
                 (0, i.jsxs)("div", {
                     ref: E,
                     className: s()(p.headerTrailing, p.headerTrailingAbsolute),
@@ -101,51 +101,51 @@ function N(e) {
             trailing: N,
             progressBarProps: R,
         } = e,
-        { headingId: L } = (0, I.k)(),
-        y = null != t,
-        D = (0, _.Oy)(n),
-        b =
+        { headingId: y } = (0, I.k)(),
+        L = null != t,
+        b = (0, _.Oy)(n),
+        D =
             null != n &&
             (0, i.jsx)("div", {
-                className: s()(p.headerGraphic, { [p.headerGraphicAnimated]: D }),
+                className: s()(p.headerGraphic, { [p.headerGraphicAnimated]: b }),
                 children: (0, i.jsx)("div", {
                     className: p.headerGraphicContainer,
-                    children: (0, i.jsx)(u.v, { ...n }),
+                    children: (0, i.jsx)(c.v, { ...n }),
                 }),
             }),
         v = (0, i.jsx)(E.D, {
             className: p.headerTitle,
-            id: L,
+            id: y,
             variant: o ?? "heading-lg/semibold",
             color: "text-strong",
             children: l,
         });
     "end" === a &&
-        (v = (0, i.jsxs)(f.B, {
+        (v = (0, i.jsxs)(A.B, {
             direction: "horizontal",
             gap: 8,
             align: "center",
             children: [v, (0, i.jsx)(C, { badge: r, position: a })],
         }));
-    let P = null != n ? b : v,
+    let P = null != n ? D : v,
         M = (0, i.jsx)("header", {
             className: s()(p.section, p.header, { [p.headerCentered]: h }),
-            children: (0, i.jsxs)(f.B, {
+            children: (0, i.jsxs)(A.B, {
                 gap: 8,
                 children: [
                     (0, i.jsx)("div", {
                         className: p.headerLayout,
-                        children: (0, i.jsx)(h ? (D ? T : S) : g, {
+                        children: (0, i.jsx)(h ? (b ? T : S) : g, {
                             leading: m,
                             trailing: N,
-                            hasGradient: y,
+                            hasGradient: L,
                             children: (0, i.jsxs)("div", {
                                 className: p.headerMain,
                                 children: [
                                     null != R &&
                                         (0, i.jsx)("div", {
                                             className: p.headerStepIndicator,
-                                            children: (0, i.jsx)(A.z, { ...R }),
+                                            children: (0, i.jsx)(f.z, { ...R }),
                                         }),
                                     P,
                                 ],
@@ -158,7 +158,7 @@ function N(e) {
                 ],
             }),
         });
-    return y ? (0, i.jsx)(c.h, { color: t, className: p.headerGradient, children: M }) : M;
+    return L ? (0, i.jsx)(u.h, { color: t, className: p.headerGradient, children: M }) : M;
 }
 function C(e) {
     let { badge: t, position: n } = e;

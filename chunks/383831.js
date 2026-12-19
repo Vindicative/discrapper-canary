@@ -6,24 +6,24 @@ var r = n(70688),
     l = n(384059),
     o = n(457827),
     d = n(693409),
-    c = n(792996);
+    u = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { location: t, applicationId: n, frameId: u, centerButton: _ = !1, ...E } = e,
-                { parentAnalyticsLocation: A } = (0, s.Ay)(),
-                f = _ ? d.l : d.A;
-            return (0, i.jsx)(f, {
+            let { location: t, applicationId: n, frameId: c, centerButton: _ = !1, ...E } = e,
+                { parentAnalyticsLocation: f } = (0, s.Ay)(),
+                A = _ ? d.l : d.A;
+            return (0, i.jsx)(A, {
                 ...E,
                 isTrayButton: !1,
                 onClick: function () {
-                    ((0, l.XJ)(A, l.OP.LEAVE_ACTIVITY),
-                        null != u ? (0, o.r)(u) : (0, a.d)({ location: t, applicationId: n, showFeedback: !0 }));
+                    ((0, l.XJ)(f, l.OP.LEAVE_ACTIVITY),
+                        null != c ? (0, o.r)(c) : (0, a.d)({ location: t, applicationId: n, showFeedback: !0 }));
                 },
                 iconComponent: r.DoorExitIcon,
-                label: c.intl.string(c.t["R/FK4A"]),
+                label: u.intl.string(u.t["R/FK4A"]),
             });
         },
     },

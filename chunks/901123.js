@@ -6,8 +6,8 @@ let s = "@favorites",
     l = "@guilds-empty-nux",
     o = "@guild-upsell-list",
     d = "@waterwheels",
-    c = ["@me", s, l, "@inbox", o, d],
-    u = Object.freeze({
+    u = ["@me", s, "@cap", l, "@inbox", o, d],
+    c = Object.freeze({
         INDEX: "/",
         APP: "/app",
         APP_WITH_INVITE_AND_GUILD_ONBOARDING: (e) => `/app/invite-with-guild-onboarding/${e}`,
@@ -109,6 +109,7 @@ let s = "@favorites",
         QUEST_BAR_PREVIEW: "/quest-bar-preview",
         CONJURE: "/conjure",
         CONJURE_PROJECT: (e) => `/conjure/${e}`,
+        CONJURE_APP: (e) => `/conjure/app/${e}`,
         GLOBAL_DISCOVERY_SERVERS: "/discovery/servers",
         GLOBAL_DISCOVERY_GAMES: "/discovery/games",
         GLOBAL_DISCOVERY_APPS: "/discovery/applications",
@@ -196,5 +197,5 @@ let s = "@favorites",
         QUEST_PREVIEW_TOOL_2: (e) => `/quest-home?tab=preview_tool&quest_id=${e}`,
         ICYMI: "/icymi",
     }),
-    _ = (0, i.dN)(u, [":", "?", "@"]);
-n.d(t, {}, { BV: _, Cr: c, GA: d, YY: s, c$: l, qx: o });
+    _ = (0, i.dN)(c, [":", "?", "@"]);
+n.d(t, {}, { BV: _, Cr: u, GA: d, YY: s, c$: l, qx: o });

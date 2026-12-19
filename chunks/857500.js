@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(734057),
     o = n(309010),
     d = n(117549),
-    c = n(652215);
-function u() {
+    u = n(652215);
+function c() {
     (!(function () {
         let e = o.Ay.getVoiceChannelId(),
             t = s.A.bitrate;
@@ -20,22 +20,22 @@ function u() {
             if (null == e) return;
             let n = l.A.getChannel(e);
             if (null == n) return;
-            let r = n.videoQualityMode ?? c.K3c.AUTO;
+            let r = n.videoQualityMode ?? u.K3c.AUTO;
             t !== r && i.h.dispatch({ type: "SET_CHANNEL_VIDEO_QUALITY_MODE", mode: r });
         })());
 }
 function _(e) {
     let { channels: t } = e;
-    for (let e of t) o.Ay.getVoiceChannelId() === e.id && u();
+    for (let e of t) o.Ay.getVoiceChannelId() === e.id && c();
 }
 function E(e) {
     let { voiceStates: t } = e;
     t.forEach((e) => {
-        a.default.getSessionId() === e.sessionId && u();
+        a.default.getSessionId() === e.sessionId && c();
     });
 }
-class A extends r.A {
+class f extends r.A {
     actions = { CHANNEL_UPDATES: _, VOICE_STATE_UPDATES: E };
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

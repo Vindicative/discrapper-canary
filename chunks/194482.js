@@ -1,4 +1,4 @@
-n.d(t, { yx: () => p, yv: () => m });
+n.d(t, { yx: () => m, yv: () => g });
 var i = n(435558),
     r = n.n(i),
     a = n(5180),
@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(366811),
     o = n(309010),
     d = n(711014),
-    c = n(619921),
-    u = n(265422),
+    u = n(619921),
+    c = n(265422),
     _ = n(652215);
 let E = r().throttle(function () {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 1,
@@ -20,24 +20,30 @@ let E = r().throttle(function () {
             return -1 === n ? -2 : n;
         })(t);
     if ((-1 !== (n += e) || (0, s.J)() || (n += e), -3 === n && (n = t.length - 1), n >= t.length || -2 === n))
-        return void (0, u.a)(c.A.getHomeLink());
+        return void (0, c.a)(u.A.getHomeLink());
     let i = -1 === n ? _.YYv : t[n],
         r = o.Ay.getChannelId(i);
-    (0, u.i)(i, r === i ? null : r, !1);
+    (0, c.i)(i, r === i ? null : r, !1);
 }, 50);
-var A = n(114129),
-    f = n(442325),
-    h = n(858760);
-function I(e, t) {
-    return !!e.includes("tab") && !!(0, h.Z6)("serverNav") && !(f.A.getTabs().length <= 1) && ((0, A.TC)(t), !0);
+var f = n(114129),
+    A = n(442325),
+    h = n(858760),
+    I = n(487688);
+function p(e, t) {
+    return (
+        !!e.includes("tab") &&
+        !!(0, h.Z6)("serverNav") &&
+        !(A.A.getTabs().length <= 1) &&
+        ((0, I.w)() || (0, f.TC)(t), !0)
+    );
 }
-let p = {
+let m = {
         binds: ["mod+alt+down", "mod+shift+]", "ctrl+tab"],
         comboKeysBindGlobal: !0,
-        action: (e, t) => (e.preventDefault(), e.stopPropagation(), I(t, 1) || E(), !1),
+        action: (e, t) => (e.preventDefault(), e.stopPropagation(), p(t, 1) || E(), !1),
     },
-    m = {
+    g = {
         binds: ["mod+alt+up", "mod+shift+[", "ctrl+shift+tab"],
         comboKeysBindGlobal: !0,
-        action: (e, t) => (e.preventDefault(), e.stopPropagation(), I(t, -1) || E(-1), !1),
+        action: (e, t) => (e.preventDefault(), e.stopPropagation(), p(t, -1) || E(-1), !1),
     };

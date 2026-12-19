@@ -2,9 +2,9 @@
     i2: () => g,
     fY: () => p,
     WV: () => P,
-    UX: () => b,
-    Yt: () => D,
-    vm: () => L,
+    UX: () => D,
+    Yt: () => b,
+    vm: () => y,
     tW: () => N,
     lR: () => v,
     dv: () => R,
@@ -19,13 +19,13 @@ var i,
     l = n(998218),
     o = n(835517),
     d = n(417404),
-    c = n(221596),
-    u = n(652215),
+    u = n(577090),
+    c = n(652215),
     _ = n(427483),
     E = n(371822),
-    A = n(970908);
-function f(e) {
-    if (null != e) return e === u.NJ8.LIGHT || "light" === e ? "light" : "dark";
+    f = n(970908);
+function A(e) {
+    if (null != e) return e === c.NJ8.LIGHT || "light" === e ? "light" : "dark";
 }
 let h = /\.([a-zA-Z0-9]+)$/,
     I = ["video/mp4", "video/webm"];
@@ -66,14 +66,14 @@ let T = {
         video_player_transcript: { variant: "video", property: "transcript" },
     },
     S = {
-        1: A.A,
+        1: f.A,
         2: "https://cdn.discordapp.com/assets/content/d4fc1c99b3e3044530f08ede0156d1d43a13bf78f0f539e240b63f2d4dad3554.webm",
         3: "https://cdn.discordapp.com/assets/content/864e5841fd9af8da3c50ad6d6220bee54e8c2da2d36d3c85d0a5ae95cdbf095e.webm",
         4: "https://cdn.discordapp.com/assets/content/926d445a2ed98a4feaf27f2eda8553aeca4d16f70bd6c2adc90f891c1805eade.webm",
     };
 function N(e, t, n, i, r) {
-    var l, o, u;
-    let A,
+    var l, o, c;
+    let f,
         h,
         p,
         g,
@@ -123,7 +123,7 @@ function N(e, t, n, i, r) {
             break;
         }
         case "game_tile": {
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.assets.gameTileDark
                 ? (g = e.config.assets.gameTileDark)
                 : "light" === t && null != e.config.assets.gameTileLight
@@ -132,7 +132,7 @@ function N(e, t, n, i, r) {
             break;
         }
         case "logo_type": {
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.assets.logotypeDark
                 ? (g = e.config.assets.logotypeDark)
                 : "light" === t && null != e.config.assets.logotypeLight
@@ -142,7 +142,7 @@ function N(e, t, n, i, r) {
         }
         case "cosponsor_logo_type": {
             if (null == e.config.cosponsorMetadata) return null;
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.cosponsorMetadata.logotypeDark
                 ? (g = e.config.cosponsorMetadata.logotypeDark)
                 : "light" === t && null != e.config.cosponsorMetadata.logotypeLight
@@ -167,18 +167,18 @@ function N(e, t, n, i, r) {
     let O =
         ((l = e.id),
         (o = g),
-        (u = { theme: N ? f(n) : void 0 }),
-        (A = (function (e, t, n) {
+        (c = { theme: N ? A(n) : void 0 }),
+        (f = (function (e, t, n) {
             if (t.startsWith("blob:")) return t.split("?", 1).at(0) ?? t;
-            let i = c.CI;
-            return t.includes("/") ? ((i = c.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
-        })(l, o, { theme: f(u?.theme) })),
-        (p = null != (h = L(o)) && I.includes(h)),
-        { url: A, mimetype: h, isAnimated: p });
+            let i = u.CI;
+            return t.includes("/") ? ((i = u.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
+        })(l, o, { theme: A(c?.theme) })),
+        (p = null != (h = y(o)) && I.includes(h)),
+        { url: f, mimetype: h, isAnimated: p });
     return C && null == O.mimetype ? null : O;
 }
 function C(e) {
-    return e.startsWith("http://") || e.startsWith("https://") || e.startsWith("blob:") ? e : `${c.GD}${e}`;
+    return e.startsWith("http://") || e.startsWith("https://") || e.startsWith("blob:") ? e : `${u.GD}${e}`;
 }
 function O(e) {
     if (null != e) return C(e);
@@ -186,7 +186,7 @@ function O(e) {
 function R(e) {
     return C(e);
 }
-function L(e) {
+function y(e) {
     if (null == e) return null;
     if (e.startsWith("blob:")) {
         let t = l.A.toURLSafe(e)?.searchParams.get("mimetype") ?? void 0;
@@ -221,28 +221,28 @@ function L(e) {
             return null;
     }
 }
-function y(e) {
+function L(e) {
     return Math.min(Math.ceil(e), 4096);
 }
-function D(e, t) {
+function b(e, t) {
     let n = (0, o.A)();
     return n < 3 ? { width: e, height: t } : { width: e * n, height: t * n };
 }
-function b(e) {
+function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
     if (e.startsWith("blob:")) return e;
     let n = l.A.toURLSafe(e);
     return null == n
         ? e
         : (null != t.format && n.searchParams.set("format", t.format),
-          null != t.width && n.searchParams.set("width", `${y(t.width)}`),
-          null != t.height && n.searchParams.set("height", `${y(t.height)}`),
+          null != t.width && n.searchParams.set("width", `${L(t.width)}`),
+          null != t.height && n.searchParams.set("height", `${L(t.height)}`),
           n.toString());
 }
 function v(e) {
     let { assetUrl: t, width: n, height: i } = e,
         r = (0, o.A)();
-    return b(t, { width: n * r, height: i * r, format: "webp" });
+    return D(t, { width: n * r, height: i * r, format: "webp" });
 }
 function P(e, t) {
     if (e.startsWith("blob:")) return e;
@@ -250,6 +250,6 @@ function P(e, t) {
     return null == n
         ? null
         : (n.searchParams.set("format", "webp"),
-          null != t && (n.searchParams.set("width", `${y(t.width)}`), n.searchParams.set("height", `${y(t.height)}`)),
+          null != t && (n.searchParams.set("width", `${L(t.width)}`), n.searchParams.set("height", `${L(t.height)}`)),
           n.toString());
 }

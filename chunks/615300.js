@@ -2,23 +2,23 @@ n(321073);
 var i = n(927739),
     r = n(703806),
     a = n.n(r),
-    s = n(719336),
+    s = n(468343),
     l = n.n(s),
     o = n(505737),
     d = n.n(o);
-function c(e) {
+function u(e) {
     let t = Object.keys(e)[0];
     return `${t}(${e[t]})`;
 }
-let u = /rgba\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)/;
+let c = /rgba\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)/;
 function _(e) {
-    let t = e.match(u);
+    let t = e.match(c);
     return (null != t && (e = `rgba(${0 | t[1]}, ${0 | t[2]}, ${0 | t[3]}, ${t[4]})`), e);
 }
 function E(e, t, n) {
     return void 0 !== t && void 0 != n ? l()(t, n) : e;
 }
-function A(e, t) {
+function f(e, t) {
     let n,
         {
             toValueMin: r,
@@ -27,10 +27,10 @@ function A(e, t) {
             friction: l = 0,
             loop: o,
             reverse: d,
-            invert: c,
-            callback: u,
+            invert: u,
+            callback: c,
             type: _ = "spring",
-            shouldLoop: f,
+            shouldLoop: A,
             durationMin: h,
             durationMax: I,
             ...p
@@ -40,15 +40,15 @@ function A(e, t) {
         T = E(t.toValue, r, a),
         S = i[_](e, { ...p, toValue: T, tension: s, friction: l, duration: g }),
         N = S;
-    if (d || c) {
+    if (d || u) {
         let r = E(t.duration, h, I);
         ((n = i[_](e, { ...p, toValue: d ? m : -T, tension: s, friction: l, duration: r })), (N = i.sequence([S, n])));
     }
     o
         ? N.start(() => {
-              (!f || (f && f())) && (u ? u(A.bind(null, e, t)) : A(e, t));
+              (!A || (A && A())) && (c ? c(f.bind(null, e, t)) : f(e, t));
           })
-        : N.start(u);
+        : N.start(c);
 }
 i.inject.ApplyAnimatedValues(
     function (e, t, n) {
@@ -59,7 +59,7 @@ i.inject.ApplyAnimatedValues(
             d().setValueForStyles(
                 e,
                 ((i = t.style) &&
-                    (i.transform && (i.transform = i.WebkitTransform = i.MozTransform = i.transform.map(c).join(" ")),
+                    (i.transform && (i.transform = i.WebkitTransform = i.MozTransform = i.transform.map(u).join(" ")),
                     i.color && (i.color = _(i.color)),
                     i.backgroundColor && (i.backgroundColor = _(i.backgroundColor))),
                 i),
@@ -69,13 +69,13 @@ i.inject.ApplyAnimatedValues(
     },
     (e) => e,
 );
-let f = {
+let A = {
     ...i,
     Easing: a(),
     accelerate: function (e) {
         return ((e.transform = e.transform || []), e.transform.push({ translateZ: 0 }), e);
     },
-    animate: A,
+    animate: f,
     interpolate: function (e) {
         for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
         return e.interpolate({ inputRange: [0, 1], outputRange: n });
@@ -94,4 +94,4 @@ let f = {
     section: i.createAnimatedComponent("section"),
     video: i.createAnimatedComponent("video"),
 };
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

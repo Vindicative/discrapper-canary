@@ -1,77 +1,87 @@
-var e = n(477900);
+var i = n(477900);
 n(582128);
 var r = n(403581),
-    a = n(772707),
-    l = n(448645),
-    s = n(423814),
+    a = n(617020),
+    s = n(927578),
+    l = n(423814),
     o = n(77528),
-    c = n(783420),
-    u = n(511484),
-    p = n(682901),
-    d = n(792996);
+    d = n(363075),
+    u = n(783420),
+    c = n(511484),
+    _ = n(832608),
+    E = n(682901),
+    f = n(146587),
+    A = n(356757);
 n.d(
     t,
     {},
     {
-        A: function (i) {
+        A: function (e) {
             let {
                     transitionState: t,
                     title: n,
-                    subtitle: b,
-                    graphic: k,
-                    guildBoostProps: v,
-                    onClose: C,
-                    onSecondaryClick: h,
+                    subtitle: h,
+                    graphic: I,
+                    guildBoostProps: p,
+                    onClose: m,
+                    onSecondaryClick: g,
                     onSubscribeModalClose: T,
-                    secondaryCTA: m,
-                    gradientColor: x = "nitro-pink",
-                    badgeType: y = null,
-                    badgeVariant: g = "expressive",
-                    premiumModalAnalyticsLocation: w,
-                    subscriptionTier: _ = p.pe.TIER_2,
-                    hidePremiumOfferUpsell: f,
-                    children: j,
-                } = i,
-                A = (0, o.V)(),
-                I = (0, s.O)(),
-                S = !f && (A?.subscriptionTrial?.skuId === _ || (0, u.U9)(I, _)) && null == v,
-                z = d.intl.string(d.t.pj0XBN);
-            S &&
-                (null != A
-                    ? (z = (0, l.FY)({
-                          intervalType: A?.subscriptionTrial?.interval,
-                          intervalCount: A?.subscriptionTrial?.intervalCount,
+                    secondaryCTA: S,
+                    gradientColor: N = "nitro-pink",
+                    badgeType: C = null,
+                    badgeVariant: O = "expressive",
+                    premiumModalAnalyticsLocation: R,
+                    subscriptionTier: y = E.pe.TIER_2,
+                    hidePremiumOfferUpsell: L,
+                    brandRefresh: b = !1,
+                    children: D,
+                } = e,
+                v = null != p,
+                P = (0, o.V)(),
+                M = (0, l.O)(),
+                U = (0, d.r6)(),
+                w = !L && (P?.subscriptionTrial?.skuId === y || (0, c.U9)(M, y)) && !v,
+                G = b
+                    ? (0, _.A)({ trialOffer: P, discountOffer: M, subscriptionTier: y, hidePremiumOfferUpsell: L || v })
+                    : f.intl.string(f.t.pj0XBN);
+            !b &&
+                w &&
+                (null != P
+                    ? (G = (0, s.FY)({
+                          intervalType: P?.subscriptionTrial?.interval,
+                          intervalCount: P?.subscriptionTrial?.intervalCount,
                       }))
-                    : null != I && (z = d.intl.formatToPlainString(d.t.bkQ4bH, { percent: I.discount.amount })));
-            let M = "beta" === y ? "beta" : null != A ? "free_trial" : y;
-            return (0, e.jsx)(c.A, {
-                subscriptionTier: _,
+                    : null != M && (G = f.intl.formatToPlainString(f.t.bkQ4bH, { percent: M.discount.amount })));
+            let x = "beta" === C ? "beta" : null != P ? "free_trial" : C;
+            return (0, i.jsx)(u.A, {
+                subscriptionTier: y,
                 onSubscribeModalClose: T,
-                premiumModalAnalyticsLocation: w,
-                children: (i) => {
-                    let { onClick: l } = i;
-                    return (0, e.jsx)(a.k, {
-                        title: n,
-                        subtitle: b,
-                        graphic: k,
-                        gradientColor: x,
-                        transitionState: t,
-                        onClose: async () => await C(),
-                        actions: [
-                            { text: m, variant: "secondary", size: "md", onClick: h },
-                            {
-                                text: z,
-                                variant: "expressive",
-                                size: "md",
-                                onClick: async (i) => {
-                                    (null == T && (await C()), l(i));
+                premiumModalAnalyticsLocation: R,
+                children: (e) => {
+                    let { onClick: s } = e,
+                        l = (0, i.jsx)(a.k, {
+                            title: n,
+                            subtitle: h,
+                            graphic: I,
+                            gradientColor: N,
+                            transitionState: t,
+                            onClose: async () => await m(),
+                            actions: [
+                                { text: S, variant: "secondary", size: "md", onClick: g },
+                                {
+                                    text: U ? f.intl.string(f.t.zpi5pg) : G,
+                                    variant: "expressive",
+                                    size: "md",
+                                    onClick: async (e) => {
+                                        (null == T && (await m()), s(e));
+                                    },
+                                    icon: r.NitroWheelIcon,
                                 },
-                                icon: r.NitroWheelIcon,
-                            },
-                        ],
-                        ...(null !== M && { badge: { type: M, variant: g } }),
-                        children: j,
-                    });
+                            ],
+                            ...(!b && null !== x && { badge: { type: x, variant: O } }),
+                            children: D,
+                        });
+                    return b ? (0, i.jsx)("div", { className: `${A.z4} ${A.df}`, children: l }) : l;
                 },
             });
         },

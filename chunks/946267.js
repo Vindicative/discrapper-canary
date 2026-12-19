@@ -1,4 +1,4 @@
-n.d(t, { A: () => N });
+n.d(t, { A: () => O });
 var i = n(858899),
     r = n(73153),
     a = n(574172),
@@ -6,68 +6,71 @@ var i = n(858899),
     l = n(625180),
     o = n(991690),
     d = n(439372),
-    c = n(462972),
-    u = n(308277),
+    u = n(462972),
+    c = n(308277),
     _ = n(95701),
     E = n(129230),
-    A = n(91242),
-    f = n(457827),
-    h = n(652215);
-class I extends d.A {
+    f = n(91242),
+    A = n(936235),
+    h = n(457827),
+    I = n(957959),
+    p = n(652215);
+class m extends d.A {
     static displayName = "FramesManager";
     actions = {
         RPC_APP_DISCONNECTED: (e) => {
             this.handleRPCDisconnect(e);
         },
         FRAME_LAUNCH: (e) => {
-            let { applicationId: t, analyticsContext: n } = e;
-            (0, c.Pd)(t, n);
+            let { applicationId: t, analyticsContext: n, surface: i } = e;
+            (0, I.A)(i) || (0, u.Pd)(t, n);
         },
         FRAME_LAUNCH_FAIL: (e) => {
-            let { applicationId: t, error: n, analyticsContext: i } = e;
-            (0, c.ms)(t, n, i);
+            let { applicationId: t, error: n, analyticsContext: i, surface: r } = e;
+            (0, I.A)(r) || (0, u.ms)(t, n, i);
         },
         FRAME_STOP: (e) => {
-            let { applicationId: t } = e;
-            (0, c.iG)(t);
+            let { applicationId: t, surface: n } = e;
+            (0, I.A)(n) || (0, u.iG)(t);
         },
         VOICE_CHANNEL_SELECT: (e) => {
             this.handleVoiceChannelSelect(e);
         },
         CHANNEL_DELETE: (e) => {
             let { channel: t } = e;
-            for (let e of A.A.getFramesForChannel(t.id)) (0, f.r)(e.id);
+            for (let e of f.A.getFramesForChannel(t.id)) (0, h.r)(e.id);
         },
         GUILD_DELETE: (e) => {
             let { guild: t } = e;
             if (!("unavailable" in t) || !0 !== t.unavailable)
-                for (let e of A.A.getAllFrames())
+                for (let e of f.A.getAllFrames())
                     e.surface.type !== o.U.MAIN &&
                         e.surface.type !== o.U.OVERLAY &&
                         e.surface.guildId === t.id &&
-                        (0, f.r)(e.id);
+                        (0, h.r)(e.id);
         },
         CHANNEL_UPDATES: (e) => {
             let { channels: t } = e;
             for (let e of t)
                 if (!(0, _.Gw)(e.type))
-                    for (let t of A.A.getFramesForChannel(e.id))
-                        t.surface.type !== o.U.MAIN && t.applicationId !== e.application_id && (0, f.r)(t.id);
+                    for (let t of f.A.getFramesForChannel(e.id))
+                        t.surface.type !== o.U.MAIN && t.applicationId !== e.application_id && (0, h.r)(t.id);
         },
     };
     handleVoiceChannelSelect = (e) => {
         let { channelId: t, currentVoiceChannelId: n } = e;
         if (null != n && n !== t)
-            for (let e of A.A.getFramesForSurface({ type: o.U.VOICE_CHANNEL, channelId: n })) (0, f.r)(e.id);
+            for (let e of f.A.getFramesForSurface({ type: o.U.VOICE_CHANNEL, channelId: n })) (0, h.r)(e.id);
     };
     handleRPCDisconnect = (e) => {
         let { reason: t } = e;
-        if (null == t || !(0, u.A)(e)) return;
-        let n = A.A.getFrameByEmbeddedContext(e.context, e.source.iframeId);
+        if (null == t || !(0, c.A)(e)) return;
+        let n = f.A.getFrameByEmbeddedContext(e.context, e.source.iframeId);
         null != n &&
-            ((0, f.r)(n.id),
-            t.code !== h.YI$.CLOSE_NORMAL &&
-                (E.default.track(h.HAw.ACTIVITY_CLOSED_RPC_ERROR, {
+            ((0, A.A)(n.id),
+            (0, h.r)(n.id),
+            t.code !== p.YI$.CLOSE_NORMAL &&
+                (E.default.track(p.HAw.ACTIVITY_CLOSED_RPC_ERROR, {
                     rpc_close_code: t.code,
                     rpc_message: t.message,
                     application_id: n.applicationId,
@@ -75,12 +78,12 @@ class I extends d.A {
                 this.showRPCDisconnectErrorUI(t)));
     };
 }
-var p = n(165610),
-    m = n(392164),
-    g = n(792996);
-let T = !1,
-    S = !1,
-    N = new (class extends I {
+var g = n(165610),
+    T = n(392164),
+    S = n(146587);
+let N = !1,
+    C = !1,
+    O = new (class extends m {
         static displayName = "FramesWebManager";
         _initialize() {
             (super._initialize(),
@@ -100,29 +103,29 @@ let T = !1,
         }
         handlePopoutWindowOpen = (e) => {
             let { key: t } = e;
-            t === h.MLl.ACTIVITY_POPOUT && (S = !1);
+            t === p.MLl.ACTIVITY_POPOUT && (C = !1);
         };
         handlePopoutWindowUpdate = () => {
-            let e = T,
-                t = s.A.getWindowOpen(h.MLl.ACTIVITY_POPOUT);
-            if ((!e || t || S || l.A.clearMainFrameSlot(), (T = t), !s.A.getWindowOpen(m.f)))
-                for (let e of A.A.getFramesForSurface(p.ZN)) (0, p.zB)(e) === m.f && (0, f.r)(e.id);
+            let e = N,
+                t = s.A.getWindowOpen(p.MLl.ACTIVITY_POPOUT);
+            if ((!e || t || C || l.A.clearMainFrameSlot(), (N = t), !s.A.getWindowOpen(T.f)))
+                for (let e of f.A.getFramesForSurface(g.ZN)) (0, g.zB)(e) === T.f && (0, h.r)(e.id);
         };
         handleLogout = () => {
-            for (let e of A.A.getFramesForSurface(p.ZN)) (0, f.r)(e.id);
+            for (let e of f.A.getFramesForSurface(g.ZN)) (0, h.r)(e.id);
         };
         handleFrameLaunch = (e) => {
             let { frameId: t, hostWindowKey: n } = e;
-            n !== m.f || s.A.getWindowOpen(m.f) || (0, f.r)(t);
+            n !== T.f || s.A.getWindowOpen(T.f) || (0, h.r)(t);
         };
         handlePopInFrame = () => {
-            ((S = !0), a.close(h.MLl.ACTIVITY_POPOUT));
-            let e = A.A.getMainFrame();
-            null != e && (e.intent === p.sV.MAIN ? l.A.resetFrameLayoutModes(e.id) : l.A.clearMainFrameSlot());
+            ((C = !0), a.close(p.MLl.ACTIVITY_POPOUT));
+            let e = f.A.getMainFrame();
+            null != e && (e.intent === g.sV.MAIN ? l.A.resetFrameLayoutModes(e.id) : l.A.clearMainFrameSlot());
         };
         showRPCDisconnectErrorUI(e) {
             let { code: t, message: n } = e,
-                r = `${g.intl.formatToPlainString(g.t.hbiAO6, { code: t })}: ${n}`;
+                r = `${S.intl.formatToPlainString(S.t.hbiAO6, { code: t })}: ${n}`;
             (0, i.P0)({ text: r, variant: "critical" });
         }
     })();

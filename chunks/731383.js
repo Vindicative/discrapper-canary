@@ -1,34 +1,34 @@
-var l = n(582128),
-    i = n(964486),
-    r = n(149468),
-    a = n(734057),
-    s = n(309010),
+var i = n(582128),
+    r = n(964486),
+    a = n(149468),
+    s = n(734057),
+    l = n(309010),
     o = n(129230),
-    u = n(189551),
-    d = n(307731),
+    d = n(189551),
+    u = n(307731),
     c = n(652215);
 n.d(
     t,
     {},
     {
         i: (e) => {
-            let { emojiId: t, currentGuildId: n, popoutData: m, nonce: h, demoMode: f } = e,
-                { current: p } = l.useRef({
+            let { emojiId: t, currentGuildId: n, popoutData: _, nonce: E, demoMode: f } = e,
+                { current: A } = i.useRef({
                     guild_id: n,
                     emoji_id: t,
-                    ...(0, r.dI)(a.A.getChannel(s.Ay.getChannelId(n))),
+                    ...(0, a.dI)(s.A.getChannel(l.Ay.getChannelId(n))),
                 });
             return (
-                (0, i.Ay)(() => {
-                    ((0, u.K)(d.Vl.TrackOpenPopoutUsed),
+                (0, r.Ay)(() => {
+                    ((0, d.K)(u.Vl.TrackOpenPopoutUsed),
                         f ||
                             o.default.track(c.HAw.OPEN_POPOUT, {
-                                type: m?.analyticsType ?? "Standard Emoji Popout",
-                                nonce: h,
-                                ...p,
+                                type: _?.analyticsType ?? "Standard Emoji Popout",
+                                nonce: E,
+                                ...A,
                             }));
                 }),
-                p
+                A
             );
         },
     },

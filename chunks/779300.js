@@ -1,55 +1,62 @@
-var l = t(894279),
-    s = t(398251);
+var i = n(894279),
+    r = n(398251);
 function a(e) {
     return isNaN(e) ? 0 : Math.min(Math.max(Math.round(100 * e), 0), 100);
 }
-t.d(
-    n,
+n.d(
+    t,
     {},
     {
-        CZ: function (e, n, t, a) {
-            let i,
-                r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
-            if (null == e) return r ? { value: { status: "skeleton" }, label: { status: "skeleton" } } : null;
-            let o = n(e.fields.value, [s.o.STRING, s.o.NUMBER]),
-                u = n(e.fields.label, [s.o.STRING]),
-                c = n(e.fields.icon, [s.o.MEDIA]);
-            if (null == o) i = { status: "skeleton" };
+        CZ: function (e, t, n, a) {
+            let s,
+                l = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
+            if (null == e) return l ? { value: { status: "skeleton" }, label: { status: "skeleton" } } : null;
+            let o = t(e.fields.value, [r.o.STRING, r.o.NUMBER]),
+                d = t(e.fields.label, [r.o.STRING]),
+                u = t(e.fields.icon, [r.o.MEDIA]);
+            if (null == o) s = { status: "skeleton" };
             else
-                i = {
+                s = {
                     status: "value",
                     text:
-                        o.type === s.o.STRING
+                        o.type === r.o.STRING
                             ? o.value
-                            : o.presentationType === l.P.DURATION
+                            : o.presentationType === i.P.DURATION
                               ? a(o.value)
-                              : t.format(o.value),
-                    icon: c?.media ?? null,
+                              : n.format(o.value),
+                    icon: u?.media ?? null,
                 };
             return {
-                value: i,
+                value: s,
                 label:
                     null == e.fields.label
                         ? { status: "hidden" }
-                        : null == u
+                        : null == d
                           ? { status: "skeleton" }
-                          : { status: "value", text: u.value },
+                          : { status: "value", text: d.value },
             };
         },
-        Hx: function (e, n, t) {
-            let l = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
+        Hx: function (e, t, n) {
+            let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
                 a = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
-            if (null == e) return l ? { status: "skeleton" } : { status: "hidden" };
-            let i = n(e.fields.text, [s.o.STRING, s.o.NUMBER]),
-                r = a ? null : n(e.fields.label, [s.o.STRING, s.o.NUMBER]);
-            if (null == i && null == r) return { status: "skeleton" };
-            let o = n(e.fields.icon, [s.o.MEDIA]),
-                u = null == r || "" === r.value ? "" : `${"number" == typeof r.value ? t.format(r.value) : r.value}: `,
-                c = null == i || "" === i.value ? "\u2013" : "number" == typeof i.value ? t.format(i.value) : i.value;
-            return { status: "value", text: `${u}${c}`, icon: o?.media ?? null };
+            if (null == e) return i ? { status: "skeleton" } : { status: "hidden" };
+            let s = t(e.fields.text, [r.o.STRING, r.o.NUMBER]),
+                l = a ? null : t(e.fields.label, [r.o.STRING, r.o.NUMBER]);
+            if (null == s && null == l) return { status: "skeleton" };
+            let o = t(e.fields.icon, [r.o.MEDIA]),
+                d = null == l || "" === l.value ? "" : `${"number" == typeof l.value ? n.format(l.value) : l.value}: `,
+                u = null == s || "" === s.value ? "\u2013" : "number" == typeof s.value ? n.format(s.value) : s.value;
+            return { status: "value", text: `${d}${u}`, icon: o?.media ?? null };
         },
-        eq: function (e, n) {
-            return null == e ? 0 : null == n ? a(e.value) : 0 === n.value ? 0 : a(e.value / n.value);
+        Mn: function (e, t, n) {
+            let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3],
+                a = e?.fields[t];
+            if (null == a) return i ? { status: "skeleton" } : { status: "hidden" };
+            let s = n(a, [r.o.STRING]);
+            return null == s ? { status: "skeleton" } : { status: "value", text: s.value };
+        },
+        eq: function (e, t) {
+            return null == e ? 0 : null == t ? a(e.value) : 0 === t.value ? 0 : a(e.value / t.value);
         },
         rr: a,
     },

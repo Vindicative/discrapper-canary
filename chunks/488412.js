@@ -1,28 +1,26 @@
 n(321073);
-var l = n(697361),
-    r = n(667931);
-function i(e) {
-    if (e < 1e3) return String(e);
-    if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
-    let t = e / 1e3;
-    return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
-}
-function a(e) {
+var r = n(697361),
+    s = n(667931),
+    a = n(691401),
+    l = n(817784),
+    i = n(146587);
+function u(e) {
     var t;
-    return (t = Math.round(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
+    return (t = (0, a.K)(e)) < 1e3 ? `${t}ms` : `${(t / 1e3).toFixed(1)}s`;
 }
-function s(e) {
+function o(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "span";
     return `${e} ${t}${1 === e ? "" : "s"}`;
 }
-function u(e) {
-    return a(e.count > 1 ? e.totalMs : e.end - e.start);
+function d(e) {
+    return u(e.count > 1 ? e.totalMs : e.end - e.start);
 }
-let o = ["Arguments", "Result", "Usage", "Details"];
-function c(e, t) {
+let c = new Set(["queue_ms", "dns_ms", "connect_ms", "tls_ms", "request_ms", "download_ms"]),
+    p = ["Arguments", "Result", "Usage", "Details"];
+function h(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
-function d(e) {
+function f(e) {
     return `$${e.toFixed(e < 1 ? 3 : 2)}`;
 }
 n.d(
@@ -30,99 +28,83 @@ n.d(
     {},
     {
         $Q: function (e) {
-            return 0 === e ? "0" : a(e);
-        },
-        Jw: function (e) {
-            let { model: t } = e;
-            return 0 === t.calls
-                ? null
-                : [
-                      s(t.calls, "model call"),
-                      `${i(t.input)} in`,
-                      `${i(t.output)} out`,
-                      `${i(t.cacheRead)} cache read`,
-                      `${i(t.cacheWrite)} cache write`,
-                      d(t.costUsd),
-                  ].join(" \xb7 ");
+            return 0 === e ? "0" : u(e);
         },
         LK: function (e) {
-            let t = (0, r.bM)(e)?.end;
-            return null != t ? `${(t / 1e3).toFixed(2)}s` : (0, r.lp)(e) ? "interrupted" : "still running";
+            if (null != e.headline) return `${e.headline.label} ${(e.headline.ms / 1e3).toFixed(2)}s`;
+            let t = (0, s.bM)(e)?.end;
+            return null != t ? `${(t / 1e3).toFixed(2)}s` : (0, s.lp)(e) ? "interrupted" : "still running";
         },
         Pv: { running: "Running", ok: "Done", error: "Failed" },
-        Rx: {
-            op: "Operation",
-            model: "Model",
-            tool: "Tool",
-            setup: "Setup",
-            worktree: "Git worktree",
-            sandbox: "Sandbox",
-            build: "Build",
-            platform: "Platform",
-            other: "Other",
-        },
         Tl: function (e) {
-            return [
-                (0, l.R)(new Date(e.started_at).toISOString()) ?? "",
-                s(e.spans.length),
-                (0, r.Sj)((0, r.bM)(e)?.attrs),
-            ]
+            let t = "launch" === e.category_set ? e.spans.filter((e) => !e.browserPhase).length : e.spans.length;
+            return [(0, r.R)(new Date(e.started_at).toISOString()) ?? "", o(t), (0, s.Sj)((0, s.bM)(e)?.attrs)]
                 .filter((e) => "" !== e)
                 .join(" \xb7 ");
         },
-        Zy: a,
+        UK: f,
+        Zy: u,
+        _y: function (e) {
+            if (e < 1e3) return String(e);
+            if (e >= 1e6) return `${(e / 1e6).toFixed(1)}M`;
+            let t = e / 1e3;
+            return `${t < 10 ? t.toFixed(1) : Math.round(t)}k`;
+        },
         n2: function (e) {
-            return e.marker ? `at ${a(e.start)}` : u(e);
+            return e.marker ? `at ${u(e.start)}` : d(e);
         },
         oX: function (e) {
-            return s(e.count, "smaller span");
+            return i.intl.formatToPlainString(l.default.nGUkob, { count: e.count });
         },
         qL: function (e) {
-            let t = [c("Start", `+${a(e.start)}`)];
-            (e.marker || t.push(c("Duration", u(e))),
-                e.count > 1
-                    ? t.push(
-                          c("Calls", String(e.count)),
-                          c("Longest call", a(e.maxMs)),
-                          c("Spread over", a(e.end - e.start)),
-                      )
-                    : e.children.length > 0 && t.push(c("Self time", a(e.selfMs))));
+            let t = [h("Start", `+${u(e.start)}`)];
+            if ((e.marker || t.push(h("Duration", d(e))), e.count > 1))
+                t.push(
+                    h("Calls", String(e.count)),
+                    h("Longest call", u(e.maxMs)),
+                    h("Spread over", u(e.end - e.start)),
+                );
+            else if (e.children.length > 0) {
+                let n = u(e.selfMs);
+                t.push(h("Self time", null == e.span.requestTiming ? n : `${n} outside visible child calls`));
+            }
             let n = e.span.waits_on;
-            null != n && t.push(c("Waited on", `${n.span_name} in ${n.trace_name}`));
-            let l = [
+            null != n && t.push(h("Waited on", `${n.span_name} in ${n.trace_name}`));
+            let r = [
                 e.parallel ? "ran in parallel with a sibling" : null,
                 e.running ? "still running" : null,
                 e.outlivedParent ? "outlived its parent" : null,
             ].filter((e) => null != e);
-            (l.length > 0 && t.push(c("Notes", l.join(", "))),
-                null != e.span.error && t.push(c("Error", e.span.error)));
-            let r = new Map();
+            (r.length > 0 && t.push(h("Notes", r.join(", "))),
+                null != e.span.error && t.push(h("Error", e.span.error)));
+            let s = new Map();
             for (let [t, n] of Object.entries({ ...e.span.attrs, ...(1 === e.count ? e.span.details : null) })) {
-                var i, s;
-                let l =
-                        ((i = e),
-                        "args" === (s = t) || s.startsWith("arg ")
+                var a, l;
+                if (null != e.span.requestTiming && c.has(t)) continue;
+                let r =
+                        ((a = e),
+                        "args" === (l = t) || l.startsWith("arg ")
                             ? "Arguments"
-                            : "result" === s || "result_chars" === s
+                            : "result" === l || "result_chars" === l
                               ? "Result"
-                              : "model" === i.service
+                              : "model" === a.service
                                 ? "Usage"
                                 : "Details"),
-                    a = "cost_usd" === t ? d(Number(n)) : String(n);
-                r.set(l, [...(r.get(l) ?? []), c(t.replace(/_/g, " "), a)]);
+                    i = "cost_usd" === t ? f(Number(n)) : String(n);
+                s.set(r, [...(s.get(r) ?? []), h(t.replace(/_/g, " "), i)]);
             }
             return [
                 { title: null, rows: t },
-                ...o.flatMap((e) => {
-                    let t = r.get(e);
+                ...p.flatMap((e) => {
+                    let t = s.get(e);
                     return null == t ? [] : [{ title: e, rows: t }];
                 }),
             ];
         },
         qO: function (e, t) {
             let n = e.categories.find((e) => e.category === t)?.ms ?? 0;
-            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${a(n)}`;
+            return 0 === n || 0 === e.busyMs ? null : `${Math.round((n / e.busyMs) * 100)}% \xb7 ${u(n)}`;
         },
-        xo: s,
+        xo: o,
     },
 );

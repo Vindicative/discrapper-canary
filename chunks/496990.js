@@ -1,7 +1,7 @@
 (n.d(t, { A: () => w }), n(938796));
 var i = n(665260),
-    r = n(855986),
-    l = n(73153),
+    l = n(855986),
+    r = n(73153),
     s = n(46653),
     a = n(734057),
     o = n(71393),
@@ -9,19 +9,19 @@ var i = n(665260),
     d = n(543465),
     c = n(927813),
     h = n(661191),
-    f = n(832712),
-    g = n(477427),
+    g = n(832712),
+    f = n(477427),
     A = n(393432),
-    p = n(790782),
-    I = n(355097),
-    m = n(652215);
-let E = [
+    I = n(790782),
+    m = n(355097),
+    E = n(652215);
+let p = [
         { timeSinceJoin: +c.A.Millis.HOUR, sends: 1, viewTime: +c.A.Millis.MINUTE },
         { timeSinceJoin: +c.A.Millis.DAY, sends: 2, viewTime: 2 * c.A.Millis.MINUTE },
         { timeSinceJoin: +c.A.Millis.WEEK, sends: 5, viewTime: 5 * c.A.Millis.MINUTE },
         { timeSinceJoin: +c.A.Millis.DAYS_30, sends: 10, viewTime: 30 * c.A.Millis.MINUTE },
     ],
-    S = 5 * E[E.length - 1].viewTime,
+    S = 5 * p[p.length - 1].viewTime,
     C = c.A.Millis.WEEK,
     _ = { channels: {} },
     N = new Set(),
@@ -30,12 +30,12 @@ let E = [
     v = 0;
 function M() {
     if (null == T || !O(T)) return !1;
-    let e = D(T);
+    let e = R(T);
     if (e.lastActionTime > Date.now() - c.A.Millis.DAY && e.viewDuration > S) return !1;
     let t = Date.now();
     return ((e.lastActionTime = t), (e.viewDuration += t - y), (y = t), !0);
 }
-function R() {
+function D() {
     return (
         0 !== v && (clearInterval(v), (v = 0)),
         d.Ay.useNewNotifications &&
@@ -45,7 +45,7 @@ function R() {
         !1
     );
 }
-function D(e) {
+function R(e) {
     return (e in _.channels || (_.channels[e] = { lastActionTime: 0, viewDuration: 0, numSends: 0 }), _.channels[e]);
 }
 function O(e) {
@@ -60,7 +60,7 @@ function O(e) {
     )
         return !1;
     let n = d.Ay.resolveUnreadSetting(t);
-    return d.Ay.getChannelUnreadSetting(t.guild_id, t.id) === p.e.UNSET && n !== p.e.ALL_MESSAGES;
+    return d.Ay.getChannelUnreadSetting(t.guild_id, t.id) === I.e.UNSET && n !== I.e.ALL_MESSAGES;
 }
 function x(e, t) {
     if (null == t) return !1;
@@ -68,17 +68,17 @@ function x(e, t) {
     return (
         null != n &&
         !!(
-            (null != n.message_notifications && n.message_notifications !== m.orn.NULL) ||
-            (null != n.flags && (0, i.br)(n.flags, I.vv.UNREADS_ALL_MESSAGES | I.vv.UNREADS_ONLY_MENTIONS))
+            (null != n.message_notifications && n.message_notifications !== E.orn.NULL) ||
+            (null != n.flags && (0, i.br)(n.flags, m.vv.UNREADS_ALL_MESSAGES | m.vv.UNREADS_ONLY_MENTIONS))
         )
     );
 }
-class L extends r.Ay.PersistedStore {
+class L extends l.Ay.PersistedStore {
     static displayName = "UnreadSettingNoticeStore2";
     static persistKey = "UnreadSettingNoticeStore2";
     initialize(e) {
         (null != e && (_.channels = e.channels),
-            this.syncWith([d.Ay], R),
+            this.syncWith([d.Ay], D),
             this.waitFor(s.default, a.A, o.A, u.Ay, d.Ay));
     }
     getState() {
@@ -89,50 +89,50 @@ class L extends r.Ay.PersistedStore {
     }
     maybeAutoUpgradeChannel(e) {
         var t, n, i;
-        let r;
+        let l;
         if (!O(e)) return !1;
-        let l = a.A.getBasicChannel(e);
+        let r = a.A.getBasicChannel(e);
         return (
-            null != l &&
-            null != l.guild_id &&
+            null != r &&
+            null != r.guild_id &&
             !!(function (e) {
                 let t = o.A.getGuild(e.guild_id),
                     n = t?.joinedAt ?? new Date(),
                     i = Math.min(h.default.age(e.id), Date.now() - n.getTime()),
-                    r = _.channels[e.id];
-                if (null == r || r.lastActionTime < Date.now() - C) return !1;
-                for (let e of E)
-                    if (i < e.timeSinceJoin && (r.numSends >= e.sends || r.viewDuration >= e.viewTime)) return !0;
+                    l = _.channels[e.id];
+                if (null == l || l.lastActionTime < Date.now() - C) return !1;
+                for (let e of p)
+                    if (i < e.timeSinceJoin && (l.numSends >= e.sends || l.viewDuration >= e.viewTime)) return !0;
                 return !1;
-            })(l) &&
+            })(r) &&
             (delete _.channels[e],
             N.add(e),
-            (t = l.guild_id),
-            (n = l.id),
-            (i = p.e.ALL_MESSAGES),
-            (r = d.Ay.getChannelIdFlags(t, n)),
-            f.A.updateChannelOverrideSettings({
+            (t = r.guild_id),
+            (n = r.id),
+            (i = I.e.ALL_MESSAGES),
+            (l = d.Ay.getChannelIdFlags(t, n)),
+            g.A.updateChannelOverrideSettings({
                 guildId: t,
                 channelId: n,
                 settings: {
                     flags: (0, A.mD)(
-                        r,
-                        i === p.e.ALL_MESSAGES ? I.vv.UNREADS_ALL_MESSAGES : I.vv.UNREADS_ONLY_MENTIONS,
+                        l,
+                        i === I.e.ALL_MESSAGES ? m.vv.UNREADS_ALL_MESSAGES : m.vv.UNREADS_ONLY_MENTIONS,
                     ),
                 },
-                label: g.G_.unreads(i),
+                label: f.G_.unreads(i),
             }),
             !0)
         );
     }
 }
-let U = new L(l.h, {
+let U = new L(r.h, {
         CHANNEL_SELECT: function () {
             let e = M();
             return ((T = u.Ay.getChannelId()), (y = Date.now()), e);
         },
         CONNECTION_OPEN: function () {
-            ((T = u.Ay.getChannelId()), (y = Date.now()), R());
+            ((T = u.Ay.getChannelId()), (y = Date.now()), D());
             let e = Date.now() - C;
             h.default.forEach(_.channels, (t, n) => {
                 let { lastActionTime: i } = t;
@@ -142,7 +142,7 @@ let U = new L(l.h, {
         MESSAGE_CREATE: function (e) {
             if (e.optimistic || e.isPushNotification || e.message.author?.id !== s.default.getId() || !O(e.channelId))
                 return !1;
-            let t = D(e.channelId);
+            let t = R(e.channelId);
             ((t.lastActionTime = Date.now()), t.numSends++);
         },
     }),

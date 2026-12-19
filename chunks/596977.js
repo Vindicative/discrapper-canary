@@ -8,7 +8,7 @@ var i = n(91242),
 function d(e) {
     return "string" == typeof e && "" !== e ? e : void 0;
 }
-let c = {
+let u = {
     [o.e$_.OPEN_CONTEXT_MENU]: (e) =>
         "custom" !== e.args.type
             ? { result: { opened: !0 }, answered: "opened, no selection to make" }
@@ -54,6 +54,30 @@ let c = {
         result: { status: "permission_denied" },
         answered: "denied; an agent may not capture the screen",
     }),
+    [o.e$_.GET_LOCAL_CLIPS]: () => ({
+        result: { status: "permission_denied", clips: [] },
+        answered: "denied; an agent may not read local clips",
+    }),
+    [o.e$_.REQUEST_LOCAL_CLIPS_ACCESS]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not grant local clips access",
+    }),
+    [o.e$_.READ_LOCAL_CLIP_VIDEO]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not read local clips",
+    }),
+    [o.e$_.CREATE_LOCAL_CLIP]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not save a clip for the user",
+    }),
+    [o.e$_.END_LOCAL_CLIPS_SESSION]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not end a Clips session for the user",
+    }),
+    [o.e$_.SAVE_LOCAL_CLIP_EXPORT]: () => ({
+        result: { status: "permission_denied" },
+        answered: "denied; an agent may not save local clips for the user",
+    }),
     [o.e$_.SELECT_VOICE_CHANNEL]: (e) => ({
         result: null,
         answered: "not joined; an agent may not move the user in or out of voice",
@@ -69,8 +93,8 @@ let c = {
     [o.e$_.OPEN_INVITE_DIALOG]: () => ({ result: void 0, answered: "opened" }),
     [o.e$_.OPEN_SHARE_MOMENT_DIALOG]: () => ({ result: void 0, answered: "opened" }),
 };
-Object.keys(c);
-let u = { drain: () => [], end: () => {}, iframeId: null },
+Object.keys(u);
+let c = { drain: () => [], end: () => {}, iframeId: null },
     _ = [];
 function E(e) {
     let t = _.find((t) => t.iframeId === e.iframeId),
@@ -90,9 +114,9 @@ function E(e) {
                               answered: "screen capture allowed for the selected game capture",
                           }
                     : null;
-            })(e) ?? (null != t ? (c[e.cmd]?.(e) ?? null) : null);
+            })(e) ?? (null != t ? (u[e.cmd]?.(e) ?? null) : null);
     if (null == n) return null;
-    let { result: r, answered: d, options: u, subject: E } = n;
+    let { result: r, answered: d, options: c, subject: E } = n;
     return (
         null != t &&
             e.cmd !== o.e$_.GET_DEVICE_PERMISSIONS &&
@@ -100,39 +124,39 @@ function E(e) {
             t.recorded.push({
                 command: e.cmd,
                 answered: d,
-                ...(null != u && u.length > 0 ? { options: u } : {}),
+                ...(null != c && c.length > 0 ? { options: c } : {}),
                 ...(null != E ? { subject: E } : {}),
             }),
         { result: r }
     );
 }
-let A = 0;
-function f() {
-    (0, r.C)(_.length > 0 || A > 0 ? E : null);
+let f = 0;
+function A() {
+    (0, r.C)(_.length > 0 || f > 0 ? E : null);
 }
 n.d(
     t,
     {},
     {
         L0: function () {
-            (A++, f());
+            (f++, A());
             let e = !1;
             return () => {
-                e || ((e = !0), A--, f());
+                e || ((e = !0), f--, A());
             };
         },
         uE: function (e, t) {
-            if (null == e) return u;
+            if (null == e) return c;
             let n = { iframeId: e, recorded: [] };
             return (
                 t?.beneathBatches === !0 ? _.push(n) : _.unshift(n),
-                f(),
+                A(),
                 {
                     iframeId: e,
                     drain: () => n.recorded.splice(0, n.recorded.length),
                     end: () => {
                         let e = _.indexOf(n);
-                        -1 !== e && (_.splice(e, 1), f());
+                        -1 !== e && (_.splice(e, 1), A());
                     },
                 }
             );

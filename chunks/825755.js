@@ -10,16 +10,16 @@ let a = "",
     m = "",
     p = "",
     h = "",
-    C = "",
     f = "",
+    C = "",
+    g = "",
     E = "",
-    S = "",
-    g = !1,
+    S = !1,
     I = null,
     y = null,
     A = null,
-    P = null;
-function v() {
+    v = null;
+function P() {
     ((a = ""),
         (s = null),
         (o = ""),
@@ -29,15 +29,15 @@ function v() {
         (m = ""),
         (p = ""),
         (h = ""),
-        (C = ""),
         (f = ""),
+        (C = ""),
+        (g = ""),
         (E = ""),
-        (S = ""),
-        (g = !1),
+        (S = !1),
         (I = null),
         (y = null),
         (A = null),
-        (P = null));
+        (v = null));
 }
 function x() {
     I = null;
@@ -71,10 +71,10 @@ class b extends l.Ay.Store {
         return c;
     }
     get redirectedPaymentSourceId() {
-        return P;
+        return v;
     }
     clearRedirectedPaymentSourceId() {
-        P = null;
+        v = null;
     }
     getCreditCardInfo() {
         return { name: m };
@@ -83,10 +83,10 @@ class b extends l.Ay.Store {
         return u;
     }
     getBillingAddressInfo() {
-        return { name: m, email: p, country: d, line1: h, line2: C, city: f, postalCode: E, state: S };
+        return { name: m, email: p, country: d, line1: h, line2: f, city: C, postalCode: g, state: E };
     }
     get isBillingAddressInfoValid() {
-        return g;
+        return S;
     }
     get error() {
         return I;
@@ -103,12 +103,12 @@ let N = new b(i.h, {
             (d = t.country),
             (m = t.name),
             (h = t.line1),
-            (C = t.line2),
-            (f = t.city),
-            (E = t.postalCode),
-            (S = t.state),
+            (f = t.line2),
+            (C = t.city),
+            (g = t.postalCode),
+            (E = t.state),
             (p = t.email),
-            (g = n));
+            (S = n));
     },
     BRAINTREE_TOKENIZE_PAYPAL_START: function () {
         ((a = ""), (s = null));
@@ -120,12 +120,12 @@ let N = new b(i.h, {
             (m = l.name),
             (d = l.country),
             (h = l.line1),
-            (C = l.line2),
-            (f = l.city),
-            (E = l.postalCode),
-            (S = l.state),
+            (f = l.line2),
+            (C = l.city),
+            (g = l.postalCode),
+            (E = l.state),
             (p = l.email),
-            (g = d.length > 0));
+            (S = d.length > 0));
     },
     BRAINTREE_TOKENIZE_VENMO_START: function () {
         ((o = ""), (s = null));
@@ -145,13 +145,13 @@ let N = new b(i.h, {
     NEW_PAYMENT_SOURCE_CLEAR_ERROR: x,
     BILLING_PAYMENT_SOURCE_CREATE_FAIL: _,
     STRIPE_TOKEN_FAILURE: _,
-    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: v,
-    LOGOUT: v,
+    BILLING_PAYMENT_SOURCE_CREATE_SUCCESS: P,
+    LOGOUT: P,
     BILLING_POPUP_BRIDGE_CALLBACK: function (e) {
         let { query: t } = e;
         t?.payment_id != null
             ? ((A = !0), (y = t.payment_id))
-            : t?.payment_source_id != null && ((A = !0), (P = t.payment_source_id));
+            : t?.payment_source_id != null && ((A = !0), (v = t.payment_source_id));
     },
     RESET_PAYMENT_ID: function () {
         ((A = !1), (y = null));

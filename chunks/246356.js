@@ -6,8 +6,8 @@ n.d(
     {
         A: function (e) {
             let { children: t } = e,
-                { preventIdle: n, allowIdle: a } = (0, s.o)("popup");
-            return (i.useEffect(() => (n(), () => a()), [a, n]), t);
+                { preventIdle: n, allowIdle: o } = (0, s.o)("popup");
+            return (i.useEffect(() => (n(), () => o()), [o, n]), t);
         },
     },
 );

@@ -1,1 +1,1 @@
-e.exports = "/assets/c7a87775eda27e5b.svg";
+e.exports = r.p + "0be701db53325b4e.wasm";

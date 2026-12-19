@@ -1,34 +1,34 @@
 var i = e(477900),
-    a = e(582128),
-    l = e(503698),
-    s = e.n(l),
+    l = e(582128),
+    a = e(503698),
+    s = e.n(a),
     r = e(508602),
-    o = e(189213),
+    o = e(404938),
     c = e(136969),
     u = e(607470),
     d = e(273185),
     I = e(110168),
     E = e(390248),
     _ = e(961440),
-    C = e(792996),
+    C = e(146587),
     p = e(383999);
-function h(t) {
-    let { attachment: n } = t,
-        { url: e, description: a } = n;
-    return null == e ? null : (0, i.jsx)(v, { url: e, description: a });
-}
 function S(t) {
+    let { attachment: n } = t,
+        { url: e, description: l } = n;
+    return null == e ? null : (0, i.jsx)(f, { url: e, description: l });
+}
+function h(t) {
     let { embed: n } = t;
     if (!_.Tj.has(n.type)) return null;
     let e = void 0 !== n.video && n.type !== r.A.GIFV ? n.video.url : (n.thumbnail?.url ?? n.image?.url);
-    return null == e ? null : (0, i.jsx)(v, { url: e });
+    return null == e ? null : (0, i.jsx)(f, { url: e });
 }
-function v(t) {
+function f(t) {
     let { url: n, description: e } = t,
-        a = (0, d.r1)(n);
+        l = (0, d.r1)(n);
     return (0, i.jsx)("div", {
         className: p.il,
-        children: a
+        children: l
             ? (0, i.jsx)(u.A, { className: s()(p.Ki, p.$_), controls: !0, src: n })
             : (0, i.jsx)("img", { className: s()(p.Sl, p.$_), src: n, alt: e }),
     });
@@ -41,34 +41,35 @@ e.d(
             let {
                     channelId: n,
                     messageId: e,
-                    isReportFalsePositiveLoading: l,
+                    isReportFalsePositiveLoading: a,
                     analyticsContext: s,
                     attachmentPreview: r,
                     embedPreview: c,
-                    onConfirmPress: u,
-                    transitionState: d,
-                    onClose: I,
+                    componentMediaPreview: u,
+                    onConfirmPress: d,
+                    transitionState: I,
+                    onClose: _,
                 } = t,
-                _ = a.useCallback(() => {
+                p = l.useCallback(() => {
                     ((0, E.hv)({
                         action: E.rY.EXPLICIT_MEDIA_FALSE_POSITIVE_CLICK_CANCEL,
                         channelId: n,
                         messageId: e,
                         context: s,
                     }),
-                        I());
-                }, [n, e, s, I]),
-                p = a.useCallback(() => {
-                    (u?.(),
+                        _());
+                }, [n, e, s, _]),
+                v = l.useCallback(() => {
+                    (d?.(),
                         (0, E.hv)({
                             action: E.rY.EXPLICIT_MEDIA_FALSE_POSITIVE_CLICK_CONFIRM,
                             channelId: n,
                             messageId: e,
                             context: s,
                         }));
-                }, [n, e, s, u]);
+                }, [n, e, s, d]);
             return (
-                a.useEffect(() => {
+                l.useEffect(() => {
                     (0, E.hv)({
                         action: E.rY.EXPLICIT_MEDIA_FALSE_POSITIVE_VIEWED,
                         channelId: n,
@@ -77,15 +78,19 @@ e.d(
                     });
                 }, [n, e, s]),
                 (0, i.jsxs)(o.a, {
-                    transitionState: d,
-                    onClose: I,
+                    transitionState: I,
+                    onClose: _,
                     title: C.intl.string(C.t.TPpVkI),
                     subtitle: C.intl.string(C.t["z4du/I"]),
                     actions: [
-                        { text: C.intl.string(C.t["ETE/oC"]), onClick: _, variant: "secondary", disabled: l },
-                        { text: C.intl.string(C.t["cY+Oob"]), onClick: p, loading: l, disabled: l },
+                        { text: C.intl.string(C.t["ETE/oC"]), onClick: p, variant: "secondary", disabled: a },
+                        { text: C.intl.string(C.t["cY+Oob"]), onClick: v, loading: a, disabled: a },
                     ],
-                    children: [null != r && (0, i.jsx)(h, { attachment: r }), null != c && (0, i.jsx)(S, { embed: c })],
+                    children: [
+                        null != r && (0, i.jsx)(S, { attachment: r }),
+                        null != c && (0, i.jsx)(h, { embed: c }),
+                        null != u && (0, i.jsx)(f, { url: u.url }),
+                    ],
                 })
             );
         },

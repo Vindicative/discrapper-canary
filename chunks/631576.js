@@ -5,19 +5,19 @@ var i = n(435558),
     s = n(73153),
     l = n(157559),
     o = n(724165),
-    d = n(225123),
-    c = n(773669),
-    u = n(594061),
+    d = n(448388),
+    u = n(773669),
+    c = n(594061),
     _ = n(919638),
     E = n(287809),
-    A = n(371794),
-    f = n(898578),
+    f = n(371794),
+    A = n(898578),
     h = n(378058),
     I = n(652215),
     p = n(355097),
-    m = n(792996);
+    m = n(146587);
 function g(e) {
-    return _.A.totalUnavailableGuilds > 0 || !d.A.isConnected() ? e : e.filter((e) => null != f.A.getStickerById(e));
+    return _.A.totalUnavailableGuilds > 0 || !d.A.isConnected() ? e : e.filter((e) => null != A.A.getStickerById(e));
 }
 n.d(
     t,
@@ -36,8 +36,8 @@ n.d(
             return (await a.Bo.patch({ url: I.Rsh.GUILD_STICKER(e, t), body: n, rejectWithError: (0, a.fT)() })).body;
         },
         YB: async function () {
-            let { locale: e = c.default.locale } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            if (f.A.isFetchingStickerPacks || f.A.hasLoadedStickerPacks) return;
+            let { locale: e = u.default.locale } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            if (A.A.isFetchingStickerPacks || A.A.hasLoadedStickerPacks) return;
             s.h.dispatch({ type: "STICKER_PACKS_FETCH_START" });
             let {
                 body: { sticker_packs: t },
@@ -89,7 +89,7 @@ n.d(
             await a.Bo.del({ url: I.Rsh.GUILD_STICKER(e.guild_id, e.id), rejectWithError: (0, a.fT)() });
         },
         uK: function (e) {
-            u.bW.updateAsync(
+            c.bW.updateAsync(
                 "favoriteStickers",
                 (t) =>
                     ((t.stickerIds = g(t.stickerIds)), r().size(t.stickerIds) >= 250)
@@ -103,7 +103,7 @@ n.d(
             );
         },
         vr: function (e) {
-            u.bW.updateAsync(
+            c.bW.updateAsync(
                 "favoriteStickers",
                 (t) => {
                     ((t.stickerIds = t.stickerIds.filter((t) => t !== e)), (t.stickerIds = g(t.stickerIds)));
@@ -115,7 +115,7 @@ n.d(
             s.h.dispatch({ type: "CLEAR_STICKER_PREVIEW", channelId: e, draftType: t });
         },
         zk: async function (e, t) {
-            let { body: n } = await (0, A.aP)({ url: I.Rsh.STICKER_PACK(e), rejectWithError: (0, a.fT)() });
+            let { body: n } = await (0, f.aP)({ url: I.Rsh.STICKER_PACK(e), rejectWithError: (0, a.fT)() });
             return (s.h.dispatch({ type: "STICKER_PACK_FETCH_SUCCESS", packId: e, pack: n, ingestStickers: t }), n);
         },
     },

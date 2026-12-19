@@ -5,23 +5,23 @@ var i,
     l = n(134861),
     o = n(596344),
     d = n(403362),
-    c = (((i = {}).NOT_FETCHED = "NOT_FETCHED"), (i.FETCHING = "FETCHING"), (i.FETCHED = "FETCHED"), i);
-let u = new Map(),
+    u = (((i = {}).NOT_FETCHED = "NOT_FETCHED"), (i.FETCHING = "FETCHING"), (i.FETCHED = "FETCHED"), i);
+let c = new Map(),
     _ = [],
     E = [],
-    A = "NOT_FETCHED",
-    f = new Map(),
+    f = "NOT_FETCHED",
+    A = new Map(),
     h = 0;
 function I() {
-    E = (_ = [...u.values()]).filter((e) => {
+    E = (_ = [...c.values()]).filter((e) => {
         let { application: t } = e;
         return null == t.parent_id;
     });
 }
 function p(e, t) {
-    if (null == t) ((A = e), f.clear(), (h += 1));
+    if (null == t) ((f = e), A.clear(), (h += 1));
     else {
-        for (let n of t) f.set(n, e);
+        for (let n of t) A.set(n, e);
         h += 1;
     }
 }
@@ -31,7 +31,7 @@ class m extends r.Ay.Store {
         this.waitFor(s.A, l.A, o.A);
     }
     getNewestTokenForApplication(e) {
-        return null == e ? null : (u.get(e) ?? null);
+        return null == e ? null : (c.get(e) ?? null);
     }
     getNewestTokens() {
         return _;
@@ -40,10 +40,10 @@ class m extends r.Ay.Store {
         return E;
     }
     getFetchState() {
-        return A;
+        return f;
     }
     getFetchStateForApplication(e) {
-        return "FETCHING" === A || "FETCHED" === A ? A : (f.get(e) ?? A);
+        return "FETCHING" === f || "FETCHED" === f ? f : (A.get(e) ?? f);
     }
     getApplicationFetchStateVersion() {
         return h;
@@ -55,32 +55,32 @@ let g = new m(a.h, {
     },
     USER_AUTHORIZED_APPS_REQUEST_CANCELLED: function (e) {
         let t = !1;
-        for (let n of e.applicationIds) "FETCHING" === f.get(n) && (f.delete(n), (t = !0));
+        for (let n of e.applicationIds) "FETCHING" === A.get(n) && (A.delete(n), (t = !0));
         t && (h += 1);
     },
     USER_AUTHORIZED_APPS_REQUEST_FAILED: function (e) {
         "full" === e.request.type ? p("FETCHED") : p("FETCHED", e.request.applicationIds);
     },
     USER_AUTHORIZED_APPS_UPDATE: function (e) {
-        if (e.isFullFetch) (p("FETCHED"), (u = new Map(Object.entries(e.tokens).filter(d.QE))), I());
+        if (e.isFullFetch) (p("FETCHED"), (c = new Map(Object.entries(e.tokens).filter(d.QE))), I());
         else {
             for (let [t, n] of (p("FETCHED", Object.keys(e.tokens)), Object.entries(e.tokens)))
-                null == n ? u.delete(t) : u.set(t, n);
+                null == n ? c.delete(t) : c.set(t, n);
             I();
         }
     },
     OAUTH2_TOKEN_CREATE: function (e) {
         let { id: t, application: n, scopes: i } = e;
-        (u.set(n.id, { id: t, application: n, scopes: i }), I());
+        (c.set(n.id, { id: t, application: n, scopes: i }), I());
     },
     OAUTH2_TOKEN_DELETE: function (e) {
         let { id: t, applicationId: n } = e,
-            i = u.get(n);
+            i = c.get(n);
         if (null == i || i.id !== t) return !1;
-        (u.delete(i.application.id), I());
+        (c.delete(i.application.id), I());
     },
     LOGOUT: function () {
-        ((u = new Map()), (_ = []), (E = []), (A = "NOT_FETCHED"), f.clear(), (h += 1));
+        ((c = new Map()), (_ = []), (E = []), (f = "NOT_FETCHED"), A.clear(), (h += 1));
     },
 });
-n.d(t, {}, { A: g, FetchState: c });
+n.d(t, {}, { A: g, FetchState: u });

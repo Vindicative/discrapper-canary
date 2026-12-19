@@ -6,12 +6,12 @@ var r = n(503698),
     l = n(847374),
     o = n(939249),
     d = n(365199),
-    c = n(827343),
-    u = n(688810),
+    u = n(827343),
+    c = n(688810),
     _ = n(429913),
     E = n(525788),
-    A = n(384059),
-    f = n(47167),
+    f = n(384059),
+    A = n(47167),
     h = n(235986),
     I = n(267102),
     p = n(574172),
@@ -23,16 +23,16 @@ var r = n(503698),
     C = n(383831),
     O = n(128286),
     R = n(80051),
-    L = n(970636),
-    y = n(988468),
-    D = n(646865),
-    b = n(795816),
+    y = n(970636),
+    L = n(24898),
+    b = n(646865),
+    D = n(991898),
     v = n(104171),
     P = n(47294),
     M = n(735168),
     U = n(652215),
     w = n(818348),
-    G = n(792996),
+    G = n(146587),
     x = n(977747),
     k = n(967481);
 function F(e) {
@@ -56,12 +56,12 @@ n.d(
                     onMouseMove: s,
                     onMouseLeave: l,
                     onJumpToChannel: d,
-                    idle: c,
-                    users: u,
+                    idle: u,
+                    users: c,
                     embeddedActivity: E,
                 } = e,
-                A = (0, _.A)([n])[0],
-                h = (0, f.Ay)(t);
+                f = (0, _.A)([n])[0],
+                h = (0, A.Ay)(t);
             return (0, i.jsxs)(o.D, {
                 className: a()(k._v, k.ob),
                 onMouseMove: s,
@@ -72,8 +72,8 @@ n.d(
                     (0, i.jsx)("div", {
                         className: k.K1,
                         children: (0, i.jsx)(S.X, {
-                            idle: c,
-                            title: A?.name ?? h ?? "",
+                            idle: u,
+                            title: f?.name ?? h ?? "",
                             onJumpToChannel: d,
                             preventIdleComponent: T.A,
                         }),
@@ -83,7 +83,7 @@ n.d(
                         children: [
                             (0, i.jsx)(v.Ay, {
                                 renderIcon: !1,
-                                users: u,
+                                users: c,
                                 size: 24,
                                 max: 3,
                                 className: x.__invalid_userSummaryContainer,
@@ -112,15 +112,15 @@ n.d(
                     embeddedActivity: R,
                 } = e,
                 v = (0, I.Us)() === U.BRT.POPOUT,
-                G = (0, s.bG)([y.Ay], () => y.Ay.isVideoEnabled()),
-                F = (0, s.bG)([y.Ay], () => Object.values(y.Ay.getVideoDevices())[0]),
+                G = (0, s.bG)([L.Ay], () => L.Ay.isVideoEnabled()),
+                F = (0, s.bG)([L.Ay], () => Object.values(L.Ay.getVideoDevices())[0]),
                 B = !1 === (F?.disabled ?? !0),
                 V = (0, _.A)([n])[0],
-                H = (0, f.Ay)(t),
+                H = (0, A.Ay)(t),
                 j = (0, m.A)(t),
-                { parentAnalyticsLocation: W } = (0, u.Ay)();
+                { parentAnalyticsLocation: W } = (0, c.Ay)();
             function Y(e) {
-                ((0, A.XJ)(W, A.OP.CAMERA, e), c.default.setVideoEnabled(e));
+                ((0, f.XJ)(W, f.OP.CAMERA, e), u.default.setVideoEnabled(e));
             }
             return (0, i.jsxs)("div", {
                 className: k._v,
@@ -146,7 +146,7 @@ n.d(
                                 basis: "50%",
                                 align: h.A.Align.CENTER,
                                 children: [
-                                    (0, i.jsx)(L.A, {
+                                    (0, i.jsx)(y.A, {
                                         className: x.Oc,
                                         enabled: G,
                                         cameraUnavailable: !B,
@@ -175,20 +175,20 @@ n.d(
                                 basis: "50%",
                                 align: h.A.Align.CENTER,
                                 children: [
-                                    v || (0, D.f)()
+                                    v || (0, b.f)()
                                         ? null
                                         : (0, i.jsx)(O.A, {
                                               className: x.BD,
                                               popoutOpen: !1,
                                               onOpenPopout: function () {
-                                                  ((0, A.XJ)(W, A.OP.POPOUT, !0),
+                                                  ((0, f.XJ)(W, f.OP.POPOUT, !0),
                                                       null != t &&
                                                           (0, P.A)({
                                                               onConfirm: () =>
                                                                   (0, M.A)({
                                                                       windowKey: U.MLl.CHANNEL_CALL_POPOUT,
                                                                       openWindow: () => p.d8(t),
-                                                                      refreshProxyTicket: () => (0, b.od)(n, t.id),
+                                                                      refreshProxyTicket: () => (0, D.od)(n, t.id),
                                                                   }),
                                                           }));
                                               },
@@ -214,14 +214,14 @@ n.d(
                     showControls: s,
                     applicationId: l,
                     channel: o,
-                    onJumpToChannel: c,
-                    onToggleHeight: u,
+                    onJumpToChannel: u,
+                    onToggleHeight: c,
                     isExpanded: E,
-                    hideExpandedButton: A,
+                    hideExpandedButton: f,
                     embeddedActivity: h,
                 } = e,
                 I = (0, _.A)([l])[0],
-                p = (0, f.Ay)(o);
+                p = (0, A.Ay)(o);
             return (0, i.jsx)("div", {
                 className: x.LO,
                 onMouseMove: n,
@@ -237,13 +237,13 @@ n.d(
                                     (0, i.jsx)(S.X, {
                                         idle: !s,
                                         title: I?.name ?? p ?? "",
-                                        onJumpToChannel: c,
+                                        onJumpToChannel: u,
                                         preventIdleComponent: T.A,
                                     }),
                                     (0, i.jsxs)("div", {
                                         className: x.QS,
                                         children: [
-                                            A ? null : (0, i.jsx)(F, { isExpanded: E, onClick: u }),
+                                            f ? null : (0, i.jsx)(F, { isExpanded: E, onClick: c }),
                                             (0, i.jsx)(C.A, {
                                                 applicationId: l,
                                                 location: h.location,

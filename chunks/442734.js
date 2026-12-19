@@ -1,68 +1,68 @@
 var s = n(477900),
     i = n(646514),
-    o = n(602853),
-    r = n(939249),
+    r = n(602853),
+    o = n(939249),
     a = n(834730),
     l = n(403581),
-    c = n(998304),
-    u = n(61387),
+    u = n(998304),
+    c = n(859799),
     C = n(576761),
     d = n(321538),
     E = n(652215),
-    x = n(792996),
-    A = n(502838);
+    A = n(146587),
+    x = n(502838);
 n.d(
     e,
     {},
     {
         e: function (t) {
-            let { onClick: e, questId: n, orbMultiplierEligibility: I } = t,
-                f = (0, u.ZP)(n),
-                T = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_NITRO_PINK_START, E.NJ8.DARK).hex(),
-                O = (0, o.r)(i.A.colors.EXPRESSIVE_GRADIENT_TENURE_BADGE_DIAMOND_END, E.NJ8.DARK).hex(),
-                L = (0, o.r)(i.A.colors.BACKGROUND_BASE_LOWEST, E.NJ8.DARK).hex(),
-                y = (0, o.r)(i.A.colors.BACKGROUND_BRAND).hex(),
-                g = (0, c.cb)(T, 0.5),
-                S = (0, c.cb)(O, 0.5),
-                _ = I === C.MA.XBOX_GAME_PASS,
-                m = (0, C.B9)(I);
-            if (null == f) return null;
-            let N = m
-                ? x.intl.formatToPlainString(x.t.l2UfLG, { bonusOrbMultiplier: f })
-                : x.intl.formatToPlainString(x.t["G+mKoo"], { bonusOrbMultiplier: f });
-            function Q() {
-                null != f && ((0, d.gC)(f, I), e?.());
+            let { onClick: e, questId: n, questConfig: I, orbMultiplierEligibility: f } = t,
+                T = (0, c.ZP)(n, I),
+                O = (0, r.r)(i.A.colors.EXPRESSIVE_GRADIENT_NITRO_PINK_START, E.NJ8.DARK).hex(),
+                L = (0, r.r)(i.A.colors.EXPRESSIVE_GRADIENT_TENURE_BADGE_DIAMOND_END, E.NJ8.DARK).hex(),
+                _ = (0, r.r)(i.A.colors.BACKGROUND_BASE_LOWEST, E.NJ8.DARK).hex(),
+                N = (0, r.r)(i.A.colors.BACKGROUND_BRAND).hex(),
+                S = (0, u.cb)(O, 0.5),
+                y = (0, u.cb)(L, 0.5),
+                g = f === C.MA.XBOX_GAME_PASS,
+                m = (0, C.B9)(f);
+            if (null == T) return null;
+            let D = m
+                ? A.intl.formatToPlainString(A.t.l2UfLG, { bonusOrbMultiplier: T })
+                : A.intl.formatToPlainString(A.t["G+mKoo"], { bonusOrbMultiplier: T });
+            function R() {
+                null != T && ((0, d.gC)(T, f), e?.());
             }
-            return _
-                ? (0, s.jsx)(r.D, {
-                      onClick: Q,
-                      "aria-label": N,
+            return g
+                ? (0, s.jsx)(o.D, {
+                      onClick: R,
+                      "aria-label": D,
                       children: (0, s.jsx)("div", {
-                          className: A._,
-                          style: { "--custom-pill-crepe-bg": y },
+                          className: x._,
+                          style: { "--custom-pill-crepe-bg": N },
                           children: (0, s.jsx)(a.E, {
                               variant: "body-xs/semibold",
                               color: "text-overlay-light",
-                              children: N,
+                              children: D,
                           }),
                       }),
                   })
-                : (0, s.jsx)(r.D, {
-                      onClick: Q,
-                      "aria-label": N,
+                : (0, s.jsx)(o.D, {
+                      onClick: R,
+                      "aria-label": D,
                       children: (0, s.jsxs)("div", {
-                          className: A.I,
+                          className: x.I,
                           style: {
-                              "--custom-pill-gradient-start": g,
-                              "--custom-pill-gradient-end": S,
-                              "--custom-pill-base-color": L,
+                              "--custom-pill-gradient-start": S,
+                              "--custom-pill-gradient-end": y,
+                              "--custom-pill-base-color": _,
                           },
                           children: [
                               (0, s.jsx)(l.NitroWheelIcon, { size: "xs", color: "white" }),
                               (0, s.jsx)(a.E, {
                                   variant: "body-xs/semibold",
                                   color: "text-overlay-light",
-                                  children: N,
+                                  children: D,
                               }),
                           ],
                       }),

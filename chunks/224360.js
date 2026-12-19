@@ -1,48 +1,49 @@
-var l = n(477900);
-n(582128);
-var i = n(503698),
-    a = n.n(i),
-    s = n(939249),
-    r = n(789645),
-    d = n(534514),
-    o = n(915089),
-    c = n(792996),
-    u = n(772168);
-n.d(
+var n = l(477900);
+l(582128);
+var i = l(503698),
+    a = l.n(i),
+    s = l(939249),
+    r = l(789645),
+    d = l(534514),
+    c = l(915089),
+    o = l(146587),
+    u = l(772168);
+l.d(
     t,
     {},
     {
         A: function (e) {
             let {
                     onDismiss: t,
-                    children: n,
+                    children: l,
                     className: i,
+                    heading: m,
                     headingVariant: g = "body-xs/medium",
-                    compactHeader: m = !1,
+                    compactHeader: x = !1,
                 } = e,
-                x = (0, o.GV)();
-            return (0, l.jsxs)("aside", {
+                f = (0, c.GV)();
+            return (0, n.jsxs)("aside", {
                 className: a()(u.kL, i),
-                "aria-labelledby": x,
+                "aria-labelledby": f,
                 children: [
-                    (0, l.jsxs)("div", {
-                        className: a()(u.wx, m && u.xn),
+                    (0, n.jsxs)("div", {
+                        className: a()(u.wx, x && u.xn),
                         children: [
-                            (0, l.jsx)(s.D, {
+                            (0, n.jsx)(s.D, {
                                 className: u.r,
-                                "aria-label": c.intl.string(c.t["pUR+3g"]),
+                                "aria-label": o.intl.string(o.t["pUR+3g"]),
                                 onClick: t,
-                                children: (0, l.jsx)(r.XSmallIcon, { size: "sm", color: "currentColor" }),
+                                children: (0, n.jsx)(r.XSmallIcon, { size: "sm", color: "currentColor" }),
                             }),
-                            (0, l.jsx)(d.D, {
-                                id: x,
+                            (0, n.jsx)(d.D, {
+                                id: f,
                                 variant: g,
                                 color: "text-subtle",
-                                children: c.intl.string(c.t.zMUr6Z),
+                                children: m ?? o.intl.string(o.t.zMUr6Z),
                             }),
                         ],
                     }),
-                    n,
+                    l,
                 ],
             });
         },

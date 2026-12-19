@@ -4,12 +4,12 @@ var i = n(477900),
     s = n.n(a),
     l = n(156150),
     o = n(113325),
-    d = n(559106),
-    c = n(707554),
-    u = n(22856),
+    d = n(707554),
+    u = n(95362),
+    c = n(22856),
     _ = n(150591),
     E = n(815390),
-    A = n(592551);
+    f = n(592551);
 n.d(
     t,
     {},
@@ -19,7 +19,7 @@ n.d(
                     transitionState: t,
                     animationVariant: n = "default",
                     size: a = "md",
-                    paddingSize: f = "sm",
+                    paddingSize: A = "sm",
                     fullScreenOnMobile: h = !0,
                     returnRef: I,
                     role: p = "dialog",
@@ -28,38 +28,39 @@ n.d(
                     maxHeight: T = "default",
                     onClose: S,
                     contentOutsideContainer: N,
-                    trackingProps: C,
-                    children: O,
+                    children: C,
                 } = e,
-                R = r.useId(),
-                L = r.useMemo(() => ({ id: R, headingId: `heading-${R}`, onClose: S, dismissable: g }), [g, R, S]),
-                y = (0, _.kS)(t, n),
-                D = r.useRef(null);
-            return (0, i.jsx)(u.V.Provider, {
-                value: L,
+                O = r.useId(),
+                R = r.useMemo(() => ({ id: O, headingId: `heading-${O}`, onClose: S, dismissable: g }), [g, O, S]),
+                y = (0, _.kS)(t, n);
+            return (0, i.jsx)(c.V.Provider, {
+                value: R,
                 children: (0, i.jsx)(o.lG, {
-                    id: R,
+                    id: O,
                     role: p,
                     "aria-label": m,
-                    "aria-labelledby": null != m ? void 0 : L.headingId,
+                    "aria-labelledby": null != m ? void 0 : R.headingId,
                     returnRef: I,
-                    trackingProps: C,
-                    trackingComponentName: "Modal",
-                    children: (0, i.jsx)(c.F, {
+                    children: (0, i.jsx)(d.F, {
                         forceLevel: 1,
                         children: (0, i.jsxs)("div", {
-                            className: s()(A.outerContainer, { [A.fullScreenOnMobile]: h }),
+                            className: s()(f.outerContainer, { [f.fullScreenOnMobile]: h }),
                             children: [
                                 N,
                                 (0, i.jsx)(l.animated.div, {
-                                    ref: D,
                                     "data-mana-component": "modal",
-                                    className: s()(A.container, A[`size-${a}`], A[`padding-size-${f}`], {
-                                        [A.maxHeightViewport]: "viewport" === T,
-                                        [A.exiting]: t === E.i.EXITING || t === E.i.EXITED,
+                                    className: s()(f.container, f[`size-${a}`], f[`padding-size-${A}`], {
+                                        [f.maxHeightViewport]: "viewport" === T,
+                                        [f.exiting]: t === E.i.EXITING || t === E.i.EXITED,
                                     }),
                                     style: y,
-                                    children: (0, i.jsx)(d.xp, { containerRef: D, children: O }),
+                                    children: (0, i.jsx)(u.Ar, {
+                                        className: f.scroller,
+                                        style: E.p,
+                                        scrollbarGutter: !1,
+                                        dir: null,
+                                        children: C,
+                                    }),
                                 }),
                             ],
                         }),

@@ -1,21 +1,21 @@
 var i,
     r = n(582128),
-    a = n(971940),
+    a = n(735420),
     s = n(229977),
     l = n(167789),
     o = n(116711),
     d = (((i = {}).Loading = "loading"), (i.Loaded = "loaded"), i);
-let c = (0, s.v)(() => ({ riveAssetCache: new Map(), riveOverrideCache: {} })),
-    u = new Set();
+let u = (0, s.v)(() => ({ riveAssetCache: new Map(), riveOverrideCache: {} })),
+    c = new Set();
 function _(e, t) {
     let n = { status: "loaded", buffer: t };
-    c.setState((t) => ({ riveAssetCache: t.riveAssetCache.set(e, n) }));
+    u.setState((t) => ({ riveAssetCache: t.riveAssetCache.set(e, n) }));
 }
 function E(e, t) {
     console.error("Rive file load error", e, t);
 }
-function A(e) {
-    let t = c((e) => e.riveOverrideCache);
+function f(e) {
+    let t = u((e) => e.riveOverrideCache);
     return null == e ? null : t[e];
 }
 n.d(
@@ -26,18 +26,18 @@ n.d(
         CE: function (e) {
             let t = e instanceof ArrayBuffer ? e.byteLength.toString() : e?.toString(),
                 n = "object" == typeof e && e instanceof ArrayBuffer,
-                i = A(t),
+                i = f(t),
                 s = (function () {
                     let e = (0, o.G9)().experiments?.enabledExperiments,
                         [t] = (0, r.useState)(() => e?.includes("rive-web-perf") ?? !1);
                     return t;
                 })(),
-                d = c((e) => (null == t ? null : e.riveAssetCache.get(t)));
+                d = u((e) => (null == t ? null : e.riveAssetCache.get(t)));
             return ((0, r.useEffect)(() => {
-                if (null == t || null != i || n || c.getState().riveAssetCache.has(t)) return;
+                if (null == t || null != i || n || u.getState().riveAssetCache.has(t)) return;
                 if (s) {
-                    if (u.has(t)) return;
-                    (u.add(t),
+                    if (c.has(t)) return;
+                    (c.add(t),
                         (0, l.O)(() => {
                             !(async function (e) {
                                 let t;
@@ -48,10 +48,10 @@ n.d(
                                         return t.arrayBuffer();
                                     })(e);
                                 } catch (t) {
-                                    (u.delete(e), E(e, t));
+                                    (c.delete(e), E(e, t));
                                     return;
                                 }
-                                (u.delete(e), _(e, t));
+                                (c.delete(e), _(e, t));
                             })(t);
                         }));
                     return;
@@ -72,12 +72,12 @@ n.d(
                   : (d ?? { status: "loading", buffer: null });
         },
         DS: function (e, t) {
-            let n = c.getState().riveOverrideCache;
-            c.setState({ riveOverrideCache: { ...n, [e]: t } });
+            let n = u.getState().riveOverrideCache;
+            u.setState({ riveOverrideCache: { ...n, [e]: t } });
         },
-        Gy: A,
+        Gy: f,
         m2: function (e) {
-            return null != c((e) => e.riveOverrideCache)[e];
+            return null != u((e) => e.riveOverrideCache)[e];
         },
     },
 );

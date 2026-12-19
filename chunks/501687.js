@@ -3,7 +3,7 @@ var i = n(477900),
     l = n(582128),
     r = n(503698),
     a = n.n(r),
-    s = n(404144),
+    s = n(639905),
     o = n.n(s),
     u = n(494012),
     c = n(939249),
@@ -32,23 +32,23 @@ function v(e, t) {
     let n = e.startSec + e.durationSec;
     return t >= n ? n - t : 0;
 }
-var _ = n(683825),
-    b = n(792996),
-    y = n(243189);
-let T = l.memo(function (e) {
+var _ = n(977715),
+    T = n(146587),
+    b = n(243189);
+let y = l.memo(function (e) {
     let t,
         { source: n, masterSec: r, isPlaying: s, playbackRate: o, isGridView: c, onMediaElement: d, children: x } = e,
-        T = l.useRef(null),
-        [S, I] = l.useState(!1),
+        y = l.useRef(null),
+        [I, S] = l.useState(!1),
         N = E(n, r),
         j = r - n.startSec,
         R = r < n.startSec,
         O = Math.ceil(v(n, r)),
         M = (0, p.rB)(O),
-        P = n.owner?.name ?? n.label ?? b.intl.string(_.default["6XuC8e"]),
-        { ref: k, width: L, height: w } = (0, u.Ay)();
+        P = n.owner?.name ?? n.label ?? T.intl.string(_.default["6XuC8e"]),
+        { ref: k, width: L, height: D } = (0, u.Ay)();
     (l.useEffect(() => {
-        let e = T.current;
+        let e = y.current;
         if (null != e) {
             if (!N) return void e.pause();
             if (Math.abs(e.currentTime - j) > 0.35)
@@ -57,28 +57,28 @@ let T = l.memo(function (e) {
                 } catch {}
             ((e.playbackRate = o), s ? e.play().catch(() => {}) : e.pause());
         }
-    }, [N, j, s, o, S]),
-        l.useEffect(() => (d?.(n.id, T.current), () => d?.(n.id, null)), [d, n.id]));
-    let D = c && !N && 0 !== O;
+    }, [N, j, s, o, I]),
+        l.useEffect(() => (d?.(n.id, y.current), () => d?.(n.id, null)), [d, n.id]));
+    let w = c && !N && 0 !== O;
     return (
         c && N
-            ? (t = b.intl.formatToPlainString(_.default.zc1itm, { name: P }))
-            : c && (t = b.intl.formatToPlainString(R ? _.default.dUPcpR : _.default.q8TlkE, { name: P, time: M })),
+            ? (t = T.intl.formatToPlainString(_.default.zc1itm, { name: P }))
+            : c && (t = T.intl.formatToPlainString(R ? _.default.dUPcpR : _.default.q8TlkE, { name: P, time: M })),
         (0, i.jsxs)("div", {
-            className: y.Vs,
+            className: b.Vs,
             role: c ? "group" : void 0,
             "aria-label": t,
             "data-testid": "discord-web-multi-video-player-grid-tile",
             children: [
                 (0, i.jsxs)("div", {
                     ref: k,
-                    className: a()(y.iH, { [y.om]: c }),
+                    className: a()(b.iH, { [b.om]: c }),
                     children: [
                         x ??
                             (0, i.jsx)(m.A, {
-                                ref: T,
-                                className: a()(y.cr, { [y.qb]: D }),
-                                poster: (0, f.s)(n.poster, n, L, w),
+                                ref: y,
+                                className: a()(b.cr, { [b.qb]: w }),
+                                poster: (0, f.s)(n.poster, n, L, D),
                                 preload: "auto",
                                 playsInline: !0,
                                 muted: !0,
@@ -86,13 +86,13 @@ let T = l.memo(function (e) {
                                 disablePictureInPicture: !0,
                                 src: n.url,
                                 onLoadedMetadata: function () {
-                                    I(!0);
+                                    S(!0);
                                 },
                             }),
                         c &&
                             null != n.owner &&
                             (0, i.jsx)("div", {
-                                className: y.cL,
+                                className: b.cL,
                                 children: (0, i.jsx)(h.eu, {
                                     src: n.owner.avatarUrl,
                                     size: (L ?? 0) > 300 ? g._3.SIZE_32 : g._3.SIZE_20,
@@ -101,9 +101,9 @@ let T = l.memo(function (e) {
                             }),
                     ],
                 }),
-                D &&
+                w &&
                     (0, i.jsxs)("div", {
-                        className: y.rm,
+                        className: b.rm,
                         "aria-hidden": !0,
                         children: [
                             (0, i.jsx)(A.HourglassIcon, { size: "xs", color: "currentColor" }),
@@ -114,34 +114,34 @@ let T = l.memo(function (e) {
         })
     );
 });
-var S = n(683063),
-    I = n(599507);
+var I = n(683063),
+    S = n(599507);
 let N = l.memo(function (e) {
     let { source: t, label: n, isActive: l, isOriginal: r, currentMasterTimeSec: s, onSelect: o } = e,
-        d = t.owner?.name ?? n ?? b.intl.string(_.default["6XuC8e"]),
+        d = t.owner?.name ?? n ?? T.intl.string(_.default["6XuC8e"]),
         m = E(t, s),
-        { ref: C, width: x, height: y } = (0, u.Ay)(m, l, r);
+        { ref: C, width: x, height: b } = (0, u.Ay)(m, l, r);
     if (!m && !l && !r) {
         let e = (0, p.rB)(v(t, s));
-        return (0, i.jsx)(S.u, {
+        return (0, i.jsx)(I.u, {
             asset: (0, i.jsx)(A.HourglassIcon, { size: "xs" }),
             assetSize: 16,
             body: e,
             position: "left",
             ariaHidden: !0,
             children: (0, i.jsx)("div", {
-                className: I.RG,
-                "aria-label": b.intl.formatToPlainString(_.default.JFaxs2, { name: d, time: e }),
+                className: S.RG,
+                "aria-label": T.intl.formatToPlainString(_.default.JFaxs2, { name: d, time: e }),
                 "data-testid": "discord-web-multi-video-player-pov-out-of-range",
                 children: (0, i.jsx)(h.eu, { src: t.owner?.avatarUrl, size: g._3.SIZE_32, "aria-hidden": !0 }),
             }),
         });
     }
     return (0, i.jsxs)(c.D, {
-        className: a()(I.uF, { [I._]: l }),
+        className: a()(S.uF, { [S._]: l }),
         "aria-label": l
-            ? b.intl.formatToPlainString(_.default["RSMzC/"], { name: d })
-            : b.intl.formatToPlainString(_.default["4AH1Vb"], { name: d }),
+            ? T.intl.formatToPlainString(_.default["RSMzC/"], { name: d })
+            : T.intl.formatToPlainString(_.default["4AH1Vb"], { name: d }),
         "aria-current": l,
         onClick: function (e) {
             (e.stopPropagation(), o(t));
@@ -149,20 +149,20 @@ let N = l.memo(function (e) {
         "data-testid": "discord-web-multi-video-player-pov",
         children: [
             (0, i.jsx)("div", {
-                className: a()(I.U8, { [I.ED]: l }),
+                className: a()(S.U8, { [S.ED]: l }),
                 children:
                     null != t.poster &&
                     (0, i.jsx)("img", {
                         ref: C,
-                        className: I.a1,
-                        src: (0, f.s)(t.poster, t, x, y),
+                        className: S.a1,
+                        src: (0, f.s)(t.poster, t, x, b),
                         alt: "",
                         "aria-hidden": !0,
                     }),
             }),
             null != t.owner &&
                 (0, i.jsx)("div", {
-                    className: I.UH,
+                    className: S.UH,
                     children: (0, i.jsx)(h.eu, { src: t.owner.avatarUrl, size: g._3.SIZE_16, "aria-hidden": !0 }),
                 }),
         ],
@@ -181,9 +181,9 @@ function R(e) {
             onEnded: A,
             onLoadedMetadata: C,
             onError: v,
-            onPlay: y,
-            onPause: S,
-            children: I,
+            onPlay: b,
+            onPause: I,
+            children: S,
             original: R,
             subSources: O,
             isGridView: M,
@@ -191,13 +191,13 @@ function R(e) {
             suppressSourceSelection: k = !1,
             ...L
         } = e,
-        w = l.useRef(null),
-        { ref: D, width: U, height: G } = (0, u.Ay)(),
+        D = l.useRef(null),
+        { ref: w, width: U, height: G } = (0, u.Ay)(),
         F = l.useCallback(
             (e) => {
-                ((w.current = e), (D.current = e));
+                ((D.current = e), (w.current = e));
             },
-            [D],
+            [w],
         ),
         [B, V] = l.useState(R.durationSec ?? 0),
         [H, W] = l.useState(R.id),
@@ -266,7 +266,7 @@ function R(e) {
                     releaseFreezeFrame: o,
                 }
             );
-        })(w),
+        })(D),
         en = l.useMemo(() => [{ ...R, startSec: 0, durationSec: B }, ...O], [R, O, B]),
         ei = en.find((e) => e.id === H) ?? en[0],
         {
@@ -367,7 +367,7 @@ function R(e) {
                     handleDriverPause: C,
                 }
             );
-        })({ elementRef: w, sources: en, activeSourceId: ei.id, isGridView: M }),
+        })({ elementRef: D, sources: en, activeSourceId: ei.id, isGridView: M }),
         ec = l.useRef(null),
         ed = l.useRef(null),
         em = l.useRef(R.id),
@@ -376,7 +376,7 @@ function R(e) {
         eh = l.useRef(null);
     function eg() {
         null != eh.current &&
-            (clearTimeout(eh.current), (eh.current = null), w.current?.dispatchEvent(new Event("canplay")));
+            (clearTimeout(eh.current), (eh.current = null), D.current?.dispatchEvent(new Event("canplay")));
     }
     function eA() {
         let e = ep.current;
@@ -390,7 +390,7 @@ function R(e) {
             let e;
             ((ep.current = { sourceId: n.id, masterSec: t }),
                 null == eh.current &&
-                    null != (e = w.current) &&
+                    null != (e = D.current) &&
                     (e.dispatchEvent(new Event("waiting")),
                     (e.preload = "metadata"),
                     e.load(),
@@ -400,7 +400,7 @@ function R(e) {
             return;
         }
         let i = o()(t, 0, ex.current.masterDurationSec),
-            l = w.current;
+            l = D.current;
         if (n.id === ex.current.activeSource.id) {
             ((ed.current = null), null != l && (l.currentTime = i - n.startSec));
             return;
@@ -485,20 +485,20 @@ function R(e) {
                     },
                 );
             })({
-                getElement: () => w.current,
+                getElement: () => D.current,
                 getDurationSec: () => ex.current.masterDurationSec,
                 getActiveStartSec: () => ex.current.activeSource.startSec,
                 getCurrentTimeSec: () => {
                     let e = ed.current;
                     return null != e
                         ? e
-                        : Math.max(0, ex.current.activeSource.startSec + (w.current?.currentTime ?? 0));
+                        : Math.max(0, ex.current.activeSource.startSec + (D.current?.currentTime ?? 0));
                 },
                 seekTo: (e) => {
                     let t = o()(e, 0, ex.current.masterDurationSec);
                     if ((K(t), E(ex.current.activeSource, t))) {
                         ed.current = null;
-                        let e = w.current;
+                        let e = D.current;
                         (null != e && (e.currentTime = t - ex.current.activeSource.startSec),
                             ex.current.isScrubbing || ea(t));
                         return;
@@ -520,28 +520,28 @@ function R(e) {
             [],
         ));
     let e_ = l.useRef(H);
-    function eb(e) {
+    function eT(e) {
         e.id !== ei.id && eC(e.id, z);
     }
-    function ey(e) {
+    function eb(e) {
         er() || L.onCanPlay?.(e);
     }
     (l.useEffect(() => {
-        e_.current !== H && ((e_.current = H), w.current?.load());
+        e_.current !== H && ((e_.current = H), D.current?.load());
     }, [H]),
         l.useEffect(() => {
             if (h) return;
             let e = ed.current;
             null == e || null != ec.current || E(ex.current.activeSource, e) || ex.current.revertToOriginal(e);
         }, [h]));
-    let eT = !E(ei, z);
+    let ey = !E(ei, z);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsxs)(c.D, {
                 onClick: L.onClick ?? void 0,
                 className: a()(j.dw, { [j.x2]: M }),
                 children: [
-                    (0, i.jsxs)(T, {
+                    (0, i.jsxs)(y, {
                         source: ei,
                         masterSec: z,
                         isPlaying: Y,
@@ -551,12 +551,12 @@ function R(e) {
                             (0, i.jsxs)(m.A, {
                                 ...L,
                                 ref: F,
-                                className: a()(s, { [j._b]: eT, [j.l3]: M }),
+                                className: a()(s, { [j._b]: ey, [j.l3]: M }),
                                 poster: (0, f.s)(ei.poster ?? r, ei, U, G),
-                                onCanPlay: ey,
-                                onCanPlayThrough: ey,
+                                onCanPlay: eb,
+                                onCanPlayThrough: eb,
                                 onTimeUpdate: function (e) {
-                                    let t = w.current;
+                                    let t = D.current;
                                     if (null != t && null == ec.current && null == ed.current) {
                                         $(t.playbackRate);
                                         let e = Math.max(0, ei.startSec + t.currentTime);
@@ -568,7 +568,7 @@ function R(e) {
                                     ei.id !== R.id ? eE(ei.startSec + ei.durationSec) : A?.(e);
                                 },
                                 onLoadedMetadata: function (e) {
-                                    let t = w.current,
+                                    let t = D.current,
                                         n = ec.current;
                                     if (
                                         (H === R.id &&
@@ -592,15 +592,15 @@ function R(e) {
                                     ((ed.current = null), et());
                                 },
                                 onError: function (e) {
-                                    ei.id !== R.id ? eE(ei.startSec + (w.current?.currentTime ?? 0)) : v?.(e);
+                                    ei.id !== R.id ? eE(ei.startSec + (D.current?.currentTime ?? 0)) : v?.(e);
                                 },
                                 onPlay: function (e) {
-                                    (q(!0), eo(z), y?.(e));
+                                    (q(!0), eo(z), b?.(e));
                                 },
                                 onPause: function (e) {
-                                    (q(!1), eu(), S?.(e));
+                                    (q(!1), eu(), I?.(e));
                                 },
-                                children: [I, (0, i.jsx)("source", { onError: p, src: ei.url })],
+                                children: [S, (0, i.jsx)("source", { onError: p, src: ei.url })],
                             }),
                             (0, i.jsx)("canvas", {
                                 ref: X,
@@ -614,7 +614,7 @@ function R(e) {
                     M &&
                         O.map((e) =>
                             (0, i.jsx)(
-                                T,
+                                y,
                                 {
                                     source: e,
                                     masterSec: z,
@@ -641,18 +641,18 @@ function R(e) {
                                     {
                                         source: e,
                                         label:
-                                            e.id === R.id ? (e.label ?? b.intl.string(_.default["9tdsDk"])) : e.label,
+                                            e.id === R.id ? (e.label ?? T.intl.string(_.default["9tdsDk"])) : e.label,
                                         isActive: e.id === ei.id,
                                         isOriginal: e.id === R.id,
                                         currentMasterTimeSec: z,
-                                        onSelect: eb,
+                                        onSelect: eT,
                                     },
                                     e.id,
                                 ),
                             ),
                         (0, i.jsx)(c.D, {
                             className: j.LI,
-                            "aria-label": b.intl.string(_.default.lykjkX),
+                            "aria-label": T.intl.string(_.default.lykjkX),
                             "aria-pressed": !1,
                             onClick: function (e) {
                                 if ((e.stopPropagation(), M)) {

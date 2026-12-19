@@ -1,7 +1,14 @@
-let i,
-    r = "__d6gp33cibjs";
+let i;
+n(508300);
+let r = "__d6gp33cibjs";
 try {
     ((i = window.localStorage), null == i && ((i = window[r]), delete window[r]));
+} catch (e) {}
+try {
+    for (let e = i.length - 1; e >= 0; e--) {
+        let t = i.key(e);
+        null != t && t.startsWith("XTwS61yOs521g") && i.removeItem(t);
+    }
 } catch (e) {}
 try {
     (null != window.localStorage && (window[r] = window.localStorage), delete window.localStorage);
@@ -26,6 +33,9 @@ class a {
     stringify() {
         return JSON.stringify(this.storage);
     }
+    keys() {
+        return Object.keys(this.storage);
+    }
     asyncGetRaw(e, t) {
         return Promise.resolve(this.getRaw(e));
     }
@@ -44,7 +54,11 @@ let s = (function () {
         try {
             return (i.setItem(e, e), i.removeItem(e), !0);
         } catch (e) {
-            return !1;
+            try {
+                return e instanceof DOMException && "QuotaExceededError" === e.name && i.length > 0;
+            } catch {
+                return !1;
+            }
         }
     })(),
     l = s
@@ -71,6 +85,9 @@ let s = (function () {
               }
               stringify() {
                   return JSON.stringify(i || {});
+              }
+              keys() {
+                  return Object.keys(i);
               }
               asyncGetRaw(e, t) {
                   return Promise.resolve(i.getItem(e));

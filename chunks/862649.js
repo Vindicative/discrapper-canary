@@ -25,6 +25,7 @@ e.exports = {
     ST: "videoControlsGroupEnd_hFq1lM",
     K5: "videoControlsBtnCont_hFq1lM",
     Wr: "videoControlsBtn_hFq1lM",
+    jN: "volumeButtonActive_hFq1lM",
     CX: "playbackSpeedBtnCustom_hFq1lM",
     jk: "controlsBarItem_hFq1lM",
     nA: "controlSlider_hFq1lM",
@@ -94,4 +95,6 @@ e.exports = {
     m5: "endScreenCtaTitle_hFq1lM",
     s$: "endScreenCtaSubtitle_hFq1lM",
     uU: "endScreenCtaBtn_hFq1lM",
+    YN: "hostedFloating_hFq1lM",
+    D$: "hostedVideo_hFq1lM",
 };

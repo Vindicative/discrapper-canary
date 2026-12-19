@@ -31,13 +31,13 @@ class c extends i.PureComponent {
                 title: m,
                 name: p,
                 id: h,
-                placeholder: C,
-                helperText: f,
-                ...E
+                placeholder: f,
+                helperText: C,
+                ...g
             } = e,
-            S = {
-                ...E,
-                placeholder: C?.(),
+            E = {
+                ...g,
+                placeholder: f?.(),
                 error: this.getError(p),
                 value: t[p],
                 name: p,
@@ -50,7 +50,7 @@ class c extends i.PureComponent {
             "div",
             {
                 className: a()(c?.(o)),
-                children: (0, l.jsx)(s.D, { id: h, label: m(), helperText: f?.(), children: d(S, u, o) }),
+                children: (0, l.jsx)(s.D, { id: h, label: m(), helperText: C?.(), children: d(E, u, o) }),
             },
             p,
         );

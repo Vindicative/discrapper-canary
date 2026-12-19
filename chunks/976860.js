@@ -1,64 +1,67 @@
-let i, r, a;
+let i, r, a, s;
 (n(323874), n(14289), n(35956), n(321073));
-var s = n(830845),
-    l = n(626584),
-    o = n(188567),
-    d = n(824865),
+var l = n(830845),
+    o = n(626584),
+    d = n(203982),
+    u = n(824865),
     c = n(652215);
-let u = new l.A("Routing/Utils"),
-    _ = [c.dSh.DEVELOPER_PORTAL],
-    E = new Set();
+let _ = new o.A("Routing/Utils"),
+    E = [c.dSh.DEVELOPER_PORTAL],
+    f = new Set();
 __OVERLAY__
-    ? (i = (0, s.sC)())
-    : (i = (0, s.zR)()).block((e, t) => {
-          if ("POP" === t && !h()) return !1;
-          for (let t of E) if (t(e.pathname)) return !1;
+    ? (i = (0, l.sC)())
+    : (i = (0, l.zR)()).block((e, t) => {
+          if ("POP" === t && !I()) return !1;
+          for (let t of f) if (t(e.pathname)) return !1;
       });
 let A = !1,
-    f = i.listen((e, t) => {
-        "REPLACE" !== t && ((A = !0), f());
+    h = i.listen((e, t) => {
+        "REPLACE" !== t && ((A = !0), h());
     });
-function h() {
-    if (o._.hasSubscribers(c.jej.MODAL_CLOSE)) {
+function I() {
+    if (d._.hasSubscribers(c.jej.MODAL_CLOSE)) {
         let { doesTopModalAllowNavigation: e } = n(192308);
         if (!e()) return !1;
     }
     return (n(712687).A.close(), !0);
 }
-function I(e, t) {
+function p(e, t) {
     return (
-        !!("string" == typeof e && _.some((t) => e.startsWith(t))) &&
-        (u.log(`${t} - route to external path ${e}`),
+        !!("string" == typeof e && E.some((t) => e.startsWith(t))) &&
+        (_.log(`${t} - route to external path ${e}`),
         window.dispatchEvent(new Event("beforeunload")),
         window.location[t](e),
         !0)
     );
 }
-function p(e, t) {
+function m(e, t) {
     return null == e || "" === e || e === t ? "" : e.startsWith(t) ? e : t + e;
 }
-function m(e, t) {
+function g(e, t) {
     let n;
-    if (I(e, "assign")) return;
-    let s = new URL(e, `https:${window.GLOBAL_ENV.WEBAPP_ENDPOINT}`),
-        l = { pathname: s.pathname, search: s.search, hash: s.hash, ...t };
-    u.log(`transitionTo - Transitioning to ${e}`);
-    let o = t?.source,
-        d = t?.sourceLocationStack;
-    ((n = i.location).pathname === l.pathname && n.search === p(l.search, "?") && n.hash === p(l.hash, "#")
-        ? i.replace(l)
-        : null == t
-          ? i.push(e)
-          : i.push(l),
-        (r = o),
-        (a = d));
+    if (p(e, "assign")) return;
+    let l = new URL(e, `https:${window.GLOBAL_ENV.WEBAPP_ENDPOINT}`),
+        o = { pathname: l.pathname, search: l.search, hash: l.hash, ...t };
+    _.log(`transitionTo - Transitioning to ${e}`);
+    let d = t?.source,
+        u = t?.sourceLocationStack,
+        c = s?.(o, i.location.pathname) ?? o;
+    ((n = i.location).pathname === c.pathname && n.search === m(c.search, "?") && n.hash === m(c.hash, "#")
+        ? i.replace(c)
+        : c !== o
+          ? i.push(c)
+          : null == t
+            ? i.push(e)
+            : i.push(o),
+        (r = d),
+        (a = u));
 }
 n.d(
     t,
     {},
     {
         EL: function () {
-            return null != r && d.n.has(r);
+            return null != r && u.n.has(r);
         },
         JK: function () {
             return i;
@@ -87,29 +90,32 @@ n.d(
             else if (e.startsWith(c.BVt.ACCOUNT_REVERT(""))) return c.S3d.ACCOUNT_REVERT;
             return e;
         },
-        TX: h,
+        TX: I,
         UC: function () {
             return a;
         },
         aX: function () {
-            h() && ((r = null), i.goBack());
+            I() && ((r = null), i.goBack());
         },
         bG: function (e, t, n) {
-            I(e, "replace") ||
-                (u.log(`Replacing route with ${e}`), "string" == typeof e ? i.replace(e, t) : i.replace(e), (r = n));
+            p(e, "replace") ||
+                (_.log(`Replacing route with ${e}`), "string" == typeof e ? i.replace(e, t) : i.replace(e), (r = n));
+        },
+        dk: function (e) {
+            s = e;
         },
         m: function (e) {
             return (null == e && (e = i.location.pathname ?? ""), !e.startsWith(c.BVt.HANDOFF));
         },
-        pX: m,
+        pX: g,
         sY: function () {
-            h() && ((r = null), i.goForward());
+            I() && ((r = null), i.goForward());
         },
         uh: function (e, t, n, i) {
-            (u.log(
+            (_.log(
                 `transitionToGuild - Transitioning to ${JSON.stringify({ guildId: e, channelId: t, messageId: n })}`,
             ),
-                m(c.BVt.CHANNEL(e, t, n), i));
+                g(c.BVt.CHANNEL(e, t, n), i));
         },
     },
 );

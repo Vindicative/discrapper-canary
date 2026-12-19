@@ -6,13 +6,13 @@ var i = n(451988),
     l = n(77729),
     o = n(887287),
     d = n(222506),
-    c = n(293432),
-    u = n(397438),
+    u = n(293432),
+    c = n(397438),
     _ = n(531685),
     E = n(188321),
-    A = n(25202);
+    f = n(25202);
 n(974477);
-var f = n(392164),
+var A = n(392164),
     h = n(823894),
     I = n(355097);
 let p = {
@@ -28,47 +28,47 @@ let p = {
     C = 0,
     O = null,
     R = !1;
-function L() {
+function y() {
     r.h.dispatch({ type: "GAME_MODE_DISCORD_FOCUS_CHANGE", focused: _.A.isFocused() });
 }
-function y(e) {
+function L(e) {
     r.h.dispatch({ type: "GAME_MODE_DISCORD_HOVER_CHANGE", hovered: e });
 }
-function D() {
-    (T.stop(), y(!0));
-}
 function b() {
-    T.start(2e3, () => y(!1));
+    (T.stop(), L(!0));
+}
+function D() {
+    T.start(2e3, () => L(!1));
 }
 function v() {
     ((R = !1),
         T.stop(),
-        document.documentElement.removeEventListener("mouseenter", D),
-        document.documentElement.removeEventListener("mouseleave", b));
+        document.documentElement.removeEventListener("mouseenter", b),
+        document.documentElement.removeEventListener("mouseleave", D));
 }
 function P(e) {
     N !== e && ((N = e), l.A?.window?.setFrameRate?.(null, e));
 }
 function M(e) {
-    let t = c.A.isWindowFullyInitialized(f.f) ? (c.A.getWindow(f.f) ?? null) : null;
-    (t !== O && ((O = t), (C = 0)), null != t && C !== e && ((C = e), l.A?.window?.setFrameRate?.(f.f, e)));
+    let t = u.A.isWindowFullyInitialized(A.f) ? (u.A.getWindow(A.f) ?? null) : null;
+    (t !== O && ((O = t), (C = 0)), null != t && C !== e && ((C = e), l.A?.window?.setFrameRate?.(A.f, e)));
 }
 function U() {
     let e;
     ((e = E.A.enabled && E.A.hasRunningGame) !== R &&
         (e
             ? ((R = !0),
-              document.documentElement.addEventListener("mouseenter", D),
-              document.documentElement.addEventListener("mouseleave", b),
-              y(document.documentElement.matches(":hover")))
-            : (v(), y(!1))),
-        P((0, A.A)()),
-        M((0, A.j)()));
+              document.documentElement.addEventListener("mouseenter", b),
+              document.documentElement.addEventListener("mouseleave", D),
+              L(document.documentElement.matches(":hover")))
+            : (v(), L(!1))),
+        P((0, f.A)()),
+        M((0, f.j)()));
     let t = E.A.isThrottling,
         n = {},
         i = [];
     for (let e of m) {
-        let r = u.A.getOverride(e);
+        let r = c.A.getOverride(e);
         t ? null == r && (n[e] = p[e]) : r?.reasonKey === I._A.GAME_MODE && i.push(e);
     }
     (Object.keys(n).length > 0 && a.Ay.applySettingsOverride(n), i.length > 0 && a.Ay.clearSettingsOverride(...i));
@@ -83,15 +83,15 @@ class x extends s.A {
     actions = {
         POST_CONNECTION_OPEN: () => {
             S.start(0, () => {
-                (L(), U());
+                (y(), U());
             });
         },
         WINDOW_FOCUS: () => {
-            g.start(2e3, L);
+            g.start(2e3, y);
         },
         LOGOUT: () => G(),
     };
-    stores = new Map().set(E.A, w).set(o.A, w).set(d.A, w).set(c.A, w).set(u.A, w);
+    stores = new Map().set(E.A, w).set(o.A, w).set(d.A, w).set(u.A, w).set(c.A, w);
     _terminate() {
         G();
     }

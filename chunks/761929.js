@@ -32,7 +32,7 @@ n.d(
                 [g, y] = r.useState(!1),
                 v = r.useRef(0),
                 E = r.useRef(!1),
-                w = r.useRef(null == t ? 0 : t);
+                L = r.useRef(null == t ? 0 : t);
             return (
                 r.useLayoutEffect(() => {
                     if (!g || null == n.current) return;
@@ -40,45 +40,51 @@ n.d(
                         let t = 1 === u(p) ? e.screenX : e.screenY,
                             n = 0 === p || 2 === p,
                             l = (t - v.current) * (n ? -1 : 1);
-                        return w.current + l;
+                        return L.current + l;
                     }
                     function t(e) {
                         return h(e, a ?? 0, l ?? e);
                     }
                     let r = null != o ? (0, i.throttle)(o, f) : null,
                         x = 1 === u(p) ? "width" : "height",
-                        L =
+                        w =
                             m ??
                             ((e) => {
                                 null != n.current && (n.current.style[x] = `${e}px`);
-                            });
-                    function T(l) {
+                            }),
+                        T = null;
+                    function C(l) {
                         if (null == n.current) return null;
+                        T = l;
                         let i = e(l),
                             a = t(i);
-                        (L(a), E.current || ((E.current = !0), s?.(a)), r?.(a, i));
+                        (w(a), E.current || ((E.current = !0), s?.(a)), r?.(a, i));
                     }
-                    function C(n) {
+                    function R(n) {
                         y(!1);
-                        let l = e(n),
+                        let l = "pointercancel" === n.type ? (null != T ? e(T) : L.current) : e(n),
                             r = t(l);
-                        (L(r), o?.(r, l), c?.(r), (E.current = !1));
+                        (w(r), o?.(r, l), c?.(r), (E.current = !1));
                     }
                     let N = d ? "pointerup" : "mouseup",
-                        R = d ? "pointermove" : "mousemove",
+                        S = d ? "pointermove" : "mousemove",
                         A = n.current.ownerDocument;
                     return (
-                        A.addEventListener(N, C),
-                        A.addEventListener(R, T),
+                        A.addEventListener(N, R),
+                        A.addEventListener(S, C),
+                        d && A.addEventListener("pointercancel", R),
                         () => {
-                            (A.removeEventListener(N, C), A.removeEventListener(R, T), r?.cancel());
+                            (A.removeEventListener(N, R),
+                                A.removeEventListener(S, C),
+                                d && A.removeEventListener("pointercancel", R),
+                                r?.cancel());
                         }
                     );
                 }, [g, o, a, l, p, n, f, c, d, h, s, m]),
                 r.useCallback(
                     (e) => {
                         let t = 1 === u(p);
-                        (null != n.current && (w.current = t ? n.current.offsetWidth : n.current.offsetHeight),
+                        (null != n.current && (L.current = t ? n.current.offsetWidth : n.current.offsetHeight),
                             (v.current = t ? e.screenX : e.screenY),
                             y(!0));
                     },

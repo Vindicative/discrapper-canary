@@ -1,59 +1,59 @@
-n.d(t, { A: () => eo });
+n.d(t, { A: () => ec });
 var l = n(477900),
     r = n(582128),
     i = n(503698),
     a = n.n(i),
     s = n(435558),
     u = n.n(s),
-    c = n(855986),
-    o = n(364840),
-    d = n(821609),
-    h = n(862482),
-    p = n(109802),
+    o = n(855986),
+    c = n(364840),
+    d = n(43990),
+    p = n(862482),
+    h = n(109802),
     f = n(452027),
     m = n(778712),
     C = n(534514),
     y = n(289873),
-    _ = n(890497),
-    E = n(398590),
-    g = n(49229),
+    E = n(890497),
+    _ = n(398590),
+    g = n(492366),
     S = n(966327),
     I = n(682689),
     A = n(674658),
-    P = n(159522),
-    x = n(769015),
+    x = n(159522),
+    P = n(769015),
     v = n(242874),
     R = n(810498),
     T = n(531536),
-    M = n(404885),
-    b = n(812020),
-    L = n(7133),
-    k = n(994500),
+    b = n(404885),
+    M = n(812020),
+    k = n(7133),
+    L = n(994500),
     N = n(351906),
     j = n(287809),
     w = n(957565),
     U = n(45938),
-    H = n(448645),
+    H = n(927578),
     O = n(427262),
     F = n(418200),
-    D = n(482132),
-    B = n(331322),
+    B = n(482132),
+    D = n(331322),
     G = n(834730),
     K = n(683071),
     Z = n(696208),
     W = n(869038),
     Y = n(793574),
-    q = n(688810),
-    z = n(590180),
+    z = n(688810),
+    q = n(590180),
     Q = n(450047),
     V = n(61750),
     X = n(192308),
-    $ = n(780964),
-    J = n(766075),
+    J = n(780964),
+    $ = n(766075),
     ee = n(403362),
     et = n(758836),
-    en = n(792996),
-    el = n(50302),
+    en = n(146587),
+    el = n(813408),
     er = n(863263);
 function ei(e) {
     let {
@@ -61,28 +61,28 @@ function ei(e) {
             giftCount: i,
             checkoutSessionId: a,
             deliveryReady: s,
-            privateGiftLink: o,
+            privateGiftLink: c,
             rewardSkuIds: d,
-            canShowGiftingBadgePostPurchase: h,
-            openGiftingBadgePostPurchaseModal: p,
+            canShowGiftingBadgePostPurchase: p,
+            openGiftingBadgePostPurchaseModal: h,
             onClose: f,
         } = e,
         [C, y] = r.useState([]),
         [I, A] = r.useState(!1),
-        { isLoading: P, potentialRecipients: x } = (function () {
+        { isLoading: x, potentialRecipients: P } = (function () {
             r.useEffect(() => {
-                (g.A.fetchRelationships(), (0, M.u)());
+                (g.A.fetchRelationships(), (0, b.u)());
             }, []);
-            let { userAffinities: e, isLoading: t } = (0, c.cf)([b.A], () => ({
-                    userAffinities: b.A.getUserAffinitiesMap(),
-                    isLoading: b.A.isFetching(),
+            let { userAffinities: e, isLoading: t } = (0, o.cf)([M.A], () => ({
+                    userAffinities: M.A.getUserAffinitiesMap(),
+                    isLoading: M.A.isFetching(),
                 })),
-                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => b.A.compare(e, t)), [e]),
-                l = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
+                n = r.useMemo(() => Array.from(e.keys()).sort((e, t) => M.A.compare(e, t)), [e]),
+                l = (0, o.bG)([L.A], () => L.A.getFriendIDs()),
                 i = r.useMemo(() => [...n, ...u().difference(l, n)], [l, n]);
             return {
                 isLoading: t,
-                potentialRecipients: (0, c.yK)(
+                potentialRecipients: (0, o.yK)(
                     [j.default],
                     () =>
                         i
@@ -93,23 +93,23 @@ function ei(e) {
                 ),
             };
         })(),
-        { analyticsLocations: R } = (0, q.Ay)(Y.A.PREMIUM_GIFT_SUCCESS_MODAL),
-        T = (0, c.yK)([j.default], () => C.map(j.default.getUser).filter(ee.Vq), [C]),
-        L = i > 1,
-        N = L ? !s : null == t,
+        { analyticsLocations: R } = (0, z.Ay)(Y.A.PREMIUM_GIFT_SUCCESS_MODAL),
+        T = (0, o.yK)([j.default], () => C.map(j.default.getUser).filter(ee.Vq), [C]),
+        k = i > 1,
+        N = k ? !s : null == t,
         w = 1 === C.length,
         U = C.length > 1 && null == a,
         H = I || 0 === C.length || C.length > i || T.length !== C.length || (w ? null == t : !s) || U,
-        F = x.map((e) => ({
+        F = P.map((e) => ({
             id: e.id,
             value: e.id,
             label: O.Ay.getUserTag(e),
             leading: (0, l.jsx)(S.A, { user: e, size: m._3.SIZE_20 }),
-            disabled: L && C.length >= i && !C.includes(e.id),
+            disabled: k && C.length >= i && !C.includes(e.id),
         })),
         ei = (0, Q.D)(d),
-        [es, ...eu] = (0, c.yK)([z.A], () => d.map((e) => z.A.getProduct(e)).filter((e) => null != e));
-    function ec(e) {
+        [es, ...eu] = (0, o.yK)([q.A], () => d.map((e) => q.A.getProduct(e)).filter((e) => null != e));
+    function eo(e) {
         e.length <= i && y(e);
     }
     return (0, l.jsxs)(l.Fragment, {
@@ -120,11 +120,11 @@ function ei(e) {
                     (0, l.jsxs)("div", {
                         className: er.OA,
                         children: [
-                            L
-                                ? (0, l.jsxs)(B.B, {
+                            k
+                                ? (0, l.jsxs)(D.B, {
                                       gap: 8,
                                       children: [
-                                          (0, l.jsxs)(B.B, {
+                                          (0, l.jsxs)(D.B, {
                                               direction: "horizontal",
                                               align: "center",
                                               justify: "space-between",
@@ -147,30 +147,30 @@ function ei(e) {
                                                   }),
                                               ],
                                           }),
-                                          (0, l.jsx)(_.Z, {
+                                          (0, l.jsx)(E.Z, {
                                               selectionMode: "multiple",
                                               label: en.intl.string(el.default.ZolTTE),
                                               hideLabel: !0,
                                               placeholder: en.intl.string(el.default.xdDO7f),
-                                              loading: P || N,
+                                              loading: x || N,
                                               disabled: N || I,
                                               value: C,
-                                              onSelectionChange: ec,
+                                              onSelectionChange: eo,
                                               options: F,
                                           }),
                                       ],
                                   })
-                                : (0, l.jsx)(_.Z, {
+                                : (0, l.jsx)(E.Z, {
                                       selectionMode: "single",
                                       label: en.intl.string(en.t.MJw05f),
                                       placeholder: en.intl.string(en.t.J019jZ),
-                                      loading: P || N,
+                                      loading: x || N,
                                       disabled: N || I,
                                       value: C[0],
-                                      onSelectionChange: (e) => ec(null != e ? [e] : []),
+                                      onSelectionChange: (e) => eo(null != e ? [e] : []),
                                       options: F,
                                   }),
-                            o,
+                            c,
                         ],
                     }),
                     null != es && (0, l.jsx)(ea, { product: es, moreCount: eu.length }),
@@ -179,14 +179,16 @@ function ei(e) {
                         message: en.intl.format(el.default.ZvgWUV, {
                             giftCount: i,
                             onInventoryClick: function () {
-                                (f(), (0, E.bz)(), (0, J.openUserSettings)($.X.GIFT_PANEL, { analyticsLocations: R }));
+                                (f(),
+                                    (0, _.bz)(),
+                                    (0, $.openUserSettings)(J.WebUserSettings.GIFT_PANEL, { analyticsLocations: R }));
                             },
                         }),
                         role: "none",
                     }),
                 ],
             }),
-            (0, l.jsx)(D.UX, {
+            (0, l.jsx)(B.UX, {
                 children: (0, l.jsx)(Z.H, {
                     actionsFullWidth: !0,
                     actions: [
@@ -196,7 +198,7 @@ function ei(e) {
                             disabled: ei || I,
                             onClick: function () {
                                 (f(),
-                                    (0, E.bz)(),
+                                    (0, _.bz)(),
                                     null != es
                                         ? (0, V.A)({
                                               product: es,
@@ -204,9 +206,9 @@ function ei(e) {
                                               shouldShowPromotionalExperience: !0,
                                               analyticsLocations: R,
                                               purchaseType: et.gs.GIFT,
-                                              onCloseCallback: h ? p : void 0,
+                                              onCloseCallback: p ? h : void 0,
                                           })
-                                        : h && p());
+                                        : p && h());
                             },
                         },
                         {
@@ -238,14 +240,14 @@ function ei(e) {
                                     A(!1);
                                 }
                                 (f(),
-                                    (0, E.bz)(),
+                                    (0, _.bz)(),
                                     (e = {
                                         recipients: r.recipients,
                                         failedRecipients: r.failedRecipients,
                                         rewardSkuIds: d,
                                         purchaseQuantity: i,
-                                        canShowGiftingBadgePostPurchase: h,
-                                        openGiftingBadgePostPurchaseModal: p,
+                                        canShowGiftingBadgePostPurchase: p,
+                                        openGiftingBadgePostPurchaseModal: h,
                                     }),
                                     (0, X.mM)(async () => {
                                         let { default: t } = await Promise.all([n.e(719466), n.e(692318)]).then(
@@ -273,47 +275,47 @@ function ea(e) {
 }
 var es = n(652215),
     eu = n(682901),
-    ec = n(815328);
-function eo(e) {
+    eo = n(815328);
+function ec(e) {
     let {
             giftCode: t,
             giftCount: n = 1,
             checkoutSessionId: i,
             giftCodeDeliveryReady: s = !1,
             shouldUsePostPurchaseRecipientDelivery: u = !1,
-            application: _,
+            application: E,
             sku: g,
             subscriptionPlan: A,
             selectedGiftStyle: v,
             onClose: T,
-            hasSentMessage: M,
-            giftRecipient: b,
-            giftMessageError: k,
+            hasSentMessage: b,
+            giftRecipient: M,
+            giftMessageError: L,
             isSendingMessage: j,
-            orbsBack: B,
+            orbsBack: D,
         } = e,
-        [G, K] = r.useState(p.e.Modes.DEFAULT),
+        [G, K] = r.useState(h.e.Modes.DEFAULT),
         Z = (0, I.t4)((e) => e.getIsRecurringGiftCheckout()),
-        W = (0, c.bG)([N.A], () => N.A.enabled),
-        Y = M || (null != v && null != b),
-        q = g?.productLine === es.EZt.COLLECTIBLES,
+        W = (0, o.bG)([N.A], () => N.A.enabled),
+        Y = b || (null != v && null != M),
+        z = g?.productLine === es.EZt.COLLECTIBLES,
         {
-            selectedGiftingPromotionRewards: z,
+            selectedGiftingPromotionRewards: q,
             openGiftingBadgePostPurchaseModal: Q,
             canShowGiftingBadgePostPurchase: V,
         } = (0, F.Pv)(),
-        X = (0, R.Mq)(A) && z.length > 0,
-        $ = V && 0 === z.length;
-    function J() {
+        X = (0, R.Mq)(A) && q.length > 0,
+        J = V && 0 === q.length;
+    function $() {
         return null != A ? A.skuId : null != g ? g.id : null;
     }
     function ee() {
         let e;
-        return null != k
+        return null != L
             ? en.intl.string(en.t.qB8aya)
             : null == A
               ? null
-              : Z && null != b
+              : Z && null != M
                 ? en.intl.string(A.interval === eu.WT.MONTH ? el.default.hPbnzP : el.default["00+8Q2"])
                 : ((e =
                       A.interval === eu.WT.MONTH
@@ -329,10 +331,10 @@ function eo(e) {
         let e;
         if (null == t) return null;
         switch (G) {
-            case p.e.Modes.SUCCESS:
+            case h.e.Modes.SUCCESS:
                 e = en.intl.string(en.t.XVvPjU);
                 break;
-            case p.e.Modes.ERROR:
+            case h.e.Modes.ERROR:
                 e = en.intl.string(en.t.i4GM3L);
                 break;
             default:
@@ -340,35 +342,35 @@ function eo(e) {
         }
         return (0, l.jsx)(f.D, {
             label: en.intl.string(en.t["/dG4NA"]),
-            children: (0, l.jsx)(p.e, {
+            children: (0, l.jsx)(h.e, {
                 hideMessage: W ? en.intl.string(en.t["0RLn47"]) : null,
                 value: (0, U.Zq)(t),
                 mode: G,
                 text: e,
                 onCopy: (e) => {
-                    (null != g && (0, U.AK)(new L.A({ code: t, maxUses: 1 }), g),
+                    (null != g && (0, U.AK)(new k.A({ code: t, maxUses: 1 }), g),
                         (0, w.C)(
                             e,
-                            () => K(p.e.Modes.SUCCESS),
-                            () => K(p.e.Modes.ERROR),
+                            () => K(h.e.Modes.SUCCESS),
+                            () => K(h.e.Modes.ERROR),
                         ),
                         setTimeout(() => {
-                            K(p.e.Modes.DEFAULT);
+                            K(h.e.Modes.DEFAULT);
                         }, 1500));
                 },
                 supportsCopy: w.p5,
-                className: ec.__invalid_copyInput,
-                buttonColor: h.XD.LINK,
-                buttonLook: h.pR.LINK,
+                className: eo.__invalid_copyInput,
+                buttonColor: p.XD.LINK,
+                buttonLook: p.pR.LINK,
             }),
         });
     }
     return j
         ? (0, l.jsxs)("div", {
-              className: ec.EL,
+              className: eo.EL,
               children: [
-                  null != _
-                      ? (0, l.jsx)(x.A, { game: _, className: ec.__invalid_icon, size: x.M.LARGE, skuId: J() })
+                  null != E
+                      ? (0, l.jsx)(P.A, { game: E, className: eo.__invalid_icon, size: P.M.LARGE, skuId: $() })
                       : null,
                   (0, l.jsx)(y.y, { type: y.t.PULSING_ELLIPSIS }),
               ],
@@ -380,7 +382,7 @@ function eo(e) {
                 checkoutSessionId: i,
                 deliveryReady: s,
                 privateGiftLink: 1 === n ? et() : null,
-                rewardSkuIds: z,
+                rewardSkuIds: q,
                 canShowGiftingBadgePostPurchase: V,
                 openGiftingBadgePostPurchaseModal: Q,
                 onClose: T,
@@ -388,76 +390,76 @@ function eo(e) {
           : (0, l.jsxs)(l.Fragment, {
                 children: [
                     (0, l.jsxs)("div", {
-                        className: a()(ec.EL, { [ec.L1]: X }),
+                        className: a()(eo.EL, { [eo.L1]: X }),
                         children: [
-                            null != _
-                                ? (0, l.jsx)(x.A, {
-                                      game: _,
-                                      className: ec.__invalid_icon,
-                                      size: x.M.LARGE,
-                                      skuId: J(),
+                            null != E
+                                ? (0, l.jsx)(P.A, {
+                                      game: E,
+                                      className: eo.__invalid_icon,
+                                      size: P.M.LARGE,
+                                      skuId: $(),
                                   })
                                 : null,
                             (0, l.jsx)(C.D, {
                                 variant: "heading-lg/semibold",
-                                className: a()({ [ec.wx]: null == v && !q, [ec.$A]: null != v && !q }),
+                                className: a()({ [eo.wx]: null == v && !z, [eo.$A]: null != v && !z }),
                                 children:
-                                    Z && null != b
+                                    Z && null != M
                                         ? en.intl.string(el.default.yizhZK)
-                                        : null != b || (M && null == k)
+                                        : null != M || (b && null == L)
                                           ? en.intl.string(en.t.zOmK9N)
-                                          : null != k
+                                          : null != L
                                             ? en.intl.string(en.t.d1lrmU)
                                             : en.intl.string(en.t["/s1xR7"]),
                             }),
-                            (M && null != b && null == k) || Y
+                            (b && null != M && null == L) || Y
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsxs)("div", {
-                                              className: ec.jx,
+                                              className: eo.jx,
                                               children: [
-                                                  (0, l.jsx)(S.A, { user: b, size: m._3.SIZE_24 }),
+                                                  (0, l.jsx)(S.A, { user: M, size: m._3.SIZE_24 }),
                                                   (0, l.jsx)(C.D, {
                                                       variant: "heading-lg/semibold",
-                                                      children: O.Ay.getName(b),
+                                                      children: O.Ay.getName(M),
                                                   }),
                                               ],
                                           }),
-                                          (0, l.jsx)("div", { className: ec._c, children: ee() }),
+                                          (0, l.jsx)("div", { className: eo._c, children: ee() }),
                                       ],
                                   })
                                 : (0, l.jsxs)(l.Fragment, {
                                       children: [
-                                          (0, l.jsx)("div", { className: ec.I0, children: ee() }),
-                                          null == k &&
-                                              (0, l.jsx)(eh, {
+                                          (0, l.jsx)("div", { className: eo.I0, children: ee() }),
+                                          null == L &&
+                                              (0, l.jsx)(ep, {
                                                   giftCode: t,
                                                   onClose: () => {
-                                                      (T(), (0, E.bz)(), $ && Q());
+                                                      (T(), (0, _.bz)(), J && Q());
                                                   },
                                               }),
-                                          (0, l.jsx)("div", { className: ec.yF }),
+                                          (0, l.jsx)("div", { className: eo.yF }),
                                           (0, l.jsxs)("div", {
-                                              className: ec.PN,
+                                              className: eo.PN,
                                               children: [
                                                   et(),
                                                   (0, l.jsx)("div", {
-                                                      className: ec.W$,
+                                                      className: eo.W$,
                                                       children: en.intl.string(en.t.QWKUpn),
                                                   }),
                                               ],
                                           }),
                                       ],
                                   }),
-                            null != B && (0, l.jsx)(P.A, { orbsBack: B }),
-                            z.length > 0 && (0, l.jsx)(ed, { skuIds: z }),
+                            null != D && (0, l.jsx)(x.A, { orbsBack: D }),
+                            q.length > 0 && (0, l.jsx)(ed, { skuIds: q }),
                         ],
                     }),
-                    $ &&
-                        (0, l.jsx)(D.UX, {
-                            children: (0, l.jsx)(o.j, {
+                    J &&
+                        (0, l.jsx)(B.UX, {
+                            children: (0, l.jsx)(c.j, {
                                 children: (0, l.jsx)("div", {
-                                    className: ec.pP,
+                                    className: eo.pP,
                                     children: (0, l.jsx)(d.$, {
                                         variant: "primary",
                                         fullWidth: !0,
@@ -485,47 +487,47 @@ function ed(e) {
     return null == n
         ? null
         : (0, l.jsx)(T.v, {
-              className: ec.Km,
+              className: eo.Km,
               product: n,
               title: en.intl.format(el.default["1fYyf4"], { count: t.length }),
               subtitle: i,
           });
 }
-function eh(e) {
+function ep(e) {
     let { giftCode: t, onClose: n } = e;
     r.useEffect(() => {
-        (g.A.fetchRelationships(), (0, M.u)());
+        (g.A.fetchRelationships(), (0, b.u)());
     }, []);
     let [i, a] = r.useState(),
-        [s, o] = r.useState(!1),
-        [h, p] = r.useState(!1),
-        { userAffinities: f, isLoading: C } = (0, c.cf)([b.A], () => ({
-            userAffinities: b.A.getUserAffinitiesMap(),
-            isLoading: b.A.isFetching(),
+        [s, c] = r.useState(!1),
+        [p, h] = r.useState(!1),
+        { userAffinities: f, isLoading: C } = (0, o.cf)([M.A], () => ({
+            userAffinities: M.A.getUserAffinitiesMap(),
+            isLoading: M.A.isFetching(),
         })),
-        y = Array.from(f.keys()).sort((e, t) => b.A.compare(e, t)),
-        E = (0, c.bG)([k.A], () => k.A.getFriendIDs()),
-        I = u().difference(E, y),
+        y = Array.from(f.keys()).sort((e, t) => M.A.compare(e, t)),
+        _ = (0, o.bG)([L.A], () => L.A.getFriendIDs()),
+        I = u().difference(_, y),
         A = [...y, ...I],
-        P = (0, c.bG)([j.default], () => j.default.filter((e) => A.includes(e.id) && !e.bot), [A]);
-    if (null == P || 0 === P.length) return null;
-    let x = u().sortBy(P, (e) => A.indexOf(e.id));
+        x = (0, o.bG)([j.default], () => j.default.filter((e) => A.includes(e.id) && !e.bot), [A]);
+    if (null == x || 0 === x.length) return null;
+    let P = u().sortBy(x, (e) => A.indexOf(e.id));
     return (0, l.jsxs)("div", {
-        className: ec.vt,
+        className: eo.vt,
         children: [
             (0, l.jsxs)("div", {
-                className: ec.AQ,
+                className: eo.AQ,
                 children: [
-                    (0, l.jsx)(_.Z, {
+                    (0, l.jsx)(E.Z, {
                         selectionMode: "single",
                         label: en.intl.string(en.t.MJw05f),
                         placeholder: en.intl.string(en.t.J019jZ),
                         loading: C,
                         value: i,
                         onSelectionChange: (e) => {
-                            (a(e), o(!1));
+                            (a(e), c(!1));
                         },
-                        options: x.map((e) => ({
+                        options: P.map((e) => ({
                             id: e.id,
                             value: e,
                             label: `${O.Ay.getUserTag(e)}`,
@@ -533,18 +535,18 @@ function eh(e) {
                         })),
                     }),
                     (0, l.jsx)("div", {
-                        className: ec.Qg,
+                        className: eo.Qg,
                         children: (0, l.jsx)(d.$, {
                             disabled: null == i,
-                            loading: h,
+                            loading: p,
                             onClick: () => {
-                                (p(!0),
+                                (h(!0),
                                     (0, v.UN)(i, t)
                                         .then(() => {
                                             n();
                                         })
                                         .catch(() => {
-                                            (o(!0), p(!1));
+                                            (c(!0), h(!1));
                                         }));
                             },
                             text: en.intl.string(en.t["+EgwQn"]),
@@ -553,7 +555,7 @@ function eh(e) {
                 ],
             }),
             (0, l.jsx)("div", {
-                className: s ? ec.Sc : ec.W$,
+                className: s ? eo.Sc : eo.W$,
                 children: s ? en.intl.string(en.t.jo5Vbl) : en.intl.string(en.t["8/N3v3"]),
             }),
         ],

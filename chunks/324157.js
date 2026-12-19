@@ -1,6 +1,6 @@
 var l = n(975571),
     i = n(927812),
-    r = n(792996);
+    r = n(146587);
 let a =
         /\{(promotion_end_date|claim_end_date|help_center_url|promotion_display_name|position|discount_percent|orbs_back)\}/g,
     s = /\[([^\]\r\n]+)\]\(\{help_center_url\}\)/g;
@@ -68,14 +68,14 @@ n.d(
                     (n = o?.current ?? 0),
                     (a = (0, i.x)(u.rewardStates, t, n)),
                     { title: a?.title ?? u.title, description: a?.description ?? u.description }),
-                C = { locale: p, endsAt: s.endsAt, redemptionEndsAt: s.redemptionEndsAt, helpCenterId: d },
-                f = null != o ? r.intl.formatToPlainString(r.t.lyXyiY, { current: o.current, target: o.target }) : null,
-                E = null != m && m > 0 ? r.intl.formatToPlainString(r.t.w4GEvw, { days: m }) : null;
+                f = { locale: p, endsAt: s.endsAt, redemptionEndsAt: s.redemptionEndsAt, helpCenterId: d },
+                C = null != o ? r.intl.formatToPlainString(r.t.lyXyiY, { current: o.current, target: o.target }) : null,
+                g = null != m && m > 0 ? r.intl.formatToPlainString(r.t.w4GEvw, { days: m }) : null;
             return {
-                title: c(h.title, C),
-                description: ((l = h.description), null != l && "" !== l ? c(l, C) : null),
-                progressText: f,
-                timeLeftText: E,
+                title: c(h.title, f),
+                description: ((l = h.description), null != l && "" !== l ? c(l, f) : null),
+                progressText: C,
+                timeLeftText: g,
             };
         },
         wJ: c,

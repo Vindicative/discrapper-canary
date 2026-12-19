@@ -1,50 +1,50 @@
-var l = t(477900),
-    s = t(582128),
-    a = t(435558),
-    i = t(716365),
-    r = t(194486),
-    o = t(777511);
-t.d(
-    n,
+var i = n(477900),
+    r = n(582128),
+    a = n(435558),
+    s = n(716365),
+    l = n(194486),
+    o = n(777511);
+n.d(
+    t,
     {},
     {
         A: function (e) {
-            let { containerDimensions: n, effect: u, onComplete: c } = e,
-                d = s.useRef(null);
+            let { containerDimensions: t, effect: d, onComplete: u } = e,
+                c = r.useRef(null);
             return (
-                s.useEffect(() => {
+                r.useEffect(() => {
                     let e;
                     return (
                         !(async function () {
-                            if (null != d.current) {
-                                let n = await (async function (e) {
-                                        let { animationType: n, animationId: t, url: l, shouldResize: s } = e,
-                                            o = i.Bf[n] ?? i.Bf[r.B.BASIC],
-                                            u = JSON.parse(
-                                                JSON.stringify(null != t && t < o.length ? o[t] : (0, a.sample)(o)),
+                            if (null != c.current) {
+                                let t = await (async function (e) {
+                                        let { animationType: t, animationId: n, url: i, shouldResize: r } = e,
+                                            o = s.Bf[t] ?? s.Bf[l.B.BASIC],
+                                            d = JSON.parse(
+                                                JSON.stringify(null != n && n < o.length ? o[n] : (0, a.sample)(o)),
                                             );
-                                        return ((u.assets[0].p = s ? await (0, i.tm)(l) : l), u);
-                                    })(u),
-                                    { default: l } = await t.e(996382).then(t.t.bind(t, 883885, 23));
-                                null != d.current &&
-                                    ((e = l.loadAnimation({
-                                        container: d.current,
+                                        return ((d.assets[0].p = r ? await (0, s.tm)(i) : i), d);
+                                    })(d),
+                                    { default: i } = await n.e(996382).then(n.t.bind(n, 883885, 23));
+                                null != c.current &&
+                                    ((e = i.loadAnimation({
+                                        container: c.current,
                                         renderer: "svg",
                                         loop: !1,
                                         autoplay: !0,
-                                        animationData: n,
+                                        animationData: t,
                                         rendererSettings: { preserveAspectRatio: "xMidYMax slice" },
                                     })),
-                                    u.animationType === r.B.PREMIUM && e.setSpeed(0.8),
-                                    e.addEventListener("complete", () => c?.(u.id)));
+                                    d.animationType === l.B.PREMIUM && e.setSpeed(0.8),
+                                    e.addEventListener("complete", () => u?.(d.id)));
                             }
                         })(),
                         () => {
                             e?.destroy();
                         }
                     );
-                }, [c, u]),
-                (0, l.jsx)("div", { className: o.Q, style: { height: n.height, width: n.width }, ref: d })
+                }, [u, d]),
+                (0, i.jsx)("div", { className: o.Q, style: { height: t.height, width: t.width }, ref: c })
             );
         },
     },

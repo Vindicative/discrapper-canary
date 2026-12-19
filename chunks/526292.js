@@ -1,48 +1,49 @@
 var i = n(582128),
-    s = n(536637),
-    l = n.n(s),
+    l = n(536637),
+    s = n.n(l),
     r = n(855986),
-    a = n(155718),
-    o = n(166403),
-    c = n(89366),
-    u = n(881489),
-    d = n(739053),
-    m = n(432779),
-    f = n(423814),
-    E = n(77528),
-    I = n(682901);
-let h = () => {
-    let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
+    o = n(155718),
+    a = n(166403),
+    c = n(927578),
+    u = n(89366),
+    d = n(881489),
+    m = n(694080),
+    f = n(432779),
+    g = n(423814),
+    h = n(77528),
+    E = n(682901);
+let p = () => {
+    let e = (0, r.bG)([a.A], () => a.A.getPremiumTypeSubscription()),
         t = e?.metadata?.active_discount_expires_at;
-    return null != t && l()(Date.now()) <= l()(t);
+    return null != t && s()(Date.now()) <= s()(t);
 };
-function g(e) {
+function I(e) {
     switch (e) {
-        case I.q:
-        case I.lj:
+        case E.q:
+        case E.lj:
             return { duration: 1, percentage: 30, discountId: e };
-        case I.W7:
+        case E.W7:
             return { duration: 1, percentage: 10, discountId: e };
-        case I.Qo:
+        case E.Qo:
             return { duration: 1, percentage: 50, discountId: e };
-        case I.EG:
-        case I.TU:
-        case I.KG:
+        case E.EG:
+        case E.TU:
+        case E.KG:
             return { duration: 3, percentage: 30, discountId: e };
-        case I.HF:
-        case I.Ki:
+        case E.HF:
+        case E.Ki:
             return { duration: 1, percentage: 40, discountId: e };
-        case I.BR:
+        case E.BR:
             return { duration: 1, percentage: 20, discountId: e };
-        case I.CW:
+        case E.CW:
             return { duration: 1, percentage: 25, discountId: e };
-        case I.UX:
+        case E.UX:
             return { duration: 12, percentage: 20, discountId: e };
-        case I.RG:
+        case E.RG:
             return { duration: 12, percentage: 30, discountId: e };
-        case I.V2:
+        case E.V2:
             return { duration: 1, percentage: 40, discountId: e };
-        case I.sC:
+        case E.sC:
             return { duration: 1, percentage: 30, discountId: e };
         default:
             return;
@@ -54,66 +55,72 @@ n.d(
     {
         Bv: function (e) {
             for (let t of e.invoiceItems) {
-                let e = t.discounts.find((e) => e.type === a.iS.SUBSCRIPTION_PLAN);
-                if (e?.discount_id != null && I.i_.includes(e.discount_id))
+                let e = t.discounts.find((e) => e.type === o.iS.SUBSCRIPTION_PLAN);
+                if (e?.discount_id != null && E.i_.includes(e.discount_id))
                     return {
-                        duration: g(e.discount_id)?.duration,
+                        duration: I(e.discount_id)?.duration,
                         percentage: e.percentage_amount,
                         discountId: e.discount_id,
                     };
             }
             return null;
         },
+        RH: function (e) {
+            return e.hasActiveDiscount && !(0, c.$Y)(e);
+        },
         ar: function () {
-            let e = (0, E.V)(),
-                t = (0, c.QQ)(),
-                n = (0, f.O)(),
-                i = h();
+            let e = (0, h.V)(),
+                t = (0, u.QQ)(),
+                n = (0, g.O)(),
+                i = p();
             return null != e || t || null != n || i;
         },
+        cR: I,
         f9: function () {
-            let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription()),
-                t = h(),
+            let e = (0, r.bG)([a.A], () => a.A.getPremiumTypeSubscription()),
+                t = p(),
                 n = null !== e && e.hasPremiumNitroMonthly,
                 i = !!e?.hasActiveTrial;
             return n && !t && !i;
         },
         g5: function (e) {
-            let t = (0, m.A)(I.q),
-                n = (0, m.A)(I.W7),
-                s = (0, m.A)(I.Qo),
-                l = (0, m.A)(I.EG),
-                r = (0, m.A)(I.Ki),
-                [a, o] = i.useState(!1),
+            let t = (0, f.A)(E.q),
+                n = (0, f.A)(E.W7),
+                l = (0, f.A)(E.Qo),
+                s = (0, f.A)(E.EG),
+                r = (0, f.A)(E.Ki),
+                [o, a] = i.useState(!1),
                 [c, u] = i.useState(!1),
-                [f, E] = i.useState(null),
-                h = t ?? n ?? s ?? l ?? r ?? null;
+                [d, g] = i.useState(null),
+                h = t ?? n ?? l ?? s ?? r ?? null;
             if (null != h) return { churnUserDiscountOffer: h, isFetchingChurnDiscountOffer: !1 };
-            if (e) return { churnUserDiscountOffer: f, isFetchingChurnDiscountOffer: c };
-            function g() {
-                (o(!0), u(!1));
+            if (e) return { churnUserDiscountOffer: d, isFetchingChurnDiscountOffer: c };
+            function p() {
+                (a(!0), u(!1));
             }
             return (
                 c ||
-                    a ||
+                    o ||
                     (u(!0),
-                    (0, d.qz)()
+                    (0, m.qz)()
                         .then((e) => {
-                            (E(e), g());
+                            (g(e), p());
                         })
                         .catch((e) => {
-                            g();
+                            p();
                         })),
-                { churnUserDiscountOffer: f, isFetchingChurnDiscountOffer: c }
+                { churnUserDiscountOffer: d, isFetchingChurnDiscountOffer: c }
             );
         },
         k0: function () {
-            return (0, u.ds)();
+            return (0, d.ds)();
         },
-        k5: h,
-        nf: function () {
-            let e = (0, r.bG)([o.A], () => o.A.getPremiumTypeSubscription());
-            return g(e?.metadata?.active_discount_id);
+        k5: p,
+        yk: function (e) {
+            let { activeDiscount: t } = e;
+            return e.hasActiveDiscount && null != t && t.id === e.metadata?.active_discount_id
+                ? t.getMarketingInfo()
+                : null;
         },
     },
 );

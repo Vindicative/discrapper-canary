@@ -11,92 +11,92 @@ var i = t(477900),
     h = t(807067),
     m = t(521588),
     g = t(688810),
-    x = t(975412),
-    C = t(384059),
-    f = t(379848),
-    p = t(267102),
+    C = t(975412),
+    x = t(384059),
+    p = t(379848),
+    f = t(267102),
     E = t(421773),
     I = t(168754),
-    j = t(376086),
-    v = t(652215),
-    N = t(49999),
-    _ = t(792996);
+    N = t(376086),
+    j = t(652215),
+    v = t(49999),
+    _ = t(146587);
 t.d(
     n,
     {},
     {
         K: function (e) {
-            let { channel: n, idle: t, whichPopoutIsOpen: T, setWhichPopoutIsOpen: b } = e,
-                S = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
-                y = (0, A.et)(n.id),
-                O = (0, A.dL)(y),
-                R = y !== A.xy.CAN_LAUNCH || S,
-                { isHovered: P, setIsHovered: M, onMouseEnter: D, onMouseLeave: L } = (0, E.A)(200, 300),
-                G = (0, d.b)({ surface: c.YI.VOICE_LAUNCHER }),
-                k = (0, s.bG)(
+            let { channel: n, idle: t, whichPopoutIsOpen: S, setWhichPopoutIsOpen: T } = e,
+                O = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
+                b = (0, A.et)(n.id),
+                y = (0, A.dL)(b),
+                R = b !== A.xy.CAN_LAUNCH || O,
+                { isHovered: D, setIsHovered: M, onMouseEnter: P, onMouseLeave: L } = (0, E.A)(200, 300),
+                U = (0, d.b)({ surface: c.YI.VOICE_LAUNCHER }),
+                G = (0, s.bG)(
                     [u.Ay],
                     () => null != u.Ay.getSelfEmbeddedActivityForLocation(u.Ay.getConnectedActivityLocation()),
                 ),
-                U = !R,
+                k = !R,
                 V = l.useCallback(
                     (e) => {
-                        "focus" !== e.type && D();
+                        "focus" !== e.type && P();
                     },
-                    [D],
+                    [P],
                 ),
-                B = (0, p.Us)() === v.BRT.POPOUT,
+                B = (0, f.Us)() === j.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
-                Y = l.useCallback(() => {
-                    ((0, C.XJ)(w, C.OP.ACTIVITY),
-                        (0, x.A)({
+                K = l.useCallback(() => {
+                    ((0, x.XJ)(w, x.OP.ACTIVITY),
+                        (0, C.A)({
                             context: null != n ? { type: "channel", channel: n } : { type: "contextless" },
                             openInPopout: B,
                             analyticsLocation: H,
                         }));
                 }, [n, B, H, w]),
-                K = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
-                z = l.useRef(!1),
-                F = l.useRef(null);
-            return (0, i.jsx)(f.Ay, {
-                contentTypes: K,
+                Y = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
+                F = l.useRef(!1),
+                X = l.useRef(null);
+            return (0, i.jsx)(p.Ay, {
+                contentTypes: Y,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
-                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !P;
+                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
-                        z.current && !c && s(N.i.AUTO_DISMISS),
-                        z.current !== c && (z.current = c),
+                        F.current && !c && s(v.i.AUTO_DISMISS),
+                        F.current !== c && (F.current = c),
                         (0, i.jsx)(r.Y, {
-                            targetElementRef: F,
+                            targetElementRef: X,
                             fixed: !0,
-                            shouldShow: P && (T === j.P.ACTIVITY || null == T),
+                            shouldShow: D && (S === N.P.ACTIVITY || null == S),
                             animation: r.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
                             align: "center",
                             spacing: 16,
                             onRequestClose: () => {
-                                (M(!1), b?.(void 0));
+                                (M(!1), T?.(void 0));
                             },
                             renderPopout: (e) => {
                                 let { closePopout: t, setPopoutRef: l } = e;
-                                return U
+                                return k
                                     ? (0, i.jsx)(h.f, {
                                           ref: (e) => {
                                               l?.(e);
                                           },
                                           channel: n,
                                           closePopout: t,
-                                          onMouseEnter: D,
+                                          onMouseEnter: P,
                                           onMouseLeave: L,
-                                          isHovered: P,
-                                          onClick: () => s(N.i.UNKNOWN),
+                                          isHovered: D,
+                                          onClick: () => s(v.i.UNKNOWN),
                                       })
                                     : (0, i.jsx)(i.Fragment, {});
                             },
                             children: () =>
-                                (0, i.jsx)(f.GY, {
+                                (0, i.jsx)(p.GY, {
                                     contentType: a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
-                                    latestVersion: G,
+                                    latestVersion: U,
                                     children: (e) => {
                                         let { visibleContent: n, markAsDismissed: t } = e;
                                         return (0, i.jsxs)(i.Fragment, {
@@ -106,20 +106,20 @@ t.d(
                                                     forceOpen: !0,
                                                     shouldShow: c,
                                                     children: (0, i.jsx)("div", {
-                                                        ref: F,
+                                                        ref: X,
                                                         children: (0, i.jsx)(I.A, {
                                                             disabled: R,
-                                                            "aria-label": O,
-                                                            label: U ? void 0 : O,
-                                                            isActivityActive: k,
+                                                            "aria-label": y,
+                                                            label: k ? void 0 : y,
+                                                            isActivityActive: G,
                                                             onClick: () => {
-                                                                (Y(),
+                                                                (K(),
                                                                     l ===
                                                                         a.M
                                                                             .VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP &&
-                                                                        s(N.i.TAKE_ACTION),
+                                                                        s(v.i.TAKE_ACTION),
                                                                     n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
-                                                                        t(N.i.TAKE_ACTION));
+                                                                        t(v.i.TAKE_ACTION));
                                                             },
                                                             onMouseEnter: V,
                                                             onMouseLeave: L,

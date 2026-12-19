@@ -1,0 +1,348 @@
+.discordMemberCreatedAt_XvCt_s {
+    display: flex;
+    gap: 10px
+}
+
+.discordMemberCreatedAtIconContainer_XvCt_s {
+    background-color: var(--interactive-background-hover);
+    border-radius: 50%;
+    color: var(--interactive-text-active);
+    height: 24px;
+    padding: 8px;
+    width: 24px
+}
+
+.discordMemberCreatedAtIcon_XvCt_s {
+    align-self: center
+}
+
+.discordMemberCreatedAtText_XvCt_s {
+    display: flex;
+    flex-direction: column
+}
+
+.connectedAccounts_XvCt_s {
+    display: flex;
+    flex-direction: row;
+    width: 100%
+}
+
+.connectedAccountsColumn_XvCt_s {
+    display: flex;
+    flex-direction: column;
+    width: calc(50% - 8px)
+}
+
+.connectedAccountsColumn_XvCt_s+.connectedAccountsColumn_XvCt_s {
+    margin-inline-start: 16px
+}
+
+.connectedAccountContainer_XvCt_s {
+    border: 1px solid var(--user-profile-border);
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+    padding: 8px
+}
+
+.connectedAccountContainerWithMetadata_XvCt_s {
+    padding-bottom: 8px;
+    padding-top: 8px
+}
+
+.connectedAccount_XvCt_s {
+    align-items: center;
+    display: flex;
+    flex: 0 1;
+    gap: 8px
+}
+
+.connectedAccountChildren_XvCt_s {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-inline-start: 32px;
+    overflow: hidden
+}
+
+.connectedAccountChildrenNoIcon_XvCt_s {
+    margin-inline-start: 0
+}
+
+.connectedAccountPoweredBy_XvCt_s {
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 8px
+}
+
+.connectedAccountPoweredByText_XvCt_s {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 4px;
+    vertical-align: text-top
+}
+
+.connectedAccountIcon_XvCt_s {
+    flex-shrink: 0;
+    height: 24px;
+    width: 24px
+}
+
+.connectedAccountNameContainer_XvCt_s {
+    flex-grow: 1;
+    overflow: hidden
+}
+
+.connectedAccountNameContainerClickable_XvCt_s {
+    cursor: pointer
+}
+
+.connectedAccountName_XvCt_s,
+.connectedAccountNameTextContainer_XvCt_s {
+    align-items: center;
+    display: flex;
+    overflow: hidden
+}
+
+.connectedAccountNameTextContainer_XvCt_s {
+    flex: 1
+}
+
+.connectedAccountNameText_XvCt_s {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    white-space: nowrap
+}
+
+.connectedAccountVerifiedIcon_XvCt_s {
+    margin-inline-start: 4px
+}
+
+.connectedAccountHideIcon_XvCt_s {
+    color: var(--interactive-text-default);
+    height: 14px;
+    margin: 2px;
+    width: 14px
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s {
+    color: var(--interactive-text-default);
+    display: block;
+    height: 16px;
+    transform: rotate(45deg);
+    width: 16px
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s:hover {
+    color: var(--interactive-text-hover)
+}
+
+.connectedAccountContainer_XvCt_s .connectedAccountOpenIcon_XvCt_s:active {
+    color: var(--interactive-text-active)
+}
+
+.platformIcon_BmAYlI {
+    height: 32px;
+    width: 32px
+}
+
+.botTag_BmAYlI {
+    margin-inline-start: 4px;
+    margin-top: -1px !important
+}
+
+.connectionsChecksGroups_BmAYlI {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    margin-inline-end: -8px;
+    max-height: 280px;
+    padding-bottom: 4px;
+    padding-top: 8px
+}
+
+.connectionsChecksGroup_BmAYlI {
+    align-items: center;
+    border: 2px solid var(--border-subtle);
+    border-radius: 12px;
+    -moz-column-gap: 16px;
+    column-gap: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    margin-top: 16px;
+    padding: 20px 16px;
+    position: relative
+}
+
+.connectionsChecksGroup_BmAYlI:first-of-type {
+    margin-top: 0
+}
+
+.connectionsChecksGroup_BmAYlI:hover {
+    border-color: var(--border-muted)
+}
+
+.connectionsChecksGroupPassed_BmAYlI {
+    background-color: var(--background-base-lowest);
+    border: 2px solid var(--background-base-lowest);
+    cursor: unset
+}
+
+.connectionsChecksGroupPassed_BmAYlI:hover {
+    border-color: var(--background-base-lowest)
+}
+
+.connectionsChecksGroupPlatformDisabled_BmAYlI {
+    cursor: not-allowed;
+    opacity: .7
+}
+
+.connectionsChecksGroupTextContainer_BmAYlI {
+    flex: 1
+}
+
+.connectionsChecksGroupTextNameContainer_BmAYlI {
+    align-items: center;
+    display: flex;
+    gap: 4px
+}
+
+.connectionsChecksGroupTextNameInfoIcon_BmAYlI {
+    color: var(--text-feedback-warning);
+    height: 16px;
+    width: 16px
+}
+
+.connectionsChecksGroupRequirementsNotMet_BmAYlI {
+    background-color: var(--background-feedback-mod-critical);
+    border-radius: 12px;
+    inset-inline-end: 20px;
+    padding: 4px 8px;
+    position: absolute;
+    top: -8px
+}
+
+.connectionsChecksGroupCaret_BmAYlI {
+    color: var(--interactive-text-default);
+    height: 24px;
+    width: 24px
+}
+
+.connectionsChecksGroupRetryText_BmAYlI:hover {
+    text-decoration: underline
+}
+
+.connectionsChecksGroupCheckmark_BmAYlI {
+    color: var(--text-feedback-positive);
+    height: 20px;
+    width: 20px
+}
+
+.connectionsCheck_BmAYlI {
+    margin-top: 4px
+}
+
+.footerText_BmAYlI {
+    margin-bottom: 24px;
+    margin-top: 12px
+}
+
+.accountConnectedContainer_BmAYlI {
+    align-items: flex-start;
+    -moz-column-gap: 32px;
+    column-gap: 32px;
+    display: flex;
+    flex-direction: row;
+    margin: 24px 0
+}
+
+.accountConnectedLoading_BmAYlI {
+    margin: auto
+}
+
+.accountConnectedContainerChild_BmAYlI {
+    width: 268px
+}
+
+.accountConnectedHeader_BmAYlI {
+    align-items: center;
+    color: var(--interactive-text-default);
+    display: flex;
+    flex-direction: row;
+    gap: 8px
+}
+
+.accountConnectedPreviewConnectedUserAccount_BmAYlI {
+    border: 1px solid var(--border-subtle);
+    list-style: none;
+    margin-top: 8px !important
+}
+
+.accountConnectedPrivacyOptionsContainer_BmAYlI {
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    margin-top: 8px;
+    padding: 8px
+}
+
+.roleGranted_BmAYlI {
+    align-items: center;
+    background-color: var(--background-base-lowest);
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    flex-direction: row;
+    margin-top: 16px;
+    padding: 12px 8px
+}
+
+.roleGrantedName_BmAYlI {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.verifiedIcon_BmAYlI {
+    margin-inline-end: 8px
+}
+
+.channelsGranted_BmAYlI {
+    background-color: var(--background-mod-normal);
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+    max-height: 200px;
+    padding: 16px
+}
+
+.channelName_BmAYlI {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 4px
+}
+
+.channelName_BmAYlI:last-child {
+    margin-bottom: 0
+}
+
+.channelNameIcon_BmAYlI {
+    color: var(--text-muted);
+    margin-inline-end: 8px;
+    min-width: 24px
+}
+
+.channelNameText_BmAYlI {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+/*# sourceMappingURL=de70f9dc5c1ab1b2.css.map*/

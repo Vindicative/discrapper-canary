@@ -1,0 +1,428 @@
+.navBar_jHfUxk {
+    -webkit-backdrop-filter: blur(11.5px);
+    backdrop-filter: blur(11.5px);
+    border-bottom: 1px solid var(--color-border-strong, hsla(240, 4%, 61%, .44));
+    margin-bottom: calc(var(--custom-channel-header-height)*-1);
+    padding: 0;
+    position: sticky;
+    top: 0
+}
+
+.nitroWheelIcon_jHfUxk {
+    margin-top: 3px;
+    margin-inline-end: var(--space-24)
+}
+
+.nitroWheelIconColor_jHfUxk {
+    fill: var(--icon-strong)
+}
+
+.navBarContent_jHfUxk {
+    justify-content: space-between;
+    padding: 0 var(--space-16);
+    width: 100%
+}
+
+.navBarContent_jHfUxk,
+.navBarSectionContentContainer_jHfUxk {
+    align-items: center;
+    display: flex;
+    height: 100%
+}
+
+.navBarSectionContent_jHfUxk {
+    display: flex;
+    gap: 20px;
+    height: 100%;
+    margin-inline-end: var(--space-16)
+}
+
+.sectionClickable_jHfUxk {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    height: 100%;
+    position: relative;
+    width: -moz-max-content;
+    width: max-content
+}
+
+.sectionUnderline_jHfUxk {
+    background-color: var(--text-default);
+    bottom: -.5px;
+    height: 2px;
+    position: absolute;
+    width: 100%;
+    z-index: 1
+}
+
+.sectionUnderline_jHfUxk.fadeIn_jHfUxk {
+    animation: underlineAppear_jHfUxk .3s ease-out
+}
+
+.navBarActions_jHfUxk {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+@keyframes underlineAppear_jHfUxk {
+    0% {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+.nav_GB6rv4.nav_GB6rv4 {
+    margin-bottom: 0;
+    z-index: 2
+}
+
+.brand_GB6rv4 {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.wheelColor_GB6rv4 {
+    fill: var(--icon-strong)
+}
+
+.wordmark_GB6rv4 {
+    align-items: center;
+    color: var(--text-strong);
+    display: inline-flex
+}
+
+.wordmark_GB6rv4 svg {
+    height: var(--space-12);
+    width: auto
+}
+
+.fullCover_oKjO_f {
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    width: 100%
+}
+
+.scrollingBackground_oKjO_f {
+    --custom-tile-width: 209.75cqh;
+    background-image: url("https://cdn.discordapp.com/assets/content/e73648073e1dcaeeac52b95585562e060eb45bd213c23076b10f61ecc16db557.png");
+    background-repeat: repeat-x;
+    background-size: auto 100%
+}
+
+.full-motion .scrollingBackground_oKjO_f {
+    animation: scrollLeft_oKjO_f 60s linear infinite
+}
+
+@keyframes scrollLeft_oKjO_f {
+    0% {
+        background-position-x: 0
+    }
+
+    to {
+        background-position-x: calc(var(--custom-tile-width)*-1)
+    }
+}
+
+.videoContainer_oKjO_f {
+    container-type: size;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative
+}
+
+.progressiveBlur_oKjO_f {
+    -webkit-backdrop-filter: blur(27px);
+    backdrop-filter: blur(27px);
+    -webkit-mask-image: linear-gradient(245deg, transparent 44%, #000 50%);
+    mask-image: linear-gradient(245deg, transparent 44%, #000 50%)
+}
+
+.overlay_oKjO_f {
+    background: radial-gradient(181.07% 122.33% at -20.89% -23.8%, rgba(5, 75, 22, .4) 0, transparent 100%)
+}
+
+.fade_oKjO_f,
+.overlay_oKjO_f {}
+
+.fade_oKjO_f {
+    background: linear-gradient(-70.9deg, transparent 43%, var(--background-base-lowest) 80.68%)
+}
+
+.content_oKjO_f {
+    align-items: flex-start;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-24);
+    width: 100%;
+    z-index: 1
+}
+
+.heading_oKjO_f {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    word-break: break-word
+}
+
+@container premium-marketing-page-container (min-width: 720px) {
+    .videoContainer_oKjO_f {
+        height: 100%;
+        inset: 0;
+        position: absolute;
+        width: 100%
+    }
+}
+
+.container_Lb4UkJ {
+    container-name: premium-marketing-page-container;
+    container-type: inline-size;
+    overflow: visible;
+    width: 100%
+}
+
+.card_Lb4UkJ,
+.container_Lb4UkJ {
+    border-radius: 20px;
+    position: relative
+}
+
+.card_Lb4UkJ {
+    background: none;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden
+}
+
+.cardInner_Lb4UkJ {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%
+}
+
+.videoContainer_Lb4UkJ {
+    border-radius: 20px 20px 0 0;
+    height: 250px;
+    overflow: visible
+}
+
+.stackedGradientOverlay_Lb4UkJ {
+    background: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--card-background-default) 70%, transparent) 50%, var(--card-background-default) 100%);
+    bottom: 0;
+    height: 100px;
+    inset-inline: 0;
+    position: absolute
+}
+
+.scrollingBackground_Lb4UkJ {}
+
+.progressiveBlur_Lb4UkJ {
+    display: none
+}
+
+.overlay_Lb4UkJ {
+    display: none
+}
+
+.fade_Lb4UkJ {
+    display: none
+}
+
+.content_Lb4UkJ {
+    background-color: var(--card-background-default);
+    justify-content: flex-end
+}
+
+.logo_Lb4UkJ {
+    height: 24px;
+    margin-bottom: var(--space-12);
+    width: 196px
+}
+
+.title_Lb4UkJ {
+    font-style: italic;
+    margin-bottom: var(--space-8);
+    text-transform: uppercase
+}
+
+.description_Lb4UkJ {
+    margin-bottom: var(--space-20)
+}
+
+.ctaRow_Lb4UkJ {
+    display: flex;
+    gap: var(--space-8)
+}
+
+.disclaimer_Lb4UkJ {
+    align-items: flex-start;
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-8)
+}
+
+@container premium-marketing-page-container (min-width: 720px) {
+    .cardInner_Lb4UkJ {
+        flex-direction: row;
+        height: 380px
+    }
+
+    .videoContainer_Lb4UkJ {
+        border-radius: 0;
+        height: 100%;
+        overflow: hidden
+    }
+
+    .stackedGradientOverlay_Lb4UkJ {
+        display: none
+    }
+
+    .progressiveBlur_Lb4UkJ {
+        display: block;
+        -webkit-mask-image: linear-gradient(245deg, transparent 56%, #000 62%);
+        mask-image: linear-gradient(245deg, transparent 56%, #000 62%)
+    }
+
+    .fade_Lb4UkJ,
+    .overlay_Lb4UkJ {
+        display: block
+    }
+
+    .content_Lb4UkJ {
+        background-color: transparent;
+        max-width: 530px;
+        padding: var(--space-32)
+    }
+}
+
+.activationNote_1dslv6 {
+    align-items: flex-start;
+    display: flex;
+    gap: var(--space-4)
+}
+
+.activationNoteIcon_1dslv6 {
+    display: flex;
+    flex-shrink: 0;
+    padding-block: calc(var(--space-4)/2)
+}
+
+.section_e_iYKy {
+    background-color: var(--background-base-low);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--space-24);
+    width: 100%
+}
+
+@media (max-width:600px) {
+    .section_e_iYKy {
+        padding: var(--space-16)
+    }
+}
+
+.header_e_iYKy {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+    justify-content: space-between;
+    margin-bottom: var(--space-24)
+}
+
+.clock_e_iYKy {
+    color: var(--text-default);
+    min-width: 0
+}
+
+.copy_e_iYKy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
+}
+
+.heading_e_iYKy {
+    scroll-margin-top: calc(var(--custom-channel-header-height) + var(--space-16))
+}
+
+.heading_e_iYKy:focus {
+    outline: none
+}
+
+.urgentClock_e_iYKy {
+    color: var(--text-brand)
+}
+
+.clockUnits_e_iYKy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16)
+}
+
+.cards_e_iYKy {
+    display: grid;
+    gap: var(--space-24);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))
+}
+
+.card_e_iYKy {
+    min-width: 0
+}
+
+.marketing_e_iYKy {
+    flex-basis: 100%;
+    margin-bottom: var(--space-32);
+    max-width: 1105px
+}
+
+.otherRewards_sDNnFF {
+    --custom-nitro-reward-columns: 1;
+    display: grid;
+    gap: var(--space-24);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%
+}
+
+.reward_sDNnFF {
+    grid-column: 1/-1;
+    min-width: 0
+}
+
+@container premium-marketing-page-container (min-width: 720px) {
+    .otherRewards_sDNnFF {
+        --custom-nitro-reward-columns: 2;
+        grid-template-columns: repeat(6, minmax(0, 1fr))
+    }
+
+    .fullWidth_sDNnFF {
+        grid-column: span 6
+    }
+
+    .wide_sDNnFF {
+        grid-column: span 3
+    }
+}
+
+@container premium-marketing-page-container (min-width: 960px) {
+    .otherRewards_sDNnFF {
+        --custom-nitro-reward-columns: 3
+    }
+
+    .small_sDNnFF {
+        grid-column: span 2
+    }
+}
+
+/*# sourceMappingURL=6cba065a94deaa68.css.map*/

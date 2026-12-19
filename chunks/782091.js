@@ -5,11 +5,11 @@ var i,
     l = n(71393),
     o = n(576705),
     d = n(977997),
-    c = n(170148),
-    u = n(487887),
+    u = n(170148),
+    c = n(487887),
     _ = n(652215),
-    E = n(792996),
-    A =
+    E = n(146587),
+    f =
         (((i = {})[(i.CAN_LAUNCH = 0)] = "CAN_LAUNCH"),
         (i[(i.NO_USE_EMBEDDED_ACTIVITIES_PERMISSION = 1)] = "NO_USE_EMBEDDED_ACTIVITIES_PERMISSION"),
         (i[(i.NO_CHANNEL_CONNECT_PERMISSION = 2)] = "NO_CHANNEL_CONNECT_PERMISSION"),
@@ -20,12 +20,12 @@ var i,
         (i[(i.ACTIVITIES_FEATURE_NOT_ENABLED_FOR_CHANNEL = 7)] = "ACTIVITIES_FEATURE_NOT_ENABLED_FOR_CHANNEL"),
         (i[(i.CHANNEL_CONTENT_GATED = 8)] = "CHANNEL_CONTENT_GATED"),
         i);
-function f(e) {
+function A(e) {
     let { channelId: t, isContentGated: n, ChannelStore: i, GuildStore: r, PermissionStore: a, VoiceStateStore: s } = e,
         l = i.getChannel(t);
     if (null == l) return 3;
-    if (!u.H5.includes(l.type)) return 7;
-    if (!(0, c.A)()) return 6;
+    if (!c.H5.includes(l.type)) return 7;
+    if (!(0, u.A)()) return 6;
     if (null != l && !l.isPrivate()) {
         let e = l.getGuildId();
         if (null == e) return 4;
@@ -45,7 +45,7 @@ n.d(
     {
         J4: function (e) {
             let t = s.A.getChannel(e);
-            return f({
+            return A({
                 channelId: e,
                 isContentGated: (0, a.qR)(t),
                 ChannelStore: s.A,
@@ -54,7 +54,7 @@ n.d(
                 VoiceStateStore: d.A,
             });
         },
-        JH: f,
+        JH: A,
         dL: function (e) {
             switch (e) {
                 case 0:
@@ -73,7 +73,7 @@ n.d(
             return (0, r.bG)(
                 [s.A, l.A, o.A, d.A],
                 () =>
-                    f({
+                    A({
                         channelId: e,
                         isContentGated: n,
                         ChannelStore: s.A,
@@ -84,6 +84,6 @@ n.d(
                 [e, n],
             );
         },
-        xy: A,
+        xy: f,
     },
 );

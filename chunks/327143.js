@@ -1,21 +1,21 @@
-var r = s(582128);
-function n(e, t, s) {
-    return Math.min(Math.max(Math.floor(e / t), 1), s);
+var s = l(582128);
+function n(e, t, l) {
+    return Math.min(Math.max(Math.floor(e / t), 1), l);
 }
-let l = (0, s(456412).A)(
-    class extends r.Component {
+let i = (0, l(456412).A)(
+    class extends s.Component {
         static defaultProps = { desiredItemWidth: 200 };
         static getDerivedStateFromProps(e, t) {
-            let { width: s, desiredItemWidth: r, maxColumns: l } = e,
-                i = n(s, r, l);
-            return i !== t.columns ? { columns: i } : null;
+            let { width: l, desiredItemWidth: s, maxColumns: i } = e,
+                r = n(l, s, i);
+            return r !== t.columns ? { columns: r } : null;
         }
         state = { columns: n(this.props.width, this.props.desiredItemWidth, this.props.maxColumns) };
         render() {
-            let { width: e, height: t, children: s } = this.props,
-                { columns: r } = this.state;
-            return s(r, e, t);
+            let { width: e, height: t, children: l } = this.props,
+                { columns: s } = this.state;
+            return l(s, e, t);
         }
     },
 );
-s.d(t, {}, { A: l });
+l.d(t, {}, { A: i });

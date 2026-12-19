@@ -1,7 +1,7 @@
 n.d(t, { default: () => V, d: () => H });
 var l = n(477900),
     i = n(582128),
-    s = n(189213),
+    s = n(404938),
     a = n(192308),
     r = n(452027),
     o = n(866665),
@@ -9,15 +9,15 @@ var l = n(477900),
     d = n(793574),
     u = n(355622),
     m = n(408018),
-    h = n(989161),
+    h = n(152678),
     g = n(376310),
     x = n(230397),
     f = n(747926),
     j = n(55294),
     v = n(807632),
     p = n(855986),
-    b = n(454292),
-    C = n(960850),
+    C = n(454292),
+    b = n(960850),
     A = n(985253),
     N = n(971389),
     y = n(491009),
@@ -25,14 +25,14 @@ var l = n(477900),
     S = n(101392),
     I = n(652215),
     T = n(746080),
-    M = n(834730),
-    k = n(123292),
+    k = n(834730),
+    M = n(123292),
     R = n(688810),
     _ = n(359800),
     w = n(660298),
     P = n(769015),
-    D = n(354817),
-    L = n(792996),
+    L = n(593635),
+    D = n(146587),
     O = n(425256);
 function G(e) {
     let t,
@@ -44,18 +44,18 @@ function G(e) {
     let h = !1;
     return (
         "sm" === i
-            ? (t = L.intl.format(D.default.vznMVa, { onClick: () => m({ analyticsLocations: a }) }))
-            : ((t = L.intl.string(D.default.UHF2Zn)), (h = !0)),
+            ? (t = D.intl.format(L.default.vznMVa, { onClick: () => m({ analyticsLocations: a }) }))
+            : ((t = D.intl.string(L.default.UHF2Zn)), (h = !0)),
         (0, l.jsxs)("div", {
             className: O._,
             children: [
                 (0, l.jsx)(P.A, { game: n, size: P.M.MEDIUM }),
-                (0, l.jsx)(M.E, { variant: "body-sm/medium", color: "text-default", className: O.d, children: t }),
+                (0, l.jsx)(k.E, { variant: "body-sm/medium", color: "text-default", className: O.d, children: t }),
                 h
-                    ? (0, l.jsx)(k.Q, {
+                    ? (0, l.jsx)(M.Q, {
                           variant: "primary",
                           size: "sm",
-                          text: L.intl.string(D.default.EBSaL4),
+                          text: D.intl.string(L.default.EBSaL4),
                           onClick: () => m({ analyticsLocations: a }),
                       })
                     : null,
@@ -80,18 +80,18 @@ let B = () => Promise.resolve({ shouldClear: !1, shouldRefocus: !1 });
 function V(e) {
     let { parentChannel: t, transitionState: n, onClose: a } = e,
         u = i.useMemo(() => t.availableTags ?? [], [t.availableTags]),
-        [{ textValue: M, richValue: k }, R] = i.useState(() => (0, m.N3)()),
+        [{ textValue: k, richValue: M }, R] = i.useState(() => (0, m.N3)()),
         [_, w] = i.useState(!1),
         [P, O] = i.useState(() => new Set()),
         H = (0, v.t4)(P),
         {
             application: V,
             noMicTag: W,
-            voiceChatEnabled: $,
-            voiceToggleDisabled: q,
+            voiceChatEnabled: q,
+            voiceToggleDisabled: $,
             isTagRequired: K,
-            hasTagRequiredError: Q,
-            isSlowmodeEnabled: Y,
+            hasTagRequiredError: Y,
+            isSlowmodeEnabled: Q,
             rateLimitPerUser: X,
             slowmodeCooldownGuess: J,
             isBypassSlowmode: Z,
@@ -106,7 +106,7 @@ function V(e) {
                     [y.A, E.A],
                     () => {
                         for (let e of o) {
-                            let t = (0, b.A)(y.A, E.A, e);
+                            let t = (0, C.A)(y.A, E.A, e);
                             if (null != t && (0, v.Ij)(t)) return t;
                         }
                         return null;
@@ -130,15 +130,15 @@ function V(e) {
                 x = t.hasFlag(T.lx.REQUIRE_TAG),
                 f = x && 0 === l.size,
                 { rateLimitPerUser: j } = t,
-                M = j > 0,
-                k = (0, p.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, S.R.CreateThread)),
-                R = (0, C._i)(t),
+                k = j > 0,
+                M = (0, p.bG)([S.A], () => S.A.getSlowmodeCooldownGuess(t.id, S.R.CreateThread)),
+                R = (0, b._i)(t),
                 [_, w] = i.useState(!1),
-                [P, D] = i.useState(!1),
-                L = !_ && n.trim().length > 0 && n.length <= 120 && !(M && !R && k > 0),
+                [P, L] = i.useState(!1),
+                D = !_ && n.trim().length > 0 && n.length <= 120 && !(k && !R && M > 0),
                 O = i.useCallback(async () => {
-                    if (L) {
-                        if (f) return void D(!0);
+                    if (D) {
+                        if (f) return void L(!0);
                         w(!0);
                         try {
                             await g(n);
@@ -146,7 +146,7 @@ function V(e) {
                             w(!1);
                         }
                     }
-                }, [L, f, g, n]);
+                }, [D, f, g, n]);
             return {
                 application: r,
                 noMicTag: d,
@@ -154,17 +154,17 @@ function V(e) {
                 voiceToggleDisabled: m,
                 isTagRequired: x,
                 hasTagRequiredError: P && f,
-                isSlowmodeEnabled: M,
+                isSlowmodeEnabled: k,
                 rateLimitPerUser: j,
-                slowmodeCooldownGuess: k,
+                slowmodeCooldownGuess: M,
                 isBypassSlowmode: R,
                 submitting: _,
-                canSubmit: L,
+                canSubmit: D,
                 submit: O,
             };
         })({
             parentChannel: t,
-            description: M,
+            description: k,
             appliedTagIds: P,
             upload: j.Se,
             onThreadCreated: (e) => {
@@ -191,25 +191,25 @@ function V(e) {
             [W],
         );
     return (0, l.jsx)(s.a, {
-        title: L.intl.string(D.default.tOsHsu),
+        title: D.intl.string(L.default.tOsHsu),
         transitionState: n,
         onClose: a,
         actions: [
-            { variant: "secondary", text: L.intl.string(L.t["ETE/oC"]), onClick: a, disabled: ee },
-            { variant: "primary", text: L.intl.string(L.t.CumH4u), onClick: en, disabled: !et, loading: ee },
+            { variant: "secondary", text: D.intl.string(D.t["ETE/oC"]), onClick: a, disabled: ee },
+            { variant: "primary", text: D.intl.string(D.t.CumH4u), onClick: en, disabled: !et, loading: ee },
         ],
         children: (0, l.jsxs)("div", {
             className: F.rf,
             children: [
                 (0, l.jsx)(r.D, {
                     required: !0,
-                    label: L.intl.string(D.default["/mEbGf"]),
+                    label: D.intl.string(L.default["/mEbGf"]),
                     children: (0, l.jsx)(h.Ay, {
                         type: U,
                         channel: t,
-                        placeholder: L.intl.string(D.default["SU/IAE"]),
-                        textValue: M,
-                        richValue: k,
+                        placeholder: D.intl.string(L.default["SU/IAE"]),
+                        textValue: k,
+                        richValue: M,
                         focused: _,
                         onChange: el,
                         onFocus: () => w(!0),
@@ -224,10 +224,10 @@ function V(e) {
                 }),
                 u.length > 0
                     ? (0, l.jsx)(r.D, {
-                          label: L.intl.string(L.t.KM6lRG),
+                          label: D.intl.string(D.t.KM6lRG),
                           required: K,
-                          errorMessage: Q ? L.intl.string(L.t.xPfNQi) : void 0,
-                          description: L.intl.formatToPlainString(D.default["yoIAe/"], { tagsMax: 5 }),
+                          errorMessage: Y ? D.intl.string(D.t.xPfNQi) : void 0,
+                          description: D.intl.formatToPlainString(L.default["yoIAe/"], { tagsMax: 5 }),
                           children: (0, l.jsx)("div", {
                               className: F.GA,
                               children: u.map((e) =>
@@ -248,13 +248,13 @@ function V(e) {
                     : null,
                 (0, l.jsx)(r.D, {
                     layout: "horizontal",
-                    label: L.intl.string(D.default.Xd2NFi),
-                    description: L.intl.string(D.default.G91SYQ),
+                    label: D.intl.string(L.default.Xd2NFi),
+                    description: D.intl.string(L.default.G91SYQ),
                     children: (0, l.jsx)(o.m, {
-                        text: L.intl.formatToPlainString(D.default["0s2ICk"], { noMicTagName: "No Mic" }),
+                        text: D.intl.formatToPlainString(L.default["0s2ICk"], { noMicTagName: "No Mic" }),
                         shouldShow: null == W,
                         asContainer: !0,
-                        children: (0, l.jsx)(c.d, { checked: $, onChange: es, disabled: q }),
+                        children: (0, l.jsx)(c.d, { checked: q, onChange: es, disabled: $ }),
                     }),
                 }),
                 null != V &&
@@ -263,7 +263,7 @@ function V(e) {
                         size: "md",
                         analyticsLocation: d.A.GAME_INVITE_CHANNEL_POST_CREATION,
                     }),
-                Y
+                Q
                     ? (0, l.jsx)("div", {
                           className: F.Vw,
                           children: (0, l.jsx)(x.A, {

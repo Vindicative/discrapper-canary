@@ -1,37 +1,37 @@
-var r = n(582128),
-    u = n(855986),
-    i = n(273626),
-    l = n(627363),
-    o = n(625180),
-    a = n(91242),
-    s = n(933958),
-    c = n(748975),
-    d = n(165610);
+var i = n(582128),
+    r = n(855986),
+    a = n(273626),
+    s = n(627363),
+    l = n(625180),
+    o = n(91242),
+    d = n(933958),
+    u = n(748975),
+    c = n(165610);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { applicationId: t, analyticsLocations: n, runBeforeLaunchAttempt: f, runAfterLaunchAttempt: A } = e,
-                { data: E } = (0, l.YY)(t),
-                T = (0, u.bG)([s.Ay], () => s.Ay.getCurrentEmbeddedActivity()),
-                _ = (0, u.bG)([a.A], () => a.A.getMainFrame());
-            return r.useCallback(async () => {
-                if (null == t || null == E) return;
-                let e = null != T && T.applicationId === t;
-                if (null != _ && _.applicationId === t)
-                    return void o.A.updateFrameLayoutMode({ frameId: _.id, layoutMode: d.y0.FOCUSED });
+            let { applicationId: t, analyticsLocations: n, runBeforeLaunchAttempt: _, runAfterLaunchAttempt: E } = e,
+                { data: f } = (0, s.YY)(t),
+                A = (0, r.bG)([d.Ay], () => d.Ay.getCurrentEmbeddedActivity()),
+                h = (0, r.bG)([o.A], () => o.A.getMainFrame());
+            return i.useCallback(async () => {
+                if (null == t || null == f) return;
+                let e = null != A && A.applicationId === t;
+                if (null != h && h.applicationId === t)
+                    return void l.A.updateFrameLayoutMode({ frameId: h.id, layoutMode: c.y0.FOCUSED });
                 if (e) {
-                    let e = T.location;
-                    (0, c.A)("guild_id" in e ? e.guild_id : null, e);
+                    let e = A.location;
+                    (0, u.A)("guild_id" in e ? e.guild_id : null, e);
                     return;
                 }
-                f?.();
+                _?.();
                 try {
-                    await i.A.launch({ applicationId: t, analyticsLocations: n });
+                    await a.A.launch({ applicationId: t, analyticsLocations: n });
                 } catch (e) {}
-                A?.();
-            }, [n, E, t, T, _, A, f]);
+                E?.();
+            }, [n, f, t, A, h, E, _]);
         },
     },
 );

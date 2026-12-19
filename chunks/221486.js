@@ -1,59 +1,59 @@
-var i = n(477900);
-n(582128);
-var s = n(855986),
-    a = n(192308),
-    r = n(644727),
-    l = n(474834),
-    o = n(760751),
-    u = n(723702);
-n.d(
-    t,
+var a = e(477900);
+e(582128);
+var i = e(855986),
+    r = e(192308),
+    l = e(787763),
+    u = e(474834),
+    o = e(760751),
+    s = e(723702);
+e.d(
+    n,
     {},
     {
-        X: function (e, t) {
-            (0, u.uF)()
-                ? (0, l.A)(e.pid)
-                : (0, a.mM)(async () => {
-                      let { default: e } = await Promise.all([
-                          n.e(249169),
-                          n.e(473782),
-                          n.e(553464),
-                          n.e(130662),
-                          n.e(498552),
-                          n.e(944801),
-                          n.e(236946),
-                          n.e(338601),
-                          n.e(944727),
-                          n.e(943371),
-                          n.e(725241),
-                          n.e(114792),
-                          n.e(461582),
-                          n.e(758913),
-                          n.e(489876),
-                          n.e(352435),
-                          n.e(191782),
-                          n.e(190088),
-                      ]).then(n.bind(n, 742527));
-                      return (n) => (0, i.jsx)(e, { ...n, analyticsLocations: t });
+        X: function (t, n) {
+            (0, s.uF)()
+                ? (0, u.A)(t.pid)
+                : (0, r.mM)(async () => {
+                      let { default: t } = await Promise.all([
+                          e.e(249169),
+                          e.e(473782),
+                          e.e(78326),
+                          e.e(498552),
+                          e.e(944801),
+                          e.e(236946),
+                          e.e(338601),
+                          e.e(124916),
+                          e.e(944727),
+                          e.e(943371),
+                          e.e(203955),
+                          e.e(725241),
+                          e.e(473610),
+                          e.e(708616),
+                          e.e(867930),
+                          e.e(352435),
+                          e.e(191782),
+                          e.e(190088),
+                      ]).then(e.bind(e, 235233));
+                      return (e) => (0, a.jsx)(t, { ...e, analyticsLocations: n });
                   });
         },
-        i: function (e) {
-            let t = (0, s.bG)([o.A], () => (null != e ? o.A.getGameByApplication(e)?.id : void 0), [e]);
-            return (0, s.bG)(
-                [r.Ay, o.A],
+        i: function (t) {
+            let n = (0, i.bG)([o.A], () => (null != t ? o.A.getGameByApplication(t)?.id : void 0), [t]);
+            return (0, i.bG)(
+                [l.Ay, o.A],
                 () => {
-                    let n = r.Ay.getVisibleRunningGames();
-                    function i(n) {
-                        return null != e && null != n && (n === e.id || (null != t && n === t));
+                    let e = l.Ay.getVisibleRunningGames();
+                    function a(e) {
+                        return null != t && null != e && (e === t.id || (null != n && e === n));
                     }
                     return (
-                        n.find((e) => {
-                            let { id: t } = e;
-                            return i(t);
-                        }) ?? n.find((e) => null == e.id && i(o.A.findGame(e)?.id))
+                        e.find((t) => {
+                            let { id: n } = t;
+                            return a(n);
+                        }) ?? e.find((t) => null == t.id && a(o.A.findGame(t)?.id))
                     );
                 },
-                [e, t],
+                [t, n],
             );
         },
     },

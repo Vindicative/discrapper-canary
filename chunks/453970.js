@@ -1,4 +1,4 @@
-(n.d(t, { hh: () => c, Ls: () => I, z9: () => d, uh: () => g, iW: () => S, Be: () => C, AR: () => R, CV: () => l }),
+(n.d(t, { hh: () => u, Ls: () => I, z9: () => d, uh: () => g, iW: () => S, Be: () => C, AR: () => R, CV: () => l }),
     new (class {
         callback = null;
         raise(e) {
@@ -53,8 +53,8 @@ var i,
     l = (((i = {}).Kv = "kv"), (i.KvCache = "kv_cache"), (i.Messages = "messages"), i),
     o = (((r = {})[(r.Ascending = 0)] = "Ascending"), (r[(r.Descending = 1)] = "Descending"), r),
     d = (((a = {})[(a.Closed = 0)] = "Closed"), (a[(a.Open = 1)] = "Open"), (a[(a.Disabled = 2)] = "Disabled"), a),
-    c = (((s = {})[(s.Skip = 0)] = "Skip"), (s[(s.Replace = 1)] = "Replace"), s);
-function u(e, t) {
+    u = (((s = {})[(s.Skip = 0)] = "Skip"), (s[(s.Replace = 1)] = "Replace"), s);
+function c(e, t) {
     let n = Array.isArray(t) ? [...e, ...t] : [...e, t];
     if (n.length >= 1 && n.length <= 5) return n;
     throw Error(`combination results in an invalid key that has ${n.length} elements: ${JSON.stringify(n)}`);
@@ -65,12 +65,12 @@ function _(e, t) {
     throw Error(`combination results in an invalid prefix key that has ${n.length} elements: ${JSON.stringify(n)}`);
 }
 function E(e, t) {
-    return 0 === t.length ? e : { key: u(t, e.key), data: e.data, generation: e.generation };
+    return 0 === t.length ? e : { key: c(t, e.key), data: e.data, generation: e.generation };
 }
-function A(e, t) {
+function f(e, t) {
     return 0 === t.length ? e : e.map((e) => E(e, t));
 }
-class f {
+class A {
     prefix;
     tableId;
     database;
@@ -99,8 +99,8 @@ class f {
         );
     }
     getRange(e, t, n) {
-        let i = u(this.prefix, e),
-            r = u(this.prefix, t);
+        let i = c(this.prefix, e),
+            r = c(this.prefix, t);
         return this.database.execute(
             { type: "kv.get_range", table: this.tableId, range: [i, r], ordering: n?.ordering, limit: n?.limit },
             this.defaultDebugTag,
@@ -130,21 +130,21 @@ class f {
     getParentId() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
         return this.database.execute(
-            { type: "kv.get_parent_id", table: this.tableId, key: u(this.prefix, e) },
+            { type: "kv.get_parent_id", table: this.tableId, key: c(this.prefix, e) },
             this.defaultDebugTag,
         );
     }
     put(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.database.execute(
-            { type: "kv.put_one", table: this.tableId, cell: E(e, this.prefix), overwrite: t === c.Replace },
+            { type: "kv.put_one", table: this.tableId, cell: E(e, this.prefix), overwrite: t === u.Replace },
             this.defaultDebugTag,
         );
     }
     putAll(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.database.execute(
-            { type: "kv.put_many", table: this.tableId, cells: A(e, this.prefix), overwrite: t === c.Replace },
+            { type: "kv.put_many", table: this.tableId, cells: f(e, this.prefix), overwrite: t === u.Replace },
             this.defaultDebugTag,
         );
     }
@@ -161,8 +161,8 @@ class f {
         );
     }
     deleteRange(e, t) {
-        let n = u(this.prefix, e),
-            i = u(this.prefix, t);
+        let n = c(this.prefix, e),
+            i = c(this.prefix, t);
         return this.database.execute(
             { type: "kv.delete_range", table: this.tableId, range: [n, i] },
             this.defaultDebugTag,
@@ -221,21 +221,21 @@ class h {
         ((this.prefix = e), (this.tableId = t), (this.transaction = n));
     }
     put(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         this.transaction.add({
             type: "kv.put_one",
             table: this.tableId,
             cell: E(e, this.prefix),
-            overwrite: t === c.Replace,
+            overwrite: t === u.Replace,
         });
     }
     putAll(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         this.transaction.add({
             type: "kv.put_many",
             table: this.tableId,
-            cells: A(e, this.prefix),
-            overwrite: t === c.Replace,
+            cells: f(e, this.prefix),
+            overwrite: t === u.Replace,
         });
     }
     delete() {
@@ -243,8 +243,8 @@ class h {
         this.transaction.add({ type: "kv.delete_many", table: this.tableId, key: _(this.prefix, e) });
     }
     deleteRange(e, t) {
-        let n = u(this.prefix, e),
-            i = u(this.prefix, t);
+        let n = c(this.prefix, e),
+            i = c(this.prefix, t);
         this.transaction.add({ type: "kv.delete_range", table: this.tableId, range: [n, i] });
     }
     deleteAllExcept() {
@@ -279,7 +279,7 @@ class h {
             this.transaction.add({
                 type: "messages.trim_channel",
                 table: this.tableId,
-                key: u(this.prefix, e),
+                key: c(this.prefix, e),
                 limit: t,
             });
         },
@@ -314,7 +314,7 @@ class I {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new I(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -341,7 +341,7 @@ class I {
         return this.table.getParentId([null, e]);
     }
     put(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         return this.table.put({ key: [e], data: t, generation: null }, n);
     }
     delete(e) {
@@ -369,7 +369,7 @@ class p {
         this.transaction = e;
     }
     put(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         this.transaction.put({ key: [e], data: t, generation: null }, n);
     }
     delete(e) {
@@ -386,7 +386,7 @@ class g {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new g(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -413,11 +413,11 @@ class g {
         return this.table.getParentId([null, e]);
     }
     put(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.transaction((n) => n.put(e, t), `${this.prefix} put`);
     }
     putAll(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.transaction((n) => n.putAll(e, t), `${this.prefix} putAll`);
     }
     replaceAll(e) {
@@ -451,11 +451,11 @@ class T {
         this.transaction = e;
     }
     put(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.transaction.put(g.cell(e, null), t);
     }
     putAll(e) {
-        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.Replace;
         return this.transaction.putAll(
             e.map((e) => g.cell(e, null)),
             t,
@@ -478,7 +478,7 @@ class S {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new S(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -508,11 +508,11 @@ class S {
         return this.table.getParentId([null, e]);
     }
     put(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace;
         return this.putWithGeneration(e, t, n, null, i);
     }
     putWithGeneration(e, t, n, i) {
-        let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : c.Replace;
+        let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : u.Replace;
         return this.table.put({ key: [e, t], data: n, generation: i }, r);
     }
     delete(e, t) {
@@ -550,11 +550,11 @@ class N {
         this.state = e;
     }
     put(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace;
         this.putWithGeneration(e, t, n, null, i);
     }
     putWithGeneration(e, t, n, i) {
-        let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : c.Replace;
+        let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : u.Replace;
         return this.state.put({ key: [e, t], data: n, generation: i }, r);
     }
     delete(e, t) {
@@ -580,7 +580,7 @@ class C {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new C(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -610,11 +610,11 @@ class C {
         return this.table.getParentId([null, e]);
     }
     put(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         return this.transaction((i) => i.put(e, t, n), `${this.prefix} put`);
     }
     putAll(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         return this.transaction((i) => i.putAll(e, t, n), `${this.prefix} putAll`);
     }
     replaceAll(e, t) {
@@ -654,15 +654,15 @@ class O {
         this.transaction = e;
     }
     put(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         return this.putWithGeneration(e, t, null, n);
     }
     putWithGeneration(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace;
         return this.transaction.put(C.cell(e, t, n), i);
     }
     putAll(e, t) {
-        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.Replace;
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.Replace;
         return this.transaction.putAll(
             t.map((t) => C.cell(e, t, null)),
             n,
@@ -695,30 +695,30 @@ class R {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new R(this.originalPrefix, this.table.tableId, this.table.database, !1);
     }
     get(e, t, n) {
-        return this.table.get([e, t, D(n)]);
+        return this.table.get([e, t, b(n)]);
     }
     getLatest(e, t, n) {
         return this.table.getMany([e, t], { ordering: o.Descending, limit: n });
     }
     getRange(e, t, n, i, r) {
-        return this.table.getRange([e, t, D(n)], [e, t, D(i)], r);
+        return this.table.getRange([e, t, b(n)], [e, t, b(i)], r);
     }
     getMostRecents(e) {
         return this.table.messages.getLatest(e);
     }
     put(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
-        return this.table.put(y(e, t, n), i);
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace;
+        return this.table.put(L(e, t, n), i);
     }
     putAll(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace,
-            r = n.map((n) => y(e, t, n));
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace,
+            r = n.map((n) => L(e, t, n));
         return this.table.putAll(r, i);
     }
     deleteAll() {
@@ -731,33 +731,33 @@ class R {
         return this.table.delete([e, t]);
     }
     deleteMessage(e, t, n) {
-        return this.table.delete([e, t, D(n)]);
+        return this.table.delete([e, t, b(n)]);
     }
     transaction(e, t) {
-        return this.table.transaction((t) => e(new L(t)), t);
+        return this.table.transaction((t) => e(new y(t)), t);
     }
     upgradeTransaction(e) {
-        return new L(this.table.upgradeTransaction(e));
+        return new y(this.table.upgradeTransaction(e));
     }
 }
-class L {
+class y {
     transaction;
     static fromTableTransaction(e) {
-        return new L(e);
+        return new y(e);
     }
     static fromDatabaseTransaction(e, t, n) {
-        return new L(new h(e, t, n));
+        return new y(new h(e, t, n));
     }
     constructor(e) {
         this.transaction = e;
     }
     put(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace;
-        this.transaction.put(y(e, t, n), i);
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace;
+        this.transaction.put(L(e, t, n), i);
     }
     putAll(e, t, n) {
-        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : c.Replace,
-            r = n.map((n) => y(e, t, n));
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : u.Replace,
+            r = n.map((n) => L(e, t, n));
         this.transaction.putAll(r, i);
     }
     replaceChannel(e, t, n) {
@@ -773,7 +773,7 @@ class L {
         this.transaction.delete([e, t]);
     }
     deleteMessage(e, t, n) {
-        this.transaction.delete([e, t, D(n)]);
+        this.transaction.delete([e, t, b(n)]);
     }
     trimOrphans(e) {
         this.transaction.messages.trimOrphans(e);
@@ -788,10 +788,10 @@ class L {
         this.transaction.messages.trimChannelsNotIn(e, t);
     }
 }
-function y(e, t, n) {
-    let i = D(n.id);
+function L(e, t, n) {
+    let i = b(n.id);
     return { key: [e, t, i], data: n, generation: i };
 }
-function D(e) {
+function b(e) {
     return e.padStart(19, "0");
 }

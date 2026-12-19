@@ -6,12 +6,12 @@ var r,
     l = n(620632),
     o = n(506774),
     d = n(73153),
-    c = n(627784),
-    u = n(934337),
+    u = n(627784),
+    c = n(934337),
     _ = n(626584),
     E = n(250953),
-    A = n(976860),
-    f = n(402002),
+    f = n(976860),
+    A = n(402002),
     h = n(917136),
     I = n(243512),
     p = n(46653),
@@ -23,19 +23,19 @@ var r,
     C = n(516780);
 let O = new _.A("AuthenticationActionCreators"),
     R = null;
-var L = (((r = {}).MFA = "MFA"), (r.SUCCESS = "SUCCESS"), r);
-function y(e) {
+var y = (((r = {}).MFA = "MFA"), (r.SUCCESS = "SUCCESS"), r);
+function L(e) {
     g.A.clearNavigationHistory();
     let t = { type: "LOGOUT", userId: p.default.getId() ?? void 0, ...e };
     d.h.dispatch(t).catch((e) => {
         throw (O.error("Error while dispatching LOGOUT", e), window.DiscordErrors?.softCrash(e), e);
     });
 }
-function D(e) {
+function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT;
-    if ((y(), null == t)) return;
+    if ((L(), null == t)) return;
     let n = (0, E.Y)();
-    null == n ? (0, A.pX)(t, { source: e }) : (S.A.popAll(), n.reset({ index: 0, routes: [{ name: "auth" }] }));
+    null == n ? (0, f.pX)(t, { source: e }) : (S.A.popAll(), n.reset({ index: 0, routes: [{ name: "auth" }] }));
 }
 n.d(
     t,
@@ -53,7 +53,7 @@ n.d(
                     source: r,
                     giftCodeSKUId: s,
                     invite: o,
-                    isMultiAccount: u,
+                    isMultiAccount: c,
                 } = e;
                 return (
                     d.h.dispatch({ type: "LOGIN", isPasswordAttempt: !0 }),
@@ -64,9 +64,9 @@ n.d(
                         oldFormErrors: !0,
                         trackedActionData: {
                             event: a.NetworkActionNames.USER_LOGIN,
-                            properties: { invite_code: o?.code, is_multi_account: u },
+                            properties: { invite_code: o?.code, is_multi_account: c },
                         },
-                        ...(u ? { headers: { authorization: "" } } : {}),
+                        ...(c ? { headers: { authorization: "" } } : {}),
                         rejectWithError: (0, l.fT)(),
                     }).then(
                         (e) => {
@@ -80,7 +80,7 @@ n.d(
                                     backup: s,
                                     user_id: l,
                                     required_actions: o,
-                                    totp: c,
+                                    totp: u,
                                     login_instance_id: _,
                                 },
                             } = e;
@@ -91,19 +91,19 @@ n.d(
                                           ticket: r,
                                           sms: n,
                                           webauthn: i,
-                                          totp: c,
+                                          totp: u,
                                           backup: s,
                                           loginInstanceId: _,
                                       })
-                                    : u
+                                    : c
                                       ? this.switchAccountToken(a)
                                       : d.h.dispatch({ type: "LOGIN_SUCCESS", token: a }));
                         },
                         (e) => {
-                            let i = new c.Wl(e);
+                            let i = new u.Wl(e);
                             if (null != e.body && e.body?.suspended_user_token != null)
                                 throw (
-                                    u && y({ isSwitchingAccount: !0 }),
+                                    c && L({ isSwitchingAccount: !0 }),
                                     d.h.dispatch({
                                         type: "LOGIN_SUSPENDED_USER",
                                         suspendedUserToken: e.body?.suspended_user_token,
@@ -194,7 +194,7 @@ n.d(
                             isMultiAccount: a,
                         });
                     } catch (e) {
-                        throw ((0, I.j)(e) && (await f.A.signalUnknownCredential(s)), e);
+                        throw ((0, I.j)(e) && (await A.A.signalUnknownCredential(s)), e);
                     }
                 } catch (e) {
                     throw (d.h.dispatch({ type: "PASSWORDLESS_FAILURE", error: e }), e);
@@ -223,7 +223,7 @@ n.d(
                                     type: "LOGIN_SUSPENDED_USER",
                                     suspendedUserToken: e.body.suspended_user_token,
                                 });
-                            e = new c.LG(e);
+                            e = new u.LG(e);
                         }
                         throw e;
                     });
@@ -254,7 +254,7 @@ n.d(
                     if (!t) throw Error("No token in response");
                     return (await this.loginToken(t, !1), t);
                 } catch (e) {
-                    throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: new c.Wl(e) }), e);
+                    throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: new u.Wl(e) }), e);
                 }
             },
             loginReset(e) {
@@ -264,7 +264,7 @@ n.d(
                 d.h.dispatch({ type: "LOGIN_STATUS_RESET" });
             },
             logoutInternal(e) {
-                y(e);
+                L(e);
             },
             logout(e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT,
@@ -282,7 +282,7 @@ n.d(
                     ...(null != n && { headers: { authorization: s.getToken(n) ?? "" } }),
                     rejectWithError: (0, l.fT)(),
                 }).finally(() => {
-                    (null == n || n === p.default.getId()) && D(e, t);
+                    (null == n || n === p.default.getId()) && b(e, t);
                 });
             },
             switchAccountToken(e) {
@@ -290,7 +290,7 @@ n.d(
                     n = p.default.getToken();
                 return (
                     O.log("Switching accounts", { wasLoggedIn: null != n, tokenHasChanged: e !== n }),
-                    y({ isSwitchingAccount: !0, goHomeAfterSwitching: t }),
+                    L({ isSwitchingAccount: !0, goHomeAfterSwitching: t }),
                     this.loginToken(e, !0).then(() => {
                         let t = e === p.default.getToken();
                         return (O.log("Switched accounts finished", { isCorrectToken: t }), t);
@@ -303,7 +303,7 @@ n.d(
                     () => !0,
                     (n) => {
                         if (n?.status !== 401) throw n;
-                        return (D(e, t), !1);
+                        return (b(e, t), !1);
                     },
                 );
             },
@@ -371,7 +371,7 @@ n.d(
                         totp: d,
                     };
                 } catch (t) {
-                    let e = new c.Wl(t);
+                    let e = new u.Wl(t);
                     throw (d.h.dispatch({ type: "LOGIN_FAILURE", error: e }), e);
                 }
             },
@@ -399,7 +399,7 @@ n.d(
                     });
                     return (d.h.dispatch({ type: "FORGOT_PASSWORD_SENT" }), t.body.method);
                 } catch (n) {
-                    let t = new c.Wl(n);
+                    let t = new u.Wl(n);
                     if (t.code === N.t02.PHONE_VERIFICATION_REQUIRED)
                         return (
                             d.h.dispatch({
@@ -445,7 +445,7 @@ n.d(
                                   e?.body?.promotional_email_opt_in != null)
                               ) {
                                   let t = e.body.promotional_email_opt_in;
-                                  (0, u.tq)({
+                                  (0, c.tq)({
                                       required: t.required,
                                       checked: t.pre_checked,
                                       preChecked: t.pre_checked,
@@ -462,6 +462,6 @@ n.d(
                 d.h.dispatch({ type: "CLOSE_SUSPENDED_USER" });
             },
         },
-        W: L,
+        W: y,
     },
 );

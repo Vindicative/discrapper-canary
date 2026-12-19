@@ -1,446 +1,448 @@
-n.d(e, { A: () => t_ });
+n.d(e, { A: () => ty });
 var s = n(477900),
-    i = n(821609),
-    o = n(61387),
-    r = n(608935),
+    i = n(43990),
+    r = n(859799),
+    o = n(608935),
     a = n(417404),
     l = n(662940),
-    c = n(201805),
-    u = n(79545),
+    u = n(201805),
+    c = n(79545),
     C = n(582128),
     d = n(412703),
-    E = n(590202),
+    E = n(18437),
+    A = n(590202),
     x = n(792620),
-    A = n(814793),
-    I = n(753386),
-    f = n(947079),
-    T = n(321538),
-    O = n(221596),
-    L = n(792996);
-function y(t, e) {
-    return d.o.VIDEO.has(t) ? E.Cy.WATCH_VIDEO : (0, A.vA)(e) ? E.Cy.START_QUEST : E.Cy.ACCEPT_QUEST;
+    I = n(814793),
+    f = n(753386),
+    T = n(947079),
+    O = n(321538),
+    L = n(577090),
+    _ = n(146587);
+function N(t, e) {
+    return d.o.VIDEO.has(t) ? A.Cy.WATCH_VIDEO : (0, I.vA)(e) ? A.Cy.START_QUEST : A.Cy.ACCEPT_QUEST;
 }
-function g(t, e, n, s) {
-    let { launchInGameActivity: i } = (0, o.zW)(t);
-    return (0, x.K$)(t)
+function S(t, e, n, s) {
+    let { launchInGameActivity: i } = (0, r.zW)(t),
+        o = (0, E.Ut)();
+    return (0, x.Hi)(t)
         ? () => {
-              (0, T.Fy)(t);
+              (o({
+                  questId: t.id,
+                  questContent: e,
+                  sourceQuestContent: n,
+                  questContentCTA: A.Cy.OPEN_IN_PLATFORM_MODAL,
+              }),
+                  (0, O.Ne)({ quest: t, sourceQuestContent: n }));
           }
-        : (0, x.IO)(t)
+        : (0, x.K$)(t)
           ? () => {
-                (0, T.d5)({ quest: t, questContent: e, sourceQuestContent: n, sourceQuestContentCTA: s });
+                (0, O.Fy)(t);
             }
-          : (0, A.vA)(t)
+          : (0, x.IO)(t)
             ? () => {
-                  i();
+                  (0, O.d5)({ quest: t, questContent: e, sourceQuestContent: n, sourceQuestContentCTA: s });
               }
-            : null;
+            : (0, I.vA)(t)
+              ? () => {
+                    i();
+                }
+              : null;
 }
-let S = function (t) {
-        let {
-                quest: e,
-                taskType: n,
-                analyticsCtxQuestContent: r,
-                analyticsCtxSourceQuestContent: a,
-                size: c,
-                surface: d,
-                isQuestAccessSuspended: E = !1,
-            } = t,
-            S = (0, o.fc)(e),
-            _ = g(e, r, a, y(n, e)),
-            m = d === u.V3.QUEST_HOME_TILE_V2_FOOTER,
-            N = m ? (0, T.Q_)(e).icon : (0, T.Oz)(e),
-            { badge: Q } = C.useContext(f.f),
-            h = m
-                ? (0, l.C0)(e)
-                : (function (t, e, n) {
-                      let s = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-                      if ((0, x.K$)(e)) return L.intl.string(L.t["/cXIc6"]);
-                      if ((0, x.IO)(e)) return (0, I.WM)(n, s);
-                      if ((0, A.vA)(e))
-                          return (0, x.Ov)(e)
-                              ? L.intl.string(L.t.CkUzLd)
-                              : (0, x.vl)(e)
-                                ? e.config.features.includes(O.Li.CLOUD_GAMING_ACTIVITY)
-                                    ? L.intl.string(L.t["+qoymD"])
-                                    : L.intl.string(L.t.E4kW5O)
-                                : L.intl.string(L.t.l7E81v);
-                      return L.intl.string(L.t["9KoPyB"]);
-                  })(n, e, S, Q.duration);
-        return null == _
-            ? (0, s.jsx)(i.$, { size: c, variant: "secondary", disabled: !0, text: h, fullWidth: !0 })
-            : (0, s.jsx)(i.$, {
-                  size: c,
-                  variant: (0, u.wX)(d),
-                  onClick: E ? T.FS : _,
-                  text: h,
-                  icon: N,
-                  fullWidth: !0,
-                  "aria-disabled": E || void 0,
-              });
-    },
-    _ = function (t) {
+let y = function (t) {
         let {
                 quest: e,
                 taskType: n,
                 analyticsCtxQuestContent: o,
-                analyticsCtxSourceQuestContent: r,
+                analyticsCtxSourceQuestContent: a,
+                size: u,
+                surface: d,
+                isQuestAccessSuspended: E = !1,
+            } = t,
+            A = (0, r.fc)(e),
+            y = S(e, o, a, N(n, e)),
+            g = (0, c.b2)(d),
+            m = g ? (0, O.Q_)(e).icon : (0, O.Oz)(e),
+            { badge: D } = C.useContext(T.f),
+            R = g
+                ? (0, l.C0)(e)
+                : (function (t, e, n) {
+                      let s = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
+                      if ((0, x.Hi)(e)) return _.intl.string(_.t.bnuYkB);
+                      if ((0, x.K$)(e)) return _.intl.string(_.t["/cXIc6"]);
+                      if ((0, x.IO)(e)) return (0, f.WM)(n, s);
+                      if ((0, I.vA)(e))
+                          return (0, x.Ov)(e)
+                              ? _.intl.string(_.t.CkUzLd)
+                              : (0, x.vl)(e)
+                                ? e.config.features.includes(L.Li.CLOUD_GAMING_ACTIVITY)
+                                    ? _.intl.string(_.t["+qoymD"])
+                                    : _.intl.string(_.t.E4kW5O)
+                                : _.intl.string(_.t.l7E81v);
+                      return _.intl.string(_.t["9KoPyB"]);
+                  })(n, e, A, D.duration);
+        return null == y
+            ? (0, s.jsx)(i.$, { size: u, variant: "secondary", disabled: !0, text: R, fullWidth: !0 })
+            : (0, s.jsx)(i.$, {
+                  size: u,
+                  variant: (0, c.wX)(d),
+                  onClick: E ? O.FS : y,
+                  text: R,
+                  icon: m,
+                  fullWidth: !0,
+                  "aria-disabled": E || void 0,
+              });
+    },
+    g = function (t) {
+        let {
+                quest: e,
+                taskType: n,
+                analyticsCtxQuestContent: r,
+                analyticsCtxSourceQuestContent: o,
                 analyticsCtxQuestContentPosition: C,
                 analyticsCtxQuestContentRowIndex: d,
                 size: E,
-                surface: x,
+                surface: A,
             } = t,
-            A = x === u.V3.QUEST_HOME_TILE_V2_FOOTER,
-            I = (0, a.r7)(e.config) ? L.intl.string(L.t.bAGFz3) : L.intl.string(L.t.vTgCWx),
-            f = (0, c.ix)({
+            x = (0, c.b2)(A),
+            I = (0, a.r7)(e.config) ? _.intl.string(_.t.bAGFz3) : _.intl.string(_.t.vTgCWx),
+            f = (0, u.ix)({
                 quest: e,
-                questContent: o,
+                questContent: r,
                 questContentPosition: C,
                 questContentRowIndex: d,
-                sourceQuestContent: r,
+                sourceQuestContent: o,
             }),
             T = (0, l.vj)(e),
-            O = g(e, o, r, y(n, e));
-        return (0, s.jsx)(i.$, { variant: (0, u.wX)(x), fullWidth: !0, size: E, onClick: A ? O : f, text: A ? T : I });
+            O = S(e, r, o, N(n, e));
+        return (0, s.jsx)(i.$, { variant: (0, c.wX)(A), fullWidth: !0, size: E, onClick: x ? O : f, text: x ? T : I });
     };
 var m = n(855986),
-    N = n(122760),
-    Q = n(630037);
-let h = function (t) {
-    let {
-            quest: e,
-            analyticsCtxQuestContent: n,
-            analyticsCtxSourceQuestContent: o,
-            analyticsCtxQuestContentPosition: r,
-            analyticsCtxQuestContentRowIndex: a,
-            size: l,
-            surface: c,
-            isQuestAccessSuspended: C = !1,
-        } = t,
-        d = e.id,
-        { isClaiming: E } = (0, m.cf)(
-            [N.A],
-            () => ({ isClaiming: N.A.isClaimingReward(d) || N.A.isFetchingRewardCode(d) }),
-            [d],
-        ),
-        x = null != c && (0, u.P0)(c),
-        A = (0, Q.D)({
-            quest: e,
-            questContent: n,
-            sourceQuestContent: o,
-            questContentPosition: r,
-            questContentRowIndex: a,
-            shouldRedirectToQuestHome: x,
-        });
-    return (0, s.jsx)(i.$, {
-        variant: (0, u.wX)(c),
-        fullWidth: !0,
-        size: l,
-        loading: E,
-        onClick: C ? T.FS : A,
-        text: L.intl.string(L.t.cfY4PE),
-        "aria-disabled": C || void 0,
-    });
-};
-var v = n(323889),
-    R = n(141628),
-    P = n(509434),
-    D = n(438457),
-    U = n(144779),
-    p = n(506988),
-    j = n(971649),
-    M = n(651892),
-    b = n(574112),
-    w = n(73142),
-    q = n(284846),
-    W = n(862482),
-    k = n(663417),
-    X = n(775602),
-    z = n(248489);
-function V(t) {
+    D = n(122760),
+    R = n(630037);
+let P = function (t) {
     let {
             quest: e,
             analyticsCtxQuestContent: n,
             analyticsCtxSourceQuestContent: r,
+            analyticsCtxQuestContentPosition: o,
+            analyticsCtxQuestContentRowIndex: a,
+            size: l,
+            surface: u,
+            isQuestAccessSuspended: C = !1,
+        } = t,
+        d = e.id,
+        { isClaiming: E } = (0, m.cf)(
+            [D.A],
+            () => ({ isClaiming: D.A.isClaimingReward(d) || D.A.isFetchingRewardCode(d) }),
+            [d],
+        ),
+        A = null != u && (0, c.P0)(u),
+        x = (0, R.D)({
+            quest: e,
+            questContent: n,
+            sourceQuestContent: r,
+            questContentPosition: o,
+            questContentRowIndex: a,
+            shouldRedirectToQuestHome: A,
+        });
+    return (0, s.jsx)(i.$, {
+        variant: (0, c.wX)(u),
+        fullWidth: !0,
+        size: l,
+        loading: E,
+        onClick: C ? O.FS : x,
+        text: _.intl.string(_.t.cfY4PE),
+        "aria-disabled": C || void 0,
+    });
+};
+var Q = n(323889),
+    h = n(141628),
+    v = n(509434),
+    U = n(438457),
+    p = n(144779),
+    M = n(506988),
+    j = n(971649),
+    b = n(651892),
+    w = n(574112),
+    q = n(73142),
+    k = n(284846);
+function W(t) {
+    let {
+            quest: e,
+            analyticsCtxQuestContent: n,
+            analyticsCtxSourceQuestContent: o,
             analyticsCtxQuestContentPosition: a,
             analyticsCtxQuestContentRowIndex: l,
-            animateRefreshIcon: u = !0,
-            isQuestAccessSuspended: d = !1,
+            size: u,
+            isQuestAccessSuspended: c = !1,
         } = t,
-        x = (0, j.wW)(),
-        A = (0, m.bG)([X.Ay], () => X.Ay.useReducedMotion),
-        I = (0, c.Xf)({ useReducedMotion: A }),
-        [f, O] = C.useState(!1),
-        { startingConsoleQuest: y, startConsoleQuest: g } = (0, o.Wj)({
+        d = (0, j.wW)(),
+        [E, x] = C.useState(!1),
+        { startingConsoleQuest: I, startConsoleQuest: f } = (0, r.Wj)({
             questId: e.id,
             beforeRequest: () => {
-                (u ? I.startAnimation() : O(!0),
-                    (0, D.r)({
-                        type: U.F.CLICK_INTERNAL,
-                        adCreativeType: v.p.QUEST,
+                (x(!0),
+                    (0, U.r)({
+                        type: p.F.CLICK_INTERNAL,
+                        adCreativeType: Q.p.QUEST,
                         adCreativeId: e.id,
-                        questContentCTA: E.Cy.DEFIBRILLATOR,
+                        questContentCTA: A.Cy.DEFIBRILLATOR,
                         surfaceId: n,
-                        sourceQuestContent: r,
-                        impressionId: x(),
+                        sourceQuestContent: o,
+                        impressionId: d(),
                         questContentPosition: a,
                         questContentRowIndex: l,
                     }));
             },
             afterRequest: () => {
-                u ? I.stopAnimation() : O(!1);
+                x(!1);
             },
         }),
-        S = d ? T.FS : g;
-    return u
-        ? (0, s.jsx)(W.$n, {
-              "data-migration-pending": !0,
-              color: W.XD.PRIMARY,
-              onClick: S,
-              disabled: y,
-              "aria-disabled": d || void 0,
-              className: z.x,
-              children: (0, s.jsxs)("div", { className: z.t, children: [I?.render(), L.intl.string(L.t.nPThNb)] }),
-          })
-        : (0, s.jsx)(i.$, {
-              variant: "secondary",
-              onClick: S,
-              disabled: y,
-              "aria-disabled": d || void 0,
-              loading: f,
-              fullWidth: !0,
-              text: L.intl.string(L.t.cdd1iy),
-              icon: k.RefreshIcon,
-              iconPosition: "start",
-          });
+        T = c ? O.FS : f;
+    return (0, s.jsx)(i.$, {
+        variant: "secondary",
+        size: u,
+        onClick: T,
+        disabled: I,
+        "aria-disabled": c || void 0,
+        loading: E,
+        fullWidth: !0,
+        text: _.intl.string(_.t.nPThNb),
+    });
 }
-var F = n(935399),
-    K = n(847374),
-    B = n(265872),
-    Y = n(165862),
-    G = n(477782),
-    H = n(834730),
-    $ = n(820081),
-    J = n(900797),
-    Z = n(178540),
-    tt = n(988436),
-    te = n(614972),
-    tn = n(646514),
-    ts = n(200192),
-    ti = n(653766),
-    to = n(928264),
-    tr = n(802516),
-    ta = n(22363),
-    tl = n(403362),
-    tc = n(652215);
-function tu(t) {
+var X = n(935399),
+    z = n(847374),
+    F = n(265872),
+    B = n(165862),
+    V = n(477782),
+    K = n(834730),
+    H = n(820081),
+    Y = n(663417),
+    G = n(900797),
+    $ = n(178540),
+    J = n(988436),
+    Z = n(614972),
+    tt = n(646514),
+    te = n(200192),
+    tn = n(653766),
+    ts = n(928264),
+    ti = n(802516),
+    tr = n(22363),
+    to = n(143133),
+    ta = n(403362),
+    tl = n(652215),
+    tu = n(549462);
+function tc(t) {
     let {
             quest: e,
             supportedQuestConsoles: n,
-            surface: r,
+            surface: o,
             size: a,
             analyticsCtxQuestContent: l,
-            analyticsCtxSourceQuestContent: c,
+            analyticsCtxSourceQuestContent: u,
             analyticsCtxQuestContentPosition: d,
-            analyticsCtxQuestContentRowIndex: x,
-            isQuestAccessSuspended: A = !1,
+            analyticsCtxQuestContentRowIndex: E,
+            isQuestAccessSuspended: x = !1,
         } = t,
-        { xboxAccounts: I, playstationAccounts: f } = (0, o.Du)(),
-        y = C.useMemo(() => {
+        { xboxAccounts: I, playstationAccounts: f } = (0, r.Du)(),
+        T = C.useMemo(() => {
             let t = new Set();
-            return (I.length > 0 && t.add(tc.fg2.XBOX), f.length > 0 && t.add(tc.fg2.PLAYSTATION), t);
+            return (I.length > 0 && t.add(tl.fg2.XBOX), f.length > 0 && t.add(tl.fg2.PLAYSTATION), t);
         }, [I.length, f.length]),
-        g = C.useContext(te.q),
-        [S, _] = (0, o.tZ)(e.id),
-        [m, N] = C.useState(null),
-        [Q, h] = C.useState(g?.getAutoOpen() ?? !1),
-        [v, R] = C.useState(null),
-        D = C.useRef(null),
+        N = C.useContext(Z.q),
+        [S, y] = (0, r.tZ)(e.id),
+        [g, m] = C.useState(null),
+        [D, R] = C.useState(N?.getAutoOpen() ?? !1),
+        [P, Q] = C.useState(null),
+        h = C.useRef(null),
         U = (0, j.go)(),
-        p = (0, Z.O)((t) => t.errorHintsByQuestId.get(e.id));
-    (0, F.u5)(() => {
-        Q && g?.onMenuOpen();
+        p = (0, $.O)((t) => t.errorHintsByQuestId.get(e.id));
+    (0, X.u5)(() => {
+        (N?.setAutoOpen(!1), D && N?.onMenuOpen());
     });
     let M = C.useCallback(
             (t) => {
-                if (S === O.fO.CONSOLE && m === t && y.has(t))
-                    return p?.some((t) => (0, b.$J)(t) === m) ? "error" : "connected";
+                if (S === L.fO.CONSOLE && g === t && T.has(t))
+                    return p?.some((t) => (0, w.$J)(t) === g) ? "error" : "connected";
             },
-            [S, m, p, y],
+            [S, g, p, T],
         ),
-        w = C.useCallback(
+        b = C.useCallback(
             (t) => {
-                if (t === O.fO.DESKTOP) {
-                    (N(null),
-                        _(O.fO.DESKTOP),
-                        (0, b.pu)(e, {
+                if (t === L.fO.DESKTOP) {
+                    (m(null),
+                        y(L.fO.DESKTOP),
+                        (0, w.pu)(e, {
                             content: l,
-                            ctaContent: E.Cy.OPEN_GAME_LINK,
+                            position: d,
+                            ctaContent: A.Cy.OPEN_GAME_LINK,
                             impressionId: U,
-                            sourceQuestContent: c,
+                            sourceQuestContent: u,
                         }));
                     return;
                 }
-                (y.has(t) ||
-                    (0, b.Ps)(
+                (T.has(t) ||
+                    (0, w.Ps)(
                         { quest: e },
                         {
                             content: l,
-                            ctaContent: E.Cy.CONNECT_CONSOLE,
+                            ctaContent: A.Cy.CONNECT_CONSOLE,
                             position: d,
-                            rowIndex: x,
+                            rowIndex: E,
                             impressionId: U,
-                            sourceQuestContent: c,
+                            sourceQuestContent: u,
                         },
                         t,
                     ),
-                    N(t),
-                    _(O.fO.CONSOLE));
+                    m(t),
+                    y(L.fO.CONSOLE));
             },
-            [y, _, e, l, d, x, c, U],
+            [T, y, e, l, d, E, u, U],
         ),
         q = C.useCallback(
-            (t) => (t === O.fO.DESKTOP ? S === O.fO.DESKTOP : S === O.fO.CONSOLE && m === t && y.has(t)),
-            [S, m, y],
+            (t) => (t === L.fO.DESKTOP ? S === L.fO.DESKTOP : S === L.fO.CONSOLE && g === t && T.has(t)),
+            [S, g, T],
         ),
-        W = [
+        k = [
             ...n.map((t) => ({
                 value: t,
                 get label() {
-                    return y.has(t)
-                        ? L.intl.formatToPlainString(L.t.LEgD7t, {
-                              platform: L.intl.string(t === tc.fg2.XBOX ? L.t.CoT7ML : L.t.fFl4jo),
+                    return T.has(t)
+                        ? _.intl.formatToPlainString(_.t.LEgD7t, {
+                              platform: _.intl.string(t === tl.fg2.XBOX ? _.t.CoT7ML : _.t.fFl4jo),
                           })
-                        : L.intl.formatToPlainString(L.t.XWSHTb, {
-                              platform: L.intl.string(t === tc.fg2.XBOX ? L.t.CoT7ML : L.t.ikuLkv),
+                        : _.intl.formatToPlainString(_.t.XWSHTb, {
+                              platform: _.intl.string(t === tl.fg2.XBOX ? _.t.CoT7ML : _.t.ikuLkv),
                           });
                 },
             })),
             {
-                value: O.fO.DESKTOP,
+                value: L.fO.DESKTOP,
                 get label() {
-                    return L.intl.formatToPlainString(L.t.LEgD7t, { platform: L.intl.string(L.t.g6Dr44) });
+                    return _.intl.formatToPlainString(_.t.LEgD7t, { platform: _.intl.string(_.t.g6Dr44) });
                 },
             },
         ],
-        X = {
-            buttonRef: D,
+        W = {
+            buttonRef: h,
             size: a,
             fullWidth: !0,
-            variant: (0, u.wX)(r, "primary"),
-            text: L.intl.string(L.t.U7cCLU),
+            variant: (0, c.wX)(o, "primary"),
+            text: _.intl.string(_.t.U7cCLU),
             iconPosition: "end",
         };
-    return A
-        ? (0, s.jsx)(i.$, { ...X, icon: K.ChevronSmallDownIcon, onClick: T.FS, "aria-disabled": !0 })
-        : (0, s.jsx)(B.Y, {
-              targetElementRef: D,
+    return x
+        ? (0, s.jsx)(i.$, { ...W, icon: z.ChevronSmallDownIcon, onClick: O.FS, "aria-disabled": !0 })
+        : (0, s.jsx)(F.Y, {
+              targetElementRef: h,
               position: "bottom",
-              shouldShow: Q,
+              shouldShow: D,
               onRequestOpen: () => {
-                  (g?.onMenuOpen(), h(!0));
+                  (N?.onMenuOpen(), R(!0));
               },
               onRequestClose: () => {
-                  (g?.onMenuClose(), h(!1), R(null));
+                  (N?.onMenuClose(), R(!1), Q(null));
               },
               renderPopout: (t) => {
                   let { closePopout: n } = t;
                   return (0, s.jsx)("div", {
-                      style: { minWidth: D.current?.offsetWidth },
-                      onMouseLeave: () => R(null),
-                      children: (0, s.jsxs)(Y.W, {
+                      style: { minWidth: h.current?.offsetWidth },
+                      onMouseLeave: () => Q(null),
+                      children: (0, s.jsxs)(B.W, {
                           "data-menu-migrated": !0,
                           navId: `play-quest-platform-select-${e.id}`,
-                          "aria-label": L.intl.string(L.t["TWSB/5"]),
+                          "aria-label": _.intl.string(_.t["TWSB/5"]),
                           onClose: n,
                           onSelect: void 0,
                           children: [
-                              (0, s.jsx)(G.rX, {
-                                  children: W.map((t) => {
+                              (0, s.jsx)(V.rX, {
+                                  children: k.map((t) => {
                                       let e = q(t.value),
-                                          n = t.value === O.fO.DESKTOP && v === t.value,
+                                          n = t.value === L.fO.DESKTOP && P === t.value,
                                           i = (function (t, e) {
                                               if ("connected" === e)
                                                   return {
-                                                      icon: ts.ConnectionFineIcon,
-                                                      color: tn.A.colors.ICON_FEEDBACK_POSITIVE.css,
+                                                      icon: te.ConnectionFineIcon,
+                                                      color: tt.A.colors.ICON_FEEDBACK_POSITIVE.css,
                                                   };
                                               if ("error" === e)
                                                   return {
-                                                      icon: ti.ConnectionUnknownIcon,
-                                                      color: tn.A.colors.ICON_FEEDBACK_CRITICAL.css,
+                                                      icon: tn.ConnectionUnknownIcon,
+                                                      color: tt.A.colors.ICON_FEEDBACK_CRITICAL.css,
                                                   };
                                               switch (t) {
-                                                  case O.fO.DESKTOP:
-                                                      return { icon: to.BrowserLinkIcon, color: "currentColor" };
-                                                  case tc.fg2.XBOX:
-                                                      return { icon: tr.XboxNeutralIcon, color: "currentColor" };
-                                                  case tc.fg2.PLAYSTATION:
-                                                      return { icon: ta.PlaystationNeutralIcon, color: "currentColor" };
+                                                  case L.fO.DESKTOP:
+                                                      return { icon: ts.BrowserLinkIcon, color: "currentColor" };
+                                                  case tl.fg2.XBOX:
+                                                      return { icon: ti.XboxNeutralIcon, color: "currentColor" };
+                                                  case tl.fg2.PLAYSTATION:
+                                                      return { icon: tr.PlaystationNeutralIcon, color: "currentColor" };
                                                   default:
-                                                      return (0, tl.xb)(t);
+                                                      return (0, ta.xb)(t);
                                               }
                                           })(t.value, M(t.value)),
-                                          o = (function (t) {
+                                          r = (function (t) {
                                               switch (t) {
-                                                  case O.fO.DESKTOP:
-                                                      return L.intl.string(L.t["QXc01+"]);
-                                                  case tc.fg2.XBOX:
-                                                      return L.intl.string(L.t.CoT7ML);
-                                                  case tc.fg2.PLAYSTATION:
-                                                      return L.intl.string(L.t.fFl4jo);
+                                                  case L.fO.DESKTOP:
+                                                      return _.intl.string(
+                                                          (0, to.dU)(_.t["QXc01+"], tu.default["gqnb+V"]),
+                                                      );
+                                                  case tl.fg2.XBOX:
+                                                      return _.intl.string(_.t.CoT7ML);
+                                                  case tl.fg2.PLAYSTATION:
+                                                      return _.intl.string(_.t.fFl4jo);
                                                   default:
-                                                      return (0, tl.xb)(t);
+                                                      return (0, ta.xb)(t);
                                               }
                                           })(t.value);
                                       return (0, s.jsx)(
-                                          G.Dr,
+                                          V.Dr,
                                           {
-                                              id: o,
-                                              void_label: (0, s.jsx)(H.E, {
+                                              id: r,
+                                              void_label: (0, s.jsx)(K.E, {
                                                   variant: "body-md/normal",
                                                   children: t.label,
                                               }),
-                                              action: () => w(t.value),
-                                              onFocus: () => R(t.value),
+                                              action: () => b(t.value),
+                                              onFocus: () => Q(t.value),
                                               leadingAccessory: { type: "icon", icon: i.icon, color: i.color },
                                               trailingIndicator: n
                                                   ? {
                                                         type: "icon",
-                                                        icon: P.LinkExternalSmallIcon,
+                                                        icon: v.LinkExternalSmallIcon,
                                                         size: "refresh_sm",
                                                         color: "currentColor",
                                                     }
                                                   : e
                                                     ? {
                                                           type: "icon",
-                                                          icon: $.CheckmarkSmallBoldIcon,
+                                                          icon: H.CheckmarkSmallBoldIcon,
                                                           size: "refresh_sm",
                                                           color: "currentColor",
                                                       }
                                                     : void 0,
                                           },
-                                          o,
+                                          r,
                                       );
                                   }),
                               }),
-                              S === O.fO.CONSOLE &&
-                                  null != m &&
-                                  y.has(m) &&
-                                  (0, s.jsx)(G.rX, {
-                                      children: (0, s.jsx)(G.Dr, {
+                              S === L.fO.CONSOLE &&
+                                  null != g &&
+                                  T.has(g) &&
+                                  (0, s.jsx)(V.rX, {
+                                      children: (0, s.jsx)(V.Dr, {
                                           id: "play-quest-platform-select-check-connection",
-                                          void_label: (0, s.jsx)(H.E, {
+                                          void_label: (0, s.jsx)(K.E, {
                                               variant: "body-md/normal",
-                                              children: L.intl.string(L.t.cdd1iy),
+                                              children: _.intl.string(_.t.cdd1iy),
                                           }),
-                                          onFocus: () => R(null),
+                                          onFocus: () => Q(null),
                                           action: () => {
-                                              (0, tt.i)({ quest: e, sourceQuestContent: c, refreshOnOpen: !0 });
+                                              (0, J.i)({ quest: e, sourceQuestContent: u, refreshOnOpen: !0 });
                                           },
                                           leadingAccessory: {
                                               type: "icon",
-                                              icon: k.RefreshIcon,
+                                              icon: Y.RefreshIcon,
                                               color: "currentColor",
                                           },
                                       }),
@@ -449,62 +451,63 @@ function tu(t) {
                       }),
                   });
               },
-              children: (t) => (0, s.jsx)(i.$, { ...X, ...t, icon: Q ? J.ChevronSmallUpIcon : K.ChevronSmallDownIcon }),
+              children: (t) => (0, s.jsx)(i.$, { ...W, ...t, icon: D ? G.ChevronSmallUpIcon : z.ChevronSmallDownIcon }),
           });
 }
 function tC(t) {
     let {
             quest: e,
             surface: n,
-            analyticsCtxQuestContent: r,
+            analyticsCtxQuestContent: o,
             analyticsCtxSourceQuestContent: a,
             analyticsCtxQuestContentPosition: l,
-            analyticsCtxQuestContentRowIndex: c,
+            analyticsCtxQuestContentRowIndex: u,
             size: C,
             isQuestAccessSuspended: d,
         } = t,
-        x = (0, o.RR)({ quest: e }),
-        A = (0, j.wW)(),
-        I = (0, o.Vn)(e),
-        f = (0, o.fc)(e),
-        [O, y, g] = (0, o.Qo)(e, f);
-    return I || O === p.X0.DESKTOP
+        E = (0, r.RR)({ quest: e }),
+        x = (0, j.wW)(),
+        I = (0, r.Vn)(e),
+        f = (0, r.fc)(e),
+        [T, L, N] = (0, r.Qo)(e, f);
+    return I || T === M.X0.DESKTOP
         ? (0, s.jsx)(i.$, {
               variant: "secondary",
               size: C,
               disabled: !0,
-              text: L.intl.string(L.t["9KoPyB"]),
+              text: _.intl.string(_.t["9KoPyB"]),
               fullWidth: !0,
           })
-        : x && n === u.V3.QUEST_HOME_TILE_FOOTER
+        : E && n === c.V3.QUEST_HOME_TILE_FOOTER
           ? (0, s.jsx)(i.$, {
                 size: C,
                 variant: "secondary",
                 onClick: () => {
                     d
-                        ? (0, T.FS)()
-                        : (0, b.se)(
+                        ? (0, O.FS)()
+                        : (0, w.se)(
                               { quest: e },
                               {
-                                  content: r,
-                                  ctaContent: E.Cy.CONNECT_CONSOLE,
+                                  content: o,
+                                  ctaContent: A.Cy.CONNECT_CONSOLE,
                                   position: l,
-                                  rowIndex: c,
-                                  impressionId: A(),
+                                  rowIndex: u,
+                                  impressionId: x(),
                                   sourceQuestContent: a,
                               },
                           );
                 },
-                text: L.intl.string(L.t.Cfye4v),
+                text: _.intl.string(_.t.Cfye4v),
                 fullWidth: !0,
                 "aria-disabled": d || void 0,
             })
-          : (0, s.jsx)(V, {
+          : (0, s.jsx)(W, {
                 quest: e,
-                analyticsCtxQuestContent: r,
+                analyticsCtxQuestContent: o,
                 analyticsCtxSourceQuestContent: a,
                 analyticsCtxQuestContentPosition: l,
-                analyticsCtxQuestContentRowIndex: c,
+                analyticsCtxQuestContentRowIndex: u,
+                size: C,
                 isQuestAccessSuspended: d,
             });
 }
@@ -512,140 +515,140 @@ function td(t) {
     let {
             quest: e,
             surface: n,
-            analyticsCtxQuestContent: o,
-            analyticsCtxSourceQuestContent: r,
+            analyticsCtxQuestContent: r,
+            analyticsCtxSourceQuestContent: o,
             analyticsCtxQuestContentPosition: a,
             analyticsCtxQuestContentRowIndex: l,
-            size: c,
+            size: u,
             isQuestAccessSuspended: C,
         } = t,
-        { hasAlreadyLinked: d } = (0, q.U)(e),
-        x = (0, j.wW)();
+        { hasAlreadyLinked: d } = (0, k.U)(e),
+        E = (0, j.wW)();
     if (!0 === d)
-        return n === u.V3.QUEST_BAR_FOOTER
+        return n === c.V3.QUEST_BAR_FOOTER
             ? (0, s.jsx)(i.$, {
-                  size: c,
+                  size: u,
                   fullWidth: !0,
                   variant: "secondary",
-                  text: (0, M.wr)(e),
+                  text: (0, b.wr)(e),
                   onClick: () => {
                       C
-                          ? (0, T.FS)()
-                          : (0, b.pu)(e, {
-                                content: o,
-                                ctaContent: E.Cy.OPEN_GAME_LINK,
+                          ? (0, O.FS)()
+                          : (0, w.pu)(e, {
+                                content: r,
+                                ctaContent: A.Cy.OPEN_GAME_LINK,
                                 position: a,
-                                impressionId: x(),
-                                sourceQuestContent: r,
+                                impressionId: E(),
+                                sourceQuestContent: o,
                             });
                   },
                   "aria-disabled": C || void 0,
               })
             : (0, s.jsx)(i.$, {
-                  size: c,
+                  size: u,
                   fullWidth: !0,
-                  variant: (0, u.wX)(n),
-                  text: L.intl.string(L.t.SHZo2x),
+                  variant: (0, c.wX)(n),
+                  text: _.intl.string(_.t.SHZo2x),
                   onClick: () => {
-                      C ? (0, T.FS)() : (0, T._x)({ quest: e, sourceQuestContent: r });
+                      C ? (0, O.FS)() : (0, O._x)({ quest: e, sourceQuestContent: o });
                   },
                   "aria-disabled": C || void 0,
               });
-    let A = n === u.V3.QUEST_HOME_TILE_V2_FOOTER;
+    let x = (0, c.b2)(n);
     return (0, s.jsx)(i.$, {
-        size: c,
+        size: u,
         fullWidth: !0,
-        variant: (0, u.wX)(n),
-        icon: A ? void 0 : R.ExperimentalGameControllerLinkIcon,
-        text: A ? L.intl.string(L.t.SHZo2x) : L.intl.string(L.t.sbdnpw),
+        variant: (0, c.wX)(n),
+        icon: x ? void 0 : h.ExperimentalGameControllerLinkIcon,
+        text: x ? _.intl.string(_.t.SHZo2x) : _.intl.string(_.t.sbdnpw),
         "aria-disabled": C || void 0,
         onClick: () => {
             C
-                ? (0, T.FS)()
-                : ((0, D.r)({
-                      type: U.F.CLICK_INTERNAL,
-                      adCreativeType: v.p.QUEST,
+                ? (0, O.FS)()
+                : ((0, U.r)({
+                      type: p.F.CLICK_INTERNAL,
+                      adCreativeType: Q.p.QUEST,
                       adCreativeId: e.id,
-                      questContentCTA: E.Cy.OPEN_ACCOUNT_LINK_MODAL,
-                      surfaceId: o,
-                      sourceQuestContent: r,
-                      impressionId: x(),
+                      questContentCTA: A.Cy.OPEN_ACCOUNT_LINK_MODAL,
+                      surfaceId: r,
+                      sourceQuestContent: o,
+                      impressionId: E(),
                       questContentPosition: a,
                       questContentRowIndex: l,
                   }),
-                  (0, T._x)({ quest: e, sourceQuestContent: r }));
+                  (0, O._x)({ quest: e, sourceQuestContent: o }));
         },
     });
 }
 function tE(t) {
-    let { quest: e, analyticsCtxSourceQuestContent: n, size: r, parentContainerRef: a, isQuestAccessSuspended: l } = t,
-        { applications: c } = (0, o.fc)(e),
-        u = { variant: "secondary", fullWidth: !0, size: r, text: L.intl.string(L.t["93PTEs"]) };
+    let { quest: e, analyticsCtxSourceQuestContent: n, size: o, parentContainerRef: a, isQuestAccessSuspended: l } = t,
+        { applications: u } = (0, r.fc)(e),
+        c = { variant: "secondary", fullWidth: !0, size: o, text: _.intl.string(_.t["93PTEs"]) };
     return l
-        ? (0, s.jsx)(i.$, { ...u, onClick: T.FS, "aria-disabled": !0 })
-        : (0, s.jsx)(w.A, {
+        ? (0, s.jsx)(i.$, { ...c, onClick: O.FS, "aria-disabled": !0 })
+        : (0, s.jsx)(q.A, {
               quest: e,
               sourceQuestContent: n,
-              applications: c ?? [],
+              applications: u ?? [],
               targetElementRef: a,
-              children: (t) => (0, s.jsx)(i.$, { ...u, ...t }),
+              children: (t) => (0, s.jsx)(i.$, { ...c, ...t }),
           });
 }
-function tx(t) {
+function tA(t) {
     let {
             quest: e,
             surface: n,
-            size: o,
-            analyticsCtxQuestContent: r,
+            size: r,
+            analyticsCtxQuestContent: o,
             analyticsCtxSourceQuestContent: a,
             analyticsCtxQuestContentPosition: l,
-            analyticsCtxQuestContentRowIndex: c,
+            analyticsCtxQuestContentRowIndex: u,
             isQuestAccessSuspended: C,
         } = t,
-        d = (0, b.bg)(e),
-        x = (0, j.wW)();
+        d = (0, w.bg)(e),
+        E = (0, j.wW)();
     return 0 === d.length
         ? (0, s.jsx)(i.$, {
-              size: o,
+              size: r,
               fullWidth: !0,
-              variant: (0, u.wX)(n, "primary"),
-              text: L.intl.string(L.t.U7cCLU),
-              icon: P.LinkExternalSmallIcon,
+              variant: (0, c.wX)(n, "primary"),
+              text: _.intl.string(_.t.U7cCLU),
+              icon: v.LinkExternalSmallIcon,
               iconPosition: "end",
               onClick: () => {
                   C
-                      ? (0, T.FS)()
-                      : (0, b.pu)(e, {
-                            content: r,
-                            ctaContent: E.Cy.OPEN_GAME_LINK,
+                      ? (0, O.FS)()
+                      : (0, w.pu)(e, {
+                            content: o,
+                            ctaContent: A.Cy.OPEN_GAME_LINK,
                             position: l,
-                            impressionId: x(),
+                            impressionId: E(),
                             sourceQuestContent: a,
                         });
               },
               "aria-disabled": C || void 0,
           })
-        : (0, s.jsx)(tu, {
+        : (0, s.jsx)(tc, {
               quest: e,
               supportedQuestConsoles: d,
               surface: n,
-              size: o,
-              analyticsCtxQuestContent: r,
+              size: r,
+              analyticsCtxQuestContent: o,
               analyticsCtxSourceQuestContent: a,
               analyticsCtxQuestContentPosition: l,
-              analyticsCtxQuestContentRowIndex: c,
+              analyticsCtxQuestContentRowIndex: u,
               isQuestAccessSuspended: C,
           });
 }
-let tA = function (t) {
+let tx = function (t) {
         let {
                 quest: e,
                 surface: n,
-                analyticsCtxQuestContent: o,
-                analyticsCtxSourceQuestContent: r,
+                analyticsCtxQuestContent: r,
+                analyticsCtxSourceQuestContent: o,
                 analyticsCtxQuestContentPosition: a,
                 analyticsCtxQuestContentRowIndex: l,
-                size: c,
+                size: u,
                 isQuestAccessSuspended: d = !1,
             } = t,
             E = C.useRef(null);
@@ -653,51 +656,51 @@ let tA = function (t) {
             ? (0, s.jsx)(td, {
                   quest: e,
                   surface: n,
-                  analyticsCtxQuestContent: o,
-                  analyticsCtxSourceQuestContent: r,
+                  analyticsCtxQuestContent: r,
+                  analyticsCtxSourceQuestContent: o,
                   analyticsCtxQuestContentPosition: a,
                   analyticsCtxQuestContentRowIndex: l,
-                  size: c,
+                  size: u,
                   isQuestAccessSuspended: d,
               })
-            : (0, x.g5)(e) && n === u.V3.QUEST_HOME_TILE_FOOTER
+            : (0, x.g5)(e) && n === c.V3.QUEST_HOME_TILE_FOOTER
               ? (0, s.jsx)(tC, {
                     quest: e,
                     surface: n,
-                    size: c,
-                    analyticsCtxQuestContent: o,
-                    analyticsCtxSourceQuestContent: r,
+                    size: u,
+                    analyticsCtxQuestContent: r,
+                    analyticsCtxSourceQuestContent: o,
                     analyticsCtxQuestContentPosition: a,
                     analyticsCtxQuestContentRowIndex: l,
                     isQuestAccessSuspended: d,
                 })
-              : (0, A.ui)(e) && n === u.V3.QUEST_BAR_FOOTER
+              : (0, I.ui)(e) && n === c.V3.QUEST_BAR_FOOTER
                 ? (0, s.jsx)("div", {
                       ref: E,
                       children: (0, s.jsx)(tE, {
                           quest: e,
-                          analyticsCtxSourceQuestContent: r,
-                          size: c,
+                          analyticsCtxSourceQuestContent: o,
+                          size: u,
                           parentContainerRef: E,
                           isQuestAccessSuspended: d,
                       }),
                   })
-                : n === u.V3.QUEST_HOME_TILE_V2_FOOTER
-                  ? (0, s.jsx)(tx, {
+                : (0, c.b2)(n)
+                  ? (0, s.jsx)(tA, {
                         quest: e,
                         surface: n,
-                        size: c,
-                        analyticsCtxQuestContent: o,
-                        analyticsCtxSourceQuestContent: r,
+                        size: u,
+                        analyticsCtxQuestContent: r,
+                        analyticsCtxSourceQuestContent: o,
                         analyticsCtxQuestContentPosition: a,
                         analyticsCtxQuestContentRowIndex: l,
                         isQuestAccessSuspended: d,
                     })
                   : (0, s.jsx)(i.$, {
-                        size: c,
+                        size: u,
                         variant: "secondary",
                         disabled: !0,
-                        text: L.intl.string(L.t["9KoPyB"]),
+                        text: _.intl.string(_.t["9KoPyB"]),
                         fullWidth: !0,
                     });
     },
@@ -706,43 +709,43 @@ let tA = function (t) {
             quest: e,
             taskType: n,
             surface: i,
-            analyticsCtxQuestContent: o,
-            analyticsCtxSourceQuestContent: r,
+            analyticsCtxQuestContent: r,
+            analyticsCtxSourceQuestContent: o,
             analyticsCtxQuestContentPosition: a,
             analyticsCtxQuestContentRowIndex: l,
-            size: c,
-            isQuestAccessSuspended: u = !1,
+            size: u,
+            isQuestAccessSuspended: c = !1,
         } = t;
         return (0, x.GL)(e)
-            ? (0, s.jsx)(tA, {
+            ? (0, s.jsx)(tx, {
                   quest: e,
                   surface: i,
-                  size: c,
-                  analyticsCtxQuestContent: o,
-                  analyticsCtxSourceQuestContent: r,
+                  size: u,
+                  analyticsCtxQuestContent: r,
+                  analyticsCtxSourceQuestContent: o,
                   analyticsCtxQuestContentPosition: a,
                   analyticsCtxQuestContentRowIndex: l,
-                  isQuestAccessSuspended: u,
+                  isQuestAccessSuspended: c,
               })
-            : (0, s.jsx)(S, {
+            : (0, s.jsx)(y, {
                   quest: e,
                   taskType: n,
-                  size: c,
+                  size: u,
                   surface: i,
-                  analyticsCtxQuestContent: o,
-                  analyticsCtxSourceQuestContent: r,
-                  isQuestAccessSuspended: u,
+                  analyticsCtxQuestContent: r,
+                  analyticsCtxSourceQuestContent: o,
+                  isQuestAccessSuspended: c,
               });
     },
     tf = function (t) {
         let { quest: e, size: n } = t,
-            r = (0, o.S5)(e.config.expiresAt, { month: "numeric", day: "numeric" });
+            o = (0, r.S5)(e.config.expiresAt, { month: "numeric", day: "numeric" });
         return (0, s.jsx)(i.$, {
             variant: "secondary",
             disabled: !0,
             fullWidth: !0,
             size: n,
-            text: L.intl.format(L.t["6p8BZx"], { expiryDate: r }),
+            text: _.intl.format(_.t["6p8BZx"], { expiryDate: o }),
         });
     },
     tT = function (t) {
@@ -750,21 +753,21 @@ let tA = function (t) {
             quest: e,
             taskType: n,
             analyticsCtxQuestContent: i,
-            analyticsCtxSourceQuestContent: o,
-            analyticsCtxQuestContentPosition: r,
+            analyticsCtxSourceQuestContent: r,
+            analyticsCtxQuestContentPosition: o,
             analyticsCtxQuestContentRowIndex: a,
             size: l,
-            surface: c,
+            surface: u,
         } = t;
-        return c === u.V3.QUEST_HOME_TILE_FOOTER
-            ? (0, s.jsx)(_, {
+        return u === c.V3.QUEST_HOME_TILE_FOOTER
+            ? (0, s.jsx)(g, {
                   quest: e,
                   taskType: n,
                   size: l,
-                  surface: c,
+                  surface: u,
                   analyticsCtxQuestContent: i,
-                  analyticsCtxSourceQuestContent: o,
-                  analyticsCtxQuestContentPosition: r,
+                  analyticsCtxSourceQuestContent: r,
+                  analyticsCtxQuestContentPosition: o,
                   analyticsCtxQuestContentRowIndex: a,
               })
             : (0, s.jsx)(tf, { quest: e, size: l });
@@ -773,105 +776,107 @@ let tA = function (t) {
         let {
             quest: e,
             taskType: n,
-            surface: o,
-            analyticsCtxQuestContent: r,
+            surface: r,
+            analyticsCtxQuestContent: o,
             analyticsCtxSourceQuestContent: a,
             analyticsCtxQuestContentPosition: l,
-            analyticsCtxQuestContentRowIndex: c,
+            analyticsCtxQuestContentRowIndex: u,
             size: C,
             isQuestAccessSuspended: d = !1,
         } = t;
-        return ((0, x.t)({ quest: e }) || (0, x.g5)(e)) && o === u.V3.QUEST_BAR_FOOTER && (0, A.ui)(e)
+        return ((0, x.t)({ quest: e }) || (0, x.g5)(e)) && r === c.V3.QUEST_BAR_FOOTER && (0, I.ui)(e)
             ? (0, s.jsx)(i.$, {
                   size: C,
                   variant: "secondary",
                   disabled: !0,
-                  text: L.intl.string(L.t["9KoPyB"]),
+                  text: _.intl.string(_.t["9KoPyB"]),
                   fullWidth: !0,
               })
             : (0, s.jsx)(tI, {
                   quest: e,
                   taskType: n,
-                  surface: o,
-                  analyticsCtxQuestContent: r,
+                  surface: r,
+                  analyticsCtxQuestContent: o,
                   analyticsCtxSourceQuestContent: a,
                   analyticsCtxQuestContentPosition: l,
-                  analyticsCtxQuestContentRowIndex: c,
+                  analyticsCtxQuestContentRowIndex: u,
                   size: C,
                   isQuestAccessSuspended: d,
               });
     };
-var tL = n(797553),
-    ty = n(18437);
-function tg(t) {
+var tL = n(449010);
+function t_(t) {
     switch (t) {
         case d.n.ACHIEVEMENT_IN_ACTIVITY:
         case d.n.PLAY_ACTIVITY:
         case d.n.WATCH_VIDEO:
-            return E.Cy.START_QUEST;
+            return A.Cy.START_QUEST;
         default:
-            return E.Cy.ACCEPT_QUEST;
+            return A.Cy.ACCEPT_QUEST;
     }
 }
+function tN(t, e) {
+    return (0, c.b2)(e) && !(0, x.K$)(t) && !(0, x.I6)(t) && (0, w.bg)(t).length > 0;
+}
 let tS = function (t) {
-        var e;
+        var e, n;
         let {
-                quest: n,
-                taskType: r,
-                size: a = "sm",
-                surface: c,
-                preClickCallback: A,
-                isQuestAccessSuspended: y = !1,
-                analyticsCtxQuestContent: g,
-                analyticsCtxSourceQuestContent: S,
-                analyticsCtxQuestContentPosition: _,
-                analyticsCtxQuestContentRowIndex: Q,
+                quest: o,
+                taskType: a,
+                size: u = "sm",
+                surface: I,
+                preClickCallback: N,
+                isQuestAccessSuspended: S = !1,
+                analyticsCtxQuestContent: y,
+                analyticsCtxSourceQuestContent: g,
+                analyticsCtxQuestContentPosition: R,
+                analyticsCtxQuestContentRowIndex: P,
             } = t,
-            h = {
-                questContent: g,
-                questContentCTA: tg(r),
-                sourceQuestContent: S,
-                questContentPosition: _,
-                questContentRowIndex: Q,
+            Q = {
+                questContent: y,
+                questContentCTA: t_(a),
+                sourceQuestContent: g,
+                questContentPosition: R,
+                questContentRowIndex: P,
             },
-            v = n.id,
-            R = c === u.V3.QUEST_HOME_TILE_V2_FOOTER,
-            { isEnrolling: P } = (0, m.cf)([N.A], () => ({ isEnrolling: N.A.isEnrolling(v) }), [v]),
-            { icon: D, iconPosition: U } = R ? (0, T.Q_)(n) : { icon: (0, T.Oz)(n) },
-            p = (0, ty.Ut)(),
-            M = (function (t, e, n, s, i) {
-                let { launchInGameActivity: r } = (0, o.zW)(e),
-                    a = (0, j.wW)(),
-                    l = C.useContext(te.q),
-                    c = i === u.V3.QUEST_HOME_TILE_V2_FOOTER;
+            h = o.id,
+            v = (0, c.b2)(I),
+            { isEnrolling: U } = (0, m.cf)([D.A], () => ({ isEnrolling: D.A.isEnrolling(h) }), [h]),
+            { icon: p, iconPosition: M } = v ? (0, O.Q_)(o) : { icon: (0, O.Oz)(o) },
+            b = (0, E.Ut)(),
+            q = (function (t, e, n, s) {
+                let { questContent: i, sourceQuestContent: o, questContentPosition: a } = n,
+                    { launchInGameActivity: l } = (0, r.zW)(e),
+                    u = (0, j.wW)(),
+                    C = (0, c.b2)(s);
                 if ((0, x.K$)(e))
                     return () => {
-                        (0, T.Fy)(e);
+                        (0, O.Fy)(e);
                     };
-                if (c && !(0, x.I6)(e) && (0, b.bg)(e).length > 0)
-                    return () => {
-                        l?.setAutoOpen(!0);
-                    };
+                if (tN(e, s)) return null;
                 switch (t) {
                     case d.n.ACHIEVEMENT_IN_ACTIVITY:
                     case d.n.PLAY_ACTIVITY:
                         return () => {
-                            r();
+                            l();
                         };
+                    case d.n.ACHIEVEMENT_IN_PLATFORM:
+                        return () => (0, O.Ne)({ quest: e, sourceQuestContent: o });
                     case d.n.ACHIEVEMENT_IN_GAME:
-                        return c
+                        return C
                             ? () => {
-                                  (0, T._x)({ quest: e, sourceQuestContent: s });
+                                  (0, O._x)({ quest: e, sourceQuestContent: o });
                               }
                             : null;
                     case d.n.PLAY_ON_DESKTOP:
-                        return c && (0, x.no)(e)
+                        return C && (0, x.no)(e)
                             ? () => {
-                                  (0, b.pu)(e, {
-                                      content: n,
-                                      ctaContent: E.Cy.OPEN_GAME_LINK,
-                                      impressionId: a(),
-                                      sourceQuestContent: s,
+                                  (0, w.pu)(e, {
+                                      content: i,
+                                      position: a,
+                                      ctaContent: A.Cy.OPEN_GAME_LINK,
+                                      impressionId: u(),
+                                      sourceQuestContent: o,
                                   });
                               }
                             : null;
@@ -880,177 +885,181 @@ let tS = function (t) {
                     default:
                         return null;
                 }
-            })(r, n, g, S, c),
-            { badge: w } = C.useContext(f.f),
-            q = R
-                ? (0, l.C0)(n)
+            })(a, o, Q, I),
+            { badge: k } = C.useContext(T.f),
+            W = v
+                ? (0, l.C0)(o)
                 : (function (t, e) {
                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                           { features: s } = e.config;
                       switch (t) {
+                          case d.n.ACHIEVEMENT_IN_PLATFORM:
+                              return _.intl.string(_.t.bnuYkB);
                           case d.n.WATCH_VIDEO:
                           case d.n.WATCH_VIDEO_ON_MOBILE:
-                              return (0, I.WM)((0, x.Yh)(e), n && !(0, x.K$)(e));
+                              return (0, f.WM)((0, x.Yh)(e), n && !(0, x.K$)(e));
                           case d.n.ACHIEVEMENT_IN_ACTIVITY:
-                              return L.intl.string(L.t.CkUzLd);
+                              return _.intl.string(_.t.CkUzLd);
                           case d.n.PLAY_ACTIVITY:
-                              if (s.includes(O.Li.CLOUD_GAMING_ACTIVITY)) return L.intl.string(L.t["+qoymD"]);
-                              return L.intl.string(L.t.E4kW5O);
+                              if (s.includes(L.Li.CLOUD_GAMING_ACTIVITY)) return _.intl.string(_.t["+qoymD"]);
+                              return _.intl.string(_.t.E4kW5O);
                           default:
-                              return L.intl.string(L.t.kUQLMJ);
+                              return _.intl.string(_.t.kUQLMJ);
                       }
-                  })(r, n, w.duration),
-            W =
-                ((e = M ?? void 0),
-                r === d.n.WATCH_VIDEO
+                  })(a, o, k.duration),
+            X = C.useContext(Z.q),
+            z =
+                ((e = q ?? void 0),
+                (n = tN(o, I) ? X?.setAutoOpen : void 0),
+                a === d.n.WATCH_VIDEO
                     ? async () => {
-                          await (0, T.e0)(n, {
-                              questContent: h.questContent,
-                              questContentCTA: h.questContentCTA,
-                              sourceQuestContent: h.sourceQuestContent,
-                              sourceQuestContentCTA: tg(r),
-                              questContentPosition: h.questContentPosition,
-                              questContentRowIndex: h.questContentRowIndex,
+                          await (0, O.e0)(o, {
+                              questContent: Q.questContent,
+                              questContentCTA: Q.questContentCTA,
+                              sourceQuestContent: Q.sourceQuestContent,
+                              sourceQuestContentCTA: t_(a),
+                              questContentPosition: Q.questContentPosition,
+                              questContentRowIndex: Q.questContentRowIndex,
                           });
                       }
                     : async () => {
-                          (
-                              await (0, tL.Oy)(n.id, {
-                                  questContent: h.questContent,
-                                  questContentCTA: h.questContentCTA,
-                                  sourceQuestContent: h.sourceQuestContent,
-                                  questContentPosition: h.questContentPosition,
-                                  questContentRowIndex: h.questContentRowIndex,
-                              })
-                          ).type === tL.WM.SUCCESS && e?.();
+                          n?.(!0);
+                          let t = await (0, tL.Oy)(o.id, {
+                              questContent: Q.questContent,
+                              questContentCTA: Q.questContentCTA,
+                              sourceQuestContent: Q.sourceQuestContent,
+                              questContentPosition: Q.questContentPosition,
+                              questContentRowIndex: Q.questContentRowIndex,
+                          });
+                          t.type === tL.WM.SUCCESS ? e?.() : t.type === tL.WM.UNKNOWN_ERROR && n?.(!1);
                       });
         return (0, s.jsx)(i.$, {
-            size: a,
-            loading: P,
-            variant: (0, u.wX)(c, "primary"),
+            size: u,
+            loading: U,
+            variant: (0, c.wX)(I, "primary"),
             onClick: () => {
-                if (y) {
-                    (p({
-                        questId: v,
-                        questContent: g,
-                        questContentCTA: E.Cy.QUEST_ACCESS_SUSPENDED,
-                        questContentPosition: _,
-                        questContentRowIndex: Q,
-                        sourceQuestContent: S,
+                if (S) {
+                    (b({
+                        questId: h,
+                        questContent: y,
+                        questContentCTA: A.Cy.QUEST_ACCESS_SUSPENDED,
+                        questContentPosition: R,
+                        questContentRowIndex: P,
+                        sourceQuestContent: g,
                     }),
-                        (0, T.FS)());
+                        (0, O.FS)());
                     return;
                 }
-                (A?.(), W());
+                (N?.(), z());
             },
-            text: q,
-            icon: D,
-            iconPosition: U,
+            text: W,
+            icon: p,
+            iconPosition: M,
             fullWidth: !0,
-            "aria-disabled": y || void 0,
+            "aria-disabled": S || void 0,
         });
     },
-    t_ = function (t) {
+    ty = function (t) {
         let {
                 quest: e,
                 surface: n,
                 preClickCallback: a,
                 analyticsCtxQuestContent: l,
-                analyticsCtxSourceQuestContent: c,
+                analyticsCtxSourceQuestContent: u,
                 analyticsCtxQuestContentPosition: C,
                 analyticsCtxQuestContentRowIndex: d,
                 size: E = "md",
             } = t,
-            x = (0, u.Pd)(e),
-            A = (0, o.Hv)();
+            A = (0, c.Pd)(e),
+            x = (0, r.Hv)();
         if (0 === Object.keys(e.config.taskConfigV2.tasks).length)
-            return (0, s.jsx)(i.$, { variant: "primary", fullWidth: !0, size: "sm", text: L.intl.string(L.t.P84bAD) });
-        let I = (0, u.cc)(e),
+            return (0, s.jsx)(i.$, { variant: "primary", fullWidth: !0, size: "sm", text: _.intl.string(_.t.P84bAD) });
+        let I = (0, c.cc)(e),
             f = (function () {
-                switch (x) {
-                    case u.UA.UNENROLLED:
+                switch (A) {
+                    case c.UA.UNENROLLED:
                         return (0, s.jsx)(tS, {
                             quest: e,
                             taskType: I,
                             size: E,
                             surface: n,
                             preClickCallback: a,
-                            isQuestAccessSuspended: A,
+                            isQuestAccessSuspended: x,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                         });
-                    case u.UA.ENROLLED:
+                    case c.UA.ENROLLED:
                         return (0, s.jsx)(tI, {
                             quest: e,
                             taskType: I,
                             size: E,
-                            isQuestAccessSuspended: A,
+                            isQuestAccessSuspended: x,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                             surface: n,
                         });
-                    case u.UA.INCOMPLETE:
+                    case c.UA.INCOMPLETE:
                         return (0, s.jsx)(tO, {
                             quest: e,
                             taskType: I,
                             size: E,
-                            isQuestAccessSuspended: A,
+                            isQuestAccessSuspended: x,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                             surface: n,
                         });
-                    case u.UA.EXPIRED_CLAIMABLE:
-                    case u.UA.COMPLETED:
-                        return (0, s.jsx)(h, {
+                    case c.UA.EXPIRED_CLAIMABLE:
+                    case c.UA.COMPLETED:
+                        return (0, s.jsx)(P, {
                             quest: e,
                             size: E,
                             surface: n,
-                            isQuestAccessSuspended: A,
+                            isQuestAccessSuspended: x,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                         });
-                    case u.UA.EXPIRED_CLAIMED:
+                    case c.UA.EXPIRED_CLAIMED:
                         return (0, s.jsx)(tT, {
                             quest: e,
                             taskType: I,
                             size: E,
                             surface: n,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                         });
-                    case u.UA.CLAIMED:
-                        return (0, s.jsx)(_, {
+                    case c.UA.CLAIMED:
+                        return (0, s.jsx)(g, {
                             quest: e,
                             taskType: I,
                             size: E,
                             surface: n,
                             analyticsCtxQuestContent: l,
-                            analyticsCtxSourceQuestContent: c,
+                            analyticsCtxSourceQuestContent: u,
                             analyticsCtxQuestContentPosition: C,
                             analyticsCtxQuestContentRowIndex: d,
                         });
-                    case u.UA.EXPIRED:
+                    case c.UA.EXPIRED:
                         return (0, s.jsx)(tf, { quest: e, size: E });
                     default:
                         return (0, s.jsx)(i.$, {
                             variant: "primary",
                             fullWidth: !0,
                             size: E,
-                            text: L.intl.string(L.t.P84bAD),
+                            text: _.intl.string(_.t.P84bAD),
                         });
                 }
             })();
-        return A && x !== u.UA.CLAIMED && x !== u.UA.EXPIRED && x !== u.UA.EXPIRED_CLAIMED
-            ? (0, s.jsx)(r.A, { children: f })
+        return x && A !== c.UA.CLAIMED && A !== c.UA.EXPIRED && A !== c.UA.EXPIRED_CLAIMED
+            ? (0, s.jsx)(o.A, { children: f })
             : f;
     };

@@ -1,5 +1,6 @@
 e.exports = {
     qV: "inspector_VJxm5P",
+    NO: "inspectorClosing_VJxm5P",
     FZ: "graphicPrimary_VJxm5P",
     vK: "graphicSecondary_VJxm5P",
     tC: "textWrapper_VJxm5P",
@@ -10,4 +11,6 @@ e.exports = {
     S7: "topGuildEmojiBadge_VJxm5P",
     lD: "newlyAddedBadge_VJxm5P",
     rF: "badgeIcon_VJxm5P",
+    ys: "glow_VJxm5P",
+    Js: "glowFill_VJxm5P",
 };

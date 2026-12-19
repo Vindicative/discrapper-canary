@@ -1,9 +1,9 @@
-n.d(i, { default: () => eD });
+n.d(i, { PseudoGuildHeaderPopout: () => eD, default: () => ef });
 var l = n(477900),
     t = n(582128),
-    a = n(284009),
-    o = n.n(a),
-    c = n(650809),
+    o = n(284009),
+    c = n.n(o),
+    a = n(650809),
     s = n(855986),
     d = n(873298),
     r = n(22231),
@@ -14,156 +14,160 @@ var l = n(477900),
     A = n(625903),
     p = n(231483),
     b = n(104510),
-    h = n(555704),
-    x = n(245604),
+    x = n(555704),
+    h = n(245604),
     D = n(234020),
     f = n(782603),
     j = n(952270),
     m = n(686449),
     G = n(793574),
     E = n(293260),
-    v = n(5180),
-    P = n(425912),
-    S = n(383860),
-    C = n(988912),
-    U = n(839516),
-    L = n(826603),
-    T = n(899360),
-    _ = n(989683),
-    w = n(752222),
-    M = n(792996),
-    N = n(435558),
-    k = n.n(N),
-    B = n(534890),
-    H = n(970278),
-    O = n(406704),
-    F = n(323384),
-    X = n(837057),
-    W = n(310419),
+    P = n(383860),
+    v = n(839516),
+    U = n(826603),
+    C = n(551401),
+    S = n(899360),
+    L = n(149164),
+    T = n(673383),
+    _ = n(953760),
+    w = n(146587),
+    M = n(435558),
+    H = n.n(M),
+    O = n(534890),
+    N = n(970278),
+    k = n(406704),
+    B = n(323384),
+    F = n(837057),
+    X = n(310419),
     R = n(488995),
-    J = n(346247),
-    Y = n(810263),
-    Q = n(214947);
+    W = n(346247),
+    J = n(810263),
+    Y = n(214947);
 let V = (0, n(945810).mj)({
     name: "2026-01-friends-in-server",
     kind: "user",
     defaultConfig: { guildFriendsEnabled: !1 },
     variations: { 1: { guildFriendsEnabled: !0 } },
 });
-var z = n(664967),
-    K = n(121210),
-    q = n(531335),
-    Z = n(957316),
+var K = n(664967),
+    Q = n(121210),
+    z = n(531335),
+    q = n(957316),
     $ = n(974103),
-    ee = n(233824),
-    ei = n(359047),
-    en = n(727419),
-    el = n(595818),
-    et = n(685073),
-    ea = n(534400),
+    Z = n(611293),
+    ee = n(359047),
+    ei = n(727419),
+    en = n(595818),
+    el = n(685073),
+    et = n(534400),
     eo = n(857071),
     ec = n(36942),
-    es = n(875317),
-    ed = n(383272),
-    er = n(594061),
-    eu = n(617617),
-    eg = n(260509),
-    eI = n(696451),
-    ey = n(576705),
-    eA = n(543465),
-    ep = n(287809),
-    eb = n(129230),
-    eh = n(652215),
-    ex = n(242868);
-let eD = t.memo(function (e) {
-    var i, a;
-    let N,
-        eD,
-        { guild: ef, onClose: ej, onSelect: em } = e,
-        eG = (0, s.bG)([ep.default], () => ep.default.getCurrentUser());
-    (o()(null != eG, "GuildHeaderPopout: user cannot be undefined"),
-        t.useEffect(() => {
-            eb.default.track(eh.HAw.GUILD_DROPDOWN_MENU_VIEWED, { guild_id: ef.id });
-        }));
-    let eE = (0, s.bG)([eA.Ay], () => eA.Ay.isGuildCollapsed(ef.id), [ef.id]),
+    ea = n(875317),
+    es = n(648787),
+    ed = n(594061),
+    er = n(617617),
+    eu = n(260509),
+    eg = n(696451),
+    eI = n(576705),
+    ey = n(543465),
+    eA = n(287809),
+    ep = n(129230),
+    eb = n(652215),
+    ex = n(356510);
+function eh(e) {
+    t.useEffect(() => {
+        ep.default.track(eb.HAw.GUILD_DROPDOWN_MENU_VIEWED, { guild_id: e });
+    });
+}
+function eD(e) {
+    let { guild: i, PopoutMenu: n, onClose: t } = e;
+    return (eh(i.id), (0, l.jsx)(n, { onClose: t }));
+}
+let ef = t.memo(function (e) {
+    var i;
+    let o,
+        M,
+        { guild: ep, onClose: eD, onSelect: ef } = e,
+        ej = (0, s.bG)([eA.default], () => eA.default.getCurrentUser());
+    (c()(null != ej, "GuildHeaderPopout: user cannot be undefined"), eh(ep.id));
+    let em = (0, s.bG)([ey.Ay], () => ey.Ay.isGuildCollapsed(ep.id), [ep.id]),
         {
-            canAccessSettings: ev,
-            canManageChannels: eP,
-            showGuildAnalytics: eS,
+            canAccessSettings: eG,
+            canManageChannels: eE,
+            showGuildAnalytics: eP,
         } = (0, s.cf)(
-            [ey.A],
+            [eI.A],
             () => ({
-                canAccessSettings: ey.A.canAccessGuildSettings(ef),
-                canManageChannels: ey.A.can(eh.xBc.MANAGE_CHANNELS, ef),
+                canAccessSettings: eI.A.canAccessGuildSettings(ep),
+                canManageChannels: eI.A.can(eb.xBc.MANAGE_CHANNELS, ep),
                 showGuildAnalytics:
-                    ey.A.can(eh.xBc.VIEW_GUILD_ANALYTICS, ef) && ef.features.has(eh.GuildFeatures.COMMUNITY),
+                    eI.A.can(eb.xBc.VIEW_GUILD_ANALYTICS, ep) && ep.features.has(eb.GuildFeatures.COMMUNITY),
             }),
-            [ef],
+            [ep],
         ),
-        eC = (0, $.ic)(ef),
-        eU = (0, eg.bM)(ef, eG),
-        eL = (0, s.bG)([eo.A], () => eo.A.isLurking(ef.id), [ef.id]),
-        eT = (0, s.bG)([eI.Ay], () => eI.Ay.isCurrentUserGuest(ef.id)),
-        e_ = (0, ei.A)(ef.id, !0),
-        ew = (0, E.Ay)(ef),
-        eM = (0, q.A)({ source: eh.PE1.GUILD_HEADER, guild: ef }),
-        eN = (function (e) {
-            let i = (0, _.Ay)(e, "guild_header_popout"),
-                { data: t } = (0, L.c)(i ? e.id : null),
-                a = (0, s.bG)([C.A], () => C.A.getDisplayNounByGuildId(e.id), [e.id]);
+        ev = (0, $.ic)(ep),
+        eU = (0, eu.bM)(ep, ej),
+        eC = (0, s.bG)([eo.A], () => eo.A.isLurking(ep.id), [ep.id]),
+        eS = (0, s.bG)([eg.Ay], () => eg.Ay.isCurrentUserGuest(ep.id)),
+        eL = (0, ee.A)(ep.id, !0),
+        eT = (0, E.Ay)(ep),
+        e_ = (0, z.A)({ source: eb.PE1.GUILD_HEADER, guild: ep }),
+        ew = (function (e) {
+            let i = (0, L.e$)(e, "guild_header_popout"),
+                { data: t } = (0, U.c)(i ? e.id : null),
+                o = (0, C.A)(e.id);
             if (!i) return null;
-            let o = null != t && (0, U.A)(t);
+            let c = null != t && (0, v.A)(t);
             return (0, l.jsx)(I.Dr, {
                 id: "invite-to-linked-game-organization",
-                label: M.intl.formatToPlainString(w.default.EnTIIr, { displayNoun: a ?? "other" }),
-                subtext: o ? (0, T.zA)(t, a) : void 0,
-                disabled: o,
-                icon: S.ExperimentalBannerPlusIcon,
-                leadingAccessory: { type: "icon", icon: S.ExperimentalBannerPlusIcon },
+                label: w.intl.formatToPlainString(_.default.EnTIIr, { displayNoun: o }),
+                subtext: c ? (0, S.zA)(t, o) : void 0,
+                disabled: c,
+                icon: P.ExperimentalBannerPlusIcon,
+                leadingAccessory: { type: "icon", icon: P.ExperimentalBannerPlusIcon },
                 action: () => {
-                    var i;
+                    var i, t;
                     return (
                         (i = e.id),
+                        (t = T.VK.GUILD_HEADER_POPOUT),
                         void (0, u.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(652393),
-                                n.e(495786),
                                 n.e(728136),
                                 n.e(635864),
                                 n.e(447864),
                                 n.e(248988),
-                                n.e(705308),
-                            ]).then(n.bind(n, 418519));
-                            return (n) => (0, l.jsx)(e, { guildId: i, ...n });
+                                n.e(641702),
+                            ]).then(n.bind(n, 246533));
+                            return (n) => (0, l.jsx)(e, { guildId: i, source: t, ...n });
                         })
                     );
                 },
             });
-        })(ef),
-        ek = (0, J.A)({
-            guildId: ef.id,
-            userId: eG.id,
-            analyticsLocation: { page: eh.liQ.GUILD_CHANNEL, section: eh.JJy.GUILD_DROPDOWN_MENU },
+        })(ep),
+        eM = (0, W.A)({
+            guildId: ep.id,
+            userId: ej.id,
+            analyticsLocation: { page: eb.liQ.GUILD_CHANNEL, section: eb.JJy.GUILD_DROPDOWN_MENU },
             icon: r.PencilIcon,
         }),
-        eB = ef.features.has(eh.GuildFeatures.HUB),
-        eH = (0, v.ai)(ef.id),
-        eO = ef.id === eh.gNP,
-        eF = (0, ec.A)(ef.id, !0),
-        eX =
-            ((N = (0, O.H_)(ef)),
-            (eD = (0, s.bG)([H.A], () => !k().isEmpty(H.A.getThreadsForGuild(ef.id)))),
-            N && eD
+        eH = ep.features.has(eb.GuildFeatures.HUB),
+        eO = ep.id === eb.gNP,
+        eN = (0, ec.A)(ep.id, !0),
+        ek =
+            ((o = (0, k.H_)(ep)),
+            (M = (0, s.bG)([N.A], () => !H().isEmpty(N.A.getThreadsForGuild(ep.id)))),
+            o && M
                 ? (0, l.jsx)(I.Dr, {
                       id: "active-threads",
-                      label: M.intl.string(M.t.TM6err),
-                      icon: B.ChatIcon,
-                      leadingAccessory: { type: "icon", icon: B.ChatIcon },
+                      label: w.intl.string(w.t.TM6err),
+                      icon: O.ChatIcon,
+                      leadingAccessory: { type: "icon", icon: O.ChatIcon },
                       action: function () {
                           (0, u.mM)(async () => {
                               let { default: e } = await Promise.all([
-                                  n.e(374962),
-                                  n.e(592e3),
+                                  n.e(619079),
+                                  n.e(461815),
                                   n.e(524434),
                                   n.e(849162),
                                   n.e(927517),
@@ -184,33 +188,33 @@ let eD = t.memo(function (e) {
                                   n.e(895851),
                                   n.e(470215),
                               ]).then(n.bind(n, 400954));
-                              return (i) => (0, l.jsx)(e, { guildId: ef.id, ...i });
+                              return (i) => (0, l.jsx)(e, { guildId: ep.id, ...i });
                           });
                       },
                   })
                 : null),
-        eW = (0, l.jsx)(I.Dr, {
+        eB = (0, l.jsx)(I.Dr, {
             id: "application-directory",
-            label: M.intl.string(M.t.AKcFUj),
-            icon: F.AppsIcon,
-            leadingAccessory: { type: "icon", icon: F.AppsIcon },
+            label: w.intl.string(w.t.AKcFUj),
+            icon: B.AppsIcon,
+            leadingAccessory: { type: "icon", icon: B.AppsIcon },
             action: function () {
-                (0, X.transitionToGlobalDiscovery)({
+                (0, F.transitionToGlobalDiscovery)({
                     tab: R.GlobalDiscoveryTab.APPS,
-                    newSessionState: { entrypoint: { name: W.sW.GUILD_HEADER_POPOUT }, guildId: ef.id },
+                    newSessionState: { entrypoint: { name: X.sW.GUILD_HEADER_POPOUT }, guildId: ep.id },
                 });
             },
         }),
-        eR = (0, z.A)(ef, !0),
-        eJ = (0, K.E)(ef, G.A.GUILD_HEADER, { isEligible: !eH && !eO, showIcon: !0 }),
-        eY = (function (e) {
+        eF = (0, K.A)(ep, !0),
+        eX = (0, Q.E)(ep, G.A.GUILD_HEADER, { isEligible: !(0, es.s8)(ep.id) && !eO, showIcon: !0 }),
+        eR = (function (e) {
             let { guildFriendsEnabled: i } = V.useConfig({ location: "useFriendsItem" });
             return i
                 ? (0, l.jsx)(I.Dr, {
                       id: "friends",
-                      label: M.intl.string(M.t.kYxEcH),
-                      icon: Q.FriendsIcon,
-                      leadingAccessory: { type: "icon", icon: Q.FriendsIcon },
+                      label: w.intl.string(w.t.kYxEcH),
+                      icon: Y.FriendsIcon,
+                      leadingAccessory: { type: "icon", icon: Y.FriendsIcon },
                       action: function () {
                           (0, u.mM)(async () => {
                               let { default: i } = await Promise.all([n.e(673130), n.e(542048)]).then(
@@ -221,86 +225,323 @@ let eD = t.memo(function (e) {
                       },
                   })
                 : null;
-        })(ef),
-        eQ = (0, P.A)(),
-        eV = ((i = ef.id), (a = "GuildHeaderPopout"), (0, ed.DD)(i ?? void 0, a), null != (0, es.Kb)(i, a)),
-        ez = (0, s.bG)([eu.A], () => eu.A.resolveGuildThemeSourcePreference(ef.id), [ef.id]),
-        eK = t.useCallback(() => {
-            let e = ez === d.tI.GUILD ? d.tI.PERSONAL : d.tI.GUILD;
-            (0, er.XW)(ef.id, e);
-        }, [ef.id, ez]),
-        eq = (0, Y.A)(ef, { showIcons: !0 }),
-        eZ = (0, et.Rg)(ef) && (0, et.q0)(ef),
-        e$ = t.useCallback(() => {
+        })(ep),
+        eW = ((i = ep.id), null != (0, ea.Kb)(i, "GuildHeaderPopout")),
+        eJ = (0, s.bG)([er.A], () => er.A.resolveGuildThemeSourcePreference(ep.id), [ep.id]),
+        eY = t.useCallback(() => {
+            let e = eJ === d.tI.GUILD ? d.tI.PERSONAL : d.tI.GUILD;
+            (0, ed.XW)(ep.id, e);
+        }, [ep.id, eJ]),
+        eV = (0, J.A)(ep, { showIcons: !0 }),
+        eK = (0, el.Rg)(ep) && (0, el.q0)(ep),
+        eQ = t.useCallback(() => {
             (0, u.mM)(async () => {
                 let { default: e } = await n.e(553485).then(n.bind(n, 20508));
-                return (i) => (0, l.jsx)(e, { ...i, guild: ef });
+                return (i) => (0, l.jsx)(e, { ...i, guild: ep });
             });
-        }, [ef]);
-    return eL || eT
+        }, [ep]);
+    return eC || eS
         ? (0, l.jsxs)(g.W, {
               "data-menu-migrated-auto": !0,
-              onSelect: em,
+              onSelect: ef,
               navId: "guild-header-popout",
               variant: "fixed",
-              onClose: ej,
-              "aria-label": M.intl.string(M.t.HpQykc),
+              onClose: eD,
+              "aria-label": w.intl.string(w.t.HpQykc),
               children: [
-                  eJ,
+                  eX,
                   (0, l.jsx)(I.Dr, {
                       id: "leave-guild",
-                      label: M.intl.string(M.t.J2TBi3),
+                      label: w.intl.string(w.t.J2TBi3),
                       icon: y.DoorExitIcon,
                       leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                       action: () => {
-                          en.A.leaveGuild(ef.id, !0);
+                          ei.A.leaveGuild(ep.id, !0);
                       },
                   }),
-                  (0, l.jsx)(I.rX, { children: eq }),
+                  (0, l.jsx)(I.rX, { children: eV }),
               ],
           })
         : eH
-          ? (0, l.jsx)(g.W, {
-                "data-menu-migrated-auto": !0,
-                onSelect: em,
-                navId: "favorites-header-popout",
+          ? (0, l.jsxs)(g.W, {
+                "data-menu-migrated": !0,
+                onSelect: ef,
+                navId: "guild-header-popout",
                 variant: "fixed",
-                onClose: ej,
-                "aria-label": M.intl.string(M.t.HpQykc),
-                children: eQ,
+                onClose: eD,
+                "aria-label": w.intl.string(w.t.HpQykc),
+                children: [
+                    (0, l.jsxs)(I.rX, {
+                        children: [
+                            eG
+                                ? (0, l.jsx)(I.Dr, {
+                                      id: "settings",
+                                      label: w.intl.string(w.t["154/bL"]),
+                                      icon: A.SettingsIcon,
+                                      leadingAccessory: { type: "icon", icon: A.SettingsIcon },
+                                      action: () => {
+                                          ei.A.open(ep.id, (0, en.x)());
+                                      },
+                                  })
+                                : null,
+                            e_,
+                            (0, l.jsx)(I.Dr, {
+                                id: "privacy",
+                                label: w.intl.string(w.t.BayiAo),
+                                icon: p.ShieldIcon,
+                                leadingAccessory: { type: "icon", icon: p.ShieldIcon },
+                                action: () =>
+                                    (0, u.mM)(async () => {
+                                        let { default: e } = await Promise.all([
+                                            n.e(833298),
+                                            n.e(759174),
+                                            n.e(705871),
+                                            n.e(340346),
+                                            n.e(523638),
+                                            n.e(943534),
+                                            n.e(767699),
+                                            n.e(855979),
+                                        ]).then(n.bind(n, 632038));
+                                        return (i) => (0, l.jsx)(e, { ...i, guild: ep });
+                                    }),
+                            }),
+                            eM,
+                        ],
+                    }),
+                    eU
+                        ? null
+                        : (0, l.jsxs)(I.rX, {
+                              children: [
+                                  eX,
+                                  (0, l.jsx)(I.Dr, {
+                                      id: "leave",
+                                      label: w.intl.string(w.t.Dv8gFT),
+                                      icon: y.DoorExitIcon,
+                                      leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
+                                      color: "danger",
+                                      action: eQ,
+                                  }),
+                              ],
+                          }),
+                ],
             })
-          : eB
-            ? (0, l.jsxs)(g.W, {
-                  "data-menu-migrated": !0,
-                  onSelect: em,
+          : eO
+            ? null
+            : (0, l.jsxs)(g.W, {
+                  "data-menu-needs-review": !0,
+                  onSelect: ef,
                   navId: "guild-header-popout",
                   variant: "fixed",
-                  onClose: ej,
-                  "aria-label": M.intl.string(M.t.HpQykc),
+                  onClose: eD,
+                  "aria-label": w.intl.string(w.t.HpQykc),
                   children: [
                       (0, l.jsxs)(I.rX, {
                           children: [
-                              ev
+                              (0, l.jsx)(I.Dr, {
+                                  id: "premium-subscribe",
+                                  label: w.intl.string(w.t.VJEVbu),
+                                  icon: b.BoostGemIcon,
+                                  leadingAccessory: { type: "icon", icon: b.BoostGemIcon },
+                                  action: () => {
+                                      (0, Z.K4)({ guildId: ep.id, location: { section: eb.JJy.GUILD_HEADER_POPOUT } });
+                                  },
+                              }),
+                              eW
+                                  ? (0, l.jsx)(I.sL, {
+                                        id: "use-server-theme",
+                                        label: w.intl.string(w.t.CFzDOG),
+                                        leadingAccessory: { type: "icon", icon: a.PaintPaletteIcon },
+                                        checked: eJ === d.tI.GUILD,
+                                        action: eY,
+                                    })
+                                  : null,
+                              eK &&
+                                  (0, l.jsx)(I.Dr, {
+                                      id: "guild-tag",
+                                      label: w.intl.string(ex.default.mf2OwH),
+                                      leadingAccessory: {
+                                          type: "guildTag",
+                                          element: (0, l.jsx)(et.o9, {
+                                              guildId: ep.id,
+                                              guildTag: ep.profile.tag,
+                                              guildBadge: ep.profile.badge ?? void 0,
+                                              inline: !1,
+                                          }),
+                                      },
+                                      icon: (0, l.jsx)(et.o9, {
+                                          guildId: ep.id,
+                                          guildBadge: ep.profile.badge,
+                                          guildTag: ep.profile.tag,
+                                          inline: !1,
+                                      }),
+                                      action: () => {
+                                          var e;
+                                          return (
+                                              (e = ep.id),
+                                              void (0, u.mM)(async () => {
+                                                  let { default: i } = await Promise.all([
+                                                      n.e(892912),
+                                                      n.e(553489),
+                                                      n.e(107033),
+                                                      n.e(790516),
+                                                      n.e(85053),
+                                                      n.e(444790),
+                                                      n.e(881785),
+                                                  ]).then(n.bind(n, 404128));
+                                                  return (n) => (0, l.jsx)(i, { guildId: e, ...n });
+                                              })
+                                          );
+                                      },
+                                  }),
+                          ],
+                      }),
+                      (0, l.jsxs)(I.rX, {
+                          children: [
+                              e_,
+                              ew,
+                              eG
                                   ? (0, l.jsx)(I.Dr, {
                                         id: "settings",
-                                        label: M.intl.string(M.t["154/bL"]),
+                                        label: w.intl.string(w.t["154/bL"]),
                                         icon: A.SettingsIcon,
                                         leadingAccessory: { type: "icon", icon: A.SettingsIcon },
                                         action: () => {
-                                            en.A.open(ef.id, (0, el.x)());
+                                            ei.A.open(ep.id, (0, en.x)());
                                         },
                                     })
                                   : null,
-                              eM,
+                              eP
+                                  ? (0, l.jsx)(I.Dr, {
+                                        id: "insights",
+                                        label: w.intl.string(w.t["0wWfUG"]),
+                                        icon: x.AnalyticsIcon,
+                                        leadingAccessory: { type: "icon", icon: x.AnalyticsIcon },
+                                        action: () => ei.A.open(ep.id, eb.BEX.ANALYTICS),
+                                    })
+                                  : null,
+                              eE
+                                  ? (0, l.jsxs)(l.Fragment, {
+                                        children: [
+                                            (0, l.jsx)(I.Dr, {
+                                                id: "create-channel",
+                                                label: w.intl.string(w.t["fUYU+j"]),
+                                                icon: h.CirclePlusIcon,
+                                                leadingAccessory: { type: "icon", icon: h.CirclePlusIcon },
+                                                action: () =>
+                                                    (0, u.mM)(async () => {
+                                                        let { default: e } = await Promise.all([
+                                                            n.e(377476),
+                                                            n.e(874899),
+                                                            n.e(746309),
+                                                            n.e(977581),
+                                                            n.e(778799),
+                                                            n.e(844780),
+                                                            n.e(470068),
+                                                            n.e(203589),
+                                                            n.e(692513),
+                                                            n.e(460773),
+                                                            n.e(208018),
+                                                            n.e(589916),
+                                                            n.e(851359),
+                                                            n.e(608),
+                                                            n.e(298107),
+                                                            n.e(819193),
+                                                            n.e(507775),
+                                                            n.e(637038),
+                                                            n.e(524521),
+                                                            n.e(358608),
+                                                            n.e(227418),
+                                                        ]).then(n.bind(n, 98593));
+                                                        return (i) =>
+                                                            (0, l.jsx)(e, {
+                                                                ...i,
+                                                                channelType: eb.rbe.GUILD_TEXT,
+                                                                guildId: ep.id,
+                                                            });
+                                                    }),
+                                            }),
+                                            (0, l.jsx)(I.Dr, {
+                                                id: "create-category",
+                                                label: w.intl.string(w.t["ISN+NM"]),
+                                                icon: D.FolderPlusIcon,
+                                                leadingAccessory: { type: "icon", icon: D.FolderPlusIcon },
+                                                action: () =>
+                                                    (0, u.mM)(async () => {
+                                                        let { default: e } = await Promise.all([
+                                                            n.e(377476),
+                                                            n.e(874899),
+                                                            n.e(746309),
+                                                            n.e(977581),
+                                                            n.e(778799),
+                                                            n.e(844780),
+                                                            n.e(470068),
+                                                            n.e(203589),
+                                                            n.e(692513),
+                                                            n.e(460773),
+                                                            n.e(208018),
+                                                            n.e(589916),
+                                                            n.e(851359),
+                                                            n.e(608),
+                                                            n.e(298107),
+                                                            n.e(819193),
+                                                            n.e(507775),
+                                                            n.e(637038),
+                                                            n.e(524521),
+                                                            n.e(358608),
+                                                            n.e(227418),
+                                                        ]).then(n.bind(n, 98593));
+                                                        return (i) =>
+                                                            (0, l.jsx)(e, {
+                                                                ...i,
+                                                                channelType: eb.rbe.GUILD_CATEGORY,
+                                                                guildId: ep.id,
+                                                            });
+                                                    }),
+                                            }),
+                                        ],
+                                    })
+                                  : null,
+                              eL,
+                              ek,
+                              eB,
+                              eT,
+                              eR,
+                          ],
+                      }),
+                      (0, l.jsxs)(I.rX, {
+                          children: [
+                              eN,
+                              (0, l.jsx)(I.Dr, {
+                                  id: "notifications",
+                                  label: w.intl.string(w.t.h850Ss),
+                                  icon: f.BellIcon,
+                                  leadingAccessory: { type: "icon", icon: f.BellIcon },
+                                  action: () =>
+                                      (0, u.mM)(async () => {
+                                          let { default: e } = await Promise.all([
+                                              n.e(635958),
+                                              n.e(207998),
+                                              n.e(534266),
+                                              n.e(308555),
+                                              n.e(676156),
+                                              n.e(848625),
+                                              n.e(66580),
+                                              n.e(956814),
+                                              n.e(694529),
+                                              n.e(652748),
+                                          ]).then(n.bind(n, 131527));
+                                          return (i) => (0, l.jsx)(e, { ...i, guildId: ep.id });
+                                      }),
+                              }),
                               (0, l.jsx)(I.Dr, {
                                   id: "privacy",
-                                  label: M.intl.string(M.t.BayiAo),
+                                  label: w.intl.string(w.t.BayiAo),
                                   icon: p.ShieldIcon,
                                   leadingAccessory: { type: "icon", icon: p.ShieldIcon },
                                   action: () =>
                                       (0, u.mM)(async () => {
                                           let { default: e } = await Promise.all([
-                                              n.e(684986),
+                                              n.e(833298),
                                               n.e(759174),
                                               n.e(705871),
                                               n.e(340346),
@@ -309,296 +550,50 @@ let eD = t.memo(function (e) {
                                               n.e(767699),
                                               n.e(855979),
                                           ]).then(n.bind(n, 632038));
-                                          return (i) => (0, l.jsx)(e, { ...i, guild: ef });
+                                          return (i) => (0, l.jsx)(e, { ...i, guild: ep });
                                       }),
                               }),
-                              ek,
                           ],
                       }),
-                      eU
-                          ? null
-                          : (0, l.jsxs)(I.rX, {
-                                children: [
-                                    eJ,
-                                    (0, l.jsx)(I.Dr, {
+                      (0, l.jsxs)(I.rX, {
+                          children: [
+                              eM,
+                              (0, l.jsx)(I.sL, {
+                                  id: "hide-muted-channels",
+                                  label: w.intl.string(w.t.UwOLJO),
+                                  leadingAccessory: { type: "icon", icon: j.EyeSlashIcon },
+                                  checked: em,
+                                  action: () => m.A.toggleCollapseGuild(ep.id),
+                              }),
+                          ],
+                      }),
+                      (0, l.jsxs)(I.rX, {
+                          children: [
+                              eF,
+                              ev && ep.features.has(eb.GuildFeatures.COMMUNITY)
+                                  ? (0, l.jsx)(I.Dr, {
+                                        id: "report-raid",
+                                        label: w.intl.string(w.t.cswId3),
+                                        icon: p.ShieldIcon,
+                                        leadingAccessory: { type: "icon", icon: p.ShieldIcon },
+                                        color: "danger",
+                                        action: () => (0, q.M)(ep.id),
+                                    })
+                                  : null,
+                              eX,
+                              eU
+                                  ? null
+                                  : (0, l.jsx)(I.Dr, {
                                         id: "leave",
-                                        label: M.intl.string(M.t.Dv8gFT),
+                                        label: w.intl.string(w.t.J2TBi3),
                                         icon: y.DoorExitIcon,
                                         leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
                                         color: "danger",
-                                        action: e$,
+                                        action: eQ,
                                     }),
-                                ],
-                            }),
+                          ],
+                      }),
+                      (0, l.jsx)(I.rX, { children: eV }),
                   ],
-              })
-            : eO
-              ? null
-              : (0, l.jsxs)(g.W, {
-                    "data-menu-needs-review": !0,
-                    onSelect: em,
-                    navId: "guild-header-popout",
-                    variant: "fixed",
-                    onClose: ej,
-                    "aria-label": M.intl.string(M.t.HpQykc),
-                    children: [
-                        (0, l.jsxs)(I.rX, {
-                            children: [
-                                (0, l.jsx)(I.Dr, {
-                                    id: "premium-subscribe",
-                                    label: M.intl.string(M.t.VJEVbu),
-                                    icon: b.BoostGemIcon,
-                                    leadingAccessory: { type: "icon", icon: b.BoostGemIcon },
-                                    action: () => {
-                                        (0, ee.K4)({
-                                            guildId: ef.id,
-                                            location: { section: eh.JJy.GUILD_HEADER_POPOUT },
-                                        });
-                                    },
-                                }),
-                                eV
-                                    ? (0, l.jsx)(I.sL, {
-                                          id: "use-server-theme",
-                                          label: M.intl.string(M.t.CFzDOG),
-                                          leadingAccessory: { type: "icon", icon: c.PaintPaletteIcon },
-                                          checked: ez === d.tI.GUILD,
-                                          action: eK,
-                                      })
-                                    : null,
-                                eZ &&
-                                    (0, l.jsx)(I.Dr, {
-                                        id: "guild-tag",
-                                        label: M.intl.string(ex.default.mf2OwH),
-                                        leadingAccessory: {
-                                            type: "guildTag",
-                                            element: (0, l.jsx)(ea.o9, {
-                                                guildId: ef.id,
-                                                guildTag: ef.profile.tag,
-                                                guildBadge: ef.profile.badge ?? void 0,
-                                                inline: !1,
-                                            }),
-                                        },
-                                        icon: (0, l.jsx)(ea.o9, {
-                                            guildId: ef.id,
-                                            guildBadge: ef.profile.badge,
-                                            guildTag: ef.profile.tag,
-                                            inline: !1,
-                                        }),
-                                        action: () => {
-                                            var e;
-                                            return (
-                                                (e = ef.id),
-                                                void (0, u.mM)(async () => {
-                                                    let { default: i } = await Promise.all([
-                                                        n.e(212037),
-                                                        n.e(107033),
-                                                        n.e(115368),
-                                                        n.e(495748),
-                                                        n.e(444790),
-                                                        n.e(881785),
-                                                    ]).then(n.bind(n, 404128));
-                                                    return (n) => (0, l.jsx)(i, { guildId: e, ...n });
-                                                })
-                                            );
-                                        },
-                                    }),
-                            ],
-                        }),
-                        (0, l.jsxs)(I.rX, {
-                            children: [
-                                eM,
-                                eN,
-                                ev
-                                    ? (0, l.jsx)(I.Dr, {
-                                          id: "settings",
-                                          label: M.intl.string(M.t["154/bL"]),
-                                          icon: A.SettingsIcon,
-                                          leadingAccessory: { type: "icon", icon: A.SettingsIcon },
-                                          action: () => {
-                                              en.A.open(ef.id, (0, el.x)());
-                                          },
-                                      })
-                                    : null,
-                                eS
-                                    ? (0, l.jsx)(I.Dr, {
-                                          id: "insights",
-                                          label: M.intl.string(M.t["0wWfUG"]),
-                                          icon: h.AnalyticsIcon,
-                                          leadingAccessory: { type: "icon", icon: h.AnalyticsIcon },
-                                          action: () => en.A.open(ef.id, eh.BEX.ANALYTICS),
-                                      })
-                                    : null,
-                                eP
-                                    ? (0, l.jsxs)(l.Fragment, {
-                                          children: [
-                                              (0, l.jsx)(I.Dr, {
-                                                  id: "create-channel",
-                                                  label: M.intl.string(M.t["fUYU+j"]),
-                                                  icon: x.CirclePlusIcon,
-                                                  leadingAccessory: { type: "icon", icon: x.CirclePlusIcon },
-                                                  action: () =>
-                                                      (0, u.mM)(async () => {
-                                                          let { default: e } = await Promise.all([
-                                                              n.e(377476),
-                                                              n.e(597622),
-                                                              n.e(746309),
-                                                              n.e(521332),
-                                                              n.e(844780),
-                                                              n.e(470068),
-                                                              n.e(203589),
-                                                              n.e(692513),
-                                                              n.e(460773),
-                                                              n.e(208018),
-                                                              n.e(589916),
-                                                              n.e(298107),
-                                                              n.e(526778),
-                                                              n.e(819193),
-                                                              n.e(507775),
-                                                              n.e(637038),
-                                                              n.e(524521),
-                                                              n.e(358608),
-                                                              n.e(640317),
-                                                          ]).then(n.bind(n, 410380));
-                                                          return (i) =>
-                                                              (0, l.jsx)(e, {
-                                                                  ...i,
-                                                                  channelType: eh.rbe.GUILD_TEXT,
-                                                                  guildId: ef.id,
-                                                              });
-                                                      }),
-                                              }),
-                                              (0, l.jsx)(I.Dr, {
-                                                  id: "create-category",
-                                                  label: M.intl.string(M.t["ISN+NM"]),
-                                                  icon: D.FolderPlusIcon,
-                                                  leadingAccessory: { type: "icon", icon: D.FolderPlusIcon },
-                                                  action: () =>
-                                                      (0, u.mM)(async () => {
-                                                          let { default: e } = await Promise.all([
-                                                              n.e(377476),
-                                                              n.e(597622),
-                                                              n.e(746309),
-                                                              n.e(521332),
-                                                              n.e(844780),
-                                                              n.e(470068),
-                                                              n.e(203589),
-                                                              n.e(692513),
-                                                              n.e(460773),
-                                                              n.e(208018),
-                                                              n.e(589916),
-                                                              n.e(298107),
-                                                              n.e(526778),
-                                                              n.e(819193),
-                                                              n.e(507775),
-                                                              n.e(637038),
-                                                              n.e(524521),
-                                                              n.e(358608),
-                                                              n.e(640317),
-                                                          ]).then(n.bind(n, 410380));
-                                                          return (i) =>
-                                                              (0, l.jsx)(e, {
-                                                                  ...i,
-                                                                  channelType: eh.rbe.GUILD_CATEGORY,
-                                                                  guildId: ef.id,
-                                                              });
-                                                      }),
-                                              }),
-                                          ],
-                                      })
-                                    : null,
-                                e_,
-                                eX,
-                                eW,
-                                ew,
-                                eY,
-                            ],
-                        }),
-                        (0, l.jsxs)(I.rX, {
-                            children: [
-                                eF,
-                                (0, l.jsx)(I.Dr, {
-                                    id: "notifications",
-                                    label: M.intl.string(M.t.h850Ss),
-                                    icon: f.BellIcon,
-                                    leadingAccessory: { type: "icon", icon: f.BellIcon },
-                                    action: () =>
-                                        (0, u.mM)(async () => {
-                                            let { default: e } = await Promise.all([
-                                                n.e(635958),
-                                                n.e(207998),
-                                                n.e(534266),
-                                                n.e(308555),
-                                                n.e(676156),
-                                                n.e(848625),
-                                                n.e(66580),
-                                                n.e(694529),
-                                                n.e(956814),
-                                                n.e(652748),
-                                            ]).then(n.bind(n, 131527));
-                                            return (i) => (0, l.jsx)(e, { ...i, guildId: ef.id });
-                                        }),
-                                }),
-                                (0, l.jsx)(I.Dr, {
-                                    id: "privacy",
-                                    label: M.intl.string(M.t.BayiAo),
-                                    icon: p.ShieldIcon,
-                                    leadingAccessory: { type: "icon", icon: p.ShieldIcon },
-                                    action: () =>
-                                        (0, u.mM)(async () => {
-                                            let { default: e } = await Promise.all([
-                                                n.e(684986),
-                                                n.e(759174),
-                                                n.e(705871),
-                                                n.e(340346),
-                                                n.e(523638),
-                                                n.e(943534),
-                                                n.e(767699),
-                                                n.e(855979),
-                                            ]).then(n.bind(n, 632038));
-                                            return (i) => (0, l.jsx)(e, { ...i, guild: ef });
-                                        }),
-                                }),
-                            ],
-                        }),
-                        (0, l.jsxs)(I.rX, {
-                            children: [
-                                ek,
-                                (0, l.jsx)(I.sL, {
-                                    id: "hide-muted-channels",
-                                    label: M.intl.string(M.t.UwOLJO),
-                                    leadingAccessory: { type: "icon", icon: j.EyeSlashIcon },
-                                    checked: eE,
-                                    action: () => m.A.toggleCollapseGuild(ef.id),
-                                }),
-                            ],
-                        }),
-                        (0, l.jsxs)(I.rX, {
-                            children: [
-                                eR,
-                                eC && ef.features.has(eh.GuildFeatures.COMMUNITY)
-                                    ? (0, l.jsx)(I.Dr, {
-                                          id: "report-raid",
-                                          label: M.intl.string(M.t.cswId3),
-                                          icon: p.ShieldIcon,
-                                          leadingAccessory: { type: "icon", icon: p.ShieldIcon },
-                                          color: "danger",
-                                          action: () => (0, Z.M)(ef.id),
-                                      })
-                                    : null,
-                                eJ,
-                                eU
-                                    ? null
-                                    : (0, l.jsx)(I.Dr, {
-                                          id: "leave",
-                                          label: M.intl.string(M.t.J2TBi3),
-                                          icon: y.DoorExitIcon,
-                                          leadingAccessory: { type: "icon", icon: y.DoorExitIcon },
-                                          color: "danger",
-                                          action: e$,
-                                      }),
-                            ],
-                        }),
-                        (0, l.jsx)(I.rX, { children: eq }),
-                    ],
-                });
+              });
 });

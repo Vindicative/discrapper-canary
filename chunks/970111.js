@@ -1,4 +1,4 @@
-t.exports = {
+a.exports = {
     Jh: "listeningAlong_Zar2Rk",
     Hg: "party_Zar2Rk",
     ju: "overflow_Zar2Rk",

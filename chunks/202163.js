@@ -1,39 +1,39 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    r = n(855986),
     a = n(587895),
-    r = n(429913),
-    s = n(403362),
+    s = n(429913),
+    l = n(403362),
     o = n(311043),
-    u = n(454908);
+    d = n(454908);
 n.d(
     t,
     {},
     {
         Ay: function (e) {
-            let t = (0, r.h)(e),
+            let t = (0, s.h)(e),
                 n = null != e && null == t,
-                l = t?.getCanonicalGameId() ?? null,
-                { data: i, isLoading: a } = (0, u.I)(l);
-            return { gameId: l, gameRecord: i ?? null, isLoading: n || a };
+                i = t?.getCanonicalGameId() ?? null,
+                { data: r, isLoading: a } = (0, d.I)(i);
+            return { gameId: i, gameRecord: r ?? null, isLoading: n || a };
         },
         iE: function (e) {
-            let t = (0, r.A)(e),
-                n = (0, i.yK)([a.A], () => e.map((e) => !a.A.isHydrated(e) && !a.A.didFetchingApplicationFail(e)), [e]),
-                c = l.useMemo(() => t.map((e) => e?.getCanonicalGameId() ?? null), [t]),
-                d = l.useMemo(() => c.filter(s.Vq), [c]);
-            (0, u.x)(d);
-            let m = (0, i.yK)([o.A], () => c.map((e) => o.A.getGame(e) ?? null), [c]),
-                A = (0, i.yK)(
+            let t = (0, s.A)(e),
+                n = (0, r.yK)([a.A], () => e.map((e) => !a.A.isHydrated(e) && !a.A.didFetchingApplicationFail(e)), [e]),
+                u = i.useMemo(() => t.map((e) => e?.getCanonicalGameId() ?? null), [t]),
+                c = i.useMemo(() => u.filter(l.Vq), [u]);
+            (0, d.x)(c);
+            let _ = (0, r.yK)([o.A], () => u.map((e) => o.A.getGame(e) ?? null), [u]),
+                E = (0, r.yK)(
                     [o.A],
                     () =>
-                        c.map(
+                        u.map(
                             (e) => null != e && null == o.A.getGame(e) && !o.A.hasNoData(e) && !o.A.didFetchingFail(e),
                         ),
-                    [c],
+                    [u],
                 );
-            return l.useMemo(
-                () => c.map((e, t) => ({ gameId: e, gameRecord: m[t], isLoading: n[t] || A[t] })),
-                [c, m, n, A],
+            return i.useMemo(
+                () => u.map((e, t) => ({ gameId: e, gameRecord: _[t], isLoading: n[t] || E[t] })),
+                [u, _, n, E],
             );
         },
     },

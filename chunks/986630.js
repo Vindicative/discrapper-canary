@@ -5,7 +5,7 @@ var i = n(575593),
     l = n(931772),
     o = n(758836),
     d = n(652215);
-class c extends l.A {
+class u extends l.A {
     prices;
     type;
     premiumType;
@@ -54,12 +54,12 @@ class c extends l.A {
             bundled_products: d,
             preview_assets: _,
             variants: E,
-            badge_override: A,
-            hide_badge: f,
+            badge_override: f,
+            hide_badge: A,
             is_first_party: h,
             ...I
         } = e;
-        return new c({
+        return new u({
             ...super.fromServer(I),
             type: t,
             premiumType: 0 === n ? null : n,
@@ -81,11 +81,11 @@ class c extends l.A {
                           bgAnimated: _.bg_animated,
                       }
                     : void 0,
-            variants: E?.map(u.fromServer),
+            variants: E?.map(c.fromServer),
             googleSkuIds: I.google_sku_ids,
             eligibleOffers: I.eligible_offers,
-            badgeOverride: A,
-            hideBadge: f,
+            badgeOverride: f,
+            hideBadge: A,
             isFirstParty: h,
         });
     }
@@ -98,9 +98,9 @@ class c extends l.A {
         if (null == l) return;
         let _ = null != n && e.skus.length > 1,
             E = e.skus.length > 1 && !_ ? i.R.VARIANTS_GROUP : l.type,
-            { items: A, item: f } = (0, s.T7)(r) ?? {},
+            { items: f, item: A } = (0, s.T7)(r) ?? {},
             [h] = r.selectedOptions;
-        return new c({
+        return new u({
             storeListingId: r.id,
             skuId: r.id,
             name: e.name,
@@ -110,7 +110,7 @@ class c extends l.A {
             baseVariantName: _ ? e.name : void 0,
             variantLabel: _ ? (h?.optionValue ?? "") : void 0,
             premiumType: 0 === l.premiumType ? null : l.premiumType,
-            items: A ?? [f].filter((e) => null != e),
+            items: f ?? [A].filter((e) => null != e),
             categorySkuId: e.primaryCollectionId ?? l.categorySkuId ?? "",
             categoryWillUnpublishAt: e.primaryCollectionWillUnpublishAt,
             isCategoryReward: o.MS.some((e) => {
@@ -129,7 +129,7 @@ class c extends l.A {
                               if (null == n) return null;
                               let { items: i, item: a } = (0, s.T7)(t) ?? {},
                                   [l] = t.selectedOptions;
-                              return new u({
+                              return new c({
                                   baseVariantName: e.name,
                                   baseVariantSkuId: r.id,
                                   variantLabel: l?.optionValue ?? "",
@@ -137,7 +137,7 @@ class c extends l.A {
                                   storeListingId: t.id,
                                   skuId: t.id,
                                   name: t.name,
-                                  summary: t.summary,
+                                  summary: e.summary?.trim(),
                                   styles: void 0,
                                   type: n.type,
                                   premiumType: 0 === n.premiumType ? null : n.premiumType,
@@ -183,7 +183,7 @@ class c extends l.A {
         });
     }
 }
-class u extends c {
+class c extends u {
     baseVariantName;
     baseVariantSkuId;
     variantLabel;
@@ -197,7 +197,7 @@ class u extends c {
     }
     static fromServer(e) {
         let { base_variant_name: t, base_variant_sku_id: n, variant_label: i, variant_value: r, ...a } = e;
-        return new u({
+        return new c({
             ...super.fromServer(a),
             baseVariantName: t,
             baseVariantSkuId: n,
@@ -206,4 +206,4 @@ class u extends c {
         });
     }
 }
-n.d(t, {}, { A: c, x: u });
+n.d(t, {}, { A: u, x: c });

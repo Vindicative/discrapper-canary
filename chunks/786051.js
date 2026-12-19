@@ -6,7 +6,7 @@ var l = n(477900),
     o = n(534514),
     c = n(834730),
     d = n(123292),
-    u = n(821609),
+    u = n(43990),
     h = n(576470),
     m = n(799704),
     g = n(473745);
@@ -26,26 +26,26 @@ n.d(
                     imageSrc: x,
                     animationSrc: I,
                     secondaryButtonText: S,
-                    onSecondaryButtonClick: y,
-                    children: b,
+                    onSecondaryButtonClick: b,
+                    children: y,
                     useReducedMotion: _ = !1,
-                    buttonVariant: j,
+                    buttonVariant: T,
                 } = e,
-                v = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
-            if (s.Fr && v) return null;
-            if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(b) });
-            let T = null;
+                j = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
+            if (s.Fr && j) return null;
+            if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(y) });
+            let N = null;
             return (
                 null != x
-                    ? (T = (0, l.jsx)("img", { alt: "", src: x, className: g.Sl }))
-                    : null != I && (T = (0, l.jsx)(r.a, { importData: I, shouldAnimate: !_, className: g.lY })),
+                    ? (N = (0, l.jsx)("img", { alt: "", src: x, className: g.Sl }))
+                    : null != I && (N = (0, l.jsx)(r.a, { importData: I, shouldAnimate: !_, className: g.lY })),
                 (0, l.jsxs)("div", {
                     className: g.iE,
                     children: [
                         (0, l.jsxs)("div", {
                             className: g.Qs,
                             children: [
-                                T,
+                                N,
                                 (0, l.jsxs)("div", {
                                     className: g.Qq,
                                     children: [
@@ -73,7 +73,7 @@ n.d(
                                         children: (0, l.jsx)(d.Q, {
                                             textVariant: "body-sm/semibold",
                                             text: S,
-                                            onClick: y,
+                                            onClick: b,
                                         }),
                                     }),
                                 null != A &&
@@ -82,7 +82,7 @@ n.d(
                                         children: (0, l.jsx)(u.$, {
                                             text: A,
                                             size: "sm",
-                                            variant: j ?? "secondary",
+                                            variant: T ?? "secondary",
                                             onClick: E,
                                             loading: C,
                                             icon: f,

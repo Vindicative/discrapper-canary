@@ -6,29 +6,29 @@ var i = n(620632),
     l = n(46653),
     o = n(894768),
     d = n(927813),
-    c = n(856383),
-    u = n(855986);
+    u = n(856383),
+    c = n(855986);
 let _ = d.A.Millis.HOUR,
     E = { lastReportedAtMs: null },
-    A = E;
-class f extends u.Ay.PersistedStore {
+    f = E;
+class A extends c.Ay.PersistedStore {
     static displayName = "FriendOnlineTimerStore";
     static persistKey = "FriendOnlineTimerStore";
     initialize() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : E;
-        A = e ?? E;
+        f = e ?? E;
     }
     isCooldownElapsed() {
-        return null == A.lastReportedAtMs || Date.now() - A.lastReportedAtMs >= _;
+        return null == f.lastReportedAtMs || Date.now() - f.lastReportedAtMs >= _;
     }
     getState() {
-        return A;
+        return f;
     }
 }
-let h = new f(r.h, {
+let h = new A(r.h, {
     FRIEND_ONLINE_TIMER_REPORTED: function (e) {
         let { timestampMs: t } = e;
-        return ((A.lastReportedAtMs = t), !0);
+        return ((f.lastReportedAtMs = t), !0);
     },
 });
 var I = n(652215),
@@ -67,7 +67,7 @@ class T extends a.A {
                                 await i.Bo.post({ url: I.Rsh.USER_MEANINGFULLY_ONLINE, rejectWithError: !0 });
                             } catch (e) {
                                 if (!(e instanceof i.oh) || 429 !== e.status)
-                                    return void c.A.captureException(e, { tags: { app_context: "session_timer" } });
+                                    return void u.A.captureException(e, { tags: { app_context: "session_timer" } });
                             }
                             r.h.dispatch({ type: "FRIEND_ONLINE_TIMER_REPORTED", timestampMs: Date.now() });
                         })());

@@ -6,12 +6,12 @@ var i = n(247775),
     l = n(129230),
     o = n(274303),
     d = n(652215);
-let c = new s.A("MultiAccountSwitchStore"),
-    u = null,
+let u = new s.A("MultiAccountSwitchStore"),
+    c = null,
     _ = null,
     E = null,
-    A = null,
-    f = !1,
+    f = null,
+    A = !1,
     h = !1,
     I = !1,
     p = null;
@@ -26,11 +26,11 @@ function m(e) {
             return t;
         }),
         has_ever_connected: h,
-        switch_origin: A,
+        switch_origin: f,
     };
 }
 function g() {
-    return f && !1;
+    return A && !1;
 }
 class T extends r.Ay.Store {
     static displayName = "MultiAccountSwitchStore";
@@ -38,7 +38,7 @@ class T extends r.Ay.Store {
         this.waitFor(o.A);
     }
     getIsSwitchingAccount() {
-        return f;
+        return A;
     }
     getSwitchResult() {
         return p;
@@ -49,7 +49,7 @@ class T extends r.Ay.Store {
 }
 let S = new T(a.h, {
     MULTI_ACCOUNT_SWITCH_START: function (e) {
-        ((E = e.targetUserId), (A = e.location));
+        ((E = e.targetUserId), (f = e.location));
     },
     MULTI_ACCOUNT_SWITCH_TIMEOUT: function () {
         return (
@@ -61,27 +61,27 @@ let S = new T(a.h, {
                     return t;
                 }),
                 has_ever_connected: h,
-                switch_origin: A,
+                switch_origin: f,
             }),
             !1
         );
     },
     LOGOUT: function (e) {
-        ((f = !!e.isSwitchingAccount),
+        ((A = !!e.isSwitchingAccount),
             e.isSwitchingAccount
-                ? ((_ = u),
+                ? ((_ = c),
                   (I = !!e.goHomeAfterSwitching),
-                  c.log("logout from account switch", {
-                      current_user_id: u,
+                  u.log("logout from account switch", {
+                      current_user_id: c,
                       expected_user_id: E,
                       fast_connect_user_id: null,
-                      switch_origin: A,
+                      switch_origin: f,
                   }))
-                : ((I = !1), i.removeToken(u)));
+                : ((I = !1), i.removeToken(c)));
     },
     CONNECTION_OPEN: function (e) {
         let { user: t } = e;
-        if (f) {
+        if (A) {
             !(function (e) {
                 if (!g()) return;
                 let t = i.getToken(e),
@@ -96,7 +96,7 @@ let S = new T(a.h, {
                     is_token_mismatch: a,
                     is_user_mismatch: r,
                 };
-                (c.log("Token mismatch on account switch connection open", s),
+                (u.log("Token mismatch on account switch connection open", s),
                     l.default.track(d.HAw.MULTI_ACCOUNT_SWITCH_READY_MISMATCH, s));
             })(t.id);
             let e = _ !== t.id;
@@ -104,12 +104,12 @@ let S = new T(a.h, {
                 let e;
                 ((e = m(t.id)),
                     l.default.track(d.HAw.MULTI_ACCOUNT_SWITCH_SUCCESS, e),
-                    g() && c.log("Account switch success", e));
+                    g() && u.log("Account switch success", e));
             } else {
                 let e;
                 ((e = m(t.id)),
                     l.default.track(d.HAw.MULTI_ACCOUNT_SWITCH_FAILURE, e),
-                    g() && c.log("Account switch failure", e));
+                    g() && u.log("Account switch failure", e));
             }
             p = { success: e, navigateHome: I };
         } else p = null;
@@ -128,7 +128,7 @@ let S = new T(a.h, {
                 let r = i.getToken(e) === t,
                     a = n.length >= 2,
                     s = { ...m(e), colliding_user_ids: n, is_already_corrupted: r || a };
-                (c.log("setToken about to introduce per-user token collision", s),
+                (u.log("setToken about to introduce per-user token collision", s),
                     l.default.track(d.HAw.MULTI_ACCOUNT_SWITCH_TOKEN_COLLISION_WRITE, s));
             })(t.id, n),
             i.setToken(n, t.id)),
@@ -145,21 +145,21 @@ let S = new T(a.h, {
                     t.forEach((t) => {
                         if (t.length < 2) return;
                         let n = { ...m(e), colliding_user_ids: t };
-                        (c.log("Per-user token collision detected", n),
+                        (u.log("Per-user token collision detected", n),
                             l.default.track(d.HAw.MULTI_ACCOUNT_SWITCH_TOKEN_COLLISION, n));
                     }));
             })(t.id),
             (_ = null),
             (E = null),
-            (A = null),
-            (f = !1),
+            (f = null),
+            (A = !1),
             (I = !1),
             (h = !0),
-            (u = t.id));
+            (c = t.id));
     },
     CONNECTION_CLOSED: function (e) {
-        if (40004 !== e.code || !f) return !1;
-        ((_ = null), (E = null), (A = null), (I = !1));
+        if (40004 !== e.code || !A) return !1;
+        ((_ = null), (E = null), (f = null), (I = !1));
     },
 });
 n.d(t, {}, { A: S });

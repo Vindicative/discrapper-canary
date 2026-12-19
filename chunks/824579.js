@@ -1,13 +1,13 @@
-let l = { resolve: (e) => {} },
+let i = { resolve: (e) => {} },
     r = new Promise((e, t) => {
-        l.resolve = e;
+        i.resolve = e;
     });
 n.d(
     t,
     {},
     {
         K: function () {
-            l.resolve(null);
+            i.resolve(null);
         },
         t: function (e) {
             r.then(() => {

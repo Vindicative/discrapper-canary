@@ -1,10 +1,11 @@
-var a = t(277057),
-    c = t.n(a),
-    l = t(537812),
-    n = t(882035),
-    s = t(121894),
-    o = t(698279);
-let v = Object.freeze({
+var s = l(240810),
+    n = l.n(s),
+    i = l(537812),
+    r = l(882035),
+    o = l(121894),
+    a = l(607180),
+    c = l(698279);
+let u = Object.freeze({
         activeView: null,
         lastActiveView: null,
         activeViewType: null,
@@ -14,80 +15,83 @@ let v = Object.freeze({
         isSearchSuggestion: !1,
         pickerId: (function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "uid_";
-            return c()(e);
+            return n()(e);
         })(),
         isNitroLockedSectionVisible: !1,
         areOnlyNitroLockedSectionsVisible: !1,
     }),
-    d = (0, n.h)()(
-        (0, l.Zr)((e, i) => v, {
+    h = (0, r.h)()(
+        (0, i.Zr)((e, t) => u, {
             name: "expression-picker-last-active-view",
             partialize: (e) => ({ lastActiveView: e.lastActiveView }),
         }),
     );
-function w(e, i, t, a) {
-    (0, s.r)(() =>
-        d.setState({
+function d(e, t, l, s) {
+    (0, o.r)(() =>
+        h.setState({
             activeView: e,
-            activeViewType: i,
-            activeChannelId: t,
-            showEmojiPacks: a?.showEmojiPacks ?? !1,
-            showSelectedEmojiPackId: a?.showSelectedEmojiPackId,
-            lastActiveView: d.getState().activeView,
+            activeViewType: t,
+            activeChannelId: l,
+            showEmojiPacks: s?.showEmojiPacks ?? !1,
+            showSelectedEmojiPackId: s?.showSelectedEmojiPackId,
+            lastActiveView: h.getState().activeView,
         }),
     );
 }
-function r(e, i) {
-    let t = d.getState();
-    (void 0 !== e && e !== t.activeViewType) ||
-        (void 0 !== i && i !== t.activeChannelId) ||
-        (null !== t.activeView &&
-            (0, s.r)(() =>
-                d.setState({
+function m(e, t, l) {
+    let s = h.getState();
+    (void 0 !== e && e !== s.activeViewType) ||
+        (void 0 !== t && t !== s.activeChannelId) ||
+        (null !== s.activeView &&
+            (null != l && (0, a.zl)(l),
+            (0, o.r)(() =>
+                h.setState({
                     activeView: null,
                     activeViewType: null,
                     activeChannelId: null,
                     showEmojiPacks: !1,
                     showSelectedEmojiPackId: void 0,
-                    lastActiveView: t.activeView,
+                    lastActiveView: s.activeView,
                 }),
-            ));
+            )));
 }
-t.d(
-    i,
+l.d(
+    t,
     {},
     {
-        RQ: d,
+        RQ: h,
         Ri: function (e) {
-            let i = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            (0, s.r)(() => d.setState({ searchQuery: e, isSearchSuggestion: i }));
+            let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
+            (0, o.r)(() => h.setState({ searchQuery: e, isSearchSuggestion: t }));
         },
         U: function (e) {
-            (0, s.r)(() =>
-                d.setState({
+            (0, o.r)(() =>
+                h.setState({
                     activeView: e,
-                    lastActiveView: d.getState().activeView,
+                    lastActiveView: h.getState().activeView,
                     showEmojiPacks: !1,
                     showSelectedEmojiPackId: void 0,
                 }),
             );
         },
-        bf: w,
-        ed: function (e, i) {
-            let t = d.getState();
-            null == t.activeView
-                ? w(t.lastActiveView ?? o.kx.EMOJI, e, i)
-                : t.activeViewType !== e || t.activeChannelId !== i
-                  ? w(t.activeView, e, i)
-                  : r();
+        bf: d,
+        ed: function (e, t) {
+            let l = h.getState();
+            null == l.activeView
+                ? d(l.lastActiveView ?? c.kx.EMOJI, e, t)
+                : l.activeViewType !== e || l.activeChannelId !== t
+                  ? d(l.activeView, e, t)
+                  : m();
         },
         ke: function (e) {
-            (0, s.r)(() => d.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
+            (0, o.r)(() => h.setState({ showEmojiPacks: e, showSelectedEmojiPackId: void 0 }));
         },
-        r$: function (e, i, t) {
-            let a = d.getState();
-            a.activeView === e && a.activeViewType === i && a.activeChannelId === t ? r() : w(e, i, t);
+        r$: function (e, t, l) {
+            let s = h.getState();
+            s.activeView === e && s.activeViewType === t && s.activeChannelId === l
+                ? m(void 0, void 0, "toggle")
+                : d(e, t, l);
         },
-        v8: r,
+        v8: m,
     },
 );

@@ -5,28 +5,28 @@ var r = n(855986),
     s = n(77729),
     l = n(723702),
     o = n(659096),
-    d = n(792996);
-let c = {},
-    u = (0, l.uF)()
+    d = n(146587);
+let u = {},
+    c = (0, l.uF)()
         ? `${s.A.process.env.LOCALAPPDATA}\\DiscordGames`
         : (0, l.cX)()
           ? "/Applications/DiscordGames"
           : "/tmp";
 function _(e, t) {
-    c = { ...c, [e]: { ...(c[e] ?? {}), ...t } };
+    u = { ...u, [e]: { ...(u[e] ?? {}), ...t } };
 }
 function E(e) {
     let { applicationId: t, branchId: n, installationPath: r } = e;
     (null == i.installations[t] && (i.installations[t] = {}),
         (i.installations[t][n] = { installationPath: r }),
-        i.installationPaths.has(r) || f({ path: r, metadata: {} }));
+        i.installationPaths.has(r) || A({ path: r, metadata: {} }));
 }
-function A(e) {
+function f(e) {
     let { applicationId: t, branchId: n } = e;
     if (null == i.installations[t]) return !1;
     (delete i.installations[t][n], 0 === Object.keys(i.installations[t]).length && delete i.installations[t]);
 }
-function f(e) {
+function A(e) {
     if (i.installationPaths.has(e.path)) return !1;
     _(e.path, e.metadata);
     let t = new Set(i.installationPaths);
@@ -38,7 +38,7 @@ class h extends r.Ay.PersistedStore {
     initialize(e) {
         let t = { ...e };
         (null == t.installations && (t.installations = {}),
-            null == t.defaultInstallationPath && (t.defaultInstallationPath = u),
+            null == t.defaultInstallationPath && (t.defaultInstallationPath = c),
             null == t.installationPaths
                 ? (t.installationPaths = new Set([t.defaultInstallationPath]))
                 : (t.installationPaths = new Set(Array.from(t.installationPaths))),
@@ -55,7 +55,7 @@ class h extends r.Ay.PersistedStore {
         return Array.from(i.installationPaths).map((e) => ({ path: e, label: i.pathLabels[e] }));
     }
     get installationPathsMetadata() {
-        return c;
+        return u;
     }
     hasGamesInstalledInPath(e) {
         let { installations: t } = i;
@@ -71,7 +71,7 @@ class h extends r.Ay.PersistedStore {
             : i.installations[e][t].installationPath;
     }
     getLabelFromPath(e) {
-        return e === u
+        return e === c
             ? d.intl.string(d.t.VdDrjm)
             : (s.A.fileManager.basename(e) ??
                   e
@@ -83,13 +83,13 @@ class h extends r.Ay.PersistedStore {
 }
 let I = new h(a.h, {
     DISPATCH_APPLICATION_INSTALL: E,
-    DISPATCH_APPLICATION_UNINSTALL: A,
+    DISPATCH_APPLICATION_UNINSTALL: f,
     DISPATCH_APPLICATION_CANCEL: function (e) {
         let { applicationId: t, branchId: n } = e,
             i = o.A.getState(t, n);
-        null != i && null == i.buildId && null == i.manifestIds && A({ applicationId: t, branchId: n });
+        null != i && null == i.buildId && null == i.manifestIds && f({ applicationId: t, branchId: n });
     },
-    INSTALLATION_LOCATION_ADD: f,
+    INSTALLATION_LOCATION_ADD: A,
     INSTALLATION_LOCATION_REMOVE: function (e) {
         var t;
         let { path: n } = e;
@@ -97,8 +97,8 @@ let I = new h(a.h, {
         let r = new Set(i.installationPaths);
         (r.delete(n),
             (i.installationPaths = r),
-            (c = { ...c }),
-            delete c[n],
+            (u = { ...u }),
+            delete u[n],
             (t = n),
             null == i.pathLabels[t] || ((i.pathLabels = { ...i.pathLabels }), delete i.pathLabels[t]));
     },

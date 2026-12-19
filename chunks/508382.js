@@ -6,125 +6,159 @@ var i = n(477900),
     l = n(149110),
     o = n(503698),
     d = n.n(o),
-    c = n(337836),
-    u = n(391878);
-let _ = "data-popover-layer",
-    E = r.createContext(null);
-function A(e) {
+    u = n(38021),
+    c = n(821609),
+    _ = n(337836),
+    E = n(633861),
+    f = n(391878);
+let A = "data-popover-layer",
+    h = r.createContext(null);
+function I(e) {
+    let { portal: t, ownerDocument: n, children: r } = e;
+    return t ? (0, i.jsx)(_.sM, { ownerDocument: n, children: r }) : r;
+}
+function p(e) {
     let t,
+        n,
         {
-            focus: n = "none",
-            returnFocusElement: o,
-            dismissOnEscapeKey: A = !0,
-            ownerDocument: f = document,
-            open: h,
-            onOpenChange: I,
-            id: p,
-            className: m,
-            reference: g,
-            overrideTargetRect: T,
-            placement: S = "bottom",
-            spacing: N = 8,
-            alignmentSpacing: C,
-            autoFlip: O = !0,
-            crossAccessFlip: R = !0,
-            autoShift: L = !0,
-            strategy: y = "fixed",
-            portal: D = !0,
-            blockPointerEvents: b = !1,
-            children: v,
-            renderLayer: P,
-            viewportPadding: M = 8,
-            shiftPadding: U,
-            maxHeight: w,
-            trigger: G = "click",
-            hoverDelay: x = 100,
-            autoUpdate: k = !1,
+            focus: o = "none",
+            returnFocusElement: _,
+            dismissOnEscapeKey: p = !0,
+            ownerDocument: m = document,
+            open: g,
+            onOpenChange: T,
+            id: S,
+            className: N,
+            reference: C,
+            overrideTargetRect: O,
+            placement: R = "bottom",
+            spacing: y = 8,
+            alignmentSpacing: L,
+            autoFlip: b = !0,
+            crossAccessFlip: D = !0,
+            autoShift: v = !0,
+            strategy: P = "fixed",
+            portal: M = !0,
+            blockPointerEvents: U = !1,
+            children: w,
+            renderLayer: G,
+            viewportPadding: x = 8,
+            shiftPadding: k,
+            maxHeight: F,
+            trigger: B = "click",
+            hoverDelay: V = 100,
+            autoUpdate: H = !1,
+            positionKey: j,
         } = e,
-        F = r.useRef(o ?? null);
+        W = r.useRef(_ ?? null);
     r.useLayoutEffect(() => {
-        F.current = o ?? null;
-    }, [o]);
-    let B = r.useMemo(() => {
-            let e = [(0, a.cY)({ mainAxis: N, alignmentAxis: C })];
+        W.current = _ ?? null;
+    }, [_]);
+    let Y = r.useMemo(() => {
+            let e = [(0, a.cY)({ mainAxis: y, alignmentAxis: L })];
             return (
-                O && e.push((0, a.UU)({ crossAxis: R, padding: M, boundary: f.body })),
-                L && e.push((0, a.BN)({ padding: U ?? M, limiter: (0, a.ER)(), boundary: f.body })),
+                b && e.push((0, a.UU)({ crossAxis: D, padding: x, boundary: m.body })),
+                v && e.push((0, a.BN)({ padding: k ?? x, limiter: (0, a.ER)(), boundary: m.body })),
                 e.push((0, a.jD)({ strategy: "referenceHidden" })),
-                null != w &&
+                null != F &&
                     e.push(
                         (0, a.Ej)({
-                            padding: M,
-                            boundary: f.body,
+                            padding: x,
+                            boundary: m.body,
                             apply(e) {
                                 let { availableHeight: t, elements: n } = e,
-                                    i = Math.min(w, t);
+                                    i = Math.min(F, t);
                                 n.floating.style.setProperty("--custom-floating-layer-max-height", `${i}px`);
                             },
                         }),
                     ),
                 e
             );
-        }, [N, C, O, L, M, U, R, f, w]),
-        V = (0, s.fI)(),
+        }, [y, L, b, v, x, k, D, m, F]),
+        K = (0, s.fI)(),
         {
-            refs: H,
-            floatingStyles: j,
-            placement: W,
-            middlewareData: Y,
-            update: K,
-            context: $,
+            refs: $,
+            floatingStyles: z,
+            placement: X,
+            middlewareData: q,
+            update: Q,
+            context: J,
         } = (0, s.we)({
-            nodeId: V,
-            placement: S,
-            open: h,
-            onOpenChange: I,
-            strategy: y,
-            middleware: B,
-            whileElementsMounted: k
+            nodeId: K,
+            placement: R,
+            open: g,
+            onOpenChange: T,
+            strategy: P,
+            middleware: Y,
+            whileElementsMounted: H
                 ? (e, t, n) =>
                       (0, l.ll)(e, t, n, {
-                          ancestorScroll: null == T,
-                          ancestorResize: null == T,
-                          layoutShift: null == T,
+                          ancestorScroll: null == O,
+                          ancestorResize: null == O,
+                          layoutShift: null == O,
                       })
                 : void 0,
         });
-    r.useLayoutEffect(() => {
-        null != T ? H.setPositionReference({ getBoundingClientRect: () => T }) : null != g && H.setReference(g);
-    }, [H, T, g]);
-    let X = (0, s.s9)($, { escapeKey: A }),
-        z = (0, s.Mk)($, { restMs: x, delay: { open: x, close: 0 }, enabled: "hover" === G, handleClose: (0, s.iB)() }),
-        { getReferenceProps: q, getFloatingProps: Q } = (0, s.bv)([X, z]),
-        J = Y.hide?.referenceHidden ? "hidden" : "visible",
-        Z = D ? c.sM : r.Fragment,
-        ee = r.useMemo(() => ({ focus: n }), [n]);
+    (r.useLayoutEffect(() => {
+        g && null != j && Q();
+    }, [g, j, Q]),
+        r.useLayoutEffect(() => {
+            null != O ? $.setPositionReference({ getBoundingClientRect: () => O }) : null != C && $.setReference(C);
+        }, [$, O, C]));
+    let Z = (0, s.s9)(J, { escapeKey: p }),
+        ee = (0, s.Mk)(J, {
+            restMs: V,
+            delay: { open: V, close: 0 },
+            enabled: "hover" === B,
+            handleClose: (0, s.iB)(),
+        }),
+        { getReferenceProps: et, getFloatingProps: en } = (0, s.bv)([Z, ee]),
+        ei = q.hide?.referenceHidden ? "hidden" : "visible",
+        er = (0, u.wR)(),
+        ea = er !== u.PQ,
+        es = r.useContext(E.N),
+        el = r.useMemo(() => ({ focus: o }), [o]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            v({ ref: H.setReference, props: q() }),
+            w({ ref: $.setReference, props: et() }),
             (0, i.jsx)(s.$c, {
-                id: V,
+                id: K,
                 children:
-                    h &&
-                    (0, i.jsxs)(Z, {
-                        ownerDocument: f,
+                    g &&
+                    (0, i.jsxs)(I, {
+                        portal: M,
+                        ownerDocument: m,
                         children: [
-                            b ? (0, i.jsx)(s.zR, { lockScroll: !0 }) : null,
-                            ((t = (0, i.jsx)("div", {
-                                id: p,
-                                className: d()(m, u.q),
-                                [_]: !0,
-                                style: { ...j, visibility: J },
-                                ref: H.setFloating,
-                                ...Q(),
-                                children: (0, i.jsx)(E.Provider, {
-                                    value: ee,
-                                    children: P({ placement: W, update: K, hidden: "hidden" === J, shift: Y.shift }),
-                                }),
-                            })),
-                            "none" === n
-                                ? t
-                                : (0, i.jsx)(s.s3, { context: $, modal: "modal" === n, returnFocus: F, children: t })),
+                            U ? (0, i.jsx)(s.zR, { lockScroll: !0 }) : null,
+                            ((t = (e) =>
+                                (0, i.jsx)("div", {
+                                    id: S,
+                                    className: d()(N, e, f.q),
+                                    [A]: !0,
+                                    style: { ...z, visibility: ei },
+                                    ref: $.setFloating,
+                                    ...en(),
+                                    children: (0, i.jsx)(h.Provider, {
+                                        value: el,
+                                        children: G({
+                                            placement: X,
+                                            update: Q,
+                                            hidden: "hidden" === ei,
+                                            shift: q.shift,
+                                        }),
+                                    }),
+                                })),
+                            (n = ea
+                                ? (0, i.jsx)(c.N, {
+                                      theme: es ?? void 0,
+                                      disableAdaptiveTheme: er.disableAdaptiveTheme,
+                                      reduceAdaptiveTheme: er.reduceAdaptiveTheme,
+                                      children: t,
+                                  })
+                                : t()),
+                            "none" === o
+                                ? n
+                                : (0, i.jsx)(s.s3, { context: J, modal: "modal" === o, returnFocus: W, children: n })),
                         ],
                     }),
             }),
@@ -147,11 +181,11 @@ n.d(
                     return "top";
             }
         },
-        IP: _,
+        IP: A,
         Ow: function (e) {
             return null == (0, s.R1)()
-                ? (0, i.jsx)(s.P6, { children: (0, i.jsx)(A, { ...e }) })
-                : (0, i.jsx)(A, { ...e });
+                ? (0, i.jsx)(s.P6, { children: (0, i.jsx)(p, { ...e }) })
+                : (0, i.jsx)(p, { ...e });
         },
         Pv: function (e, t) {
             switch (e) {
@@ -171,6 +205,6 @@ n.d(
                     return e;
             }
         },
-        jQ: E,
+        jQ: h,
     },
 );

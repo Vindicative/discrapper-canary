@@ -2,16 +2,16 @@ var i = n(477900),
     s = n(582128),
     l = n(284009),
     r = n.n(l),
-    a = n(224640),
+    a = n(234103),
     c = n(683071),
     o = n(430993),
     d = n(789645),
     u = n(696208),
     h = n(10005),
-    C = n(534654),
+    C = n(200197),
     x = n(208993),
-    k = n(665956),
-    p = n(792996),
+    k = n(687718),
+    p = n(146587),
     f = n(610746);
 n.d(
     t,
@@ -29,7 +29,7 @@ n.d(
                 A = (0, C.A)(),
                 { declineLinkRequest: S, isDeclineLoading: L } = (0, h.A)({ onError: m, onSuccess: y });
             return (
-                r()(A, "FamilyCenterDeclineLinkModal should only be rendered for teens."),
+                r()(!A, "FamilyCenterDeclineLinkModal should only be rendered for teens."),
                 (0, i.jsxs)(a.d, {
                     transitionState: l,
                     onClose: g,

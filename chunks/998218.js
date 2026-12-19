@@ -1,4 +1,4 @@
-(n.d(t, { A: () => L }), n(323874), n(14289), n(35956));
+(n.d(t, { A: () => y }), n(323874), n(14289), n(35956));
 var i = n(477450),
     r = n.n(i),
     a = n(435558),
@@ -6,11 +6,11 @@ var i = n(477450),
     l = n(567243),
     o = n(403362),
     d = n(998218),
-    c = n(652215);
-let u = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
+    u = n(652215);
+let c = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
     _ = /^.*\.discordapp\.net$/,
     E = /^.*\.media\.discordapp\.net$/,
-    A = new Set([
+    f = new Set([
         "media.tenor.com",
         "media.tenor.co",
         "c.tenor.com",
@@ -18,9 +18,9 @@ let u = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
         "media.giphy.com",
         "i.giphy.com",
     ]),
-    f = r().v4().source,
+    A = r().v4().source,
     h = RegExp(
-        `(?:(?:(?:[a-z]+:)?//)|www\\.)(?:[^\\s:@]+(?::[^\\s@]*)?@)?(?:localhost|${f}|(?:[a-z\\u00a1-\\uffff0-9-_]+\\.)+(?:(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#][^\\s"]*)?`,
+        `(?:(?:(?:[a-z]+:)?//)|www\\.)(?:[^\\s:@]+(?::[^\\s@]*)?@)?(?:localhost|${A}|(?:[a-z\\u00a1-\\uffff0-9-_]+\\.)+(?:(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#][^\\s"]*)?`,
         "ig",
     ),
     I = new Set([
@@ -34,7 +34,7 @@ function p(e, t) {
 }
 function m(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    return null != e && (u.test(e) || (t && I.has(e.toLowerCase())));
+    return null != e && (c.test(e) || (t && I.has(e.toLowerCase())));
 }
 function g(e) {
     let t = (0, o.fb)();
@@ -71,7 +71,7 @@ function N(e, t, n) {
 function C(e) {
     if (null == e) return !1;
     let t = d.A.toURLSafe(e);
-    return null != t && A.has(t.hostname);
+    return null != t && f.has(t.hostname);
 }
 function O(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
@@ -84,7 +84,7 @@ function O(e) {
 function R(e) {
     return null != e && T(l.qg(e).protocol);
 }
-let L = {
+let y = {
     URL_REGEX: h,
     makeUrl: function (e, t) {
         let n = (t ?? (0, o.m6)()) ? window.GLOBAL_ENV.INVITE_HOST : location.host;
@@ -112,14 +112,14 @@ let L = {
         let t = e.toLowerCase();
         return (
             t.startsWith("/channels/") ||
-            t.startsWith(c.BVt.APPLICATION_STORE) ||
-            t.startsWith(c.BVt.APPLICATION_LIBRARY) ||
-            t.startsWith(c.BVt.MESSAGE_REQUESTS) ||
-            t.startsWith(c.BVt.FAMILY_CENTER) ||
-            t.startsWith(c.BVt.ACTIVITIES) ||
-            t.startsWith(c.BVt.COLLECTIBLES_SHOP) ||
+            t.startsWith(u.BVt.APPLICATION_STORE) ||
+            t.startsWith(u.BVt.APPLICATION_LIBRARY) ||
+            t.startsWith(u.BVt.MESSAGE_REQUESTS) ||
+            t.startsWith(u.BVt.FAMILY_CENTER) ||
+            t.startsWith(u.BVt.ACTIVITIES) ||
+            t.startsWith(u.BVt.COLLECTIBLES_SHOP) ||
             t.startsWith("/feature/boost") ||
-            t.startsWith(c.BVt.ACTIVITY)
+            t.startsWith(u.BVt.ACTIVITY)
         );
     },
     format: (e) => l.GP(e),

@@ -5,11 +5,11 @@ var i = t(477900),
     r = t(688810),
     o = t(592982),
     c = t(384059),
-    u = t(480890),
+    u = t(258509),
     d = t(246356),
     A = t(693409),
     h = t(806931),
-    m = t(792996);
+    m = t(146587);
 t.d(
     n,
     {},
@@ -17,9 +17,9 @@ t.d(
         A: function (e) {
             let { channel: n, remoteMode: t = !1 } = e,
                 { parentAnalyticsLocation: g } = (0, r.Ay)(),
-                x = l.useRef(null);
+                C = l.useRef(null);
             return (0, i.jsx)(s.Y, {
-                targetElementRef: x,
+                targetElementRef: C,
                 renderPopout: (e) => {
                     let { closePopout: l } = e;
                     return (0, i.jsx)(d.A, {
@@ -39,7 +39,7 @@ t.d(
                     let { onClick: t } = e,
                         { isShown: l } = n;
                     return (0, i.jsx)(A.l, {
-                        ref: x,
+                        ref: C,
                         isTrayButton: !0,
                         onClick: (e) => {
                             ((0, c.XJ)(g, c.OP.MORE), t(e));

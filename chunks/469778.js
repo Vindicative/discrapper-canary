@@ -6,12 +6,12 @@ var i = n(435558),
     l = n(334279),
     o = n(855986),
     d = n(73153),
-    c = n(557009),
-    u = n(189081),
+    u = n(557009),
+    c = n(189081),
     _ = n(674378),
     E = n(67480),
-    A = n(682901);
-let f = {},
+    f = n(682901);
+let A = {},
     h = {},
     I = {},
     p = {},
@@ -22,7 +22,7 @@ let f = {},
     N = new Set(),
     C = {};
 function O(e) {
-    ((f[e.id] = c.A.createFromServer(e)),
+    ((A[e.id] = u.A.createFromServer(e)),
         null == I[e.sku_id] && (I[e.sku_id] = new Set()),
         null == p[e.application_id] && (p[e.application_id] = new Set()),
         null != e.subscription_id &&
@@ -31,22 +31,22 @@ function O(e) {
         I[e.sku_id].add(e.id));
 }
 function R(e) {
-    h[e.id] = c.A.createFromServer(e);
+    h[e.id] = u.A.createFromServer(e);
 }
-function L(e) {
+function y(e) {
     let { entitlements: t } = e;
     for (let e of t) O(e);
 }
-function y(e) {
+function L(e) {
     return O(e.entitlement);
 }
-class D extends o.il {
+class b extends o.il {
     static displayName = "EntitlementStore";
     initialize() {
-        this.syncWith([u.A], () => !0);
+        this.syncWith([c.A], () => !0);
     }
     get(e) {
-        return f[e];
+        return A[e];
     }
     getGiftable() {
         return r().values(h);
@@ -55,14 +55,14 @@ class D extends o.il {
         let t = p[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     getForSku(e) {
         let t = I[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     get fetchingAllEntitlements() {
@@ -90,7 +90,7 @@ class D extends o.il {
         let t = C[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     isEntitledToSku(e, t, n) {
@@ -98,11 +98,11 @@ class D extends o.il {
             r = I[t];
         if (null != r)
             for (let t of r) {
-                let n = f[t];
+                let n = A[t];
                 if (null != n && n.isValid(e, E.A, i)) return !0;
             }
         if (N.has(n)) return !1;
-        let a = null != i ? u.A.getLibraryApplication(n, i) : u.A.getActiveLibraryApplication(n);
+        let a = null != i ? c.A.getLibraryApplication(n, i) : c.A.getActiveLibraryApplication(n);
         return !!(null != a && a.sku.id === t && (0, _.XZ)(a)) || null;
     }
     hasFetchedForApplicationIds(e) {
@@ -114,7 +114,7 @@ class D extends o.il {
             n = [],
             i = new Date();
         return (
-            this.getForApplication(A.tv)?.forEach((r) => {
+            this.getForApplication(f.tv)?.forEach((r) => {
                 let l = null != r.endsAt && r.endsAt < i,
                     o = r.sourceType === a.G.REVERSE_TRIAL && t;
                 r.type !== s.z.FRACTIONAL_REDEMPTION || (l && !e) || o || n.push(r);
@@ -129,14 +129,14 @@ class D extends o.il {
     getUnactivatedFractionalPremiumUnits() {
         let e = [];
         return (
-            this.getForApplication(A.tv)?.forEach((t) => {
+            this.getForApplication(f.tv)?.forEach((t) => {
                 l.I.ACTIVE_FRACTIONAL_PREMIUM_SKUS.has(t.skuId) && !t.consumed && e.push(t);
             }),
             e
         );
     }
 }
-let b = new D(d.h, {
+let D = new b(d.h, {
     ENTITLEMENT_FETCH_APPLICATION_START: function (e) {
         let { applicationId: t } = e;
         S.add(t);
@@ -150,17 +150,17 @@ let b = new D(d.h, {
         let { entitlements: t } = e;
         ((h = {}), t.forEach(R));
     },
-    SKU_PURCHASE_SUCCESS: L,
-    VIRTUAL_CURRENCY_REDEEM_SUCCESS: L,
+    SKU_PURCHASE_SUCCESS: y,
+    VIRTUAL_CURRENCY_REDEEM_SUCCESS: y,
     LIBRARY_FETCH_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
         for (let e of t) if (null != e.entitlements) for (let t of e.entitlements) O(t);
     },
-    ENTITLEMENT_CREATE: y,
-    ENTITLEMENT_UPDATE: y,
+    ENTITLEMENT_CREATE: L,
+    ENTITLEMENT_UPDATE: L,
     ENTITLEMENT_DELETE: function (e) {
         return (function (e) {
-            delete f[e.id];
+            delete A[e.id];
             let t = p[e.application_id];
             null != t && t.delete(e.id);
             let n = I[e.sku_id];
@@ -171,7 +171,7 @@ let b = new D(d.h, {
         })(e.entitlement);
     },
     LOGOUT: function () {
-        ((f = {}), (I = {}), (p = {}), (m = !1), (g = !1), (T = !1), (S = new Set()), (N = new Set()));
+        ((A = {}), (I = {}), (p = {}), (m = !1), (g = !1), (T = !1), (S = new Set()), (N = new Set()));
     },
     ENTITLEMENTS_FETCH_FOR_USER_START: function () {
         m = !0;
@@ -184,4 +184,4 @@ let b = new D(d.h, {
         ((g = !1), (m = !1), (T = !1));
     },
 });
-n.d(t, {}, { A: b });
+n.d(t, {}, { A: D });

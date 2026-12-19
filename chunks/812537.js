@@ -1,6 +1,6 @@
-i.d(t, { A: () => W });
-var s = i(477900),
-    n = i(582128),
+i.d(t, { A: () => K });
+var n = i(477900),
+    s = i(582128),
     a = i(503698),
     l = i.n(a),
     r = i(646514),
@@ -9,281 +9,288 @@ var s = i(477900),
     d = i(401432),
     u = i(834730),
     m = i(534514),
-    x = i(403581),
-    g = i(366010),
+    g = i(403581),
+    x = i(366010),
     h = i(736653),
-    p = i(793574),
-    f = i(688810),
-    N = i(448645),
+    f = i(793574),
+    p = i(688810),
+    N = i(927578),
     A = i(580630),
+    b = i(515981),
     j = i(423814),
-    b = i(77528),
-    E = i(511484),
+    E = i(77528),
+    C = i(511484),
     T = i(795269);
 i(321073);
 var I = i(325499),
-    C = i(914313),
-    R = i(773669),
-    v = i(975571),
-    _ = i(398523),
-    y = i(881373),
-    P = i(682901),
-    S = i(652215),
-    D = i(221596),
-    M = i(691450),
-    O = i(792996),
-    k = i(842671),
-    U = i(831768),
-    L = i(55647),
-    G = i(202600);
-function w(e) {
+    R = i(914313),
+    v = i(773669),
+    _ = i(975571),
+    y = i(398523),
+    P = i(881373),
+    S = i(483566),
+    D = i(682901),
+    M = i(652215),
+    O = i(577090),
+    k = i(907836),
+    U = i(146587),
+    L = i(3853),
+    w = i(67138),
+    G = i(55647),
+    B = i(202600);
+function H(e) {
     let { includes: t } = e;
     return t
-        ? (0, s.jsxs)(s.Fragment, {
+        ? (0, n.jsxs)(n.Fragment, {
               children: [
-                  (0, s.jsx)(c.CheckmarkSmallBoldIcon, {
+                  (0, n.jsx)(c.CheckmarkSmallBoldIcon, {
                       size: "sm",
                       color: r.A.colors.TEXT_STRONG,
                       "aria-hidden": !0,
                   }),
-                  (0, s.jsx)(o.A, { children: O.intl.string(O.t["tq+6t/"]) }),
+                  (0, n.jsx)(o.A, { children: U.intl.string(U.t["tq+6t/"]) }),
               ],
           })
-        : (0, s.jsxs)(s.Fragment, {
+        : (0, n.jsxs)(n.Fragment, {
               children: [
-                  (0, s.jsx)(d.XSmallBoldIcon, { size: "xs", color: r.A.colors.TEXT_STRONG, "aria-hidden": !0 }),
-                  (0, s.jsx)(o.A, { children: O.intl.string(O.t.l4qZrp) }),
+                  (0, n.jsx)(d.XSmallBoldIcon, { size: "xs", color: r.A.colors.TEXT_STRONG, "aria-hidden": !0 }),
+                  (0, n.jsx)(o.A, { children: U.intl.string(U.t.l4qZrp) }),
               ],
           });
 }
-function B(e) {
-    let { label: t, tier0ColumnData: i, tier2ColumnData: n } = e;
-    return (0, s.jsxs)("tr", {
-        className: l()(L.nM, L.WQ),
+function V(e) {
+    let { label: t, tier0ColumnData: i, tier2ColumnData: s } = e;
+    return (0, n.jsxs)("tr", {
+        className: l()(G.nM, G.WQ),
         children: [
-            (0, s.jsx)("th", {
+            (0, n.jsx)("th", {
                 scope: "row",
-                className: L.nx,
-                children: (0, s.jsx)(u.E, { variant: "body-md/medium", children: t }),
+                className: G.nx,
+                children: (0, n.jsx)(u.E, { variant: "body-md/medium", children: t }),
             }),
-            (0, s.jsx)("td", {
-                className: L.Hn,
+            (0, n.jsx)("td", {
+                className: G.Hn,
                 children:
                     null != i.text
-                        ? (0, s.jsx)(u.E, { variant: "body-md/medium", children: i.text })
-                        : (0, s.jsx)(w, { includes: !!i.includes }),
+                        ? (0, n.jsx)(b.I, {
+                              showBadge: !0 === i.showBetaBadge,
+                              children: (0, n.jsx)(u.E, { variant: "body-md/medium", children: i.text }),
+                          })
+                        : (0, n.jsx)(H, { includes: !!i.includes }),
             }),
-            (0, s.jsx)("td", {
-                className: L.Hn,
+            (0, n.jsx)("td", {
+                className: G.Hn,
                 children:
-                    null != n.text
-                        ? (0, s.jsx)(u.E, { variant: "body-md/medium", children: n.text })
-                        : (0, s.jsx)(w, { includes: !!n.includes }),
+                    null != s.text
+                        ? (0, n.jsx)(u.E, { variant: "body-md/medium", children: s.text })
+                        : (0, n.jsx)(H, { includes: !!s.includes }),
             }),
-        ],
-    });
-}
-function H(e) {
-    let { title: t, subtitle: i, rows: n } = e;
-    return (0, s.jsxs)("tbody", {
-        children: [
-            (0, s.jsx)("tr", {
-                className: l()(L.nM, L.Gf),
-                children: (0, s.jsxs)("td", {
-                    className: L.nx,
-                    colSpan: 3,
-                    children: [
-                        (0, s.jsx)(m.D, { variant: "heading-lg/semibold", children: t }),
-                        null != i && (0, s.jsx)(u.E, { variant: "body-xs/medium", children: i }),
-                    ],
-                }),
-            }),
-            n.map((e) => (0, s.jsx)(B, { ...e }, e.id)),
         ],
     });
 }
 function F(e) {
-    let { premiumType: t, priceString: i } = e,
-        n = t === P.PremiumTypes.TIER_0 ? O.intl.string(O.t.tUbSDK) : O.intl.string(O.t.Ipxkog);
-    return (0, s.jsxs)("div", {
-        className: L.nn,
+    let { title: t, subtitle: i, rows: s } = e;
+    return (0, n.jsxs)("tbody", {
         children: [
-            (0, s.jsxs)("div", {
-                className: L.KS,
-                children: [
-                    (0, s.jsx)(x.NitroWheelIcon, { size: "refresh_sm", colorClass: L.oG }),
-                    (0, s.jsx)(m.D, { variant: "heading-xs/semibold", children: n }),
-                ],
+            (0, n.jsx)("tr", {
+                className: l()(G.nM, G.Gf),
+                children: (0, n.jsxs)("td", {
+                    className: G.nx,
+                    colSpan: 3,
+                    children: [
+                        (0, n.jsx)(m.D, { variant: "heading-lg/semibold", children: t }),
+                        null != i && (0, n.jsx)(u.E, { variant: "body-xs/medium", children: i }),
+                    ],
+                }),
             }),
-            (0, s.jsx)(m.D, { variant: "heading-xs/semibold", children: i }),
+            s.map((e) => (0, n.jsx)(V, { ...e }, e.id)),
         ],
     });
 }
-function V(e) {
+function W(e) {
+    let { premiumType: t, priceString: i } = e,
+        s = t === D.PremiumTypes.TIER_0 ? U.intl.string(U.t.tUbSDK) : U.intl.string(U.t.Ipxkog);
+    return (0, n.jsxs)("div", {
+        className: G.nn,
+        children: [
+            (0, n.jsxs)("div", {
+                className: G.KS,
+                children: [
+                    (0, n.jsx)(g.NitroWheelIcon, { size: "refresh_sm", colorClass: G.oG }),
+                    (0, n.jsx)(m.D, { variant: "heading-xs/semibold", children: s }),
+                ],
+            }),
+            (0, n.jsx)(m.D, { variant: "heading-xs/semibold", children: i }),
+        ],
+    });
+}
+function z(e) {
     let {
             tier0Price: t,
             tier2Price: i,
-            shouldUseDiscountPrice: n,
+            shouldUseDiscountPrice: s,
             tier2DiscountedPriceString: a,
             showMonthlyInterval: l,
         } = e,
-        r = n ? a : (0, A.$g)(i.amount, i.currency);
+        r = s ? a : (0, A.$g)(i.amount, i.currency);
     function c(e) {
-        return l ? `${e}/${(0, N.FJ)(P.WT.MONTH)}` : e;
+        return l ? `${e}/${(0, N.FJ)(D.WT.MONTH)}` : e;
     }
-    return (0, s.jsx)("thead", {
-        children: (0, s.jsxs)("tr", {
-            className: L.U1,
+    return (0, n.jsx)("thead", {
+        children: (0, n.jsxs)("tr", {
+            className: G.U1,
             children: [
-                (0, s.jsx)("th", {
+                (0, n.jsx)("th", {
                     scope: "col",
-                    className: L.Cr,
-                    children: (0, s.jsx)(m.D, { variant: "heading-xl/semibold", children: O.intl.string(O.t.ED4UVD) }),
+                    className: G.Cr,
+                    children: (0, n.jsx)(m.D, { variant: "heading-xl/semibold", children: U.intl.string(U.t.ED4UVD) }),
                 }),
-                (0, s.jsx)("th", {
+                (0, n.jsx)("th", {
                     scope: "col",
-                    className: L.Hn,
-                    children: (0, s.jsx)(F, {
-                        premiumType: P.PremiumTypes.TIER_0,
+                    className: G.Hn,
+                    children: (0, n.jsx)(W, {
+                        premiumType: D.PremiumTypes.TIER_0,
                         priceString: c((0, A.$g)(t.amount, t.currency)),
                     }),
                 }),
-                (0, s.jsx)("th", {
+                (0, n.jsx)("th", {
                     scope: "col",
-                    className: L.Hn,
-                    children: (0, s.jsx)(F, { premiumType: P.PremiumTypes.TIER_2, priceString: n ? r : c(r) }),
+                    className: G.Hn,
+                    children: (0, n.jsx)(W, { premiumType: D.PremiumTypes.TIER_2, priceString: s ? r : c(r) }),
                 }),
             ],
         }),
     });
 }
-let W = function (e) {
+let K = function (e) {
     let t,
         {
             className: i,
             headingOverride: a,
             hidePill: r = !1,
-            selectedPlanTier: c = P.PremiumTypes.TIER_2,
+            selectedPlanTier: c = D.PremiumTypes.TIER_2,
             variant: o = "default",
+            innerRef: d,
         } = e,
-        d = "settings" === o,
-        u = (0, h.Ay)(),
-        x = d && (0, g.q)(u),
-        { analyticsLocations: w } = (0, f.Ay)(p.A.PREMIUM_MARKETING_PLAN_COMPARISON),
-        B = (0, b.V)(),
-        F = B?.subscriptionTrial?.skuId,
-        W = (0, j.O)(),
-        z = (0, E.YJ)(W),
-        K = null != W && (0, E.U9)(W, P.pe.TIER_2) && z === P.gD.PREMIUM_MONTH_TIER_2,
-        Y = (0, E.N1)(z),
-        X = null != Y ? `${Y}/${(0, N.FJ)(P.WT.MONTH)}` : "",
-        q = (0, N.JM)(P.gD.PREMIUM_MONTH_TIER_0),
-        Z = (0, N.JM)(P.gD.PREMIUM_MONTH_TIER_2),
-        J = (function () {
+        u = "settings" === o,
+        g = (0, h.Ay)(),
+        b = u && (0, x.q)(g),
+        { analyticsLocations: H } = (0, p.Ay)(f.A.PREMIUM_MARKETING_PLAN_COMPARISON),
+        V = (0, E.V)(),
+        W = V?.subscriptionTrial?.skuId,
+        K = (0, j.O)(),
+        X = (0, C.YJ)(K),
+        Y = null != K && (0, C.U9)(K, D.pe.TIER_2) && X === D.gD.PREMIUM_MONTH_TIER_2,
+        q = (0, C.N1)(X),
+        Z = null != q ? `${q}/${(0, N.FJ)(D.WT.MONTH)}` : "",
+        J = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_0),
+        Q = (0, N.JM)(D.gD.PREMIUM_MONTH_TIER_2),
+        $ = (function () {
             let e = (0, I.b)("premium_marketing_comparison"),
-                t = [
+                t = (0, S.Z)("useGetPlanComparisonTableRowsApplicationHome", { showEclairUploadLimit: !0 }),
+                i = [
                     {
                         id: 10,
-                        label: O.intl.string(O.t["svn/YX"]),
+                        label: U.intl.string(U.t["svn/YX"]),
                         tier0ColumnData: { includes: !0 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 7,
-                        label: O.intl.string(O.t.ID5B6Z),
+                        label: U.intl.string(U.t.ID5B6Z),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 13,
-                        label: O.intl.string(O.t["PBUrx/"]),
+                        label: U.intl.string(U.t["PBUrx/"]),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                     {
                         id: 22,
-                        label: O.intl.string(k.default["86GtGH"]),
+                        label: U.intl.string(L.default["86GtGH"]),
                         tier0ColumnData: { includes: !1 },
                         tier2ColumnData: { includes: !0 },
                     },
                 ],
-                i = null,
+                n = null,
                 s = [],
-                { shouldShowBonusOrbsUX: n, multiplier: a } = (0, C.lk)(D.rE.NITRO_HOME_MARKETING),
-                { enabled: l } = _.A.useConfig({ location: "useGetV2PlanComparisonTableRowsApplicationHome" }),
-                { functionalityEnabled: r } = (0, y.YS)({ location: "useGetV2PlanComparisonTableRowsApplicationHome" });
+                { shouldShowBonusOrbsUX: a, multiplier: l } = (0, R.lk)(O.rE.NITRO_HOME_MARKETING),
+                { enabled: r } = y.A.useConfig({ location: "useGetV2PlanComparisonTableRowsApplicationHome" }),
+                { functionalityEnabled: c } = (0, P.YS)({ location: "useGetV2PlanComparisonTableRowsApplicationHome" });
             return (
                 e &&
-                    ((i = {
+                    ((n = {
                         id: 23,
-                        title: O.intl.string(O.t.NG1e6l),
-                        subtitle: O.intl.format(U.default.uJcbMv, {
-                            termsLink: v.A.getArticleURL(S.MVz.NITRO_2_POINT_0),
+                        title: U.intl.string(U.t.NG1e6l),
+                        subtitle: U.intl.format(w.default.uJcbMv, {
+                            termsLink: _.A.getArticleURL(M.MVz.NITRO_2_POINT_0),
                         }),
                         rows: [
                             {
                                 id: 24,
-                                label: O.intl.string(U.default.OpOEmk),
+                                label: U.intl.string(w.default.OpOEmk),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                         ],
                     }),
-                    l &&
-                        i.rows.push({
-                            id: 25,
-                            label: O.intl.string(U.default.Q0A42h),
-                            tier0ColumnData: { includes: !1 },
-                            tier2ColumnData: { includes: !0 },
-                        }),
                     r &&
-                        i.rows.push({
-                            id: 26,
-                            label: O.intl.string(M.default["gc2sa/"]),
+                        n.rows.push({
+                            id: 25,
+                            label: U.intl.string(w.default.Q0A42h),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         }),
-                    n &&
+                    c &&
+                        n.rows.push({
+                            id: 26,
+                            label: U.intl.string(k.default["gc2sa/"]),
+                            tier0ColumnData: { includes: !1 },
+                            tier2ColumnData: { includes: !0 },
+                        }),
+                    a &&
                         s.push({
                             id: 27,
-                            label: O.intl.formatToPlainString(O.t.Uhemob, { bonusOrbMultiplier: a }),
+                            label: U.intl.formatToPlainString(U.t.Uhemob, { bonusOrbMultiplier: l }),
                             tier0ColumnData: { includes: !1 },
                             tier2ColumnData: { includes: !0 },
                         })),
                 [
-                    ...(null != i ? [i] : []),
-                    { id: 17, title: O.intl.string(O.t.Ij3Zmv), rows: t },
+                    ...(null != n ? [n] : []),
+                    { id: 17, title: U.intl.string(U.t.Ij3Zmv), rows: i },
                     {
                         id: 18,
-                        title: O.intl.string(O.t.Wme3nX),
+                        title: U.intl.string(U.t.Wme3nX),
                         rows: [
                             {
                                 id: 0,
-                                label: O.intl.string(O.t.LrUABv),
+                                label: U.intl.string(U.t.LrUABv),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 1,
-                                label: O.intl.string(O.t.DmfiwT),
+                                label: U.intl.string(U.t.DmfiwT),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 2,
-                                label: O.intl.string(O.t.Uukj4o),
+                                label: U.intl.string(U.t.Uukj4o),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 12,
-                                label: O.intl.string(O.t.NIKDqG),
+                                label: U.intl.string(U.t.NIKDqG),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 9,
-                                label: O.intl.string(O.t["5OAKhw"]),
+                                label: U.intl.string(U.t["5OAKhw"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -291,75 +298,78 @@ let W = function (e) {
                     },
                     {
                         id: 19,
-                        title: O.intl.string(O.t["6b3ydG"]),
+                        title: U.intl.string(U.t["6b3ydG"]),
                         rows: [
                             {
                                 id: 4,
-                                label: O.intl.string(O.t["ufhQC+"]),
-                                tier0ColumnData: { text: (0, N.EJ)(P.PremiumTypes.TIER_0) },
-                                tier2ColumnData: { text: (0, N.EJ)(P.PremiumTypes.TIER_2) },
+                                label: U.intl.string(U.t["ufhQC+"]),
+                                tier0ColumnData: {
+                                    text: (0, N.EJ)(D.PremiumTypes.TIER_0, { isEclairUploadLimitRaised: t }),
+                                    showBetaBadge: t,
+                                },
+                                tier2ColumnData: { text: (0, N.EJ)(D.PremiumTypes.TIER_2) },
                             },
                             {
                                 id: 11,
-                                label: O.intl.string(O.t.qQxxVc),
+                                label: U.intl.string(U.t.qQxxVc),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 3,
-                                label: O.intl.string(O.t["9kRJS8"]),
+                                label: U.intl.string(U.t["9kRJS8"]),
                                 tier0ColumnData: { includes: !0 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 21,
-                                label: O.intl.string(O.t["5BJqNF"]),
+                                label: U.intl.string(U.t["5BJqNF"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 5,
-                                label: O.intl.string(O.t.VwxlMw),
+                                label: U.intl.string(U.t.VwxlMw),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 6,
-                                label: O.intl.formatToPlainString(O.t.nyhDpw, {
+                                label: U.intl.formatToPlainString(U.t.nyhDpw, {
                                     numBoosts: 2,
-                                    percentageOff: (0, A.l9)(R.default.locale, 0.3),
+                                    percentageOff: (0, A.l9)(v.default.locale, 0.3),
                                 }),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 16,
-                                label: O.intl.string(O.t["93xPy3"]),
+                                label: U.intl.string(U.t["93xPy3"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 8,
-                                label: O.intl.string(O.t.IzrZHz),
+                                label: U.intl.string(U.t.IzrZHz),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 20,
-                                label: O.intl.string(O.t.Rj1Qys),
+                                label: U.intl.string(U.t.Rj1Qys),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             ...s,
                             {
                                 id: 15,
-                                label: O.intl.formatToPlainString(O.t["8crdzJ"], { maxChars: 4e3 }),
+                                label: U.intl.formatToPlainString(U.t["8crdzJ"], { maxChars: 4e3 }),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
                             {
                                 id: 14,
-                                label: O.intl.string(O.t["il8+nC"]),
+                                label: U.intl.string(U.t["il8+nC"]),
                                 tier0ColumnData: { includes: !1 },
                                 tier2ColumnData: { includes: !0 },
                             },
@@ -370,62 +380,63 @@ let W = function (e) {
         })();
     if (r) t = null;
     else {
-        let e = null != B ? O.intl.string(O.t.IBYG5U) : O.intl.string(O.t.TR2B4T);
-        t = (0, s.jsx)(T.R, { disableGradient: x, className: l()(L.Io, { [L.SP]: !x, [L.u8]: x }), text: e });
+        let e = null != V ? U.intl.string(U.t.IBYG5U) : U.intl.string(U.t.TR2B4T);
+        t = (0, n.jsx)(T.R, { disableGradient: b, className: l()(G.Io, { [G.SP]: !b, [G.u8]: b }), text: e });
     }
-    let Q = F === P.pe.TIER_0 || c === P.PremiumTypes.TIER_0;
-    return (0, s.jsx)(f.f5, {
-        value: w,
-        children: (0, s.jsxs)("div", {
-            className: l()(L.zr, i, { [L.W0]: d }),
+    let ee = W === D.pe.TIER_0 || c === D.PremiumTypes.TIER_0;
+    return (0, n.jsx)(p.f5, {
+        value: H,
+        children: (0, n.jsxs)("div", {
+            ref: d,
+            className: l()(G.zr, i, { [G.W0]: u }),
             children: [
-                (0, s.jsx)(m.D, {
-                    className: L.Qw,
-                    variant: d ? "heading-lg/semibold" : "nitro-md",
+                (0, n.jsx)(m.D, {
+                    className: G.Qw,
+                    variant: u ? "heading-lg/semibold" : "nitro-md",
                     color: "text-strong",
-                    children: a ?? O.intl.string(O.t.DbPgAd),
+                    children: a ?? U.intl.string(U.t.DbPgAd),
                 }),
-                (0, s.jsxs)("div", {
-                    className: L.wY,
+                (0, n.jsxs)("div", {
+                    className: G.wY,
                     children: [
-                        (0, s.jsxs)("div", {
-                            className: l()(L.fO, { [L.Vd]: Q, [L.hA]: !Q }),
+                        (0, n.jsxs)("div", {
+                            className: l()(G.fO, { [G.Vd]: ee, [G.hA]: !ee }),
                             children: [
-                                !Q && t,
-                                (0, s.jsx)("div", { className: L.xQ }),
-                                (0, s.jsx)("div", {
-                                    className: L.wN,
-                                    children: x
-                                        ? (0, s.jsxs)(s.Fragment, {
+                                !ee && t,
+                                (0, n.jsx)("div", { className: G.xQ }),
+                                (0, n.jsx)("div", {
+                                    className: G.wN,
+                                    children: b
+                                        ? (0, n.jsxs)(n.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("div", { className: L._5 }),
-                                                  (0, s.jsx)("div", { className: L.Db }),
+                                                  (0, n.jsx)("div", { className: G._5 }),
+                                                  (0, n.jsx)("div", { className: G.Db }),
                                               ],
                                           })
-                                        : (0, s.jsxs)(s.Fragment, {
+                                        : (0, n.jsxs)(n.Fragment, {
                                               children: [
-                                                  (0, s.jsx)("img", { src: G, alt: "", className: L.kQ }),
-                                                  (0, s.jsx)("img", {
+                                                  (0, n.jsx)("img", { src: B, alt: "", className: G.kQ }),
+                                                  (0, n.jsx)("img", {
                                                       src: "/assets/6162a665edda48d4.svg",
                                                       alt: "",
-                                                      className: L.kQ,
+                                                      className: G.kQ,
                                                   }),
                                               ],
                                           }),
                                 }),
                             ],
                         }),
-                        (0, s.jsxs)("table", {
-                            className: L.tp,
+                        (0, n.jsxs)("table", {
+                            className: G.tp,
                             children: [
-                                (0, s.jsx)(V, {
-                                    tier0Price: q,
-                                    tier2Price: Z,
-                                    shouldUseDiscountPrice: K,
-                                    tier2DiscountedPriceString: X,
-                                    showMonthlyInterval: d,
+                                (0, n.jsx)(z, {
+                                    tier0Price: J,
+                                    tier2Price: Q,
+                                    shouldUseDiscountPrice: Y,
+                                    tier2DiscountedPriceString: Z,
+                                    showMonthlyInterval: u,
                                 }),
-                                J.map((e) => (0, n.createElement)(H, { ...e, key: e.id })),
+                                $.map((e) => (0, s.createElement)(F, { ...e, key: e.id })),
                             ],
                         }),
                     ],

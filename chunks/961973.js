@@ -6,12 +6,12 @@ var i = n(665260),
     l = n(734057),
     o = n(417869),
     d = n(808728),
-    c = n(71393),
-    u = n(576705),
+    u = n(71393),
+    c = n(576705),
     _ = n(403362),
     E = n(488926),
-    A = n(240248),
-    f = n(112389),
+    f = n(240248),
+    A = n(112389),
     h = n(539916),
     I = n(652215),
     p = n(340837);
@@ -35,7 +35,7 @@ function g(e, t, n) {
 function T(e) {
     return (
         null != e &&
-        !!(0, f.S)(e.guild_id, e.id) &&
+        !!(0, A.S)(e.guild_id, e.id) &&
         (e.isForumChannel() ? E.MJ(I.xBc.SEND_MESSAGES_IN_THREADS, e) : E.MJ(I.xBc.SEND_MESSAGES, e))
     );
 }
@@ -46,7 +46,7 @@ function S(e, t) {
         a = [];
     for (let { channel: e } of r)
         if (
-            (0, f.S)(e.guild_id, e.id) &&
+            (0, A.S)(e.guild_id, e.id) &&
             ((t.includes(e.id) && !e.isCategory()) || (!e.isThread() && null != e.parent_id && t.includes(e.parent_id)))
         ) {
             let t = n(e);
@@ -74,11 +74,11 @@ n.d(
             return i.Lt(n, p.D.STARTED_ONBOARDING) && !i.Lt(n, p.D.COMPLETED_ONBOARDING);
         },
         A2: function (e) {
-            return (0, r.bG)([c.A, u.A], () => {
-                let t = c.A.getGuild(e),
+            return (0, r.bG)([u.A, c.A], () => {
+                let t = u.A.getGuild(e),
                     n = !!t?.features.has(I.GuildFeatures.COMMUNITY),
-                    i = u.A.can(I.xBc.MANAGE_GUILD, t),
-                    r = u.A.can(I.xBc.MANAGE_ROLES, t);
+                    i = c.A.can(I.xBc.MANAGE_GUILD, t),
+                    r = c.A.can(I.xBc.MANAGE_ROLES, t);
                 return n && i && r;
             });
         },
@@ -111,7 +111,7 @@ n.d(
             return (
                 t.forEach((e) => {
                     let t = e.provider_id;
-                    if ((0, A.uJ)(t)) return;
+                    if ((0, f.uJ)(t)) return;
                     let r = o.A.getAccount(null, t);
                     null == r || r.revoked ? i.push(t) : n.push(t);
                 }),
@@ -146,7 +146,7 @@ n.d(
             return (
                 t.forEach((e) => {
                     let t = e.application_id;
-                    if ((0, A.uJ)(t)) return;
+                    if ((0, f.uJ)(t)) return;
                     let n = a.getNewestTokenForApplication(t);
                     a.getFetchStateForApplication(t) === s.FETCHED && null != n ? i.push(t) : r.push(t);
                 }),
@@ -175,10 +175,10 @@ n.d(
             );
         },
         rs: function (e) {
-            let t = c.A.getGuild(e),
+            let t = u.A.getGuild(e),
                 n = !!t?.features.has(I.GuildFeatures.COMMUNITY),
-                i = u.A.can(I.xBc.MANAGE_GUILD, t),
-                r = u.A.can(I.xBc.MANAGE_ROLES, t);
+                i = c.A.can(I.xBc.MANAGE_GUILD, t),
+                r = c.A.can(I.xBc.MANAGE_ROLES, t);
             return n && i && r;
         },
         sZ: T,
@@ -191,7 +191,7 @@ n.d(
                         r = [],
                         a = {};
                     for (let e of n[d.I])
-                        (0, f.S)(e.channel.guild_id, e.channel.id) &&
+                        (0, A.S)(e.channel.guild_id, e.channel.id) &&
                             ((t.has(e.channel.id) && !e.channel.isCategory()) ||
                                 (!e.channel.isThread() && null != e.channel.parent_id && t.has(e.channel.parent_id))) &&
                             ((a[e.channel.id] = e), i.push(e.channel), T(e.channel) && r.push(e.channel.id));

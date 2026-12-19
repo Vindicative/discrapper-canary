@@ -6,8 +6,8 @@ var i = n(379197),
     l = n(933958),
     o = n(476370),
     d = n(457421),
-    c = n(651162),
-    u = n(295811),
+    u = n(651162),
+    c = n(295811),
     _ = n(758836);
 function E(e) {
     switch (e) {
@@ -21,7 +21,7 @@ function E(e) {
             return 0;
         case r.M.COLLECTIBLES_SHOP_WIDE_BANNER:
             for (let e of [_.G2.HOME, _.G2.ORBS, _.G2.CATALOG]) {
-                let t = u.A.getShopBlocks(e).find((e) => e.type === c.g.WIDE_BANNER);
+                let t = c.A.getShopBlocks(e).find((e) => e.type === u.g.WIDE_BANNER);
                 if (t?.dismissibleContentVersion != null) return t.dismissibleContentVersion;
             }
             return 0;
@@ -32,7 +32,10 @@ function E(e) {
         case r.M.COLLECTIBLES_SHOP_GAME_SERVER_HOSTING_BANNER:
         case r.M.CONTEXTUAL_REFERRAL_USER_DM_SIDEBAR_EMBED:
             return 0;
+        case r.M.NITRO_HIGH_INTENT_NUDGE_TAB_CUE:
+            return 1;
         default:
             return ((0, a.dr)(e, { andFail: !1 }), 0);
     }
 }
+n(682901);

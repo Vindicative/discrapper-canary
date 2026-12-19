@@ -6,14 +6,14 @@ var r = n(855986),
     l = n(194862),
     o = n(223273),
     d = n(327891),
-    c = n(129230),
-    u = n(927813),
+    u = n(129230),
+    c = n(927813),
     _ = n(403362),
     E = n(723702),
-    A = n(661191),
-    f = n(652215),
+    f = n(661191),
+    A = n(652215),
     h = n(705751);
-let I = u.A.Millis.DAY,
+let I = c.A.Millis.DAY,
     p = new l.A(),
     m = new Map(),
     g = new Map(),
@@ -23,10 +23,10 @@ let I = u.A.Millis.DAY,
     C = null,
     O = !1,
     R = "",
-    L = [],
     y = [],
-    D = new Map(),
-    b = u.A.Millis.HOUR,
+    L = [],
+    b = new Map(),
+    D = c.A.Millis.HOUR,
     v = new Set(),
     P = new Set(),
     M = (0, E.uF)() ? "win32" : (0, E.cX)() ? "darwin" : (0, E.j9)() ? "linux" : null,
@@ -77,8 +77,8 @@ class V extends r.Ay.PersistedStore {
         null != e &&
             (null != e.detectableGamesEtag && (T = e.detectableGamesEtag),
             null != e.blocklistEtag && (R = e.blocklistEtag),
-            null != e.blocklistExecutables && (L = e.blocklistExecutables),
-            null != e.blocklistPatterns && (y = e.blocklistPatterns.map((e) => RegExp(e, "i"))),
+            null != e.blocklistExecutables && (y = e.blocklistExecutables),
+            null != e.blocklistPatterns && (L = e.blocklistPatterns.map((e) => RegExp(e, "i"))),
             e.detectableGames?.forEach((e) => B(e)));
     }
     getState() {
@@ -87,8 +87,8 @@ class V extends r.Ay.PersistedStore {
                   detectableGamesEtag: T,
                   detectableGames: p.values(),
                   blocklistEtag: R,
-                  blocklistExecutables: L,
-                  blocklistPatterns: y.map((e) => e.source),
+                  blocklistExecutables: y,
+                  blocklistPatterns: L.map((e) => e.source),
               }
             : {
                   detectableGamesEtag: "",
@@ -102,7 +102,7 @@ class V extends r.Ay.PersistedStore {
         return p.values();
     }
     getDetectableGame(e) {
-        return p.get(A.default.cast(e));
+        return p.get(f.default.cast(e));
     }
     searchGamesByName(e) {
         if (null == e) return [];
@@ -208,24 +208,24 @@ class V extends r.Ay.PersistedStore {
             let n = this.getDetectableGame(e.id);
             if (null != n && n.executables.some((e) => e.os === M && t.endsWith(e.name.toLowerCase()))) return !1;
         }
-        let n = L.find((e) => t.includes(e));
+        let n = y.find((e) => t.includes(e));
         if (null != n) return (this.maybeTrackBlock(e, "explicit_list", n), !0);
-        let i = y.find((t) => t.test(e.exePath));
+        let i = L.find((t) => t.test(e.exePath));
         return null != i && (this.maybeTrackBlock(e, "pattern_match", i.source), !0);
     }
     getBlockReason(e) {
         if (null == e.exePath || "" === e.exePath) return null;
         let t = e.exePath.toLowerCase(),
-            n = L.find((e) => t.includes(e));
+            n = y.find((e) => t.includes(e));
         if (null != n) return { matchedExe: n, matchedPattern: null };
-        let i = y.find((t) => t.test(e.exePath));
+        let i = L.find((t) => t.test(e.exePath));
         return null != i ? { matchedExe: null, matchedPattern: i.source } : null;
     }
     maybeTrackApplicationLookupFallthrough(e, t, n) {
         let i = e.id;
         v.has(i) ||
             (v.add(i),
-            c.default.track(f.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
+            u.default.track(A.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
                 application_id: i,
                 application_name: e.name ?? null,
                 match_type: t,
@@ -238,7 +238,7 @@ class V extends r.Ay.PersistedStore {
         if (P.has(i)) return;
         P.add(i);
         let r = null != n && "" !== n;
-        c.default.track(f.HAw.GAME_NAME_MATCH_FALLBACK, {
+        u.default.track(A.HAw.GAME_NAME_MATCH_FALLBACK, {
             matched_name: e,
             matched_game_id: t.id,
             exe_name: r ? (x(n) ?? null) : null,
@@ -247,11 +247,11 @@ class V extends r.Ay.PersistedStore {
     }
     maybeTrackBlock(e, t, n) {
         let i = x(e.exePath) ?? "unknown",
-            r = D.get(i),
+            r = b.get(i),
             a = Date.now();
-        (null == r || a - r >= b) &&
-            (D.set(i, a),
-            c.default.track(f.HAw.GAME_BLOCKLIST_TRIGGERED, {
+        (null == r || a - r >= D) &&
+            (b.set(i, a),
+            u.default.track(A.HAw.GAME_BLOCKLIST_TRIGGERED, {
                 block_type: t,
                 matched_entry: n,
                 game_name: e.gameName ?? e.origGameName,
@@ -295,7 +295,7 @@ let H = new V(a.h, {
     },
     GAMES_BLOCKLIST_UPDATE: function (e) {
         let { executables: t, patterns: n, etag: i } = e;
-        (null != i && R !== i && ((R = i), (L = t.map((e) => e.toLowerCase())), (y = n.map((e) => RegExp(e, "i")))),
+        (null != i && R !== i && ((R = i), (y = t.map((e) => e.toLowerCase())), (L = n.map((e) => RegExp(e, "i")))),
             (O = !1),
             (C = Date.now()));
     },

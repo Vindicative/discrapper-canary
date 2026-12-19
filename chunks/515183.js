@@ -1,12 +1,12 @@
 var i = n(56562),
     r = n(626584),
-    a = n(644727),
+    a = n(787763),
     s = n(760751),
     l = n(253400),
     o = n(777334),
     d = n(41984);
-let c = new r.A("OverlayRenderUtils");
-function u(e) {
+let u = new r.A("OverlayRenderUtils");
+function c(e) {
     let [t] = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [a.Ay],
         n = t.getGameOrTransformedSubgameForPID(e);
     try {
@@ -15,7 +15,7 @@ function u(e) {
             : l.Ay.GetWindowFullscreenTypeByPid(n.pid, n.name, n.fullscreenType);
     } catch (t) {
         return (
-            c.error(`Error getting overlay fullscreen type for pid ${e}: ${t}`),
+            u.error(`Error getting overlay fullscreen type for pid ${e}: ${t}`),
             (0, o.pj)(t, d.Ue.OutOfProcess),
             n?.fullscreenType ?? i.aI.UNKNOWN
         );
@@ -25,17 +25,17 @@ let _ = {
         "1314682894106497096": (e, t, n) =>
             !(function (e, t) {
                 let { quns: n } = l.Ay.GetWindowFullscreenTypeExtraByPid(e, t.name);
-                return (c.info(`QUNS for ${t.name}: ${n}`), n === i.YL.QUNS_RUNNING_D3D_FULL_SCREEN);
+                return (u.info(`QUNS for ${t.name}: ${n}`), n === i.YL.QUNS_RUNNING_D3D_FULL_SCREEN);
             })(e, t)
                 ? n
                 : i.aI.FULLSCREEN,
     },
     E = new Set(["762434991303950386", "1402418239342120960", "1124351860376096858"]);
-function A(e) {
+function f(e) {
     let t = s.A.findGame(e)?.id;
     return null != t && E.has(t);
 }
-let f = new Set([i.aI.UNKNOWN, i.aI.FULLSCREEN]);
+let A = new Set([i.aI.UNKNOWN, i.aI.FULLSCREEN]);
 n.d(
     t,
     {},
@@ -47,7 +47,7 @@ n.d(
                         [n] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.Ay];
                     return new Promise((i) => {
                         setTimeout(() => {
-                            i(u(e, [n]));
+                            i(c(e, [n]));
                         }, t);
                     });
                 })(e, t),
@@ -71,7 +71,7 @@ n.d(
                 case i.aI.UNKNOWN:
                     var r;
                     let a;
-                    return f.has(
+                    return A.has(
                         0 ===
                             (a = Object.keys((r = e.fullscreenHistory))
                                 .map(Number)
@@ -106,10 +106,10 @@ n.d(
                     return "Disabled";
             }
         },
-        ph: u,
+        ph: c,
         qJ: function (e) {
             let t = a.Ay.getGameOrTransformedSubgameForPID(e);
-            return null != t && null != t.name && A(t);
+            return null != t && null != t.name && f(t);
         },
         wR: function (e) {
             switch (e) {
@@ -127,6 +127,6 @@ n.d(
                     return "Unknown";
             }
         },
-        zi: A,
+        zi: f,
     },
 );

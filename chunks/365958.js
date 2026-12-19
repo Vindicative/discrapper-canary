@@ -1,62 +1,62 @@
-(i.d(t, { A: () => N }), i(321073));
-var s = i(90644),
-    n = i(382483),
-    r = i(385113),
-    l = i(627363),
-    a = i(587895),
-    c = i(71393),
-    d = i(287809),
-    o = i(499466),
-    h = i(201718),
-    u = i(253932),
-    j = i(619019),
-    x = i(46653),
-    v = i(633075),
-    m = i(851767),
-    f = i(758873),
-    g = i(917445);
-async function N() {
-    for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
-    let [N, A, p] = t[0] instanceof j.A ? [t[0].id, t[0].getAvatarURL(void 0, 80), t[1]] : t,
-        S = (0, g.A)(N, A, { withMutualFriends: !0, withMutualGuilds: !0, waitForRefetch: !1, ...p });
-    if (p?.type !== "popout" && p?.type !== "account_popout") return S;
+(n.d(t, { A: () => m }), n(321073));
+var i = n(90644),
+    r = n(382483),
+    a = n(385113),
+    s = n(627363),
+    l = n(587895),
+    o = n(71393),
+    d = n(287809),
+    u = n(499466),
+    c = n(201718),
+    _ = n(253932),
+    E = n(619019),
+    f = n(46653),
+    A = n(633075),
+    h = n(851767),
+    I = n(758873),
+    p = n(917445);
+async function m() {
+    for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
+    let [m, g, T] = t[0] instanceof E.A ? [t[0].id, t[0].getAvatarURL(void 0, 80), t[1]] : t,
+        S = (0, p.A)(m, g, { withMutualFriends: !0, withMutualGuilds: !0, waitForRefetch: !1, ...T });
+    if (T?.type !== "popout" && T?.type !== "account_popout") return void (await S);
     !(function (e) {
-        if (d.default.getUser(e)?.bot !== !0 || !(0, o.OC)(Object.values(c.A.getGuilds()), "preloadConjureBotProfile"))
+        if (d.default.getUser(e)?.bot !== !0 || !(0, u.OC)(Object.values(o.A.getGuilds()), "preloadConjureBotProfile"))
             return;
-        let t = a.A.getAppIdForBotUserId(e) ?? e;
-        a.A.isHydrated(t) ||
-            a.A.isFetchingApplication(t) ||
-            a.A.didFetchingApplicationFail(t) ||
+        let t = l.A.getAppIdForBotUserId(e) ?? e;
+        l.A.isHydrated(t) ||
+            l.A.isFetchingApplication(t) ||
+            l.A.didFetchingApplicationFail(t) ||
             (async function (e) {
                 try {
-                    await (0, l.TA)(e, !1);
+                    await (0, s.TA)(e, !1);
                 } catch {}
             })(t);
-    })(N);
-    let w = h.P.fetchMany([N]),
-        y = (async function () {
-            let e = u.Q_.getSetting(),
-                t = [(0, n.Wq)()];
-            (e && t.push((0, n.i$)()), await Promise.allSettled(t));
+    })(m);
+    let N = c.P.fetchMany([m]),
+        C = (async function () {
+            let e = _.Q_.getSetting(),
+                t = [(0, r.Wq)()];
+            (e && t.push((0, r.i$)()), await Promise.allSettled(t));
         })(),
-        b = (async function (e, t) {
-            let [i] = (0, f.G)({ userId: e, currentUserId: x.default.getId(), guildId: t }).cards;
-            if (i?.type !== "live" || null == i.activity.application_id || (0, s.A)(i.activity)) return;
-            let n = i.activity.application_id;
-            a.A.isHydrated(n) || a.A.didFetchingApplicationFail(n) || (await l.Ay.fetchApplication(n, !1));
-        })(N, p?.guildId),
-        I = Promise.allSettled([S, y]).then((e) => {
+        O = (async function (e, t) {
+            let [n] = (0, I.G)({ userId: e, currentUserId: f.default.getId(), guildId: t }).cards;
+            if (n?.type !== "live" || null == n.activity.application_id || (0, i.A)(n.activity)) return;
+            let r = n.activity.application_id;
+            l.A.isHydrated(r) || l.A.didFetchingApplicationFail(r) || (await s.Ay.fetchApplication(r, !1));
+        })(m, T?.guildId),
+        R = Promise.allSettled([S, C]).then((e) => {
             let [t] = e;
             if ("rejected" !== t.status)
                 return (async function (e) {
                     let t = new Set(
-                        (m.A.getWidgets(e) ?? [])
-                            .filter((e) => e instanceof v.R)
+                        (h.A.getWidgets(e) ?? [])
+                            .filter((e) => e instanceof A.R)
                             .map((e) => e.applicationId)
-                            .filter((e) => r.A.getFetchState(e) === r.e.NOT_FETCHED),
+                            .filter((e) => a.A.getFetchState(e) === a.e.NOT_FETCHED),
                     );
-                    0 !== t.size && (await Promise.allSettled([...t].map((e) => (0, n.un)(e))));
-                })(N);
+                    0 !== t.size && (await Promise.allSettled([...t].map((e) => (0, r.un)(e))));
+                })(m);
         });
-    await Promise.all([S, Promise.allSettled([w, y, b, I])]);
+    await Promise.all([S, Promise.allSettled([N, C, O, R])]);
 }

@@ -1,19 +1,19 @@
 var n = r(626800),
     i = r(133491),
-    o = r(356681),
-    a = r(634587);
+    a = r(356681),
+    o = r(634587);
 function s(e) {
     return e.call.bind(e);
 }
 var l = "u" > typeof BigInt,
     u = "u" > typeof Symbol,
     c = s(Object.prototype.toString),
-    f = s(Number.prototype.valueOf),
-    d = s(String.prototype.valueOf),
-    p = s(Boolean.prototype.valueOf);
-if (l) var h = s(BigInt.prototype.valueOf);
+    d = s(Number.prototype.valueOf),
+    f = s(String.prototype.valueOf),
+    h = s(Boolean.prototype.valueOf);
+if (l) var p = s(BigInt.prototype.valueOf);
 if (u) var m = s(Symbol.prototype.valueOf);
-function v(e, t) {
+function g(e, t) {
     if ("object" != typeof e) return !1;
     try {
         return (t(e), !0);
@@ -21,33 +21,33 @@ function v(e, t) {
         return !1;
     }
 }
-function g(e) {
+function y(e) {
     return "[object Map]" === c(e);
 }
-function y(e) {
+function v(e) {
     return "[object Set]" === c(e);
 }
 function b(e) {
     return "[object WeakMap]" === c(e);
 }
-function w(e) {
+function _(e) {
     return "[object WeakSet]" === c(e);
 }
-function _(e) {
+function w(e) {
     return "[object ArrayBuffer]" === c(e);
 }
-function S(e) {
-    return !("u" < typeof ArrayBuffer) && (_.working ? _(e) : e instanceof ArrayBuffer);
-}
 function E(e) {
-    return "[object DataView]" === c(e);
+    return !("u" < typeof ArrayBuffer) && (w.working ? w(e) : e instanceof ArrayBuffer);
 }
 function x(e) {
-    return !("u" < typeof DataView) && (E.working ? E(e) : e instanceof DataView);
+    return "[object DataView]" === c(e);
+}
+function T(e) {
+    return !("u" < typeof DataView) && (x.working ? x(e) : e instanceof DataView);
 }
 ((t.isArgumentsObject = n),
     (t.isGeneratorFunction = i),
-    (t.isTypedArray = a),
+    (t.isTypedArray = o),
     (t.isPromise = function (e) {
         return (
             ("u" > typeof Promise && e instanceof Promise) ||
@@ -55,84 +55,84 @@ function x(e) {
         );
     }),
     (t.isArrayBufferView = function (e) {
-        return "u" > typeof ArrayBuffer && ArrayBuffer.isView ? ArrayBuffer.isView(e) : a(e) || x(e);
+        return "u" > typeof ArrayBuffer && ArrayBuffer.isView ? ArrayBuffer.isView(e) : o(e) || T(e);
     }),
     (t.isUint8Array = function (e) {
-        return "Uint8Array" === o(e);
+        return "Uint8Array" === a(e);
     }),
     (t.isUint8ClampedArray = function (e) {
-        return "Uint8ClampedArray" === o(e);
+        return "Uint8ClampedArray" === a(e);
     }),
     (t.isUint16Array = function (e) {
-        return "Uint16Array" === o(e);
+        return "Uint16Array" === a(e);
     }),
     (t.isUint32Array = function (e) {
-        return "Uint32Array" === o(e);
+        return "Uint32Array" === a(e);
     }),
     (t.isInt8Array = function (e) {
-        return "Int8Array" === o(e);
+        return "Int8Array" === a(e);
     }),
     (t.isInt16Array = function (e) {
-        return "Int16Array" === o(e);
+        return "Int16Array" === a(e);
     }),
     (t.isInt32Array = function (e) {
-        return "Int32Array" === o(e);
+        return "Int32Array" === a(e);
     }),
     (t.isFloat32Array = function (e) {
-        return "Float32Array" === o(e);
+        return "Float32Array" === a(e);
     }),
     (t.isFloat64Array = function (e) {
-        return "Float64Array" === o(e);
+        return "Float64Array" === a(e);
     }),
     (t.isBigInt64Array = function (e) {
-        return "BigInt64Array" === o(e);
+        return "BigInt64Array" === a(e);
     }),
     (t.isBigUint64Array = function (e) {
-        return "BigUint64Array" === o(e);
+        return "BigUint64Array" === a(e);
     }),
-    (g.working = "u" > typeof Map && g(new Map())),
+    (y.working = "u" > typeof Map && y(new Map())),
     (t.isMap = function (e) {
-        return !("u" < typeof Map) && (g.working ? g(e) : e instanceof Map);
+        return !("u" < typeof Map) && (y.working ? y(e) : e instanceof Map);
     }),
-    (y.working = "u" > typeof Set && y(new Set())),
+    (v.working = "u" > typeof Set && v(new Set())),
     (t.isSet = function (e) {
-        return !("u" < typeof Set) && (y.working ? y(e) : e instanceof Set);
+        return !("u" < typeof Set) && (v.working ? v(e) : e instanceof Set);
     }),
     (b.working = "u" > typeof WeakMap && b(new WeakMap())),
     (t.isWeakMap = function (e) {
         return !("u" < typeof WeakMap) && (b.working ? b(e) : e instanceof WeakMap);
     }),
-    (w.working = "u" > typeof WeakSet && w(new WeakSet())),
+    (_.working = "u" > typeof WeakSet && _(new WeakSet())),
     (t.isWeakSet = function (e) {
-        return w(e);
+        return _(e);
     }),
-    (_.working = "u" > typeof ArrayBuffer && _(new ArrayBuffer())),
-    (t.isArrayBuffer = S),
-    (E.working = "u" > typeof ArrayBuffer && "u" > typeof DataView && E(new DataView(new ArrayBuffer(1), 0, 1))),
-    (t.isDataView = x));
+    (w.working = "u" > typeof ArrayBuffer && w(new ArrayBuffer())),
+    (t.isArrayBuffer = E),
+    (x.working = "u" > typeof ArrayBuffer && "u" > typeof DataView && x(new DataView(new ArrayBuffer(1), 0, 1))),
+    (t.isDataView = T));
 var C = "u" > typeof SharedArrayBuffer ? SharedArrayBuffer : void 0;
-function k(e) {
+function P(e) {
     return "[object SharedArrayBuffer]" === c(e);
 }
-function T(e) {
-    return void 0 !== C && (void 0 === k.working && (k.working = k(new C())), k.working ? k(e) : e instanceof C);
+function S(e) {
+    return void 0 !== C && (void 0 === P.working && (P.working = P(new C())), P.working ? P(e) : e instanceof C);
 }
-function M(e) {
-    return v(e, f);
-}
-function P(e) {
-    return v(e, d);
+function k(e) {
+    return g(e, d);
 }
 function A(e) {
-    return v(e, p);
+    return g(e, f);
 }
-function I(e) {
-    return l && v(e, h);
+function M(e) {
+    return g(e, h);
+}
+function R(e) {
+    return l && g(e, p);
 }
 function O(e) {
-    return u && v(e, m);
+    return u && g(e, m);
 }
-((t.isSharedArrayBuffer = T),
+((t.isSharedArrayBuffer = S),
     (t.isAsyncFunction = function (e) {
         return "[object AsyncFunction]" === c(e);
     }),
@@ -148,16 +148,16 @@ function O(e) {
     (t.isWebAssemblyCompiledModule = function (e) {
         return "[object WebAssembly.Module]" === c(e);
     }),
-    (t.isNumberObject = M),
-    (t.isStringObject = P),
-    (t.isBooleanObject = A),
-    (t.isBigIntObject = I),
+    (t.isNumberObject = k),
+    (t.isStringObject = A),
+    (t.isBooleanObject = M),
+    (t.isBigIntObject = R),
     (t.isSymbolObject = O),
     (t.isBoxedPrimitive = function (e) {
-        return M(e) || P(e) || A(e) || I(e) || O(e);
+        return k(e) || A(e) || M(e) || R(e) || O(e);
     }),
     (t.isAnyArrayBuffer = function (e) {
-        return "u" > typeof Uint8Array && (S(e) || T(e));
+        return "u" > typeof Uint8Array && (E(e) || S(e));
     }),
     ["isProxy", "isExternal", "isModuleNamespaceObject"].forEach(function (e) {
         Object.defineProperty(t, e, {

@@ -1,4 +1,4 @@
-n.d(t, { s: () => R, iu: () => O, DN: () => C, Ay: () => b });
+n.d(t, { s: () => R, iu: () => O, DN: () => C, Ay: () => D });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -6,16 +6,16 @@ var i = n(477900),
     l = n(561028),
     o = n(855986),
     d = n(646514),
-    c = n(939249),
-    u = n(866665);
+    u = n(939249),
+    c = n(866665);
 n(321073);
 var _ = n(113144),
     E = n.n(_),
-    A = n(776231);
-let f = /url\(['"](.*)['"]\)/;
+    f = n(776231);
+let A = /url\(['"](.*)['"]\)/;
 function h(e) {
     if (null == e || "" === e || "none" === e) return null;
-    let t = e.match(f);
+    let t = e.match(A);
     return null != t ? t[1] : e;
 }
 var I = n(624793),
@@ -55,7 +55,7 @@ let C = {
         [C.LARGER]: [19, 19, 17, 17, 15, 13, 11],
         [C.XLARGE]: [20, 20, 18, 18, 16, 14, 12],
     };
-class L extends r.PureComponent {
+class y extends r.PureComponent {
     renderAcronym() {
         let { guild: e, iconSrc: t } = this.props;
         return null != e.icon || null != t ? null : (0, i.jsx)("div", { className: N.acronym, children: (0, m.Rb)(e) });
@@ -82,11 +82,11 @@ class L extends r.PureComponent {
                 style: l = {},
                 textScale: o,
                 showTooltip: d,
-                tooltipPosition: u,
+                tooltipPosition: c,
                 onClick: _,
                 to: E,
-                badgeStrokeColor: A,
-                animate: f,
+                badgeStrokeColor: f,
+                animate: A,
                 tabIndex: h,
                 iconSrc: I,
                 "aria-hidden": p,
@@ -95,16 +95,16 @@ class L extends r.PureComponent {
                 ...C
             } = this.props,
             O = R[a],
-            L = null != _ ? c.D : "div",
-            y = (0, m.Rb)(e);
-        return (0, i.jsxs)(L, {
+            y = null != _ ? u.D : "div",
+            L = (0, m.Rb)(e);
+        return (0, i.jsxs)(y, {
             className: s()(N.icon, t, (0, S.t)(N, "iconSize", a), {
                 [(0, S.t)(N, "iconActive", a) ?? ""]: r,
                 [N.iconInactive]: !r,
                 [N.noIcon]: null == e.icon,
             }),
             "aria-hidden": p,
-            style: null == e.icon ? { fontSize: (O[y.length] ?? O[O.length - 1]) * o, ...l } : l,
+            style: null == e.icon ? { fontSize: (O[L.length] ?? O[O.length - 1]) * o, ...l } : l,
             onClick: null != E || null == _ ? void 0 : _,
             tabIndex: h,
             ...C,
@@ -114,7 +114,7 @@ class L extends r.PureComponent {
     renderTooltip() {
         let { guild: e, showTooltip: t, tooltipPosition: n } = this.props;
         return t
-            ? (0, i.jsx)(u.m, { text: e.name, position: n, "aria-label": !1, children: this.renderIcon() })
+            ? (0, i.jsx)(c.m, { text: e.name, position: n, "aria-label": !1, children: this.renderIcon() })
             : this.renderIcon();
     }
     render() {
@@ -130,7 +130,7 @@ class L extends r.PureComponent {
             : this.renderTooltip();
     }
 }
-let y = o.Ay.connectStores([g.A], (e) => {
+let L = o.Ay.connectStores([g.A], (e) => {
     let { guild: t, animate: n, iconSrc: i, style: r, size: a, iconSize: s, lossless: l } = e;
     return (
         null == i &&
@@ -162,7 +162,7 @@ let y = o.Ay.connectStores([g.A], (e) => {
             }
             preloadURL(e) {
                 (this.canceller?.(),
-                    (this.canceller = (0, A.yt)(e, (t) => {
+                    (this.canceller = (0, f.yt)(e, (t) => {
                         ((this.canceller = null),
                             t || (this.cachedURLs.push(e), this.setState({ cached: e, loaded: !0 })));
                     })));
@@ -182,9 +182,9 @@ let y = o.Ay.connectStores([g.A], (e) => {
             }
         }
         return (E()(t, e), t);
-    })((e) => (0, i.jsx)(L, { ...e })),
+    })((e) => (0, i.jsx)(y, { ...e })),
 );
-class D extends r.PureComponent {
+class b extends r.PureComponent {
     static Sizes = C;
     static defaultProps = {
         size: C.LARGE,
@@ -197,7 +197,7 @@ class D extends r.PureComponent {
         animate: !1,
     };
     render() {
-        return (0, i.jsx)(y, { ...this.props });
+        return (0, i.jsx)(L, { ...this.props });
     }
 }
-let b = D;
+let D = b;

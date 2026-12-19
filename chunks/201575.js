@@ -1,3 +1,0 @@
-e.exports = JSON.parse(
-    '{"qtKobx":["Hediye kart\u0131n\u0131 kap. Ger\xe7ekten! Art\u0131k se\xe7ili perakendecilerde hem \xe7evrimi\xe7i hem de ma\u011Fazalarda mevcut."],"6bWeWP":["Daha Fazla Bilgi Edin"],"w8gzZb":["@everyone \u0130\xe7in M\xfckemmel Hediye"],"xYa9Y8":["Nereden Sat\u0131n Al\u0131n\u0131r"],"9xo1g9":["Se\xe7ili perakendecilerde hem \xe7evrimi\xe7i hem de ma\u011Fazalarda mevcut"],"UwYHGm":[[8,"$link",["Web sitemizden"],[[1,"websiteUrl"]]]," daha fazla bilgi edin"],"ZuneBP":[[8,"$link",["Faturaland\u0131rma Ayarlar\u0131"],[[1,"onBillingSettingsClick"]]],"\'ndan al"],"I5UWh9":["Nitro, Ma\u011Faza \xfcr\xfcnleri, Sunucu Takviyesi ve daha fazlas\u0131n\u0131 al"],"Ja5Q8Z":["Bir Discord hediye kart\u0131 kap"]}',
-);

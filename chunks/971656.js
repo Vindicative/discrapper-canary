@@ -7,6 +7,7 @@ Q.exports = {
     Vz: "iconAndroid_2zQQDh icon_2zQQDh",
     TN: "iconMetaQuest_2zQQDh icon_2zQQDh",
     uD: "textLink_2zQQDh",
+    tJ: "inlineTextLink_2zQQDh",
     i9: "testModeNotice_2zQQDh",
     t8: "testModeActions_2zQQDh",
     KS: "testModeActionButton_2zQQDh",
@@ -17,8 +18,4 @@ Q.exports = {
     yw: "quarantineLearnMoreLink_2zQQDh",
     fU: "errorCodeNoticeText_2zQQDh",
     wz: "errorCodeNoticeClickable_2zQQDh",
-    NS: "connectionDeprecationNoticeCTAButton_2zQQDh",
-    go: "connectionDeprecationRemindLaterButton_2zQQDh",
-    Y5: "connectionDeprecationNoticeIcon_2zQQDh",
-    JE: "bannerRow_2zQQDh",
 };

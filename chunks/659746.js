@@ -18,16 +18,16 @@ let P = Object.freeze({
     FLASH_TIME_PERCENT: 0.72,
     FLASH_DURATION_PERCENT: 0.08,
 });
-var y =
+var C =
     (((l = {}).PREMIUM_ACTIVATED = "PREMIUM_ACTIVATED"),
     (l.PREMIUM_UPDATED = "PREMIUM_UPDATED"),
     (l.PREMIUM_UPGRADED = "PREMIUM_UPGRADED"),
     (l.GUILD_BOOST_APPLIED = "GUILD_BOOST_APPLIED"),
     (l.PREMIUM_PAYMENT_STARTED = "PREMIUM_PAYMENT_STARTED"),
     l);
-class C extends r.PureComponent {
+class y extends r.PureComponent {
     animation = new h.A.Value(0);
-    static Types = y;
+    static Types = C;
     componentDidMount() {
         this.animate();
     }
@@ -294,6 +294,6 @@ function M(e) {
         l = (0, d.r)(u.A.unsafe_rawColors.WHITE).hex(),
         r = (0, d.r)(u.A.unsafe_rawColors.BRAND_500).hex(),
         s = (0, o.M)(a) ? l : r;
-    return (0, n.jsx)(C, { ...t, theme: a, flashColor: s });
+    return (0, n.jsx)(y, { ...t, theme: a, flashColor: s });
 }
-((M.Types = y), t.d(a, {}, { Ay: M, Or: y }));
+((M.Types = C), t.d(a, {}, { Ay: M, Or: C }));

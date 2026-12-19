@@ -6,12 +6,12 @@ var i,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _,
     E,
-    A,
     f,
+    A,
     h,
     I,
     p,
@@ -23,10 +23,10 @@ var i,
     C,
     O,
     R,
-    L,
-    y = n(852015),
-    D = n(144367),
-    b = n(428420),
+    y,
+    L = n(852015),
+    b = n(144367),
+    D = n(428420),
     v = n(505816),
     P = n(406935),
     M = n(335871),
@@ -76,17 +76,17 @@ var i,
         (d[(d.STATUS_PUSH_DISABLED = 2)] = "STATUS_PUSH_DISABLED"),
         d),
     H =
-        (((c = {})[(c.UNSET = 0)] = "UNSET"),
-        (c[(c.GOOGLE = 1)] = "GOOGLE"),
-        (c[(c.BING = 2)] = "BING"),
-        (c[(c.DUCKDUCKGO = 3)] = "DUCKDUCKGO"),
-        (c[(c.CUSTOM = 4)] = "CUSTOM"),
-        c),
-    j =
-        (((u = {})[(u.OFF = 0)] = "OFF"),
-        (u[(u.ON_FOR_LARGE_GUILDS = 1)] = "ON_FOR_LARGE_GUILDS"),
-        (u[(u.ON = 2)] = "ON"),
+        (((u = {})[(u.UNSET = 0)] = "UNSET"),
+        (u[(u.GOOGLE = 1)] = "GOOGLE"),
+        (u[(u.BING = 2)] = "BING"),
+        (u[(u.DUCKDUCKGO = 3)] = "DUCKDUCKGO"),
+        (u[(u.CUSTOM = 4)] = "CUSTOM"),
         u),
+    j =
+        (((c = {})[(c.OFF = 0)] = "OFF"),
+        (c[(c.ON_FOR_LARGE_GUILDS = 1)] = "ON_FOR_LARGE_GUILDS"),
+        (c[(c.ON = 2)] = "ON"),
+        c),
     W =
         (((_ = {})[(_.ACTIVITY_STATUS_UNSET = 0)] = "ACTIVITY_STATUS_UNSET"),
         (_[(_.ACTIVITY_STATUS_OFF = 1)] = "ACTIVITY_STATUS_OFF"),
@@ -98,19 +98,19 @@ var i,
         (E[(E.ON_FOR_NEW_GUILDS = 1)] = "ON_FOR_NEW_GUILDS"),
         E),
     K =
-        (((A = {})[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET = 0)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL = 1)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME = 2)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE = 3)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE"),
-        A),
-    $ =
-        (((f = {})[(f.UNSET = 0)] = "UNSET"),
-        (f[(f.FRIENDS_ONLY = 1)] = "FRIENDS_ONLY"),
-        (f[(f.FRIENDS_AND_SMALL_GUILDS = 2)] = "FRIENDS_AND_SMALL_GUILDS"),
-        (f[(f.FRIENDS_AND_ALL_GUILDS = 3)] = "FRIENDS_AND_ALL_GUILDS"),
+        (((f = {})[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET = 0)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL = 1)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME = 2)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE = 3)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE"),
         f),
-    X = (((h = {})[(h.UNSPECIFIED = 0)] = "UNSPECIFIED"), (h[(h.REAL_MONEY_GAMING = 1)] = "REAL_MONEY_GAMING"), h),
-    z =
+    $ =
+        (((A = {})[(A.UNSET = 0)] = "UNSET"),
+        (A[(A.FRIENDS_ONLY = 1)] = "FRIENDS_ONLY"),
+        (A[(A.FRIENDS_AND_SMALL_GUILDS = 2)] = "FRIENDS_AND_SMALL_GUILDS"),
+        (A[(A.FRIENDS_AND_ALL_GUILDS = 3)] = "FRIENDS_AND_ALL_GUILDS"),
+        A),
+    z = (((h = {})[(h.UNSPECIFIED = 0)] = "UNSPECIFIED"), (h[(h.REAL_MONEY_GAMING = 1)] = "REAL_MONEY_GAMING"), h),
+    X =
         (((I = {})[(I.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (I[(I.PERSONAL = 1)] = "PERSONAL"),
         (I[(I.GUILD = 2)] = "GUILD"),
@@ -186,51 +186,52 @@ var i,
         (R[(R.REMINDERS = 3)] = "REMINDERS"),
         R),
     ea =
-        (((L = {})[(L.VOICE = 0)] = "VOICE"),
-        (L[(L.STREAM = 1)] = "STREAM"),
-        (L[(L.VIDEO_BACKGROUND = 2)] = "VIDEO_BACKGROUND"),
-        (L[(L.ACTIVITY = 3)] = "ACTIVITY"),
-        (L[(L.IN_APP_REPORTS = 4)] = "IN_APP_REPORTS"),
-        (L[(L.SEARCH_RESULTS = 8)] = "SEARCH_RESULTS"),
-        (L[(L.CONJURE = 10)] = "CONJURE"),
-        L);
+        (((y = {})[(y.VOICE = 0)] = "VOICE"),
+        (y[(y.STREAM = 1)] = "STREAM"),
+        (y[(y.VIDEO_BACKGROUND = 2)] = "VIDEO_BACKGROUND"),
+        (y[(y.ACTIVITY = 3)] = "ACTIVITY"),
+        (y[(y.IN_APP_REPORTS = 4)] = "IN_APP_REPORTS"),
+        (y[(y.SEARCH_RESULTS = 8)] = "SEARCH_RESULTS"),
+        (y[(y.CONJURE = 10)] = "CONJURE"),
+        y);
 class es extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.PreloadedUserSettings", [
             { no: 1, name: "versions", kind: "message", T: () => U.u },
             { no: 2, name: "inbox", kind: "message", T: () => ed },
-            { no: 3, name: "guilds", kind: "message", T: () => eu },
+            { no: 3, name: "guilds", kind: "message", T: () => ec },
             { no: 4, name: "user_content", kind: "message", T: () => eO },
             { no: 5, name: "voice_and_video", kind: "message", T: () => ev },
             { no: 6, name: "text_and_images", kind: "message", T: () => eV },
             { no: 7, name: "notifications", kind: "message", T: () => ej },
             { no: 8, name: "privacy", kind: "message", T: () => eY },
             { no: 9, name: "debug", kind: "message", T: () => e$ },
-            { no: 10, name: "game_library", kind: "message", T: () => ez },
+            { no: 10, name: "game_library", kind: "message", T: () => eX },
             { no: 11, name: "status", kind: "message", T: () => eQ },
             { no: 12, name: "localization", kind: "message", T: () => e1 },
-            { no: 13, name: "appearance", kind: "message", T: () => e5 },
+            { no: 13, name: "appearance", kind: "message", T: () => e8 },
             { no: 14, name: "guild_folders", kind: "message", T: () => tt },
             { no: 15, name: "favorites", kind: "message", T: () => ta },
-            { no: 16, name: "audio_context_settings", kind: "message", T: () => tu },
+            { no: 16, name: "audio_context_settings", kind: "message", T: () => tc },
             { no: 17, name: "communities", kind: "message", T: () => tE },
             { no: 18, name: "broadcast", kind: "message", T: () => tm },
             { no: 19, name: "clips", kind: "message", T: () => tT },
-            { no: 20, name: "for_later", kind: "message", T: () => tD },
-            { no: 21, name: "safety_settings", kind: "message", T: () => tL },
+            { no: 20, name: "for_later", kind: "message", T: () => tb },
+            { no: 21, name: "safety_settings", kind: "message", T: () => ty },
             { no: 22, name: "icymi_settings", kind: "message", T: () => tv },
             { no: 23, name: "applications", kind: "message", T: () => tM },
             { no: 24, name: "ads", kind: "message", T: () => tV },
             { no: 25, name: "in_app_feedback_settings", kind: "message", T: () => t$ },
-            { no: 26, name: "app_version_settings", kind: "message", T: () => tz },
+            { no: 26, name: "app_version_settings", kind: "message", T: () => tX },
             { no: 27, name: "conjure", kind: "message", T: () => tQ },
+            { no: 28, name: "labs", kind: "message", T: () => t1 },
         ]);
     }
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -247,7 +248,7 @@ class es extends v.G {
                     r.inbox = ed.internalBinaryRead(e, e.uint32(), n, r.inbox);
                     break;
                 case 3:
-                    r.guilds = eu.internalBinaryRead(e, e.uint32(), n, r.guilds);
+                    r.guilds = ec.internalBinaryRead(e, e.uint32(), n, r.guilds);
                     break;
                 case 4:
                     r.userContent = eO.internalBinaryRead(e, e.uint32(), n, r.userContent);
@@ -268,7 +269,7 @@ class es extends v.G {
                     r.debug = e$.internalBinaryRead(e, e.uint32(), n, r.debug);
                     break;
                 case 10:
-                    r.gameLibrary = ez.internalBinaryRead(e, e.uint32(), n, r.gameLibrary);
+                    r.gameLibrary = eX.internalBinaryRead(e, e.uint32(), n, r.gameLibrary);
                     break;
                 case 11:
                     r.status = eQ.internalBinaryRead(e, e.uint32(), n, r.status);
@@ -277,7 +278,7 @@ class es extends v.G {
                     r.localization = e1.internalBinaryRead(e, e.uint32(), n, r.localization);
                     break;
                 case 13:
-                    r.appearance = e5.internalBinaryRead(e, e.uint32(), n, r.appearance);
+                    r.appearance = e8.internalBinaryRead(e, e.uint32(), n, r.appearance);
                     break;
                 case 14:
                     r.guildFolders = tt.internalBinaryRead(e, e.uint32(), n, r.guildFolders);
@@ -286,7 +287,7 @@ class es extends v.G {
                     r.favorites = ta.internalBinaryRead(e, e.uint32(), n, r.favorites);
                     break;
                 case 16:
-                    r.audioContextSettings = tu.internalBinaryRead(e, e.uint32(), n, r.audioContextSettings);
+                    r.audioContextSettings = tc.internalBinaryRead(e, e.uint32(), n, r.audioContextSettings);
                     break;
                 case 17:
                     r.communities = tE.internalBinaryRead(e, e.uint32(), n, r.communities);
@@ -298,10 +299,10 @@ class es extends v.G {
                     r.clips = tT.internalBinaryRead(e, e.uint32(), n, r.clips);
                     break;
                 case 20:
-                    r.forLater = tD.internalBinaryRead(e, e.uint32(), n, r.forLater);
+                    r.forLater = tb.internalBinaryRead(e, e.uint32(), n, r.forLater);
                     break;
                 case 21:
-                    r.safetySettings = tL.internalBinaryRead(e, e.uint32(), n, r.safetySettings);
+                    r.safetySettings = ty.internalBinaryRead(e, e.uint32(), n, r.safetySettings);
                     break;
                 case 22:
                     r.icymiSettings = tv.internalBinaryRead(e, e.uint32(), n, r.icymiSettings);
@@ -316,56 +317,60 @@ class es extends v.G {
                     r.inAppFeedbackSettings = t$.internalBinaryRead(e, e.uint32(), n, r.inAppFeedbackSettings);
                     break;
                 case 26:
-                    r.appVersionSettings = tz.internalBinaryRead(e, e.uint32(), n, r.appVersionSettings);
+                    r.appVersionSettings = tX.internalBinaryRead(e, e.uint32(), n, r.appVersionSettings);
                     break;
                 case 27:
                     r.conjure = tQ.internalBinaryRead(e, e.uint32(), n, r.conjure);
+                    break;
+                case 28:
+                    r.labs = t1.internalBinaryRead(e, e.uint32(), n, r.labs);
                     break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.versions && U.u.internalBinaryWrite(e.versions, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
-            e.inbox && ed.internalBinaryWrite(e.inbox, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
-            e.guilds && eu.internalBinaryWrite(e.guilds, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
-            e.userContent && eO.internalBinaryWrite(e.userContent, t.tag(4, y.O0.LengthDelimited).fork(), n).join(),
-            e.voiceAndVideo && ev.internalBinaryWrite(e.voiceAndVideo, t.tag(5, y.O0.LengthDelimited).fork(), n).join(),
-            e.textAndImages && eV.internalBinaryWrite(e.textAndImages, t.tag(6, y.O0.LengthDelimited).fork(), n).join(),
-            e.notifications && ej.internalBinaryWrite(e.notifications, t.tag(7, y.O0.LengthDelimited).fork(), n).join(),
-            e.privacy && eY.internalBinaryWrite(e.privacy, t.tag(8, y.O0.LengthDelimited).fork(), n).join(),
-            e.debug && e$.internalBinaryWrite(e.debug, t.tag(9, y.O0.LengthDelimited).fork(), n).join(),
-            e.gameLibrary && ez.internalBinaryWrite(e.gameLibrary, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
-            e.status && eQ.internalBinaryWrite(e.status, t.tag(11, y.O0.LengthDelimited).fork(), n).join(),
-            e.localization && e1.internalBinaryWrite(e.localization, t.tag(12, y.O0.LengthDelimited).fork(), n).join(),
-            e.appearance && e5.internalBinaryWrite(e.appearance, t.tag(13, y.O0.LengthDelimited).fork(), n).join(),
-            e.guildFolders && tt.internalBinaryWrite(e.guildFolders, t.tag(14, y.O0.LengthDelimited).fork(), n).join(),
-            e.favorites && ta.internalBinaryWrite(e.favorites, t.tag(15, y.O0.LengthDelimited).fork(), n).join(),
+        (e.versions && U.u.internalBinaryWrite(e.versions, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
+            e.inbox && ed.internalBinaryWrite(e.inbox, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            e.guilds && ec.internalBinaryWrite(e.guilds, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            e.userContent && eO.internalBinaryWrite(e.userContent, t.tag(4, L.O0.LengthDelimited).fork(), n).join(),
+            e.voiceAndVideo && ev.internalBinaryWrite(e.voiceAndVideo, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            e.textAndImages && eV.internalBinaryWrite(e.textAndImages, t.tag(6, L.O0.LengthDelimited).fork(), n).join(),
+            e.notifications && ej.internalBinaryWrite(e.notifications, t.tag(7, L.O0.LengthDelimited).fork(), n).join(),
+            e.privacy && eY.internalBinaryWrite(e.privacy, t.tag(8, L.O0.LengthDelimited).fork(), n).join(),
+            e.debug && e$.internalBinaryWrite(e.debug, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
+            e.gameLibrary && eX.internalBinaryWrite(e.gameLibrary, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
+            e.status && eQ.internalBinaryWrite(e.status, t.tag(11, L.O0.LengthDelimited).fork(), n).join(),
+            e.localization && e1.internalBinaryWrite(e.localization, t.tag(12, L.O0.LengthDelimited).fork(), n).join(),
+            e.appearance && e8.internalBinaryWrite(e.appearance, t.tag(13, L.O0.LengthDelimited).fork(), n).join(),
+            e.guildFolders && tt.internalBinaryWrite(e.guildFolders, t.tag(14, L.O0.LengthDelimited).fork(), n).join(),
+            e.favorites && ta.internalBinaryWrite(e.favorites, t.tag(15, L.O0.LengthDelimited).fork(), n).join(),
             e.audioContextSettings &&
-                tu.internalBinaryWrite(e.audioContextSettings, t.tag(16, y.O0.LengthDelimited).fork(), n).join(),
-            e.communities && tE.internalBinaryWrite(e.communities, t.tag(17, y.O0.LengthDelimited).fork(), n).join(),
-            e.broadcast && tm.internalBinaryWrite(e.broadcast, t.tag(18, y.O0.LengthDelimited).fork(), n).join(),
-            e.clips && tT.internalBinaryWrite(e.clips, t.tag(19, y.O0.LengthDelimited).fork(), n).join(),
-            e.forLater && tD.internalBinaryWrite(e.forLater, t.tag(20, y.O0.LengthDelimited).fork(), n).join(),
+                tc.internalBinaryWrite(e.audioContextSettings, t.tag(16, L.O0.LengthDelimited).fork(), n).join(),
+            e.communities && tE.internalBinaryWrite(e.communities, t.tag(17, L.O0.LengthDelimited).fork(), n).join(),
+            e.broadcast && tm.internalBinaryWrite(e.broadcast, t.tag(18, L.O0.LengthDelimited).fork(), n).join(),
+            e.clips && tT.internalBinaryWrite(e.clips, t.tag(19, L.O0.LengthDelimited).fork(), n).join(),
+            e.forLater && tb.internalBinaryWrite(e.forLater, t.tag(20, L.O0.LengthDelimited).fork(), n).join(),
             e.safetySettings &&
-                tL.internalBinaryWrite(e.safetySettings, t.tag(21, y.O0.LengthDelimited).fork(), n).join(),
+                ty.internalBinaryWrite(e.safetySettings, t.tag(21, L.O0.LengthDelimited).fork(), n).join(),
             e.icymiSettings &&
-                tv.internalBinaryWrite(e.icymiSettings, t.tag(22, y.O0.LengthDelimited).fork(), n).join(),
-            e.applications && tM.internalBinaryWrite(e.applications, t.tag(23, y.O0.LengthDelimited).fork(), n).join(),
-            e.ads && tV.internalBinaryWrite(e.ads, t.tag(24, y.O0.LengthDelimited).fork(), n).join(),
+                tv.internalBinaryWrite(e.icymiSettings, t.tag(22, L.O0.LengthDelimited).fork(), n).join(),
+            e.applications && tM.internalBinaryWrite(e.applications, t.tag(23, L.O0.LengthDelimited).fork(), n).join(),
+            e.ads && tV.internalBinaryWrite(e.ads, t.tag(24, L.O0.LengthDelimited).fork(), n).join(),
             e.inAppFeedbackSettings &&
-                t$.internalBinaryWrite(e.inAppFeedbackSettings, t.tag(25, y.O0.LengthDelimited).fork(), n).join(),
+                t$.internalBinaryWrite(e.inAppFeedbackSettings, t.tag(25, L.O0.LengthDelimited).fork(), n).join(),
             e.appVersionSettings &&
-                tz.internalBinaryWrite(e.appVersionSettings, t.tag(26, y.O0.LengthDelimited).fork(), n).join(),
-            e.conjure && tQ.internalBinaryWrite(e.conjure, t.tag(27, y.O0.LengthDelimited).fork(), n).join());
+                tX.internalBinaryWrite(e.appVersionSettings, t.tag(26, L.O0.LengthDelimited).fork(), n).join(),
+            e.conjure && tQ.internalBinaryWrite(e.conjure, t.tag(27, L.O0.LengthDelimited).fork(), n).join(),
+            e.labs && t1.internalBinaryWrite(e.labs, t.tag(28, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let el = new es();
@@ -384,8 +389,8 @@ class eo extends v.G {
     create(e) {
         let t = { currentTab: 0, viewedTutorial: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -406,30 +411,30 @@ class eo extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.currentTab && t.tag(1, y.O0.Varint).int32(e.currentTab),
-            !1 !== e.viewedTutorial && t.tag(2, y.O0.Varint).bool(e.viewedTutorial));
+        (0 !== e.currentTab && t.tag(1, L.O0.Varint).int32(e.currentTab),
+            !1 !== e.viewedTutorial && t.tag(2, L.O0.Varint).bool(e.viewedTutorial));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ed = new eo();
-class ec extends v.G {
+class eu extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AllGuildSettings", [
-            { no: 1, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => ef } },
+            { no: 1, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => eA } },
         ]);
     }
     create(e) {
         let t = { guilds: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -444,7 +449,7 @@ class ec extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -461,7 +466,7 @@ class ec extends v.G {
                     a = t.fixed64().toString();
                     break;
                 case 2:
-                    s = ef.internalBinaryRead(t, t.uint32(), n);
+                    s = eA.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -469,19 +474,19 @@ class ec extends v.G {
                     );
             }
         }
-        e[a ?? "0"] = s ?? ef.create();
+        e[a ?? "0"] = s ?? eA.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.guilds))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
-                ef.internalBinaryWrite(e.guilds[i], t, n),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
+                eA.internalBinaryWrite(e.guilds[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eu = new ec();
+let ec = new eu();
 class e_ extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildDismissibleContentState", [
@@ -501,8 +506,8 @@ class e_ extends v.G {
             numTimesDismissed: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -532,23 +537,23 @@ class e_ extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.dismissed && t.tag(1, y.O0.Varint).bool(e.dismissed),
-            0 !== e.lastDismissedVersion && t.tag(2, y.O0.Varint).uint32(e.lastDismissedVersion),
-            "0" !== e.lastDismissedAtMs && t.tag(3, y.O0.Varint).uint64(e.lastDismissedAtMs),
-            "0" !== e.lastDismissedObjectId && t.tag(4, y.O0.Varint).uint64(e.lastDismissedObjectId),
-            0 !== e.numTimesDismissed && t.tag(5, y.O0.Varint).uint32(e.numTimesDismissed));
+        (!1 !== e.dismissed && t.tag(1, L.O0.Varint).bool(e.dismissed),
+            0 !== e.lastDismissedVersion && t.tag(2, L.O0.Varint).uint32(e.lastDismissedVersion),
+            "0" !== e.lastDismissedAtMs && t.tag(3, L.O0.Varint).uint64(e.lastDismissedAtMs),
+            "0" !== e.lastDismissedObjectId && t.tag(4, L.O0.Varint).uint64(e.lastDismissedObjectId),
+            0 !== e.numTimesDismissed && t.tag(5, L.O0.Varint).uint32(e.numTimesDismissed));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eE = new e_();
-class eA extends v.G {
+class ef extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildSettings", [
             { no: 1, name: "channels", kind: "map", K: 6, V: { kind: "message", T: () => em } },
@@ -575,7 +580,7 @@ class eA extends v.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.discord_users.v1.GuildThemeSourcePreference",
-                    z,
+                    X,
                     "GUILD_THEME_SOURCE_PREFERENCE_",
                 ],
             },
@@ -594,8 +599,8 @@ class eA extends v.G {
             guildThemeSourcePreference: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -659,7 +664,7 @@ class eA extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -710,36 +715,36 @@ class eA extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.channels))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 em.internalBinaryWrite(e.channels[i], t, n),
                 t.join().join());
-        for (let i of (0 !== e.hubProgress && t.tag(2, y.O0.Varint).uint32(e.hubProgress),
-        0 !== e.guildOnboardingProgress && t.tag(3, y.O0.Varint).uint32(e.guildOnboardingProgress),
+        for (let i of (0 !== e.hubProgress && t.tag(2, L.O0.Varint).uint32(e.hubProgress),
+        0 !== e.guildOnboardingProgress && t.tag(3, L.O0.Varint).uint32(e.guildOnboardingProgress),
         e.guildRecentsDismissedAt &&
-            M.D.internalBinaryWrite(e.guildRecentsDismissedAt, t.tag(4, y.O0.LengthDelimited).fork(), n).join(),
-        e.dismissedGuildContent.length && t.tag(5, y.O0.LengthDelimited).bytes(e.dismissedGuildContent),
-        e.joinSound && tI.internalBinaryWrite(e.joinSound, t.tag(6, y.O0.LengthDelimited).fork(), n).join(),
+            M.D.internalBinaryWrite(e.guildRecentsDismissedAt, t.tag(4, L.O0.LengthDelimited).fork(), n).join(),
+        e.dismissedGuildContent.length && t.tag(5, L.O0.LengthDelimited).bytes(e.dismissedGuildContent),
+        e.joinSound && tI.internalBinaryWrite(e.joinSound, t.tag(6, L.O0.LengthDelimited).fork(), n).join(),
         e.mobileRedesignChannelListSettings &&
             e3
-                .internalBinaryWrite(e.mobileRedesignChannelListSettings, t.tag(7, y.O0.LengthDelimited).fork(), n)
+                .internalBinaryWrite(e.mobileRedesignChannelListSettings, t.tag(7, L.O0.LengthDelimited).fork(), n)
                 .join(),
-        !1 !== e.disableRaidAlertPush && t.tag(8, y.O0.Varint).bool(e.disableRaidAlertPush),
-        !1 !== e.disableRaidAlertNag && t.tag(9, y.O0.Varint).bool(e.disableRaidAlertNag),
+        !1 !== e.disableRaidAlertPush && t.tag(8, L.O0.Varint).bool(e.disableRaidAlertPush),
+        !1 !== e.disableRaidAlertNag && t.tag(9, L.O0.Varint).bool(e.disableRaidAlertNag),
         e.customNotificationSoundConfig &&
-            eT.internalBinaryWrite(e.customNotificationSoundConfig, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
-        !1 !== e.leaderboardsDisabled && t.tag(11, y.O0.Varint).bool(e.leaderboardsDisabled),
+            eT.internalBinaryWrite(e.customNotificationSoundConfig, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
+        !1 !== e.leaderboardsDisabled && t.tag(11, L.O0.Varint).bool(e.leaderboardsDisabled),
         Object.keys(e.guildDismissibleContentStates)))
-            (t.tag(12, y.O0.LengthDelimited).fork().tag(1, y.O0.Varint).int32(parseInt(i)),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(12, L.O0.LengthDelimited).fork().tag(1, L.O0.Varint).int32(parseInt(i)),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 eE.internalBinaryWrite(e.guildDismissibleContentStates[i], t, n),
                 t.join().join());
-        0 !== e.guildThemeSourcePreference && t.tag(13, y.O0.Varint).int32(e.guildThemeSourcePreference);
+        0 !== e.guildThemeSourcePreference && t.tag(13, L.O0.Varint).int32(e.guildThemeSourcePreference);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ef = new eA();
+let eA = new ef();
 class eh extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ChannelIconEmoji", [
@@ -751,8 +756,8 @@ class eh extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -776,17 +781,17 @@ class eh extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.id && P.ol.internalBinaryWrite(e.id, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
-            e.name && P.hU.internalBinaryWrite(e.name, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
-            e.color && P.ol.internalBinaryWrite(e.color, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+        (e.id && P.ol.internalBinaryWrite(e.id, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
+            e.name && P.hU.internalBinaryWrite(e.name, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            e.color && P.ol.internalBinaryWrite(e.color, t.tag(3, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eI = new eh();
@@ -801,8 +806,8 @@ class ep extends v.G {
     create(e) {
         let t = { collapsedInInbox: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -831,20 +836,20 @@ class ep extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.collapsedInInbox && t.tag(1, y.O0.Varint).bool(e.collapsedInInbox),
-            e.iconEmoji && eI.internalBinaryWrite(e.iconEmoji, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+        (!1 !== e.collapsedInInbox && t.tag(1, L.O0.Varint).bool(e.collapsedInInbox),
+            e.iconEmoji && eI.internalBinaryWrite(e.iconEmoji, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.customNotificationSoundConfig &&
                 eT
-                    .internalBinaryWrite(e.customNotificationSoundConfig, t.tag(3, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.customNotificationSoundConfig, t.tag(3, L.O0.LengthDelimited).fork(), n)
                     .join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let em = new ep();
@@ -857,8 +862,8 @@ class eg extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -874,16 +879,16 @@ class eg extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         e.notificationSoundPackId &&
-            P.hU.internalBinaryWrite(e.notificationSoundPackId, t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            P.hU.internalBinaryWrite(e.notificationSoundPackId, t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eT = new eg();
@@ -899,8 +904,8 @@ class eS extends v.G {
     create(e) {
         let t = { lastDismissedVersion: 0, lastDismissedAtMs: "0", lastDismissedObjectId: "0", numTimesDismissed: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -927,18 +932,18 @@ class eS extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.lastDismissedVersion && t.tag(1, y.O0.Varint).uint32(e.lastDismissedVersion),
-            "0" !== e.lastDismissedAtMs && t.tag(2, y.O0.Varint).uint64(e.lastDismissedAtMs),
-            "0" !== e.lastDismissedObjectId && t.tag(3, y.O0.Varint).uint64(e.lastDismissedObjectId),
-            0 !== e.numTimesDismissed && t.tag(4, y.O0.Varint).uint32(e.numTimesDismissed));
+        (0 !== e.lastDismissedVersion && t.tag(1, L.O0.Varint).uint32(e.lastDismissedVersion),
+            "0" !== e.lastDismissedAtMs && t.tag(2, L.O0.Varint).uint64(e.lastDismissedAtMs),
+            "0" !== e.lastDismissedObjectId && t.tag(3, L.O0.Varint).uint64(e.lastDismissedObjectId),
+            0 !== e.numTimesDismissed && t.tag(4, L.O0.Varint).uint32(e.numTimesDismissed));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eN = new eS();
@@ -971,8 +976,8 @@ class eC extends v.G {
             contextualReferralUpsellDismissalsVersion: "0",
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1034,7 +1039,7 @@ class eC extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -1062,40 +1067,40 @@ class eC extends v.G {
         e[a ?? 0] = s ?? eN.create();
     }
     internalBinaryWrite(e, t, n) {
-        for (let i of (e.dismissedContents.length && t.tag(1, y.O0.LengthDelimited).bytes(e.dismissedContents),
+        for (let i of (e.dismissedContents.length && t.tag(1, L.O0.LengthDelimited).bytes(e.dismissedContents),
         e.lastDismissedOutboundPromotionStartDate &&
             P.hU
                 .internalBinaryWrite(
                     e.lastDismissedOutboundPromotionStartDate,
-                    t.tag(2, y.O0.LengthDelimited).fork(),
+                    t.tag(2, L.O0.LengthDelimited).fork(),
                     n,
                 )
                 .join(),
         e.premiumTier0ModalDismissedAt &&
-            M.D.internalBinaryWrite(e.premiumTier0ModalDismissedAt, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
+            M.D.internalBinaryWrite(e.premiumTier0ModalDismissedAt, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
         e.guildOnboardingUpsellDismissedAt &&
             M.D.internalBinaryWrite(
                 e.guildOnboardingUpsellDismissedAt,
-                t.tag(4, y.O0.LengthDelimited).fork(),
+                t.tag(4, L.O0.LengthDelimited).fork(),
                 n,
             ).join(),
         e.safetyUserSentimentNoticeDismissedAt &&
             M.D.internalBinaryWrite(
                 e.safetyUserSentimentNoticeDismissedAt,
-                t.tag(5, y.O0.LengthDelimited).fork(),
+                t.tag(5, L.O0.LengthDelimited).fork(),
                 n,
             ).join(),
-        "0" !== e.lastReceivedChangelogId && t.tag(6, y.O0.Bit64).fixed64(e.lastReceivedChangelogId),
+        "0" !== e.lastReceivedChangelogId && t.tag(6, L.O0.Bit64).fixed64(e.lastReceivedChangelogId),
         Object.keys(e.recurringDismissibleContentStates)))
-            (t.tag(7, y.O0.LengthDelimited).fork().tag(1, y.O0.Varint).int32(parseInt(i)),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(7, L.O0.LengthDelimited).fork().tag(1, L.O0.Varint).int32(parseInt(i)),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 eN.internalBinaryWrite(e.recurringDismissibleContentStates[i], t, n),
                 t.join().join());
-        ("0" !== e.lastGiftIntentDismissedAtMs && t.tag(8, y.O0.Bit64).fixed64(e.lastGiftIntentDismissedAtMs),
+        ("0" !== e.lastGiftIntentDismissedAtMs && t.tag(8, L.O0.Bit64).fixed64(e.lastGiftIntentDismissedAtMs),
             "0" !== e.contextualReferralUpsellDismissalsVersion &&
-                t.tag(9, y.O0.Bit64).fixed64(e.contextualReferralUpsellDismissalsVersion));
+                t.tag(9, L.O0.Bit64).fixed64(e.contextualReferralUpsellDismissalsVersion));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eO = new eC();
@@ -1109,8 +1114,8 @@ class eR extends v.G {
     create(e) {
         let t = { id: "0", assetHash: "" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1131,20 +1136,20 @@ class eR extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("0" !== e.id && t.tag(1, y.O0.Bit64).fixed64(e.id),
-            "" !== e.assetHash && t.tag(2, y.O0.LengthDelimited).string(e.assetHash));
+        ("0" !== e.id && t.tag(1, L.O0.Bit64).fixed64(e.id),
+            "" !== e.assetHash && t.tag(2, L.O0.LengthDelimited).string(e.assetHash));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eL = new eR();
-class ey extends v.G {
+let ey = new eR();
+class eL extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.VideoFilterBackgroundBlur", [
             { no: 1, name: "use_blur", kind: "scalar", T: 8 },
@@ -1153,8 +1158,8 @@ class ey extends v.G {
     create(e) {
         let t = { useBlur: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1169,29 +1174,29 @@ class ey extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.useBlur && t.tag(1, y.O0.Varint).bool(e.useBlur);
+        !1 !== e.useBlur && t.tag(1, L.O0.Varint).bool(e.useBlur);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eD = new ey();
-class eb extends v.G {
+let eb = new eL();
+class eD extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.VoiceAndVideoSettings", [
-            { no: 1, name: "blur", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eD },
+            { no: 1, name: "blur", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eb },
             { no: 2, name: "preset_option", kind: "scalar", oneof: "videoBackgroundFilterDesktop", T: 13 },
-            { no: 3, name: "custom_asset", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => eL },
+            { no: 3, name: "custom_asset", kind: "message", oneof: "videoBackgroundFilterDesktop", T: () => ey },
             { no: 5, name: "always_preview_video", kind: "message", T: () => P._t },
             { no: 6, name: "afk_timeout", kind: "message", T: () => P.ZQ },
             { no: 7, name: "stream_notifications_enabled", kind: "message", T: () => P._t },
             { no: 8, name: "native_phone_integration_enabled", kind: "message", T: () => P._t },
-            { no: 9, name: "soundboard_settings", kind: "message", T: () => tf },
+            { no: 9, name: "soundboard_settings", kind: "message", T: () => tA },
             { no: 10, name: "disable_stream_previews", kind: "message", T: () => P._t },
             { no: 11, name: "soundmoji_volume", kind: "message", T: () => P.uN },
         ]);
@@ -1199,8 +1204,8 @@ class eb extends v.G {
     create(e) {
         let t = { videoBackgroundFilterDesktop: { oneofKind: void 0 } };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1213,7 +1218,7 @@ class eb extends v.G {
                 case 1:
                     r.videoBackgroundFilterDesktop = {
                         oneofKind: "blur",
-                        blur: eD.internalBinaryRead(e, e.uint32(), n, r.videoBackgroundFilterDesktop.blur),
+                        blur: eb.internalBinaryRead(e, e.uint32(), n, r.videoBackgroundFilterDesktop.blur),
                     };
                     break;
                 case 2:
@@ -1222,7 +1227,7 @@ class eb extends v.G {
                 case 3:
                     r.videoBackgroundFilterDesktop = {
                         oneofKind: "customAsset",
-                        customAsset: eL.internalBinaryRead(
+                        customAsset: ey.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -1253,7 +1258,7 @@ class eb extends v.G {
                     );
                     break;
                 case 9:
-                    r.soundboardSettings = tf.internalBinaryRead(e, e.uint32(), n, r.soundboardSettings);
+                    r.soundboardSettings = tA.internalBinaryRead(e, e.uint32(), n, r.soundboardSettings);
                     break;
                 case 10:
                     r.disableStreamPreviews = P._t.internalBinaryRead(e, e.uint32(), n, r.disableStreamPreviews);
@@ -1266,46 +1271,46 @@ class eb extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         ("blur" === e.videoBackgroundFilterDesktop.oneofKind &&
-            eD
-                .internalBinaryWrite(e.videoBackgroundFilterDesktop.blur, t.tag(1, y.O0.LengthDelimited).fork(), n)
+            eb
+                .internalBinaryWrite(e.videoBackgroundFilterDesktop.blur, t.tag(1, L.O0.LengthDelimited).fork(), n)
                 .join(),
             "presetOption" === e.videoBackgroundFilterDesktop.oneofKind &&
-                t.tag(2, y.O0.Varint).uint32(e.videoBackgroundFilterDesktop.presetOption),
+                t.tag(2, L.O0.Varint).uint32(e.videoBackgroundFilterDesktop.presetOption),
             "customAsset" === e.videoBackgroundFilterDesktop.oneofKind &&
-                eL
+                ey
                     .internalBinaryWrite(
                         e.videoBackgroundFilterDesktop.customAsset,
-                        t.tag(3, y.O0.LengthDelimited).fork(),
+                        t.tag(3, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.alwaysPreviewVideo &&
-                P._t.internalBinaryWrite(e.alwaysPreviewVideo, t.tag(5, y.O0.LengthDelimited).fork(), n).join(),
-            e.afkTimeout && P.ZQ.internalBinaryWrite(e.afkTimeout, t.tag(6, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.alwaysPreviewVideo, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            e.afkTimeout && P.ZQ.internalBinaryWrite(e.afkTimeout, t.tag(6, L.O0.LengthDelimited).fork(), n).join(),
             e.streamNotificationsEnabled &&
-                P._t.internalBinaryWrite(e.streamNotificationsEnabled, t.tag(7, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.streamNotificationsEnabled, t.tag(7, L.O0.LengthDelimited).fork(), n).join(),
             e.nativePhoneIntegrationEnabled &&
                 P._t
-                    .internalBinaryWrite(e.nativePhoneIntegrationEnabled, t.tag(8, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.nativePhoneIntegrationEnabled, t.tag(8, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.soundboardSettings &&
-                tf.internalBinaryWrite(e.soundboardSettings, t.tag(9, y.O0.LengthDelimited).fork(), n).join(),
+                tA.internalBinaryWrite(e.soundboardSettings, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
             e.disableStreamPreviews &&
-                P._t.internalBinaryWrite(e.disableStreamPreviews, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.disableStreamPreviews, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
             e.soundmojiVolume &&
-                P.uN.internalBinaryWrite(e.soundmojiVolume, t.tag(11, y.O0.LengthDelimited).fork(), n).join());
+                P.uN.internalBinaryWrite(e.soundmojiVolume, t.tag(11, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ev = new eb();
+let ev = new eD();
 class eP extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ExplicitContentSettings", [
@@ -1332,8 +1337,8 @@ class eP extends v.G {
     create(e) {
         let t = { explicitContentGuilds: 0, explicitContentFriendDm: 0, explicitContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1357,17 +1362,17 @@ class eP extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.explicitContentGuilds && t.tag(1, y.O0.Varint).int32(e.explicitContentGuilds),
-            0 !== e.explicitContentFriendDm && t.tag(2, y.O0.Varint).int32(e.explicitContentFriendDm),
-            0 !== e.explicitContentNonFriendDm && t.tag(3, y.O0.Varint).int32(e.explicitContentNonFriendDm));
+        (0 !== e.explicitContentGuilds && t.tag(1, L.O0.Varint).int32(e.explicitContentGuilds),
+            0 !== e.explicitContentFriendDm && t.tag(2, L.O0.Varint).int32(e.explicitContentFriendDm),
+            0 !== e.explicitContentNonFriendDm && t.tag(3, L.O0.Varint).int32(e.explicitContentNonFriendDm));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eM = new eP();
@@ -1397,8 +1402,8 @@ class eU extends v.G {
     create(e) {
         let t = { goreContentGuilds: 0, goreContentFriendDm: 0, goreContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1422,17 +1427,17 @@ class eU extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.goreContentGuilds && t.tag(1, y.O0.Varint).int32(e.goreContentGuilds),
-            0 !== e.goreContentFriendDm && t.tag(2, y.O0.Varint).int32(e.goreContentFriendDm),
-            0 !== e.goreContentNonFriendDm && t.tag(3, y.O0.Varint).int32(e.goreContentNonFriendDm));
+        (0 !== e.goreContentGuilds && t.tag(1, L.O0.Varint).int32(e.goreContentGuilds),
+            0 !== e.goreContentFriendDm && t.tag(2, L.O0.Varint).int32(e.goreContentFriendDm),
+            0 !== e.goreContentNonFriendDm && t.tag(3, L.O0.Varint).int32(e.goreContentNonFriendDm));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ew = new eU();
@@ -1462,8 +1467,8 @@ class eG extends v.G {
     create(e) {
         let t = { selfHarmContentGuilds: 0, selfHarmContentFriendDm: 0, selfHarmContentNonFriendDm: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1487,17 +1492,17 @@ class eG extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.selfHarmContentGuilds && t.tag(1, y.O0.Varint).int32(e.selfHarmContentGuilds),
-            0 !== e.selfHarmContentFriendDm && t.tag(2, y.O0.Varint).int32(e.selfHarmContentFriendDm),
-            0 !== e.selfHarmContentNonFriendDm && t.tag(3, y.O0.Varint).int32(e.selfHarmContentNonFriendDm));
+        (0 !== e.selfHarmContentGuilds && t.tag(1, L.O0.Varint).int32(e.selfHarmContentGuilds),
+            0 !== e.selfHarmContentFriendDm && t.tag(2, L.O0.Varint).int32(e.selfHarmContentFriendDm),
+            0 !== e.selfHarmContentNonFriendDm && t.tag(3, L.O0.Varint).int32(e.selfHarmContentNonFriendDm));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ex = new eG();
@@ -1512,8 +1517,8 @@ class ek extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1537,18 +1542,18 @@ class ek extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.profanity && P._t.internalBinaryWrite(e.profanity, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+        (e.profanity && P._t.internalBinaryWrite(e.profanity, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.sexualContent &&
-                P._t.internalBinaryWrite(e.sexualContent, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
-            e.slurs && P._t.internalBinaryWrite(e.slurs, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.sexualContent, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            e.slurs && P._t.internalBinaryWrite(e.slurs, t.tag(3, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eF = new ek();
@@ -1616,8 +1621,8 @@ class eB extends v.G {
             searchProvider: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -1777,100 +1782,100 @@ class eB extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.diversitySurrogate &&
-            P.hU.internalBinaryWrite(e.diversitySurrogate, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+            P.hU.internalBinaryWrite(e.diversitySurrogate, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.useRichChatInput &&
-                P._t.internalBinaryWrite(e.useRichChatInput, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.useRichChatInput, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.useThreadSidebar &&
-                P._t.internalBinaryWrite(e.useThreadSidebar, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.useThreadSidebar, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
             e.renderSpoilers &&
-                P.hU.internalBinaryWrite(e.renderSpoilers, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+                P.hU.internalBinaryWrite(e.renderSpoilers, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
         for (let n = 0; n < e.emojiPickerCollapsedSections.length; n++)
-            t.tag(5, y.O0.LengthDelimited).string(e.emojiPickerCollapsedSections[n]);
+            t.tag(5, L.O0.LengthDelimited).string(e.emojiPickerCollapsedSections[n]);
         for (let n = 0; n < e.stickerPickerCollapsedSections.length; n++)
-            t.tag(6, y.O0.LengthDelimited).string(e.stickerPickerCollapsedSections[n]);
+            t.tag(6, L.O0.LengthDelimited).string(e.stickerPickerCollapsedSections[n]);
         (e.viewImageDescriptions &&
-            P._t.internalBinaryWrite(e.viewImageDescriptions, t.tag(7, y.O0.LengthDelimited).fork(), n).join(),
+            P._t.internalBinaryWrite(e.viewImageDescriptions, t.tag(7, L.O0.LengthDelimited).fork(), n).join(),
             e.showCommandSuggestions &&
-                P._t.internalBinaryWrite(e.showCommandSuggestions, t.tag(8, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.showCommandSuggestions, t.tag(8, L.O0.LengthDelimited).fork(), n).join(),
             e.inlineAttachmentMedia &&
-                P._t.internalBinaryWrite(e.inlineAttachmentMedia, t.tag(9, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.inlineAttachmentMedia, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
             e.inlineEmbedMedia &&
-                P._t.internalBinaryWrite(e.inlineEmbedMedia, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
-            e.gifAutoPlay && P._t.internalBinaryWrite(e.gifAutoPlay, t.tag(11, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.inlineEmbedMedia, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
+            e.gifAutoPlay && P._t.internalBinaryWrite(e.gifAutoPlay, t.tag(11, L.O0.LengthDelimited).fork(), n).join(),
             e.renderEmbeds &&
-                P._t.internalBinaryWrite(e.renderEmbeds, t.tag(12, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.renderEmbeds, t.tag(12, L.O0.LengthDelimited).fork(), n).join(),
             e.renderReactions &&
-                P._t.internalBinaryWrite(e.renderReactions, t.tag(13, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.renderReactions, t.tag(13, L.O0.LengthDelimited).fork(), n).join(),
             e.animateEmoji &&
-                P._t.internalBinaryWrite(e.animateEmoji, t.tag(14, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.animateEmoji, t.tag(14, L.O0.LengthDelimited).fork(), n).join(),
             e.animateStickers &&
-                P.ZQ.internalBinaryWrite(e.animateStickers, t.tag(15, y.O0.LengthDelimited).fork(), n).join(),
+                P.ZQ.internalBinaryWrite(e.animateStickers, t.tag(15, L.O0.LengthDelimited).fork(), n).join(),
             e.enableTtsCommand &&
-                P._t.internalBinaryWrite(e.enableTtsCommand, t.tag(16, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.enableTtsCommand, t.tag(16, L.O0.LengthDelimited).fork(), n).join(),
             e.messageDisplayCompact &&
-                P._t.internalBinaryWrite(e.messageDisplayCompact, t.tag(17, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.messageDisplayCompact, t.tag(17, L.O0.LengthDelimited).fork(), n).join(),
             e.explicitContentFilter &&
-                P.ZQ.internalBinaryWrite(e.explicitContentFilter, t.tag(19, y.O0.LengthDelimited).fork(), n).join(),
+                P.ZQ.internalBinaryWrite(e.explicitContentFilter, t.tag(19, L.O0.LengthDelimited).fork(), n).join(),
             e.viewNsfwGuilds &&
-                P._t.internalBinaryWrite(e.viewNsfwGuilds, t.tag(20, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.viewNsfwGuilds, t.tag(20, L.O0.LengthDelimited).fork(), n).join(),
             e.convertEmoticons &&
-                P._t.internalBinaryWrite(e.convertEmoticons, t.tag(21, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.convertEmoticons, t.tag(21, L.O0.LengthDelimited).fork(), n).join(),
             e.expressionSuggestionsEnabled &&
                 P._t
-                    .internalBinaryWrite(e.expressionSuggestionsEnabled, t.tag(22, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.expressionSuggestionsEnabled, t.tag(22, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.viewNsfwCommands &&
-                P._t.internalBinaryWrite(e.viewNsfwCommands, t.tag(23, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.viewNsfwCommands, t.tag(23, L.O0.LengthDelimited).fork(), n).join(),
             e.useLegacyChatInput &&
-                P._t.internalBinaryWrite(e.useLegacyChatInput, t.tag(24, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.useLegacyChatInput, t.tag(24, L.O0.LengthDelimited).fork(), n).join());
         for (let n = 0; n < e.soundboardPickerCollapsedSections.length; n++)
-            t.tag(25, y.O0.LengthDelimited).string(e.soundboardPickerCollapsedSections[n]);
-        (e.dmSpamFilter && P.ZQ.internalBinaryWrite(e.dmSpamFilter, t.tag(26, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.dmSpamFilterV2 && t.tag(27, y.O0.Varint).int32(e.dmSpamFilterV2),
+            t.tag(25, L.O0.LengthDelimited).string(e.soundboardPickerCollapsedSections[n]);
+        (e.dmSpamFilter && P.ZQ.internalBinaryWrite(e.dmSpamFilter, t.tag(26, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.dmSpamFilterV2 && t.tag(27, L.O0.Varint).int32(e.dmSpamFilterV2),
             e.includeStickersInAutocomplete &&
                 P._t
-                    .internalBinaryWrite(e.includeStickersInAutocomplete, t.tag(28, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.includeStickersInAutocomplete, t.tag(28, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.explicitContentSettings &&
-                eM.internalBinaryWrite(e.explicitContentSettings, t.tag(29, y.O0.LengthDelimited).fork(), n).join(),
+                eM.internalBinaryWrite(e.explicitContentSettings, t.tag(29, L.O0.LengthDelimited).fork(), n).join(),
             e.keywordFilterSettings &&
-                eF.internalBinaryWrite(e.keywordFilterSettings, t.tag(30, y.O0.LengthDelimited).fork(), n).join(),
+                eF.internalBinaryWrite(e.keywordFilterSettings, t.tag(30, L.O0.LengthDelimited).fork(), n).join(),
             e.includeSoundmojiInAutocomplete &&
                 P._t
-                    .internalBinaryWrite(e.includeSoundmojiInAutocomplete, t.tag(31, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.includeSoundmojiInAutocomplete, t.tag(31, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.goreContentSettings &&
-                ew.internalBinaryWrite(e.goreContentSettings, t.tag(32, y.O0.LengthDelimited).fork(), n).join(),
+                ew.internalBinaryWrite(e.goreContentSettings, t.tag(32, L.O0.LengthDelimited).fork(), n).join(),
             e.defaultReactionEmoji &&
-                tY.internalBinaryWrite(e.defaultReactionEmoji, t.tag(33, y.O0.LengthDelimited).fork(), n).join(),
+                tY.internalBinaryWrite(e.defaultReactionEmoji, t.tag(33, L.O0.LengthDelimited).fork(), n).join(),
             e.showMentionSuggestions &&
-                P._t.internalBinaryWrite(e.showMentionSuggestions, t.tag(34, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.showMentionSuggestions, t.tag(34, L.O0.LengthDelimited).fork(), n).join(),
             e.selfHarmContentSettings &&
-                ex.internalBinaryWrite(e.selfHarmContentSettings, t.tag(35, y.O0.LengthDelimited).fork(), n).join(),
+                ex.internalBinaryWrite(e.selfHarmContentSettings, t.tag(35, L.O0.LengthDelimited).fork(), n).join(),
             e.isCrossDmSearchEnabled &&
-                P._t.internalBinaryWrite(e.isCrossDmSearchEnabled, t.tag(36, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.searchProvider && t.tag(37, y.O0.Varint).int32(e.searchProvider),
+                P._t.internalBinaryWrite(e.isCrossDmSearchEnabled, t.tag(36, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.searchProvider && t.tag(37, L.O0.Varint).int32(e.searchProvider),
             e.customSearchUrl &&
-                P.hU.internalBinaryWrite(e.customSearchUrl, t.tag(38, y.O0.LengthDelimited).fork(), n).join(),
+                P.hU.internalBinaryWrite(e.customSearchUrl, t.tag(38, L.O0.LengthDelimited).fork(), n).join(),
             e.includeGameMentionsInAutocomplete &&
                 P._t
-                    .internalBinaryWrite(e.includeGameMentionsInAutocomplete, t.tag(39, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.includeGameMentionsInAutocomplete, t.tag(39, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.inlineEmojiSuggestionsEnabled &&
                 P._t
-                    .internalBinaryWrite(e.inlineEmojiSuggestionsEnabled, t.tag(40, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.inlineEmojiSuggestionsEnabled, t.tag(40, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.displayCompactAvatars &&
-                P._t.internalBinaryWrite(e.displayCompactAvatars, t.tag(41, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.displayCompactAvatars, t.tag(41, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eV = new eB();
@@ -1919,6 +1924,7 @@ class eH extends v.G {
             { no: 25, name: "notify_friends_on_come_online", kind: "message", T: () => P._t },
             { no: 26, name: "notify_server_members_on_go_live", kind: "message", T: () => P._t },
             { no: 27, name: "notify_friends_on_custom_status_update", kind: "message", T: () => P._t },
+            { no: 28, name: "contextual_mention_badge_colors", kind: "message", T: () => P._t },
         ]);
     }
     create(e) {
@@ -1930,8 +1936,8 @@ class eH extends v.G {
             customStatusPushNotifications: 0,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2117,53 +2123,61 @@ class eH extends v.G {
                         r.notifyFriendsOnCustomStatusUpdate,
                     );
                     break;
+                case 28:
+                    r.contextualMentionBadgeColors = P._t.internalBinaryRead(
+                        e,
+                        e.uint32(),
+                        n,
+                        r.contextualMentionBadgeColors,
+                    );
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.showInAppNotifications &&
-            P._t.internalBinaryWrite(e.showInAppNotifications, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+            P._t.internalBinaryWrite(e.showInAppNotifications, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.notifyFriendsOnGoLive &&
-                P._t.internalBinaryWrite(e.notifyFriendsOnGoLive, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.notifyFriendsOnGoLive, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             "0" !== e.notificationCenterAckedBeforeId &&
-                t.tag(3, y.O0.Bit64).fixed64(e.notificationCenterAckedBeforeId),
+                t.tag(3, L.O0.Bit64).fixed64(e.notificationCenterAckedBeforeId),
             e.enableBurstReactionNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableBurstReactionNotifications, t.tag(4, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableBurstReactionNotifications, t.tag(4, L.O0.LengthDelimited).fork(), n)
                     .join(),
-            e.quietMode && P._t.internalBinaryWrite(e.quietMode, t.tag(5, y.O0.LengthDelimited).fork(), n).join(),
-            "0" !== e.focusModeExpiresAtMs && t.tag(6, y.O0.Bit64).fixed64(e.focusModeExpiresAtMs),
-            0 !== e.reactionNotifications && t.tag(7, y.O0.Varint).int32(e.reactionNotifications),
-            0 !== e.gameActivityNotifications && t.tag(8, y.O0.Varint).int32(e.gameActivityNotifications),
-            0 !== e.customStatusPushNotifications && t.tag(9, y.O0.Varint).int32(e.customStatusPushNotifications),
+            e.quietMode && P._t.internalBinaryWrite(e.quietMode, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            "0" !== e.focusModeExpiresAtMs && t.tag(6, L.O0.Bit64).fixed64(e.focusModeExpiresAtMs),
+            0 !== e.reactionNotifications && t.tag(7, L.O0.Varint).int32(e.reactionNotifications),
+            0 !== e.gameActivityNotifications && t.tag(8, L.O0.Varint).int32(e.gameActivityNotifications),
+            0 !== e.customStatusPushNotifications && t.tag(9, L.O0.Varint).int32(e.customStatusPushNotifications),
             e.gameActivityExcludeSteamNotifications &&
                 P._t
                     .internalBinaryWrite(
                         e.gameActivityExcludeSteamNotifications,
-                        t.tag(10, y.O0.LengthDelimited).fork(),
+                        t.tag(10, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.enableVoiceActivityNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableVoiceActivityNotifications, t.tag(11, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableVoiceActivityNotifications, t.tag(11, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableFriendOnlineNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableFriendOnlineNotifications, t.tag(12, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableFriendOnlineNotifications, t.tag(12, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableUserResurrectionNotifications &&
                 P._t
                     .internalBinaryWrite(
                         e.enableUserResurrectionNotifications,
-                        t.tag(13, y.O0.LengthDelimited).fork(),
+                        t.tag(13, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
@@ -2171,43 +2185,43 @@ class eH extends v.G {
                 P._t
                     .internalBinaryWrite(
                         e.enableFriendAnniversaryNotifications,
-                        t.tag(14, y.O0.LengthDelimited).fork(),
+                        t.tag(14, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.enableGameUpdateNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableGameUpdateNotifications, t.tag(15, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableGameUpdateNotifications, t.tag(15, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableProfileUpdatesNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableProfileUpdatesNotifications, t.tag(16, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableProfileUpdatesNotifications, t.tag(16, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableServerTrendingNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableServerTrendingNotifications, t.tag(17, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableServerTrendingNotifications, t.tag(17, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableDmReplyNudgeReminders &&
                 P._t
-                    .internalBinaryWrite(e.enableDmReplyNudgeReminders, t.tag(18, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableDmReplyNudgeReminders, t.tag(18, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableSummaryReminderNotifications &&
                 P._t
                     .internalBinaryWrite(
                         e.enableSummaryReminderNotifications,
-                        t.tag(19, y.O0.LengthDelimited).fork(),
+                        t.tag(19, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.enableGdmAllReactionNotifications &&
                 P._t
-                    .internalBinaryWrite(e.enableGdmAllReactionNotifications, t.tag(20, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.enableGdmAllReactionNotifications, t.tag(20, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.enableFriendGamingActivityNotifications &&
                 P._t
                     .internalBinaryWrite(
                         e.enableFriendGamingActivityNotifications,
-                        t.tag(21, y.O0.LengthDelimited).fork(),
+                        t.tag(21, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
@@ -2215,7 +2229,7 @@ class eH extends v.G {
                 P._t
                     .internalBinaryWrite(
                         e.enableUpcomingServerEventNotifications,
-                        t.tag(22, y.O0.LengthDelimited).fork(),
+                        t.tag(22, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
@@ -2223,26 +2237,30 @@ class eH extends v.G {
                 P._t
                     .internalBinaryWrite(
                         e.enableScreenDowntimeScheduleNotifications,
-                        t.tag(23, y.O0.LengthDelimited).fork(),
+                        t.tag(23, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.notifyFriendsOnProfileUpdate &&
                 P._t
-                    .internalBinaryWrite(e.notifyFriendsOnProfileUpdate, t.tag(24, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.notifyFriendsOnProfileUpdate, t.tag(24, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.notifyFriendsOnComeOnline &&
-                P._t.internalBinaryWrite(e.notifyFriendsOnComeOnline, t.tag(25, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.notifyFriendsOnComeOnline, t.tag(25, L.O0.LengthDelimited).fork(), n).join(),
             e.notifyServerMembersOnGoLive &&
                 P._t
-                    .internalBinaryWrite(e.notifyServerMembersOnGoLive, t.tag(26, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.notifyServerMembersOnGoLive, t.tag(26, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.notifyFriendsOnCustomStatusUpdate &&
                 P._t
-                    .internalBinaryWrite(e.notifyFriendsOnCustomStatusUpdate, t.tag(27, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.notifyFriendsOnCustomStatusUpdate, t.tag(27, L.O0.LengthDelimited).fork(), n)
+                    .join(),
+            e.contextualMentionBadgeColors &&
+                P._t
+                    .internalBinaryWrite(e.contextualMentionBadgeColors, t.tag(28, L.O0.LengthDelimited).fork(), n)
                     .join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ej = new eH();
@@ -2316,10 +2334,11 @@ class eW extends v.G {
                 name: "ad_topic_opt_outs",
                 kind: "enum",
                 repeat: 1,
-                T: () => ["discord_protos.discord_users.v1.AdTopic", X, "AD_TOPIC_"],
+                T: () => ["discord_protos.discord_users.v1.AdTopic", z, "AD_TOPIC_"],
             },
             { no: 35, name: "swp_message_promotion_opted_out", kind: "message", T: () => P._t },
             { no: 36, name: "personal_access_opted_out", kind: "message", T: () => P._t },
+            { no: 37, name: "dm_friends_only", kind: "message", T: () => P._t },
         ]);
     }
     create(e) {
@@ -2338,8 +2357,8 @@ class eW extends v.G {
             adTopicOptOuts: [],
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2366,7 +2385,7 @@ class eW extends v.G {
                     );
                     break;
                 case 3:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.restrictedGuildIds.push(e.fixed64().toString());
                     else r.restrictedGuildIds.push(e.fixed64().toString());
                     break;
@@ -2392,7 +2411,7 @@ class eW extends v.G {
                     r.friendDiscoveryFlags = P.ZQ.internalBinaryRead(e, e.uint32(), n, r.friendDiscoveryFlags);
                     break;
                 case 13:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;)
                             r.activityRestrictedGuildIds.push(e.fixed64().toString());
                     else r.activityRestrictedGuildIds.push(e.fixed64().toString());
@@ -2401,13 +2420,13 @@ class eW extends v.G {
                     r.defaultGuildsActivityRestricted = e.int32();
                     break;
                 case 15:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;)
                             r.activityJoiningRestrictedGuildIds.push(e.fixed64().toString());
                     else r.activityJoiningRestrictedGuildIds.push(e.fixed64().toString());
                     break;
                 case 16:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;)
                             r.messageRequestRestrictedGuildIds.push(e.fixed64().toString());
                     else r.messageRequestRestrictedGuildIds.push(e.fixed64().toString());
@@ -2484,7 +2503,7 @@ class eW extends v.G {
                     r.hideFriendRequestNotes = P._t.internalBinaryRead(e, e.uint32(), n, r.hideFriendRequestNotes);
                     break;
                 case 34:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.adTopicOptOuts.push(e.int32());
                     else r.adTopicOptOuts.push(e.int32());
                     break;
@@ -2499,12 +2518,15 @@ class eW extends v.G {
                 case 36:
                     r.personalAccessOptedOut = P._t.internalBinaryRead(e, e.uint32(), n, r.personalAccessOptedOut);
                     break;
+                case 37:
+                    r.dmFriendsOnly = P._t.internalBinaryRead(e, e.uint32(), n, r.dmFriendsOnly);
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -2513,51 +2535,51 @@ class eW extends v.G {
         if (
             (e.allowActivityPartyPrivacyFriends &&
                 P._t
-                    .internalBinaryWrite(e.allowActivityPartyPrivacyFriends, t.tag(1, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.allowActivityPartyPrivacyFriends, t.tag(1, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.allowActivityPartyPrivacyVoiceChannel &&
                 P._t
                     .internalBinaryWrite(
                         e.allowActivityPartyPrivacyVoiceChannel,
-                        t.tag(2, y.O0.LengthDelimited).fork(),
+                        t.tag(2, L.O0.LengthDelimited).fork(),
                         n,
                     )
                     .join(),
             e.restrictedGuildIds.length)
         ) {
-            t.tag(3, y.O0.LengthDelimited).fork();
+            t.tag(3, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.restrictedGuildIds.length; n++) t.fixed64(e.restrictedGuildIds[n]);
             t.join();
         }
         if (
-            (!1 !== e.defaultGuildsRestricted && t.tag(4, y.O0.Varint).bool(e.defaultGuildsRestricted),
-            !1 !== e.allowAccessibilityDetection && t.tag(7, y.O0.Varint).bool(e.allowAccessibilityDetection),
+            (!1 !== e.defaultGuildsRestricted && t.tag(4, L.O0.Varint).bool(e.defaultGuildsRestricted),
+            !1 !== e.allowAccessibilityDetection && t.tag(7, L.O0.Varint).bool(e.allowAccessibilityDetection),
             e.detectPlatformAccounts &&
-                P._t.internalBinaryWrite(e.detectPlatformAccounts, t.tag(8, y.O0.LengthDelimited).fork(), n).join(),
-            e.passwordless && P._t.internalBinaryWrite(e.passwordless, t.tag(9, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.detectPlatformAccounts, t.tag(8, L.O0.LengthDelimited).fork(), n).join(),
+            e.passwordless && P._t.internalBinaryWrite(e.passwordless, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
             e.contactSyncEnabled &&
-                P._t.internalBinaryWrite(e.contactSyncEnabled, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.contactSyncEnabled, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
             e.friendSourceFlags &&
-                P.ZQ.internalBinaryWrite(e.friendSourceFlags, t.tag(11, y.O0.LengthDelimited).fork(), n).join(),
+                P.ZQ.internalBinaryWrite(e.friendSourceFlags, t.tag(11, L.O0.LengthDelimited).fork(), n).join(),
             e.friendDiscoveryFlags &&
-                P.ZQ.internalBinaryWrite(e.friendDiscoveryFlags, t.tag(12, y.O0.LengthDelimited).fork(), n).join(),
+                P.ZQ.internalBinaryWrite(e.friendDiscoveryFlags, t.tag(12, L.O0.LengthDelimited).fork(), n).join(),
             e.activityRestrictedGuildIds.length)
         ) {
-            t.tag(13, y.O0.LengthDelimited).fork();
+            t.tag(13, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.activityRestrictedGuildIds.length; n++) t.fixed64(e.activityRestrictedGuildIds[n]);
             t.join();
         }
         if (
-            (0 !== e.defaultGuildsActivityRestricted && t.tag(14, y.O0.Varint).int32(e.defaultGuildsActivityRestricted),
+            (0 !== e.defaultGuildsActivityRestricted && t.tag(14, L.O0.Varint).int32(e.defaultGuildsActivityRestricted),
             e.activityJoiningRestrictedGuildIds.length)
         ) {
-            t.tag(15, y.O0.LengthDelimited).fork();
+            t.tag(15, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.activityJoiningRestrictedGuildIds.length; n++)
                 t.fixed64(e.activityJoiningRestrictedGuildIds[n]);
             t.join();
         }
         if (e.messageRequestRestrictedGuildIds.length) {
-            t.tag(16, y.O0.LengthDelimited).fork();
+            t.tag(16, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.messageRequestRestrictedGuildIds.length; n++)
                 t.fixed64(e.messageRequestRestrictedGuildIds[n]);
             t.join();
@@ -2565,53 +2587,55 @@ class eW extends v.G {
         if (
             (e.defaultMessageRequestRestricted &&
                 P._t
-                    .internalBinaryWrite(e.defaultMessageRequestRestricted, t.tag(17, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.defaultMessageRequestRestricted, t.tag(17, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.dropsOptedOut &&
-                P._t.internalBinaryWrite(e.dropsOptedOut, t.tag(18, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.dropsOptedOut, t.tag(18, L.O0.LengthDelimited).fork(), n).join(),
             e.nonSpamRetrainingOptIn &&
-                P._t.internalBinaryWrite(e.nonSpamRetrainingOptIn, t.tag(19, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.nonSpamRetrainingOptIn, t.tag(19, L.O0.LengthDelimited).fork(), n).join(),
             e.familyCenterEnabled &&
-                P._t.internalBinaryWrite(e.familyCenterEnabled, t.tag(20, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.familyCenterEnabled, t.tag(20, L.O0.LengthDelimited).fork(), n).join(),
             e.familyCenterEnabledV2 &&
-                P._t.internalBinaryWrite(e.familyCenterEnabledV2, t.tag(21, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.familyCenterEnabledV2, t.tag(21, L.O0.LengthDelimited).fork(), n).join(),
             e.hideLegacyUsername &&
-                P._t.internalBinaryWrite(e.hideLegacyUsername, t.tag(22, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.hideLegacyUsername, t.tag(22, L.O0.LengthDelimited).fork(), n).join(),
             e.inappropriateConversationWarnings &&
                 P._t
-                    .internalBinaryWrite(e.inappropriateConversationWarnings, t.tag(23, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.inappropriateConversationWarnings, t.tag(23, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.recentGamesEnabled &&
-                P._t.internalBinaryWrite(e.recentGamesEnabled, t.tag(24, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.guildsLeaderboardOptOutDefault && t.tag(25, y.O0.Varint).int32(e.guildsLeaderboardOptOutDefault),
+                P._t.internalBinaryWrite(e.recentGamesEnabled, t.tag(24, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.guildsLeaderboardOptOutDefault && t.tag(25, L.O0.Varint).int32(e.guildsLeaderboardOptOutDefault),
             e.allowGameFriendDmsInDiscord &&
                 P._t
-                    .internalBinaryWrite(e.allowGameFriendDmsInDiscord, t.tag(26, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.allowGameFriendDmsInDiscord, t.tag(26, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.defaultGuildsRestrictedV2 &&
-                P._t.internalBinaryWrite(e.defaultGuildsRestrictedV2, t.tag(27, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.slayerSdkReceiveDmsInGame && t.tag(28, y.O0.Varint).int32(e.slayerSdkReceiveDmsInGame),
+                P._t.internalBinaryWrite(e.defaultGuildsRestrictedV2, t.tag(27, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.slayerSdkReceiveDmsInGame && t.tag(28, L.O0.Varint).int32(e.slayerSdkReceiveDmsInGame),
             0 !== e.defaultGuildsActivityRestrictedV2 &&
-                t.tag(29, y.O0.Varint).int32(e.defaultGuildsActivityRestrictedV2),
+                t.tag(29, L.O0.Varint).int32(e.defaultGuildsActivityRestrictedV2),
             e.quests3PDataOptedOut &&
-                P._t.internalBinaryWrite(e.quests3PDataOptedOut, t.tag(30, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.quests3PDataOptedOut, t.tag(30, L.O0.LengthDelimited).fork(), n).join(),
             e.showLocalTime &&
-                P._t.internalBinaryWrite(e.showLocalTime, t.tag(31, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.profileVisibility && t.tag(32, y.O0.Varint).int32(e.profileVisibility),
+                P._t.internalBinaryWrite(e.showLocalTime, t.tag(31, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.profileVisibility && t.tag(32, L.O0.Varint).int32(e.profileVisibility),
             e.hideFriendRequestNotes &&
-                P._t.internalBinaryWrite(e.hideFriendRequestNotes, t.tag(33, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.hideFriendRequestNotes, t.tag(33, L.O0.LengthDelimited).fork(), n).join(),
             e.adTopicOptOuts.length)
         ) {
-            t.tag(34, y.O0.LengthDelimited).fork();
+            t.tag(34, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.adTopicOptOuts.length; n++) t.int32(e.adTopicOptOuts[n]);
             t.join();
         }
         (e.swpMessagePromotionOptedOut &&
-            P._t.internalBinaryWrite(e.swpMessagePromotionOptedOut, t.tag(35, y.O0.LengthDelimited).fork(), n).join(),
+            P._t.internalBinaryWrite(e.swpMessagePromotionOptedOut, t.tag(35, L.O0.LengthDelimited).fork(), n).join(),
             e.personalAccessOptedOut &&
-                P._t.internalBinaryWrite(e.personalAccessOptedOut, t.tag(36, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.personalAccessOptedOut, t.tag(36, L.O0.LengthDelimited).fork(), n).join(),
+            e.dmFriendsOnly &&
+                P._t.internalBinaryWrite(e.dmFriendsOnly, t.tag(37, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eY = new eW();
@@ -2624,8 +2648,8 @@ class eK extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2641,20 +2665,20 @@ class eK extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         e.rtcPanelShowVoiceStates &&
-            P._t.internalBinaryWrite(e.rtcPanelShowVoiceStates, t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            P._t.internalBinaryWrite(e.rtcPanelShowVoiceStates, t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e$ = new eK();
-class eX extends v.G {
+class ez extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GameLibrarySettings", [
             { no: 1, name: "install_shortcut_desktop", kind: "message", T: () => P._t },
@@ -2665,8 +2689,8 @@ class eX extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2690,23 +2714,23 @@ class eX extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.installShortcutDesktop &&
-            P._t.internalBinaryWrite(e.installShortcutDesktop, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+            P._t.internalBinaryWrite(e.installShortcutDesktop, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.installShortcutStartMenu &&
-                P._t.internalBinaryWrite(e.installShortcutStartMenu, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.installShortcutStartMenu, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.disableGamesTab &&
-                P._t.internalBinaryWrite(e.disableGamesTab, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.disableGamesTab, t.tag(3, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ez = new eX();
+let eX = new ez();
 class eq extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.StatusSettings", [
@@ -2720,8 +2744,8 @@ class eq extends v.G {
     create(e) {
         let t = { statusExpiresAtMs: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2751,21 +2775,21 @@ class eq extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.status && P.hU.internalBinaryWrite(e.status, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
-            e.customStatus && eZ.internalBinaryWrite(e.customStatus, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+        (e.status && P.hU.internalBinaryWrite(e.status, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
+            e.customStatus && eZ.internalBinaryWrite(e.customStatus, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.showCurrentGame &&
-                P._t.internalBinaryWrite(e.showCurrentGame, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
-            "0" !== e.statusExpiresAtMs && t.tag(4, y.O0.Bit64).fixed64(e.statusExpiresAtMs),
+                P._t.internalBinaryWrite(e.showCurrentGame, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            "0" !== e.statusExpiresAtMs && t.tag(4, L.O0.Bit64).fixed64(e.statusExpiresAtMs),
             e.statusCreatedAtMs &&
-                P.ol.internalBinaryWrite(e.statusCreatedAtMs, t.tag(5, y.O0.LengthDelimited).fork(), n).join());
+                P.ol.internalBinaryWrite(e.statusCreatedAtMs, t.tag(5, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eQ = new eq();
@@ -2783,8 +2807,8 @@ class eJ extends v.G {
     create(e) {
         let t = { text: "", emojiId: "0", emojiName: "", expiresAtMs: "0", createdAtMs: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2817,20 +2841,20 @@ class eJ extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.text && t.tag(1, y.O0.LengthDelimited).string(e.text),
-            "0" !== e.emojiId && t.tag(2, y.O0.Bit64).fixed64(e.emojiId),
-            "" !== e.emojiName && t.tag(3, y.O0.LengthDelimited).string(e.emojiName),
-            "0" !== e.expiresAtMs && t.tag(4, y.O0.Bit64).fixed64(e.expiresAtMs),
-            "0" !== e.createdAtMs && t.tag(5, y.O0.Bit64).fixed64(e.createdAtMs),
-            e.label && P.hU.internalBinaryWrite(e.label, t.tag(6, y.O0.LengthDelimited).fork(), n).join());
+        ("" !== e.text && t.tag(1, L.O0.LengthDelimited).string(e.text),
+            "0" !== e.emojiId && t.tag(2, L.O0.Bit64).fixed64(e.emojiId),
+            "" !== e.emojiName && t.tag(3, L.O0.LengthDelimited).string(e.emojiName),
+            "0" !== e.expiresAtMs && t.tag(4, L.O0.Bit64).fixed64(e.expiresAtMs),
+            "0" !== e.createdAtMs && t.tag(5, L.O0.Bit64).fixed64(e.createdAtMs),
+            e.label && P.hU.internalBinaryWrite(e.label, t.tag(6, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let eZ = new eJ();
@@ -2845,8 +2869,8 @@ class e0 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2870,19 +2894,19 @@ class e0 extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.locale && P.hU.internalBinaryWrite(e.locale, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+        (e.locale && P.hU.internalBinaryWrite(e.locale, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.timezoneOffset &&
-                P.as.internalBinaryWrite(e.timezoneOffset, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+                P.as.internalBinaryWrite(e.timezoneOffset, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.timezoneName &&
-                P.hU.internalBinaryWrite(e.timezoneName, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+                P.hU.internalBinaryWrite(e.timezoneName, t.tag(3, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e1 = new e0();
@@ -2896,8 +2920,8 @@ class e2 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -2918,17 +2942,17 @@ class e2 extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.layout && P.hU.internalBinaryWrite(e.layout, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+        (e.layout && P.hU.internalBinaryWrite(e.layout, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.messagePreviews &&
-                P.hU.internalBinaryWrite(e.messagePreviews, t.tag(2, y.O0.LengthDelimited).fork(), n).join());
+                P.hU.internalBinaryWrite(e.messagePreviews, t.tag(2, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let e3 = new e2();
@@ -2968,7 +2992,7 @@ class e6 extends v.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.discord_users.v1.GuildThemeSourcePreference",
-                    z,
+                    X,
                     "GUILD_THEME_SOURCE_PREFERENCE_",
                 ],
             },
@@ -2988,8 +3012,8 @@ class e6 extends v.G {
             darkSidebar: !1,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3056,39 +3080,39 @@ class e6 extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.theme && t.tag(1, y.O0.Varint).int32(e.theme),
-            !1 !== e.developerMode && t.tag(2, y.O0.Varint).bool(e.developerMode),
+        (0 !== e.theme && t.tag(1, L.O0.Varint).int32(e.theme),
+            !1 !== e.developerMode && t.tag(2, L.O0.Varint).bool(e.developerMode),
             e.clientThemeSettings &&
-                e9.internalBinaryWrite(e.clientThemeSettings, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.mobileRedesignDisabled && t.tag(4, y.O0.Varint).bool(e.mobileRedesignDisabled),
+                e9.internalBinaryWrite(e.clientThemeSettings, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.mobileRedesignDisabled && t.tag(4, L.O0.Varint).bool(e.mobileRedesignDisabled),
             e.channelListLayout &&
-                P.hU.internalBinaryWrite(e.channelListLayout, t.tag(6, y.O0.LengthDelimited).fork(), n).join(),
+                P.hU.internalBinaryWrite(e.channelListLayout, t.tag(6, L.O0.LengthDelimited).fork(), n).join(),
             e.messagePreviews &&
-                P.hU.internalBinaryWrite(e.messagePreviews, t.tag(7, y.O0.LengthDelimited).fork(), n).join(),
+                P.hU.internalBinaryWrite(e.messagePreviews, t.tag(7, L.O0.LengthDelimited).fork(), n).join(),
             e.searchResultExactCountEnabled &&
                 P._t
-                    .internalBinaryWrite(e.searchResultExactCountEnabled, t.tag(8, y.O0.LengthDelimited).fork(), n)
+                    .internalBinaryWrite(e.searchResultExactCountEnabled, t.tag(8, L.O0.LengthDelimited).fork(), n)
                     .join(),
-            0 !== e.timestampHourCycle && t.tag(9, y.O0.Varint).int32(e.timestampHourCycle),
+            0 !== e.timestampHourCycle && t.tag(9, L.O0.Varint).int32(e.timestampHourCycle),
             e.happeningNowCardsDisabled &&
-                P._t.internalBinaryWrite(e.happeningNowCardsDisabled, t.tag(10, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.launchPadMode && t.tag(11, y.O0.Varint).int32(e.launchPadMode),
-            0 !== e.uiDensity && t.tag(12, y.O0.Varint).int32(e.uiDensity),
-            0 !== e.swipeRightToLeftMode && t.tag(13, y.O0.Varint).int32(e.swipeRightToLeftMode),
-            0 !== e.defaultGuildThemePreference && t.tag(14, y.O0.Varint).int32(e.defaultGuildThemePreference),
-            !1 !== e.darkSidebar && t.tag(15, y.O0.Varint).bool(e.darkSidebar));
+                P._t.internalBinaryWrite(e.happeningNowCardsDisabled, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.launchPadMode && t.tag(11, L.O0.Varint).int32(e.launchPadMode),
+            0 !== e.uiDensity && t.tag(12, L.O0.Varint).int32(e.uiDensity),
+            0 !== e.swipeRightToLeftMode && t.tag(13, L.O0.Varint).int32(e.swipeRightToLeftMode),
+            0 !== e.defaultGuildThemePreference && t.tag(14, L.O0.Varint).int32(e.defaultGuildThemePreference),
+            !1 !== e.darkSidebar && t.tag(15, L.O0.Varint).bool(e.darkSidebar));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e5 = new e6();
-class e7 extends v.G {
+let e8 = new e6();
+class e5 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CustomUserThemeSettings", [
             { no: 1, name: "colors", kind: "scalar", repeat: 2, T: 9 },
@@ -3100,8 +3124,8 @@ class e7 extends v.G {
     create(e) {
         let t = { colors: [], gradientColorStops: [], gradientAngle: 0, baseMix: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3115,7 +3139,7 @@ class e7 extends v.G {
                     r.colors.push(e.string());
                     break;
                 case 2:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.gradientColorStops.push(e.float());
                     else r.gradientColorStops.push(e.float());
                     break;
@@ -3130,26 +3154,26 @@ class e7 extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        for (let n = 0; n < e.colors.length; n++) t.tag(1, y.O0.LengthDelimited).string(e.colors[n]);
+        for (let n = 0; n < e.colors.length; n++) t.tag(1, L.O0.LengthDelimited).string(e.colors[n]);
         if (e.gradientColorStops.length) {
-            t.tag(2, y.O0.LengthDelimited).fork();
+            t.tag(2, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.gradientColorStops.length; n++) t.float(e.gradientColorStops[n]);
             t.join();
         }
-        (0 !== e.gradientAngle && t.tag(3, y.O0.Varint).int32(e.gradientAngle),
-            0 !== e.baseMix && t.tag(4, y.O0.Varint).int32(e.baseMix));
+        (0 !== e.gradientAngle && t.tag(3, L.O0.Varint).int32(e.gradientAngle),
+            0 !== e.baseMix && t.tag(4, L.O0.Varint).int32(e.baseMix));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e7();
-class e8 extends v.G {
+let e4 = new e5();
+class e7 extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ClientThemeSettings", [
             { no: 2, name: "background_gradient_preset_id", kind: "message", T: () => P.ZQ },
@@ -3159,8 +3183,8 @@ class e8 extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3186,21 +3210,21 @@ class e8 extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.backgroundGradientPresetId &&
-            P.ZQ.internalBinaryWrite(e.backgroundGradientPresetId, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
+            P.ZQ.internalBinaryWrite(e.backgroundGradientPresetId, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
             e.customUserThemeSettings &&
-                e4.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+                e4.internalBinaryWrite(e.customUserThemeSettings, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e9 = new e8();
+let e9 = new e7();
 class te extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildFolders", [
@@ -3211,8 +3235,8 @@ class te extends v.G {
     create(e) {
         let t = { folders: [], guildPositions: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3226,7 +3250,7 @@ class te extends v.G {
                     r.folders.push(ti.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.guildPositions.push(e.fixed64().toString());
                     else r.guildPositions.push(e.fixed64().toString());
                     break;
@@ -3235,21 +3259,21 @@ class te extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.folders.length; i++)
-            ti.internalBinaryWrite(e.folders[i], t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            ti.internalBinaryWrite(e.folders[i], t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         if (e.guildPositions.length) {
-            t.tag(2, y.O0.LengthDelimited).fork();
+            t.tag(2, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.guildPositions.length; n++) t.fixed64(e.guildPositions[n]);
             t.join();
         }
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tt = new te();
@@ -3265,8 +3289,8 @@ class tn extends v.G {
     create(e) {
         let t = { guildIds: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3277,7 +3301,7 @@ class tn extends v.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.guildIds.push(e.fixed64().toString());
                     else r.guildIds.push(e.fixed64().toString());
                     break;
@@ -3295,22 +3319,22 @@ class tn extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         if (e.guildIds.length) {
-            t.tag(1, y.O0.LengthDelimited).fork();
+            t.tag(1, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.guildIds.length; n++) t.fixed64(e.guildIds[n]);
             t.join();
         }
-        (e.id && P.j1.internalBinaryWrite(e.id, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
-            e.name && P.hU.internalBinaryWrite(e.name, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
-            e.color && P.ol.internalBinaryWrite(e.color, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+        (e.id && P.j1.internalBinaryWrite(e.id, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            e.name && P.hU.internalBinaryWrite(e.name, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            e.color && P.ol.internalBinaryWrite(e.color, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ti = new tn();
@@ -3337,8 +3361,8 @@ class tr extends v.G {
             autoAddJoinedThreadsPerGuild: !1,
         };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3377,7 +3401,7 @@ class tr extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -3406,20 +3430,20 @@ class tr extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.favoriteChannels))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 tl.internalBinaryWrite(e.favoriteChannels[i], t, n),
                 t.join().join());
-        (!1 !== e.muted && t.tag(2, y.O0.Varint).bool(e.muted),
-            e.guildVisible && P._t.internalBinaryWrite(e.guildVisible, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.autoAddJoinedThreads && t.tag(4, y.O0.Varint).bool(e.autoAddJoinedThreads),
+        (!1 !== e.muted && t.tag(2, L.O0.Varint).bool(e.muted),
+            e.guildVisible && P._t.internalBinaryWrite(e.guildVisible, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.autoAddJoinedThreads && t.tag(4, L.O0.Varint).bool(e.autoAddJoinedThreads),
             e.pruneInactiveThreads &&
-                P._t.internalBinaryWrite(e.pruneInactiveThreads, t.tag(5, y.O0.LengthDelimited).fork(), n).join(),
-            0 !== e.pruneInactiveThreadsDays && t.tag(6, y.O0.Varint).uint32(e.pruneInactiveThreadsDays),
-            !1 !== e.pruneAllFavoritedThreads && t.tag(7, y.O0.Varint).bool(e.pruneAllFavoritedThreads),
-            !1 !== e.autoAddJoinedThreadsPerGuild && t.tag(8, y.O0.Varint).bool(e.autoAddJoinedThreadsPerGuild));
+                P._t.internalBinaryWrite(e.pruneInactiveThreads, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.pruneInactiveThreadsDays && t.tag(6, L.O0.Varint).uint32(e.pruneInactiveThreadsDays),
+            !1 !== e.pruneAllFavoritedThreads && t.tag(7, L.O0.Varint).bool(e.pruneAllFavoritedThreads),
+            !1 !== e.autoAddJoinedThreadsPerGuild && t.tag(8, L.O0.Varint).bool(e.autoAddJoinedThreadsPerGuild));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let ta = new tr();
@@ -3437,8 +3461,8 @@ class ts extends v.G {
     create(e) {
         let t = { nickname: "", type: 0, position: 0, parentId: "0", collapsed: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3471,20 +3495,20 @@ class ts extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("" !== e.nickname && t.tag(1, y.O0.LengthDelimited).string(e.nickname),
-            0 !== e.type && t.tag(2, y.O0.Varint).int32(e.type),
-            0 !== e.position && t.tag(3, y.O0.Varint).uint32(e.position),
-            "0" !== e.parentId && t.tag(4, y.O0.Bit64).fixed64(e.parentId),
-            e.channelType && P.ZQ.internalBinaryWrite(e.channelType, t.tag(5, y.O0.LengthDelimited).fork(), n).join(),
-            !1 !== e.collapsed && t.tag(6, y.O0.Varint).bool(e.collapsed));
+        ("" !== e.nickname && t.tag(1, L.O0.LengthDelimited).string(e.nickname),
+            0 !== e.type && t.tag(2, L.O0.Varint).int32(e.type),
+            0 !== e.position && t.tag(3, L.O0.Varint).uint32(e.position),
+            "0" !== e.parentId && t.tag(4, L.O0.Bit64).fixed64(e.parentId),
+            e.channelType && P.ZQ.internalBinaryWrite(e.channelType, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.collapsed && t.tag(6, L.O0.Varint).bool(e.collapsed));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tl = new ts();
@@ -3495,13 +3519,14 @@ class to extends v.G {
             { no: 2, name: "volume", kind: "scalar", T: 2 },
             { no: 3, name: "modified_at", kind: "scalar", T: 6 },
             { no: 4, name: "soundboard_muted", kind: "scalar", T: 8 },
+            { no: 5, name: "soundboard_muted_until_ms", kind: "scalar", T: 6 },
         ]);
     }
     create(e) {
-        let t = { muted: !1, volume: 0, modifiedAt: "0", soundboardMuted: !1 };
+        let t = { muted: !1, volume: 0, modifiedAt: "0", soundboardMuted: !1, soundboardMutedUntilMs: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3523,27 +3548,31 @@ class to extends v.G {
                 case 4:
                     r.soundboardMuted = e.bool();
                     break;
+                case 5:
+                    r.soundboardMutedUntilMs = e.fixed64().toString();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.muted && t.tag(1, y.O0.Varint).bool(e.muted),
-            0 !== e.volume && t.tag(2, y.O0.Bit32).float(e.volume),
-            "0" !== e.modifiedAt && t.tag(3, y.O0.Bit64).fixed64(e.modifiedAt),
-            !1 !== e.soundboardMuted && t.tag(4, y.O0.Varint).bool(e.soundboardMuted));
+        (!1 !== e.muted && t.tag(1, L.O0.Varint).bool(e.muted),
+            0 !== e.volume && t.tag(2, L.O0.Bit32).float(e.volume),
+            "0" !== e.modifiedAt && t.tag(3, L.O0.Bit64).fixed64(e.modifiedAt),
+            !1 !== e.soundboardMuted && t.tag(4, L.O0.Varint).bool(e.soundboardMuted),
+            "0" !== e.soundboardMutedUntilMs && t.tag(5, L.O0.Bit64).fixed64(e.soundboardMutedUntilMs));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let td = new to();
-class tc extends v.G {
+class tu extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AudioSettings", [
             { no: 1, name: "user", kind: "map", K: 6, V: { kind: "message", T: () => td } },
@@ -3553,8 +3582,8 @@ class tc extends v.G {
     create(e) {
         let t = { user: {}, stream: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3575,7 +3604,7 @@ class tc extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -3626,20 +3655,20 @@ class tc extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.user))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 td.internalBinaryWrite(e.user[i], t, n),
                 t.join().join());
         for (let i of Object.keys(e.stream))
-            (t.tag(2, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(2, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 td.internalBinaryWrite(e.stream[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tu = new tc();
+let tc = new tu();
 class t_ extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CommunitiesSettings", [
@@ -3649,8 +3678,8 @@ class t_ extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3665,28 +3694,28 @@ class t_ extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         e.disableHomeAutoNav &&
-            P._t.internalBinaryWrite(e.disableHomeAutoNav, t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            P._t.internalBinaryWrite(e.disableHomeAutoNav, t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tE = new t_();
-class tA extends v.G {
+class tf extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.SoundboardSettings", [{ no: 1, name: "volume", kind: "scalar", T: 2 }]);
     }
     create(e) {
         let t = { volume: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3701,18 +3730,18 @@ class tA extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.volume && t.tag(1, y.O0.Bit32).float(e.volume);
+        0 !== e.volume && t.tag(1, L.O0.Bit32).float(e.volume);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tf = new tA();
+let tA = new tf();
 class th extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CustomCallSound", [
@@ -3723,8 +3752,8 @@ class th extends v.G {
     create(e) {
         let t = { soundId: "0", guildId: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3745,16 +3774,16 @@ class th extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("0" !== e.soundId && t.tag(1, y.O0.Bit64).fixed64(e.soundId),
-            "0" !== e.guildId && t.tag(2, y.O0.Bit64).fixed64(e.guildId));
+        ("0" !== e.soundId && t.tag(1, L.O0.Bit64).fixed64(e.soundId),
+            "0" !== e.guildId && t.tag(2, L.O0.Bit64).fixed64(e.guildId));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tI = new th();
@@ -3770,8 +3799,8 @@ class tp extends v.G {
     create(e) {
         let t = { allowedGuildIds: [], allowedUserIds: [] };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3785,12 +3814,12 @@ class tp extends v.G {
                     r.allowFriends = P._t.internalBinaryRead(e, e.uint32(), n, r.allowFriends);
                     break;
                 case 2:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.allowedGuildIds.push(e.fixed64().toString());
                     else r.allowedGuildIds.push(e.fixed64().toString());
                     break;
                 case 3:
-                    if (i === y.O0.LengthDelimited)
+                    if (i === L.O0.LengthDelimited)
                         for (let t = e.int32() + e.pos; e.pos < t;) r.allowedUserIds.push(e.fixed64().toString());
                     else r.allowedUserIds.push(e.fixed64().toString());
                     break;
@@ -3802,7 +3831,7 @@ class tp extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -3810,21 +3839,21 @@ class tp extends v.G {
     internalBinaryWrite(e, t, n) {
         if (
             (e.allowFriends &&
-                P._t.internalBinaryWrite(e.allowFriends, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+                P._t.internalBinaryWrite(e.allowFriends, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.allowedGuildIds.length)
         ) {
-            t.tag(2, y.O0.LengthDelimited).fork();
+            t.tag(2, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.allowedGuildIds.length; n++) t.fixed64(e.allowedGuildIds[n]);
             t.join();
         }
         if (e.allowedUserIds.length) {
-            t.tag(3, y.O0.LengthDelimited).fork();
+            t.tag(3, L.O0.LengthDelimited).fork();
             for (let n = 0; n < e.allowedUserIds.length; n++) t.fixed64(e.allowedUserIds[n]);
             t.join();
         }
-        e.autoBroadcast && P._t.internalBinaryWrite(e.autoBroadcast, t.tag(4, y.O0.LengthDelimited).fork(), n).join();
+        e.autoBroadcast && P._t.internalBinaryWrite(e.autoBroadcast, t.tag(4, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tm = new tp();
@@ -3837,8 +3866,8 @@ class tg extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3853,16 +3882,16 @@ class tg extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         e.allowVoiceRecording &&
-            P._t.internalBinaryWrite(e.allowVoiceRecording, t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            P._t.internalBinaryWrite(e.allowVoiceRecording, t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tT = new tg();
@@ -3876,8 +3905,8 @@ class tS extends v.G {
     create(e) {
         let t = { amount: "0", currency: "" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3898,16 +3927,16 @@ class tS extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        ("0" !== e.amount && t.tag(1, y.O0.Varint).uint64(e.amount),
-            "" !== e.currency && t.tag(2, y.O0.LengthDelimited).string(e.currency));
+        ("0" !== e.amount && t.tag(1, L.O0.Varint).uint64(e.amount),
+            "" !== e.currency && t.tag(2, L.O0.LengthDelimited).string(e.currency));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tN = new tS();
@@ -3920,8 +3949,8 @@ class tC extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3936,16 +3965,16 @@ class tC extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         e.oneTimePurchaseLimit &&
-            tN.internalBinaryWrite(e.oneTimePurchaseLimit, t.tag(1, y.O0.LengthDelimited).fork(), n).join();
+            tN.internalBinaryWrite(e.oneTimePurchaseLimit, t.tag(1, L.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tO = new tC();
@@ -3960,13 +3989,21 @@ class tR extends v.G {
             },
             { no: 2, name: "ignore_profile_speedbump_disabled", kind: "scalar", T: 8 },
             { no: 3, name: "spending_limit_settings", kind: "message", T: () => tO },
+            { no: 4, name: "subscription_purchases_allowed", kind: "message", T: () => P._t },
+            { no: 5, name: "dm_friends_only_override", kind: "message", T: () => P._t },
+            {
+                no: 6,
+                name: "profile_visibility_override",
+                kind: "enum",
+                T: () => ["discord_protos.discord_users.v1.ProfileVisibility", $, "PROFILE_VISIBILITY_"],
+            },
         ]);
     }
     create(e) {
-        let t = { safetySettingsPreset: 0, ignoreProfileSpeedbumpDisabled: !1 };
+        let t = { safetySettingsPreset: 0, ignoreProfileSpeedbumpDisabled: !1, profileVisibilityOverride: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -3985,27 +4022,48 @@ class tR extends v.G {
                 case 3:
                     r.spendingLimitSettings = tO.internalBinaryRead(e, e.uint32(), n, r.spendingLimitSettings);
                     break;
+                case 4:
+                    r.subscriptionPurchasesAllowed = P._t.internalBinaryRead(
+                        e,
+                        e.uint32(),
+                        n,
+                        r.subscriptionPurchasesAllowed,
+                    );
+                    break;
+                case 5:
+                    r.dmFriendsOnlyOverride = P._t.internalBinaryRead(e, e.uint32(), n, r.dmFriendsOnlyOverride);
+                    break;
+                case 6:
+                    r.profileVisibilityOverride = e.int32();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (0 !== e.safetySettingsPreset && t.tag(1, y.O0.Varint).int32(e.safetySettingsPreset),
-            !1 !== e.ignoreProfileSpeedbumpDisabled && t.tag(2, y.O0.Varint).bool(e.ignoreProfileSpeedbumpDisabled),
+        (0 !== e.safetySettingsPreset && t.tag(1, L.O0.Varint).int32(e.safetySettingsPreset),
+            !1 !== e.ignoreProfileSpeedbumpDisabled && t.tag(2, L.O0.Varint).bool(e.ignoreProfileSpeedbumpDisabled),
             e.spendingLimitSettings &&
-                tO.internalBinaryWrite(e.spendingLimitSettings, t.tag(3, y.O0.LengthDelimited).fork(), n).join());
+                tO.internalBinaryWrite(e.spendingLimitSettings, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
+            e.subscriptionPurchasesAllowed &&
+                P._t
+                    .internalBinaryWrite(e.subscriptionPurchasesAllowed, t.tag(4, L.O0.LengthDelimited).fork(), n)
+                    .join(),
+            e.dmFriendsOnlyOverride &&
+                P._t.internalBinaryWrite(e.dmFriendsOnlyOverride, t.tag(5, L.O0.LengthDelimited).fork(), n).join(),
+            0 !== e.profileVisibilityOverride && t.tag(6, L.O0.Varint).int32(e.profileVisibilityOverride));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tL = new tR();
-class ty extends v.G {
+let ty = new tR();
+class tL extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ForLaterSettings", [
             {
@@ -4019,8 +4077,8 @@ class ty extends v.G {
     create(e) {
         let t = { currentTab: 0 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4035,19 +4093,19 @@ class ty extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        0 !== e.currentTab && t.tag(1, y.O0.Varint).int32(e.currentTab);
+        0 !== e.currentTab && t.tag(1, L.O0.Varint).int32(e.currentTab);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tD = new ty();
-class tb extends v.G {
+let tb = new tL();
+class tD extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ICYMISettings", [
             { no: 1, name: "feed_generated_at", kind: "scalar", T: 6 },
@@ -4056,8 +4114,8 @@ class tb extends v.G {
     create(e) {
         let t = { feedGeneratedAt: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4072,18 +4130,18 @@ class tb extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        "0" !== e.feedGeneratedAt && t.tag(1, y.O0.Bit64).fixed64(e.feedGeneratedAt);
+        "0" !== e.feedGeneratedAt && t.tag(1, L.O0.Bit64).fixed64(e.feedGeneratedAt);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tv = new tb();
+let tv = new tD();
 class tP extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AllApplicationSettings", [
@@ -4093,8 +4151,8 @@ class tP extends v.G {
     create(e) {
         let t = { appSettings: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4109,7 +4167,7 @@ class tP extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -4138,12 +4196,12 @@ class tP extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.appSettings))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 tw.internalBinaryWrite(e.appSettings[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tM = new tP();
@@ -4152,13 +4210,14 @@ class tU extends v.G {
         super("discord_protos.discord_users.v1.ApplicationSettings", [
             { no: 1, name: "app_dm_settings", kind: "message", T: () => tx },
             { no: 2, name: "app_sharing_settings", kind: "message", T: () => tF },
+            { no: 3, name: "server_widget_upsell_dismissed", kind: "scalar", T: 8 },
         ]);
     }
     create(e) {
-        let t = {};
+        let t = { serverWidgetUpsellDismissed: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4174,22 +4233,26 @@ class tU extends v.G {
                 case 2:
                     r.appSharingSettings = tF.internalBinaryRead(e, e.uint32(), n, r.appSharingSettings);
                     break;
+                case 3:
+                    r.serverWidgetUpsellDismissed = e.bool();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.appDmSettings && tx.internalBinaryWrite(e.appDmSettings, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+        (e.appDmSettings && tx.internalBinaryWrite(e.appDmSettings, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.appSharingSettings &&
-                tF.internalBinaryWrite(e.appSharingSettings, t.tag(2, y.O0.LengthDelimited).fork(), n).join());
+                tF.internalBinaryWrite(e.appSharingSettings, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            !1 !== e.serverWidgetUpsellDismissed && t.tag(3, L.O0.Varint).bool(e.serverWidgetUpsellDismissed));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tw = new tU();
@@ -4202,8 +4265,8 @@ class tG extends v.G {
     create(e) {
         let t = { allowMobilePush: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4218,15 +4281,15 @@ class tG extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.allowMobilePush && t.tag(2, y.O0.Varint).bool(e.allowMobilePush);
+        !1 !== e.allowMobilePush && t.tag(2, L.O0.Varint).bool(e.allowMobilePush);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tx = new tG();
@@ -4239,8 +4302,8 @@ class tk extends v.G {
     create(e) {
         let t = { disableApplicationActivitySharing: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4255,15 +4318,15 @@ class tk extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.disableApplicationActivitySharing && t.tag(1, y.O0.Varint).bool(e.disableApplicationActivitySharing);
+        !1 !== e.disableApplicationActivitySharing && t.tag(1, L.O0.Varint).bool(e.disableApplicationActivitySharing);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tF = new tk();
@@ -4274,8 +4337,8 @@ class tB extends v.G {
     create(e) {
         let t = { alwaysDeliver: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4290,15 +4353,15 @@ class tB extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.alwaysDeliver && t.tag(1, y.O0.Varint).bool(e.alwaysDeliver);
+        !1 !== e.alwaysDeliver && t.tag(1, L.O0.Varint).bool(e.alwaysDeliver);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tV = new tB();
@@ -4312,8 +4375,8 @@ class tH extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4334,18 +4397,18 @@ class tH extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
         (e.lastImpressionTime &&
-            P.ol.internalBinaryWrite(e.lastImpressionTime, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
+            P.ol.internalBinaryWrite(e.lastImpressionTime, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
             e.optOutExpiryTime &&
-                P.ol.internalBinaryWrite(e.optOutExpiryTime, t.tag(2, y.O0.LengthDelimited).fork(), n).join());
+                P.ol.internalBinaryWrite(e.optOutExpiryTime, t.tag(2, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tj = new tH();
@@ -4361,8 +4424,8 @@ class tW extends v.G {
     create(e) {
         let t = {};
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4389,19 +4452,19 @@ class tW extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (e.emojiId && P.ol.internalBinaryWrite(e.emojiId, t.tag(1, y.O0.LengthDelimited).fork(), n).join(),
-            e.emojiName && P.hU.internalBinaryWrite(e.emojiName, t.tag(2, y.O0.LengthDelimited).fork(), n).join(),
-            e.animated && P._t.internalBinaryWrite(e.animated, t.tag(3, y.O0.LengthDelimited).fork(), n).join(),
+        (e.emojiId && P.ol.internalBinaryWrite(e.emojiId, t.tag(1, L.O0.LengthDelimited).fork(), n).join(),
+            e.emojiName && P.hU.internalBinaryWrite(e.emojiName, t.tag(2, L.O0.LengthDelimited).fork(), n).join(),
+            e.animated && P._t.internalBinaryWrite(e.animated, t.tag(3, L.O0.LengthDelimited).fork(), n).join(),
             e.disableDoubleTap &&
-                P._t.internalBinaryWrite(e.disableDoubleTap, t.tag(4, y.O0.LengthDelimited).fork(), n).join());
+                P._t.internalBinaryWrite(e.disableDoubleTap, t.tag(4, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tY = new tW();
@@ -4414,8 +4477,8 @@ class tK extends v.G {
     create(e) {
         let t = { inAppFeedbackStates: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4430,7 +4493,7 @@ class tK extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -4459,16 +4522,16 @@ class tK extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.inAppFeedbackStates))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Varint).int32(parseInt(i)),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Varint).int32(parseInt(i)),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 tj.internalBinaryWrite(e.inAppFeedbackStates[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let t$ = new tK();
-class tX extends v.G {
+class tz extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AppVersionSettings", [
             { no: 1, name: "is_using_outdated_mobile_version", kind: "scalar", T: 8 },
@@ -4477,8 +4540,8 @@ class tX extends v.G {
     create(e) {
         let t = { isUsingOutdatedMobileVersion: !1 };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4493,18 +4556,18 @@ class tX extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        !1 !== e.isUsingOutdatedMobileVersion && t.tag(1, y.O0.Varint).bool(e.isUsingOutdatedMobileVersion);
+        !1 !== e.isUsingOutdatedMobileVersion && t.tag(1, L.O0.Varint).bool(e.isUsingOutdatedMobileVersion);
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tz = new tX();
+let tX = new tz();
 class tq extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ConjureSettings", [
@@ -4514,8 +4577,8 @@ class tq extends v.G {
     create(e) {
         let t = { projects: {} };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4530,7 +4593,7 @@ class tq extends v.G {
                 if ("throw" === a)
                     throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                 let s = e.skip(i);
-                !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
@@ -4559,12 +4622,12 @@ class tq extends v.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.projects))
-            (t.tag(1, y.O0.LengthDelimited).fork().tag(1, y.O0.Bit64).fixed64(i),
-                t.tag(2, y.O0.LengthDelimited).fork(),
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
                 tZ.internalBinaryWrite(e.projects[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tQ = new tq();
@@ -4578,8 +4641,8 @@ class tJ extends v.G {
     create(e) {
         let t = { muted: !1, sidebarDismissedAt: "0" };
         return (
-            globalThis.Object.defineProperty(t, b.$, { enumerable: !1, value: this }),
-            void 0 !== e && (0, D.x)(this, t, e),
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
             t
         );
     }
@@ -4600,19 +4663,117 @@ class tJ extends v.G {
                     if ("throw" === a)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
                     let s = e.skip(i);
-                    !1 !== a && (!0 === a ? y.f$.onRead : a)(this.typeName, r, t, i, s);
+                    !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
             }
         }
         return r;
     }
     internalBinaryWrite(e, t, n) {
-        (!1 !== e.muted && t.tag(1, y.O0.Varint).bool(e.muted),
-            "0" !== e.sidebarDismissedAt && t.tag(2, y.O0.Varint).uint64(e.sidebarDismissedAt));
+        (!1 !== e.muted && t.tag(1, L.O0.Varint).bool(e.muted),
+            "0" !== e.sidebarDismissedAt && t.tag(2, L.O0.Varint).uint64(e.sidebarDismissedAt));
         let i = n.writeUnknownFields;
-        return (!1 !== i && (!0 == i ? y.f$.onWrite : i)(this.typeName, e, t), t);
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let tZ = new tJ();
+class t0 extends v.G {
+    constructor() {
+        super("discord_protos.discord_users.v1.LabsSettings", [
+            { no: 1, name: "labs", kind: "map", K: 9, V: { kind: "message", T: () => t3 } },
+        ]);
+    }
+    create(e) {
+        let t = { labs: {} };
+        return (
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            a = e.pos + t;
+        for (; e.pos < a;) {
+            let [t, i] = e.tag();
+            if (1 === t) this.binaryReadMap1(r.labs, e, n);
+            else {
+                let a = n.readUnknownField;
+                if ("throw" === a)
+                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                let s = e.skip(i);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
+            }
+        }
+        return r;
+    }
+    binaryReadMap1(e, t, n) {
+        let i = t.uint32(),
+            r = t.pos + i,
+            a,
+            s;
+        for (; t.pos < r;) {
+            let [e, i] = t.tag();
+            switch (e) {
+                case 1:
+                    a = t.string();
+                    break;
+                case 2:
+                    s = t3.internalBinaryRead(t, t.uint32(), n);
+                    break;
+                default:
+                    throw new globalThis.Error(
+                        "unknown map entry field for field discord_protos.discord_users.v1.LabsSettings.labs",
+                    );
+            }
+        }
+        e[a ?? ""] = s ?? t3.create();
+    }
+    internalBinaryWrite(e, t, n) {
+        for (let i of Object.keys(e.labs))
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.LengthDelimited).string(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
+                t3.internalBinaryWrite(e.labs[i], t, n),
+                t.join().join());
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let t1 = new t0();
+class t2 extends v.G {
+    constructor() {
+        super("discord_protos.discord_users.v1.LabSettings", [{ no: 1, name: "seen_at", kind: "scalar", T: 4 }]);
+    }
+    create(e) {
+        let t = { seenAt: "0" };
+        return (
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            a = e.pos + t;
+        for (; e.pos < a;) {
+            let [t, i] = e.tag();
+            if (1 === t) r.seenAt = e.uint64().toString();
+            else {
+                let a = n.readUnknownField;
+                if ("throw" === a)
+                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                let s = e.skip(i);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
+            }
+        }
+        return r;
+    }
+    internalBinaryWrite(e, t, n) {
+        "0" !== e.seenAt && t.tag(1, L.O0.Varint).uint64(e.seenAt);
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let t3 = new t2();
 n.d(
     t,
     {},
@@ -4621,11 +4782,12 @@ n.d(
         Ar: ee,
         DQ: V,
         E: eY,
-        F1: ez,
+        F1: eX,
         GY: ev,
+        H$: t3,
         Ip: en,
         Ju: em,
-        KJ: eu,
+        KJ: ec,
         KP: $,
         NS: q,
         PZ: Z,
@@ -4639,6 +4801,7 @@ n.d(
         Y2: w,
         YW: eO,
         Zy: tZ,
+        _o: tw,
         ak: ti,
         eF: G,
         fL: K,
@@ -4647,11 +4810,11 @@ n.d(
         ju: J,
         kW: et,
         nT: el,
-        nx: ef,
+        nx: eA,
         oJ: eV,
         oP: td,
-        tI: z,
-        tR: X,
+        tI: X,
+        tR: z,
         te: tO,
         uK: tN,
         wL: tl,

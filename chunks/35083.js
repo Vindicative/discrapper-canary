@@ -6,18 +6,18 @@ var i = n(92077),
     l = n.n(s),
     o = n(855986),
     d = n(935462),
-    c = n(939249),
-    u = n(821609),
+    u = n(939249),
+    c = n(43990),
     _ = n(534514),
     E = n(192308),
-    A = n(54827),
-    f = n(273626),
+    f = n(54827),
+    A = n(273626),
     h = n(587895),
     I = n(235986),
     p = n(465797),
     m = n(129230),
     g = n(652215),
-    T = n(792996),
+    T = n(146587),
     S = n(990587),
     N = n(221851);
 class C extends a.PureComponent {
@@ -42,7 +42,7 @@ class C extends a.PureComponent {
         e.type === g.VX0.CONFLICT && this.handlePlay(!0, e.next.hash);
     };
     renderConflictButton(e, t, n, i) {
-        return (0, r.jsx)(c.D, {
+        return (0, r.jsx)(u.D, {
             className: S.fe,
             onClick: i,
             "aria-label": e,
@@ -82,7 +82,7 @@ class C extends a.PureComponent {
                     children: (0, r.jsxs)(I.A, {
                         justify: I.A.Justify.BETWEEN,
                         children: [
-                            (0, r.jsx)(u.$, {
+                            (0, r.jsx)(c.$, {
                                 variant: "secondary",
                                 text: T.intl.string(T.t["ETE/oC"]),
                                 onClick: this.onClose,
@@ -94,13 +94,13 @@ class C extends a.PureComponent {
                                     (0, r.jsx)("div", {
                                         "data-button-hoisted-classname-wrapper": !0,
                                         className: S.ft,
-                                        children: (0, r.jsx)(u.$, {
+                                        children: (0, r.jsx)(c.$, {
                                             variant: "secondary",
                                             text: T.intl.string(T.t["5911Lb"]),
                                             onClick: () => this.handlePlay(),
                                         }),
                                     }),
-                                    (0, r.jsx)(u.$, {
+                                    (0, r.jsx)(c.$, {
                                         variant: "primary",
                                         text: T.intl.string(T.t["359Pbd"]),
                                         onClick: () => this.handlePlay(!1),
@@ -174,7 +174,7 @@ async function R(e, t, n) {
     if (a && null != t) {
         let e = t.branchId;
         try {
-            await A.O(t.id, e, s);
+            await f.O(t.id, e, s);
         } catch (n) {
             (0, E.qf)((n) => (0, r.jsx)(O, { libraryApplication: t, analyticsParams: l, branchId: e, ...n }));
             return;
@@ -188,13 +188,13 @@ async function R(e, t, n) {
             distributor: null != t ? t.getDistributor() : null,
             ...l,
         }),
-        f.A.launchGame({ applicationId: i.id, branchId: t?.branchId })
+        A.A.launchGame({ applicationId: i.id, branchId: t?.branchId })
     );
 }
-var L = n(568004),
-    y = n(227841),
-    D = n(659096),
-    b = n(966846),
+var y = n(568004),
+    L = n(227841),
+    b = n(659096),
+    D = n(966846),
     v = n(293066),
     P = n(775228);
 function M(e, t, a, s, l) {
@@ -202,20 +202,7 @@ function M(e, t, a, s, l) {
         d = null != e.eulaId && !v.A.hasAcceptedEULA(e.eulaId);
     null == o || d
         ? (0, E.mM)(async () => {
-              let { default: i } = await Promise.all([
-                  n.e(668756),
-                  n.e(545666),
-                  n.e(329477),
-                  n.e(508702),
-                  n.e(490028),
-                  n.e(990189),
-                  n.e(44561),
-                  n.e(253729),
-                  n.e(234236),
-                  n.e(76705),
-                  n.e(652753),
-                  n.e(55938),
-              ]).then(n.bind(n, 357465));
+              let { default: i } = await Promise.all([n.e(310219), n.e(652753), n.e(55938)]).then(n.bind(n, 357465));
               return (n) => (0, r.jsx)(i, { ...n, applicationId: e.id, branchId: t, analyticsLocation: l });
           })
         : (0, i.oc)({
@@ -230,20 +217,20 @@ function M(e, t, a, s, l) {
 function U(e, t, n) {
     let i = h.A.getApplication(e);
     if (null == i) return;
-    let r = L.A.getTargetBuildId(i.id, t),
-        a = L.A.getTargetManifests(i.id, t);
+    let r = y.A.getTargetBuildId(i.id, t),
+        a = y.A.getTargetManifests(i.id, t);
     null != r && null != a && null != M && M(i, t, r, a, n);
 }
 function w(e, t) {
     let n = h.A.getApplication(e);
-    if (null != n) return i.K3(n, t, L.A.getTargetBuildId(n.id, t), L.A.getTargetManifests(n.id, t));
+    if (null != n) return i.K3(n, t, y.A.getTargetBuildId(n.id, t), y.A.getTargetManifests(n.id, t));
 }
 function G(e, t, n) {
     let r = h.A.getApplication(e);
     if (null != r) return i.qv(r, t, n);
 }
 function x(e, t) {
-    let n = (0, y.F)(e, D.A, b.A),
+    let n = (0, L.F)(e, b.A, D.A),
         { analyticsParams: i } = t;
     switch (n) {
         case g.Hf6.PLAY:

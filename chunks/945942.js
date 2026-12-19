@@ -17,47 +17,47 @@ var l = a(477900),
     N = a(363487),
     p = a(652242),
     y = a(36075),
-    C = a(328006),
-    b = a(334840),
-    I = a(48736),
-    f = a(708964),
-    k = a(191663),
-    A = a(203656),
-    E = a(525104),
-    _ = a(176201),
-    w = a(178758),
-    G = a(652215),
-    z = a(743981),
-    P = a(792996),
-    S = a(684),
-    T = a(420667);
+    C = a(48736),
+    b = a(708964),
+    I = a(634850),
+    f = a(203656),
+    k = a(525104),
+    E = a(176201),
+    A = a(178758),
+    _ = a(652215),
+    w = a(743981),
+    G = a(146587),
+    z = a(684),
+    P = a(420667),
+    S = a(583710),
+    T = a(508812);
 function D() {
     let [s, e] = i.useState(() => {
-            let s = Math.floor(Math.random() * w.Oz.length);
-            return { primary_color: w.Oz[s].colors[0], secondary_color: w.Oz[s].colors[1], tertiary_color: null };
+            let s = Math.floor(Math.random() * A.Oz.length);
+            return { primary_color: A.Oz[s].colors[0], secondary_color: A.Oz[s].colors[1], tertiary_color: null };
         }),
         { gradientStyle: a, gradientClassname: r } = (0, y.v5)({
-            colorStrings: (0, _.K3)(s),
+            colorStrings: (0, E.K3)(s),
             roleStyle: "username",
             includeConvenienceGlow: !0,
             animateGradient: !0,
         });
     return (0, l.jsxs)("div", {
-        className: S.kL,
+        className: z.kL,
         children: [
             (0, l.jsx)("div", {
-                className: S.zC,
-                children: (0, l.jsx)(k.V, {
-                    avatar: C.A,
+                className: z.zC,
+                children: (0, l.jsx)(I.V, {
+                    avatar: S,
                     username: "Cherry",
                     usernameStyle: a,
-                    usernameClassName: n()(r, T.q),
-                    message: P.intl.string(P.t["6OSasb"]),
+                    usernameClassName: n()(r, P.q),
+                    message: G.intl.string(G.t["6OSasb"]),
                 }),
             }),
-            (0, l.jsx)(I.default, {
-                defaultColor: G.TGz,
-                colors: w.Oz,
+            (0, l.jsx)(C.default, {
+                defaultColor: _.TGz,
+                colors: A.Oz,
                 value: s.primary_color,
                 gradientColors: null != s.secondary_color ? [s.primary_color, s.secondary_color] : void 0,
                 onChange: (a) => e({ ...s, primary_color: a }),
@@ -69,28 +69,28 @@ function D() {
 }
 function L(s) {
     let { guildId: e } = s,
-        [a, r] = i.useState(z.bl.HEART),
-        n = (0, E.A)(),
+        [a, r] = i.useState(w.bl.HEART),
+        n = (0, k.A)(),
         o = i.useMemo(() => ({ unlockedBadges: n.unlockedBadges.slice(0, 10), lockedBadges: [] }), [n]);
     return (0, l.jsxs)("div", {
-        className: S.kL,
+        className: z.kL,
         children: [
             (0, l.jsx)("div", {
-                className: S.zC,
-                children: (0, l.jsx)(k.V, {
-                    avatar: b.A,
+                className: z.zC,
+                children: (0, l.jsx)(I.V, {
+                    avatar: T,
                     username: "Roka",
                     usernameStyle: { color: "var(--brand-400)" },
-                    message: P.intl.string(P.t["6OSasb"]),
-                    decorations: (0, l.jsx)(A.M, { guildId: e, tag: "GGEZ", badge: a }),
+                    message: G.intl.string(G.t["6OSasb"]),
+                    decorations: (0, l.jsx)(f.M, { guildId: e, tag: "GGEZ", badge: a }),
                 }),
             }),
-            (0, l.jsx)(f.y, { selectedBadge: a, onBadgeClicked: r, badgeCollection: o }),
+            (0, l.jsx)(b.y, { selectedBadge: a, onBadgeClicked: r, badgeCollection: o }),
         ],
     });
 }
 var R = a(975571),
-    B = a(586428),
+    B = a(556406),
     M = a(427629);
 function O(s) {
     let { powerup: e } = s;
@@ -98,13 +98,13 @@ function O(s) {
         ? (0, l.jsx)(h.E, {
               className: M.C,
               variant: "body-sm/medium",
-              children: P.intl.format(B.default.fXE30d, { helpDeskArticle: R.A.getArticleURL(G.MVz.GUILD_VANITY_URL) }),
+              children: G.intl.format(B.default.fXE30d, { helpDeskArticle: R.A.getArticleURL(_.MVz.GUILD_VANITY_URL) }),
           })
         : null;
 }
 var V = a(438874),
     F = a(722523),
-    H = a(821609),
+    H = a(43990),
     U = a(104510),
     $ = a(683063),
     q = a(470934),
@@ -123,7 +123,7 @@ function Z(s) {
     let j = d || c;
     return r
         ? (0, l.jsx)($.u, {
-              body: P.intl.formatToPlainString(B.default["5HQUzD"], { boostCount: a.cost }),
+              body: G.intl.formatToPlainString(B.default["5HQUzD"], { boostCount: a.cost }),
               shouldShow: null == h,
               children: (0, l.jsx)(H.$, {
                   variant: "secondary",
@@ -132,8 +132,8 @@ function Z(s) {
                   disabled: x,
                   loading: j,
                   onClick: m,
-                  text: P.intl.string(P.t.R9GHya),
-                  "aria-label": h ?? P.intl.string(P.t.R9GHya),
+                  text: G.intl.string(G.t.R9GHya),
+                  "aria-label": h ?? G.intl.string(G.t.R9GHya),
               }),
           })
         : (0, l.jsx)(H.$, {
@@ -145,8 +145,8 @@ function Z(s) {
               onClick: () => o(),
               icon: U.BoostGemIcon,
               iconPosition: "start",
-              text: P.intl.string(P.t.JFfins),
-              "aria-label": h ?? P.intl.string(P.t.JFfins),
+              text: G.intl.string(G.t.JFfins),
+              "aria-label": h ?? G.intl.string(G.t.JFfins),
           });
 }
 var Y = a(509434),
@@ -162,7 +162,7 @@ function X(s) {
         fullWidth: !0,
         icon: Y.LinkExternalSmallIcon,
         iconPosition: "end",
-        text: P.intl.string(P.t.uw9zI7),
+        text: G.intl.string(G.t.uw9zI7),
         onClick: r,
     });
 }
@@ -278,7 +278,7 @@ function so() {
                 variant: "body-xs/normal",
                 color: "text-muted",
                 className: sn.ed,
-                children: P.intl.string(B.default.u5iNbz),
+                children: G.intl.string(B.default.u5iNbz),
             }),
         ],
     });
@@ -286,9 +286,9 @@ function so() {
 var sd = a(568065),
     st = a(911371);
 function sc(s) {
-    let { guildId: e, powerup: a, ...r } = s,
-        [y, C] = i.useState(void 0),
-        b = i.useMemo(() => {
+    let { guildId: e, powerup: a, sourceAnalyticsLocation: r, ...y } = s,
+        [C, b] = i.useState(void 0),
+        I = i.useMemo(() => {
             switch (a.skuId) {
                 case o.SL:
                     return (0, l.jsx)(L, { guildId: e });
@@ -300,22 +300,22 @@ function sc(s) {
                     return;
             }
         }, [a, e]);
-    (0, g.Z)(e, a, g.q.DETAIL);
-    let I = (0, N.A)(e),
-        f = sd.wr[a.skuId],
-        k = null != f ? sd.a8[f] : null,
+    (0, g.Z)(e, a, g.q.DETAIL, r);
+    let f = (0, N.A)(e),
+        k = sd.wr[a.skuId],
+        E = null != k ? sd.a8[k] : null,
         A = (0, d.bG)([v.A], () => v.A.getStateForGuild(e)),
-        E = null != k ? A?.allPowerups[k] : null;
+        _ = null != E ? A?.allPowerups[E] : null;
     return a.skuId === o.d0
         ? (0, l.jsx)(t.EO, {
               "data-migration-pending": !0,
               className: n()(st.yl, st._v),
               size: t.rI.DYNAMIC,
-              ...r,
+              ...y,
               parentComponent: "GuildPowerupPerkModal",
               children: (0, l.jsx)(t.$m, {
                   "data-migration-pending": !0,
-                  className: n()(st.aH, { [st.GR]: !I }),
+                  className: n()(st.aH, { [st.GR]: !f }),
                   scrollbarType: "none",
                   children: (0, l.jsxs)("div", {
                       className: st.lR,
@@ -323,7 +323,7 @@ function sc(s) {
                           (0, l.jsx)(t.s_, {
                               "data-migration-pending": !0,
                               className: n()(st.VN, st.$W),
-                              onClick: r.onClose,
+                              onClick: y.onClose,
                           }),
                           (0, l.jsx)(c.h, {
                               className: st.ZJ,
@@ -349,28 +349,28 @@ function sc(s) {
                                                       tag: "div",
                                                       color: "text-muted",
                                                       variant: "heading-md/medium",
-                                                      children: P.intl.format(P.t.gDsyB9, { numSubscriptions: a.cost }),
+                                                      children: G.intl.format(G.t.gDsyB9, { numSubscriptions: a.cost }),
                                                   }),
                                               ],
                                           }),
                                       ],
                                   }),
                                   (0, l.jsx)(h.E, { variant: "body-md/normal", children: a.description }),
-                                  null != y &&
+                                  null != C &&
                                       (0, l.jsx)(h.E, {
                                           color: "text-feedback-critical",
                                           variant: "body-sm/semibold",
-                                          children: y,
+                                          children: C,
                                       }),
                               ],
                           }),
-                          I &&
+                          f &&
                               (0, l.jsx)(sa, {
                                   className: st.oe,
                                   guildId: e,
                                   powerup: a,
-                                  onClose: r.onClose,
-                                  onError: C,
+                                  onClose: y.onClose,
+                                  onError: b,
                               }),
                       ],
                   }),
@@ -380,7 +380,7 @@ function sc(s) {
               "data-migration-pending": !0,
               className: st.yl,
               size: t.rI.DYNAMIC,
-              ...r,
+              ...y,
               parentComponent: "GuildPowerupPerkModal",
               children: [
                   (0, l.jsxs)(t.$m, {
@@ -416,44 +416,44 @@ function sc(s) {
                                                       (0, l.jsx)(h.E, {
                                                           variant: "body-sm/medium",
                                                           color: "text-muted",
-                                                          children: P.intl.formatToPlainString(B.default.GMhQcE, {
+                                                          children: G.intl.formatToPlainString(B.default.GMhQcE, {
                                                               cooldownDays: a.deactivationCooldownPeriodDays,
                                                           }),
                                                       }),
                                                   ],
                                               }),
-                                          null != E &&
+                                          null != _ &&
                                               (0, l.jsx)(h.E, {
                                                   className: st.h_,
                                                   variant: "body-sm/normal",
-                                                  children: P.intl.formatToPlainString(B.default.NAFGkH, {
-                                                      level: E.title,
+                                                  children: G.intl.formatToPlainString(B.default.NAFGkH, {
+                                                      level: _.title,
                                                   }),
                                               }),
                                           (0, l.jsx)(O, { powerup: a }),
-                                          null != y &&
+                                          null != C &&
                                               (0, l.jsx)(h.E, {
                                                   className: st.z3,
                                                   color: "text-feedback-critical",
                                                   variant: "body-sm/semibold",
-                                                  children: y,
+                                                  children: C,
                                               }),
-                                          I &&
+                                          f &&
                                               (0, l.jsx)(sa, {
                                                   className: st.qr,
                                                   guildId: e,
                                                   powerup: a,
-                                                  onClose: r.onClose,
-                                                  onError: C,
+                                                  onClose: y.onClose,
+                                                  onError: b,
                                               }),
                                       ],
                                   }),
                               ],
                           }),
-                          null != b && (0, l.jsx)("div", { className: st._9, children: b }),
+                          null != I && (0, l.jsx)("div", { className: st._9, children: I }),
                       ],
                   }),
-                  (0, l.jsx)(t.s_, { "data-migration-pending": !0, className: st.VN, onClick: r.onClose }),
+                  (0, l.jsx)(t.s_, { "data-migration-pending": !0, className: st.VN, onClick: y.onClose }),
               ],
           });
 }

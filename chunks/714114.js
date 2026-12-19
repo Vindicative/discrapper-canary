@@ -1,54 +1,54 @@
-var s = i(855986),
-    n = i(734057),
-    r = i(576705),
-    l = i(977997),
-    a = i(818348);
-let c = { ChannelStore: n.A, PermissionStore: r.A, VoiceStateStore: l.A },
+var i = n(855986),
+    r = n(734057),
+    a = n(576705),
+    s = n(977997),
+    l = n(818348);
+let o = { ChannelStore: r.A, PermissionStore: a.A, VoiceStateStore: s.A },
     d = Object.freeze({ voiceState: void 0, voiceChannel: void 0 });
-function o(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c,
-        i = (function (e) {
-            let { userId: t, guildId: i, includeNonDiscoverable: s = !1 } = e,
-                n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
-            return null != i && null != t
-                ? s
-                    ? n.VoiceStateStore.getVoiceState(i, t)
-                    : n.VoiceStateStore.getDiscoverableVoiceState(i, t)
+function u(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o,
+        n = (function (e) {
+            let { userId: t, guildId: n, includeNonDiscoverable: i = !1 } = e,
+                r = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o;
+            return null != n && null != t
+                ? i
+                    ? r.VoiceStateStore.getVoiceState(n, t)
+                    : r.VoiceStateStore.getDiscoverableVoiceState(n, t)
                 : null != t
-                  ? s
-                      ? n.VoiceStateStore.getVoiceStateForUser(t)
-                      : n.VoiceStateStore.getDiscoverableVoiceStateForUser(t)
+                  ? i
+                      ? r.VoiceStateStore.getVoiceStateForUser(t)
+                      : r.VoiceStateStore.getDiscoverableVoiceStateForUser(t)
                   : void 0;
         })(e, t),
-        s = (function (e) {
+        i = (function (e) {
             let { voiceState: t } = e,
-                i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
-            if (t?.channelId != null) return i.ChannelStore.getChannel(t.channelId);
-        })({ voiceState: i }, t);
+                n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o;
+            if (t?.channelId != null) return n.ChannelStore.getChannel(t.channelId);
+        })({ voiceState: n }, t);
     return !(function (e) {
-        let { voiceState: t, voiceChannel: i } = e,
-            s = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
-        return null != t && (i?.isPrivate() || s.PermissionStore.can(a.xB.VIEW_CHANNEL, i));
-    })({ voiceState: i, voiceChannel: s }, t)
+        let { voiceState: t, voiceChannel: n } = e,
+            i = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o;
+        return null != t && (n?.isPrivate() || i.PermissionStore.can(l.xB.VIEW_CHANNEL, n));
+    })({ voiceState: n, voiceChannel: i }, t)
         ? d
-        : { voiceState: i, voiceChannel: s };
+        : { voiceState: n, voiceChannel: i };
 }
-i.d(
+n.d(
     t,
     {},
     {
         Ay: function (e) {
-            let { userId: t, guildId: i, includeNonDiscoverable: a } = e;
-            return (0, s.cf)(
-                [n.A, r.A, l.A],
+            let { userId: t, guildId: n, includeNonDiscoverable: l } = e;
+            return (0, i.cf)(
+                [r.A, a.A, s.A],
                 () =>
-                    o(
-                        { userId: t, guildId: i, includeNonDiscoverable: a },
-                        { ChannelStore: n.A, PermissionStore: r.A, VoiceStateStore: l.A },
+                    u(
+                        { userId: t, guildId: n, includeNonDiscoverable: l },
+                        { ChannelStore: r.A, PermissionStore: a.A, VoiceStateStore: s.A },
                     ),
-                [i, t, a],
+                [n, t, l],
             );
         },
-        t$: o,
+        t$: u,
     },
 );

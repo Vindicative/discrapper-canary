@@ -6,12 +6,12 @@ var r = n(812729),
     l = n.n(s),
     o = n(212455),
     d = n(263715),
-    c = n(857071),
-    u = n(617617),
+    u = n(857071),
+    c = n(617617),
     _ = n(583613),
     E = n(403362),
-    A = n(383394),
-    f = n(919638),
+    f = n(383394),
+    A = n(919638),
     h = n(696451),
     I = n(71393),
     p = n(536802),
@@ -42,21 +42,21 @@ function N(e, t) {
             if (0 !== t.guildIds.length)
                 if (null == t.folderId) T.addNode((0, d.EL)(t.guildIds[0]));
                 else {
-                    let e = (0, d.xW)(t, void 0, A.A.isFolderExpanded(t.folderId));
+                    let e = (0, d.xW)(t, void 0, f.A.isFolderExpanded(t.folderId));
                     for (let n of (T.addNode(e), t.guildIds)) T.addNode((0, d.EL)(n), e);
                 }
     for (let e of T.allNodes())
         e.type === d.PJ.GUILD &&
-            (c.A.isLurking(e.id) ||
+            (u.A.isLurking(e.id) ||
                 h.Ay.isCurrentUserGuest(e.id) ||
-                (null == I.A.getGuild(e.id) && !f.A.isUnavailable(e.id))) &&
+                (null == I.A.getGuild(e.id) && !A.A.isUnavailable(e.id))) &&
             T.removeNode(e);
     for (let e of Object.values(T.nodes)) e.type === d.PJ.FOLDER && 0 === e.children.length && T.removeNode(e);
     for (let e of I.A.getGuildIds()) {
         let t, n;
         ((t = e),
             null != T.nodes[t] ||
-                c.A.isLurking(e) ||
+                u.A.isLurking(e) ||
                 h.Ay.isCurrentUserGuest(e) ||
                 ((n = e), T.addNode((0, d.EL)(n), T.root, !1)));
     }
@@ -65,11 +65,11 @@ function N(e, t) {
     return (i ? (T = n) : (T.version = n.version + 1), !i);
 }
 function C() {
-    return N(u.A.getGuildFolders() ?? [], u.A.settings.guildFolders?.guildPositions ?? []);
+    return N(c.A.getGuildFolders() ?? [], c.A.settings.guildFolders?.guildPositions ?? []);
 }
 function O() {
-    let e = u.A.getGuildFolders();
-    return !(null != i && a()(i, e)) && N((i = e) ?? [], u.A.settings.guildFolders?.guildPositions ?? []);
+    let e = c.A.getGuildFolders();
+    return !(null != i && a()(i, e)) && N((i = e) ?? [], c.A.settings.guildFolders?.guildPositions ?? []);
 }
 function R(e) {
     let { sourceId: t, targetId: n, moveToBelow: i, combine: r } = e,
@@ -95,7 +95,7 @@ function R(e) {
         T.moveInto(a, e, i);
     } else T.moveNextTo(a, s, i);
 }
-function L(e) {
+function y(e) {
     let { sourceIds: t, name: n } = e,
         i = t.shift();
     if (null == i) return !1;
@@ -108,7 +108,7 @@ function L(e) {
             null != t && T.moveInto(t, a, !0);
         }));
 }
-function y(e) {
+function L(e) {
     let { targetId: t, sourceIds: n, ...i } = e,
         r = T.getNode(t);
     if (null == r || r.type !== d.PJ.FOLDER) return !1;
@@ -122,11 +122,11 @@ function y(e) {
     let s = T.getNode(t);
     if (null == s) return !1;
     let o = s.children.map((e) => e.id).filter(E.Vq),
-        c = new Set(o),
-        u = new Set(n),
-        _ = new Set([...o].filter((e) => !u.has(e)));
+        u = new Set(o),
+        c = new Set(n),
+        _ = new Set([...o].filter((e) => !c.has(e)));
     (n
-        .filter((e) => !c.has(e))
+        .filter((e) => !u.has(e))
         .forEach((e) => {
             let t = T.getNode(e);
             null != t && T.moveInto(t, s, !0);
@@ -136,7 +136,7 @@ function y(e) {
             null != t && T.moveNextTo(t, s, !0);
         }));
 }
-function D(e) {
+function b(e) {
     let { targetId: t } = e,
         n = T.getNode(t);
     if (null == n || n.type !== d.PJ.FOLDER) return !1;
@@ -148,7 +148,7 @@ function D(e) {
             null != t && T.moveNextTo(t, n, !0);
         });
 }
-function b(e) {
+function D(e) {
     let { guildId: t, joinedAt: n, user: i } = e,
         r = g.default.getCurrentUser(),
         a = I.A.getGuild(t);
@@ -159,7 +159,7 @@ function b(e) {
 function v(e) {
     let { folderId: t } = e,
         n = T.getNode(t),
-        i = A.A.isFolderExpanded(t);
+        i = f.A.isFolderExpanded(t);
     if (null == n || n.type !== d.PJ.FOLDER || n.expanded === i) return !1;
     U(n, i);
 }
@@ -205,19 +205,19 @@ class F extends p.A {
             CACHE_LOADED: () => this.loadCache(),
             GUILD_CREATE: C,
             GUILD_DELETE: C,
-            GUILD_MEMBER_ADD: b,
+            GUILD_MEMBER_ADD: D,
             USER_SETTINGS_PROTO_UPDATE: O,
             GUILD_MOVE_BY_ID: R,
-            GUILD_FOLDER_CREATE_LOCAL: L,
-            GUILD_FOLDER_EDIT_LOCAL: y,
-            GUILD_FOLDER_DELETE_LOCAL: D,
+            GUILD_FOLDER_CREATE_LOCAL: y,
+            GUILD_FOLDER_EDIT_LOCAL: L,
+            GUILD_FOLDER_DELETE_LOCAL: b,
             TOGGLE_GUILD_FOLDER_EXPAND: v,
             SET_GUILD_FOLDER_EXPANDED: P,
             GUILD_FOLDER_COLLAPSE: M,
         });
     }
     initialize() {
-        this.waitFor(I.A, m.Ay, u.A, f.A, c.A, A.A, o.A);
+        this.waitFor(I.A, m.Ay, c.A, A.A, u.A, f.A, o.A);
     }
     getGuildsTree() {
         return T;
@@ -245,7 +245,7 @@ class F extends p.A {
             t = e?.tree;
         if (null != t)
             for (let e of ((T = new d.zF()).loadSnapshot(t), T.allNodes()))
-                e.type === d.PJ.FOLDER && (e.expanded = A.A.isFolderExpanded(e.id));
+                e.type === d.PJ.FOLDER && (e.expanded = f.A.isFolderExpanded(e.id));
     };
     takeSnapshot() {
         return { version: F.LATEST_SNAPSHOT_VERSION, data: { tree: T.getSnapshot() } };

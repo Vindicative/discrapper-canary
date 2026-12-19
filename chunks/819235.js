@@ -2,20 +2,20 @@ var i = n(435558),
     r = n(306264),
     a = n(73153),
     s = n(439372),
-    l = n(225123),
+    l = n(448388),
     o = n(417869),
     d = n(885576),
-    c = n(531685),
-    u = n(927813),
+    u = n(531685),
+    c = n(927813),
     _ = n(99066),
     E = n(86070),
-    A = n(435738),
-    f = n(99753),
+    f = n(435738),
+    A = n(99753),
     h = n(424994),
     I = n(652215);
-let p = 2 * u.A.Millis.MINUTE,
+let p = 2 * c.A.Millis.MINUTE,
     m = h.X1.GLOBAL_FEED,
-    g = 15 * u.A.Millis.MINUTE,
+    g = 15 * c.A.Millis.MINUTE,
     T = new Map(),
     S = new Set(),
     N = new Map(),
@@ -25,16 +25,16 @@ function R() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 0;
     return Math.random() * (e + 1) * p;
 }
-function L(e, t) {
+function y(e, t) {
     a.h.dispatch({ type: "CONTENT_INVENTORY_SET_FEED_STATE", feedId: e, state: t });
 }
-function y(e) {
-    if (S.has(e) || (e === h.X1.GAME_PROFILE_FEED && void 0 !== f.A.getFeed(e))) return !1;
+function L(e) {
+    if (S.has(e) || (e === h.X1.GAME_PROFILE_FEED && void 0 !== A.A.getFeed(e))) return !1;
     if (e === m) {
         if (
             !(0, _.VS)("ContentInventoryManager") ||
-            (A.A.hidden && null != f.A.getFeed(e)) ||
-            !c.A.isFocused() ||
+            (f.A.hidden && null != A.A.getFeed(e)) ||
+            !u.A.isFocused() ||
             !l.A.isConnected()
         )
             return !1;
@@ -43,19 +43,19 @@ function y(e) {
     }
     return !0;
 }
-function D(e) {
-    L(e, { loading: !1 });
+function b(e) {
+    y(e, { loading: !1 });
     let t = T.get(e);
     void 0 !== t && (clearTimeout(t), T.delete(e));
 }
-function b() {
+function D() {
     let e = N.get(m) ?? 0;
-    if ((e > 0 && e <= 4) || (D(m), !y(m))) return;
-    let t = f.A.getFeed(m);
+    if ((e > 0 && e <= 4) || (b(m), !L(m))) return;
+    let t = A.A.getFeed(m);
     if (t?.refresh_stale_inbox_after_ms != null && null == C) return;
     let n = t?.expired_at == null ? 0 : new Date(t.expired_at).getTime() - Date.now(),
         i = Math.max(0, null == C ? 0 : new Date(C).getTime() - Date.now(), n) + (e > 0 ? R() : 0);
-    (L(m, { loading: !1, nextFetchDate: new Date(Date.now() + i) }),
+    (y(m, { loading: !1, nextFetchDate: new Date(Date.now() + i) }),
         T.set(
             m,
             setTimeout(() => v({ feedId: m, feature: r.M.INBOX }), i),
@@ -63,20 +63,20 @@ function b() {
 }
 async function v(e) {
     let { feedId: t, feature: n, force: i = !1 } = e;
-    if (y(t) || i)
+    if (L(t) || i)
         try {
-            let e = f.A.getFeed(t);
-            (S.add(t), L(t, { loading: !0 }));
+            let e = A.A.getFeed(t);
+            (S.add(t), y(t, { loading: !0 }));
             let i = await (0, E.sy)({ token: e?.refresh_token, feedId: t, feature: n });
             (a.h.dispatch({ type: "CONTENT_INVENTORY_SET_FEED", feedId: t, feed: i }),
                 N.set(t, 0),
                 S.delete(t),
-                L(t, { loading: !1 }),
-                t === m && ((C = null), b()));
+                y(t, { loading: !1 }),
+                t === m && ((C = null), D()));
         } catch (r) {
             let e = N.get(t) ?? 0;
             if (e < 4) {
-                let r = u.A.Millis.MINUTE * Math.pow(2, e),
+                let r = c.A.Millis.MINUTE * Math.pow(2, e),
                     a = R(e);
                 (T.set(
                     t,
@@ -88,30 +88,30 @@ async function v(e) {
         }
 }
 function P() {
-    b();
+    D();
 }
 function M() {
     P();
 }
 function U() {
-    D(m);
+    b(m);
 }
 function w(e) {
     let { feedId: t, feature: n } = e;
-    (D(t), v({ feedId: t, feature: n, force: !0 }));
+    (b(t), v({ feedId: t, feature: n, force: !0 }));
 }
 function G(e) {
     let { refreshAfterMs: t } = e,
-        n = f.A.getFeed(m);
+        n = A.A.getFeed(m);
     n?.refresh_stale_inbox_after_ms == null ||
-        ((C = new Date(Date.now() + (t ?? n.refresh_stale_inbox_after_ms)).toUTCString()), b());
+        ((C = new Date(Date.now() + (t ?? n.refresh_stale_inbox_after_ms)).toUTCString()), D());
 }
 function x(e) {
     let { connectionId: t, track: n } = e;
     null == t || (o.A.getAccount(t, I.fg2.SPOTIFY)?.showActivity && O(t, n));
 }
 function k() {
-    let e = f.A.getFeed(m);
+    let e = A.A.getFeed(m);
     (null != e && new Date(e.expired_at).getTime() > Date.now()) || v({ feedId: m, feature: r.M.GAME_PROFILE });
 }
 class F extends s.A {

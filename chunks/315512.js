@@ -1,56 +1,56 @@
 var i = n(477900),
-    a = n(582128),
-    l = n(517352),
-    r = n(793574),
+    l = n(582128),
+    r = n(517352),
+    a = n(793574),
     o = n(688810),
     s = n(975571),
     d = n(920050),
     c = n(721157),
     u = n(807098),
-    f = n(852218),
-    m = n(88210),
+    m = n(852218),
+    f = n(824614),
     g = n(323390),
-    b = n(60163),
-    A = n(652215),
-    p = n(749962),
-    P = n(116716),
-    E = n(770300),
-    _ = n(792996),
-    C = n(635088);
+    A = n(60163),
+    p = n(652215),
+    b = n(864988),
+    C = n(677934),
+    T = n(106750),
+    P = n(146587),
+    _ = n(635088);
 n.d(
     t,
     {},
     {
-        A: function () {
-            let { enabled: e } = g.A.useConfig({ location: "useThirdPartyPartnerPerkCards" }),
-                { component: t } = (0, b.A)(l.oW.PREMIUM_HOME_REWARDS_PERK_CARD),
-                { analyticsLocations: n } = (0, o.Ay)(r.A.PREMIUM_MARKETING_PERK_CARD),
-                T = (0, u.T)(null != t ? (0, c.Co)(t) : null);
-            return (0, a.useMemo)(
+        A: function (e) {
+            let { enabled: t } = g.A.useConfig({ location: "useThirdPartyPartnerPerkCards" }, e),
+                { component: n } = (0, A.A)(r.oW.PREMIUM_HOME_REWARDS_PERK_CARD),
+                { analyticsLocations: E } = (0, o.Ay)(a.A.PREMIUM_MARKETING_PERK_CARD),
+                O = (0, u.T)(null != n ? (0, c.Co)(n) : null);
+            return (0, l.useMemo)(
                 () =>
-                    e && null != T
+                    t && null != O
                         ? {
                               id: d.CODE_BLURPLE_CARD_ID,
-                              title: _.intl.string(E.default.E1sPHw),
-                              description: _.intl.string(E.default["6AbN1y"]),
-                              caption: (0, i.jsx)("img", { src: C.A, alt: "Call of Duty: MW4" }),
-                              backgroundAssetUrl: T,
+                              title: P.intl.string(T.default.E1sPHw),
+                              description: P.intl.string(T.default["6AbN1y"]),
+                              caption: (0, i.jsx)("img", { src: _.A, alt: "Call of Duty: MW4" }),
+                              backgroundAssetUrl: O,
                               subscriptionRequired: !0,
                               isThirdPartyPerk: !0,
-                              ctaText: _.intl.string(P.default.vlafDc),
+                              ctaText: P.intl.string(C.default.vlafDc),
                               onCtaClick: () =>
-                                  (0, m.P)({
-                                      partnerIds: [f.Bt],
-                                      title: _.intl.string(E.default.PFtZV6),
-                                      subtitle: _.intl.format(p.default.ieA3V0, {
-                                          termsUrl: s.A.getArticleURL(A.MVz.CODE_BLURPLE_PROMOTION),
+                                  (0, f.P)({
+                                      partnerIds: [m.Bt],
+                                      title: P.intl.string(T.default.PFtZV6),
+                                      subtitle: P.intl.format(b.default.ieA3V0, {
+                                          termsUrl: s.A.getArticleURL(p.MVz.CODE_BLURPLE_PROMOTION),
                                       }),
-                                      analyticsLocations: n,
+                                      analyticsLocations: E,
                                   }),
-                              analyticsOptions: { thirdPartyPartner: f.Bt },
+                              analyticsOptions: { thirdPartyPartner: m.Bt },
                           }
                         : null,
-                [T, n, e],
+                [O, E, t],
             );
         },
     },

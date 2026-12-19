@@ -1,12 +1,14 @@
-var e = u(419954),
-    r = u(253932),
-    i = u(780964),
-    o = u(792996),
-    c = u(966756);
-let A = (0, e.zD)(i.X.ACTIVITY_PRIVACY_SETTING, {
-    useTitle: () => o.intl.string(c.default.WhdCGP),
-    useSubtitle: () => o.intl.string(c.default.UQ9RHJ),
-    useValue: r.tz.useSetting,
-    setValue: r.tz.updateSetting,
+var n = i(143133),
+    s = i(419954),
+    l = i(253932),
+    u = i(780964),
+    A = i(146587),
+    r = i(845198),
+    a = i(549462);
+let d = (0, s.zD)(u.WebUserSettings.ACTIVITY_PRIVACY_SETTING, {
+    useTitle: () => A.intl.string((0, n.dU)(r.default.WhdCGP, a.default["UnjCH+"])),
+    useSubtitle: () => A.intl.string(r.default.UQ9RHJ),
+    useValue: l.tz.useSetting,
+    setValue: l.tz.updateSetting,
 });
-u.d(n, {}, { _: A });
+i.d(e, {}, { _: d });

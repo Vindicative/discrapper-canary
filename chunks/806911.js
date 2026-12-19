@@ -5,12 +5,12 @@ var i = n(477900),
     l = n(435558),
     o = n.n(l),
     d = n(855986),
-    c = n(205693),
-    u = n(834730),
+    u = n(205693),
+    c = n(834730),
     _ = n(778712),
     E = n(827343),
-    A = n(367513),
-    f = n(951001),
+    f = n(367513),
+    A = n(951001),
     h = n(398590),
     I = n(793574),
     p = n(149468),
@@ -22,10 +22,10 @@ var i = n(477900),
     C = n(47167),
     O = n(958713),
     R = n(525505),
-    L = n(652896),
-    y = n(880144),
-    D = n(638480),
-    b = n(338771),
+    y = n(652896),
+    L = n(880144),
+    b = n(638480),
+    D = n(338771),
     v = n(697682),
     P = n(574172),
     M = n(976860),
@@ -39,12 +39,12 @@ var i = n(477900),
     V = n(352018),
     H = n(616356),
     j = n(46653),
-    W = n(988468),
+    W = n(24898),
     Y = n(994500),
     K = n(287809),
     $ = n(803301),
-    X = n(531685),
-    z = n(129230),
+    z = n(531685),
+    X = n(129230),
     q = n(562153),
     Q = n(427262),
     J = n(987697),
@@ -59,7 +59,7 @@ var i = n(477900),
     el = n(806931),
     eo = n(211269),
     ed = n(969426);
-class ec extends r.PureComponent {
+class eu extends r.PureComponent {
     state = { screensharePopoutOpen: !1 };
     _ref = r.createRef();
     get viewProperties() {
@@ -78,25 +78,25 @@ class ec extends r.PureComponent {
     }
     get streamerPaused() {
         let { isMainWindowFocused: e, activeSelfStream: t, participantOnScreen: n } = this.props;
-        return null != t && n?.id === (0, L._z)(t) && !e;
+        return null != t && n?.id === (0, y._z)(t) && !e;
     }
     get activeStreamForSelectedParticipant() {
         let { participantOnScreen: e, activeStreams: t } = this.props;
-        return (0, el.Ay)(e) ? t.find((t) => (0, L._z)(t) === e.id) : null;
+        return (0, el.Ay)(e) ? t.find((t) => (0, y._z)(t) === e.id) : null;
     }
     getScreenMessage() {
         let { participantOnScreen: e, currentUserId: t } = this.props;
         if (!(0, el.Ay)(e)) return null;
         let n = this.activeStreamForSelectedParticipant;
-        return null == n ? null : (0, D.A)(n, e.user, e.user.id === t, this.streamerPaused);
+        return null == n ? null : (0, b.A)(n, e.user, e.user.id === t, this.streamerPaused);
     }
     componentDidMount() {
         let { channel: e } = this.props;
-        z.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: "pip", ...(0, p.QS)(e.id) });
+        X.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: "pip", ...(0, p.QS)(e.id) });
     }
     componentWillUnmount() {
         let { channel: e } = this.props;
-        z.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: m.A.getLayout(e.id), ...(0, p.QS)(e.id) });
+        X.default.track(es.HAw.VIDEO_LAYOUT_TOGGLED, { video_layout: m.A.getLayout(e.id), ...(0, p.QS)(e.id) });
     }
     handleVideo = (e) => {
         E.default.setVideoEnabled(e);
@@ -111,15 +111,15 @@ class ec extends r.PureComponent {
         let t = e.getGuildId() ?? es.ME;
         ((0, U.oZ)(e.id),
             (0, U.KV)(e.id, "picture_in_picture") || (0, M.uh)(t, e.id),
-            f.A.channelListScrollTo(t, e.id));
+            A.A.channelListScrollTo(t, e.id));
         let n = this.activeStreamForSelectedParticipant;
-        null != n && A.A.selectParticipant(n.channelId, (0, L._z)(n));
+        null != n && f.A.selectParticipant(n.channelId, (0, y._z)(n));
     };
     handleStopStream = () => {
         let { participantOnScreen: e } = this.props;
         (s()((0, el.Ay)(e), "cannot stop stream for non streamer"),
             (0, N.XJ)(I.A.VIDEO_PIP, N.OP.STREAM, !1),
-            (0, b.A)(e.stream));
+            (0, D.A)(e.stream));
     };
     handleOpenPopout = () => {
         let { channel: e } = this.props;
@@ -181,7 +181,7 @@ class ec extends r.PureComponent {
     renderSettingsIcon = () => {
         let { participantOnScreen: e, activeStreams: t } = this.props;
         s()((0, el.Ay)(e), "Cannot render settings for non stream participant");
-        let n = t.find((t) => (0, L._z)(t) === e.id);
+        let n = t.find((t) => (0, y._z)(t) === e.id);
         return null == n || n.state === es.XYD.ENDED
             ? null
             : (0, i.jsx)(V.A, { stream: n, className: eo.iq, appContext: es.BRT.APP, location: I.A.VIDEO_PIP });
@@ -215,7 +215,7 @@ class ec extends r.PureComponent {
         let { channel: e, participantOnScreen: t } = this.props;
         if (t?.type === el.lp.STREAM || t?.type === el.lp.USER) {
             let n = q.Ay.getNickname(e.getGuildId(), e.id, t.user) ?? Q.Ay.getName(t.user);
-            return (0, i.jsx)(u.E, {
+            return (0, i.jsx)(c.E, {
                 variant: "body-md/normal",
                 color: "text-overlay-light",
                 className: eo.F8,
@@ -231,13 +231,13 @@ class ec extends r.PureComponent {
             l = n?.id === j.default.getId() && r,
             o = this.renderStreamState(),
             d = this.activeStreamForSelectedParticipant,
-            c = null;
+            u = null;
         return (
             n?.type !== el.lp.ACTIVITY &&
                 (null != o
-                    ? (c = o)
+                    ? (u = o)
                     : (0, el.Ay)(n)
-                      ? (c = (0, i.jsx)(
+                      ? (u = (0, i.jsx)(
                             J.A,
                             {
                                 streamKey: n.id,
@@ -256,7 +256,7 @@ class ec extends r.PureComponent {
                             n.id,
                         ))
                       : n?.type === el.lp.USER &&
-                        (c = (0, i.jsx)(Z.A, {
+                        (u = (0, i.jsx)(Z.A, {
                             paused: this.streamerPaused,
                             streamId: t,
                             component: W.Ay.getVideoComponent(),
@@ -284,7 +284,7 @@ class ec extends r.PureComponent {
                         className: ed.a8,
                         videoControlsClassName: d?.state === es.XYD.ENDED ? eo._v : void 0,
                         ...e,
-                        children: c,
+                        children: u,
                     }),
             })
         );
@@ -307,25 +307,25 @@ n.d(
                             : null,
                     [a, t],
                 ),
-                u = null == s || s.disabled,
-                _ = !u,
-                E = (0, d.bG)([W.Ay], () => !u && W.Ay.isVideoEnabled(), [u]),
-                A = (0, d.bG)([W.Ay], () => (0, y.A)(W.Ay)),
-                f = (0, d.bG)([j.default], () => j.default.getId()),
+                c = null == s || s.disabled,
+                _ = !c,
+                E = (0, d.bG)([W.Ay], () => !c && W.Ay.isVideoEnabled(), [c]),
+                f = (0, d.bG)([W.Ay], () => (0, L.A)(W.Ay)),
+                A = (0, d.bG)([j.default], () => j.default.getId()),
                 h = (0, d.bG)([H.A], () => H.A.getCurrentUserActiveStream()),
                 I = null != a && "user" in a ? a.user.id : "",
-                p = (0, R.A)(a?.type === el.lp.STREAM ? c.x.STREAM : c.x.DEFAULT, I),
+                p = (0, R.A)(a?.type === el.lp.STREAM ? u.x.STREAM : u.x.DEFAULT, I),
                 S = (0, O.A)(I),
                 N = (0, d.yK)([H.A], () => H.A.getAllActiveStreams()),
-                C = (0, d.bG)([X.A], () => X.A.isFocused());
-            return (0, i.jsx)(ec, {
+                C = (0, d.bG)([z.A], () => z.A.isFocused());
+            return (0, i.jsx)(eu, {
                 channel: t,
                 streamId: l,
                 participantOnScreen: a,
                 isVideoAvailable: _,
                 isVideoEnabled: E,
-                canGoLive: A,
-                currentUserId: f,
+                canGoLive: f,
+                currentUserId: A,
                 activeStreams: N,
                 activeSelfStream: h,
                 isMainWindowFocused: C,

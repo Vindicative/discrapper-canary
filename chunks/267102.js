@@ -2,20 +2,20 @@ var i = n(477900),
     r = n(582128),
     a = n(621466),
     s = n(531685),
-    l = n(188567),
+    l = n(203982),
     o = n(365971),
     d = n(158368),
-    c = n(652215);
-let u = new l.H(),
-    _ = r.createContext({ appContext: c.BRT.APP, renderWindow: window, windowDispatch: u, windowId: (0, o.Xg)() }),
+    u = n(652215);
+let c = new l.H(),
+    _ = r.createContext({ appContext: u.BRT.APP, renderWindow: window, windowDispatch: c, windowId: (0, o.Xg)() }),
     E = new Map();
-function A(e) {
+function f(e) {
     let t = e.ownerDocument.defaultView;
     if (null == t) return;
     let n = (0, o.Q2)(t);
     return E.get(n)?.windowDispatch;
 }
-function f() {
+function A() {
     let e = (0, d.Sf)();
     return null == e ? null : (E.get(e) ?? null);
 }
@@ -30,7 +30,7 @@ n.d(
         Us: function () {
             return r.useContext(_).appContext;
         },
-        Uw: u,
+        Uw: c,
         Wr: function (e) {
             let { appContext: t, renderWindow: n, children: a } = e,
                 s = (function (e, t) {
@@ -72,13 +72,13 @@ n.d(
             let e = s.A.getFocusedWindowId() ?? s.A.getLastFocusedWindowId();
             return null == e ? null : (E.get(e) ?? null);
         },
-        mU: A,
-        rH: f,
+        mU: f,
+        rH: A,
         wp: function (e) {
-            return (0, a.vq)(e?.target) ? (A(e.target) ?? null) : null;
+            return (0, a.vq)(e?.target) ? (f(e.target) ?? null) : null;
         },
         zd: function () {
-            let e = f();
+            let e = A();
             return null != e ? e.appContext : null;
         },
     },

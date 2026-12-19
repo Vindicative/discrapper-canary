@@ -5,12 +5,12 @@ var i = n(855986),
     l = n(855918),
     o = n(164956),
     d = n(95701),
-    c = n(34457),
-    u = n(734057),
+    u = n(34457),
+    c = n(734057),
     _ = n(696451),
     E = n(317525),
-    A = n(71393),
-    f = n(287809),
+    f = n(71393),
+    A = n(287809),
     h = n(652215);
 let I = {},
     p = new Set();
@@ -23,7 +23,7 @@ function m(e) {
             (0, s.X)(n ?? void 0) ||
             (function (e, t) {
                 if (null == e) return !1;
-                let n = f.default.getCurrentUser();
+                let n = A.default.getCurrentUser();
                 if (null == n) return !1;
                 let i = _.Ay.getMember(t, n.id);
                 return null != i && i.roles.includes(e.id);
@@ -45,7 +45,7 @@ function g(e, t) {
         if ((0, l.Uj)(e, a)) return !0;
     }
     let i = E.A.getEveryoneRole(t),
-        r = !(0, c._m)(i, h.xBc.VIEW_CHANNEL),
+        r = !(0, u._m)(i, h.xBc.VIEW_CHANNEL),
         a = (0, l.AN)(e, e.permissionOverwrites[t.id]);
     if (r && !a) {
         for (let e of E.A.getSortedRoles(t.id))
@@ -56,9 +56,9 @@ function g(e, t) {
 function T(e, t) {
     let n = I[e];
     if (null == n) return !1;
-    let i = u.A.getChannel(t);
+    let i = c.A.getChannel(t);
     if (null == i) return !1;
-    let r = A.A.getGuild(i.getGuildId());
+    let r = f.A.getGuild(i.getGuildId());
     if (null == r) return !1;
     let a = n.has(t),
         s = g(i, r);
@@ -82,7 +82,7 @@ function O(e) {
 class R extends i.Ay.Store {
     static displayName = "GatedChannelStore";
     initialize() {
-        this.waitFor(u.A, _.Ay, E.A, A.A, o.A, f.default);
+        this.waitFor(c.A, _.Ay, E.A, f.A, o.A, A.default);
     }
     isChannelGated(e, t) {
         if (null == e) return !1;
@@ -90,11 +90,11 @@ class R extends i.Ay.Store {
         return (
             null == n &&
                 (!(function (e) {
-                    let t = A.A.getGuild(e);
+                    let t = f.A.getGuild(e);
                     if (null == t) return;
                     let n = (I[e] = new Set());
                     if (!t.features.has(h.GuildFeatures.ROLE_SUBSCRIPTIONS_ENABLED)) return;
-                    let i = u.A.getMutableGuildChannelsForGuild(e);
+                    let i = c.A.getMutableGuildChannelsForGuild(e);
                     for (let e in i) {
                         let r = i[e];
                         g(r, t) && n.add(r.id);
@@ -110,14 +110,14 @@ class R extends i.Ay.Store {
     isChannelOrThreadParentGated(e, t) {
         if (null == e) return !1;
         if (this.isChannelGated(e, t)) return !0;
-        let n = u.A.getChannel(t);
+        let n = c.A.getChannel(t);
         return (
             !!(null != n && null != n.parent_id && d.Le.has(n?.type)) &&
             this.isChannelOrThreadParentGated(e, n.parent_id)
         );
     }
 }
-let L = new R(r.h, {
+let y = new R(r.h, {
     CONNECTION_OPEN: S,
     OVERLAY_INITIALIZE: S,
     CACHE_LOADED_LAZY: S,
@@ -146,4 +146,4 @@ let L = new R(r.h, {
         p.add(t);
     },
 });
-n.d(t, {}, { A: L });
+n.d(t, {}, { A: y });
