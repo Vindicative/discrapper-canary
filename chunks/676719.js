@@ -523,7 +523,7 @@ var ei = a(789645),
     eh = a(641886),
     ep = a(780898),
     eg = a(652215),
-    ex = a(688021),
+    ex = a(273140),
     eb = a(427262);
 function ev(e) {
     let { nameplate: t } = e,
@@ -3443,7 +3443,7 @@ var nx = a(825484),
     n_ = a(967198),
     nN = a(942370),
     nA = a(146587),
-    nk = a(280561),
+    nk = a(307053),
     nI = a(681135);
 function nD() {
     var e;
@@ -4585,7 +4585,7 @@ function l_(e) {
         let { default: t, extractAnnouncementModalContent: n } = await Promise.all([
                 a.e(692909),
                 a.e(707523),
-                a.e(99003),
+                a.e(629495),
                 a.e(333867),
             ]).then(a.bind(a, 482534)),
             l = n({ promotionId: e.promotionId, properties: e.properties, isPreview: !0 });
@@ -4789,38 +4789,37 @@ var lI = a(517352),
     lM = a(10094),
     lP = a(683760),
     lL = a(773669),
-    lU = a(541689),
-    lG = a(256787);
-let lB = [
+    lU = a(541689);
+let lG = [
         { id: "actual", value: "actual", label: "Use actual Nitro status" },
         ...tU.Jm.map((e) => ({ ...e, value: e.id })),
     ],
+    lB = 0,
     lF = 0,
-    l$ = 0,
-    lV = (0, G.v)((e) => ({
+    l$ = (0, G.v)((e) => ({
         campaigns: [],
         campaignsLoading: !0,
         componentsLoading: !1,
         error: null,
         reload: async () => {
-            let t = ++lF;
+            let t = ++lB;
             e({ campaignsLoading: !0, error: null });
             try {
                 let a = await lO.Bo.get({ url: "/premium-marketing/promotions", rejectWithError: !0 });
-                t === lF && e({ campaigns: a.body });
+                t === lB && e({ campaigns: a.body });
             } catch {
-                t === lF && e({ error: "Could not load campaigns. Staff access is required." });
+                t === lB && e({ error: "Could not load campaigns. Try again." });
             } finally {
-                t === lF && e({ campaignsLoading: !1 });
+                t === lB && e({ campaignsLoading: !1 });
             }
         },
     }));
-function lW(e) {
+function lV(e) {
     let t = tU.Jm.find((t) => t.id === e),
         a = t?.value;
     (0, lM.O)(a, eu.default.getCurrentUser());
 }
-function lz() {
+function lW() {
     let {
             campaigns: e,
             error: t,
@@ -4836,7 +4835,7 @@ function lz() {
             nitro: x,
             setNitro: b,
         } = (function () {
-            let { campaigns: e, campaignsLoading: t, componentsLoading: a, error: n, reload: l } = lV(),
+            let { campaigns: e, campaignsLoading: t, componentsLoading: a, error: n, reload: l } = l$(),
                 [i, s] = o.useState(null),
                 r = (0, d.bG)([ly.A], () => ly.A.campaignOverrideId),
                 c = e.find((e) => e.id === r),
@@ -4856,12 +4855,17 @@ function lz() {
                         ),
                         [e],
                     );
-                    let c = (0, lE.xj)(t).flatMap((t) => {
-                        let { content: n, label: l } = t;
-                        return null != e && (0, lG.IL)(n)
-                            ? [{ content: n, label: l, status: (0, lE.dn)(e, a?.recurringDismissibleContentStates[n]) }]
-                            : [];
-                    });
+                    let c =
+                        null == e
+                            ? []
+                            : (0, lE.xj)(t).map((t) => {
+                                  let { content: n, label: l } = t;
+                                  return {
+                                      content: n,
+                                      label: l,
+                                      status: (0, lE.dn)(e, a?.recurringDismissibleContentStates[n]),
+                                  };
+                              });
                     async function u(e) {
                         let t = ++r.current;
                         (s(null), l(!0));
@@ -4870,8 +4874,6 @@ function lz() {
                                 if (t !== r.current) return;
                                 c.some((e) => e.content === a) &&
                                     (await (async function (e) {
-                                        if (!eu.default.getCurrentUser()?.isStaff() || !(0, lG.IL)(e))
-                                            throw Error("Staff access is required to reset campaign dismissals.");
                                         (await (0, aL._N)(e), (0, lU.IR)(null));
                                     })(a));
                             }
@@ -4910,10 +4912,11 @@ function lz() {
                 componentsLoading: a,
                 reload: o.useCallback(() => (s(null), l()), [l]),
                 select: async function (t) {
-                    let a = ++l$;
+                    let a = ++lF,
+                        n = eu.default.getCurrentUser()?.id;
                     if ((s(null), null == t))
                         return (
-                            lV.setState({ componentsLoading: !1 }),
+                            l$.setState({ componentsLoading: !1 }),
                             C.h.dispatch({
                                 type: "CAMPAIGN_OVERRIDE_SET",
                                 promotionId: null,
@@ -4922,34 +4925,34 @@ function lz() {
                             }),
                             !0
                         );
-                    lV.setState({ componentsLoading: !0 });
+                    l$.setState({ componentsLoading: !0 });
                     try {
-                        let n = await lO.Bo.get({
+                        let l = await lO.Bo.get({
                             url: `/premium-marketing/promotions/${t}/components`,
                             rejectWithError: !0,
                         });
-                        if (a !== l$) return !1;
+                        if (a !== lF || eu.default.getCurrentUser()?.id !== n) return !1;
                         return (
                             C.h.dispatch({
                                 type: "CAMPAIGN_OVERRIDE_SET",
                                 promotionId: t,
                                 endDate: e.find((e) => e.id === t)?.end_date ?? null,
-                                components: n.body,
+                                components: l.body,
                             }),
-                            lV.setState({ error: null }),
+                            l$.setState({ error: null }),
                             !0
                         );
                     } catch {
-                        return (a === l$ && s("Could not enable campaign. Try again."), !1);
+                        return (a === lF && s("Could not enable campaign. Try again."), !1);
                     } finally {
-                        a === l$ && lV.setState({ componentsLoading: !1 });
+                        a === lF && l$.setState({ componentsLoading: !1 });
                     }
                 },
                 selectedId: r,
                 previewActions: x,
                 details: a || null == c ? [] : (0, lE.r0)(c, u),
                 nitro: v,
-                setNitro: lW,
+                setNitro: lV,
             };
         })(),
         [f, y] = o.useState(!1),
@@ -5010,7 +5013,7 @@ function lz() {
                     label: "Nitro status",
                     selectionMode: "single",
                     fullWidth: !0,
-                    options: lB,
+                    options: lG,
                     value: x,
                     onSelectionChange: b,
                 }),
@@ -5272,13 +5275,13 @@ function lz() {
         }),
     });
 }
-var lH = a(513520),
-    lK = a(134460),
-    lY = a(468747);
-let lq = [
+var lz = a(513520),
+    lH = a(134460),
+    lK = a(468747);
+let lY = [
     {
         key: "Channel",
-        cellClassName: lY._w,
+        cellClassName: lK._w,
         render(e) {
             let { channelName: t } = e;
             return t;
@@ -5287,28 +5290,28 @@ let lq = [
     {
         key: "score",
         renderHeader: () => (0, r.jsx)(g.E, { variant: "body-sm/semibold", children: "SCORE" }),
-        cellClassName: lY.t6,
+        cellClassName: lK.t6,
         render(e) {
             let { score: t } = e;
             return t.toFixed(5);
         },
     },
 ];
-function lJ() {
+function lq() {
     o.useEffect(() => {
-        (0, lH.I)();
+        (0, lz.I)();
     }, []);
-    let e = (0, d.yK)([lK.A, aY.A], () =>
-        lK.A.getChannelAffinities()
+    let e = (0, d.yK)([lH.A, aY.A], () =>
+        lH.A.getChannelAffinities()
             .map((e) => {
                 let { channelId: t, score: a } = e;
                 return { key: t, channelName: aY.A.getChannel(t)?.name ?? t, score: a };
             })
             .sort((e, t) => t.score - e.score),
     );
-    return 0 === e.length ? null : (0, r.jsx)(t2, { className: t1.nd, columns: lq, rowClassName: lY.nM, data: e });
+    return 0 === e.length ? null : (0, r.jsx)(t2, { className: t1.nd, columns: lY, rowClassName: lK.nM, data: e });
 }
-function lQ() {
+function lJ() {
     return (0, r.jsxs)(g.E, {
         variant: "body-lg/normal",
         children: [
@@ -5318,22 +5321,22 @@ function lQ() {
         ],
     });
 }
-var lX = a(105565),
-    lZ = a(771781),
-    l0 = a(333714);
-function l1(e) {
+var lQ = a(105565),
+    lX = a(771781),
+    lZ = a(333714);
+function l0(e) {
     switch (e) {
-        case lX.r.DC_DISMISSED:
+        case lQ.r.DC_DISMISSED:
             return "DISMISS:";
-        case lX.r.DC_SHOWN:
+        case lQ.r.DC_SHOWN:
             return "SHOW:";
-        case lX.r.DC_SHOW_REQUEST:
+        case lQ.r.DC_SHOW_REQUEST:
             return "REQUEST TO SHOW:";
         default:
             return "UNKNOWN TYPE:";
     }
 }
-let l2 = [
+let l1 = [
         {
             key: "events",
             render(e) {
@@ -5342,7 +5345,7 @@ let l2 = [
             },
         },
     ],
-    l3 = [
+    l2 = [
         {
             key: "candidates",
             render(e) {
@@ -5351,50 +5354,51 @@ let l2 = [
             },
         },
     ];
-function l6() {
-    let e = (0, d.bG)([lX.A], () => lX.A.getDCFEvents()),
-        t = (0, lZ.Ay)((e) => e.candidates),
-        a = (0, lZ.Ay)((e) => e.lastWinnerTime),
+function l3() {
+    let e = (0, d.bG)([lQ.A], () => lQ.A.getDCFEvents()),
+        t = (0, lX.Ay)((e) => e.candidates),
+        a = (0, lX.Ay)((e) => e.lastWinnerTime),
         n = 0 !== a ? nG()(a).fromNow() : "n/a",
-        l = (0, lZ.Ay)((e) => (0 === e.lastWinnerTime ? null : e.recentlyShown[0])),
+        l = (0, lX.Ay)((e) => (0 === e.lastWinnerTime ? null : e.recentlyShown[0])),
         i = e.map((e) => {
             let { eventType: t, dismissibleContent: a } = e;
-            return { key: l1(t) + a.toString(), event: l1(t), dismissibleContent: a };
+            return { key: l0(t) + a.toString(), event: l0(t), dismissibleContent: a };
         }),
         s = Array.from(t.keys()).map((e) => ({ key: e.toString(), dismissibleContent: e }));
     return (0, r.jsxs)("div", {
-        className: l0.KE,
+        className: lZ.KE,
         children: [
-            (0, r.jsxs)("div", { className: l0.pq, children: ["Last winner time: ", n] }),
+            (0, r.jsxs)("div", { className: lZ.pq, children: ["Last winner time: ", n] }),
             (0, r.jsx)("br", {}),
-            (0, r.jsxs)("div", { className: l0.pq, children: ["Last winner: ", null != l ? aP.M[l] : "None"] }),
+            (0, r.jsxs)("div", { className: lZ.pq, children: ["Last winner: ", null != l ? aP.M[l] : "None"] }),
             (0, r.jsx)("br", {}),
             (0, r.jsx)("div", {
-                className: l0.uI,
-                children: (0, r.jsx)(t2, { className: l0.Th, columns: l3, data: s }),
+                className: lZ.uI,
+                children: (0, r.jsx)(t2, { className: lZ.Th, columns: l2, data: s }),
             }),
             (0, r.jsx)("br", {}),
-            (0, r.jsx)(t2, { columns: l2, data: i }),
+            (0, r.jsx)(t2, { columns: l1, data: i }),
         ],
     });
 }
-var l8 = a(516521),
-    l5 = a(199773);
-function l4() {
+var l6 = a(516521),
+    l8 = a(199773);
+function l5() {
     let e = (0, o.useCallback)((e) => {
-        let t = new Set(l7());
+        let t = new Set(l4());
         t.delete(e);
         let a = Array.from(t).slice(0, 4);
         (a.unshift(e), tJ.w.set("RecentDismissibleOverrides", a));
     }, []);
-    return [l7(), e];
+    return [l4(), e];
 }
-function l7() {
+function l4() {
     return tJ.w.get("RecentDismissibleOverrides") ?? [];
 }
 a(667532);
-var l9 = a(662546),
-    ie = a(643278),
+var l7 = a(662546),
+    l9 = a(643278),
+    ie = a(256787),
     it = a(20439);
 let ia = o.memo(function (e) {
     let { className: t, content: a, onChange: n } = e,
@@ -5420,13 +5424,13 @@ let ia = o.memo(function (e) {
                     (0, r.jsx)(eY.K, {
                         size: "sm",
                         variant: "icon-only",
-                        icon: d ? l9.ClipboardCheckIcon : ie.ClipboardListIcon,
+                        icon: d ? l7.ClipboardCheckIcon : l9.ClipboardListIcon,
                         onClick: h,
                         "aria-label": d ? "Copied" : "Copy",
                     }),
                     (0, r.jsx)(m.d, {
                         label: `${a.toLowerCase()} (${aP.M[a]})`,
-                        description: (0, lG.Zm)(l)
+                        description: (0, ie.Zm)(l)
                             ? (function (e) {
                                   let t = aU.A.settings.userContent?.recurringDismissibleContentStates?.[e];
                                   if (null == t) return null;
@@ -5456,7 +5460,7 @@ let ia = o.memo(function (e) {
 });
 function il(e) {
     let { items: t, onChange: a } = e,
-        [n, l] = l4(),
+        [n, l] = l5(),
         i = (0, o.useCallback)(
             (e) => {
                 (l(e), a?.(e));
@@ -5470,8 +5474,8 @@ function il(e) {
 }
 function ii(e) {
     let { searchQuery: t = "" } = e,
-        a = (0, lZ.Ay)((e) => e.recentlyShown),
-        [n, l] = l4(),
+        a = (0, lX.Ay)((e) => e.recentlyShown),
+        [n, l] = l5(),
         i = n
             .filter((e) => e.toLowerCase().includes(t.toLowerCase()))
             .filter((e) => !a.includes(aP.M[e]))
@@ -5482,7 +5486,7 @@ function ii(e) {
 }
 function is(e) {
     let { searchQuery: t = "" } = e,
-        a = (0, lZ.Ay)((e) => e.recentlyShown)
+        a = (0, lX.Ay)((e) => e.recentlyShown)
             .map((e) => aP.M[e])
             .filter((e) => e.toLowerCase().includes(t.toLowerCase()))
             .slice(0, 3);
@@ -5495,11 +5499,11 @@ function io() {
             dailyCapOverridden: t,
             newUserMinAgeRequiredOverridden: a,
             upsellBackoffOverridden: n,
-        } = (0, d.cf)([l5.A], () => ({
-            dailyCapReached: l5.A.hasUserHitDCCap(),
-            dailyCapOverridden: l5.A.dailyCapOverridden,
-            newUserMinAgeRequiredOverridden: l5.A.newUserMinAgeRequiredOverridden,
-            upsellBackoffOverridden: l5.A.upsellBackoffOverridden,
+        } = (0, d.cf)([l8.A], () => ({
+            dailyCapReached: l8.A.hasUserHitDCCap(),
+            dailyCapOverridden: l8.A.dailyCapOverridden,
+            newUserMinAgeRequiredOverridden: l8.A.newUserMinAgeRequiredOverridden,
+            upsellBackoffOverridden: l8.A.upsellBackoffOverridden,
         })),
         [l, i] = o.useState(""),
         [s, c] = o.useState(20),
@@ -5517,7 +5521,7 @@ function io() {
             },
             [s, h.length],
         );
-    return (0, r.jsx)(l8.Ch, {
+    return (0, r.jsx)(l6.Ch, {
         onScroll: x,
         children: (0, r.jsxs)("div", {
             className: ir.KE,
@@ -6895,7 +6899,7 @@ var sg = a(950305),
     sR = a(362704),
     sw = a(625903),
     sO = a(628284),
-    sM = a(613412),
+    sM = a(404598),
     sP = a(830215),
     sL = a(440121),
     sU = a(619019),
@@ -8805,7 +8809,7 @@ function r1() {
         }),
     });
 }
-var r2 = a(103324),
+var r2 = a(759737),
     r3 = a(855522),
     r6 = a(37646);
 function r8() {
@@ -9221,7 +9225,7 @@ let os = {
     "discord_common/js/shared/animations/app/xbox/voice_connect.lottiejson": () =>
         a.e(40348).then(a.t.bind(a, 971799, 19)),
     "discord_common/js/shared/animations/app/xbox/xbox_connecting.lottiejson": () =>
-        a.e(876121).then(a.t.bind(a, 709376, 19)),
+        a.e(98502).then(a.t.bind(a, 709376, 19)),
 };
 function or(e) {
     let { default: t } = e;
@@ -9412,11 +9416,11 @@ let oc = {
                     a.e(692811),
                     a.e(230305),
                     a.e(356664),
+                    a.e(807476),
                     a.e(309004),
                     a.e(430997),
                     a.e(728136),
                     a.e(495861),
-                    a.e(807476),
                     a.e(680029),
                     a.e(583518),
                     a.e(343116),
@@ -9446,11 +9450,12 @@ let oc = {
                     a.e(790516),
                     a.e(343233),
                     a.e(157513),
-                    a.e(283696),
+                    a.e(474940),
                     a.e(756684),
                     a.e(125964),
                     a.e(419690),
                     a.e(583827),
+                    a.e(922297),
                     a.e(85053),
                     a.e(322274),
                     a.e(708364),
@@ -9461,12 +9466,12 @@ let oc = {
                     a.e(466913),
                     a.e(71719),
                     a.e(893767),
-                    a.e(590605),
                     a.e(213848),
                     a.e(588307),
                     a.e(462500),
                     a.e(753376),
                     a.e(676376),
+                    a.e(754456),
                     a.e(787478),
                     a.e(781998),
                     a.e(639855),
@@ -9476,7 +9481,7 @@ let oc = {
                     a.e(37786),
                     a.e(214530),
                     a.e(886692),
-                    a.e(101663),
+                    a.e(140019),
                     a.e(675933),
                     a.e(865191),
                     a.e(640753),
@@ -9492,7 +9497,6 @@ let oc = {
                     a.e(347871),
                     a.e(287973),
                     a.e(806979),
-                    a.e(754456),
                     a.e(314863),
                     a.e(366154),
                     a.e(623386),
@@ -9513,7 +9517,7 @@ let oc = {
                     a.e(694529),
                     a.e(303807),
                     a.e(995210),
-                    a.e(804805),
+                    a.e(306249),
                     a.e(945651),
                     a.e(752695),
                     a.e(317699),
@@ -10815,7 +10819,7 @@ let oG = {
         return (t) => (0, r.jsx)(e, { ...t });
     },
     VoiceCallFeedback: async () => {
-        let { default: e } = await Promise.all([a.e(312513), a.e(331962), a.e(910404), a.e(259375), a.e(364174)]).then(
+        let { default: e } = await Promise.all([a.e(312513), a.e(339918), a.e(910404), a.e(259375), a.e(364174)]).then(
                 a.bind(a, 9501),
             ),
             t = {
@@ -10836,7 +10840,7 @@ let oG = {
     StreamFeedback: async () => {
         let { default: e } = await Promise.all([
                 a.e(312513),
-                a.e(331962),
+                a.e(339918),
                 a.e(910404),
                 a.e(259375),
                 a.e(617171),
@@ -16431,7 +16435,7 @@ var mr = a(926919),
     md = a(111162);
 function mc() {
     let e = (0, d.bG)([md.default], () => md.default.routingKeyTags);
-    return (0, r.jsx)(l8.Ch, {
+    return (0, r.jsx)(l6.Ch, {
         children: (0, r.jsx)("div", {
             style: { padding: "var(--space-16)" },
             children: (0, r.jsxs)(u.n, {
@@ -20966,7 +20970,7 @@ var gV = a(284009),
     g7 = a(862253),
     g9 = a(317097),
     xe = a(452027),
-    xt = a(265872),
+    xt = a(954040),
     xa = a(714385),
     xn = a(581244);
 let xl = function (e) {
@@ -22882,7 +22886,7 @@ function bh() {
     });
 }
 var bp = a(963935),
-    bg = a(663289),
+    bg = a(697228),
     bx = a(333357);
 function bb(e) {
     let { title: t, initExpanded: a, highlightMode: n = "none", children: l } = e,
@@ -23013,7 +23017,7 @@ function bE() {
                     name: "Campaigns Overrides",
                     group: ng.fu.CAMPAIGNS,
                     tags: ["promotions", "nitro", "premium", "marketing", "modal"],
-                    render: () => (0, r.jsx)(lz, {}),
+                    render: () => (0, r.jsx)(lW, {}),
                 }),
                 e.push({ id: "shop", name: "Shop Overrides", group: ng.fu.SHOP, render: () => (0, r.jsx)(hm, {}) }),
                 e.push({
@@ -23200,7 +23204,7 @@ function bE() {
                 name: "Colors",
                 group: ng.fu.UI,
                 tags: ["tokens", "themes", "palette"],
-                render: () => (0, r.jsx)(lQ, {}),
+                render: () => (0, r.jsx)(lJ, {}),
             }),
             e.push({ id: "design_toggles", name: "Design Toggles", group: ng.fu.UI, render: () => (0, r.jsx)(im, {}) }),
             e.push({
@@ -23214,6 +23218,13 @@ function bE() {
                 name: "Dev Overlays",
                 group: ng.fu.DEVELOPMENT,
                 render: () => (0, r.jsx)(sp, { devSettingsCategory: S.xW.OVERLAYS }),
+            }),
+            e.push({
+                id: "labs",
+                name: "Labs",
+                group: ng.fu.PREMIUM,
+                tags: ["labs", "feedback", "discord labs"],
+                render: () => (0, r.jsx)(sp, { devSettingsCategory: S.xW.LABS }),
             }),
             e.push({
                 id: "messaging",
@@ -23269,7 +23280,7 @@ function bE() {
                 name: "Channel Affinity",
                 group: ng.fu.USERS,
                 tags: ["channels"],
-                render: () => (0, r.jsx)(lJ, {}),
+                render: () => (0, r.jsx)(lq, {}),
             }),
             ns.A.isDeveloper &&
                 (e.push({
@@ -23285,7 +23296,7 @@ function bE() {
                     render: () => (0, r.jsx)(a1, {}),
                 })),
             e.push({ id: "dcf_overrides", name: "DCF Overrides", group: ng.fu.DCF, render: () => (0, r.jsx)(io, {}) }),
-            e.push({ id: "dcf_events", name: "DCF Events", group: ng.fu.DCF, render: () => (0, r.jsx)(l6, {}) }),
+            e.push({ id: "dcf_events", name: "DCF Events", group: ng.fu.DCF, render: () => (0, r.jsx)(l3, {}) }),
             e.push({
                 id: "hotspots",
                 name: "Hotspots",

@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e9 }));
+(n.r(t), n.d(t, { default: () => e6 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -57,7 +57,7 @@ function W(e) {
         l = (0, C.bG)([S.A], () => S.A.inTestModeForApplication(e), [e]);
     return t || n || l;
 }
-var w = n(280561),
+var w = n(307053),
     G = n(753114);
 function F(e) {
     let { application: t, tools: n, onOpenTool: l, returnFocusToolId: s } = e,
@@ -179,7 +179,7 @@ var el =
     l);
 let ei = "embed-builder";
 var es = n(652215),
-    ea = n(396400),
+    ea = n(756700),
     er = n(645429);
 function eo() {
     let { config: e, selectedIds: t, actions: l } = (0, j.qZ)((e) => e),
@@ -267,8 +267,8 @@ function eo() {
                                                         n.e(669287),
                                                         n.e(260373),
                                                         n.e(799357),
-                                                        n.e(50466),
-                                                        n.e(999272),
+                                                        n.e(973462),
+                                                        n.e(156032),
                                                         n.e(701406),
                                                         n.e(685611),
                                                         n.e(62393),
@@ -309,10 +309,11 @@ function eo() {
                                                         n.e(721690),
                                                         n.e(832817),
                                                         n.e(149522),
+                                                        n.e(849616),
                                                         n.e(893928),
                                                         n.e(416143),
-                                                        n.e(398740),
                                                         n.e(100611),
+                                                        n.e(720646),
                                                         n.e(902055),
                                                         n.e(844695),
                                                         n.e(844780),
@@ -350,7 +351,6 @@ function eo() {
                                                         n.e(718573),
                                                         n.e(784103),
                                                         n.e(444376),
-                                                        n.e(599173),
                                                         n.e(499941),
                                                         n.e(545587),
                                                         n.e(310612),
@@ -372,7 +372,8 @@ function eo() {
                                                         n.e(73500),
                                                         n.e(472627),
                                                         n.e(727606),
-                                                        n.e(628971),
+                                                        n.e(9991),
+                                                        n.e(256001),
                                                         n.e(693832),
                                                         n.e(488990),
                                                         n.e(525750),
@@ -390,7 +391,7 @@ function eo() {
                                                         n.e(488934),
                                                         n.e(577084),
                                                         n.e(872648),
-                                                        n.e(740519),
+                                                        n.e(338282),
                                                         n.e(565065),
                                                         n.e(826240),
                                                         n.e(888050),
@@ -400,7 +401,7 @@ function eo() {
                                                         n.e(729012),
                                                         n.e(366931),
                                                         n.e(446693),
-                                                        n.e(888961),
+                                                        n.e(382661),
                                                         n.e(952577),
                                                         n.e(90373),
                                                         n.e(807771),
@@ -409,7 +410,7 @@ function eo() {
                                                         n.e(257197),
                                                         n.e(115754),
                                                         n.e(357462),
-                                                        n.e(628066),
+                                                        n.e(190790),
                                                         n.e(744385),
                                                         n.e(797618),
                                                         n.e(29664),
@@ -883,8 +884,8 @@ function eQ() {
 function e0(e) {
     r.w.set(eH, e);
 }
-let e8 = null;
-function e1(e) {
+let e1 = null;
+function e8(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -897,7 +898,7 @@ function e1(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e9() {
+function e6() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -910,10 +911,10 @@ function e9() {
         E = (0, a.clamp)(m, 320, 720);
     s.useEffect(
         () => (
-            null != e8 && (clearTimeout(e8), (e8 = null)),
+            null != e1 && (clearTimeout(e1), (e1 = null)),
             () => {
-                e8 = setTimeout(() => {
-                    ((e8 = null), j.Rj.getState().actions.endMultiselect(ei));
+                e1 = setTimeout(() => {
+                    ((e1 = null), j.Rj.getState().actions.endMultiselect(ei));
                 }, 0);
             }
         ),
@@ -940,21 +941,21 @@ function e9() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e1, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e8, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e6, { application: t }, t.id)
+                            ? (0, i.jsx)(e9, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e6(e) {
+function e9(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,

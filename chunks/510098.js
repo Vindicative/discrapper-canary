@@ -3098,7 +3098,7 @@ class e6 extends R.EventEmitter {
         });
     };
 }
-class e8 extends R.EventEmitter {
+class e4 extends R.EventEmitter {
     id;
     stream;
     pool;
@@ -3109,7 +3109,7 @@ class e8 extends R.EventEmitter {
             video: { ...e, frameRate: 30 },
         };
         if (navigator.mediaDevices?.getDisplayMedia != null)
-            return new e8(await navigator.mediaDevices.getDisplayMedia(i), n);
+            return new e4(await navigator.mediaDevices.getDisplayMedia(i), n);
         throw Error("UNKNOWN");
     }
     constructor(e, t) {
@@ -3146,7 +3146,7 @@ class e8 extends R.EventEmitter {
 class e5 {
     pool = {};
     async acquire(e, t) {
-        let n = await e8.get(e, t, this);
+        let n = await e4.get(e, t, this);
         return ((this.pool[n.id] = n), n);
     }
     get(e) {
@@ -3158,7 +3158,7 @@ class e5 {
         this.pool[e.id] = e;
     }
 }
-var e4 = n(935399),
+var e8 = n(935399),
     e7 = n(503698),
     e9 = n.n(e7),
     te = n(51906);
@@ -3234,7 +3234,7 @@ function tn(e) {
             ),
             [o, a],
         ),
-        (0, e4.l0)(() => {
+        (0, e8.l0)(() => {
             o.destroy();
         }),
         A.useEffect(() => {

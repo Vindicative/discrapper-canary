@@ -3,7 +3,7 @@
     Ay: () => ey,
     ensureConnection: () => ed,
     fu: () => e_,
-    P6: () => eg,
+    P6: () => eE,
     y5: () => eS,
     dv: () => eu,
     Wx: () => ec,
@@ -25,8 +25,8 @@ var r = n(158390),
     _ = n(207438),
     h = n(772461),
     f = n(788493),
-    g = n(821759),
-    E = n(223347),
+    E = n(821759),
+    g = n(223347),
     T = n(378749),
     S = n(392739),
     C = n(463660),
@@ -91,7 +91,7 @@ class I {
 var P = n(736553),
     D = n(382541);
 n(205816);
-let k = {
+let J = {
     app_build_request: !0,
     app_profile_updated: !0,
     assistant_delta: !0,
@@ -143,7 +143,7 @@ let k = {
     turn_result: !0,
     usage: !0,
 };
-var J = n(649121),
+var k = n(649121),
     M = n(975189),
     H = n(77729),
     L = n(209489),
@@ -174,7 +174,7 @@ function $(e) {
 }
 let K = new Map();
 function z(e, t) {
-    let { content: n, nonce: r, attachments: l } = t;
+    let { content: n, nonce: r, inReplyTo: l, attachments: i } = t;
     (K.set(r, a.default.getCurrentUser()?.id),
         s.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
@@ -183,7 +183,8 @@ function z(e, t) {
             id: $(r),
             userId: a.default.getCurrentUser()?.id,
             timestamp: new Date().toISOString(),
-            attachments: l,
+            inReplyTo: l,
+            attachments: i,
         }));
 }
 function W(e, t, n) {
@@ -202,8 +203,8 @@ let V = {
         ..._.eI,
         ...h.x9,
         ...f.U,
-        ...g.jn,
-        ...E.p,
+        ...E.jn,
+        ...g.p,
         ...C.VY,
         ...O.qy,
         ...U.Wh,
@@ -291,7 +292,7 @@ function en(e) {
     if (null == t) {
         var n;
         let l = new P.u();
-        ((eE ??= setInterval(eR, 6e4)),
+        ((eg ??= setInterval(eR, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
                 ws: l,
@@ -428,6 +429,7 @@ function en(e) {
                                                         queueBehindTurn: e.queueBehindTurn,
                                                         clarificationAnswers: e.clarificationAnswers,
                                                         linkEmbeds: e.linkEmbeds,
+                                                        inReplyTo: e.inReplyTo,
                                                     },
                                                 );
                                             } catch (n) {
@@ -455,6 +457,7 @@ function en(e) {
                                                 ...(o && null != r.nonce ? { optimisticId: $(r.nonce) } : {}),
                                                 userId: r.user_id,
                                                 timestamp: r.ts,
+                                                inReplyTo: r.in_reply_to,
                                                 attachments: r.attachments,
                                             }));
                                         return;
@@ -475,6 +478,8 @@ function en(e) {
                                                         projectId: r,
                                                         turnId: e.turn_id,
                                                         summary: e.summary,
+                                                        discardSetupRequest:
+                                                            "cancelled" === e.result || "error" === e.result,
                                                         awaitsRelease: n && "cancelled" !== e.result,
                                                     }),
                                                     q.delete(r) &&
@@ -486,7 +491,7 @@ function en(e) {
                                                 return;
                                             }
                                             let l = Q[e.kind];
-                                            null != l ? l(e, t) : Object.hasOwn(k, e.kind) && (0, u.OA)(r, e);
+                                            null != l ? l(e, t) : Object.hasOwn(J, e.kind) && (0, u.OA)(r, e);
                                         })(r, l, n.turnReleaseSupported);
                                         let e = r.turn_id;
                                         if (
@@ -601,38 +606,41 @@ function eu(e, t, n) {
             copy: l,
             queueBehindTurn: s,
             clarificationAnswers: a,
-            nonce: o,
+            inReplyTo: o,
+            nonce: d,
         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        d = t.trim(),
-        p = null != n && n.length > 0 ? n : void 0;
-    if ("" === d && null == p && !0 !== l) return !1;
-    let _ = (0, c.aN)(d),
-        h = {
-            content: d,
-            nonce: o ?? (0, i.m)(),
-            attachments: p,
+        p = t.trim(),
+        _ = null != n && n.length > 0 ? n : void 0;
+    if ("" === p && null == _ && !0 !== l) return !1;
+    let h = (0, c.aN)(p),
+        f = {
+            content: p,
+            nonce: d ?? (0, i.m)(),
+            attachments: _,
             remix: r,
             copy: l,
             queueBehindTurn: s,
             ...(null != a ? { clarificationAnswers: a } : {}),
-            ...(null != _ ? { linkEmbeds: _ } : {}),
+            ...(null != h ? { linkEmbeds: h } : {}),
+            ...(null != o ? { inReplyTo: o } : {}),
         },
-        f = j.get(e);
-    if (null != f && ("connecting" === B.get(e) || f.reconnectPending)) return (f.pendingSends.push(h), !0);
-    z(e, h);
+        E = j.get(e);
+    if (null != E && ("connecting" === B.get(e) || E.reconnectPending)) return (E.pendingSends.push(f), !0);
+    z(e, f);
     try {
-        if (null == f) throw Error("Not connected");
+        if (null == E) throw Error("Not connected");
         return (
-            f.ws.sendUserMessage(
-                h.content,
-                h.nonce,
-                h.attachments?.map((e) => e.id),
+            E.ws.sendUserMessage(
+                f.content,
+                f.nonce,
+                f.attachments?.map((e) => e.id),
                 {
-                    remix: h.remix,
-                    copy: h.copy,
-                    queueBehindTurn: h.queueBehindTurn,
-                    clarificationAnswers: h.clarificationAnswers,
-                    linkEmbeds: h.linkEmbeds,
+                    remix: f.remix,
+                    copy: f.copy,
+                    queueBehindTurn: f.queueBehindTurn,
+                    clarificationAnswers: f.clarificationAnswers,
+                    linkEmbeds: f.linkEmbeds,
+                    inReplyTo: f.inReplyTo,
                 },
             ),
             !0
@@ -640,14 +648,14 @@ function eu(e, t, n) {
     } catch (n) {
         console.error("[conjure] send failed", n);
         let t = n instanceof Error ? n.message : "send failed";
-        return (null == o && (0, u.Gu)(e, t), !1);
+        return (null == d && (0, u.Gu)(e, t), !1);
     }
 }
-function ec(e, t, n) {
-    let r = (0, i.m)();
+function ec(e, t, n, r) {
+    let l = (0, i.m)();
     return (
-        z(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
-        { nonce: r, messageKey: $(r) }
+        z(e, { content: t.trim(), nonce: l, inReplyTo: r, attachments: null != n && n.length > 0 ? n : void 0 }),
+        { nonce: l, messageKey: $(l) }
     );
 }
 function ep(e, t) {
@@ -670,14 +678,14 @@ function eh(e, t) {
         : (n.pendingModelSettings = t);
 }
 let ef = new Map();
-function eg(e) {
+function eE(e) {
     let t = (0, d.b)(e);
     if (null == t) return !1;
     if (ef.get(e) === t) return !0;
     let n = j.get(e);
     return null != n && "open" === B.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let eE = null,
+let eg = null,
     eT = new Map();
 function eS(e) {
     (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
@@ -720,7 +728,7 @@ function eR() {
         eT.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, O.JP)(t) || d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && ea(t);
-    0 === j.size && null != eE && (clearInterval(eE), (eE = null));
+    0 === j.size && null != eg && (clearInterval(eg), (eg = null));
 }
 function eA(e) {
     ea(e);
@@ -770,9 +778,9 @@ let eU = new eO(s.h, {
             if (!l) return !1;
         },
         LOGOUT: function () {
-            if (((0, J.j_)(), 0 === j.size)) return !1;
+            if (((0, k.j_)(), 0 === j.size)) return !1;
             for (let e of Array.from(j.keys())) ea(e);
-            (K.clear(), (0, J.j_)());
+            (K.clear(), (0, k.j_)());
         },
     }),
     ey = eU;

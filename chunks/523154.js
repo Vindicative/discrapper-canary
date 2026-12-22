@@ -1,6 +1,6 @@
 var i = n(927813),
     r = n(518782),
-    a = n(760360),
+    a = n(44524),
     s = n(146587);
 let l = {
     [r.zu.COMPETITION_ENDED]: {

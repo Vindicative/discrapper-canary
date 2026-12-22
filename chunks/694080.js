@@ -123,7 +123,7 @@ n.d(
             if (void 0 !== n || void 0 !== r)
                 return i.Bo.post({
                     url: A.Rsh.USER_OFFER_ACKNOWLEDGED,
-                    body: { user_trial_offer_id: n, user_discount_offer_id: r },
+                    body: { user_trial_offer_id: n, user_discount_offer_id: r, payment_gateway: h() },
                     oldFormErrors: !0,
                     rejectWithError: !1,
                 })

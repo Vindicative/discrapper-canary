@@ -29,8 +29,8 @@ function _(e) {
         L = (0, d.tt)(t),
         {
             checkoutEligiblePrices: O,
-            checkoutEligibleFormerPrices: S,
-            hasSufficientOrbs: T,
+            checkoutEligibleFormerPrices: T,
+            hasSufficientOrbs: S,
             shouldCheckoutWithOrbs: j,
         } = (0, v.F)({ product: t, hasShopDiscount: E, prioritizedCurrency: n }),
         P = O[0]?.currency,
@@ -71,10 +71,10 @@ function _(e) {
             children: x.intl.string(x.t.rt69oo),
         });
     if (0 === O.length) return null;
-    let V = S[0],
+    let V = T[0],
         M = null != V,
         w = M && "STACKED" === r,
-        D = j && !T ? C.cR : void 0,
+        D = j && !S ? C.cR : void 0,
         G = (0, i.jsx)(g.x, {
             priceAmount: O[0].amount,
             priceCurrency: O[0].currency,

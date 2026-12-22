@@ -1,4 +1,4 @@
-n.d(t, { Cq: () => a, a9: () => s, K5: () => o });
+n.d(t, { Cq: () => a, a9: () => s, Uj: () => o, K5: () => u });
 var i = n(554146);
 let r = (0, n(945810).mj)({
         name: "2026-10-shop-marketing-fatigue",
@@ -10,9 +10,7 @@ let r = (0, n(945810).mj)({
         i.M.NOW_PLAYING_CONSENT_CARD,
         i.M.FORUM_CHANNEL_UPSELL_MODAL,
         i.M.CHANNEL_BROWSER_NUX,
-        i.M.CLIENT_THEMES_APPEARANCE_SETTINGS_NEW_BADGE,
         i.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL,
-        i.M.CUSTOM_APP_ICONS_NEW_BADGE,
         i.M.SUPER_REACTION_TOGGLE_EDUCATION_MOBILE,
         i.M.SUPER_REACTION_TOGGLE_EDUCATION_DESKTOP,
         i.M.WHATS_NEW_TENURE_BADGE_REWARD,
@@ -31,7 +29,6 @@ let r = (0, n(945810).mj)({
         i.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS,
         i.M.FRACTIONAL_NITRO_DURATION_LEFT_PILL,
         i.M.RESTRICTED_ACCOUNTS_SETTING_NOTICE,
-        i.M.SOUNDMOJI_BADGE,
         i.M.TRIAL_NUX_EMOJI_BUTTON,
         i.M.DEFAULT_EMOJIS_PACKS_DISCOVERY_DOT,
         i.M.TRIAL_NUX_EMOJI_PICKER,
@@ -52,7 +49,6 @@ let r = (0, n(945810).mj)({
         i.M.REVERSE_TRIAL_NITRO_TAB_BADGE_V2,
         i.M.ML_REVERSE_TRIAL_UPSELL_MODAL,
         i.M.ML_REVERSE_TRIAL_FOLLOWUP_UPSELL_MODAL,
-        i.M.CUSTOM_THEME_ENTRYPOINT_NEW_BADGE,
         i.M.GUILD_SETTINGS_GUILD_THEME_NEW_BADGE,
         i.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT,
         i.M.GOOGLE_PLAY_PRICE_CHANGE_ACTION_SHEET,
@@ -137,7 +133,17 @@ function s(e) {
             !r.getConfig({ location: "getShopMarketingEnforcesFatigue" }).enforceFatigue)
     );
 }
-let l = {
+let l = new Set([
+    i.M.PREMIUM_MARKETING_MOMENT_REMINDER_UPSELL,
+    i.M.PREMIUM_MARKETING_MOMENT_ANNOUNCEMENT_UPSELL,
+    i.M.DISCOUNT_OFFER_ACTION_SHEET,
+    i.M.MOBILE_PREMIUM_TRIAL_OFFER_ACTION_SHEET,
+    i.M.AUTOCLIPPING_EARLY_ACCESS_LAUNCH_ANNOUNCEMENT,
+]);
+function o(e) {
+    return l.has(e) && s(e);
+}
+let d = {
     6: { is_server_arbitrated: !1 },
     7: { is_server_arbitrated: !1 },
     8: { is_server_arbitrated: !1 },
@@ -168,7 +174,6 @@ let l = {
     157: { is_server_arbitrated: !1 },
     166: { is_server_arbitrated: !0 },
     167: { is_server_arbitrated: !1 },
-    174: { is_server_arbitrated: !0 },
     182: { is_server_arbitrated: !1 },
     196: { is_server_arbitrated: !1 },
     206: { is_server_arbitrated: !0 },
@@ -187,8 +192,6 @@ let l = {
     275: { is_server_arbitrated: !1 },
     278: { is_server_arbitrated: !1 },
     280: { is_server_arbitrated: !1 },
-    283: { is_server_arbitrated: !0 },
-    284: { is_server_arbitrated: !1 },
     295: { is_server_arbitrated: !0 },
     316: { is_server_arbitrated: !1 },
     317: { is_server_arbitrated: !1 },
@@ -217,7 +220,6 @@ let l = {
     476: { is_server_arbitrated: !1 },
     479: { is_server_arbitrated: !1 },
     482: { is_server_arbitrated: !0 },
-    484: { is_server_arbitrated: !1 },
     485: { is_server_arbitrated: !0 },
     486: { is_server_arbitrated: !1 },
     487: { is_server_arbitrated: !1 },
@@ -241,9 +243,6 @@ let l = {
     544: { is_server_arbitrated: !0 },
     545: { is_server_arbitrated: !1 },
     547: { is_server_arbitrated: !1 },
-    548: { is_server_arbitrated: !0 },
-    551: { is_server_arbitrated: !1 },
-    552: { is_server_arbitrated: !1 },
     554: { is_server_arbitrated: !1 },
     556: { is_server_arbitrated: !1 },
     557: { is_server_arbitrated: !0 },
@@ -442,7 +441,8 @@ let l = {
     926: { is_server_arbitrated: !1 },
     927: { is_server_arbitrated: !1 },
     928: { is_server_arbitrated: !1 },
+    929: { is_server_arbitrated: !1 },
 };
-function o(e) {
-    return l[e]?.is_server_arbitrated === !0;
+function u(e) {
+    return d[e]?.is_server_arbitrated === !0;
 }

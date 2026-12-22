@@ -9,7 +9,7 @@ var l = n(187308),
     o = n(891784),
     d = n(886540),
     u = n(149987),
-    c = n(817784),
+    c = n(215380),
     _ = n(146587);
 let E = new Map(),
     f = new Map(),
@@ -142,7 +142,7 @@ class w extends i.Ay.Store {
     hasPendingSettingsRequest(e) {
         let t = this.getMessages(e),
             n = t[t.length - 1];
-        return null != n && "assistant" === n.role && null != n.settingsRequest;
+        return null != n && "assistant" === n.role && null != n.settingsRequest && !n.setupRequestCanceled;
     }
     isThinking(e) {
         return P(e);
@@ -298,33 +298,42 @@ let Y = new w(r.h, {
         E.set(t, F([...l, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
-        let { projectId: t, content: n, id: i, optimisticId: r, userId: a, timestamp: l, attachments: u } = e,
-            c = E.get(t) ?? [];
-        if (c.some((e) => e.id === i) || O.get(t)?.some((e) => e.id === i) === !0) {
-            let e = null == r ? -1 : c.findIndex((e) => e.id === r);
+        let {
+                projectId: t,
+                content: n,
+                id: i,
+                optimisticId: r,
+                userId: a,
+                timestamp: l,
+                inReplyTo: u,
+                attachments: c,
+            } = e,
+            _ = E.get(t) ?? [];
+        if (_.some((e) => e.id === i) || O.get(t)?.some((e) => e.id === i) === !0) {
+            let e = null == r ? -1 : _.findIndex((e) => e.id === r);
             if (-1 === e) return !1;
             let n = -1;
-            for (let t = e + 1; t < c.length; t++)
-                if (!(0, d.B5)(c[t])) {
-                    V(c[t]) && (n = t);
+            for (let t = e + 1; t < _.length; t++)
+                if (!(0, d.B5)(_[t])) {
+                    V(_[t]) && (n = t);
                     break;
                 }
             return (
                 E.set(
                     t,
-                    c.filter((t, i) => i !== e && i !== n),
+                    _.filter((t, i) => i !== e && i !== n),
                 ),
                 void M(t)
             );
         }
-        let _ = (0, o.iW)("user", n, { ts: l, id: i, userId: a, attachments: u }),
-            f = null == r ? -1 : c.findIndex((e) => e.id === r);
-        if (-1 !== f) {
-            ((_.render_id = c[f].render_id), E.set(t, [...c.slice(0, f), _, ...c.slice(f + 1)]), M(t));
+        let f = (0, o.iW)("user", n, { ts: l, id: i, userId: a, inReplyTo: u, attachments: c }),
+            A = null == r ? -1 : _.findIndex((e) => e.id === r);
+        if (-1 !== A) {
+            ((f.render_id = _[A].render_id), E.set(t, [..._.slice(0, A), f, ..._.slice(A + 1)]), M(t));
             return;
         }
-        let A = [...c, _];
-        (s(n) || D(t) || (A = B(A)).push((0, o.iW)("assistant", "")), E.set(t, A), M(t));
+        let h = [..._, f];
+        (s(n) || D(t) || (h = B(h)).push((0, o.iW)("assistant", "")), E.set(t, h), M(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         let { projectId: t, id: n, activeTurnId: i, disposition: r } = e,
@@ -374,6 +383,18 @@ let Y = new w(r.h, {
             ..._.slice(A),
         ]),
             M(t));
+    },
+    CONJURE_CHAT_SETUP_REQUEST_CANCELED: function (e) {
+        let { projectId: t, id: n } = e,
+            i = E.get(t);
+        if (null == i) return !1;
+        let r = i.findLastIndex(
+            (e) =>
+                (0, d.MI)(e) === n &&
+                (null != e.secretRequest || null != e.settingsRequest || e.projectEvent?.type === "remixed"),
+        );
+        if (-1 === r || i[r].setupRequestCanceled) return !1;
+        E.set(t, (0, d._D)(i, r, { ...i[r], setupRequestCanceled: !0 }));
     },
     CONJURE_CHAT_MESSAGE_REACTION: function (e) {
         let { projectId: t, id: n, reaction: i } = e,
@@ -459,13 +480,15 @@ let Y = new w(r.h, {
         );
     },
     CONJURE_CHAT_TURN_FINISHED: function (e) {
-        let { projectId: t, summary: n, turnId: i, awaitsRelease: r } = e,
-            a = E.get(t);
-        (null != a &&
-            a.some((e) => null != e.disposition) &&
+        let { projectId: t, summary: n, turnId: i, awaitsRelease: r, discardSetupRequest: a } = e,
+            s = E.get(t);
+        (null != s &&
+            (a || s.some((e) => null != e.disposition)) &&
             E.set(
                 t,
-                a.map((e) => {
+                s.map((e) => {
+                    if (a && null != i && (0, d.s3)(e, i))
+                        return { ...e, secretRequest: void 0, settingsRequest: void 0, awaitingUser: void 0 };
                     if (null == e.disposition) return e;
                     let { disposition: t, ...n } = e;
                     return "queued" === t ? n : { ...n, handledMidTurn: !0 };
@@ -626,7 +649,14 @@ let Y = new w(r.h, {
         let { projectId: t, patch: n, turnId: i } = e;
         (v(t, i, (e) => {
             let t = { ...e, ...n };
-            return ("todos" in n && (t.provisionalTodo = void 0), t);
+            return (
+                (null != n.secretRequest || null != n.settingsRequest) &&
+                    ((t.secretRequest = n.secretRequest),
+                    (t.settingsRequest = n.settingsRequest),
+                    (t.setupRequestCanceled = void 0)),
+                "todos" in n && (t.provisionalTodo = void 0),
+                t
+            );
         }),
             M(t));
     },

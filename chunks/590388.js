@@ -1,6 +1,6 @@
 var i = t(477900),
     r = t(582128),
-    s = t(265872),
+    s = t(954040),
     l = t(165862),
     a = t(477782),
     o = t(534890),
@@ -14,7 +14,7 @@ var i = t(477900),
     m = t(981381),
     x = t(144977),
     f = t(628049),
-    j = t(629592),
+    j = t(428012),
     b = t(146587),
     y = t(784420);
 let A = { steps: { [f.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };

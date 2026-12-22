@@ -1,0 +1,136 @@
+.page_08xPzs {
+    background: var(--background-gradient-chat, var(--background-base-lower));
+    box-sizing: border-box;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    width: 100%
+}
+
+.main_08xPzs,
+.page_08xPzs {
+    display: flex;
+    min-height: 0;
+    min-width: 0
+}
+
+.main_08xPzs {
+    flex: 1;
+    flex-direction: column
+}
+
+.scroller_08xPzs {
+    flex: 1;
+    min-height: 0
+}
+
+.content_08xPzs {
+    padding: var(--space-80);
+    position: relative
+}
+
+.gradient_08xPzs {
+    height: 318px;
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute
+}
+
+.column_08xPzs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    position: relative;
+    width: 100%
+}
+
+.narrow_08xPzs {
+    box-sizing: border-box;
+    margin-inline: auto;
+    max-width: 720px;
+    width: 100%
+}
+
+.projectSections_08xPzs {
+    --custom-conjure-tile-hover: var(--background-mod-muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-80);
+    margin-top: calc(var(--space-40) + var(--space-10))
+}
+
+.divider_08xPzs {
+    border-top: 1px solid var(--border-subtle);
+    margin-inline: var(--space-12)
+}
+
+.header_08xPzs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-inline: var(--space-16)
+}
+
+.workBrandRow_08xPzs {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    min-width: 0
+}
+
+.workLogo_08xPzs {
+    align-items: center;
+    background: var(--background-feedback-notification);
+    border-radius: var(--radius-sm);
+    color: var(--icon-overlay-light);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: var(--space-32);
+    justify-content: center;
+    width: var(--space-32)
+}
+
+.workBrandMeta_08xPzs {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.workDescription_08xPzs {
+    max-width: 600px
+}
+
+.serverName_08xPzs {
+    overflow-wrap: anywhere;
+    padding-inline-end: var(--space-4)
+}
+
+.description_08xPzs {
+    max-width: 448px;
+    opacity: .8
+}
+
+.projectsFetchState_08xPzs {
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-16);
+    text-align: center
+}
+
+.composer_08xPzs,
+.projectsFetchState_08xPzs {
+    display: flex;
+    flex-direction: column
+}
+
+.composer_08xPzs {
+    gap: var(--space-12)
+}
+
+.inset_08xPzs {
+    padding-inline: var(--space-16)
+}
+
+/*# sourceMappingURL=be5b6a411b4f3c06.css.map*/

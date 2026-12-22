@@ -51,7 +51,7 @@ let S = !1,
 function P() {
     let e = c.default.getCurrentUser(),
         t = [];
-    if (null != b && e?.isStaff() === !0) {
+    if (null != b && null != e) {
         let n = E.A.hasPremiumTypeOverride(e) ? E.A.getPremiumTypeOverride() : void 0;
         t = v(b, e, o.default.locale, n);
     }
@@ -62,7 +62,7 @@ function M() {
 }
 let U = null;
 function w(e) {
-    return null != b && c.default.getCurrentUser()?.isStaff() === !0
+    return null != b
         ? D.filter((t) => t.properties.properties.oneofKind === e)
         : U?.properties.properties.oneofKind === e
           ? [U]
@@ -147,13 +147,13 @@ class W extends s.Ay.PersistedStore {
         return null != n ? n : (L.get(t) ?? []);
     }
     get campaignOverrideId() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? null : (b?.promotionId ?? null);
+        return b?.promotionId ?? null;
     }
     get campaignOverrideRows() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? [] : (b?.components ?? []);
+        return b?.components ?? [];
     }
     get campaignOverrideComponents() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? [] : D;
+        return D;
     }
     getMarketingComponentBySurface(e) {
         return (0, A.Uy)(e) ? this.getMarketingComponentByKind(a.bt[e]) : null;
@@ -216,7 +216,7 @@ class W extends s.Ay.PersistedStore {
 }
 let Y = new W(l.h, {
     CAMPAIGN_OVERRIDE_SET: function (e) {
-        return c.default.getCurrentUser()?.isStaff() === !0 && ((b = null == e.promotionId ? null : e), P(), !0);
+        return ((b = null == e.promotionId ? null : e), P(), !0);
     },
     ACTIVE_PROMOTIONS_FETCH_SUCCESS: function (e) {
         let { promotions: t, consumedInboundPromotionId: n } = e;

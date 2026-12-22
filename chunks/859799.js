@@ -25,7 +25,7 @@
     YW: () => eU,
     S5: () => eR,
     Nb: () => e2,
-    t9: () => e4,
+    t9: () => e8,
     XD: () => e3,
     $P: () => e6,
     UX: () => eF,
@@ -40,7 +40,7 @@
     tZ: () => ej,
     SD: () => eT,
     p5: () => eZ,
-    Ns: () => e8,
+    Ns: () => e4,
     sb: () => e0,
     Qo: () => eW,
     I3: () => eP,
@@ -362,7 +362,7 @@ function em(e) {
         h =
             ((t = (function () {
                 let e = (0, p.bG)([T.A], () => T.A.getQuestHomeHero()),
-                    { isShelfEnabled: t } = e4(e),
+                    { isShelfEnabled: t } = e8(e),
                     n = (0, p.bG)([L.default], () => L.default.getCurrentUser()?.id ?? null),
                     { enabled: i } = V.useConfig({ location: en.rE.QUEST_HOME_MOBILE }),
                     { enabled: r } = F.NN.useConfig({ location: en.rE.QUEST_HOME_MOBILE });
@@ -861,14 +861,14 @@ function e6(e) {
                 (a.current = e));
         }, [n, i]));
 }
-function e8(e) {
+function e4(e) {
     return s.useMemo(() => L.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
 }
 function e5(e, t) {
     let n = e.userStatus?.completedAt != null;
     return e.userStatus?.enrolledAt != null && !n && Date.now() - new Date(e.userStatus?.enrolledAt).getTime() > t;
 }
-function e4(e) {
+function e8(e) {
     let t = (0, p.bG)([x.A], () => x.A.quests),
         n = e?.questIds;
     return s.useMemo(() => {

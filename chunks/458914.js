@@ -20,7 +20,7 @@ function I(e) {
 }
 var p = n(381941),
     m = n(682901),
-    g = n(997877);
+    g = n(106537);
 function T(e) {
     let { file: t, guildId: n, code: T, reason: S } = e;
     if (void 0 === T) return !1;

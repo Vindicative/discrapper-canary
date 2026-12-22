@@ -1,7 +1,7 @@
 (n.r(t), n.d(t, { default: () => tD }));
 var l = n(477900),
     s = n(582128),
-    i = n(613412),
+    i = n(404598),
     r = n(855986),
     o = n(688810),
     a = n(139286),
@@ -41,11 +41,11 @@ function R(e) {
     }, [t?.entitlements]);
 }
 var k = n(146587),
-    L = n(556406),
+    L = n(990506),
     D = n(144977);
 n(628049);
 var P = n(568065),
-    O = n(629592),
+    O = n(428012),
     U = n(929729),
     B = n(517826);
 function V(e) {
@@ -693,14 +693,14 @@ function e1(e) {
     return { variant: e, content: d, isReserved: u };
 }
 var e6 = n(463080);
-function e5(e) {
+function e9(e) {
     let { text: t } = e;
     return (0, l.jsx)("div", {
         className: e6.ac,
         children: (0, l.jsx)(I.E, { variant: "body-sm/normal", children: t }),
     });
 }
-function e4(e) {
+function e5(e) {
     let { guildId: t } = e,
         n = (0, r.bG)([c.A], () => c.A.getGuild(t)?.features.has(eu.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0)
             ? { shouldShow: !0, text: k.intl.string(L.default.l9n4QZ) }
@@ -752,7 +752,7 @@ function e4(e) {
                       color: "text-strong",
                       children: k.intl.string(L.default["3FRirU"]),
                   }),
-                  n.shouldShow && (0, l.jsx)(e5, { text: n.text }),
+                  n.shouldShow && (0, l.jsx)(e9, { text: n.text }),
                   i.shouldShow &&
                       (0, l.jsx)(eQ, { guildId: t, powerupNames: i.expiringPowerupNames, warnings: i.warnings }),
                   o.shouldShow &&
@@ -764,8 +764,8 @@ function e4(e) {
           })
         : null;
 }
-var e9 = n(652242);
-function e3(e) {
+var e4 = n(652242);
+function e8(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
     (0, ey.A)(r);
@@ -777,7 +777,7 @@ function e3(e) {
         powerup: n,
         badge: i,
         children: [
-            (0, l.jsx)(e9.l, { className: B.Sl, powerup: n, isHovering: a }),
+            (0, l.jsx)(e4.l, { className: B.Sl, powerup: n, isHovering: a }),
             (0, l.jsx)(_.Ft, {
                 title: n.title,
                 textColor: u,
@@ -793,9 +793,9 @@ function e3(e) {
         ],
     });
 }
-var e8 = n(862482),
-    e2 = n(721923),
-    e7 = n(975571),
+var e3 = n(862482),
+    e7 = n(721923),
+    e2 = n(975571),
     te = n(380572);
 function tt(e) {
     let { count: t, type: n } = e,
@@ -858,7 +858,7 @@ function tl(e) {
                             className: tn.C2,
                             variant: "body-sm/medium",
                             children: k.intl.format(L.default.fXE30d, {
-                                helpDeskArticle: e7.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
+                                helpDeskArticle: e2.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
                             }),
                         }),
                     ],
@@ -871,15 +871,15 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e2.A, {
+                (0, l.jsx)(e7.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
                         page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                         section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                     },
-                    color: e8.XD.CUSTOM,
-                    size: e8.lO.LARGE,
+                    color: e3.XD.CUSTOM,
+                    size: e3.lO.LARGE,
                     icon: (0, l.jsx)(A.BoostGemIcon, {
                         className: tn.Ng,
                         size: "sm",
@@ -971,15 +971,15 @@ function tx(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e2.A, {
+                  (0, l.jsx)(e7.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {
                           page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                           section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                       },
-                      color: e8.XD.BRAND,
-                      size: e8.lO.MEDIUM,
+                      color: e3.XD.BRAND,
+                      size: e3.lO.MEDIUM,
                       fullWidth: !0,
                       icon: (0, l.jsx)(A.BoostGemIcon, { className: th.Ng, color: "currentColor", size: "sm" }),
                   }),
@@ -1470,7 +1470,7 @@ function tL(e) {
                                                   );
                                               case "singlePerk":
                                                   return (0, l.jsx)(
-                                                      e3,
+                                                      e8,
                                                       { guildId: N, powerup: e.powerup, badge: e.badge },
                                                       `powerup-${e.powerup.skuId}`,
                                                   );
@@ -1516,7 +1516,7 @@ function tL(e) {
                               children: [
                                   R
                                       ? (0, l.jsxs)(l.Fragment, {
-                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e4, { guildId: N })],
+                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e5, { guildId: N })],
                                         })
                                       : (0, l.jsx)(tR, { guildId: N }),
                                   (0, l.jsx)(tG, { guildId: N }),

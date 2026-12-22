@@ -1,7 +1,7 @@
 n.d(t, { default: () => Q });
 var i = n(477900),
     r = n(582128),
-    s = n(613412),
+    s = n(404598),
     a = n(683438),
     l = n(834730),
     o = n(252452),
@@ -14,20 +14,20 @@ var i = n(477900),
     E = n(287809),
     m = n(152056),
     p = n(780964),
-    S = n(663289),
+    S = n(697228),
     x = n(503698),
     N = n.n(x),
     v = n(165862),
     f = n(477782),
     j = n(28863),
-    I = n(265872),
+    I = n(954040),
     _ = n(975807),
     C = n(212031),
     P = n(975571);
 n(321073);
 var y = n(481613),
-    b = n.n(y),
-    T = n(939249),
+    T = n.n(y),
+    b = n(939249),
     O = n(140735),
     R = n(77729),
     D = n(521502),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699524",
-        r = "a41e410735d4bed07eb74de8bee37e6e6e936dab".substring(0, 7),
+        n = "700281",
+        r = "8bd2f00e442c31159d85a5949d26389fe812568d".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797673095146", !1) : null,
+        d = null != c ? (0, L.A)("1797932153735", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = b()?.os?.toString();
+            let e = T()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -72,7 +72,7 @@ function M() {
                     "aria-label": !1,
                     dataMeticulousIgnore: "true",
                     children: (d) =>
-                        (0, i.jsxs)(T.D, {
+                        (0, i.jsxs)(b.D, {
                             ...d,
                             "aria-describedby": e,
                             className: N()(U.vk, U.oE),

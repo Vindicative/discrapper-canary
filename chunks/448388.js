@@ -2071,12 +2071,12 @@ function e2(e) {
     }));
 var e3 = n(355097),
     e6 = n(731854);
-let e8 = window.DiscordNative;
+let e4 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return eK[e];
 };
 let e5 = new u.A("ConnectionStore"),
-    e4 = 0,
+    e8 = 0,
     e7 = null,
     e9 = !0,
     te = null,
@@ -2113,7 +2113,7 @@ class ts extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e4;
+        return e8;
     }
 }
 let tl = new ts(l.h, {
@@ -2142,7 +2142,7 @@ let tl = new ts(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e4 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
+            ((e8 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2157,7 +2157,7 @@ let tl = new ts(l.h, {
                         window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e8?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                        (await e4?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
                         e9) ||
                         0)
@@ -2175,7 +2175,7 @@ let tl = new ts(l.h, {
         tt = null;
     },
     CONNECTION_CLOSED: function () {
-        (e5.verbose("connection closed dispatched"), (e4 = Date.now()));
+        (e5.verbose("connection closed dispatched"), (e8 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e6.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tn(), e.state !== V.S7L.DISCONNECTED))

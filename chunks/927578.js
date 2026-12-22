@@ -29,8 +29,8 @@ var d = n(975807),
     b = n(88001),
     D = n(818348),
     v = n(146587),
-    P = n(813408),
-    M = n(63240);
+    P = n(240964),
+    M = n(82740);
 let U = {
         PAYMENT_SOURCE_MANAGEMENT: "https://support.apple.com/HT201266",
         BILLING_HISTORY: "https://support.apple.com/HT201266",

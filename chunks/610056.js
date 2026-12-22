@@ -1,6 +1,6 @@
 (n.d(t, {
     OAuth2AuthorizeModal: () => e5,
-    k: () => e8,
+    k: () => e4,
     getOAuth2AuthorizeProps: () => tr,
     openOAuth2Modal: () => ti,
     openOAuth2ModalWithCreateGuildModal: () => tn,
@@ -626,7 +626,7 @@ let e6 = (0, F.Fe)({
         ]).then(n.bind(n, 991054)),
     webpackId: 991054,
 });
-function e8() {
+function e4() {
     let e = (0, l.zy)(),
         t = r.useMemo(() => (0, Z._)(e.search), [e.search]);
     (0, P.A)();
@@ -765,7 +765,7 @@ function e5(e) {
         children: (0, i.jsx)(W.A, { className: e3.dx, obscured: !0 === f, children: A }),
     });
 }
-function e4(e) {
+function e8(e) {
     let { clientId: t, platformType: n, platformName: a } = e,
         s = (0, A.bG)([U.A], () => U.A.getApplication(t), [t]),
         l = (0, A.bG)([$.default, X.default], () => (null != $.default.getId() ? X.default.getCurrentUser() : null)),
@@ -944,7 +944,7 @@ function te(e) {
             return { requestedScopes: t, accountScopes: n };
         }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
-        e8 = r.useRef(!1),
+        e4 = r.useRef(!1),
         [e5, te] = r.useState(ed ?? []),
         [tt, tn] = r.useState(null != ed && ed.length > 0);
     ((0, d.Ay)(() => {
@@ -954,10 +954,10 @@ function te(e) {
             : (0, L.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
     }),
         r.useEffect(() => {
-            if (!e8.current && null == ed) {
+            if (!e4.current && null == ed) {
                 if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
                 !(async function () {
-                    e8.current = !0;
+                    e4.current = !0;
                     try {
                         let { disclosures: e, allAcked: t } = await (0, w.vG)(f);
                         (tn(!t), te(e));
@@ -966,7 +966,7 @@ function te(e) {
                         if (401 === e) return void (0, er.Vh)(eA, "oauth2_error_failed_disclosures");
                         eN(Error(null != t.message ? t.message : `${Object.keys(t)[0]}: ${Object.values(t)[0]}`));
                     } finally {
-                        e8.current = !1;
+                        e4.current = !1;
                     }
                 })();
             }
@@ -1021,7 +1021,7 @@ function te(e) {
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
             if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
-            if (!e8.current && !ta.current) {
+            if (!e4.current && !ta.current) {
                 ta.current = !0;
                 try {
                     var e;
@@ -1148,7 +1148,7 @@ function te(e) {
         case null:
             return { label: en.intl.string(en.t.ZTNur7), body: (0, i.jsx)(e9, {}) };
         case "CONNECT_ACCOUNT":
-            ((t = (0, i.jsx)(e4, { clientId: f, platformType: eE, platformName: tc })),
+            ((t = (0, i.jsx)(e8, { clientId: f, platformType: eE, platformName: tc })),
                 (tf = !1),
                 (tA = !1),
                 (th = !1),

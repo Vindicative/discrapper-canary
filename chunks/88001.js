@@ -2,7 +2,7 @@ var i,
     r,
     a = n(975571),
     s = n(652215),
-    l = n(63240),
+    l = n(82740),
     o = n(146587);
 let d = a.A.getArticleURL(s.MVz.PREMIUM_GROUP_ABOUT),
     u = [s.Dmq.PAUSED, s.Dmq.PAST_DUE, s.Dmq.ACCOUNT_HOLD, s.Dmq.BILLING_RETRY];

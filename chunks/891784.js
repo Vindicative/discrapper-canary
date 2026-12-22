@@ -8,22 +8,30 @@ function a(e, t) {
             userId: r,
             attachments: a,
             turnId: s,
+            inReplyTo: l,
         } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        l = i ?? `m${++o}`;
+        d = i ?? `m${++o}`;
     return {
-        id: l,
-        render_id: l,
+        id: d,
+        render_id: d,
         role: e,
         content: t,
         ...(null != r ? { user_id: r } : {}),
         ...(null != s ? { turn_id: s } : {}),
+        ...(null != l ? { in_reply_to: l } : {}),
         steps: [],
         created_at: null != n ? Date.parse(n) : Date.now(),
         attachments: a,
     };
 }
 function s(e) {
-    let t = a(e.role, e.content, { ts: e.ts, id: e.id, userId: e.user_id, attachments: e.attachments }),
+    let t = a(e.role, e.content, {
+            ts: e.ts,
+            id: e.id,
+            userId: e.user_id,
+            attachments: e.attachments,
+            inReplyTo: e.in_reply_to,
+        }),
         n = d(e.id);
     if (
         (null != n && ("assistant" === e.role || null == e.ts) && (t.created_at = n),
@@ -54,6 +62,7 @@ function s(e) {
               "todos" === e.type ? [{ type: "step", kind: "todos", items: e.items }] : [],
           )),
     null != e.secret_request && e.secret_request.fields.length > 0 && (t.secretRequest = e.secret_request),
+    e.setup_request_canceled && (t.setupRequestCanceled = !0),
     null != e.settings_request && (t.settingsRequest = e.settings_request),
     null != e.intake && e.intake.questions.length > 0 && (t.intake = e.intake),
     e.steps ?? []))

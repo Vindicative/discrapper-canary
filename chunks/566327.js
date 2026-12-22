@@ -386,7 +386,7 @@ var i = {
     "./PollsIcon.web.tsx": ["642846", [508371]],
     "./ThreadWarningIcon.web.tsx": ["948428", []],
     "./CollapseListIcon.web.tsx": ["571981", [175038]],
-    "./CrunchyrollBrandLightIcon.web.tsx": ["306660", [935026]],
+    "./CrunchyrollBrandLightIcon.web.tsx": ["306660", [712645]],
     "./VoiceBluetoothIcon.web.tsx": ["193836", [82077]],
     "./EmojiRelievedFaceIcon.web.tsx": ["797421", [676510]],
     "./VoiceNormalSpoilerIcon.web.tsx": ["445567", []],

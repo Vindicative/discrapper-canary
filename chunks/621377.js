@@ -55,7 +55,7 @@ var $ = n(56494),
     K = n(927813),
     Y = n(60809),
     q = n(212613),
-    Z = n(265872),
+    Z = n(954040),
     Q = n(112173),
     J = n(165862),
     ee = n(477782),
@@ -565,7 +565,7 @@ function eQ(e) {
                                                         n.e(311541),
                                                         n.e(795854),
                                                         n.e(870088),
-                                                        n.e(300641),
+                                                        n.e(118995),
                                                         n.e(571163),
                                                         n.e(586662),
                                                         n.e(831377),
@@ -584,7 +584,7 @@ function eQ(e) {
                                                         n.e(807003),
                                                         n.e(46083),
                                                         n.e(889957),
-                                                        n.e(638282),
+                                                        n.e(244289),
                                                         n.e(906470),
                                                         n.e(736663),
                                                         n.e(730931),
@@ -660,13 +660,13 @@ function eQ(e) {
                                                         n.e(544571),
                                                         n.e(959880),
                                                         n.e(77333),
-                                                        n.e(29159),
+                                                        n.e(850947),
                                                         n.e(910471),
                                                         n.e(147662),
                                                         n.e(813451),
                                                         n.e(430858),
                                                         n.e(364827),
-                                                        n.e(418646),
+                                                        n.e(16034),
                                                         n.e(942374),
                                                         n.e(827789),
                                                         n.e(960235),
@@ -701,7 +701,7 @@ function eQ(e) {
                                                         n.e(305834),
                                                         n.e(745959),
                                                         n.e(858529),
-                                                        n.e(190335),
+                                                        n.e(599411),
                                                         n.e(481987),
                                                         n.e(595653),
                                                         n.e(958038),
@@ -751,7 +751,7 @@ function eQ(e) {
                                                         n.e(919726),
                                                         n.e(617823),
                                                         n.e(571180),
-                                                        n.e(415545),
+                                                        n.e(827889),
                                                         n.e(622324),
                                                         n.e(500823),
                                                         n.e(830221),
@@ -785,7 +785,7 @@ function eQ(e) {
                                                         n.e(945699),
                                                         n.e(374758),
                                                         n.e(257776),
-                                                        n.e(152609),
+                                                        n.e(374990),
                                                         n.e(474907),
                                                         n.e(24922),
                                                         n.e(294607),
@@ -974,10 +974,10 @@ var e2 = n(34188),
     e8 = n(700623),
     e4 = n(177953),
     e7 = n(825484),
-    e3 = n(683071),
-    e9 = n(900797),
-    e6 = n(847374),
-    e5 = n(10716),
+    e9 = n(683071),
+    e3 = n(900797),
+    e5 = n(847374),
+    e6 = n(10716),
     te = n(164636),
     tt = n(150934),
     tn = n(95477),
@@ -991,11 +991,11 @@ function ta(e) {
             useActivityUrlOverride: i,
             filter: s,
         } = (0, te.cf)(
-            [e5.A],
+            [e6.A],
             () => ({
-                activityUrlOverride: e5.A.getActivityUrlOverride(),
-                useActivityUrlOverride: e5.A.getUseActivityUrlOverride(),
-                filter: e5.A.getFilter(),
+                activityUrlOverride: e6.A.getActivityUrlOverride(),
+                useActivityUrlOverride: e6.A.getUseActivityUrlOverride(),
+                filter: e6.A.getFilter(),
             }),
             [],
         );
@@ -1157,7 +1157,7 @@ var tI = n(576917),
 function tj(e) {
     let { context: t, application: n, videoUrl: l, imageCoverUrl: i, sectionName: s, hasCommands: a } = e,
         c = o.useMemo(() => (0, I.u8)(n) ?? "", [n]),
-        d = (0, A.bG)([e5.A], () => e5.A.inDevModeForApplication(n.id)),
+        d = (0, A.bG)([e6.A], () => e6.A.inDevModeForApplication(n.id)),
         { isSlideReady: u } = (0, h.uM)(),
         [m, p] = o.useState(!1);
     o.useEffect(() => {
@@ -1357,7 +1357,7 @@ function tT(e) {
             : s && !i && (0, I.Z$)(n)
               ? (0, r.jsx)("div", {
                     className: tI.ai,
-                    children: (0, r.jsx)(e3.w, {
+                    children: (0, r.jsx)(e9.w, {
                         type: "warning",
                         message: et.intl.format(et.t["s/3hjE"], {}),
                         role: "none",
@@ -1423,8 +1423,8 @@ function tL(e) {
                               children: h ? et.intl.string(et.t.u4YJ8g) : et.intl.string(et.t["N/tajD"]),
                           }),
                           h
-                              ? (0, r.jsx)(e9.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
-                              : (0, r.jsx)(e6.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
+                              ? (0, r.jsx)(e3.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
+                              : (0, r.jsx)(e5.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
                       ],
                   })
                 : null,
@@ -1514,10 +1514,10 @@ var tU = n(724002),
 function tK() {
     let e = (0, tX.z)(),
         t = eK.Q_.getSetting(),
-        n = (0, A.bG)([e5.A], () => e5.A.getFetchState(), []);
+        n = (0, A.bG)([e6.A], () => e6.A.getFetchState(), []);
     return (
         o.useEffect(() => {
-            e && t && n === e5.$.INITIALIZED && (0, tz.S)();
+            e && t && n === e6.$.INITIALIZED && (0, tz.S)();
         }, [e, n, t]),
         null
     );
@@ -1533,7 +1533,7 @@ var tY = n(175070),
     t8 = n(661191),
     t4 = n(630248),
     t7 = n(355097);
-function t3(e, t) {
+function t9(e, t) {
     o.useEffect(() => {
         t2.bW.loadIfUncached(t7.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
@@ -1579,9 +1579,9 @@ function t3(e, t) {
         return [...r, ...o];
     }, [s, l, n, t]);
 }
-var t9 = n(785728),
-    t6 = n(712440),
-    t5 = n(733110),
+var t3 = n(785728),
+    t5 = n(712440),
+    t6 = n(733110),
     ne = n(73153);
 let nt = 10 * K.A.Millis.MINUTE,
     nn = { lastUsedCommandId: null, lastUsedTimeMs: null };
@@ -2221,10 +2221,10 @@ var n2 = n(984516),
     n8 = n(935573),
     n4 = n(651753),
     n7 = n(485845),
-    n3 = n(994369),
-    n9 = n(240591),
-    n6 = n(46477);
-function n5(e, t) {
+    n9 = n(994369),
+    n3 = n(240591),
+    n5 = n(46477);
+function n6(e, t) {
     var n, l;
     let i = t.limit ?? 1 / 0,
         s = ((n = e), (l = t.filterPredicates ?? []), n.filter((e) => l.every((t) => t(e))));
@@ -2287,7 +2287,7 @@ function ln(e, t) {
     return (0, g.RF)(e.displayName, t.displayName);
 }
 n(827669);
-var ll = n(613412),
+var ll = n(404598),
     li = n(139286),
     ls = n(520117);
 function la(e) {
@@ -2480,7 +2480,7 @@ function lf(e) {
                             includeNonEmbeddedApps: a,
                         } = e,
                         r = "channel" === t.type ? t.channel : void 0,
-                        c = (0, n9.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
+                        c = (0, n3.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
                         d = (0, g.SD)(t, c, i),
                         u = (0, g.A4)(c, i),
                         m = o.useCallback(
@@ -2522,10 +2522,10 @@ function lf(e) {
                     var e, i, a, r, o, d, u;
                     let m, p, h, A, f;
                     if (!s) return [];
-                    return n5(c, {
+                    return n6(c, {
                         limit: l,
                         filterPredicates: [
-                            ((m = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
+                            ((m = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
                             (p = {}),
                             (e) => {
                                 let { context: n, userId: l, roleIds: i, isImpersonating: s } = m;
@@ -2535,8 +2535,8 @@ function lf(e) {
                                             isGuildInstalled: r,
                                             isUserInstalled: o,
                                         } = (0, g.Sx)(t, e.applicationId),
-                                        c = n?.guild_id != null ? n6.we(a?.permissions, n.guild_id, l, i, s) : null,
-                                        d = n?.guild_id != null ? n6._W(a?.permissions, n, n.guild_id) : null;
+                                        c = n?.guild_id != null ? n5.we(a?.permissions, n.guild_id, l, i, s) : null,
+                                        d = n?.guild_id != null ? n5._W(a?.permissions, n, n.guild_id) : null;
                                     p[e.applicationId] = {
                                         descriptor: a,
                                         applicationAllowedForUser: c,
@@ -2553,13 +2553,13 @@ function lf(e) {
                                     isUserInstalled: d,
                                 } = p[e.applicationId];
                                 return (
-                                    n6.zl(e, m, {
+                                    n5.zl(e, m, {
                                         applicationAllowedForUser: o,
                                         applicationAllowedForChannel: r,
                                         commandBotId: a?.botId,
                                         isGuildInstalled: c,
                                         isUserInstalled: d,
-                                    }) === n6.CA.ALLOWED
+                                    }) === n5.CA.ALLOWED
                                 );
                             }),
                         ],
@@ -2659,10 +2659,10 @@ function lf(e) {
                                     }),
                             ));
                     } else a && (u = m);
-                    return n5(u, {
+                    return n6(u, {
                         limit: i,
                         filterPredicates: [
-                            ((d = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [
+                            ((d = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [
                                 M.kc.CHAT,
                                 M.kc.PRIMARY_ENTRY_POINT,
                             ])),
@@ -2674,20 +2674,20 @@ function lf(e) {
                                         isGuildInstalled: o,
                                         isUserInstalled: c,
                                     } = (0, g.Sx)(t, e.id),
-                                    u = n?.guild_id != null ? n6.we(a?.permissions, n.guild_id, l, i, s) : null,
-                                    m = n?.guild_id != null ? n6._W(a?.permissions, n, n.guild_id) : null;
+                                    u = n?.guild_id != null ? n5.we(a?.permissions, n.guild_id, l, i, s) : null,
+                                    m = n?.guild_id != null ? n5._W(a?.permissions, n, n.guild_id) : null;
                                 return (
                                     null == r ||
                                     !(r.length > 0) ||
                                     r.some(
                                         (e) =>
-                                            n6.zl(e, d, {
+                                            n5.zl(e, d, {
                                                 applicationAllowedForUser: u,
                                                 applicationAllowedForChannel: m,
                                                 commandBotId: a?.botId,
                                                 isGuildInstalled: o,
                                                 isUserInstalled: c,
-                                            }) === n6.CA.ALLOWED,
+                                            }) === n5.CA.ALLOWED,
                                     )
                                 );
                             }),
@@ -2744,7 +2744,7 @@ function lf(e) {
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
                             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                            source: n3.V.APP_LAUNCHER,
+                            source: n9.V.APP_LAUNCHER,
                         }),
                         totalPages:
                             n4.A.getSearchResults({
@@ -2756,7 +2756,7 @@ function lf(e) {
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n3.V.APP_LAUNCHER,
+                                source: n9.V.APP_LAUNCHER,
                             })?.totalPages ?? 0,
                     }),
                     [n, r, c, a],
@@ -2775,7 +2775,7 @@ function lf(e) {
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
                                     excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                    source: n3.V.APP_LAUNCHER,
+                                    source: n9.V.APP_LAUNCHER,
                                 })?.results ?? [],
                         ),
                     [m, r, n, c, a],
@@ -2803,7 +2803,7 @@ function lf(e) {
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n3.V.APP_LAUNCHER,
+                                source: n9.V.APP_LAUNCHER,
                             },
                         });
                     },
@@ -3049,7 +3049,7 @@ let lI = [],
     lv = tw.K.APP_LAUNCHER_IN_TEXT;
 function lP(e) {
     let { context: t, entrypoint: n, searchQuery: l, setSearchQuery: i, setScroller: s, isScrollCloseToBottom: a } = e,
-        c = (0, A.bG)([e5.A], () => e5.A.getIsEnabled(), []),
+        c = (0, A.bG)([e6.A], () => e6.A.getIsEnabled(), []),
         d = n === _.s4.TEXT && "channel" === t.type && null != t.channel && !t.channel.isPrivate(),
         u = (0, I.sw)(n),
         m = !(0, I.sw)(n),
@@ -3203,13 +3203,13 @@ function lL(e) {
                             onlyActivityApps: l,
                             includeAuthorizedAppsAndFetch: i,
                         } = e,
-                        s = (0, A.bG)([t5.A], () => t5.A.getFetchState());
+                        s = (0, A.bG)([t6.A], () => t6.A.getFetchState());
                     o.useEffect(() => {
-                        i && s === t5.FetchState.NOT_FETCHED && t6.A.fetch();
+                        i && s === t6.FetchState.NOT_FETCHED && t5.A.fetch();
                     }, [i, s]);
-                    let a = (0, A.yK)([t5.A], () =>
+                    let a = (0, A.yK)([t6.A], () =>
                             i
-                                ? t5.A.getNewestTokens().filter((e) => e.scopes.includes(t0.F.APPLICATIONS_COMMANDS))
+                                ? t6.A.getNewestTokens().filter((e) => e.scopes.includes(t0.F.APPLICATIONS_COMMANDS))
                                 : [],
                         ),
                         r = t.filter((e) => e.id !== ea.Ik.FRECENCY && e.id !== ea.Ik.BUILT_IN),
@@ -3218,11 +3218,11 @@ function lL(e) {
                             let e = [];
                             return (c && e.push(ni.gq), e);
                         }, [c]),
-                        u = t3(r, a),
+                        u = t9(r, a),
                         m = (0, A.bG)([eB.default], () => eB.default.getCurrentUser()?.nsfwAllowed);
                     return o.useMemo(() => {
                         function e(e) {
-                            return !(!1 === m && (0, t9.A)(e.id));
+                            return !(!1 === m && (0, t3.A)(e.id));
                         }
                         return l
                             ? u
@@ -3397,7 +3397,7 @@ function lO(e) {
                         }, new Set()),
                     [s],
                 ),
-                c = t3(
+                c = t9(
                     o.useMemo(
                         () =>
                             Object.values(l.result?.sections ?? {})
@@ -3419,7 +3419,7 @@ function lO(e) {
                                     return t;
                                 }),
                             )
-                            .filter((e) => !(!1 === i && (0, t9.A)(e.id)))
+                            .filter((e) => !(!1 === i && (0, t3.A)(e.id)))
                             .map((e) => ({ application: e })),
                     [i, c],
                 ),

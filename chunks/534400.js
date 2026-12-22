@@ -12,7 +12,7 @@ var i = n(477900),
     f = n(685073),
     A = n(743981),
     h = n(146587),
-    I = n(356510),
+    I = n(359330),
     p = n(830840);
 let m = r.memo(function (e) {
         let { src: t, className: n, size: a = A.Sl.SIZE_16 } = e,

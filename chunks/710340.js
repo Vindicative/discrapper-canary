@@ -26,7 +26,7 @@ var A = n(304210),
     b = n(599062),
     L = n(998694),
     _ = n(415926),
-    I = n(156150),
+    I = n(534798),
     S = n(607399),
     k = n(946015),
     N = n(717421),
@@ -642,7 +642,7 @@ var e_ = n(831259),
     eO = n(758836),
     eT = n(49999),
     eR = n(818348),
-    eD = n(629592),
+    eD = n(428012),
     ew = n(196064);
 let eM = "GAME_SERVER_HOSTING_BANNER";
 function eP(e) {
@@ -847,7 +847,7 @@ let eV = function (e) {
 };
 var eK = n(151869),
     eW = n(590180),
-    ez = n(313276),
+    ez = n(868514),
     eY = n(206077),
     eq = n(554661);
 function eX(e) {
@@ -952,8 +952,8 @@ var e5 = n(918467),
     e3 = n(223311),
     e6 = n(65238),
     e9 = n(643306),
-    e7 = n(39196),
-    e4 = n(808598),
+    e4 = n(39196),
+    e7 = n(808598),
     te = n(686471),
     tt = n(331322),
     tn = n(773669),
@@ -1010,8 +1010,8 @@ let tc = function (e) {
             c = (0, Y.bG)([tn.default], () => tn.default.locale),
             d = (0, p.uM)(),
             { analyticsLocations: m } = (0, U.Ay)(H.A.COLLECTIBLES_SHOP_HERO),
-            g = a.useMemo(() => (0, e7.HF)(t, n), [t, n]),
-            h = a.useMemo(() => (0, e7.O8)(t, n, i, c), [t, n, i, c]),
+            g = a.useMemo(() => (0, e4.HF)(t, n), [t, n]),
+            h = a.useMemo(() => (0, e4.O8)(t, n, i, c), [t, n, i, c]),
             {
                 bannerDisplayConfig: f,
                 logoDisplayConfig: x,
@@ -1122,8 +1122,8 @@ let tc = function (e) {
                     : null != e &&
                         null != (0, e6.XF)(e) &&
                         null != e.rewardStatus &&
-                        (0, e7.HF)(e, n)?.subtype === e8.h5.TAKEOVER &&
-                        (null == e.endsAt || null != (0, e4.X)(e.endsAt))
+                        (0, e4.HF)(e, n)?.subtype === e8.h5.TAKEOVER &&
+                        (null == e.endsAt || null != (0, e7.X)(e.endsAt))
                       ? { type: "COLLECT_AND_CLAIM_TAKEOVER", promotion: e }
                       : null;
             })(r, i, t);
@@ -1430,11 +1430,14 @@ let tR = function (e) {
                                     style: { color: t.bannerBodyTextColor ?? t.bannerTextColor ?? "var(--text-muted)" },
                                     lineClamp: 2,
                                     variant: L ? "body-md/medium" : "body-sm/medium",
-                                    children: L
-                                        ? R.intl.format(R.t.SFFP7K, {
-                                              helpdeskArticle: eA.A.getArticleURL(eh.MVz.VIRTUAL_CURRENCY_LEARN_MORE),
-                                          })
-                                        : t.body,
+                                    children:
+                                        L && !_
+                                            ? R.intl.format(R.t.SFFP7K, {
+                                                  helpdeskArticle: eA.A.getArticleURL(
+                                                      eh.MVz.VIRTUAL_CURRENCY_LEARN_MORE,
+                                                  ),
+                                              })
+                                            : t.body,
                                 }),
                                 I &&
                                     (0, s.jsxs)("div", {

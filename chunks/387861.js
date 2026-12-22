@@ -1,4 +1,4 @@
-(n.d(t, { A: () => n4 }), n(321073));
+(n.d(t, { A: () => n8 }), n(321073));
 var i,
     r = n(477900),
     a = n(582128),
@@ -6,7 +6,7 @@ var i,
     l = n.n(s),
     o = n(284009),
     d = n.n(o),
-    u = n(613412),
+    u = n(404598),
     c = n(172218),
     _ = n(350835),
     E = n(855986),
@@ -43,13 +43,13 @@ var i,
     W = n(404778),
     Y = n(331322),
     K = n(534514),
-    $ = n(265872),
+    $ = n(954040),
     z = n(143133),
     X = n(827827),
     q = n(481045),
-    Q = n(845198),
+    Q = n(348642),
     J = n(146587),
-    Z = n(549462),
+    Z = n(664490),
     ee = n(293686);
 function et(e) {
     let { closePopout: t } = e;
@@ -464,9 +464,9 @@ function e6(e) {
     let { className: t, color: n, ...i } = e;
     return (0, r.jsx)(B.E, { className: l()({ [e3.Q]: null == n }, t), color: n, ...i });
 }
-var e8 = n(976860),
+var e4 = n(976860),
     e5 = n(95701),
-    e4 = n(46653),
+    e8 = n(46653),
     e7 = n(734057),
     e9 = n(184989),
     te = n(71393),
@@ -561,7 +561,7 @@ let tH = new Set([
     "1124358970618953818",
     "1441987315235946546",
 ]);
-var tj = n(629592);
+var tj = n(428012);
 function tW(e) {
     let { title: t, body: n, ctaText: i, runningGameId: a, targetElementRef: s, onClick: l, onClose: o } = e,
         d = (0, E.bG)([tV.A], () => null != a && tV.A.getGlobalCatalogGame(a)?.can_market === !0, [a]);
@@ -621,7 +621,7 @@ function t6(e, t, n) {
               (0, tN.A)(t, F.jUm.JOIN))
     );
 }
-let t8 = a.memo(function (e) {
+let t4 = a.memo(function (e) {
     var t;
     let {
             stream: i,
@@ -692,8 +692,8 @@ let t8 = a.memo(function (e) {
                     n.e(338601),
                     n.e(124916),
                     n.e(944727),
-                    n.e(203955),
-                    n.e(473610),
+                    n.e(165879),
+                    n.e(278174),
                     n.e(867930),
                 ]).then(n.bind(n, 235233));
                 return (t) =>
@@ -721,8 +721,8 @@ let t8 = a.memo(function (e) {
                           n.e(338601),
                           n.e(124916),
                           n.e(944727),
-                          n.e(203955),
-                          n.e(473610),
+                          n.e(165879),
+                          n.e(278174),
                           n.e(867930),
                       ]).then(n.bind(n, 235233));
                       return (n) =>
@@ -742,7 +742,7 @@ let t8 = a.memo(function (e) {
             let e = _?.id;
             (0, tk.pK)({ gameApplicationId: e, buttonVariant: "shop" });
             let t = F.BVt.COLLECTIBLES_SHOP_WITH_TAB(t0.G2.GAME_SERVERS);
-            (0, e8.pX)(null != e ? `${t}&${t0.tD}=${e}` : t);
+            (0, e4.pX)(null != e ? `${t}&${t0.tD}=${e}` : t);
         }, [_?.id]),
         q = a.useRef(null),
         [Q, Z] = a.useState(!1);
@@ -895,7 +895,7 @@ function t5(e) {
         tooltipText: J.intl.string(J.t.sbdnpw),
     });
 }
-function t4(e) {
+function t8(e) {
     let {
             tooltipText: t,
             onClick: n,
@@ -938,7 +938,7 @@ function t7(e) {
             let { location: t } = e;
             return tB.useConfig({ location: t }).enabled;
         })({ location: "activity-panel" });
-    return (0, r.jsx)(t4, {
+    return (0, r.jsx)(t8, {
         tooltipText: J.intl.formatToPlainString(tj.default.oZ4ZFn, { gameName: t }),
         coachmarkContent: f.M.GAME_SERVER_HOSTING_IN_SHOP_DETECTION_COACHMARK,
         badgeContent: f.M.GAME_SERVER_HOSTING_IN_SHOP_DETECTION_NEW_BADGE,
@@ -1019,7 +1019,7 @@ var n_ = n(734066),
     nI = n(780964),
     np = n(766075),
     nm = n(271597),
-    ng = n(977715);
+    ng = n(984951);
 let nT = [f.M.AUTOCLIPPING_EARLY_ACCESS_FIRST_CALL_EDUCATION],
     nS = [];
 function nN(e) {
@@ -1087,7 +1087,7 @@ var nO = n(37595),
     nb = n(887287),
     nD = n(532624),
     nv = n(350535),
-    nP = n(817784),
+    nP = n(215380),
     nM = n(369409);
 let nU = [f.M.AUTOCLIPPING_EARLY_ACCESS_RTC_NUDGE_ACKNOWLEDGMENT],
     nw = [];
@@ -1383,7 +1383,7 @@ let nY = {
 };
 var nK = n(534952),
     n$ = n(731854),
-    nz = n(793929),
+    nz = n(639341),
     nX = n(821095),
     nq = n(268920),
     nQ = n(633217);
@@ -1702,7 +1702,7 @@ function n6(e) {
     });
     return (0, r.jsx)("div", { className: nX.cm, children: I });
 }
-function n8(e) {
+function n4(e) {
     let { frame: t, application: n, accountLinkUpsellTargetRef: i, isActivityPopoutOpen: s } = e,
         l = a.useMemo(() => ({ start: t.data.connectedSince }), [t.data.connectedSince]),
         o = (0, r.jsxs)(r.Fragment, {
@@ -1722,7 +1722,7 @@ function n8(e) {
                                 if (s) return void m.h.dispatch({ type: "ACTIVITY_POPOUT_WINDOW_OPEN" });
                                 if (t.intent !== t1.sV.MAIN) {
                                     let e = (0, ey.A)(t.surface);
-                                    null != e && (0, e8.pX)(F.BVt.CHANNEL((0, eL.A)(t.surface) ?? F.ME, e));
+                                    null != e && (0, e4.pX)(F.BVt.CHANNEL((0, eL.A)(t.surface) ?? F.ME, e));
                                     return;
                                 }
                                 eb.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: t1.y0.FOCUSED });
@@ -1765,12 +1765,12 @@ function n5(e) {
         ],
     });
 }
-let n4 = (0, C.A)(function (e) {
+let n8 = (0, C.A)(function (e) {
     let { analyticsContext: t, className: n } = e,
         i = a.useRef(null),
         s = a.useRef(null),
         o = a.useRef(null),
-        d = (0, E.bG)([e4.default], () => e4.default.getId()),
+        d = (0, E.bG)([e8.default], () => e8.default.getId()),
         u = (0, E.bG)([ew.Ay, ts.A], () => (0, eX.A)(ew.Ay, ts.A)),
         { enabled: A } = eU.useConfig({ location: "ActivityPanelGameCard" }),
         { previouslyRunningGame: h, isWithinThreshold: I } = (function () {
@@ -1965,7 +1965,7 @@ let n4 = (0, C.A)(function (e) {
                               let { application: t, frame: n } = e;
                               return null != t && null != n && n.applicationId === t.id;
                           })({ application: P, frame: y })
-                        ? (0, r.jsx)(n8, {
+                        ? (0, r.jsx)(n4, {
                               application: P,
                               accountLinkUpsellTargetRef: s,
                               frame: y,
@@ -1991,7 +1991,7 @@ let n4 = (0, C.A)(function (e) {
                   className: nX.rf,
                   children: [
                       em,
-                      (0, r.jsx)(t8, {
+                      (0, r.jsx)(t4, {
                           stream: S,
                           canGoLive: k,
                           canGoLiveActivity: U,

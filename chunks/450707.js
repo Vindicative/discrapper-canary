@@ -3,7 +3,7 @@ var i,
     a = n(975571),
     s = n(652215),
     l = n(146587),
-    o = n(203494),
+    o = n(974418),
     d = (((i = {}).GET_PREMIUM = "GET_PREMIUM"), (i.JOIN_GUILD = "JOIN_GUILD"), (i.UNAVAILABLE = "UNAVAILABLE"), i);
 n.d(
     t,

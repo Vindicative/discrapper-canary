@@ -554,7 +554,7 @@ function ej(e) {
 }
 function eW() {
     let e = eM,
-        t = e4();
+        t = e8();
     if (null == e || ew === e || null != eP || null != c || t?.setOnTop == null || (null != T && eO(T))) return;
     let n = o.get(e),
         i = n?.inputTarget,
@@ -590,7 +590,7 @@ function eY() {
             eG++,
             eF.clear(),
             t &&
-                e4()
+                e8()
                     ?.setOnTop?.(n, !1)
                     .catch((e) => l.warn(`frame view ${n} could not go back under`, e)),
             e)
@@ -628,7 +628,7 @@ function e$() {
     ez(
         null == eP &&
             (function () {
-                let e = e4();
+                let e = e8();
                 if (null == e) return !1;
                 let t = !1;
                 for (let [n, i] of o) {
@@ -681,7 +681,7 @@ function eQ() {
 }
 function eJ() {
     c = null;
-    let e = e4();
+    let e = e8();
     if (null == e) return !1;
     let t = [],
         n = !1;
@@ -919,9 +919,9 @@ let e1 = ["left", "middle", "right"],
     },
     e3 = "data-native-frame-view-cursor",
     e6 = null,
-    e8 = new Map(),
+    e4 = new Map(),
     e5 = 1;
-function e4() {
+function e8() {
     return window.DiscordNative?.frameView ?? null;
 }
 function e7(e, t) {
@@ -986,7 +986,7 @@ n.d(
     {},
     {
         FO: function (e) {
-            let t = e4(),
+            let t = e8(),
                 n = ti(e);
             return null != n && t?.openDevTools != null && (tr ??= t.canOpenDevTools?.() === !0)
                 ? async () => {
@@ -1016,12 +1016,12 @@ n.d(
             return null;
         },
         H9: function (e) {
-            let t = e4();
+            let t = e8();
             return null != t && (1 === e || !0 === t.supportsShimPort);
         },
         KQ: z,
         oe: function (e, t) {
-            let n = e4(),
+            let n = e8(),
                 i = ti(e);
             return null == n || null == i ? null : n.capture(i, t);
         },
@@ -1033,7 +1033,7 @@ n.d(
             return null != ti(e);
         },
         xW: function (e, t, n, a, u) {
-            let c = e4();
+            let c = e8();
             if (null == c || e.ownerDocument !== document) return null;
             (null == F &&
                 ((B = H()),
@@ -1054,7 +1054,7 @@ n.d(
                         let n = o.get(e)?.inputTarget;
                         null != n &&
                             (function (e, t, n) {
-                                let i = e8.get(e);
+                                let i = e4.get(e);
                                 if (null == i) {
                                     null == e6 &&
                                         ((e6 = document.createElement("style")), document.head.appendChild(e6));
@@ -1063,7 +1063,7 @@ n.d(
                                     let r = e5++;
                                     t.setAttribute(e3, String(r));
                                     let a = n.insertRule(`[${e3}="${r}"] {}`, n.cssRules.length);
-                                    ((i = n.cssRules[a]), e8.set(e, i));
+                                    ((i = n.cssRules[a]), e4.set(e, i));
                                 }
                                 i.style.cursor = n;
                             })(e, n, Object.hasOwn(e2, t) ? e2[t] : t.includes("-panning") ? "all-scroll" : "default");
@@ -1260,9 +1260,9 @@ n.d(
                                   r.addEventListener("abort", () => {
                                       ((u = null),
                                           (function (e, t) {
-                                              let n = e8.get(e);
+                                              let n = e4.get(e);
                                               if (null == n) return;
-                                              (e8.delete(e), t.removeAttribute(e3));
+                                              (e4.delete(e), t.removeAttribute(e3));
                                               let i = e6?.sheet;
                                               if (null == i) return;
                                               let r = [...i.cssRules].indexOf(n);

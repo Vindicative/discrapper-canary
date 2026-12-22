@@ -1,6 +1,6 @@
 {
   "libdiscore": {
-    "asset": "6b8598a30326ba84.module.wasm",
+    "asset": "2e860a05fc884e66.module.wasm",
     "toolchain": [
       "Rust",
       "rustc 1.102.0-nightly (739adecd4 2026-11-24)",
@@ -185,15 +185,15 @@
     ]
   },
   "wasm": {
-    "asset": "77d5b4e9a629191d.wasm",
+    "asset": "fea6a56555742e61.wasm",
     "toolchain": [],
     "exports": [
-      "tree_sitter_lean",
-      "tree_sitter_lean_external_scanner_create",
-      "tree_sitter_lean_external_scanner_deserialize",
-      "tree_sitter_lean_external_scanner_destroy",
-      "tree_sitter_lean_external_scanner_scan",
-      "tree_sitter_lean_external_scanner_serialize"
+      "tree_sitter_typst",
+      "tree_sitter_typst_external_scanner_create",
+      "tree_sitter_typst_external_scanner_deserialize",
+      "tree_sitter_typst_external_scanner_destroy",
+      "tree_sitter_typst_external_scanner_scan",
+      "tree_sitter_typst_external_scanner_serialize"
     ],
     "models": [],
     "events": [],

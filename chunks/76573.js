@@ -3437,7 +3437,7 @@ class e3 extends O.G {
     }
 }
 let e6 = new e3();
-class e8 extends O.G {
+class e4 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfig", [
             { no: 1, name: "source", kind: "enum", repeat: 1, T: () => ["discord_protos.users.v1.PerkSource", er] },
@@ -3541,8 +3541,8 @@ class e8 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e5 = new e8();
-class e4 extends O.G {
+let e5 = new e4();
+class e8 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedFileUploadSize", [
             { no: 1, name: "max_size", kind: "scalar", T: 4 },
@@ -3578,7 +3578,7 @@ class e4 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e4();
+let e7 = new e8();
 class e9 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedGuildLimit", [

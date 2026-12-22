@@ -652,7 +652,7 @@ class eP {
                     P.A.hasLoaded(n.guild_id) &&
                         V.default
                             .keys(P.A.getThreadsForParent(n.guild_id, i))
-                            .every((e) => e8.hasOpenedThread(e) || 0 > V.default.compare(e, r.ackMessageId)) &&
+                            .every((e) => e4.hasOpenedThread(e) || 0 > V.default.compare(e, r.ackMessageId)) &&
                         r.ack({
                             trackAnalytics: !0,
                             location: {
@@ -1299,7 +1299,7 @@ class e6 extends o.Ay.Store {
         return em.getAllChannelIdsForWindowId(e);
     }
 }
-let e8 = new e6(_.h, {
+let e4 = new e6(_.h, {
         BACKGROUND_SYNC_CHANNEL_MESSAGES: function (e) {
             let { changesByChannelId: t } = e;
             for (let e in t) {
@@ -1739,7 +1739,7 @@ let e8 = new e6(_.h, {
             ((t = n.filter(
                 (e) =>
                     W.A.getChannel(e.channelId)?.isForumLikeChannel() === !0 ||
-                    (null != e.messageId && e8.hasUnreadOrMentions(e.channelId, e.readStateType)),
+                    (null != e.messageId && e4.hasUnreadOrMentions(e.channelId, e.readStateType)),
             )),
                 t.forEach((e) => {
                     let { channelId: t, messageId: n, readStateType: i } = e;
@@ -1970,4 +1970,4 @@ let e8 = new e6(_.h, {
             );
         },
     }),
-    e5 = e8;
+    e5 = e4;

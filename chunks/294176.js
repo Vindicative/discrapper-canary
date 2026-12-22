@@ -29,7 +29,7 @@ function d(e) {
 }
 var u = n(528767),
     c = n(191601),
-    _ = n(211164),
+    _ = n(923040),
     E = n(146587);
 let f = /^(DESKTOP|LAPTOP)-[A-Z0-9]{7}$/i,
     A = { ios: "ios", android: "android", macos: "mac", windows: "windows", linux: "linux" };

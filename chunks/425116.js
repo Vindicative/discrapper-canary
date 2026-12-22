@@ -6,7 +6,7 @@ var i = n(73153),
     o = n(219893),
     d = n(695515),
     u = n(915405),
-    c = n(687718),
+    c = n(378450),
     _ = n(146587);
 function E() {
     return d.A.isCurrentUserInRestrictedHours();

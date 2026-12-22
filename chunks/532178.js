@@ -1895,7 +1895,7 @@ var ez = n(33282),
     e2 = n(144367),
     e3 = n(428420),
     e6 = n(505816);
-class e8 extends e6.G {
+class e4 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
             { no: 1, name: "client_provided", kind: "message", T: () => e7 },
@@ -1939,8 +1939,8 @@ class e8 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e5 = new e8();
-class e4 extends e6.G {
+let e5 = new e4();
+class e8 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
             { no: 1, name: "is_active", kind: "scalar", T: 8 },
@@ -1976,7 +1976,7 @@ class e4 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e4();
+let e7 = new e8();
 class e9 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.DerivedQosData", [

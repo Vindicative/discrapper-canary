@@ -10,7 +10,7 @@ var i = n(477900),
     _ = n(253400),
     E = n(652215),
     f = n(146587),
-    A = n(549462);
+    A = n(664490);
 let h = "Activity Encourages Hardware Acceleration";
 n.d(
     t,

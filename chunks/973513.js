@@ -10,7 +10,7 @@ var r = n(477900),
     l = n(582128),
     a = n(503698),
     i = n.n(a),
-    u = n(156150),
+    u = n(534798),
     o = n(621466),
     s = n(337836),
     c = n(855986),
@@ -52,7 +52,7 @@ var G = n(90721),
     z = n(146587),
     W = n(862649);
 let Z = l.lazy(() =>
-        Promise.all([n.e(999272), n.e(919307)])
+        Promise.all([n.e(156032), n.e(919307)])
             .then(n.bind(n, 410694))
             .then((e) => ({ default: e.VideoStatsOverlay })),
     ),

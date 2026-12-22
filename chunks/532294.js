@@ -1,6 +1,6 @@
 var i,
     r = n(218546),
-    a = n(171451),
+    a = n(276375),
     s = (((i = {})[(i.V2025 = 0)] = "V2025"), (i[(i.V2026 = 1)] = "V2026"), i);
 let l = [
         { list: "gamesByPlayers", label: a.default.b4s18j },
